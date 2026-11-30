@@ -191,7 +191,7 @@ const report = vm.runInContext(`
     const mathOut = SCIVERSE.formatFormulaHtml("1/v - 1/u = 1/f");
     if (!mathOut.includes("<math")) throw new Error("Expected MathML <math> from Temml, got: " + mathOut.slice(0, 80));
 
-    // Verify English + Hindi MiniSearch indexing across 269 spreads
+    // Verify English + Hindi MiniSearch indexing across 276 spreads
     document.getElementById("svSearchInput").value = "refraction";
     SCIVERSE.openSearch("refraction");
     const enHtml = document.getElementById("svSearchResults").innerHTML;

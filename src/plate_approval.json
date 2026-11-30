@@ -4,7 +4,7 @@
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1580 labels, all with Devanagari Hindi",
+   "detail": "1622 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -16,15 +16,15 @@
    "ok": true
   },
   "sectionMapping": {
-   "detail": "33 chapters / 269 sections",
+   "detail": "33 chapters / 276 sections",
    "ok": true
   },
   "uniqueContent": {
-   "detail": "358 unique SHA-256",
+   "detail": "367 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "358 plates",
+   "detail": "367 plates",
    "ok": true
   }
  },
@@ -368,6 +368,190 @@
    ],
    "sha256": "ea293c6fe32fba8836dbec78f2ea2fbc778bb735b28add4bbdf4e32c8e062139",
    "width": 1408
+  },
+  {
+   "bytes": 78896,
+   "credit": "",
+   "file": "rx/c10_sound_10_1.webp",
+   "height": 768,
+   "id": "c10_sound_10_1",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.1"
+    },
+    {
+     "chapter": "c9_sound",
+     "section": "10.1.1"
+    }
+   ],
+   "sha256": "1161896ae0bed44f41bde6cc2f4eefd50423e06accc3a3c554da600bc20fd16c",
+   "width": 1376
+  },
+  {
+   "bytes": 70878,
+   "credit": "",
+   "file": "rx/c10_sound_10_10.webp",
+   "height": 768,
+   "id": "c10_sound_10_10",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.8"
+    },
+    {
+     "chapter": "c9_sound",
+     "section": "10.8.1"
+    }
+   ],
+   "sha256": "b8144b273ae65f93d3eab0fde6026783e16aee0d3414225133f100773830b61e",
+   "width": 1376
+  },
+  {
+   "bytes": 85436,
+   "credit": "",
+   "file": "rx/c10_sound_10_2.webp",
+   "height": 768,
+   "id": "c10_sound_10_2",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.2"
+    },
+    {
+     "chapter": "c9_sound",
+     "section": "10.2.1"
+    }
+   ],
+   "sha256": "4e80e6c5fa69f037f7293e3e2ff55837c880c09bac2d1a9e75e43d96bfca7577",
+   "width": 1376
+  },
+  {
+   "bytes": 55518,
+   "credit": "",
+   "file": "rx/c10_sound_10_3.webp",
+   "height": 768,
+   "id": "c10_sound_10_3",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.3"
+    }
+   ],
+   "sha256": "a7181c50a68d413150c46948183c5402b45898acc6071f76b65787122bd13d48",
+   "width": 1376
+  },
+  {
+   "bytes": 61872,
+   "credit": "",
+   "file": "rx/c10_sound_10_4.webp",
+   "height": 768,
+   "id": "c10_sound_10_4",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.3"
+    }
+   ],
+   "sha256": "d11ee7e7c158ecd9419b0aabfeb618494a28eb337249a755f45ecfdebeb3a7ad",
+   "width": 1376
+  },
+  {
+   "bytes": 89044,
+   "credit": "",
+   "file": "rx/c10_sound_10_5.webp",
+   "height": 768,
+   "id": "c10_sound_10_5",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.6"
+    },
+    {
+     "chapter": "c9_sound",
+     "section": "10.6.1"
+    }
+   ],
+   "sha256": "69782de7c4e3d9abd66c0f5154afa5587bfbd50a01ccf0e2edd3722e6558c4d0",
+   "width": 1376
+  },
+  {
+   "bytes": 53634,
+   "credit": "",
+   "file": "rx/c10_sound_10_6.webp",
+   "height": 768,
+   "id": "c10_sound_10_6",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.4"
+    },
+    {
+     "chapter": "c9_sound",
+     "section": "10.6.2"
+    }
+   ],
+   "sha256": "f321ef45970e008da6a77e7bcbd9a914246aedb6f6277ee37d5e23700bf61797",
+   "width": 1376
+  },
+  {
+   "bytes": 102470,
+   "credit": "",
+   "file": "rx/c10_sound_10_7.webp",
+   "height": 768,
+   "id": "c10_sound_10_7",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.6.4"
+    }
+   ],
+   "sha256": "2be5f5169c617755c85fcedeca9ea07284bf4743498c4ef3fc19cfcdaa80ced1",
+   "width": 1376
+  },
+  {
+   "bytes": 97700,
+   "credit": "",
+   "file": "rx/c10_sound_10_8.webp",
+   "height": 768,
+   "id": "c10_sound_10_8",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.7"
+    },
+    {
+     "chapter": "c9_sound",
+     "section": "10.7.1"
+    }
+   ],
+   "sha256": "16e9013540b9e19962689d0bcd692827ded69a63e58ecdf2ab4e7a73fb72a3fe",
+   "width": 1376
+  },
+  {
+   "bytes": 124910,
+   "credit": "",
+   "file": "rx/c10_sound_10_9.webp",
+   "height": 768,
+   "id": "c10_sound_10_9",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_sound",
+     "section": "10.7.2"
+    }
+   ],
+   "sha256": "d65632b0c49b686613e2a56977531f394cec81127f41decdcb72cdfeb16d23bb",
+   "width": 1376
   },
   {
    "bytes": 85100,
@@ -2756,26 +2940,6 @@
    ],
    "sha256": "3b994788ff69f1870d1838495a12598cb94f849e34e2a2cb62e9eb112fa164bd",
    "width": 1408
-  },
-  {
-   "bytes": 130826,
-   "credit": "",
-   "file": "rx/echo_sonar.webp",
-   "height": 768,
-   "id": "echo_sonar",
-   "labels": 8,
-   "sections": [
-    {
-     "chapter": "c9_sound",
-     "section": "10.10"
-    },
-    {
-     "chapter": "c9_sound",
-     "section": "10.9"
-    }
-   ],
-   "sha256": "0b1a0b15567ce510e28ec9ea01f810d349eafdc64c20ab2b2cca626c5108c2ed",
-   "width": 1376
   },
   {
    "bytes": 22498,
@@ -5659,23 +5823,11 @@
    "sections": [
     {
      "chapter": "c9_sound",
-     "section": "10.1"
-    },
-    {
-     "chapter": "c9_sound",
-     "section": "10.4"
-    },
-    {
-     "chapter": "c9_sound",
      "section": "10.5"
     },
     {
      "chapter": "c9_sound",
      "section": "10.6"
-    },
-    {
-     "chapter": "c9_sound",
-     "section": "10.7"
     }
    ],
    "sha256": "5aa7055c557c9710574a0fdd82fbc8a83b25d794f2d388a52e99626241af7869",
@@ -5691,7 +5843,11 @@
    "sections": [
     {
      "chapter": "c9_sound",
-     "section": "10.8"
+     "section": "10.6.2"
+    },
+    {
+     "chapter": "c9_sound",
+     "section": "10.6.3"
     }
    ],
    "sha256": "18ae8e8b8fbfed02de7c785d9c3354adfbe353c4a4cca42bfd17da88b83d2f3e",
@@ -5724,10 +5880,6 @@
     {
      "chapter": "c9_sound",
      "section": "10.1"
-    },
-    {
-     "chapter": "c9_sound",
-     "section": "10.3"
     }
    ],
    "sha256": "70a10378378a4f5e01cf76badb079404395e8df551ad2f3fe519a64c6095cdf3",
@@ -6113,17 +6265,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 21870780,
+  "bytes": 22560312,
   "chapters": 33,
   "creditsRecorded": 151,
   "dimensions": {
    "1258x698": 78,
-   "1376x768": 83,
+   "1376x768": 92,
    "1408x768": 197
   },
-  "labels": 1580,
-  "plates": 358,
-  "sections": 269,
-  "uniqueSha256": 358
+  "labels": 1622,
+  "plates": 367,
+  "sections": 276,
+  "uniqueSha256": 367
  }
 }

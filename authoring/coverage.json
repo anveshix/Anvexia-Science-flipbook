@@ -639,62 +639,104 @@
       "sections": [
         {
           "id": "10.1",
-          "en": "Sound is produced by vibration",
-          "hi": "ध्वनि कम्पन से उत्पन्न होती है",
+          "en": "Production of Sound",
+          "hi": "ध्वनि का उत्पादन",
+          "status": "assessed"
+        },
+        {
+          "id": "10.1.1",
+          "en": "Tuning fork",
+          "hi": "स्वरित्र-द्विभुज",
           "status": "assessed"
         },
         {
           "id": "10.2",
-          "en": "Sound needs a material medium",
-          "hi": "ध्वनि को माध्यम चाहिए",
+          "en": "Propagation of Sound",
+          "hi": "ध्वनि का संचरण",
+          "status": "assessed"
+        },
+        {
+          "id": "10.2.1",
+          "en": "Sound needs a medium to propagate",
+          "hi": "ध्वनि के संचरण के लिए माध्यम आवश्यक",
           "status": "assessed"
         },
         {
           "id": "10.3",
-          "en": "Longitudinal propagation and compressions",
-          "hi": "अनुदैर्घ्य संचरण और संपीडन",
+          "en": "Sound Waves",
+          "hi": "ध्वनि तरंगें",
           "status": "assessed"
         },
         {
           "id": "10.4",
-          "en": "Graphical representation of a sound wave",
-          "hi": "ध्वनि तरंग का आलेखीय निरूपण",
+          "en": "Energy of Sound Waves",
+          "hi": "ध्वनि तरंगों की ऊर्जा",
           "status": "assessed"
         },
         {
           "id": "10.5",
+          "en": "Graphical Representation of a Sound Wave",
+          "hi": "ध्वनि तरंग का आलेखीय निरूपण",
+          "status": "assessed"
+        },
+        {
+          "id": "10.6",
+          "en": "Characteristics of a Sound Wave",
+          "hi": "ध्वनि तरंग के लक्षण",
+          "status": "assessed"
+        },
+        {
+          "id": "10.6.1",
           "en": "Wavelength, frequency and time period",
           "hi": "तरंगदैर्घ्य, आवृत्ति और आवर्तकाल",
           "status": "assessed"
         },
         {
-          "id": "10.6",
-          "en": "Amplitude, intensity and speed",
-          "hi": "आयाम, तीव्रता और चाल",
+          "id": "10.6.2",
+          "en": "Amplitude and intensity of the sound waves",
+          "hi": "ध्वनि तरंगों का आयाम और तीव्रता",
+          "status": "assessed"
+        },
+        {
+          "id": "10.6.3",
+          "en": "Speed of Sound",
+          "hi": "ध्वनि की चाल",
+          "status": "assessed"
+        },
+        {
+          "id": "10.6.4",
+          "en": "Human perception of sound",
+          "hi": "ध्वनि की मानवीय अनुभूति",
           "status": "assessed"
         },
         {
           "id": "10.7",
-          "en": "Wave speed v = fλ",
-          "hi": "तरंग चाल v = fλ",
+          "en": "Reflection of Sound",
+          "hi": "ध्वनि का परावर्तन",
+          "status": "assessed"
+        },
+        {
+          "id": "10.7.1",
+          "en": "Echo",
+          "hi": "प्रतिध्वनि",
+          "status": "assessed"
+        },
+        {
+          "id": "10.7.2",
+          "en": "Reverberation",
+          "hi": "अनुरणन",
           "status": "assessed"
         },
         {
           "id": "10.8",
-          "en": "Sound in solids and liquids",
-          "hi": "ठोस और द्रव में ध्वनि",
+          "en": "Ultrasonic and Infrasonic Waves, and their Applications",
+          "hi": "पराश्रव्य और अवश्रव्य तरंगें तथा उनके उपयोग",
           "status": "assessed"
         },
         {
-          "id": "10.9",
-          "en": "Reflection, echo and reverberation",
-          "hi": "परावर्तन, प्रतिध्वनि और अनुरणन",
-          "status": "assessed"
-        },
-        {
-          "id": "10.10",
-          "en": "Pitch, loudness and echolocation",
-          "hi": "तारत्व, प्रबलता और प्रतिध्वनि-स्थिति",
+          "id": "10.8.1",
+          "en": "Echolocation",
+          "hi": "प्रतिध्वनि-स्थिति",
           "status": "assessed"
         }
       ]
@@ -1607,8 +1649,8 @@
   },
   "totals": {
     "packs": 27,
-    "spreads": 230,
-    "assessed": 214,
+    "spreads": 237,
+    "assessed": 221,
     "formative": 8,
     "archive": 8
   }

@@ -10,8 +10,8 @@
 | Student chapters | 26 (all live, one 3D spread per topic/subtopic) |
 | Reference packs | 3 (formative-only / outside syllabus, clearly labelled, Tools shelf only) |
 | Generated packs | 27 |
-| Generated spreads | 230 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
-| Topic status | assessed 214 · formative-only 8 · archive 8 |
+| Generated spreads | 237 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
+| Topic status | assessed 221 · formative-only 8 · archive 8 |
 | Compiler | `python3 tools/build_chapters.py` → `src/chapters_generated.js` |
 | Validator | `node qa/syllabus_smoke.js` asserts one section per topic, bilingual parity, model + challenge reachability |
 
@@ -178,22 +178,29 @@
 | 9.7 | Molecular mass of covalent compounds | सहसंयोजक यौगिकों का अणु द्रव्यमान | assessed |
 | 9.8 | Formula unit mass of ionic compounds | आयनिक यौगिकों का सूत्र इकाई द्रव्यमान | assessed |
 
-### IX · Sound Waves: Characteristics and Applications (`c9_sound`) — 10 spreads · STUDENT
+### IX · Sound Waves: Characteristics and Applications (`c9_sound`) — 17 spreads · STUDENT
 
 *ध्वनि तरंगें: लक्षण और उपयोग* · NCERT Exploration IX · Ch 10 · pp 184-207 · figure grammar `wave` · formula `v = fλ   ·   T = 1/f`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
-| 10.1 | Sound is produced by vibration | ध्वनि कम्पन से उत्पन्न होती है | assessed |
-| 10.2 | Sound needs a material medium | ध्वनि को माध्यम चाहिए | assessed |
-| 10.3 | Longitudinal propagation and compressions | अनुदैर्घ्य संचरण और संपीडन | assessed |
-| 10.4 | Graphical representation of a sound wave | ध्वनि तरंग का आलेखीय निरूपण | assessed |
-| 10.5 | Wavelength, frequency and time period | तरंगदैर्घ्य, आवृत्ति और आवर्तकाल | assessed |
-| 10.6 | Amplitude, intensity and speed | आयाम, तीव्रता और चाल | assessed |
-| 10.7 | Wave speed v = fλ | तरंग चाल v = fλ | assessed |
-| 10.8 | Sound in solids and liquids | ठोस और द्रव में ध्वनि | assessed |
-| 10.9 | Reflection, echo and reverberation | परावर्तन, प्रतिध्वनि और अनुरणन | assessed |
-| 10.10 | Pitch, loudness and echolocation | तारत्व, प्रबलता और प्रतिध्वनि-स्थिति | assessed |
+| 10.1 | Production of Sound | ध्वनि का उत्पादन | assessed |
+| 10.1.1 | Tuning fork | स्वरित्र-द्विभुज | assessed |
+| 10.2 | Propagation of Sound | ध्वनि का संचरण | assessed |
+| 10.2.1 | Sound needs a medium to propagate | ध्वनि के संचरण के लिए माध्यम आवश्यक | assessed |
+| 10.3 | Sound Waves | ध्वनि तरंगें | assessed |
+| 10.4 | Energy of Sound Waves | ध्वनि तरंगों की ऊर्जा | assessed |
+| 10.5 | Graphical Representation of a Sound Wave | ध्वनि तरंग का आलेखीय निरूपण | assessed |
+| 10.6 | Characteristics of a Sound Wave | ध्वनि तरंग के लक्षण | assessed |
+| 10.6.1 | Wavelength, frequency and time period | तरंगदैर्घ्य, आवृत्ति और आवर्तकाल | assessed |
+| 10.6.2 | Amplitude and intensity of the sound waves | ध्वनि तरंगों का आयाम और तीव्रता | assessed |
+| 10.6.3 | Speed of Sound | ध्वनि की चाल | assessed |
+| 10.6.4 | Human perception of sound | ध्वनि की मानवीय अनुभूति | assessed |
+| 10.7 | Reflection of Sound | ध्वनि का परावर्तन | assessed |
+| 10.7.1 | Echo | प्रतिध्वनि | assessed |
+| 10.7.2 | Reverberation | अनुरणन | assessed |
+| 10.8 | Ultrasonic and Infrasonic Waves, and their Applications | पराश्रव्य और अवश्रव्य तरंगें तथा उनके उपयोग | assessed |
+| 10.8.1 | Echolocation | प्रतिध्वनि-स्थिति | assessed |
 
 ### IX · Reproduction: How Life Continues (`c9_reproduction9`) — 9 spreads · STUDENT
 

@@ -361,6 +361,12 @@ def main():
         # predictions, so derive them instead of shipping a second copy.
         "  function QZP(list, key) { return list.map(function (s) { var p = s[key]; "
         "return { q: p.q, options: p.options.slice(), a: p.a, why: p.why }; }); }",
+        # explain is the same sentence as predict.why on every generated spread, so
+        # the copy is derived instead of shipped (~35 kB across the book).
+        "  function WY(s) { s.explain = s.predict.why; s.explainHi = s.predictHi.why; return s; }",
+        # A chapter formula is one object reused by every spread in that chapter;
+        # emitting it per spread shipped 27 unique strings 237 times.
+        "  const FX = {};",
     ]
     for c in chapters:
         ctrl = bilingual_controls(c)
@@ -382,6 +388,12 @@ def main():
                     return v["__ref__"]
                 parts = []
                 for k, val in v.items():
+                    if k in ("explain", "explainHi"):
+                        continue
+                    if k == "formula":
+                        node = json.dumps(val, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+                        parts.append('"formula": FX[' + js(node) + ']')
+                        continue
                     if isinstance(val, dict) and "en" in val and "hi" in val and k == "label":
                         parts.append(f"label: function(){{ return BI({js(val['en'])}, {js(val['hi'])}); }}")
                     else:
@@ -394,7 +406,11 @@ def main():
             if isinstance(v, (int, float)):
                 return str(v)
             return js(v)
-        lines.append(f"  WORLDS[{js(c['id'])}] = {emit(spreads)};")
+        fx = json.dumps(spreads[0]["formula"], ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        for sp in spreads[1:]:
+            assert json.dumps(sp["formula"], ensure_ascii=False, separators=(",", ":"), sort_keys=True) == fx
+        lines.append("  FX[" + js(fx) + "] = " + js(fx) + ";")
+        lines.append(f"  WORLDS[{js(c['id'])}] = {emit(spreads)}.map(WY);")
         # The pack's quiz array is exactly the spread predictions under another
         # name. Emitting it as a literal shipped every question twice (275 kB
         # across the book) for no reader benefit, so the pack derives it from

@@ -929,35 +929,60 @@
   },
   "c9_sound": {
    "10.1": [
-    "rx/sound.webp",
-    "rx/sound--1.webp"
-   ],
-   "10.10": [
-    "rx/echo_sonar.webp"
-   ],
-   "10.2": [
-    "rx/sound--3.webp"
-   ],
-   "10.3": [
+    "rx/c10_sound_10_1.webp",
     "rx/sound.webp"
    ],
+   "10.1.1": [
+    "rx/c10_sound_10_1.webp"
+   ],
+   "10.2": [
+    "rx/c10_sound_10_2.webp",
+    "rx/sound--3.webp"
+   ],
+   "10.2.1": [
+    "rx/c10_sound_10_2.webp"
+   ],
+   "10.3": [
+    "rx/c10_sound_10_3.webp",
+    "rx/c10_sound_10_4.webp"
+   ],
    "10.4": [
-    "rx/sound--1.webp"
+    "rx/c10_sound_10_6.webp"
    ],
    "10.5": [
     "rx/sound--1.webp"
    ],
    "10.6": [
-    "rx/sound--1.webp"
+    "rx/sound--1.webp",
+    "rx/c10_sound_10_5.webp"
    ],
-   "10.7": [
-    "rx/sound--1.webp"
+   "10.6.1": [
+    "rx/c10_sound_10_5.webp"
    ],
-   "10.8": [
+   "10.6.2": [
+    "rx/c10_sound_10_6.webp",
     "rx/sound--2.webp"
    ],
-   "10.9": [
-    "rx/echo_sonar.webp"
+   "10.6.3": [
+    "rx/sound--2.webp"
+   ],
+   "10.6.4": [
+    "rx/c10_sound_10_7.webp"
+   ],
+   "10.7": [
+    "rx/c10_sound_10_8.webp"
+   ],
+   "10.7.1": [
+    "rx/c10_sound_10_8.webp"
+   ],
+   "10.7.2": [
+    "rx/c10_sound_10_9.webp"
+   ],
+   "10.8": [
+    "rx/c10_sound_10_10.webp"
+   ],
+   "10.8.1": [
+    "rx/c10_sound_10_10.webp"
    ]
   },
   "c9_tissues": {
@@ -1388,6 +1413,62 @@
   "rx/formula_unit_mass.webp": {
    "en": "The 3-D ionic lattice fills the picture, and one small box inside it is marked out as the formula unit, one sodium ion to one chloride ion. Because the lattice repeats without end, the mass cannot be assigned to a molecule, so it is assigned to that single marked box. The two worked masses, sodium chloride at 58.5 u and calcium chloride at 111 u, then show the same additive arithmetic applied to the contents of a box rather than to a molecule, with the second one carrying two chloride ions for each calcium ion. Read the lattice, then the marked box, then the numbers: the formula unit mass is the mass of the simplest ion ratio, and doubling the chloride content of the box doubles that part of the sum.",
    "hi": "त्रिविमीय आयनिक जालक पूरा चित्र भरता है, और उसके भीतर एक छोटा बक्सा सूत्र इकाई के रूप में चिह्नित है, एक सोडियम आयन और एक क्लोराइड आयन। चूँकि जालक बिना अंत के दोहराता है, द्रव्यमान किसी अणु को नहीं दिया जा सकता, इसलिए वह उसी एक चिह्नित बक्से को दिया जाता है। फिर दो हल किए द्रव्यमान, सोडियम क्लोराइड 58.5 u और कैल्शियम क्लोराइड 111 u, वही जोड़ने वाला गणित अणु के बजाय बक्से की सामग्री पर लागू दिखाते हैं, और दूसरे में प्रत्येक कैल्शियम आयन के लिए दो क्लोराइड आयन हैं। पहले जालक पढ़िए, फिर चिह्नित बक्सा, फिर संख्याएँ: सूत्र इकाई द्रव्यमान सरलतम आयन अनुपात का द्रव्यमान है, और बक्से में क्लोराइड की मात्रा दुगुनी करने से योग का वह भाग भी दुगुना हो जाता है।"
+  },
+  "rx/c10_sound_10_1.webp": {
+   "en": "Everything in the picture is a part of one experiment. A gloved hand holds the fork by the stem, not by the prongs, because gripping a prong would damp the very vibration being demonstrated. The two upright prongs are the tines, and the flat black block under them is the soft rubber pad they were struck against: a pad rather than a bench, because a hard strike dents the metal and adds a clang of its own. After the strike the prongs move back and forth hundreds of times a second while the stem barely moves at all, which is why the stem is the safe place to hold. Read the picture from the rubber pad upward: pad, prongs, stem, hand. The damp smear on the pad marks the contact that started the vibration, and it is that vibration, not the metal itself, that we hear.",
+   "hi": "चित्र में हर वस्तु एक ही प्रयोग का भाग है। दस्ताने वाला हाथ स्वरित्र को डंडी से पकड़े है, भुजाओं से नहीं, क्योंकि भुजा दबाने से वही कम्पन मंद पड़ जाता जिसे दिखाना है। दो सीधी भुजाएँ ही दंत हैं, और उनके नीचे काला चपटा टुकड़ा मुलायम रबर का गद्दा है जिस पर उन्हें मारा गया: बेंच के बजाय गद्दा, क्योंकि कठोर आघात धातु को गड्ढा देता है और अपनी भी आवाज़ जोड़ देता है। आघात के बाद भुजाएँ सेकंड में सैकड़ों बार आगे-पीछे होती हैं जबकि डंडी लगभग नहीं हिलती, इसीलिए डंडी पकड़ने की सुरक्षित जगह है। चित्र को रबर के गद्दे से ऊपर की ओर पढ़िए: गद्दा, भुजाएँ, डंडी, हाथ। गद्दे पर की नमी वाली लकीर उस संपर्क को दिखाती है जिससे कम्पन शुरू हुआ, और हम उसी कम्पन को सुनते हैं, धातु को नहीं।"
+  },
+  "rx/c10_sound_10_2.webp": {
+   "en": "The jar is the whole argument, and the pump is what makes the argument work. Inside the sealed glass jar an electric bell hangs on a short post with its little hammer against the gong, and while air fills the jar the ringing comes through clearly. The rubber gasket and the steel base plate are what make the seal airtight, and the hose running to the rotary pump is the only way air can leave. Read the picture in the order the experiment runs: seal the jar, ring the bell, draw the air out, and the sound fades while the hammer is still visibly striking. Nothing about the bell changed, so the missing ingredient was the air. Let the air back in and the ringing returns, which is why the jar with air in it is the normal case and the evacuated jar is the one being explained.",
+   "hi": "जार ही पूरा तर्क है, और पंप वह चीज़ है जिससे तर्क काम करता है। मुहरबंद काँच के जार में विद्युत घंटी एक छोटे खंभे पर लटकी है और उसका छोटा हथौड़ा घंटी पर टिका है, तथा जब तक जार में हवा है घंटी की आवाज़ साफ़ आती है। रबर गैसकेट और इस्पात की आधार पट्ट ही मुहर को वायुरुद्ध बनाती हैं, और घूर्णी पंप तक जाने वाली नली ही वह मार्ग है जिससे हवा बाहर जा सकती है। चित्र को उसी क्रम में पढ़िए जिसमें प्रयोग चलता है: जार बंद कीजिए, घंटी बजाइए, हवा निकालिए, और ध्वनि मंद पड़ती जाती है जबकि हथौड़ा स्पष्ट रूप से अभी भी चोट कर रहा है। घंटी में कुछ नहीं बदला, इसलिए जो चीज़ गायब हुई वह हवा थी। हवा वापस भरने पर आवाज़ लौट आती है, इसीलिए हवा भरा जार सामान्य स्थिति है और निर्वातित जार वह है जिसकी व्याख्या की जा रही है।"
+  },
+  "rx/c10_sound_10_3.webp": {
+   "en": "The dust in the tube is a picture of the air you cannot see. A loudspeaker is pressed against one end and drives the air inside back and forth along the tube, so the powder gathers into dense bands where the air is momentarily squeezed and thins out in the clear gaps where it is stretched. Those dense bands are the compressions and the clear gaps are the rarefactions, and the important thing is that they alternate all the way down the tube in the direction the sound is travelling. Read along the tube from the speaker: squeeze, stretch, squeeze, stretch. The powder is not travelling along the tube, it is only marking where the air is packed and where it is loose, which is exactly what a sound wave is: a moving pattern of density, not moving air.",
+   "hi": "नली में पड़ा पाउडर उस हवा का चित्र है जिसे आप देख नहीं सकते। एक सिरे पर लाउडस्पीकर लगा है और वह भीतर की हवा को नली के साथ आगे-पीछे चलाता है, इसलिए पाउडर वहाँ घनी पट्टियों में जम जाता है जहाँ हवा क्षण भर के लिए दब जाती है और वहाँ विरल हो जाता है जहाँ वह खिंच जाती है। वे घनी पट्टियाँ संपीडन हैं और साफ़ खाली अंतराल विरलन, और मुख्य बात यह है कि वे नली के आर-पार उसी दिशा में बारी-बारी आते हैं जिस दिशा में ध्वनि चल रही है। स्पीकर से नली के साथ-साथ पढ़िए: दबाव, खिंचाव, दबाव, खिंचाव। पाउडर नली के साथ यात्रा नहीं कर रहा, वह केवल यह चिह्नित कर रहा है कि हवा कहाँ ठसी है और कहाँ ढीली, और ध्वनि तरंग ठीक यही है: घनत्व का चलता प्रतिरूप, चलती हवा नहीं।"
+  },
+  "rx/c10_sound_10_5.webp": {
+   "en": "Four small beads hang from one taut steel wire, and the equal gaps between them are the whole measurement. The distance from the first bead to the second is one repeat of the pattern, and the second to the third is exactly the same again, because the wave repeats identically every wavelength. Read any two neighbouring beads rather than the first and the last: one wavelength is one step of the pattern, not the whole wire. The same spacing measured in time instead of distance gives the time period, and counting how many such steps pass a fixed point each second gives the frequency. Put those two facts together with the speed and you have v = ν × λ, which is why a wave in a given medium cannot change its frequency without changing its wavelength.",
+   "hi": "एक तनी इस्पात तार से चार छोटे मोती लटके हैं, और उनके बीच के बराबर अंतराल ही पूरा मापन है। पहले मोती से दूसरे तक की दूरी प्रतिरूप की एक पुनरावृत्ति है, और दूसरे से तीसरे तक ठीक वही फिर से, क्योंकि तरंग हर तरंगदैर्घ्य पर एक जैसी दोहराई जाती है। पहले और अंतिम के बजाय किन्हीं दो पड़ोसी मोतियों को पढ़िए: एक तरंगदैर्घ्य प्रतिरूप का एक कदम है, पूरा तार नहीं। यही अंतराल यदि दूरी के बजाय समय में मापा जाए तो आवर्तकाल मिलता है, और प्रति सेकंड कितने ऐसे कदम किसी स्थिर बिंदु से गुज़रते हैं यह गिनने पर आवृत्ति। इन दो तथ्यों को चाल के साथ जोड़िए और v = ν × λ मिलता है, इसीलिए किसी दिए गए माध्यम में तरंग आवृत्ति बदले बिना तरंगदैर्घ्य नहीं बदल सकती।"
+  },
+  "rx/c10_sound_10_6.webp": {
+   "en": "Three identical funnels, three identical balls, and one difference only: how far each ball has to fall. The lowest ball sits almost on the funnel mouth, the middle one about twice as high, the highest one highest of all. When a ball drops it strikes the air in the funnel and pushes a puff of air through the rubber tube into the collecting beaker below, and a ball dropped from higher strikes harder and sends a bigger puff. Read the three columns left to right and the pattern is the amplitude: the same apparatus, the same funnel, and a bigger effect from a bigger drop. Raise the ball further and the beaker receives more air while the shape of the disturbance stays the same, which is exactly the difference between a loud sound and a soft one.",
+   "hi": "तीन एक जैसे कीप, तीन एक जैसे गोले, और केवल एक अंतर: हर गोले को कितनी दूर गिरना है। सबसे नीचे वाला गोला लगभग कीप के मुँह पर है, बीच वाला लगभग दोगुनी ऊँचाई पर, और सबसे ऊपर वाला सबसे ऊँचा। गोला गिरकर कीप की हवा पर चोट करता है और हवा का एक झोंका रबर की नली से होकर नीचे इकट्ठा करने वाले बीकर में धकेल देता है, और ऊँचाई से गिरा गोला ज़ोर से चोट करके बड़ा झोंका भेजता है। तीनों स्तंभों को बाएँ से दाएँ पढ़िए और प्रतिरूप आयाम ही है: वही उपकरण, वही कीप, और बड़ी गिरावट से बड़ा प्रभाव। गोला और ऊँचा उठाइए और बीकर को अधिक हवा मिलती है जबकि व्याघात का आकार वही रहता है, और तेज़ तथा मंद ध्वनि में ठीक यही अंतर है।"
+  },
+  "rx/c10_sound_10_7.webp": {
+   "en": "Four hardwood balls of very different sizes sit in a row of brass cups, with one tuning fork standing behind them as a reference. The balls are not a musical scale, they are a way of holding four clearly different frequencies side by side so the eye can compare what the ear has to judge: the tiny ball is the shrill end and the large ball the deep end. Read them left to right and the pitch rises or falls depending on which way you read. The fork behind is the standard the whole chapter keeps returning to, because a fork gives nearly a single frequency while the balls only stand in for many. The point of the row is that pitch is perceived frequency, and that separating a sound's frequency from its loudness takes a comparison like this one.",
+   "hi": "बहुत भिन्न आकार के चार लकड़ी के गोले पीतल के कटोरों की पंक्ति में रखे हैं, और उनके पीछे संदर्भ के रूप में एक स्वरित्र खड़ा है। गोले कोई संगीत स्वरमाला नहीं हैं, वे चार स्पष्ट रूप से भिन्न आवृत्तियों को पास-पास रखने का तरीका हैं जिससे आँख वह तुलना कर सके जो कान को करनी है: छोटा गोला तीखा सिरा है और बड़ा गोला गहरा सिरा। इन्हें बाएँ से दाएँ पढ़िए और तारत्व ऊपर या नीचे जाता है, इस पर निर्भर कि किस ओर से पढ़ते हैं। पीछे खड़ा स्वरित्र वह मानक है जिस पर यह पूरा अध्याय बार-बार लौटता है, क्योंकि स्वरित्र लगभग एक ही आवृत्ति देता है जबकि गोले केवल अनेक के प्रतिनिधि हैं। पंक्ति का मर्म यह है कि तारत्व अनुभव की गई आवृत्ति है, और किसी ध्वनि की आवृत्ति को उसकी प्रबलता से अलग करने के लिए ऐसी ही तुलना चाहिए।"
+  },
+  "rx/c10_sound_10_8.webp": {
+   "en": "This is the echo experiment laid out as a distance problem. A horn stands at one end of the bench and faces a flat granite slab at the other, and between them a measured rope runs along the surface with three evenly spaced clicks resting on it. The horn sends a sound, the slab is rigid and smooth so it reflects that sound almost completely, and the returning sound is heard as a second click after the first. Read the bench as one line: horn, measured gap, slab. The distance that matters is out and back, so the gap is half the total path, which is exactly why the minimum echo distance comes out near 17 m for a 0.1 s delay. Cover the slab with felt and the reflection weakens, which is the absorbing case the softer objects in the room represent.",
+   "hi": "यह प्रतिध्वनि का प्रयोग दूरी के प्रश्न के रूप में सजाया गया है। बेंच के एक सिरे पर हॉर्न खड़ा है और दूसरे सिरे पर सपाट ग्रेनाइट पट्ट की ओर मुँह किए है, और उनके बीच सतह पर एक मापी गई रस्सी बिछी है जिस पर तीन बराबर दूरी की टिकें रखी हैं। हॉर्न ध्वनि भेजता है, पट्ट कठोर और चिकनी है इसलिए वह उस ध्वनि को लगभग पूरा परावर्तित कर देती है, और लौटती ध्वनि पहली टिक के बाद दूसरी टिक के रूप में सुनाई देती है। बेंच को एक रेखा की तरह पढ़िए: हॉर्न, मापा हुआ अंतराल, पट्ट। जो दूरी मायने रखती है वह जाने और लौटने की है, इसलिए अंतराल कुल पथ का आधा है, और इसीलिए 0.1 s विलंब के लिए न्यूनतम प्रतिध्वनि दूरी लगभग 17 m आती है। पट्ट को महसूस से ढक दीजिए और परावर्तन कमज़ोर पड़ जाता है, यही वह अवशोषक स्थिति है जिसका प्रतिनिधित्व कमरे की मुलायम वस्तुएँ करती हैं।"
+  },
+  "rx/c10_sound_10_9.webp": {
+   "en": "Two plates that differ in one respect only, and that one respect explains why a concert hall is draped in fabric. On the left the plate is bare polished steel, hard and smooth, so sound arriving at it bounces back almost completely and a listener hears a strong reflection. On the right the plate carries the same shape but its face is covered in a thick layer of soft felt, which soaks up the sound and returns very little, so the same click comes back faint or not at all. Read the pair as a single comparison, because everything except the surface is identical: same plate, same ball, same distance. A rough surface would behave like a third case, scattering the sound in many directions instead of reflecting or absorbing it, which is why the law of reflection alone is not enough to predict what you hear in a room.",
+   "hi": "दो पट्टें जो केवल एक बात में भिन्न हैं, और वही एक बात समझाती है कि संगीत हॉल में कपड़े क्यों लटकाए जाते हैं। बाईं ओर की पट्ट नंगी पॉलिश की हुई इस्पात है, कठोर और चिकनी, इसलिए उस पर पहुँचकर ध्वनि लगभग पूरी लौट आती है और श्रोता को प्रबल परावर्तन सुनाई देता है। दाईं ओर वही आकार की पट्ट है पर उसका मुँह मोटी मुलायम महसूस की परत से ढका है, जो ध्वनि सोख लेती है और बहुत कम लौटाती है, इसलिए वही टिक मंद सुनाई देती है या बिल्कुल नहीं। इस जोड़ी को एक ही तुलना की तरह पढ़िए, क्योंकि सतह के अतिरिक्त सब कुछ एक जैसा है: वही पट्ट, वही गोला, वही दूरी। खुरदरी सतह तीसरी स्थिति की तरह व्यवहार करेगी, वह ध्वनि को परावर्तित या अवशोषित करने के बजाय अनेक दिशाओं में बिखेर देगी, इसीलिए केवल परावर्तन का नियम यह बताने के लिए पर्याप्त नहीं कि कमरे में आपको क्या सुनाई देगा।"
+  },
+  "rx/c10_sound_10_10.webp": {
+   "en": "The detector is not making the sound, it is listening for a sound that nobody in the room can hear. A bat in the dark sends out bursts of ultrasonic waves far above 20 kHz, those bursts bounce off the moths circling the lamp, and the returning echoes tell the bat where the prey is: the same send, reflect and half-the-path rule that sonar uses under water. The hand-held detector gathers those echoes with a dish and turns them into clicks loud enough for a human ear, which is why the same instrument is used to survey bats, to measure a room, and to sense an obstacle behind a reversing car. Read the picture as three distances in a row: bat to moth, bat to detector, detector to ear.",
+   "hi": "संसूचक ध्वनि पैदा नहीं कर रहा, वह ऐसी ध्वनि सुन रहा है जिसे कमरे में कोई सुन नहीं सकता। अंधेरे में चमगादड़ 20 kHz से बहुत ऊपर की पराश्रव्य तरंगों के स्फुलिंग छोड़ता है, वे स्फुलिंग लैंप के चारों ओर मँडराते पतंगों से टकराकर लौटते हैं, और लौटती प्रतिध्वनियाँ चमगादड़ को बताती हैं कि शिकार कहाँ है: वही भेजो, परावर्तित करो और आधा पथ लो का नियम जो सोनार जल के नीचे प्रयोग करता है। हाथ में पकड़ा संसूचक उन प्रतिध्वनियों को तश्तरी से समेटकर मनुष्य के कान के लिए उतनी प्रबल टिकों में बदल देता है, इसीलिए वही उपकरण चमगादड़ों की गणना में, कमरे को मापने में और पीछे हटती कार के पीछे की बाधा भाँपने में प्रयोग होता है। चित्र को एक पंक्ति में तीन दूरियों की तरह पढ़िए: चमगादड़ से पतंगे तक, चमगादड़ से संसूचक तक, संसूचक से कान तक।"
+  },
+  "rx/sound--2.webp": {
+   "en": "Amplitude is what this plate is really about. Two waves are drawn against the same distance axis, and the crests line up with each other because the two have the same wavelength, but one curve rises much higher above the average density line than the other. The taller curve carries the greater amplitude and therefore the greater energy, which is the difference between a shout and a whisper at the same pitch. Read the crest heights against the dashed average line before reading the spacing: height answers how loud, spacing answers how high the note. The same amplitude idea explains why a wave spreads thinner as it travels, since the energy is shared over a wider and wider front.",
+   "hi": "इस पट्ट का विषय वस्तुतः आयाम है। एक ही दूरी अक्ष पर दो तरंगें खींची गई हैं, और दोनों के शिखर एक-दूसरे के साथ सीधे हैं क्योंकि दोनों का तरंगदैर्घ्य वही है, पर एक वक्र औसत घनत्व रेखा से दूसरे की तुलना में कहीं ऊँचा उठता है। ऊँचा वक्र अधिक आयाम और इसलिए अधिक ऊर्जा रखता है, और यही एक ही तारत्व पर चीख और फुसफुसाहट का अंतर है। अंतराल पढ़ने से पहले शिखरों की ऊँचाई को बिंदुयुक्त औसत रेखा के सापेक्ष पढ़िए: ऊँचाई बताती है कितना तेज़, अंतराल बताता है स्वर कितना ऊँचा। यही आयाम का विचार यह भी समझाता है कि तरंग चलते-चलते पतली क्यों पड़ती है, क्योंकि ऊर्जा बड़े से बड़े मोर्चे पर बँटती जाती है।"
+  },
+  "rx/sound--3.webp": {
+   "en": "The medium question is settled by what is present between the source and the listener. The same speaker and the same pattern of dense and sparse bands are drawn, but the space around the wave is what matters: where there are particles the wave can be carried, and where there are none it cannot. Read the bands first, then look at what fills the gaps, because the bands are only a description of how the particles are packed. Remove the particles and the pattern has nothing to travel in, which is exactly why a bell ringing inside an evacuated jar cannot be heard. The plate is the visual form of the sentence that sound is a mechanical wave and needs a material medium.",
+   "hi": "माध्यम का प्रश्न इसी से तय होता है कि स्रोत और श्रोता के बीच क्या मौजूद है। वही स्पीकर और घनी तथा विरल पट्टियों का वही प्रतिरूप खींचा गया है, पर तरंग के चारों ओर का स्थान ही मायने रखता है: जहाँ कण हैं वहाँ तरंग ढोई जा सकती है, और जहाँ नहीं हैं वहाँ नहीं। पहले पट्टियाँ पढ़िए, फिर देखिए कि अंतरालों में क्या भरा है, क्योंकि पट्टियाँ केवल यह बताती हैं कि कण कैसे ठसे हैं। कण हटा दीजिए और प्रतिरूप के पास चलने की कोई जगह नहीं बचती, और इसीलिए निर्वातित जार में बजती घंटी सुनाई नहीं देती। यह पट्ट उस वाक्य का दृश्य रूप है कि ध्वनि यांत्रिक तरंग है और उसे भौतिक माध्यम चाहिए।"
+  },
+  "rx/sound.webp": {
+   "en": "The picture sets a tuning fork beside the wave it sends out. On the left the fork stands with its two prongs and its stem, and in front of it the air is drawn as evenly spaced dots at rest. Once a prong moves inward it squeezes the nearest dots together into a dark dense band, and when it swings back those same dots spread out into a pale thin band, so the pattern running away from the fork is a regular alternation of compression and rarefaction. Read from the fork outward and the bands get neither closer nor farther apart, because the wave is travelling through a uniform medium. The single fact worth carrying away is that the dots do not travel with the wave: each dot only shifts a little about its own place while the dense band moves past it.",
+   "hi": "चित्र एक स्वरित्र को उसकी छोड़ी हुई तरंग के बगल में रखता है। बाईं ओर स्वरित्र अपनी दो भुजाओं और डंडी के साथ खड़ा है, और उसके सामने हवा को विराम अवस्था में बराबर दूरी के बिंदुओं के रूप में दिखाया गया है। भुजा भीतर आते ही वह निकटतम बिंदुओं को दबाकर एक गहरी घनी पट्टी बना देती है, और पीछे हटते ही वही बिंदु फैलकर हल्की पतली पट्टी बन जाते हैं, इसलिए स्वरित्र से दूर जाता प्रतिरूप संपीडन और विरलन का नियमित एकांतर है। स्वरित्र से बाहर की ओर पढ़िए और पट्टियाँ न पास आती हैं न दूर जाती हैं, क्योंकि तरंग एक समान माध्यम से चल रही है। साथ ले जाने योग्य एक बात यह है कि बिंदु तरंग के साथ यात्रा नहीं करते: हर बिंदु अपनी जगह के आसपास थोड़ा ही हिलता है जबकि घनी पट्टी उसे पार कर जाती है।"
+  },
+  "rx/sound--1.webp": {
+   "en": "This plate puts the same wave into two graphs so the two views can be compared directly. Along the top a loudspeaker drives the air and the pattern of dense and sparse regions runs away from it, drawn as displacement against distance: this is what the medium looks like at one instant, spread out through space. Along the bottom the same wave is drawn at a single fixed point, as displacement against time: this is what one particle does as the wave passes. Read the wavelength λ along the top and the time period along the bottom, and notice that both curves have the same shape because they describe the same wave. The speaker in both is the vibrating source, and the spacing of the pattern is what tells you the frequency once you know the speed.",
+   "hi": "यह पट्ट एक ही तरंग को दो आलेखों में रखती है जिससे दोनों दृष्टियों की सीधी तुलना हो सके। ऊपर लाउडस्पीकर हवा को चलाता है और घने तथा विरल क्षेत्रों का प्रतिरूप उससे दूर जाता है, जिसे दूरी के सापेक्ष विस्थापन के रूप में खींचा गया है: यही माध्यम एक क्षण में अंतरिक्ष में फैला हुआ जैसा दिखता है। नीचे वही तरंग किसी एक स्थिर बिंदु पर समय के सापेक्ष विस्थापन के रूप में खींची गई है: यही एक कण करता है जब तरंग गुज़रती है। ऊपर तरंगदैर्घ्य λ और नीचे आवर्तकाल पढ़िए, और ध्यान दीजिए कि दोनों वक्रों का आकार एक ही है क्योंकि वे एक ही तरंग बता रहे हैं। दोनों में लाउडस्पीकर कम्पनशील स्रोत है, और प्रतिरूप का अंतराल ही वह है जो चाल जानने पर आवृत्ति बताता है।"
+  },
+  "rx/c10_sound_10_4.webp": {
+   "en": "Four forms of the same brass wire are laid in a row, and the difference between them is what the medium does when a wave passes. The coil at the left can be squeezed and released, so a push travels along it as a moving band of close turns and open turns, exactly the compression and rarefaction pattern of a sound wave. The straight wire carries a much faster disturbance but shows nothing at rest, and the rigid rod barely moves at all, which is why a solid transmits sound fastest. Read the row left to right and the spring is the one that best shows a longitudinal wave: the metal does not travel, only the squeeze does.",
+   "hi": "एक ही पीतल के तार के चार रूप एक पंक्ति में रखे हैं, और उनमें जो अंतर है वही बताता है कि तरंग गुज़रते समय माध्यम क्या करता है। बाईं ओर की कुंडली को दबाया और छोड़ा जा सकता है, इसलिए धक्का उसमें पास-पास और खुले फेरों की चलती पट्टी के रूप में आगे बढ़ता है, ठीक ध्वनि तरंग के संपीडन और विरलन के प्रतिरूप की तरह। सीधा तार बहुत तेज़ व्याघात ढोता है पर विराम अवस्था में कुछ नहीं दिखाता, और दृढ़ छड़ लगभग नहीं हिलती, इसीलिए ठोस ध्वनि सबसे तेज़ पहुँचाता है। पंक्ति को बाएँ से दाएँ पढ़िए और स्प्रिंग ही सबसे अच्छी तरह अनुदैर्घ्य तरंग दिखाती है: धातु यात्रा नहीं करती, केवल दबाव करता है।"
   }
  },
  "labels": {
@@ -6405,104 +6486,6 @@
     "w": 268,
     "x": 1126,
     "y": 14
-   }
-  ],
-  "rx/echo_sonar.webp": [
-   {
-    "anchor_x": 310,
-    "anchor_y": 645,
-    "en": "Ocean Seabed (d = v·t/2)",
-    "h": 66,
-    "hi": "समुद्री तल गहराई",
-    "info_en": "Ocean Seabed (d = v·t/2): labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "समुद्री तल गहराई: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 14,
-    "y": 14
-   },
-   {
-    "anchor_x": 359,
-    "anchor_y": 261,
-    "en": "SONAR Transmitter & Detector",
-    "h": 66,
-    "hi": "सोनार प्रेषित्र व संसूचक",
-    "info_en": "SONAR Transmitter & Detector: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "सोनार प्रेषित्र व संसूचक: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 292,
-    "y": 14
-   },
-   {
-    "anchor_x": 359,
-    "anchor_y": 353,
-    "en": "Transmitted Sound Pulse",
-    "h": 66,
-    "hi": "प्रेषित ध्वनि तरंग",
-    "info_en": "Transmitted Sound Pulse: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "प्रेषित ध्वनि तरंग: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 570,
-    "y": 14
-   },
-   {
-    "anchor_x": 472,
-    "anchor_y": 484,
-    "en": "Reflected Seabed Echo",
-    "h": 66,
-    "hi": "समुद्र तल से परावर्तित प्रतिध्वनि",
-    "info_en": "Reflected Seabed Echo: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "समुद्र तल से परावर्तित प्रतिध्वनि: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 848,
-    "y": 14
-   },
-   {
-    "anchor_x": 845,
-    "anchor_y": 399,
-    "en": "Acoustic Sound Source",
-    "h": 66,
-    "hi": "ध्वनि स्रोत (स्पीकर)",
-    "info_en": "Acoustic Sound Source: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "ध्वनि स्रोत (स्पीकर): “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 1126,
-    "y": 14
-   },
-   {
-    "anchor_x": 1014,
-    "anchor_y": 207,
-    "en": "Parabolic Echo Receiver",
-    "h": 66,
-    "hi": "परवलयिक प्रतिध्वनि ग्राही",
-    "info_en": "Parabolic Echo Receiver: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "परवलयिक प्रतिध्वनि ग्राही: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 453,
-    "x": 14,
-    "y": 90
-   },
-   {
-    "anchor_x": 1098,
-    "anchor_y": 392,
-    "en": "Reflected Echo (≥ 0.1 s)",
-    "h": 66,
-    "hi": "परावर्तित प्रतिध्वनि (≥ 0.1 s)",
-    "info_en": "Reflected Echo (≥ 0.1 s): labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "परावर्तित प्रतिध्वनि (≥ 0.1 s): “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 453,
-    "x": 477,
-    "y": 90
-   },
-   {
-    "anchor_x": 1253,
-    "anchor_y": 338,
-    "en": "Rigid Reflecting Wall (d ≥ 17.2 m)",
-    "h": 66,
-    "hi": "कठोर परावर्तक सतह",
-    "info_en": "Rigid Reflecting Wall (d ≥ 17.2 m): labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "कठोर परावर्तक सतह: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 453,
-    "x": 940,
-    "y": 90
    }
   ],
   "rx/ecosystem_biotic_abiotic.webp": [
@@ -21061,6 +21044,626 @@
     "hi": "काँच की छड़",
     "info_en": "Stirring Rod: labelled part of the illustration “Mass Before and After”. Illustrative, not to scale.",
     "info_hi": "काँच की छड़: “पहले और बाद का द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_1.webp": [
+   {
+    "anchor_x": 690,
+    "anchor_y": 215,
+    "en": "Prongs (Tines)",
+    "hi": "भुजाएँ (दंत)",
+    "info_en": "Prongs (Tines): labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "भुजाएँ (दंत): “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 300,
+    "en": "Stem",
+    "hi": "डंडी",
+    "info_en": "Stem: labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "डंडी: “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 520,
+    "en": "Soft Rubber Pad",
+    "hi": "मुलायम रबर गद्दा",
+    "info_en": "Soft Rubber Pad: labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "मुलायम रबर गद्दा: “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 430,
+    "en": "Stem Grip",
+    "hi": "डंडी से पकड़ा",
+    "info_en": "Held by the Stem: labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "डंडी से पकड़ा: “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 880,
+    "anchor_y": 560,
+    "en": "Bench Surface",
+    "hi": "बेंच की सतह",
+    "info_en": "Bench Surface: labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "बेंच की सतह: “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_2.webp": [
+   {
+    "anchor_x": 640,
+    "anchor_y": 300,
+    "en": "Sealed Jar",
+    "hi": "बंद काँच का जार",
+    "info_en": "Sealed Glass Jar: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "बंद काँच का जार: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 380,
+    "en": "Electric Bell",
+    "hi": "विद्युत घंटी",
+    "info_en": "Electric Bell: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "विद्युत घंटी: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 640,
+    "anchor_y": 560,
+    "en": "Rubber Gasket",
+    "hi": "रबर गैसकेट",
+    "info_en": "Rubber Gasket: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "रबर गैसकेट: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 880,
+    "anchor_y": 520,
+    "en": "Vacuum Hose",
+    "hi": "निर्वात नली",
+    "info_en": "Vacuum Hose: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "निर्वात नली: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1100,
+    "anchor_y": 500,
+    "en": "Rotary Pump",
+    "hi": "घूर्णी पंप",
+    "info_en": "Rotary Pump: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "घूर्णी पंप: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_3.webp": [
+   {
+    "anchor_x": 175,
+    "anchor_y": 300,
+    "en": "Speaker",
+    "hi": "लाउडस्पीकर",
+    "info_en": "Loudspeaker: labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "लाउडस्पीकर: “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 430,
+    "anchor_y": 380,
+    "en": "Compressed Band",
+    "hi": "संपीडन (घना)",
+    "info_en": "Compression (Dense): labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "संपीडन (घना): “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 610,
+    "anchor_y": 380,
+    "en": "Stretched Band",
+    "hi": "विरलन (विरल)",
+    "info_en": "Rarefaction (Sparse): labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "विरलन (विरल): “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 920,
+    "anchor_y": 380,
+    "en": "Bands in Line",
+    "hi": "एकांतर पट्टियाँ",
+    "info_en": "Alternating Bands: labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "एकांतर पट्टियाँ: “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1130,
+    "anchor_y": 470,
+    "en": "Glass Tube",
+    "hi": "काँच की नली",
+    "info_en": "Glass Tube: labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "काँच की नली: “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_5.webp": [
+   {
+    "anchor_x": 230,
+    "anchor_y": 400,
+    "en": "First Bead",
+    "hi": "पहला मोती",
+    "info_en": "First Bead: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "पहला मोती: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 430,
+    "en": "Second Bead",
+    "hi": "दूसरा मोती",
+    "info_en": "Second Bead: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "दूसरा मोती: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 890,
+    "anchor_y": 440,
+    "en": "Third Bead",
+    "hi": "तीसरा मोती",
+    "info_en": "Third Bead: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "तीसरा मोती: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1195,
+    "anchor_y": 455,
+    "en": "Fourth Bead",
+    "hi": "चौथा मोती",
+    "info_en": "Fourth Bead: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "चौथा मोती: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 300,
+    "en": "Taut Steel Wire",
+    "hi": "तनी इस्पात तार",
+    "info_en": "Taut Steel Wire: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "तनी इस्पात तार: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_6.webp": [
+   {
+    "anchor_x": 386,
+    "anchor_y": 300,
+    "en": "Lowest Ball",
+    "hi": "एक ऊँचाई पर गोला",
+    "info_en": "Ball at One Height: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "एक ऊँचाई पर गोला: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 220,
+    "en": "Higher Ball",
+    "hi": "दोगुनी ऊँचाई पर गोला",
+    "info_en": "Ball Twice as High: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "दोगुनी ऊँचाई पर गोला: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 975,
+    "anchor_y": 115,
+    "en": "Ball Highest",
+    "hi": "सबसे ऊँचा गोला",
+    "info_en": "Ball Highest: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "सबसे ऊँचा गोला: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 390,
+    "anchor_y": 380,
+    "en": "Funnel Mouth",
+    "hi": "कीप का मुँह",
+    "info_en": "Funnel Mouth: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "कीप का मुँह: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1040,
+    "anchor_y": 620,
+    "en": "Beaker",
+    "hi": "इकट्ठा करता बीकर",
+    "info_en": "Collecting Beaker: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "इकट्ठा करता बीकर: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_7.webp": [
+   {
+    "anchor_x": 240,
+    "anchor_y": 420,
+    "en": "Smallest Ball",
+    "hi": "सबसे छोटा गोला",
+    "info_en": "Smallest Ball: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "सबसे छोटा गोला: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 480,
+    "anchor_y": 430,
+    "en": "Small Ball",
+    "hi": "छोटा गोला",
+    "info_en": "Small Ball: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "छोटा गोला: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 720,
+    "anchor_y": 430,
+    "en": "Medium Ball",
+    "hi": "मध्यम गोला",
+    "info_en": "Medium Ball: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "मध्यम गोला: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 960,
+    "anchor_y": 430,
+    "en": "Largest Ball",
+    "hi": "सबसे बड़ा गोला",
+    "info_en": "Largest Ball: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "सबसे बड़ा गोला: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1170,
+    "anchor_y": 350,
+    "en": "Reference Fork",
+    "hi": "संदर्भ स्वरित्र",
+    "info_en": "Reference Fork: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "संदर्भ स्वरित्र: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_8.webp": [
+   {
+    "anchor_x": 200,
+    "anchor_y": 390,
+    "en": "Acoustic Horn",
+    "hi": "ध्वनिक हॉर्न",
+    "info_en": "Acoustic Horn: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "ध्वनिक हॉर्न: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 1240,
+    "anchor_y": 380,
+    "en": "Granite Slab",
+    "hi": "कठोर ग्रेनाइट पट्ट",
+    "info_en": "Rigid Granite Slab: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "कठोर ग्रेनाइट पट्ट: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 600,
+    "en": "Measured Rope",
+    "hi": "मापी गई रस्सी",
+    "info_en": "Measured Rope: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "मापी गई रस्सी: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 520,
+    "anchor_y": 620,
+    "en": "First Click",
+    "hi": "पहली टिक",
+    "info_en": "First Click: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "पहली टिक: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 900,
+    "anchor_y": 620,
+    "en": "Third Click",
+    "hi": "तीसरी टिक",
+    "info_en": "Third Click: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "तीसरी टिक: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_9.webp": [
+   {
+    "anchor_x": 240,
+    "anchor_y": 300,
+    "en": "Bare Plate",
+    "hi": "नंगी इस्पात पट्ट",
+    "info_en": "Bare Steel Plate: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "नंगी इस्पात पट्ट: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 1130,
+    "anchor_y": 330,
+    "en": "Felt Plate",
+    "hi": "महसूस से ढकी पट्ट",
+    "info_en": "Felt-Covered Plate: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "महसूस से ढकी पट्ट: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 600,
+    "en": "Brass Ball",
+    "hi": "पीतल का गोला",
+    "info_en": "Brass Ball: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "पीतल का गोला: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 620,
+    "en": "Soft Felt Layer",
+    "hi": "मुलायम महसूस की परत",
+    "info_en": "Soft Felt Layer: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "मुलायम महसूस की परत: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 980,
+    "anchor_y": 600,
+    "en": "Other Ball",
+    "hi": "वही गोला, दूसरी ओर",
+    "info_en": "Same Ball, Other Side: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "वही गोला, दूसरी ओर: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_10.webp": [
+   {
+    "anchor_x": 430,
+    "anchor_y": 380,
+    "en": "Bat Detector",
+    "hi": "चमगादड़ संसूचक",
+    "info_en": "Bat Detector: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "चमगादड़ संसूचक: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 520,
+    "anchor_y": 300,
+    "en": "Parabolic Dish",
+    "hi": "परवलयिक तश्तरी",
+    "info_en": "Parabolic Dish: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "परवलयिक तश्तरी: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 380,
+    "anchor_y": 470,
+    "en": "Tuning Dial",
+    "hi": "ट्यूनिंग डायल",
+    "info_en": "Tuning Dial: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "ट्यूनिंग डायल: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1010,
+    "anchor_y": 240,
+    "en": "Moths at Lamp",
+    "hi": "अंधेरे में पतंगे",
+    "info_en": "Moths in the Dark: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "अंधेरे में पतंगे: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 760,
+    "anchor_y": 560,
+    "en": "Folded Cloth",
+    "hi": "मुड़ा कपड़ा",
+    "info_en": "Folded Cloth: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "मुड़ा कपड़ा: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_4.webp": [
+   {
+    "anchor_x": 300,
+    "anchor_y": 420,
+    "en": "Coiled Spring",
+    "hi": "कुंडलित स्प्रिंग",
+    "info_en": "Coiled Spring: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "कुंडलित स्प्रिंग: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 430,
+    "en": "Straight Wire",
+    "hi": "सीधा तार",
+    "info_en": "Straight Wire: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "सीधा तार: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 900,
+    "anchor_y": 430,
+    "en": "Rigid Rod",
+    "hi": "दृढ़ छड़",
+    "info_en": "Rigid Rod: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "दृढ़ छड़: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1170,
+    "anchor_y": 390,
+    "en": "Closed Ring",
+    "hi": "बंद वलय",
+    "info_en": "Closed Ring: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "बंद वलय: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 240,
+    "en": "Bench Surface",
+    "hi": "बेंच की सतह",
+    "info_en": "Bench Surface: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "बेंच की सतह: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
     "w": 268,
     "h": 66,
     "x": 292,
