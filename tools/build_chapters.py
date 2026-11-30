@@ -57,6 +57,23 @@ def js(s) -> str:
     return json.dumps(str(s), ensure_ascii=False).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
+def short(text: str, limit: int = 22) -> str:
+    """Shorten on a word boundary.
+
+    A hard slice cut 172 of the 237 section titles mid-word ("Science begins with
+    ob", "Sound needs a medium t" as the KEY IDEA heading), so the figure caption
+    and the 3D card label are cut at the last whole word that fits.
+    """
+    t = " ".join(str(text).split())
+    if len(t) <= limit:
+        return t
+    cut = t[:limit + 1]
+    k = max(cut.rfind(" "), cut.rfind("-"), cut.rfind(":"))
+    if k > 0:
+        return cut[:k].rstrip(" -:,")
+    return t[:limit].rstrip(" -:,")
+
+
 def parse():
     chapters, cur = [], None
     for path in FILES:
@@ -205,7 +222,7 @@ def build_spread(ch, i, t):
 
     sp = dict(
         id=f"{ch['id']}_{t['sec'].replace('.', '_').replace(' ', '_')}",
-        section=t["sec"], title=t["en"], titleHi=t["hi"], short=t["en"][:22],
+        section=t["sec"], title=t["en"], titleHi=t["hi"], short=short(t["en"]),
         concept=t["concept"], conceptHi=t["hconcept"],
         formula=dict(label=fl, eq=fe, note=fn),
         predict=dict(q=q, options=opts, a=ans, why=why),
@@ -214,7 +231,7 @@ def build_spread(ch, i, t):
         vocab=vocab, vocabHi=vocab_hi,
         points=points_en, pointsHi=points_hi,
         figNote=t.get("fig_en", ""), figNoteHi=t.get("fig_hi", ""),
-        fig=f"3D {t['kind']} · {t['en']} · " + " → ".join(t["labels"][:4]),
+        fig=f"3D {t['kind']} · {short(t['en'], 46)} · " + " → ".join(t["labels"][:4]),
         figHi=f"3D {t['kind']} चित्र · {t['hi']} · " + " / ".join(t["labels"][:3]),
         tryHint=hint, hintHi=hinthi,
         challenge=challenge_for(ch),
