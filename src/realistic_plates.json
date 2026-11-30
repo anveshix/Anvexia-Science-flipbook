@@ -489,41 +489,48 @@
   },
   "c9_atom": {
    "8.1": [
-    "rx/atom.webp"
-   ],
-   "8.10": [
-    "rx/chemical_bonding_lewis.webp"
-   ],
-   "8.11": [
-    "rx/element_symbols_iupac.webp"
-   ],
-   "8.12": [
-    "rx/symbols_valency_formulae.webp"
+    "rx/c9_atom_8_1.webp"
    ],
    "8.2": [
+    "rx/c9_atom_8_2.webp",
     "rx/cathode_canal_rays.webp"
    ],
-   "8.3": [
-    "rx/cathode_canal_rays.webp"
-   ],
-   "8.4": [
+   "8.2.1": [
+    "rx/c9_atom_8_3.webp",
     "rx/thomson_plum_pudding.webp"
    ],
-   "8.5": [
+   "8.2.2": [
+    "rx/c9_atom_8_4.webp",
     "rx/rutherford_vs_bohr.webp"
    ],
-   "8.6": [
-    "rx/rutherford_vs_bohr.webp",
+   "8.2.3": [
+    "rx/c9_atom_8_5.webp",
     "rx/hydrogen_line_spectrum.webp"
    ],
-   "8.7": [
+   "8.3": [
+    "rx/c9_atom_8_8.webp",
+    "rx/c9_atom_8_6.webp"
+   ],
+   "8.4": [
+    "rx/element_symbols_iupac.webp",
+    "rx/c9_atom_8_10.webp"
+   ],
+   "8.5": [
     "rx/atom.webp"
    ],
-   "8.8": [
+   "8.6": [
     "rx/atomic_and_mass_number.webp"
    ],
+   "8.7": [
+    "rx/c9_atom_8_7.webp"
+   ],
+   "8.8": [
+    "rx/symbols_valency_formulae.webp",
+    "rx/chemical_bonding_lewis.webp"
+   ],
    "8.9": [
-    "rx/isotopes_and_isobars.webp"
+    "rx/isotopes_and_isobars.webp",
+    "rx/c9_atom_8_9.webp"
    ]
   },
   "c9_atomic_foundations": {
@@ -1173,7 +1180,15 @@
   "rx/c9_work_energy_7_6.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25)",
   "rx/c9_work_energy_7_7.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25)",
   "rx/c9_work_energy_7_8.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25)",
-  "rx/c9_work_energy_7_9.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25)"
+  "rx/c9_work_energy_7_9.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25)",
+  "rx/c9_atom_8_1.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_atom_8_2.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_atom_8_3.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_atom_8_4.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_atom_8_5.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_atom_8_6.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_atom_8_7.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_atom_8_8.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)"
  },
  "figureStudy": {
   "rx/c9_work_energy_7_1.webp": {
@@ -1211,6 +1226,86 @@
   "rx/c9_work_energy_7_9.webp": {
    "en": "Three simple machines in one courtyard, and one idea behind all three: a machine does not reduce the work, it only lets you apply a smaller force over a longer distance. The fixed pulley changes the direction of the pull — you pull down and the bucket rises — but the rope you pull equals the rope the bucket rises, so the force is the same and the mechanical advantage is 1. The inclined plane lets the crate go up a gentle slope: a smaller force acts over a longer path, and the work done against gravity is still mgh. The crowbar is a lever: a long effort arm and a short load arm near the fulcrum turn a small push into a large lift, and the work you put in still equals the work you get out.",
    "hi": "एक आँगन में तीन सरल यंत्र, और तीनों के पीछे एक ही विचार: यंत्र कार्य कम नहीं करता, वह केवल छोटा बल लंबी दूरी तक लगाने देता है। स्थिर घिरनी खींचने की दिशा बदलती है — आप नीचे खींचते हैं और बाल्टी ऊपर उठती है — पर जितनी रस्सी खींची जाती है उतनी ही बाल्टी चढ़ती है, इसलिए बल वही रहता है और यांत्रिक लाभ 1 है। नत तल पर बक्सा हल्की ढाल से ऊपर जाता है: छोटा बल लंबे मार्ग पर लगता है, और गुरुत्व के विरुद्ध किया गया कार्य फिर भी mgh ही है। सब्बल उत्तोलक है: आधार के पास छोटी भुजा और दूर लंबी भुजा छोटे धक्के को बड़ा उठाव बना देती है, और आप जितना कार्य देते हैं उतना ही पाते हैं।"
+  },
+  "rx/c9_atom_8_1.webp": {
+   "en": "The table tells the story of a definition. Start with the whole lump of clay: it is dravya, matter, and it can be split. Keep splitting and the pieces grow smaller, but each piece is still matter and still divisible. Kanada's claim is that this cannot go on for ever: at some point you reach a grain that cannot be divided further, and that grain is the parmanu. Everything you can touch is then built by combining these parmanus into dyads, triads and larger groups. Note what the picture cannot show: it does not say in what proportions parmanus join to make different substances, and that gap is why this stayed a philosophical idea until Dalton tied atoms to measured masses in 1808.",
+   "hi": "यह दृश्य एक परिभाषा की कहानी है। पहले पूरा मिट्टी का पिंड लीजिए: वह द्रव्य है और उसे बाँटा जा सकता है। बाँटते जाइए तो टुकड़े छोटे होते जाते हैं, पर हर टुकड़ा अब भी द्रव्य है और अब भी विभाज्य है। कणाद का कथन है कि यह अनंत तक नहीं चल सकता: किसी बिंदु पर ऐसा दाना मिलता है जो और विभाजित नहीं होता, और वही परमाणु है। फिर जो कुछ भी छुआ जा सकता है, वह इन्हीं परमाणुओं को द्व्यणुक, त्र्यणुक और बड़े समूहों में जोड़कर बना है। ध्यान दें कि चित्र यह नहीं दिखा सकता कि भिन्न पदार्थ बनाने के लिए परमाणु किस अनुपात में जुड़ते हैं; यही अंतराल उसे 1808 तक दार्शनिक विचार ही रखता है, जब डाल्टन ने परमाणुओं को मापे गए द्रव्यमान से जोड़ा।"
+  },
+  "rx/c9_atom_8_2.webp": {
+   "en": "Read the tube as an argument in three steps. A high voltage across two electrodes in gas at very low pressure produces a beam from the cathode, the negative electrode, towards the anode. The beam is invisible in ordinary light, so everything the photograph shows — the coil, the pump, the glow — exists only to make that beam possible and to keep the gas thin enough for the particles to travel. Studied in electric and magnetic fields the beam bends like a stream of negative charge, and its particles are far lighter than an atom. Change the cathode metal or the gas and the beam behaves the same way. That is the real conclusion: the same negative particles come out of every material, so electrons are not a property of one substance but a part of every atom. The measured charge, -1.602 x 10-19 C, is what we later call -1.",
+   "hi": "इस नली को तीन चरणों के तर्क की तरह पढ़िए। अत्यंत कम दाब पर गैस में दो इलेक्ट्रोडों के बीच उच्च वोल्टता लगाने पर ऋणात्मक इलेक्ट्रोड, अर्थात् कैथोड, से एनोड की ओर एक पुंज निकलता है। साधारण प्रकाश में वह पुंज अदृश्य है, इसलिए तस्वीर में दिख रही हर वस्तु — कुंडली, पंप, दीप्ति — केवल उस पुंज को संभव बनाने और गैस को इतना विरल रखने के लिए है कि कण चल सकें। विद्युत व चुंबकीय क्षेत्र में जाँचने पर पुंज ऋण आवेश की धारा की तरह मुड़ता है, और उसके कण परमाणु से बहुत हल्के हैं। कैथोड की धातु या गैस बदलिए, पुंज वैसा ही व्यवहार करता है। यही असली निष्कर्ष है: हर पदार्थ से वही ऋण कण निकलते हैं, इसलिए इलेक्ट्रॉन किसी एक पदार्थ का गुण नहीं, हर परमाणु का अंग है। मापा गया आवेश -1.602 x 10-19 C ही वह -1 है जिसे हम बाद में लिखते हैं।"
+  },
+  "rx/c9_atom_8_3.webp": {
+   "en": "Two objects, one idea. In the watermelon the seeds are scattered through soft red pulp; in the amber spheres the beads are scattered through solid amber. Thomson needed exactly this: an atom that is neutral overall, with negative electrons living inside a spread-out positive charge, so that every electron's charge has positive charge around it to balance. The picture also shows the weakness. If the positive charge really were spread evenly like pulp, a heavy, fast alpha particle fired at it would sail through with almost no deflection, because no single point in the atom would be dense enough to turn it. The gold foil experiment later found large deflections, and that is what replaced this model. Use the model for what it is: a first honest attempt at charge balance, not a picture of a real atom.",
+   "hi": "दो वस्तुएँ, एक विचार। तरबूज में बीज मुलायम लाल गूदे में बिखरे हैं; अंबर के गोलों में मोती ठोस अंबर में बिखरे हैं। थॉमसन को ठीक यही चाहिए था: ऐसा परमाणु जो कुल मिलाकर उदासीन हो, जिसमें ऋण इलेक्ट्रॉन फैले हुए धन आवेश के भीतर रहें, ताकि हर इलेक्ट्रॉन के आवेश के चारों ओर संतुलन के लिए धन आवेश हो। चित्र इसकी कमजोरी भी दिखाता है। यदि धन आवेश सचमुच गूदे की तरह समान रूप से फैला होता, तो उस पर छोड़ा गया भारी, तेज अल्फा कण लगभग बिना विक्षेपण के निकल जाता, क्योंकि परमाणु में कोई भी बिंदु उसे मोड़ने के लिए इतना सघन नहीं होता। स्वर्ण पत्र प्रयोग ने बड़े विक्षेपण पाए, और उसी ने इस प्रतिरूप को बदला। इस प्रतिरूप को उसी तरह लीजिए जैसा वह है: आवेश संतुलन का पहला ईमानदार प्रयास, असली परमाणु का चित्र नहीं।"
+  },
+  "rx/c9_atom_8_4.webp": {
+   "en": "The apparatus matters less than the pattern of arrivals. A lead shield lets only a narrow beam through, a very thin gold foil stands in its way, and a curved screen records each alpha particle as a tiny flash. If the positive charge were spread evenly, as Thomson said, every particle would meet the same weak sideways push and every flash would cluster almost straight behind the foil. What the screen actually shows is a mix: most flashes straight behind, a few far to the sides. A result that is mostly straight through says the atom is mostly empty; the rare big deflection says something small, heavy and positively charged is hidden inside it. Put the two together and you have Rutherford's nuclear model: a nucleus about one lakh times smaller than the atom, carrying all the positive charge and nearly all the mass, with electrons far outside.",
+   "hi": "उपकरण से अधिक महत्वपूर्ण है कणों के पहुँचने का पैटर्न। सीसा आवरण केवल एक सँकरा पुंज बाहर जाने देता है, उसके मार्ग में अत्यंत पतली स्वर्ण पत्र होती है, और मुड़ी हुई स्क्रीन हर अल्फा कण को एक छोटी चमक के रूप में दर्ज करती है। यदि धन आवेश थॉमसन के अनुसार समान रूप से फैला होता, तो हर कण पर वही कमजोर पार्श्व धक्का लगता और सारी चमकें लगभग सीधे पत्र के पीछे जमा होतीं। स्क्रीन पर वास्तव में मिश्रण दिखता है: अधिकतर चमकें सीधे पीछे, कुछ दूर किनारों पर। 'अधिकतर सीधे निकल जाना' कहता है कि परमाणु अधिकतर खाली है; कभी-कभी होने वाला बड़ा विक्षेपण कहता है कि भीतर कुछ छोटा, भारी और धन आवेशित छिपा है। दोनों मिलाकर रदरफोर्ड का नाभिकीय प्रतिरूप बनता है: परमाणु से लगभग एक लाख गुना छोटा नाभिक, जिसमें सारा धन आवेश और लगभग सारा द्रव्यमान है, और इलेक्ट्रॉन उससे बहुत बाहर।"
+  },
+  "rx/c9_atom_8_5.webp": {
+   "en": "Compare the two lengths in the picture. The glowing centre is tiny and the rings stand far away from it, and that gap is the point Rutherford's model could not explain: an electron circling in a ring is always changing direction, so it is accelerating, so it should radiate energy away, spiral inward and fall into the nucleus. Bohr's fix is not to deny the motion but to restrict it. Only certain rings are allowed; on an allowed ring the electron keeps a fixed energy and does not radiate. That is why the rings are drawn separated, with nothing between them: there is no permitted orbit in the gap. The ring nearest the centre is K, with n = 1 and the least energy, and each ring outward, L, M, N, holds more energy. An electron changes rings only by taking in or giving out energy exactly equal to the difference between the two rings.",
+   "hi": "चित्र में दो दूरियों की तुलना कीजिए। चमकता केंद्र बहुत छोटा है और वलय उससे बहुत दूर हैं, और यही अंतराल वह बिंदु है जिसे रदरफोर्ड का प्रतिरूप समझा नहीं। किसी वलय में घूमता इलेक्ट्रॉन सदा दिशा बदलता है, अर्थात् त्वरित होता है, इसलिए उसे ऊर्जा विकिरित करते हुए भीतर की ओर सिकुड़कर नाभिक में गिर जाना चाहिए। बोहर का उपाय गति से इनकार करना नहीं, उसे सीमित करना है। केवल कुछ निश्चित वलयों की अनुमति है; अनुमत वलय पर इलेक्ट्रॉन की ऊर्जा स्थिर रहती है और वह विकिरण नहीं देता। इसीलिए वलय अलग-अलग खींचे गए हैं, बीच में कुछ नहीं: उस अंतराल में कोई अनुमत कक्षा नहीं है। केंद्र के सबसे निकट वलय K है, जहाँ n = 1 और ऊर्जा सबसे कम, और बाहर की ओर L, M, N में ऊर्जा बढ़ती जाती है। इलेक्ट्रॉन वलय बदलता है केवल तब, जब वह दोनों वलयों के अंतर के बराबर ऊर्जा ले या दे।"
+  },
+  "rx/c9_atom_8_6.webp": {
+   "en": "Two halves of one question: where does the extra mass come from? A hydrogen atom has one proton and a helium atom has two, yet helium is about four times as heavy, so the nucleus must hold something with mass but no charge. Chadwick's neutron supplies it: it sits beside the protons, adds mass, and is invisible to every charge measurement. Look at the cut-away and count: the dense core holds both colours of bead, and the size of the core does not change with the charge, only with how many beads are packed in. That is why mass number counts protons plus neutrons while atomic number counts only the warm ones. In heavier atoms the grey beads far outnumber the warm ones, and they are not just passengers: they push the repelling protons apart and strengthen the nuclear force.",
+   "hi": "एक ही प्रश्न के दो आधे: अतिरिक्त द्रव्यमान आता कहाँ से है? हाइड्रोजन परमाणु में एक प्रोटॉन है और हीलियम में दो, फिर भी हीलियम लगभग चार गुना भारी है, इसलिए नाभिक में कुछ ऐसा होना चाहिए जिसमें द्रव्यमान है पर आवेश नहीं। चैडविक का न्यूट्रॉन यही देता है: वह प्रोटॉन के पास रहता है, द्रव्यमान जोड़ता है, और हर आवेश-माप के लिए अदृश्य रहता है। कटे हुए भाग को देखकर गिनिए: सघन केंद्र में दोनों रंग के मोती हैं, और केंद्र का आकार आवेश से नहीं, केवल इनसे बदलता है कि कितने मोती भरे गए हैं। इसीलिए द्रव्यमान संख्या प्रोटॉन और न्यूट्रॉन दोनों गिनती है, जबकि परमाणु क्रमांक केवल गर्म रंग वाले। भारी परमाणुओं में धूसर मोती कहीं अधिक होते हैं, और वे केवल सवारी नहीं हैं: वे एक-दूसरे को प्रतिकर्षित करते प्रोटॉनों को दूर रखते हैं और नाभिकीय बल को मजबूत करते हैं।"
+  },
+  "rx/c9_atom_8_7.webp": {
+   "en": "Three atoms, one rule. The smallest sphere holds a single electron in one shell; the middle sphere holds two electrons, both on the same shell; the largest holds eight electrons, two on the inner shell and six on the next. Read the pattern rather than the size. The first shell, called K, takes at most 2 electrons, and it is full as soon as it has them. The next shells take more, and the 2n^2 rule gives 2, 8 and 18 for K, L and M. But the rule that matters for chemistry is the outermost limit: no shell beyond the first holds more than 8 electrons in the atoms you meet at this stage. Sodium, with 11 electrons, is therefore written 2, 8, 1 and not 2, 9: the eighth electron closes the L shell and the eleventh has to open M.",
+   "hi": "तीन परमाणु, एक नियम। सबसे छोटे गोले में एक ही कोश में एक इलेक्ट्रॉन है; बीच के गोले में दो इलेक्ट्रॉन एक ही कोश पर हैं; सबसे बड़े में आठ इलेक्ट्रॉन हैं — भीतरी कोश पर दो और अगले पर छह। आकार नहीं, पैटर्न पढ़िए। पहला कोश, जिसे K कहते हैं, अधिकतम 2 इलेक्ट्रॉन लेता है और उन्हें पाते ही भर जाता है। अगले कोश अधिक लेते हैं, और 2n^2 नियम K, L, M के लिए 2, 8 और 18 देता है। पर रसायन के लिए जो नियम मायने रखता है वह सबसे बाहरी सीमा है: इस स्तर पर मिलने वाले परमाणुओं में पहले कोश के बाद कोई कोश 8 से अधिक इलेक्ट्रॉन नहीं लेता। इसलिए 11 इलेक्ट्रॉन वाले सोडियम को 2, 8, 1 लिखा जाता है, 2, 9 नहीं: आठवाँ इलेक्ट्रॉन L कोश बंद कर देता है और ग्यारहवें को M खोलना पड़ता है।"
+  },
+  "rx/c9_atom_8_8.webp": {
+   "en": "Everything in this picture is a counting exercise. Count the warm beads and you have the atomic number Z: that count alone decides which element this is, and in a neutral atom it also equals the number of electrons outside. Count the warm and grey beads together and you have the mass number A, because a neutron weighs almost exactly what a proton weighs and the electrons are far too light to matter. The label on the left of the symbol puts those two counts in their fixed places, A above and Z below, so 12 over 6 before C tells you six protons, six neutrons and six electrons in one glance. Change only the grey count and Z stays the same, so the element stays the same and only the mass changes, which is how isotopes arise.",
+   "hi": "इस चित्र में सब कुछ गिनती का अभ्यास है। गर्म रंग के मोती गिनिए और आपके पास परमाणु क्रमांक Z है: अकेला यही गिनाव तय करता है कि यह कौन-सा तत्व है, और उदासीन परमाणु में यही बाहर के इलेक्ट्रॉनों की संख्या भी है। गर्म और धूसर मोती मिलाकर गिनिए और आपके पास द्रव्यमान संख्या A है, क्योंकि न्यूट्रॉन का भार लगभग प्रोटॉन के बराबर है और इलेक्ट्रॉन गणना में आने लायक हल्के नहीं, बहुत हल्के हैं। प्रतीक के बाईं ओर ऊपर A और नीचे Z लिखकर ये दोनों गिनाव अपनी निश्चित जगह पर बैठ जाते हैं, इसलिए C से पहले ऊपर 12 और नीचे 6 एक ही नजर में छह प्रोटॉन, छह न्यूट्रॉन और छह इलेक्ट्रॉन बता देते हैं। केवल धूसर गिनाव बदलिए तो Z वही रहता है, अर्थात् तत्व वही रहता है और केवल द्रव्यमान बदलता है — इसी से समस्थानिक बनते हैं।"
+  },
+  "rx/c9_atom_8_9.webp": {
+   "en": "Three spheres, one bead, two beads, three beads. Every one of them is hydrogen, because every one has exactly one proton in the centre; what changes is only the number of neutral beads packed beside it. One proton alone is protium, the ordinary hydrogen; one proton with one neutron is deuterium; one proton with two neutrons is tritium. Because the proton count is fixed, all three behave the same way chemically — all three burn to water. Because the mass changes, they differ physically: tritium is heavy enough to be radioactive. This is the definition of isotopes: atoms of the same element with different mass numbers. Twice the mass in the bowl and the water inside it shows why the masses of isotopes are compared to one twelfth of a carbon-12 atom.",
+   "hi": "तीन गोले, एक मोती, दो मोती, तीन मोती। इनमें से हर एक हाइड्रोजन है, क्योंकि हर एक के केंद्र में ठीक एक प्रोटॉन है; बदलता केवल उसके पास भरे उदासीन मोतियों की संख्या है। अकेला एक प्रोटॉन प्रोटियम है, साधारण हाइड्रोजन; एक प्रोटॉन के साथ एक न्यूट्रॉन ड्यूटीरियम है; एक प्रोटॉन के साथ दो न्यूट्रॉन ट्रिटियम। चूँकि प्रोटॉन की संख्या स्थिर है, तीनों रासायनिक रूप से एक जैसे व्यवहार करते हैं — तीनों जलकर पानी ही देते हैं। चूँकि द्रव्यमान बदलता है, वे भौतिक रूप से भिन्न हैं: ट्रिटियम इतना भारी है कि वह रेडियोऐक्टिव है। यही समस्थानिकों की परिभाषा है: एक ही तत्व के परमाणु, जिनकी द्रव्यमान संख्याएँ भिन्न हैं। कटोरे में दुगना द्रव्यमान, और भीतर का पानी दोनों यह भी दिखाते हैं कि समस्थानिकों के द्रव्यमान कार्बन-12 परमाणु के बारहवें भाग से तुलना करके व्यक्त किए जाते हैं।"
+  },
+  "rx/c9_atom_8_10.webp": {
+   "en": "Nothing on this table looks like chemistry until you name it. The bulb is glass and a tungsten filament; the coiled wire is copper; the pencil is graphite, carbon; the bowl holds common salt, sodium chloride. Each has a symbol that is not the English word: tungsten is W from wolfram, sodium is Na from natrium, and that is exactly the point of symbols — one tag that every country writes the same way. Read the names as a reminder that an element is a pure substance of one kind of atom, while everything shown here except the graphite and the copper is a compound of two or more elements. The salt in the bowl is one part sodium to one part chlorine, and its formula, NaCl, is written with the same two letters whether you read it in Hindi, English or Japanese.",
+   "hi": "जब तक आप इनका नाम नहीं लेते, इस मेज पर कुछ भी रसायन जैसा नहीं दिखता। बल्ब काँच और टंग्स्टन का तंतु है; कुंडलीदार तार ताँबा है; पेंसिल ग्रेफाइट, अर्थात् कार्बन है; कटोरे में साधारण नमक, सोडियम क्लोराइड है। हर एक का प्रतीक अंग्रेजी शब्द नहीं है: टंग्स्टन W है, वोल्फ्राम से; सोडियम Na है, नैट्रियम से; और यही प्रतीकों का उद्देश्य है — एक ऐसा चिह्न जिसे हर देश एक ही तरह लिखता है। नामों को इस याद की तरह पढ़िए कि तत्व एक ही प्रकार के परमाणुओं का शुद्ध पदार्थ है, जबकि यहाँ ग्रेफाइट और ताँबे के अतिरिक्त हर वस्तु दो या अधिक तत्वों का यौगिक है। कटोरे का नमक एक भाग सोडियम और एक भाग क्लोरीन है, और उसका सूत्र NaCl हिंदी, अंग्रेजी या जापानी में पढ़ने पर भी वही दो अक्षर रहता है।"
+  },
+  "rx/atom.webp": {
+   "en": "This is the drawing that atomic number is really about. The centre holds the protons and neutrons packed together; the rings outside carry the electrons, and their count in a neutral atom equals the proton count. Atomic number Z is the number of protons alone, and it is the atom's identity card: change Z and you have a different element, keep Z and you have the same element however many neutrons you add. Notice the drawing shows only a handful of electrons on faultless rings, which no real atom looks like; the rings are a bookkeeping device for where the electrons are most likely to be. The empty space between the centre and the rings is not a defect of the picture either — nearly all of an atom's volume really is empty.",
+   "hi": "यह वही चित्र है जिसके बारे में परमाणु क्रमांक वास्तव में है। केंद्र में प्रोटॉन और न्यूट्रॉन भरे हैं; बाहर के वलय इलेक्ट्रॉन ले जाते हैं, और उदासीन परमाणु में उनकी संख्या प्रोटॉनों की संख्या के बराबर होती है। परमाणु क्रमांक Z केवल प्रोटॉनों की संख्या है, और वही परमाणु का पहचान-पत्र है: Z बदलिए तो तत्व बदल जाता है, Z वही रखिए तो कितने भी न्यूट्रॉन जोड़िए तत्व वही रहता है। ध्यान दीजिए कि चित्र बेनकाब वलयों पर गिने-चुने इलेक्ट्रॉन ही दिखाता है, जैसा कोई असली परमाणु नहीं दिखता; वलय केवल यह बताने का हिसाब हैं कि इलेक्ट्रॉन कहाँ मिलने की संभावना सबसे अधिक है। केंद्र और वलयों के बीच की खाली जगह भी चित्र की कमी नहीं है — परमाणु का लगभग सारा आयतन सचमुच खाली है।"
+  },
+  "rx/atomic_and_mass_number.webp": {
+   "en": "Three views of one atom, left to right, and each adds a number. The ring drawing shows carbon with six electrons; the row of coloured beads counts the same atom as six protons and six neutrons; the box writes it the way a chemist does. Read the box slowly: the number above the symbol is the mass number A, the number below is the atomic number Z, and the letter in the middle is the symbol. So the notation answers three questions at once — which element, how many protons, how heavy. The subtraction A minus Z is never written, because it is not needed: it gives the neutron count, which is six here. The same three numbers explain why an isotope is written with the same Z and a different A.",
+   "hi": "एक ही परमाणु के तीन दृश्य, बाएँ से दाएँ, और हर एक एक संख्या जोड़ता है। वलय वाला चित्र कार्बन को छह इलेक्ट्रॉनों के साथ दिखाता है; रंगीन मोतियों की पंक्ति उसी परमाणु को छह प्रोटॉन और छह न्यूट्रॉन के रूप में गिनती है; बक्सा उसे वैसे लिखता है जैसे रसायनज्ञ लिखता है। बक्से को धीरे पढ़िए: प्रतीक के ऊपर की संख्या द्रव्यमान संख्या A है, नीचे की परमाणु क्रमांक Z है, और बीच का अक्षर प्रतीक है। इसलिए यह संकेतन एक साथ तीन प्रश्नों का उत्तर देता है — कौन-सा तत्व, कितने प्रोटॉन, कितना भारी। A में से Z घटाना कभी नहीं लिखा जाता, क्योंकि उसकी जरूरत नहीं: इससे न्यूट्रॉनों की संख्या मिलती है, जो यहाँ छह है। यही तीन संख्याएँ बताती हैं कि समस्थानिक में Z वही और A भिन्न क्यों लिखा जाता है।"
+  },
+  "rx/symbols_valency_formulae.webp": {
+   "en": "Valency is a trade, and the crossing arrows show the trade being made. Aluminium gives up three electrons, so it carries 3+; oxygen needs two, so it carries 2-. To write a neutral compound you cross the numbers: aluminium takes oxygen's 2, oxygen takes aluminium's 3, and the formula Al2O3 is balanced — two times three plus is six, three times two minus is six, and the total is zero. The same crossing gives MgCl2: magnesium 2+, chlorine 1-, so one magnesium takes two chlorines. Note what valency is not. It is not the number of electrons in the atom, it is the number the atom needs to gain, lose or share to reach a full outer shell of eight — which is why hydrogen and chlorine are both counted as one, and why the noble gases count as zero.",
+   "hi": "संयोजकता एक सौदा है, और तिर्यक तीर वही सौदा दिखाते हैं। ऐलुमिनियम तीन इलेक्ट्रॉन देता है, इसलिए उस पर 3+ है; ऑक्सीजन को दो चाहिए, इसलिए उस पर 2- है। उदासीन यौगिक लिखने के लिए संख्याएँ तिर्यक रूप से रखिए: ऐलुमिनियम ऑक्सीजन का 2 लेता है, ऑक्सीजन ऐलुमिनियम का 3 लेती है, और सूत्र Al2O3 संतुलित है — दो गुना तीन धन छह, तीन गुना दो ऋण छह, और कुल शून्य। इसी तिर्यक नियम से MgCl2 मिलता है: मैग्नीशियम 2+, क्लोरीन 1-, इसलिए एक मैग्नीशियम दो क्लोरीन लेता है। ध्यान दें कि संयोजकता क्या नहीं है। यह परमाणु के इलेक्ट्रॉनों की संख्या नहीं है, बल्कि वह संख्या है जो परमाणु को आठ के पूर्ण बाहरी कोश तक पहुँचने के लिए पानी, खोनी या साझा करनी है — इसीलिए हाइड्रोजन और क्लोरीन दोनों की संयोजकता एक गिनी जाती है, और उत्कृष्ट गैसों की शून्य।"
+  },
+  "rx/isotopes_and_isobars.webp": {
+   "en": "The dashed line splits the picture into two different questions. On the left, three hydrogen atoms: one proton each, but no neutron, one neutron and two neutrons. Same element, same Z, different A — these are isotopes, and because the proton count is what decides chemistry, all three form water in the same way. On the right, argon and calcium: eighteen protons against twenty, so different elements, yet both have A = 40. Different Z, same A — these are isobars. Keep the pair of words apart by asking which number stays the same. Isotopes share Z; isobars share A. That single test sorts every example on the page, and it is also why the average atomic mass of chlorine, 35.5 u, is not a whole number: it is the weighted average of chlorine-35 and chlorine-37.",
+   "hi": "बिंदुदार रेखा चित्र को दो भिन्न प्रश्नों में बाँटती है। बाईं ओर हाइड्रोजन के तीन परमाणु: हर एक में एक प्रोटॉन, पर न्यूट्रॉन क्रमशः शून्य, एक और दो। तत्व वही, Z वही, A भिन्न — ये समस्थानिक हैं, और चूँकि रसायन प्रोटॉनों की संख्या से तय होता है, तीनों एक ही तरह पानी बनाते हैं। दाईं ओर आर्गन और कैल्शियम: अठारह प्रोटॉन बनाम बीस, अर्थात् भिन्न तत्व, फिर भी दोनों की A = 40 है। Z भिन्न, A समान — ये समभारिक हैं। इन दो शब्दों को अलग रखने के लिए पूछिए कि कौन-सी संख्या वही रहती है। समस्थानिकों में Z समान है; समभारिकों में A समान है। यही एक परीक्षण पृष्ठ के हर उदाहरण को छाँट देता है, और इसी कारण क्लोरीन का औसत परमाणु द्रव्यमान 35.5 u पूर्णांक नहीं है: वह क्लोरीन-35 और क्लोरीन-37 का भारित औसत है।"
+  },
+  "rx/element_symbols_iupac.webp": {
+   "en": "Four metals, four stories, one rule. The bead is iron, but its symbol is Fe, and no amount of staring at the English word will produce it; Fe comes from ferrum, the Latin name. Gold is Au from aurum, copper is Cu from cuprum, sodium is Na from natrium. So a symbol is an international tag, not an abbreviation of the word you happen to speak, and that is exactly why IUPAC keeps the list. The second rule is visible too: read every symbol by its letters — Al, not AL; Co, not CO. The capital letter marks a new element and the small letter finishes it, so 'CO' would read as two elements, carbon and oxygen, and stands for a compound instead.",
+   "hi": "चार धातुएँ, चार कहानियाँ, एक नियम। मोती लोहा है, पर उसका प्रतीक Fe है, और अंग्रेजी शब्द को कितना भी देखिए उससे यह नहीं निकलेगा; Fe लैटिन फेरम से आया है। सोना Au है, ऑरम से; ताँबा Cu है, कप्रम से; सोडियम Na है, नैट्रियम से। इसलिए प्रतीक एक अंतरराष्ट्रीय चिह्न है, आपकी भाषा के शब्द का संक्षेप नहीं, और इसीलिए IUPAC यह सूची रखती है। दूसरा नियम भी दिख रहा है: हर प्रतीक को अक्षरों से पढ़िए — Al, AL नहीं; Co, CO नहीं। बड़ा अक्षर नया तत्व बताता है और छोटा अक्षर उसे पूरा करता है, इसलिए 'CO' दो तत्व — कार्बन और ऑक्सीजन — पढ़ा जाएगा, और वह एक यौगिक का प्रतीक है।"
+  },
+  "rx/cathode_canal_rays.webp": {
+   "en": "This tube answers a question the first one only half asked. With a perforated cathode, the beam does not stop at the disc: a second kind of ray travels the other way, through the holes and towards the back of the tube. Deflect it with charged plates and it bends towards the negative plate, so these canal rays carry positive charge. Change the gas and their mass changes — hydrogen gives the lightest of them. That is the discovery: not only are there negative electrons in every atom, there are also positive particles whose mass depends on the gas, and the lightest is the proton. Together with Thomson's electrons it fixes the two things every atom must contain.",
+   "hi": "यह नली उस प्रश्न का उत्तर देती है जो पहली नली ने आधा ही पूछा था। छिद्रित कैथोड के साथ पुंज डिस्क पर रुकता नहीं: दूसरी तरह की किरणें उलटी दिशा में, छिद्रों से होकर, नली के पिछले भाग की ओर चलती हैं। आवेशित प्लेटों से उन्हें मोड़िए तो वे ऋण प्लेट की ओर मुड़ती हैं, इसलिए ये कैनाल किरणें धन आवेश लिए हैं। गैस बदलिए तो उनका द्रव्यमान बदलता है — हाइड्रोजन इनमें सबसे हल्की देती है। यही खोज है: हर परमाणु में केवल ऋण इलेक्ट्रॉन नहीं, धन कण भी हैं जिनका द्रव्यमान गैस पर निर्भर है, और सबसे हल्का प्रोटॉन है। थॉमसन के इलेक्ट्रॉनों के साथ यह उन दो चीजों को तय कर देता है जो हर परमाणु में होनी ही चाहिए।"
+  },
+  "rx/thomson_plum_pudding.webp": {
+   "en": "Compare this drawing with the photograph of the fruit beside it, because the model is an analogy and nothing more. The sphere stands for the whole atom and is drawn positive; the small dark dots stand for electrons and are drawn negative. The count is not arbitrary: as many negative dots as are needed to cancel the positive sphere, so the atom as a whole is neutral. The strength of the model is that it explains neutrality without inventing anything outside the atom. Its weakness is visible the moment you ask where the mass sits — spread through the whole sphere, as the picture implies, it cannot turn a fast alpha particle around. Rutherford's screen did exactly that, and the model fell.",
+   "hi": "इस चित्र की तुलना बगल के फल की तस्वीर से कीजिए, क्योंकि यह प्रतिरूप केवल एक उपमा है, और कुछ नहीं। गोला पूरे परमाणु को दर्शाता है और धन खींचा गया है; छोटे गहरे बिंदु इलेक्ट्रॉन हैं और ऋण खींचे गए हैं। गिनती मनमानी नहीं है: जितने ऋण बिंदु धन गोले को काटने के लिए चाहिए, उतने ही, ताकि परमाणु कुल मिलाकर उदासीन रहे। प्रतिरूप की ताकत यह है कि वह परमाणु के बाहर कुछ गढ़े बिना उदासीनता समझा देता है। उसकी कमजोरी उसी क्षण दिखती है जब आप पूछें कि द्रव्यमान कहाँ बैठा है — चित्र के अनुसार पूरे गोले में फैला हुआ द्रव्यमान तेज अल्फा कण को मोड़ ही नहीं सकता। रदरफोर्ड की स्क्रीन ने ठीक यही किया, और प्रतिरूप गिर गया।"
+  },
+  "rx/rutherford_vs_bohr.webp": {
+   "en": "Two models side by side, and the difference between them is one word: allowed. On the left, Rutherford's atom has electrons on any elliptical path they like, and that freedom is fatal. An electron on a curved path accelerates, an accelerating charge radiates, and a radiating electron loses energy and spirals in. The atom should collapse in a fraction of a second, which no atom does. On the right, Bohr keeps the nucleus and the electrons but permits only certain orbits, marked n = 1 to 4. On those orbits the electron does not radiate. Light appears only when it jumps between two of them, and the photon carries exactly the energy difference. Notice what Bohr did not explain: why those orbits are allowed.",
+   "hi": "दो प्रतिरूप साथ-साथ, और उनके बीच का अंतर एक ही शब्द है: अनुमत। बाईं ओर रदरफोर्ड के परमाणु में इलेक्ट्रॉन किसी भी दीर्घवृत्ताकार पथ पर चल सकते हैं, और यही स्वतंत्रता घातक है। मुड़े पथ पर चलता इलेक्ट्रॉन त्वरित होता है, त्वरित आवेश विकिरण देता है, और विकिरण देता इलेक्ट्रॉन ऊर्जा खोकर भीतर सिकुड़ता जाता है। परमाणु को सेकंड के एक अंश में ढह जाना चाहिए, जो कोई परमाणु नहीं करता। दाईं ओर बोहर नाभिक और इलेक्ट्रॉन रखते हैं, पर केवल कुछ निश्चित कक्षाओं की अनुमति देते हैं, जिन पर n = 1 से 4 लिखा है। उन कक्षाओं पर इलेक्ट्रॉन विकिरण नहीं देता। प्रकाश तभी दिखता है जब वह दो कक्षाओं के बीच कूदता है, और फोटॉन ठीक उतनी ही ऊर्जा का अंतर ले जाता है। ध्यान दें कि बोहर ने क्या नहीं समझाया: वे कक्षाएँ अनुमत क्यों हैं।"
+  },
+  "rx/hydrogen_line_spectrum.webp": {
+   "en": "If Bohr were right, hydrogen should glow in a few exact colours and nothing in between. The setup tests that. A discharge lamp excites hydrogen; a prism spreads whatever light comes out into its colours; and instead of a continuous rainbow the photograph shows separate bright lines on black. Each line is one jump. The electron falls from a higher allowed orbit to a lower one and gives out the energy difference as a photon of one exact wavelength, and the set of lines is the set of possible jumps. The lines group into series by which orbit the electron lands on — Lyman down to n = 1, Balmer down to n = 2. A spectrum that is discrete rather than continuous is the clearest proof that energy inside an atom comes in fixed amounts.",
+   "hi": "यदि बोहर सही थे तो हाइड्रोजन को कुछ ठीक-ठीक रंगों में चमकना चाहिए और बीच में कुछ नहीं। यही व्यवस्था उसकी जाँच करती है। विसर्जन लैम्प हाइड्रोजन को उत्तेजित करता है; प्रिज्म बाहर आने वाले प्रकाश को रंगों में फैला देता है; और लगातार इंद्रधनुष के बजाय तस्वीर में काली पृष्ठभूमि पर अलग-अलग चमकीली रेखाएँ दिखती हैं। हर रेखा एक उछाल है। इलेक्ट्रॉन ऊपर की अनुमत कक्षा से नीचे की ओर गिरता है और ऊर्जा का अंतर एक ठीक तरंगदैर्घ्य के फोटॉन के रूप में दे देता है, और रेखाओं का समूह संभव उछालों का समूह है। रेखाएँ श्रेणियों में बँटती हैं, इस आधार पर कि इलेक्ट्रॉन किस कक्षा पर उतरता है — लाइमन n = 1 तक, बामर n = 2 तक। लगातार नहीं, टुकड़ों में दिखता स्पेक्ट्रम इस बात का सबसे साफ प्रमाण है कि परमाणु के भीतर ऊर्जा निश्चित मात्राओं में आती है।"
+  },
+  "rx/chemical_bonding_lewis.webp": {
+   "en": "Valency becomes visible the moment you stop counting electrons and start counting what an atom still needs. Around each symbol the dots are electrons; a full set of eight is marked, and a lone pair sitting unused is marked too. An atom that is one dot short will share or take one electron, and that shortage is its valency. The covalent pair in the middle is the same idea carried out: two atoms each contributing one dot to a shared pair, so both now count eight. The metal side of the picture works the other way — the positive ions sit in a lattice and the electrons wander loose between them, which is why a metal conducts. Read the valency of any element here as the number of dots it must gain, lose or share to reach eight.",
+   "hi": "संयोजकता उसी क्षण दिखने लगती है जब आप इलेक्ट्रॉन गिनना छोड़कर यह गिनने लगें कि परमाणु को अभी कितने चाहिए। हर प्रतीक के चारों ओर बिंदु इलेक्ट्रॉन हैं; आठ का पूरा सेट अंकित है, और बिना प्रयोग पड़ा एकाकी युग्म भी अंकित है। जिस परमाणु में एक बिंदु की कमी है वह एक इलेक्ट्रॉन साझा करेगा या ले लेगा, और यही कमी उसकी संयोजकता है। बीच का सहसंयोजक युग्म वही विचार पूरा किए हुए है: दो परमाणु एक-एक बिंदु देकर साझा युग्म बनाते हैं, इसलिए दोनों अब आठ गिनते हैं। चित्र का धातु वाला भाग उलटी तरफ से चलता है — धन आयन जालक में बैठे हैं और इलेक्ट्रॉन उनके बीच खुले घूमते हैं, इसीलिए धातु विद्युत का चालन करती है। यहाँ किसी भी तत्व की संयोजकता को आठ तक पहुँचने के लिए लेने या देने या साझा करने वाले बिंदुओं की संख्या की तरह पढ़िए।"
   }
  },
  "labels": {
@@ -19830,6 +19925,506 @@
     "w": 300,
     "x": 700,
     "y": 700
+   }
+  ],
+  "rx/c9_atom_8_1.webp": [
+   {
+    "en": "Lump of clay",
+    "hi": "मिट्टी का पिंड",
+    "info_en": "The whole lump is dravya, matter, before any division has been made.",
+    "info_hi": "काटने से पहले पूरा पिंड द्रव्य है, अर्थात् पदार्थ।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 430,
+    "anchor_y": 420
+   },
+   {
+    "en": "Smaller pieces",
+    "hi": "छोटे टुकड़े",
+    "info_en": "Divide the lump and the pieces get smaller, but each piece is still matter.",
+    "info_hi": "पिंड को बाँटने पर टुकड़े छोटे होते जाते हैं, पर हर टुकड़ा अब भी द्रव्य है।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 640,
+    "anchor_y": 470
+   },
+   {
+    "en": "Parmanu grain",
+    "hi": "परमाणु दाना",
+    "info_en": "Kanada taught that division finally stops at parmanu, which can no longer be divided.",
+    "info_hi": "कणाद ने कहा कि विभाजन अंततः परमाणु पर रुकता है, जिसे और नहीं बाँटा जा सकता।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 900,
+    "anchor_y": 600
+   },
+   {
+    "en": "Potter's hands",
+    "hi": "कुम्हार के हाथ",
+    "info_en": "The same clay becomes a pot on the wheel: matter rearranged, never created.",
+    "info_hi": "वही मिट्टी चाक पर घड़ा बनती है: द्रव्य का रूप बदलता है, नया द्रव्य नहीं बनता।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 300,
+    "anchor_y": 210
+   }
+  ],
+  "rx/c9_atom_8_2.webp": [
+   {
+    "en": "Discharge tube",
+    "hi": "विसर्जन नली",
+    "info_en": "Gas at very low pressure glows when a high voltage is applied across it.",
+    "info_hi": "अत्यंत कम दाब की गैस पर उच्च वोल्टता लगाने पर वह चमकने लगती है।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 900,
+    "anchor_y": 380
+   },
+   {
+    "en": "Cathode",
+    "hi": "कैथोड",
+    "info_en": "The negative electrode; the rays that matter in this experiment leave from here.",
+    "info_hi": "ऋणात्मक इलेक्ट्रोड; इस प्रयोग में मायने रखने वाली किरणें यहीं से निकलती हैं।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 690,
+    "anchor_y": 380
+   },
+   {
+    "en": "Anode",
+    "hi": "एनोड",
+    "info_en": "The positive electrode, with a hole that lets the beam pass through.",
+    "info_hi": "धनात्मक इलेक्ट्रोड, जिसमें एक छिद्र है जिससे पुंज निकल जाता है।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1140,
+    "anchor_y": 380
+   },
+   {
+    "en": "High voltage and pump",
+    "hi": "उच्च वोल्टता और पंप",
+    "info_en": "The coil supplies the voltage and the pump keeps the gas thin enough for particles to travel.",
+    "info_hi": "कुंडली वोल्टता देती है और पंप गैस को इतना विरल रखता है कि कण चल सकें।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 300,
+    "anchor_y": 520
+   }
+  ],
+  "rx/c9_atom_8_3.webp": [
+   {
+    "en": "Watermelon",
+    "hi": "तरबूज",
+    "info_en": "Seeds scattered through soft pulp: the picture Thomson borrowed for his model.",
+    "info_hi": "मुलायम गूदे में बिखरे बीज: थॉमसन ने अपने प्रतिरूप के लिए यही चित्र लिया।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 300,
+    "anchor_y": 350
+   },
+   {
+    "en": "Cut section",
+    "hi": "कटा भाग",
+    "info_en": "The cut face shows how evenly the seeds are spread through the whole fruit.",
+    "info_hi": "कटा हुआ फल दिखाता है कि बीज पूरे फल में कितने समान रूप से फैले हैं।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 330,
+    "anchor_y": 430
+   },
+   {
+    "en": "Amber sphere",
+    "hi": "अंबर गोला",
+    "info_en": "Solid amber with the beads sealed inside: negative charge embedded in positive charge.",
+    "info_hi": "ठोस अंबर जिसमें मोती बंद हैं: धन आवेश में धँसा ऋण आवेश।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 850,
+    "anchor_y": 330
+   },
+   {
+    "en": "Beads inside",
+    "hi": "भीतर के मोती",
+    "info_en": "Each bead is an electron; the count decides whether the atom is neutral.",
+    "info_hi": "हर मोती एक इलेक्ट्रॉन है; इनकी गिनती तय करती है कि परमाणु उदासीन है या नहीं।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1130,
+    "anchor_y": 430
+   }
+  ],
+  "rx/c9_atom_8_4.webp": [
+   {
+    "en": "Lead shield",
+    "hi": "सीसा आवरण",
+    "info_en": "A thick block of lead with one narrow hole, so that only a thin beam gets through.",
+    "info_hi": "सीसे का मोटा टुकड़ा जिसमें एक सँकरा छिद्र है, ताकि केवल पतला पुंज बाहर जाए।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 380,
+    "anchor_y": 420
+   },
+   {
+    "en": "Gold foil",
+    "hi": "स्वर्ण पत्र",
+    "info_en": "A foil a few thousand atoms thick; almost every alpha particle passes straight through it.",
+    "info_hi": "कुछ हजार परमाणुओं मोटी पत्र; लगभग हर अल्फा कण सीधे इससे पार निकल जाता है।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 700,
+    "anchor_y": 400
+   },
+   {
+    "en": "Fluorescent screen",
+    "hi": "प्रतिदीप्त स्क्रीन",
+    "info_en": "A curved zinc-sulphide screen that flashes wherever an alpha particle strikes it.",
+    "info_hi": "मुड़ी हुई जिंक सल्फाइड स्क्रीन, जहाँ अल्फा कण गिरता है वहाँ चमक उठती है।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1030,
+    "anchor_y": 300
+   },
+   {
+    "en": "Few side flashes",
+    "hi": "कुछ पार्श्व चमकें",
+    "info_en": "The rare flashes far from the centre are the evidence for a small dense nucleus.",
+    "info_hi": "केंद्र से दूर की गिनी-चुनी चमकें ही छोटे सघन नाभिक का प्रमाण हैं।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1240,
+    "anchor_y": 250
+   }
+  ],
+  "rx/c9_atom_8_5.webp": [
+   {
+    "en": "Nucleus",
+    "hi": "नाभिक",
+    "info_en": "The tiny glowing centre holds all the positive charge and nearly all the mass.",
+    "info_hi": "छोटा चमकता केंद्र सारा धन आवेश और लगभग सारा द्रव्यमान रखता है।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 690,
+    "anchor_y": 390
+   },
+   {
+    "en": "K shell",
+    "hi": "K कोश",
+    "info_en": "The innermost allowed ring, n = 1, carrying the least energy.",
+    "info_hi": "सबसे भीतरी अनुमत वलय, n = 1, जिसकी ऊर्जा सबसे कम है।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 800,
+    "anchor_y": 300
+   },
+   {
+    "en": "L shell",
+    "hi": "L कोश",
+    "info_en": "The next allowed ring outward; an electron reaches it only by absorbing exact energy.",
+    "info_hi": "बाहर की ओर अगला अनुमत वलय; इलेक्ट्रॉन वहाँ केवल ठीक उतनी ऊर्जा लेकर पहुँचता है।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1090,
+    "anchor_y": 270
+   },
+   {
+    "en": "Empty space",
+    "hi": "खाली स्थान",
+    "info_en": "No permitted orbit lies between the rings, which is why the drawing leaves them apart.",
+    "info_hi": "वलयों के बीच कोई अनुमत कक्षा नहीं है, इसीलिए चित्र उन्हें अलग-अलग छोड़ता है।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 600,
+    "anchor_y": 620
+   }
+  ],
+  "rx/c9_atom_8_6.webp": [
+   {
+    "en": "Dense core",
+    "hi": "सघन केंद्र",
+    "info_en": "The nucleus holds both the charged and the uncharged beads, packed tight.",
+    "info_hi": "नाभिक में आवेशित और अनावेशित दोनों मोती कसे हुए भरे हैं।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 690,
+    "anchor_y": 400
+   },
+   {
+    "en": "Warm beads",
+    "hi": "गर्म मोती",
+    "info_en": "Each warm bead is a proton: it carries the positive charge and the atomic number.",
+    "info_hi": "हर गर्म मोती प्रोटॉन है: वही धन आवेश और परमाणु क्रमांक देता है।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 650,
+    "anchor_y": 440
+   },
+   {
+    "en": "Grey beads",
+    "hi": "धूसर मोती",
+    "info_en": "The grey beads are neutrons: mass without charge, invisible to charge measurements.",
+    "info_hi": "धूसर मोती न्यूट्रॉन हैं: द्रव्यमान है, आवेश नहीं, इसलिए वे आवेश-माप में नहीं आते।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 730,
+    "anchor_y": 360
+   },
+   {
+    "en": "Core size",
+    "hi": "केंद्र का आकार",
+    "info_en": "The core grows with the number of beads packed into it, not with the charge alone.",
+    "info_hi": "केंद्र उसमें भरे मोतियों की संख्या से बढ़ता है, केवल आवेश से नहीं।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 690,
+    "anchor_y": 520
+   }
+  ],
+  "rx/c9_atom_8_7.webp": [
+   {
+    "en": "One electron",
+    "hi": "एक इलेक्ट्रॉन",
+    "info_en": "Hydrogen: a single electron on the first shell, which needs no second ring.",
+    "info_hi": "हाइड्रोजन: पहले कोश पर एक ही इलेक्ट्रॉन, दूसरा वलय चाहिए ही नहीं।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 240,
+    "anchor_y": 360
+   },
+   {
+    "en": "Two electrons",
+    "hi": "दो इलेक्ट्रॉन",
+    "info_en": "Helium: both electrons on K, so the first shell is completely filled.",
+    "info_hi": "हीलियम: दोनों इलेक्ट्रॉन K पर, इसलिए पहला कोश पूरा भर गया।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 650,
+    "anchor_y": 350
+   },
+   {
+    "en": "Eight electrons",
+    "hi": "आठ इलेक्ट्रॉन",
+    "info_en": "Oxygen: two on K and six on L, which leaves room for two more.",
+    "info_hi": "ऑक्सीजन: K पर दो और L पर छह, इसलिए दो की और जगह बची है।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1100,
+    "anchor_y": 360
+   },
+   {
+    "en": "Shell rings",
+    "hi": "कोश वलय",
+    "info_en": "Each ring is one energy level; the 2n^2 rule caps them at 2, 8 and 18.",
+    "info_hi": "हर वलय एक ऊर्जा स्तर है; 2n^2 नियम उन्हें 2, 8 और 18 तक सीमित करता है।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1100,
+    "anchor_y": 560
+   }
+  ],
+  "rx/c9_atom_8_8.webp": [
+   {
+    "en": "Packed nucleus",
+    "hi": "भरा हुआ नाभिक",
+    "info_en": "Protons and neutrons fill the nucleus like beads in a bowl, with no gaps to speak of.",
+    "info_hi": "प्रोटॉन और न्यूट्रॉन नाभिक को कटोरे में मोतियों की तरह भर देते हैं, बिना खाली जगह।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 700,
+    "anchor_y": 380
+   },
+   {
+    "en": "Warm beads: protons",
+    "hi": "गर्म मोती: प्रोटॉन",
+    "info_en": "Count these and you have Z, the number that names the element.",
+    "info_hi": "इन्हें गिनिए और आपके पास Z है, वही संख्या जो तत्व का नाम तय करती है।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 660,
+    "anchor_y": 300
+   },
+   {
+    "en": "Grey beads: neutrons",
+    "hi": "धूसर मोती: न्यूट्रॉन",
+    "info_en": "Count these with the protons and you have A, the mass number.",
+    "info_hi": "इन्हें प्रोटॉनों के साथ गिनिए और आपके पास A है, द्रव्यमान संख्या।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 760,
+    "anchor_y": 300
+   },
+   {
+    "en": "Outer shell",
+    "hi": "बाहरी खोल",
+    "info_en": "The shell around the nucleus is where the electrons sit, far outside the bead cluster.",
+    "info_hi": "नाभिक के चारों ओर का खोल वह जगह है जहाँ इलेक्ट्रॉन रहते हैं, मोतियों से बहुत बाहर।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1290,
+    "anchor_y": 420
+   }
+  ],
+  "rx/c9_atom_8_9.webp": [
+   {
+    "en": "Protium",
+    "hi": "प्रोटियम",
+    "info_en": "One proton and no neutron: ordinary hydrogen, the lightest atom there is.",
+    "info_hi": "एक प्रोटॉन और कोई न्यूट्रॉन नहीं: साधारण हाइड्रोजन, सबसे हल्का परमाणु।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 310,
+    "anchor_y": 420
+   },
+   {
+    "en": "Deuterium",
+    "hi": "ड्यूटीरियम",
+    "info_en": "One proton with one neutron: same element, twice the mass.",
+    "info_hi": "एक प्रोटॉन के साथ एक न्यूट्रॉन: तत्व वही, द्रव्यमान दुगना।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 690,
+    "anchor_y": 420
+   },
+   {
+    "en": "Tritium",
+    "hi": "ट्रिटियम",
+    "info_en": "One proton with two neutrons: same element again, and heavy enough to be radioactive.",
+    "info_hi": "एक प्रोटॉन के साथ दो न्यूट्रॉन: फिर वही तत्व, और इतना भारी कि रेडियोऐक्टिव है।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 1080,
+    "anchor_y": 420
+   },
+   {
+    "en": "Water bowls",
+    "hi": "पानी के कटोरे",
+    "info_en": "All three isotopes burn in oxygen to give water; only the mass of the water differs.",
+    "info_hi": "तीनों समस्थानिक ऑक्सीजन में जलकर पानी देते हैं; केवल पानी का द्रव्यमान भिन्न होता है।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 470,
+    "anchor_y": 200
+   }
+  ],
+  "rx/c9_atom_8_10.webp": [
+   {
+    "en": "Bulb: tungsten",
+    "hi": "बल्ब: टंग्स्टन",
+    "info_en": "The filament is tungsten, symbol W, from the old name wolfram.",
+    "info_hi": "तंतु टंग्स्टन का है, प्रतीक W, पुराने नाम वोल्फ्राम से।",
+    "x": 30,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 430,
+    "anchor_y": 470
+   },
+   {
+    "en": "Coil: copper",
+    "hi": "कुंडली: ताँबा",
+    "info_en": "Copper wire, symbol Cu, from cuprum: a symbol is a tag, not an abbreviation.",
+    "info_hi": "ताँबे का तार, प्रतीक Cu, कप्रम से: प्रतीक चिह्न है, संक्षेप नहीं।",
+    "x": 500,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 580,
+    "anchor_y": 480
+   },
+   {
+    "en": "Pencil: carbon",
+    "hi": "पेंसिल: कार्बन",
+    "info_en": "The lead is graphite, a form of carbon; the same element as diamond.",
+    "info_hi": "सीसा ग्रेफाइट है, कार्बन का एक रूप; वही तत्व जो हीरा है।",
+    "x": 970,
+    "y": 14,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 670,
+    "anchor_y": 500
+   },
+   {
+    "en": "Salt: NaCl",
+    "hi": "नमक: NaCl",
+    "info_en": "Sodium chloride is a compound, written with two symbols in every language.",
+    "info_hi": "सोडियम क्लोराइड एक यौगिक है, जो हर भाषा में दो प्रतीकों से लिखा जाता है।",
+    "x": 30,
+    "y": 660,
+    "w": 430,
+    "h": 92,
+    "anchor_x": 900,
+    "anchor_y": 470
    }
   ]
  },

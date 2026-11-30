@@ -1,5 +1,38 @@
 # Realistic 2D draft integration — main local app
 
+## Class IX Ch 8 — Journey Inside the Atom (2026-11-24)
+
+Twelve spreads, one per NCERT heading (8.1, 8.2, 8.2.1 Thomson, 8.2.2 gold foil, 8.2.3 Bohr,
+8.3 components of mass, 8.4 symbols, 8.5 atomic number, 8.6 mass number, 8.7 electron
+distribution, 8.8 valency, 8.9 isotopes and isobars), authored in `authoring/syllabus_ix.txt`
+with three NCERT bullets per section in both languages. Ten new plates
+(`rx/c9_atom_8_1 … 8_10`, 1376×768) carry the chapter, and every one of them is placed:
+8.1 potter, 8.2 discharge tube, 8.2.1 watermelon and amber, 8.2.2 lead block and gold foil,
+8.2.3 nucleus with K/L rings, 8.3 packed nucleus, 8.4 the tag/symbol still, 8.5 shells in glass,
+8.6 mass number, 8.7 one/two/eight electrons, 8.8 crossing valencies, 8.9 three hydrogen
+isotopes. Six stock plates carry the sections a photograph cannot teach — `atom.webp`,
+`atomic_and_mass_number.webp`, `symbols_valency_formulae.webp`, `isotopes_and_isobars.webp`,
+`element_symbols_iupac.webp` and `chemical_bonding_lewis.webp`.
+
+Every placed plate carries a figure study (29 in the book now, 20 of them in this chapter), and
+the labels were rewritten against the artwork rather than against filenames: `8_6`, `8_7` and
+`8_8` had been carrying chips that described a different picture (iron nails and gold granules
+on an electron-shell plate), and their four pins now sit on the subject each one names.
+
+**Why the payload still fits.** The book was at 4,931,812 bytes of a 5,000,000-byte budget when
+this chapter started, so ~124 kB of new text had no room. The waste was structural, not new:
+`CHAPTER_PACKS[id].quiz` and `.quizHi` re-shipped every spread prediction as a second literal —
+275,587 bytes of duplicate question text across 27 chapters, 122 of 123 spreads identical to the
+`WORLDS` copy. `tools/build_chapters.py` now emits those two fields as a derived reference
+(`QZP(WORLDS[id], "predict")`), so a pack's questions *are* its spreads' predictions with one
+copy in the bundle. Chapter 8 then lands at 4,816,120 bytes with headroom for Ch 9.
+
+Legacy tracking was moved with the curriculum: `EVRASTER` (`src/app.js`) and the
+`asset_file` column of `ROLLOUT_STATUS.csv` now follow the 12 current sections instead of the
+old 12-heading list, and `tools/plates_73/chem_plates.mjs` re-anchors five authoring plates
+(`thomson_plum_pudding` 8.4→8.2.1, `atomic_and_mass_number` 8.8→8.6, `element_symbols_iupac`
+8.11→8.4, `symbols_valency_formulae` 8.12→8.8) so `qa/reviewed_plate_metadata.mjs` stays honest.
+
 ## Figure study — the reading under the plate (2026-11-24)
 
 The right page of a spread used to end with the figure key and a two-line figure note, and on a 1440×900 or a 1280×720 screen the band under the key stayed blank: 76–156 px of empty paper on every one of the 266 spread pages. That space now carries a **figure study** — one authored paragraph (`src/realistic_plates.json` → `figureStudy`, keyed by plate) that explains how the numbered parts of *this* picture work together: the work calculation in 7.1, the sign rule for work in 7.2, the energy chain in 7.3, five conversions in one room in 7.4 and so on. It is bilingual, it is written from the NCERT text of its own section, and it never repeats the figure note: a page that prints a study hides the note (`svf-has-study`).

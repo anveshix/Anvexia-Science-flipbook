@@ -1,10 +1,10 @@
 {
- "approvedAt": "2026-11-26",
+ "approvedAt": "2026-11-30",
  "approvedBy": "Anvexia repository owner",
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1495 labels, all with Devanagari Hindi",
+   "detail": "1535 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -20,11 +20,11 @@
    "ok": true
   },
   "uniqueContent": {
-   "detail": "339 unique SHA-256",
+   "detail": "349 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "339 plates",
+   "detail": "349 plates",
    "ok": true
   }
  },
@@ -139,11 +139,7 @@
    "sections": [
     {
      "chapter": "c9_atom",
-     "section": "8.1"
-    },
-    {
-     "chapter": "c9_atom",
-     "section": "8.7"
+     "section": "8.5"
     },
     {
      "chapter": "c9_atomic_foundations",
@@ -163,7 +159,7 @@
    "sections": [
     {
      "chapter": "c9_atom",
-     "section": "8.8"
+     "section": "8.6"
     }
    ],
    "sha256": "35674b94b22371a3d2c856953224d3001a4d39eca66ee50c01492080f4cc7c6b",
@@ -376,6 +372,166 @@
    ],
    "sha256": "ea293c6fe32fba8836dbec78f2ea2fbc778bb735b28add4bbdf4e32c8e062139",
    "width": 1408
+  },
+  {
+   "bytes": 85100,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "file": "rx/c9_atom_8_1.webp",
+   "height": 768,
+   "id": "c9_atom_8_1",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.1"
+    }
+   ],
+   "sha256": "cda5f0fa3ff7236dfc413c6689c71a97c21f106bcd89880a62b3c07c57313e83",
+   "width": 1376
+  },
+  {
+   "bytes": 41504,
+   "credit": "",
+   "file": "rx/c9_atom_8_10.webp",
+   "height": 768,
+   "id": "c9_atom_8_10",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.4"
+    }
+   ],
+   "sha256": "96f9416f256f7a8b8fa5bebdd724876624bd9d358aa0f834d746eec3f5bf4b6a",
+   "width": 1376
+  },
+  {
+   "bytes": 59176,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "file": "rx/c9_atom_8_2.webp",
+   "height": 768,
+   "id": "c9_atom_8_2",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.2"
+    }
+   ],
+   "sha256": "f235b725bdfdb03b59f62cea900bac40766fa1cc5987da105f988986a4240795",
+   "width": 1376
+  },
+  {
+   "bytes": 143164,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "file": "rx/c9_atom_8_3.webp",
+   "height": 768,
+   "id": "c9_atom_8_3",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.2.1"
+    }
+   ],
+   "sha256": "3de00ba67c9ee50287b3d9f682d148eaa987b3e4c8a525759e353db0e3cc940b",
+   "width": 1376
+  },
+  {
+   "bytes": 75624,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "file": "rx/c9_atom_8_4.webp",
+   "height": 768,
+   "id": "c9_atom_8_4",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.2.2"
+    }
+   ],
+   "sha256": "75713ccf79d7cd886b33ded438fd93d83d4a72df3dd9c2d1f9ff289ad8777821",
+   "width": 1376
+  },
+  {
+   "bytes": 61778,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "file": "rx/c9_atom_8_5.webp",
+   "height": 768,
+   "id": "c9_atom_8_5",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.2.3"
+    }
+   ],
+   "sha256": "c8f5bdfa07df79600170408f09f264133f1dfaf2555c7409b8407a024f83d59f",
+   "width": 1376
+  },
+  {
+   "bytes": 37278,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "file": "rx/c9_atom_8_6.webp",
+   "height": 768,
+   "id": "c9_atom_8_6",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.3"
+    }
+   ],
+   "sha256": "188aae7266225dbd0647ff230ca2723b873a5ecb520ac547f5158468fc301a45",
+   "width": 1376
+  },
+  {
+   "bytes": 16674,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "file": "rx/c9_atom_8_7.webp",
+   "height": 768,
+   "id": "c9_atom_8_7",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.7"
+    }
+   ],
+   "sha256": "4d69fbbca2b98c412c769fc7fe78bc12071ec0f7dc47783c19662be6054db278",
+   "width": 1376
+  },
+  {
+   "bytes": 87488,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "file": "rx/c9_atom_8_8.webp",
+   "height": 768,
+   "id": "c9_atom_8_8",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.3"
+    }
+   ],
+   "sha256": "abb268c19311e16b5165cd939535fc7973031576b12f006d2c8e7907992419e8",
+   "width": 1376
+  },
+  {
+   "bytes": 83454,
+   "credit": "",
+   "file": "rx/c9_atom_8_9.webp",
+   "height": 768,
+   "id": "c9_atom_8_9",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.9"
+    }
+   ],
+   "sha256": "aa87bc6560101db84950bd9ceeebd4aeb83b8d18e625c12216b548f473b3a578",
+   "width": 1376
   },
   {
    "bytes": 116844,
@@ -1416,10 +1572,6 @@
     {
      "chapter": "c9_atom",
      "section": "8.2"
-    },
-    {
-     "chapter": "c9_atom",
-     "section": "8.3"
     }
    ],
    "sha256": "b9d632546400094c417b3e2e43fc45f3de53bc6e8a0304e513db0174772b4137",
@@ -1647,7 +1799,7 @@
    "sections": [
     {
      "chapter": "c9_atom",
-     "section": "8.10"
+     "section": "8.8"
     }
    ],
    "sha256": "08c9f1ebe615ba8a020034081d60bdb409ec8dc1c73ad4513fa651b3bfd12a9c",
@@ -2607,7 +2759,7 @@
    "sections": [
     {
      "chapter": "c9_atom",
-     "section": "8.11"
+     "section": "8.4"
     }
    ],
    "sha256": "9e759e2d0c39ba16d29e94e630ea726dc782ef4045d6955b2ce5b64816df33b1",
@@ -3311,7 +3463,7 @@
    "sections": [
     {
      "chapter": "c9_atom",
-     "section": "8.6"
+     "section": "8.2.3"
     }
    ],
    "sha256": "b2806cf35eefdd5733042389ac2e3a69a8cd96eb2e0ea37b6815ed822e10e5cb",
@@ -5019,11 +5171,7 @@
    "sections": [
     {
      "chapter": "c9_atom",
-     "section": "8.5"
-    },
-    {
-     "chapter": "c9_atom",
-     "section": "8.6"
+     "section": "8.2.2"
     }
    ],
    "sha256": "c17a5cd7025f7691fe6097dd9c7f7a157a0856bb0318866a65ec2cacd77aa87d",
@@ -5491,7 +5639,7 @@
    "sections": [
     {
      "chapter": "c9_atom",
-     "section": "8.12"
+     "section": "8.8"
     }
    ],
    "sha256": "6a2eabb0743f154594dc399c0d37fe16b4ff720ac2877c0ea0d7a85eacb5002d",
@@ -5539,7 +5687,7 @@
    "sections": [
     {
      "chapter": "c9_atom",
-     "section": "8.4"
+     "section": "8.2.1"
     }
    ],
    "sha256": "40accff524aa13364d9b92d4d58f44182bbd37bb4378205791879eb6e4e0dfbe",
@@ -5825,17 +5973,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 20514894,
+  "bytes": 21206134,
   "chapters": 33,
-  "creditsRecorded": 143,
+  "creditsRecorded": 151,
   "dimensions": {
    "1258x698": 78,
-   "1376x768": 64,
+   "1376x768": 74,
    "1408x768": 197
   },
-  "labels": 1495,
-  "plates": 339,
+  "labels": 1535,
+  "plates": 349,
   "sections": 266,
-  "uniqueSha256": 339
+  "uniqueSha256": 349
  }
 }

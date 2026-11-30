@@ -781,11 +781,11 @@ export const CHEM_PLATES = [
     ])
   },
 
-  // #46 c9_atom §8.4
+  // #46 c9_atom §8.2.1 Thomson
   {
     id: "thomson_plum_pudding",
     wid: "c9_atom",
-    sec: "8.4",
+    sec: "8.2.1",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1180 });
       // Large 3D cutaway positively charged amber-crimson sphere with embedded blue electrons
@@ -838,11 +838,11 @@ export const CHEM_PLATES = [
     ])
   },
 
-  // #47 c9_atom §8.8
+  // #47 c9_atom §8.6 Mass number
   {
     id: "atomic_and_mass_number",
     wid: "c9_atom",
-    sec: "8.8",
+    sec: "8.6",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1180 });
       // Left: Carbon-12 complete Bohr atom (6p, 6n, 2+4 e-)
@@ -916,11 +916,11 @@ export const CHEM_PLATES = [
     ])
   },
 
-  // #49 c9_atom §8.11
+  // #49 c9_atom §8.4 Symbols
   {
     id: "element_symbols_iupac",
     wid: "c9_atom",
-    sec: "8.11",
+    sec: "8.4",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1180 });
       // 1. Dalton's historical circular symbols (H dot, O circle, C black disc)
@@ -978,11 +978,11 @@ export const CHEM_PLATES = [
     ])
   },
 
-  // #50 c9_atom §8.12
+  // #50 c9_atom §8.8 Valency
   {
     id: "symbols_valency_formulae",
     wid: "c9_atom",
-    sec: "8.12",
+    sec: "8.8",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1180 });
       // Left: Criss-cross diagram for Al3+ and O2- -> Al2O3

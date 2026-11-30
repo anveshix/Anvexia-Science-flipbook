@@ -851,36 +851,36 @@ const EVRASTER = (() => {
     "8.2": [
       "8-02-electron-discovery.jpg"
     ],
+    "8.2.1": [
+      "8-04-thomson-model.jpg"
+    ],
+    "8.2.2": [
+      "8-05-rutherford-scattering.jpg"
+    ],
+    "8.2.3": [
+      "8-06-bohr-shells.jpg"
+    ],
     "8.3": [
       "8-03-proton-neutron.jpg"
     ],
     "8.4": [
-      "8-04-thomson-model.jpg"
+      "8-11-element-symbols.jpg"
     ],
     "8.5": [
-      "8-05-rutherford-scattering.jpg"
+      "8-08-atomic-mass-number.jpg"
     ],
     "8.6": [
-      "8-06-bohr-shells.jpg"
+      "8-12-magnesium-chloride-formula.jpg"
     ],
     "8.7": [
       "8-07-electron-distribution.jpg"
     ],
     "8.8": [
-      "8-08-atomic-mass-number.jpg"
-    ],
-    "8.9": [
-      "8-09-isotopes-isobars.jpg"
-    ],
-    "8.10": [
       "8-10-methane-valency.jpg",
       "8-10-water-supplement.jpg"
     ],
-    "8.11": [
-      "8-11-element-symbols.jpg"
-    ],
-    "8.12": [
-      "8-12-magnesium-chloride-formula.jpg"
+    "8.9": [
+      "8-09-isotopes-isobars.jpg"
     ]
   },
   "c9_atomic_foundations": {

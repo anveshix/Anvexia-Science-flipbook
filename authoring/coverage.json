@@ -481,74 +481,74 @@
       "sections": [
         {
           "id": "8.1",
-          "en": "Atoms as basic units of elements",
-          "hi": "तत्वों की मूल इकाई परमाणु",
+          "en": "Rediscovering the roots of atomic theory",
+          "hi": "परमाणु सिद्धांत की जड़ें फिर से खोजना",
           "status": "assessed"
         },
         {
           "id": "8.2",
-          "en": "Discovery of the electron",
-          "hi": "इलेक्ट्रॉन की खोज",
+          "en": "A short historical journey through atomic models",
+          "hi": "परमाणु प्रतिरूपों की संक्षिप्त ऐतिहासिक यात्रा",
+          "status": "assessed"
+        },
+        {
+          "id": "8.2.1",
+          "en": "Thomson's model of an atom",
+          "hi": "थॉमसन का परमाणु प्रतिरूप",
+          "status": "assessed"
+        },
+        {
+          "id": "8.2.2",
+          "en": "Testing Thomson's model: the gold foil experiment",
+          "hi": "थॉमसन के प्रतिरूप की जाँच: स्वर्ण पत्र प्रयोग",
+          "status": "assessed"
+        },
+        {
+          "id": "8.2.3",
+          "en": "Bohr's model of the atom",
+          "hi": "बोहर का परमाणु प्रतिरूप",
           "status": "assessed"
         },
         {
           "id": "8.3",
-          "en": "Proton and neutron",
-          "hi": "प्रोटॉन और न्यूट्रॉन",
+          "en": "What components contribute to the mass of an atom?",
+          "hi": "परमाणु के द्रव्यमान में कौन-से घटक योगदान करते हैं?",
           "status": "assessed"
         },
         {
           "id": "8.4",
-          "en": "Thomson's plum-pudding model",
-          "hi": "थॉमसन का प्लम-पुडिंग प्रतिरूप",
-          "status": "assessed"
-        },
-        {
-          "id": "8.5",
-          "en": "Rutherford's nuclear model",
-          "hi": "रदरफ़ोर्ड का नाभिकीय प्रतिरूप",
-          "status": "assessed"
-        },
-        {
-          "id": "8.6",
-          "en": "Bohr's model and shells",
-          "hi": "बोहर का प्रतिरूप और कोश",
-          "status": "assessed"
-        },
-        {
-          "id": "8.7",
-          "en": "Electron distribution up to Z = 18",
-          "hi": "Z = 18 तक इलेक्ट्रॉन वितरण",
-          "status": "assessed"
-        },
-        {
-          "id": "8.8",
-          "en": "Atomic number and mass number",
-          "hi": "परमाणु क्रमांक और द्रव्यमान संख्या",
-          "status": "assessed"
-        },
-        {
-          "id": "8.9",
-          "en": "Isotopes and isobars",
-          "hi": "समस्थानिक और समभारिक",
-          "status": "assessed"
-        },
-        {
-          "id": "8.10",
-          "en": "Valency and combining capacity",
-          "hi": "संयोजकता और संयोजन क्षमता",
-          "status": "assessed"
-        },
-        {
-          "id": "8.11",
           "en": "Symbols of elements",
           "hi": "तत्वों के प्रतीक",
           "status": "assessed"
         },
         {
-          "id": "8.12",
-          "en": "Symbols, valency and formulae",
-          "hi": "प्रतीक, संयोजकता और सूत्र",
+          "id": "8.5",
+          "en": "Atomic number",
+          "hi": "परमाणु क्रमांक",
+          "status": "assessed"
+        },
+        {
+          "id": "8.6",
+          "en": "Mass number",
+          "hi": "द्रव्यमान संख्या",
+          "status": "assessed"
+        },
+        {
+          "id": "8.7",
+          "en": "How are electrons distributed in different energy levels?",
+          "hi": "इलेक्ट्रॉन भिन्न ऊर्जा स्तरों में कैसे वितरित होते हैं?",
+          "status": "assessed"
+        },
+        {
+          "id": "8.8",
+          "en": "Combining capacity of an atom: valency",
+          "hi": "परमाणु की संयोजन क्षमता: संयोजकता",
+          "status": "assessed"
+        },
+        {
+          "id": "8.9",
+          "en": "A deeper look into atomic structure: isotopes and isobars",
+          "hi": "परमाणु संरचना की गहरी झलक: समस्थानिक और समभारिक",
           "status": "assessed"
         }
       ]
