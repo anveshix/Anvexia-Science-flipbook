@@ -1,6 +1,6 @@
 # Plate approval — 2026-11-24
 
-All **349** realistic 2D plates shown by the reader are approved by the Anvexia repository owner, covering **266 sections** in **33 chapters** with **1535** anchored bilingual labels.
+All **367** realistic 2D plates shown by the reader are approved by the Anvexia repository owner, covering **276 sections** in **33 chapters** with **1622** anchored bilingual labels.
 
 ## What approval means
 
@@ -8,10 +8,10 @@ A plate is approved when it passes automated technical verification:
 
 | Check | Result |
 | --- | --- |
-| `webpHeaderAndDimensions` | PASS — 349 plates |
-| `uniqueContent` | PASS — 349 unique SHA-256 |
-| `sectionMapping` | PASS — 33 chapters / 266 sections |
-| `bilingualLabels` | PASS — 1535 labels, all with Devanagari Hindi |
+| `webpHeaderAndDimensions` | PASS — 367 plates |
+| `uniqueContent` | PASS — 367 unique SHA-256 |
+| `sectionMapping` | PASS — 33 chapters / 276 sections |
+| `bilingualLabels` | PASS — 1622 labels, all with Devanagari Hindi |
 | `labelGeometry` | PASS — all boxes inside 1408x768 |
 | `noLineArtFallback` | PASS — only rx/*.webp mapped; composite JPEGs never offered |
 
@@ -19,12 +19,12 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 
 ## Summary
 
-- Plates: 349 (all unique SHA-256)
-- Sections: 266 covered across 33 chapters
-- Labels: 1535 bilingual, all in bounds
-- Bytes: 21,206,134
-- Dimensions: 1258x698 × 78, 1376x768 × 74, 1408x768 × 197
-- Credits recorded: 151 / 349 (remaining plates are repository-generated AI drafts)
+- Plates: 367 (all unique SHA-256)
+- Sections: 276 covered across 33 chapters
+- Labels: 1622 bilingual, all in bounds
+- Bytes: 22,560,312
+- Dimensions: 1258x698 × 78, 1376x768 × 92, 1408x768 × 197
+- Credits recorded: 151 / 367 (remaining plates are repository-generated AI drafts)
 
 ## Label corrected during verification
 
@@ -51,7 +51,7 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 | `c10_sources` | 4 | 5 | 19 |
 | `c10_sustainable` | 4 | 6 | 23 |
 | `c9_atom` | 12 | 20 | 85 |
-| `c9_atomic_foundations` | 9 | 9 | 41 |
+| `c9_atomic_foundations` | 12 | 17 | 81 |
 | `c9_atoms` | 3 | 3 | 15 |
 | `c9_cell` | 11 | 32 | 160 |
 | `c9_disease` | 3 | 3 | 13 |
@@ -64,7 +64,7 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 | `c9_motion` | 9 | 15 | 87 |
 | `c9_pure` | 3 | 3 | 16 |
 | `c9_reproduction9` | 9 | 9 | 52 |
-| `c9_sound` | 10 | 5 | 68 |
+| `c9_sound` | 17 | 14 | 115 |
 | `c9_tissues` | 11 | 26 | 119 |
 | `c9_work_energy` | 9 | 16 | 85 |
 
@@ -75,4 +75,4 @@ python3 qa/plate_approval.py --check      # static verification + register parit
 node qa/plate_approval_browser.js         # Chromium decode proof for every plate
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `06c1362998052fb70b3c79d79298b7ef28cb0d606a12d0547377a9a87327cade`).
+Register: `src/plate_approval.json` (SHA-256 `ec4226a63ae65924208dd26535fdc615a2a6058309d523c1a265cb1e02e0eec7`).

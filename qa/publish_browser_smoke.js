@@ -113,7 +113,7 @@ const options = {
         views++;
       }
     }
-    assert.equal(views, 266);
+    assert.equal(views, 276);
     console.log(`Checked Chromium ${browser.version()}: 33 chapters / ${views} first-view WebPs decoded from extracted package; navigation, zoom, hotspot, image cycle, prediction and EN/HI controls exercised`);
     if (errors.length || badResponses.length || external.size) {
       console.error('FAIL publish_browser_smoke:', JSON.stringify({ errors, badResponses, external: [...external] }, null, 2));

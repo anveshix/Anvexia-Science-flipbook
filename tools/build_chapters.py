@@ -57,6 +57,23 @@ def js(s) -> str:
     return json.dumps(str(s), ensure_ascii=False).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
+def short(text: str, limit: int = 22) -> str:
+    """Shorten on a word boundary.
+
+    A hard slice cut 172 of the 237 section titles mid-word ("Science begins with
+    ob", "Sound needs a medium t" as the KEY IDEA heading), so the figure caption
+    and the 3D card label are cut at the last whole word that fits.
+    """
+    t = " ".join(str(text).split())
+    if len(t) <= limit:
+        return t
+    cut = t[:limit + 1]
+    k = max(cut.rfind(" "), cut.rfind("-"), cut.rfind(":"))
+    if k > 0:
+        return cut[:k].rstrip(" -:,")
+    return t[:limit].rstrip(" -:,")
+
+
 def parse():
     chapters, cur = [], None
     for path in FILES:
@@ -205,7 +222,7 @@ def build_spread(ch, i, t):
 
     sp = dict(
         id=f"{ch['id']}_{t['sec'].replace('.', '_').replace(' ', '_')}",
-        section=t["sec"], title=t["en"], titleHi=t["hi"], short=t["en"][:22],
+        section=t["sec"], title=t["en"], titleHi=t["hi"], short=short(t["en"]),
         concept=t["concept"], conceptHi=t["hconcept"],
         formula=dict(label=fl, eq=fe, note=fn),
         predict=dict(q=q, options=opts, a=ans, why=why),
@@ -214,7 +231,7 @@ def build_spread(ch, i, t):
         vocab=vocab, vocabHi=vocab_hi,
         points=points_en, pointsHi=points_hi,
         figNote=t.get("fig_en", ""), figNoteHi=t.get("fig_hi", ""),
-        fig=f"3D {t['kind']} · {t['en']} · " + " → ".join(t["labels"][:4]),
+        fig=f"3D {t['kind']} · {short(t['en'], 46)} · " + " → ".join(t["labels"][:4]),
         figHi=f"3D {t['kind']} चित्र · {t['hi']} · " + " / ".join(t["labels"][:3]),
         tryHint=hint, hintHi=hinthi,
         challenge=challenge_for(ch),
@@ -361,6 +378,12 @@ def main():
         # predictions, so derive them instead of shipping a second copy.
         "  function QZP(list, key) { return list.map(function (s) { var p = s[key]; "
         "return { q: p.q, options: p.options.slice(), a: p.a, why: p.why }; }); }",
+        # explain is the same sentence as predict.why on every generated spread, so
+        # the copy is derived instead of shipped (~35 kB across the book).
+        "  function WY(s) { s.explain = s.predict.why; s.explainHi = s.predictHi.why; return s; }",
+        # A chapter formula is one object reused by every spread in that chapter;
+        # emitting it per spread shipped 27 unique strings 237 times.
+        "  const FX = {};",
     ]
     for c in chapters:
         ctrl = bilingual_controls(c)
@@ -382,6 +405,12 @@ def main():
                     return v["__ref__"]
                 parts = []
                 for k, val in v.items():
+                    if k in ("explain", "explainHi"):
+                        continue
+                    if k == "formula":
+                        node = json.dumps(val, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+                        parts.append('"formula": FX[' + js(node) + ']')
+                        continue
                     if isinstance(val, dict) and "en" in val and "hi" in val and k == "label":
                         parts.append(f"label: function(){{ return BI({js(val['en'])}, {js(val['hi'])}); }}")
                     else:
@@ -394,7 +423,11 @@ def main():
             if isinstance(v, (int, float)):
                 return str(v)
             return js(v)
-        lines.append(f"  WORLDS[{js(c['id'])}] = {emit(spreads)};")
+        fx = json.dumps(spreads[0]["formula"], ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        for sp in spreads[1:]:
+            assert json.dumps(sp["formula"], ensure_ascii=False, separators=(",", ":"), sort_keys=True) == fx
+        lines.append("  FX[" + js(fx) + "] = " + js(fx) + ";")
+        lines.append(f"  WORLDS[{js(c['id'])}] = {emit(spreads)}.map(WY);")
         # The pack's quiz array is exactly the spread predictions under another
         # name. Emitting it as a literal shipped every question twice (275 kB
         # across the book) for no reader benefit, so the pack derives it from

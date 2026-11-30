@@ -33,6 +33,112 @@ old 12-heading list, and `tools/plates_73/chem_plates.mjs` re-anchors five autho
 (`thomson_plum_pudding` 8.4→8.2.1, `atomic_and_mass_number` 8.8→8.6, `element_symbols_iupac`
 8.11→8.4, `symbols_valency_formulae` 8.12→8.8) so `qa/reviewed_plate_metadata.mjs` stays honest.
 
+## Class IX Ch 9 — Atomic Foundations of Matter (2026-11-24)
+
+Twelve spreads, one per NCERT heading (9.1 conservation of mass, 9.2 constant proportions,
+9.3 Dalton, 9.4 how atoms combine, 9.4.1 covalent sharing, 9.4.2 ionic transfer, 9.5 writing
+formulae, 9.5.1 covalent formulae, 9.5.2 ionic formulae, 9.6 properties of ionic and covalent
+compounds, 9.7 molecular mass, 9.8 formula unit mass), authored in `authoring/syllabus_ix.txt`
+with three NCERT bullets per section in both languages. The chapter replaces the old nine-row
+draft list, which had no spread for 9.5.1, 9.5.2, 9.6 or 9.4.1/9.4.2 and no plate that matched
+its own heading.
+
+**Nine new plates** (`assets/2d/gen/` → `assets/2d/rx/c9_atomic_9_1 … 9_9`, 1376×768) were
+generated as physical bench objects rather than diagrams, so a numbered pin always lands on
+something a photograph can actually show: 9_1 wooden spheres for indivisible atoms, 9_2 three
+bottles from three sources, 9_3 a clamp and a cradle for sharing versus transfer, 9_4 the
+conductivity bench, 9_5 three ball-and-stick models, 9_6 a bead tray with a level brass balance,
+9_7 the two-pan balance, 9_8 the lattice beside one brass formula-unit block, 9_9 two flasks
+weighed together. **Nine stock plates** carry the sections a photograph cannot teach:
+`conservation_of_mass`, `law_constant_proportion`, `molecule`, `covalent`, `ionic_bond_nacl`,
+`writing_chemical_formulae`, `molecular_mass_u`, `formula_unit_mass`, plus `atom.webp` retired
+from this chapter (it stays in 8.5). Eighteen placements across twelve sections, every one
+labelled with five anchored bilingual pins and a figure study.
+
+Two plate choices are deliberate and worth recording. `chemical_bonding_lewis.webp` sits in
+**neither** 9.5.1 nor 9.4.1: that plate is a metallic-bonding composite (delocalised electron sea
+and cation lattice), so it taught the wrong thing under a covalent-formula heading and was
+withdrawn from the chapter. 9.5.1 instead shows `c9_atomic_9_5`, the three wooden models that
+are literally NCERT's own worked examples (HCl, H2S, CCl4) and `covalent.webp` stays with 9.4.1
+where the sharing is taught.
+
+**Budget.** Ch 8 closed at 4,816,120 B with 183,880 B of headroom, and Ch 9's twelve spreads —
+new concepts, bullets and figure notes — land the book at **4,949,926 / 5,000,000 B**, with
+50,074 B left. The `QZP` pack-quiz reference added in Ch 8 is what made that possible; nothing
+new had to be compressed.
+
+**Tracking moved with the curriculum.** `EVRASTER` (`src/app.js`) and the `asset_file` column of
+`ROLLOUT_STATUS.csv` now follow the twelve sections. Three legacy JPEGs were added
+(`9-10-formulae-covalent`, `9-11-formulae-ionic`, `9-12-ionic-properties`) because the audit
+requires 277 unique draft JPEGs for 269 sections, and the six legacy files could not cover twelve
+rows. `tools/plates_73/chem_plates.mjs` re-anchors three authoring plates
+(`writing_chemical_formulae` 9.7→9.5, `molecular_mass_u` 9.8→9.7, `formula_unit_mass`
+9.9→9.8) so `qa/reviewed_plate_metadata.mjs` still matches its `sec:` comments.
+
+**Counts that moved:** 266→269 spreads and sections, 274→277 draft JPEGs, 632→635 label-space
+images, 2,051→2,099 pins, 29→46 figure studies, 381→389 placements. Six QA sources carried the
+old numbers and were updated with the data: `qa/plate_approval.py`, `qa/audit_draft_integration.py`,
+`qa/syllabus_smoke.js`, `qa/sciverse_smoke.js`, `qa/publish_browser_smoke.js`.
+
+## Class IX Ch 10 — Sound Waves: Characteristics and Applications (2026-11-24)
+
+Seventeen spreads, one per NCERT heading of `iesc110.pdf` (10.1 production of sound, 10.1.1 the
+tuning fork, 10.2 propagation, 10.2.1 sound needs a medium, 10.3 sound waves, 10.4 energy of sound
+waves, 10.5 graphical representation, 10.6 characteristics, 10.6.1 wavelength/frequency/time
+period, 10.6.2 amplitude and intensity, 10.6.3 speed of sound, 10.6.4 human perception, 10.7
+reflection, 10.7.1 echo, 10.7.2 reverberation, 10.8 ultrasonic and infrasonic waves, 10.8.1
+echolocation and sonar), each with three NCERT bullets in both languages. The chapter replaces the
+ten-row stub list, which had no spread at all for 10.1.1, 10.2.1, 10.6.1–10.6.4, 10.7.1, 10.7.2
+or 10.8.1.
+
+**Ten new plates** (`assets/2d/gen/` → `assets/2d/rx/c10_sound_10_1 … 10_10`) were generated as
+bench photographs so a numbered pin always lands on something a photograph can show: 10_1 a gloved
+hand and a struck tuning fork on a rubber pad, 10_2 a bell jar and rotary pump, 10_3 dust bands in a
+glass tube, 10_4 four forms of one brass wire, 10_5 beads at equal gaps on a taut wire, 10_6 three
+funnels with a ball at three heights, 10_7 four hardwood balls beside one reference fork, 10_8 an
+acoustic horn facing a granite slab along a measured rope, 10_9 bare and felt-covered plates side
+by side, 10_10 a bat detector and moths at a lamp. **Four stock plates** carry what a photograph
+cannot teach (`sound.webp` for the fork-and-wave view, `sound--1` for density against distance,
+`sound--2` for amplitude and speed, `sound--3` for the medium question). Eighteen placements across
+seventeen sections, every one labelled with five anchored bilingual pins and a figure study.
+
+Two plate decisions are worth recording because they were reversals rather than additions.
+`c10_sound_10_4` (spring, wire, rod and ring) was generated for 10.4 but the picture teaches how a
+disturbance travels through a spring, not how much energy a wave carries, so it was placed on 10.3
+where the longitudinal pattern is the subject and 10.4 kept 10_6, which shows amplitude directly.
+`rx/echo_sonar.webp` had been re-used for both 10.9 and 10.10 in the old list; under the new
+headings it put a sonar-and-room composite under 10.8.1's echolocation text while its own pin set
+(8 chips) did not match the 5-chip layout, so it was withdrawn from the chapter and the plate
+deleted from the store. 10.7 and 10.7.1 both use the granite-slab plate, which is the experiment
+the echo rule comes from.
+
+**Budget, and what made it fit.** Ch 9 closed at 4,949,926 B, leaving 50,074 B for seventeen new
+spreads — not enough: the first build of Ch 10 came out at 5,012,898 B and failed the 5,000,000-byte
+gate. The waste was again structural. `explain` is the same sentence as `predict.why` on all 237
+generated spreads (35,345 B shipped twice), and the chapter formula object is one value reused by
+every spread in its chapter (30,302 B for 27 unique strings emitted 237 times). `tools/build_chapters.py`
+now derives the first (`WORLDS[id].map(WY)`) and emits the second once per chapter (`FX[...]`),
+taking `src/chapters_generated.js` from 1,288,350 to 1,238,033 B. Ch 10 lands at
+**4,963,789 / 5,000,000 B** with 36,211 B left.
+
+**Tracking moved with the curriculum.** `EVRASTER` (`src/app.js`) and `ROLLOUT_STATUS.csv` now carry
+seventeen rows for the seventeen sections instead of ten, and the audit's uniqueness rule (one
+draft JPEG per mapped section) forced seven new drafts: `10-11` … `10-17`, composed at 1408×768
+from the converted plates with a caption band, so every row still points at a real 1408×768 JPEG
+that is distinct from every other. Ten legacy files were renumbered to the new sections
+(`10-01-production-tuning-fork` … `10-10-amplitude-intensity`). `tools/import_realistic_plates.py`
+was trimmed to the four stock plates the chapter still uses, so the importer cannot re-introduce
+`sound` into three sections or `echo_sonar` into two.
+
+**Counts that moved:** 269→276 spreads and sections, 284 draft JPEGs (269+7 rows, 15 additions to
+`label_data.json`), 358→367 unique WebPs, 389→398 placements, 1,580→1,622 anchored bilingual
+labels, 46→60 figure studies, 4,949,926→4,963,789 bytes. Five QA sources carried the old numbers and
+were updated with the data: `qa/plate_approval.py`, `qa/audit_draft_integration.py`,
+`qa/syllabus_smoke.js`, `qa/sciverse_smoke.js`, `qa/publish_browser_smoke.js`. Every label word in
+the chapter is now at most ten characters, because longer single words broke mid-word in the
+66 px-high figure-key chips (10.3's *Loudspeaker* and 10.7.2's *Reflections* were the two that
+showed it).
+
 ## Figure study — the reading under the plate (2026-11-24)
 
 The right page of a spread used to end with the figure key and a two-line figure note, and on a 1440×900 or a 1280×720 screen the band under the key stayed blank: 76–156 px of empty paper on every one of the 266 spread pages. That space now carries a **figure study** — one authored paragraph (`src/realistic_plates.json` → `figureStudy`, keyed by plate) that explains how the numbered parts of *this* picture work together: the work calculation in 7.1, the sign rule for work in 7.2, the energy chain in 7.3, five conversions in one room in 7.4 and so on. It is bilingual, it is written from the NCERT text of its own section, and it never repeats the figure note: a page that prints a study hides the note (`svf-has-study`).

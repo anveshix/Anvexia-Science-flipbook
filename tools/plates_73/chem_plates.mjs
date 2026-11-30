@@ -1070,11 +1070,11 @@ export const CHEM_PLATES = [
     ])
   },
 
-  // #52 c9_atomic_foundations §9.7
+  // #52 c9_atomic_foundations §9.5
   {
     id: "writing_chemical_formulae",
     wid: "c9_atomic_foundations",
-    sec: "9.7",
+    sec: "9.5",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1180 });
       // Three cards left-to-right showing binary & bracketed polyatomic formula rules!
@@ -1115,11 +1115,11 @@ export const CHEM_PLATES = [
     ])
   },
 
-  // #53 c9_atomic_foundations §9.8
+  // #53 c9_atomic_foundations §9.7
   {
     id: "molecular_mass_u",
     wid: "c9_atomic_foundations",
-    sec: "9.8",
+    sec: "9.7",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1180 });
       // Left: H2O molecular mass = 2(1 u) + 16 u = 18 u
@@ -1157,11 +1157,11 @@ export const CHEM_PLATES = [
     ])
   },
 
-  // #54 c9_atomic_foundations §9.9
+  // #54 c9_atomic_foundations §9.8
   {
     id: "formula_unit_mass",
     wid: "c9_atomic_foundations",
-    sec: "9.9",
+    sec: "9.8",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1180 });
       // Left: 3x3x3 3D Cubic NaCl Ionic Crystal Lattice!

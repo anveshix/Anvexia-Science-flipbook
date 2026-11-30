@@ -896,52 +896,82 @@ const EVRASTER = (() => {
     "9.4": [
       "9-04-oxygen-element-molecule.jpg"
     ],
-    "9.5": [
+    "9.4.1": [
       "9-05-water-compound-molecule.jpg"
     ],
-    "9.6": [
+    "9.4.2": [
       "9-06-ions-ionic-compounds.jpg"
     ],
-    "9.7": [
+    "9.5": [
       "9-07-writing-chemical-formulae.jpg"
     ],
-    "9.8": [
+    "9.5.1": [
+      "9-10-formulae-covalent.jpg"
+    ],
+    "9.5.2": [
+      "9-12-ionic-properties.jpg"
+    ],
+    "9.6": [
+      "9-11-formulae-ionic.jpg"
+    ],
+    "9.7": [
       "9-08-molecular-mass-water.jpg"
     ],
-    "9.9": [
+    "9.8": [
       "9-09-formula-unit-mass-nacl.jpg"
     ]
   },
   "c9_sound": {
     "10.1": [
-      "10-01-sound-vibration-tuning-fork.jpg"
+      "10-01-production-tuning-fork.jpg"
+    ],
+    "10.1.1": [
+      "10-02-tuning-fork-activities.jpg"
     ],
     "10.2": [
-      "10-02-sound-medium-bell-jar.jpg"
+      "10-03-propagation-medium.jpg"
+    ],
+    "10.2.1": [
+      "10-04-bell-jar-vacuum.jpg"
     ],
     "10.3": [
-      "10-03-longitudinal-compressions.jpg"
+      "10-05-compression-rarefaction.jpg"
     ],
     "10.4": [
-      "10-04-sound-pressure-time-graph.jpg"
+      "10-06-energy-of-sound.jpg"
     ],
     "10.5": [
-      "10-05-wavelength-frequency-period.jpg"
+      "10-07-density-distance-graph.jpg"
     ],
     "10.6": [
-      "10-06-amplitude-intensity-speed.jpg"
+      "10-08-characteristics-wave.jpg"
+    ],
+    "10.6.1": [
+      "10-09-wavelength-period.jpg"
+    ],
+    "10.6.2": [
+      "10-10-amplitude-intensity.jpg"
+    ],
+    "10.6.3": [
+      "10-11-speed-of-sound.jpg"
+    ],
+    "10.6.4": [
+      "10-12-human-perception.jpg"
     ],
     "10.7": [
-      "10-07-wave-speed-frequency-wavelength.jpg"
+      "10-13-reflection-of-sound.jpg"
+    ],
+    "10.7.1": [
+      "10-14-echo-distance.jpg"
+    ],
+    "10.7.2": [
+      "10-15-reverberation.jpg"
     ],
     "10.8": [
-      "10-08-sound-media.jpg"
+      "10-16-ultrasonic-infrasonic.jpg"
     ],
-    "10.9": [
-      "10-09-echo-reverberation.jpg"
-    ],
-    "10.10": [
-      "10-10-pitch-loudness-echolocation.jpg"
+    "10.8.1": [
+      "10-17-echolocation-sonar.jpg"
     ]
   },
   "c9_reproduction9": {

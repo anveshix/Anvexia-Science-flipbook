@@ -165,10 +165,16 @@ def main():
     # The figure study — the explanation printed under a plate's figure key.
     # Plate keyed, so the same picture carries the same reading in every chapter.
     study_map = realistic.get("figureStudy", {})
+    raw_studies = json.dumps(study_map, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
+    b64_studies = base64.b64encode(zlib.compress(raw_studies, 9)).decode("ascii")
+    study_decoder = (
+        'JSON.parse(new TextDecoder().decode(EVUnzlib(Uint8Array.from(atob("'
+        + b64_studies + '"),c=>c.charCodeAt(0)))))'
+    )
     sciverse_js = read("src/sciverse.js")
     assert sciverse_js.count("__EV_FIGURE_STUDY__") == 1
-    sciverse_js = sciverse_js.replace(
-        "__EV_FIGURE_STUDY__", json.dumps(study_map, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
+    sciverse_js = sciverse_js.replace("__EV_FIGURE_STUDY__", study_decoder)
+    print(f"figure studies {len(study_map)} · {len(raw_studies)} raw → {len(b64_studies)} zlib+base64")
 
     css, compacted = compact_bundle_assets(css_raw, src_scripts + [app_resolved, sciverse_js])
     scripts = compacted[:-2] + [unzlib, compacted[-2], compacted[-1]]

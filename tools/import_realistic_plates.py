@@ -164,9 +164,10 @@ EXTRA = {
                   "4.7": [P9 + "motion#2"], "4.8": [P9 + "motion#2"]},
     "c9_forces": {"6.4": [P9 + "newton_laws#2"], "6.5": [P9 + "newton_laws#1"], "6.6": [P9 + "newton_laws#4"],
                   "6.7": [P9 + "newton_laws#2"], "6.8": [P9 + "newton_laws#3"], "6.9": [P9 + "newton_laws#3"]},
-    "c9_sound": {"10.1": [P9 + "sound#1"], "10.2": [P9 + "sound#3"], "10.4": [P9 + "sound#1"], "10.5": [P9 + "sound#1"],
-                 "10.6": [P9 + "sound#1"], "10.7": [P9 + "sound#1"], "10.8": [P9 + "sound#2"],
-                 "10.9": [P9 + "echo_sonar"], "10.10": [P9 + "echo_sonar"]},
+    # Ch 10 was rebuilt on the 17-section NCERT outline; the same speaker artwork
+    # is no longer mapped to three sections and the sonar plate is held by 10.8.1.
+    "c9_sound": {"10.2": [P9 + "sound#3"], "10.7": [P9 + "sound#1"], "10.8": [P9 + "sound#2"],
+                 "10.8.1": [P9 + "echo_sonar"]},
     "c9_earth": {"13.2": [P9 + "differential_heating#1"],
                  "13.3": [P9 + "differential_heating#1", P9 + "differential_heating#2", P9 + "differential_heating#3"],
                  "13.4": [P9 + "sea_land_breeze#1", P9 + "sea_land_breeze#2", P9 + "sea_land_breeze#3"]},

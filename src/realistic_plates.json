@@ -535,30 +535,44 @@
   },
   "c9_atomic_foundations": {
    "9.1": [
-    "rx/conservation_of_mass.webp"
+    "rx/conservation_of_mass.webp",
+    "rx/c9_atomic_9_9.webp"
    ],
    "9.2": [
-    "rx/law_constant_proportion.webp"
+    "rx/law_constant_proportion.webp",
+    "rx/c9_atomic_9_2.webp"
    ],
    "9.3": [
-    "rx/atom.webp"
+    "rx/c9_atomic_9_1.webp"
    ],
    "9.4": [
+    "rx/c9_atomic_9_3.webp",
     "rx/molecule.webp"
    ],
-   "9.5": [
+   "9.4.1": [
     "rx/covalent.webp"
    ],
-   "9.6": [
+   "9.4.2": [
     "rx/ionic_bond_nacl.webp"
    ],
-   "9.7": [
+   "9.5": [
     "rx/writing_chemical_formulae.webp"
    ],
-   "9.8": [
+   "9.5.1": [
+    "rx/c9_atomic_9_5.webp"
+   ],
+   "9.5.2": [
+    "rx/c9_atomic_9_6.webp"
+   ],
+   "9.6": [
+    "rx/c9_atomic_9_4.webp"
+   ],
+   "9.7": [
+    "rx/c9_atomic_9_7.webp",
     "rx/molecular_mass_u.webp"
    ],
-   "9.9": [
+   "9.8": [
+    "rx/c9_atomic_9_8.webp",
     "rx/formula_unit_mass.webp"
    ]
   },
@@ -915,35 +929,60 @@
   },
   "c9_sound": {
    "10.1": [
-    "rx/sound.webp",
-    "rx/sound--1.webp"
-   ],
-   "10.10": [
-    "rx/echo_sonar.webp"
-   ],
-   "10.2": [
-    "rx/sound--3.webp"
-   ],
-   "10.3": [
+    "rx/c10_sound_10_1.webp",
     "rx/sound.webp"
    ],
+   "10.1.1": [
+    "rx/c10_sound_10_1.webp"
+   ],
+   "10.2": [
+    "rx/c10_sound_10_2.webp",
+    "rx/sound--3.webp"
+   ],
+   "10.2.1": [
+    "rx/c10_sound_10_2.webp"
+   ],
+   "10.3": [
+    "rx/c10_sound_10_3.webp",
+    "rx/c10_sound_10_4.webp"
+   ],
    "10.4": [
-    "rx/sound--1.webp"
+    "rx/c10_sound_10_6.webp"
    ],
    "10.5": [
     "rx/sound--1.webp"
    ],
    "10.6": [
-    "rx/sound--1.webp"
+    "rx/sound--1.webp",
+    "rx/c10_sound_10_5.webp"
    ],
-   "10.7": [
-    "rx/sound--1.webp"
+   "10.6.1": [
+    "rx/c10_sound_10_5.webp"
    ],
-   "10.8": [
+   "10.6.2": [
+    "rx/c10_sound_10_6.webp",
     "rx/sound--2.webp"
    ],
-   "10.9": [
-    "rx/echo_sonar.webp"
+   "10.6.3": [
+    "rx/sound--2.webp"
+   ],
+   "10.6.4": [
+    "rx/c10_sound_10_7.webp"
+   ],
+   "10.7": [
+    "rx/c10_sound_10_8.webp"
+   ],
+   "10.7.1": [
+    "rx/c10_sound_10_8.webp"
+   ],
+   "10.7.2": [
+    "rx/c10_sound_10_9.webp"
+   ],
+   "10.8": [
+    "rx/c10_sound_10_10.webp"
+   ],
+   "10.8.1": [
+    "rx/c10_sound_10_10.webp"
    ]
   },
   "c9_tissues": {
@@ -1304,8 +1343,132 @@
    "hi": "यदि बोहर सही थे तो हाइड्रोजन को कुछ ठीक-ठीक रंगों में चमकना चाहिए और बीच में कुछ नहीं। यही व्यवस्था उसकी जाँच करती है। विसर्जन लैम्प हाइड्रोजन को उत्तेजित करता है; प्रिज्म बाहर आने वाले प्रकाश को रंगों में फैला देता है; और लगातार इंद्रधनुष के बजाय तस्वीर में काली पृष्ठभूमि पर अलग-अलग चमकीली रेखाएँ दिखती हैं। हर रेखा एक उछाल है। इलेक्ट्रॉन ऊपर की अनुमत कक्षा से नीचे की ओर गिरता है और ऊर्जा का अंतर एक ठीक तरंगदैर्घ्य के फोटॉन के रूप में दे देता है, और रेखाओं का समूह संभव उछालों का समूह है। रेखाएँ श्रेणियों में बँटती हैं, इस आधार पर कि इलेक्ट्रॉन किस कक्षा पर उतरता है — लाइमन n = 1 तक, बामर n = 2 तक। लगातार नहीं, टुकड़ों में दिखता स्पेक्ट्रम इस बात का सबसे साफ प्रमाण है कि परमाणु के भीतर ऊर्जा निश्चित मात्राओं में आती है।"
   },
   "rx/chemical_bonding_lewis.webp": {
-   "en": "Valency becomes visible the moment you stop counting electrons and start counting what an atom still needs. Around each symbol the dots are electrons; a full set of eight is marked, and a lone pair sitting unused is marked too. An atom that is one dot short will share or take one electron, and that shortage is its valency. The covalent pair in the middle is the same idea carried out: two atoms each contributing one dot to a shared pair, so both now count eight. The metal side of the picture works the other way — the positive ions sit in a lattice and the electrons wander loose between them, which is why a metal conducts. Read the valency of any element here as the number of dots it must gain, lose or share to reach eight.",
-   "hi": "संयोजकता उसी क्षण दिखने लगती है जब आप इलेक्ट्रॉन गिनना छोड़कर यह गिनने लगें कि परमाणु को अभी कितने चाहिए। हर प्रतीक के चारों ओर बिंदु इलेक्ट्रॉन हैं; आठ का पूरा सेट अंकित है, और बिना प्रयोग पड़ा एकाकी युग्म भी अंकित है। जिस परमाणु में एक बिंदु की कमी है वह एक इलेक्ट्रॉन साझा करेगा या ले लेगा, और यही कमी उसकी संयोजकता है। बीच का सहसंयोजक युग्म वही विचार पूरा किए हुए है: दो परमाणु एक-एक बिंदु देकर साझा युग्म बनाते हैं, इसलिए दोनों अब आठ गिनते हैं। चित्र का धातु वाला भाग उलटी तरफ से चलता है — धन आयन जालक में बैठे हैं और इलेक्ट्रॉन उनके बीच खुले घूमते हैं, इसीलिए धातु विद्युत का चालन करती है। यहाँ किसी भी तत्व की संयोजकता को आठ तक पहुँचने के लिए लेने या देने या साझा करने वाले बिंदुओं की संख्या की तरह पढ़िए।"
+   "en": "Five ideas from bonding are set side by side so that the covalent case can be compared with the ionic one. The shared covalent electron pair in the centre is the bond itself, the two electrons that both atoms count towards their outer shell. The non-bonding lone pairs around it show the electrons that take no part in bonding and still fill the shell. The expanded octet geometry of sulfur hexafluoride shows that a central atom can hold more than four pairs, which is why a formula like SF6 exists at all. The sea of mobile delocalised electrons and the positive metal cation lattice on the right belong to a third kind of bonding entirely, where electrons are not shared between two atoms but drift through the whole solid. Read the covalent pairs first, then the lattice: the same outer electrons are being counted in both, only their ownership differs.",
+   "hi": "आबंधन के पाँच विचार साथ रखे गए हैं जिससे सहसंयोजक स्थिति की तुलना आयनिक से की जा सके। बीच का साझा सहसंयोजक इलेक्ट्रॉन युग्म स्वयं आबंध है, वे दो इलेक्ट्रॉन जिन्हें दोनों परमाणु अपने बाहरी कोश में गिनते हैं। उसके आसपास के असहभागी एकाकी युग्म वे इलेक्ट्रॉन दिखाते हैं जो आबंधन में भाग नहीं लेते और फिर भी कोश भरते हैं। सल्फर हेक्साफ्लोराइड की विस्तारित अष्टक ज्यामिति दिखाती है कि केंद्रीय परमाणु चार से अधिक युग्म रख सकता है, इसीलिए SF6 जैसा सूत्र बनता ही है। दाईं ओर गतिशील विस्थापित इलेक्ट्रॉनों का समुद्र और धन धातु धनायन जालक पूरी तरह तीसरे प्रकार के आबंधन के हैं, जहाँ इलेक्ट्रॉन दो परमाणुओं के बीच साझा नहीं होते बल्कि पूरे ठोस में घूमते हैं। पहले सहसंयोजक युग्म पढ़िए, फिर जालक: दोनों में वही बाहरी इलेक्ट्रॉन गिने जा रहे हैं, केवल उनका स्वामित्व बदलता है।"
+  },
+  "rx/conservation_of_mass.webp": {
+   "en": "The picture shows the apparatus that makes the law visible. A conical flask sits on the digital weighing balance and a smaller ignition tube inside it holds the reagent that will start the reaction, while the mouth is closed with a rubber cork so the flask is a sealed system. Nothing can leave a sealed flask, not even a gas, so whatever the balance reads before the two reagents meet it must read afterwards as well: the atoms have only changed partners. That is why the white precipitate seen in the flask after mixing is not new matter but the same atoms in a new arrangement, and why a dropping reading in an open flask is a leak and not a loss of matter. Read the balance first, then the flask, then the cork: the reading is trustworthy only because the cork is there. The ignition tube matters for the same reason, because it keeps the two reagents apart until the flask is already on the pan.",
+   "hi": "चित्र वह उपकरण दिखाता है जो नियम को दिखने योग्य बनाता है। शंक्वाकार फ्लास्क डिजिटल तुला पर रखा है और उसके भीतर छोटी प्रज्वलन नली में वह अभिकर्मक है जो अभिक्रिया शुरू करेगा, जबकि मुँह रबर कॉर्क से बंद है इसलिए फ्लास्क एक बंद तंत्र है। बंद फ्लास्क से कुछ भी बाहर नहीं जा सकता, गैस भी नहीं, इसलिए दोनों अभिकर्मकों के मिलने से पहले तुला जो पाठ्यांक दिखाती है वही बाद में भी दिखानी चाहिए: परमाणुओं ने केवल साथी बदले हैं। इसीलिए मिलाने के बाद फ्लास्क में दिखने वाला सफेद अवक्षेप नया द्रव्य नहीं, वही परमाणु नई व्यवस्था में हैं, और इसीलिए खुले फ्लास्क में घटता पाठ्यांक रिसाव है, द्रव्य की हानि नहीं। पहले तुला पढ़िए, फिर फ्लास्क, फिर कॉर्क: पाठ्यांक भरोसेमंद केवल इसलिए है कि कॉर्क लगा है। प्रज्वलन नली इसी कारण महत्वपूर्ण है, क्योंकि वह दोनों अभिकर्मकों को तब तक अलग रखती है जब तक फ्लास्क पलड़े पर न आ जाए।"
+  },
+  "rx/c9_atomic_9_9.webp": {
+   "en": "Two conical flasks share one balance pan, and neither is lifted off it. The left flask holds a clear solution of sodium sulfate, the right one has just received the barium chloride and now shows a cloudy white solid settling through it, the precipitate of barium sulfate with sodium chloride left in solution. Because both flasks stayed on the pan through the whole transfer, no drop of liquid could be lost on the bench or left behind on a wall, so the reading after mixing is the reading from before. Read the picture as a sequence: two clear solutions weighed together, one poured into the other, a white solid appears, and the balance number does not move. The stirring rod resting across the rim belongs to the same care, because it lets the two solutions mix without anything leaving the pan.",
+   "hi": "एक ही तुला के पलड़े पर दो शंक्वाकार फ्लास्क हैं और उनमें से कोई भी उठाया नहीं गया। बाएँ फ्लास्क में सोडियम सल्फेट का साफ विलयन है, दाएँ फ्लास्क में अभी बेरियम क्लोराइड डाला गया है और अब उसमें बादल जैसा सफेद ठोस बैठता दिख रहा है, जो बेरियम सल्फेट का अवक्षेप है और विलयन में सोडियम क्लोराइड बचा है। चूँकि पूरे स्थानांतरण में दोनों फ्लास्क पलड़े पर ही रहे, बूँद भी बेंच पर नहीं गिरी और दीवार पर नहीं बची, इसलिए मिलाने के बाद का पाठ्यांक पहले जैसा ही है। चित्र को क्रम में पढ़िए: दो साफ विलयन साथ तोले गए, एक को दूसरे में डाला गया, सफेद ठोस दिखा, और तुला का अंक नहीं हिला। किनारे पर रखी काँच की छड़ उसी सावधानी का भाग है, क्योंकि वह दोनों विलयनों को पलड़े से कुछ बाहर जाए बिना मिलाने देती है।"
+  },
+  "rx/law_constant_proportion.webp": {
+   "en": "Four parts of the picture make one argument. In the centre sits a pure compound, water, drawn as a fixed arrangement of two hydrogen atoms to one oxygen atom. Around it the source changes: the same water is shown arriving from different places, and the label states plainly that the composition does not depend on the source. Below, the mass splits into one part of hydrogen and eight parts of oxygen, so the whole compound is nine parts, which is where the 1:8 ratio comes from. Put together, the reading is that purification cannot change a ratio that belongs to the compound itself, and no matter which river or borewell the sample came from, nine grams of it will always give one gram of hydrogen and eight grams of oxygen.",
+   "hi": "चित्र के चार भाग मिलकर एक तर्क बनाते हैं। बीच में शुद्ध यौगिक, जल, दो हाइड्रोजन परमाणुओं और एक ऑक्सीजन परमाणु की निश्चित व्यवस्था के रूप में दिखाया गया है। उसके चारों ओर स्रोत बदलता है: वही जल अलग-अलग जगहों से आता दिखाया गया है, और अंकन स्पष्ट कहता है कि संघटन स्रोत पर निर्भर नहीं करता। नीचे द्रव्यमान एक भाग हाइड्रोजन और आठ भाग ऑक्सीजन में बँटता है, इसलिए पूरा यौगिक नौ भाग का है, और 1:8 का अनुपात यहीं से आता है। सब मिलाकर पढ़ने पर यह निकलता है कि शुद्ध करने से वह अनुपात नहीं बदल सकता जो यौगिक का अपना है, और नमूना किसी भी नदी या बोरवेल का हो, उसके नौ ग्राम सदैव एक ग्राम हाइड्रोजन और आठ ग्राम ऑक्सीजन देंगे।"
+  },
+  "rx/c9_atomic_9_2.webp": {
+   "en": "Three sample bottles stand side by side on the pan of a digital balance, and a glass pipette hangs above the middle one, ready to add a droplet. The bottles come from three different sources, yet they are deliberately drawn to look identical, because that is the entire point: once each sample has been purified, no observer can tell by looking which river or borewell it came from. The pipette adds the last piece of the argument, since adding more of the same water changes only the amount and never the ratio of hydrogen to oxygen inside it. Read the row left to right and the balance below: the same compound, the same fixed proportion by mass, whichever bottle you choose.",
+   "hi": "डिजिटल तुला के पलड़े पर तीन नमूना बोतलें साथ खड़ी हैं और बीच वाली के ऊपर काँच की पिपेट लटकी है जो एक बूँद डालने को तैयार है। बोतलें तीन अलग-अलग स्रोतों से हैं, फिर भी उन्हें जान-बूझकर एक जैसा दिखाया गया है, क्योंकि पूरा मुद्दा यही है: प्रत्येक नमूना शुद्ध हो जाने के बाद देखकर कोई नहीं बता सकता कि वह किस नदी या बोरवेल का है। पिपेट तर्क का अंतिम भाग जोड़ती है, क्योंकि उसी जल की और मात्रा डालने से केवल मात्रा बदलती है, उसके भीतर हाइड्रोजन और ऑक्सीजन का अनुपात कभी नहीं। पंक्ति को बाएँ से दाएँ और नीचे की तुला को पढ़िए: वही यौगिक, वही निश्चित द्रव्यमान अनुपात, चाहे कोई भी बोतल चुन लीजिए।"
+  },
+  "rx/c9_atomic_9_1.webp": {
+   "en": "Every object here is a solid wooden sphere, and not one of them is cut, hollowed or joined to another by anything except a thin brass pin. On the left the large spheres of one element sit apart, on the right the small spheres of a second element sit apart, and in the middle a single large sphere is pinned tightly to two small ones, so the group that forms is fixed in count rather than assembled in whatever number happened to be nearby. That is Dalton's picture exactly: atoms of one element are identical in mass, atoms of different elements differ, and they combine in the ratio of simple whole numbers. Because all the spheres are whole, the picture also carries the other half of the postulate, that an atom is indivisible and is only rearranged, never broken, in a reaction.",
+   "hi": "यहाँ हर वस्तु ठोस लकड़ी का गोला है, और उनमें से कोई भी कटा, खोखला या दूसरे से जुड़ा नहीं है सिवाय एक पतली पीतल की कील के। बाईं ओर एक तत्व के बड़े गोले अलग पड़े हैं, दाईं ओर दूसरे तत्व के छोटे गोले अलग पड़े हैं, और बीच में एक बड़ा गोला दो छोटे गोलों से कसकर कील दिया गया है, इसलिए बनने वाला समूह संख्या में निश्चित है, आसपास जितने भी गोले थे उनसे जोड़ा हुआ नहीं। यही डाल्टन का चित्र है: एक तत्व के परमाणु द्रव्यमान में एक जैसे होते हैं, भिन्न तत्वों के अलग, और वे सरल पूर्ण संख्याओं के अनुपात में मिलते हैं। चूँकि सारे गोले पूरे हैं, चित्र अभिगृहीत का दूसरा आधा भाग भी दिखाता है, कि परमाणु अविभाज्य है और अभिक्रिया में केवल पुनर्व्यवस्थित होता है, टूटता नहीं।"
+  },
+  "rx/c9_atomic_9_3.webp": {
+   "en": "Two glass beads, one indigo and one amber, are shown in three states on one bench. On the left they lie loose and separate. In the middle a spring-loaded brass clamp has pulled them into a single tight doublet, which is what happens when two atoms settle their outer shells by sharing the pair of electrons between them: both nuclei are attracted by the same shared pair and the pair stays firmly joined. On the right the same two beads rest in a shallow brass cradle with a clear gap held open between them, which is what transfer looks like. Nothing binds the two here any more, one partner has taken what it wanted and each carries a charge, and the cradle only keeps them at a fixed distance. Reading the three states in order gives the whole of section 9.4: atoms meet because the bonded arrangement lies at lower energy, and they bond either by sharing or by transferring.",
+   "hi": "दो काँच के मोती, एक गहरा नीला और एक सुनहरा, एक ही बेंच पर तीन अवस्थाओं में दिखाए गए हैं। बाईं ओर वे ढीले और अलग पड़े हैं। बीच में स्प्रिंग वाले पीतल के क्लैंप ने उन्हें खींचकर एक कसा युग्म बना दिया है, जो तब होता है जब दो परमाणु अपने बाहरी कोश उनके बीच के इलेक्ट्रॉन युग्म को साझा करके सँभालते हैं: दोनों नाभिक उसी साझा युग्म से आकर्षित होते हैं और युग्म मजबूती से जुड़ा रहता है। दाईं ओर वही दो मोती उथले पीतल के क्रेडल में स्पष्ट अंतराल के साथ रखे हैं, जो स्थानांतरण जैसा दिखता है। यहाँ अब कोई बंधन नहीं, एक साथी ने जो चाहिए था ले लिया और दोनों पर आवेश है, क्रेडल केवल निश्चित दूरी बनाए रखता है। तीनों अवस्थाएँ क्रम से पढ़ने पर पूरा अनुच्छेद 9.4 खुलता है: परमाणु मिलते हैं क्योंकि बंधी व्यवस्था की ऊर्जा कम होती है, और वे या तो साझा करके बंधते हैं या स्थानांतरित करके।"
+  },
+  "rx/molecule.webp": {
+   "en": "One atom, then one water molecule, then one oxygen molecule and one carbon dioxide molecule are laid out together, and the bonds between the atoms are drawn as the links that hold each molecule in one piece. The single atom on its own has no bond at all, so it is the smallest thing that can still be called that element. In every other unit the atoms are joined in a definite count: two hydrogens with one oxygen, two oxygens with each other, one carbon with two oxygens. The reading is the definition from the section: a molecule is an electrically neutral entity of more than one atom that can exist independently and shows all the properties of that substance, and the force holding its atoms together is the chemical bond.",
+   "hi": "एक परमाणु, फिर एक जल अणु, फिर एक ऑक्सीजन अणु और एक कार्बन डाइऑक्साइड अणु साथ रखे गए हैं, और परमाणुओं के बीच के आबंध वे कड़ियाँ हैं जो प्रत्येक अणु को एक टुकड़े में बाँधती हैं। अकेले परमाणु पर कोई आबंध नहीं है, इसलिए वही सबसे छोटी वस्तु है जिसे उस तत्व का अणु नहीं, परमाणु कहा जा सकता है। बाकी हर इकाई में परमाणु एक निश्चित संख्या में जुड़े हैं: दो हाइड्रोजन एक ऑक्सीजन के साथ, दो ऑक्सीजन आपस में, एक कार्बन दो ऑक्सीजन के साथ। पढ़ने पर यही परिभाषा निकलती है: अणु एक से अधिक परमाणुओं की विद्युत उदासीन इकाई है जो स्वतंत्र रह सकती है और उस पदार्थ के सभी गुण दिखाती है, और उसके परमाणुओं को बाँधने वाला बल रासायनिक आबंध है।"
+  },
+  "rx/c9_atomic_9_5.webp": {
+   "en": "Three wooden models stand in a row on the bench, and the sticks between the spheres are the bonds. The left model has one large sphere joined to one small one by a single brass pin, which is the single bond of hydrogen chloride, one shared pair and no more. The middle model has one large sphere with two small spheres angled away from it, the shape of water: two separate bonds to the same central atom, which is why water needs two hydrogen atoms and not one. The right model has a dark central sphere with four small spheres pointing out in four directions, the tetrahedral shape of methane, one carbon holding four hydrogens at once. Read the models by counting the sticks: one stick means one shared pair, two sticks mean two separate bonds, and four sticks around a single atom mean four hydrogens on one carbon. The picture is the covalent bond drawn as an object you can hold.",
+   "hi": "बेंच पर तीन लकड़ी के प्रतिरूप एक पंक्ति में खड़े हैं, और गोलों के बीच की छड़ें ही आबंध हैं। बाएँ प्रतिरूप में एक बड़ा गोला एक छोटे गोले से एक ही पीतल की कील से जुड़ा है, जो हाइड्रोजन क्लोराइड का एकल आबंध है, एक ही साझा युग्म और बस। बीच के प्रतिरूप में एक बड़े गोले के साथ दो छोटे गोले तिरछे जुड़े हैं, जो जल का आकार है: एक ही केंद्रीय परमाणु से दो अलग आबंध, इसीलिए जल को दो हाइड्रोजन परमाणु चाहिए, एक नहीं। दाईं ओर गहरे केंद्रीय गोले के साथ चार छोटे गोले चार दिशाओं में निकले हैं, जो मीथेन का चतुष्फलकीय आकार है, एक कार्बन एक साथ चार हाइड्रोजन रखता है। प्रतिरूपों को छड़ें गिनकर पढ़िए: एक छड़ का अर्थ एक साझा युग्म, दो छड़ों का अर्थ दो अलग आबंध, और एक ही परमाणु के चारों ओर चार छड़ों का अर्थ एक कार्बन पर चार हाइड्रोजन। चित्र सहसंयोजक आबंध ही है, ऐसी वस्तु के रूप में जिसे हाथ में पकड़ा जा सके।"
+  },
+  "rx/covalent.webp": {
+   "en": "A shared electron pair, a methane molecule, a water molecule, an oxygen molecule and a covalent bond are shown as one set because they are all the same idea at different scales. The shared pair in the centre is the bond itself: two electrons belonging to both atoms at once, so neither atom can claim them and neither is left short. Methane and water then show what a shared pair does when several of them surround one atom, and the oxygen molecule shows what two pairs between the same two atoms look like, the double bond. The reading is that a covalent bond is not a thing added to the atoms but the sharing itself, and that the number of shared pairs decides whether the bond is single, double or triple.",
+   "hi": "एक साझा इलेक्ट्रॉन युग्म, मीथेन अणु, जल अणु, ऑक्सीजन अणु और एक सहसंयोजक आबंध एक साथ दिखाए गए हैं क्योंकि ये सब एक ही विचार हैं, भिन्न पैमानों पर। बीच का साझा युग्म स्वयं आबंध है: दो इलेक्ट्रॉन जो एक साथ दोनों परमाणुओं के हैं, इसलिए न कोई उन्हें अपना कह सकता है न कोई कमी में रहता है। फिर मीथेन और जल दिखाते हैं कि जब एक परमाणु के चारों ओर कई साझा युग्म हों तो क्या होता है, और ऑक्सीजन अणु दिखाता है कि उन्हीं दो परमाणुओं के बीच दो युग्म कैसे दिखते हैं, अर्थात् द्वि-आबंध। पढ़ने पर यह निकलता है कि सहसंयोजक आबंध परमाणुओं पर जोड़ी गई कोई वस्तु नहीं, साझाकरण ही है, और साझा युग्मों की संख्या ही तय करती है कि आबंध एकल, द्वि या त्रि होगा।"
+  },
+  "rx/ionic_bond_nacl.webp": {
+   "en": "A sodium atom with the configuration 2,8,1 stands on one side and a chlorine atom with 2,8,7 on the other. The arrow between them is the single electron that changes hands, and the two products on the right are what remains: sodium has lost its lone outer electron and is left with eleven protons against ten electrons, so it is a sodium ion carrying a positive charge, while chlorine has gained that electron and now holds eighteen against seventeen, so it is a chloride ion carrying a negative charge. Read the picture by following the arrow: one electron moves, both atoms reach the stable arrangement of a noble gas, and the two charged species that result attract each other. That attraction between opposite charges is the ionic bond, and because it acts in every direction the ions pack into a crystal instead of closing into a single molecule.",
+   "hi": "एक ओर 2,8,1 विन्यास वाला सोडियम परमाणु और दूसरी ओर 2,8,7 विन्यास वाला क्लोरीन परमाणु खड़ा है। उनके बीच का बाण वह एक इलेक्ट्रॉन है जो हाथ बदलता है, और दाईं ओर दो उत्पाद हैं जो बचते हैं: सोडियम ने अपना अकेला बाहरी इलेक्ट्रॉन खो दिया है और उसके पास दस इलेक्ट्रॉनों के मुकाबले ग्यारह प्रोटॉन हैं, इसलिए वह धन आवेश वाला सोडियम आयन है, जबकि क्लोरीन ने वह इलेक्ट्रॉन ले लिया है और अब सत्रह के मुकाबले अठारह रखता है, इसलिए वह ऋण आवेश वाला क्लोराइड आयन है। चित्र को बाण के पीछे-पीछे पढ़िए: एक इलेक्ट्रॉन चलता है, दोनों परमाणु उत्कृष्ट गैस जैसी स्थायी व्यवस्था पा लेते हैं, और बनने वाली दो आवेशित स्पीशीज़ एक-दूसरे को आकर्षित करती हैं। विपरीत आवेशों के बीच यही आकर्षण आयनिक आबंध है, और चूँकि वह हर दिशा में काम करता है, आयन एक अणु में बंद होने के बजाय क्रिस्टल में जम जाते हैं।"
+  },
+  "rx/writing_chemical_formulae.webp": {
+   "en": "Four formulae are laid out as worked examples rather than as a list to memorise. Sodium carbonate shows the cation written first and the anion next, the order that every ionic formula follows. The bracket rule appears as calcium hydroxide, where one calcium ion holds two hydroxide groups, so the group is wrapped in brackets before the subscript is added. Ammonium sulfate shows the same bracket rule working with two polyatomic ions at once, both carrying a charge of their own. Read them in order and the method falls out: write the cation, write the anion, cross the numbers down as subscripts, reduce them to the simplest ratio, and bracket any polyatomic ion that is needed more than once.",
+   "hi": "चार सूत्र याद करने की सूची के रूप में नहीं, हल किए उदाहरणों के रूप में रखे गए हैं। सोडियम कार्बोनेट दिखाता है कि पहले धनायन और उसके बाद ऋणायन लिखा जाता है, यही क्रम हर आयनिक सूत्र में चलता है। कोष्ठक का नियम कैल्शियम हाइड्रॉक्साइड में दिखता है, जहाँ एक कैल्शियम आयन दो हाइड्रॉक्साइड समूह रखता है, इसलिए अंक लगाने से पहले समूह को कोष्ठक में लिया जाता है। अमोनियम सल्फेट वही कोष्ठक नियम एक साथ दो बहुपरमाणुक आयनों के साथ दिखाता है, जिनमें से दोनों का अपना आवेश है। इन्हें क्रम से पढ़िए और विधि स्वयं निकल आती है: धनायन लिखिए, ऋणायन लिखिए, संख्याएँ नीचे अंकों के रूप में पार कीजिए, उन्हें सरलतम अनुपात तक घटाइए, और जो बहुपरमाणुक आयन एक से अधिक बार चाहिए उसे कोष्ठक में रखिए।"
+  },
+  "rx/c9_atomic_9_6.webp": {
+   "en": "A slotted wooden tray holds four wells of glass beads, and the beads are the charges. The first well has two indigo beads, the second three amber ones, so the cation and the anion bring valencies of two and three to the table. The third well has one indigo bead and two amber ones, and the fourth has two indigo and three amber. Beside the tray a small brass balance carries matched sets of beads and sits at level, which is the rule the whole method obeys: the formula has to be written so that the total positive charge equals the total negative charge. Read the wells as candidate formulae and then check them against the balance, and the criss-cross stops being a trick to memorise: the indigo count of the first well drops onto the amber symbol and the amber count of the second drops onto the indigo symbol, purely so that the numbers come out equal on both sides.",
+   "hi": "खाँचेदार लकड़ी की ट्रे में काँच के मोतियों के चार गड्ढे हैं, और मोती ही आवेश हैं। पहले गड्ढे में दो नीले मोती, दूसरे में तीन सुनहरे, इसलिए धनायन और ऋणायन क्रमशः दो और तीन की संयोजकता सामने रखते हैं। तीसरे गड्ढे में एक नीला और दो सुनहरे मोती हैं, और चौथे में दो नीले तथा तीन सुनहरे। ट्रे के पास छोटी पीतल की तुला पर मोतियों के मिलते समूह हैं और वह क्षैतिज है, यही वह नियम है जिसका पूरी विधि पालन करती है: सूत्र ऐसा लिखा जाना चाहिए कि कुल धन आवेश कुल ऋण आवेश के बराबर हो। गड्ढों को संभावित सूत्र मानकर पढ़िए और फिर तुला से जाँचिए, तब तिर्यक गुणन रटने की तरकीब नहीं रह जाता: पहले गड्ढे की नीली गिनती सुनहरे प्रतीक पर उतरती है और दूसरे की सुनहरी गिनती नीले प्रतीक पर, केवल इसलिए कि दोनों ओर संख्याएँ बराबर निकलें।"
+  },
+  "rx/c9_atomic_9_4.webp": {
+   "en": "The conductivity set-up is drawn as a real bench experiment. Two graphite electrodes pass through holes in a piece of cardboard and dip into a beaker of clear salt solution, a 9 V battery at the left feeds them through two wires, and a small bulb lies ready to be put in series. On the right stand four watch-glasses of solid samples, so the same test can be repeated for each one: sodium chloride, copper sulfate, sugar and a waxy covalent solid. Read the picture as the two halves of the question. With a solid sample in the gap the bulb stays dark, because the ions in a crystal are locked in place and cannot carry charge anywhere. With the sample dissolved the bulb glows, because water has pulled the ions apart and they are now free to move to the electrodes. Sugar dissolves just as readily, yet its solution has no ions to carry the current, so that glass stays dark as well.",
+   "hi": "चालकता की व्यवस्था वास्तविक बेंच प्रयोग की तरह बनाई गई है। दो ग्रेफाइट इलेक्ट्रोड गत्ते के छिद्रों से होकर साफ नमक के विलयन वाले बीकर में उतरते हैं, बाईं ओर 9 V की बैटरी दो तारों से उन्हें धारा देती है, और छोटा बल्ब श्रेणी में लगाने को तैयार पड़ा है। दाईं ओर ठोस नमूनों की चार काँच की तश्तरियाँ हैं, जिससे वही परीक्षण हर नमूने पर दोहराया जा सके: सोडियम क्लोराइड, कॉपर सल्फेट, शक्कर और एक मोम जैसा सहसंयोजक ठोस। चित्र को प्रश्न के दो भागों की तरह पढ़िए। ठोस नमूना बीच में हो तो बल्ब बंद रहता है, क्योंकि क्रिस्टल के आयन अपनी जगह बंधे हैं और आवेश कहीं ले जा नहीं सकते। नमूना घुला हो तो बल्ब जलता है, क्योंकि पानी ने आयनों को अलग कर दिया है और वे अब इलेक्ट्रोडों तक जाने को स्वतंत्र हैं। शक्कर भी उतनी ही आसानी से घुलती है, फिर भी उसके विलयन में धारा ले जाने वाले आयन नहीं, इसलिए वह तश्तरी भी बंद ही रहती है।"
+  },
+  "rx/c9_atomic_9_7.webp": {
+   "en": "A brass two-pan balance stands level, and that level beam is the whole statement of the section. On the left pan sits a wooden ball-and-stick model, a large sphere and two small ones joined by pins, standing for one molecule. On the right pan sits a heap of solid brass weights. The beam does not dip either way, so the parts of the molecule, added one by one, come to exactly the sum of the weights opposite. Read the picture as the arithmetic of molecular mass: you do not weigh a molecule, you add the atomic masses of the atoms it contains, and the equal pans are what tells you the addition has been done correctly. Change one small sphere for a heavier one and the left pan sinks, which is precisely why the molecular mass of carbon dioxide is larger than that of water.",
+   "hi": "पीतल की दो पलड़ों वाली तुला क्षैतिज खड़ी है, और वही क्षैतिज डंडी इस अनुच्छेद का पूरा कथन है। बाएँ पलड़े पर लकड़ी का गोली-छड़ी प्रतिरूप है, एक बड़ा गोला और दो छोटे गोले कीलों से जुड़े, जो एक अणु को दर्शाते हैं। दाईं ओर ठोस पीतल के बाटों का ढेर है। डंडी किसी ओर नहीं झुकती, इसलिए अणु के भाग एक-एक जोड़कर ठीक सामने के बाटों के योग तक पहुँचते हैं। चित्र को अणु द्रव्यमान के गणित की तरह पढ़िए: आप अणु को तोलते नहीं, उसमें उपस्थित परमाणुओं के परमाणु द्रव्यमान जोड़ते हैं, और बराबर पलड़े यह बताते हैं कि जोड़ सही हुआ। एक छोटा गोला भारी गोले से बदल दीजिए और बायाँ पलड़ा झुक जाएगा, इसीलिए कार्बन डाइऑक्साइड का अणु द्रव्यमान जल से अधिक है।"
+  },
+  "rx/molecular_mass_u.webp": {
+   "en": "Four quantities are set out together so that the addition can be read off directly. The water molecule carries the total of 18 u, the nitric acid molecule the total of 63 u, and beside each one the atomic masses that were added to reach it. The unified atomic mass unit stands in the middle, because 18 u and 63 u only mean something once the unit is fixed: one-twelfth of the mass of a carbon-12 atom. Read across a row and you are doing the calculation; read down a column and you are checking that the same element keeps the same atomic mass in every compound, which is what makes the additive method work at all.",
+   "hi": "चार राशियाँ साथ रखी गई हैं जिससे जोड़ सीधे पढ़ा जा सके। जल अणु पर कुल 18 u है, नाइट्रिक अम्ल अणु पर कुल 63 u है, और प्रत्येक के पास वे परमाणु द्रव्यमान हैं जिन्हें जोड़कर यह कुल मिला। बीच में एकीकृत परमाणु द्रव्यमान इकाई है, क्योंकि 18 u और 63 u का अर्थ तभी है जब इकाई तय हो: कार्बन-12 परमाणु के द्रव्यमान का बारहवाँ भाग। किसी पंक्ति को आर-पार पढ़िए और आप गणना कर रहे हैं; किसी स्तंभ को ऊपर-नीचे पढ़िए और आप जाँच रहे हैं कि एक ही तत्व का परमाणु द्रव्यमान हर यौगिक में वही रहता है, और यही जोड़ने की विधि को काम करने देता है।"
+  },
+  "rx/c9_atomic_9_8.webp": {
+   "en": "A large repeating lattice of alternating dark and pale spheres stands on the left, threaded on thin brass rods into a regular three-dimensional grid, and the alternating order never breaks. On the right, in a small brass frame, sits a single block lifted out of that lattice holding just one sphere of each colour. The two objects together make the point the section needs: an ionic compound is the lattice, not any one block of it, so there is no molecule to weigh and no formula that describes a single unit. The block on the right is the formula unit, the simplest whole-number ratio of ions, and the mass of that one block is the formula unit mass. Read the lattice first and then the little frame, and it is clear why the same method of adding atomic masses still works even though nothing here is a molecule.",
+   "hi": "बाईं ओर एकांतर गहरे और हल्के गोलों का बड़ा दोहराया जाने वाला जालक खड़ा है, पतली पीतल की छड़ों पर नियमित त्रिविमीय जाल में पिरोया हुआ, और एकांतर क्रम कहीं नहीं टूटता। दाईं ओर छोटे पीतल के ढाँचे में उसी जालक से निकाला गया एक गुटका है जिसमें हर रंग का एक ही गोला है। दोनों वस्तुएँ मिलकर वही बात कहती हैं जो अनुच्छेद को चाहिए: आयनिक यौगिक वह जालक है, उसका कोई एक गुटका नहीं, इसलिए तोलने को कोई अणु नहीं और कोई सूत्र किसी एक इकाई का वर्णन नहीं करता। दाईं ओर का गुटका सूत्र इकाई है, आयनों का सरलतम पूर्ण संख्या अनुपात, और उसी एक गुटके का द्रव्यमान सूत्र इकाई द्रव्यमान है। पहले जालक पढ़िए और फिर छोटा ढाँचा, और स्पष्ट हो जाता है कि परमाणु द्रव्यमान जोड़ने की वही विधि यहाँ भी क्यों चलती है, जबकि यहाँ कुछ भी अणु नहीं है।"
+  },
+  "rx/formula_unit_mass.webp": {
+   "en": "The 3-D ionic lattice fills the picture, and one small box inside it is marked out as the formula unit, one sodium ion to one chloride ion. Because the lattice repeats without end, the mass cannot be assigned to a molecule, so it is assigned to that single marked box. The two worked masses, sodium chloride at 58.5 u and calcium chloride at 111 u, then show the same additive arithmetic applied to the contents of a box rather than to a molecule, with the second one carrying two chloride ions for each calcium ion. Read the lattice, then the marked box, then the numbers: the formula unit mass is the mass of the simplest ion ratio, and doubling the chloride content of the box doubles that part of the sum.",
+   "hi": "त्रिविमीय आयनिक जालक पूरा चित्र भरता है, और उसके भीतर एक छोटा बक्सा सूत्र इकाई के रूप में चिह्नित है, एक सोडियम आयन और एक क्लोराइड आयन। चूँकि जालक बिना अंत के दोहराता है, द्रव्यमान किसी अणु को नहीं दिया जा सकता, इसलिए वह उसी एक चिह्नित बक्से को दिया जाता है। फिर दो हल किए द्रव्यमान, सोडियम क्लोराइड 58.5 u और कैल्शियम क्लोराइड 111 u, वही जोड़ने वाला गणित अणु के बजाय बक्से की सामग्री पर लागू दिखाते हैं, और दूसरे में प्रत्येक कैल्शियम आयन के लिए दो क्लोराइड आयन हैं। पहले जालक पढ़िए, फिर चिह्नित बक्सा, फिर संख्याएँ: सूत्र इकाई द्रव्यमान सरलतम आयन अनुपात का द्रव्यमान है, और बक्से में क्लोराइड की मात्रा दुगुनी करने से योग का वह भाग भी दुगुना हो जाता है।"
+  },
+  "rx/c10_sound_10_1.webp": {
+   "en": "Everything in the picture is a part of one experiment. A gloved hand holds the fork by the stem, not by the prongs, because gripping a prong would damp the very vibration being demonstrated. The two upright prongs are the tines, and the flat black block under them is the soft rubber pad they were struck against: a pad rather than a bench, because a hard strike dents the metal and adds a clang of its own. After the strike the prongs move back and forth hundreds of times a second while the stem barely moves at all, which is why the stem is the safe place to hold. Read the picture from the rubber pad upward: pad, prongs, stem, hand. The damp smear on the pad marks the contact that started the vibration, and it is that vibration, not the metal itself, that we hear.",
+   "hi": "चित्र में हर वस्तु एक ही प्रयोग का भाग है। दस्ताने वाला हाथ स्वरित्र को डंडी से पकड़े है, भुजाओं से नहीं, क्योंकि भुजा दबाने से वही कम्पन मंद पड़ जाता जिसे दिखाना है। दो सीधी भुजाएँ ही दंत हैं, और उनके नीचे काला चपटा टुकड़ा मुलायम रबर का गद्दा है जिस पर उन्हें मारा गया: बेंच के बजाय गद्दा, क्योंकि कठोर आघात धातु को गड्ढा देता है और अपनी भी आवाज़ जोड़ देता है। आघात के बाद भुजाएँ सेकंड में सैकड़ों बार आगे-पीछे होती हैं जबकि डंडी लगभग नहीं हिलती, इसीलिए डंडी पकड़ने की सुरक्षित जगह है। चित्र को रबर के गद्दे से ऊपर की ओर पढ़िए: गद्दा, भुजाएँ, डंडी, हाथ। गद्दे पर की नमी वाली लकीर उस संपर्क को दिखाती है जिससे कम्पन शुरू हुआ, और हम उसी कम्पन को सुनते हैं, धातु को नहीं।"
+  },
+  "rx/c10_sound_10_2.webp": {
+   "en": "The jar is the whole argument, and the pump is what makes the argument work. Inside the sealed glass jar an electric bell hangs on a short post with its little hammer against the gong, and while air fills the jar the ringing comes through clearly. The rubber gasket and the steel base plate are what make the seal airtight, and the hose running to the rotary pump is the only way air can leave. Read the picture in the order the experiment runs: seal the jar, ring the bell, draw the air out, and the sound fades while the hammer is still visibly striking. Nothing about the bell changed, so the missing ingredient was the air. Let the air back in and the ringing returns, which is why the jar with air in it is the normal case and the evacuated jar is the one being explained.",
+   "hi": "जार ही पूरा तर्क है, और पंप वह चीज़ है जिससे तर्क काम करता है। मुहरबंद काँच के जार में विद्युत घंटी एक छोटे खंभे पर लटकी है और उसका छोटा हथौड़ा घंटी पर टिका है, तथा जब तक जार में हवा है घंटी की आवाज़ साफ़ आती है। रबर गैसकेट और इस्पात की आधार पट्ट ही मुहर को वायुरुद्ध बनाती हैं, और घूर्णी पंप तक जाने वाली नली ही वह मार्ग है जिससे हवा बाहर जा सकती है। चित्र को उसी क्रम में पढ़िए जिसमें प्रयोग चलता है: जार बंद कीजिए, घंटी बजाइए, हवा निकालिए, और ध्वनि मंद पड़ती जाती है जबकि हथौड़ा स्पष्ट रूप से अभी भी चोट कर रहा है। घंटी में कुछ नहीं बदला, इसलिए जो चीज़ गायब हुई वह हवा थी। हवा वापस भरने पर आवाज़ लौट आती है, इसीलिए हवा भरा जार सामान्य स्थिति है और निर्वातित जार वह है जिसकी व्याख्या की जा रही है।"
+  },
+  "rx/c10_sound_10_3.webp": {
+   "en": "The dust in the tube is a picture of the air you cannot see. A loudspeaker is pressed against one end and drives the air inside back and forth along the tube, so the powder gathers into dense bands where the air is momentarily squeezed and thins out in the clear gaps where it is stretched. Those dense bands are the compressions and the clear gaps are the rarefactions, and the important thing is that they alternate all the way down the tube in the direction the sound is travelling. Read along the tube from the speaker: squeeze, stretch, squeeze, stretch. The powder is not travelling along the tube, it is only marking where the air is packed and where it is loose, which is exactly what a sound wave is: a moving pattern of density, not moving air.",
+   "hi": "नली में पड़ा पाउडर उस हवा का चित्र है जिसे आप देख नहीं सकते। एक सिरे पर लाउडस्पीकर लगा है और वह भीतर की हवा को नली के साथ आगे-पीछे चलाता है, इसलिए पाउडर वहाँ घनी पट्टियों में जम जाता है जहाँ हवा क्षण भर के लिए दब जाती है और वहाँ विरल हो जाता है जहाँ वह खिंच जाती है। वे घनी पट्टियाँ संपीडन हैं और साफ़ खाली अंतराल विरलन, और मुख्य बात यह है कि वे नली के आर-पार उसी दिशा में बारी-बारी आते हैं जिस दिशा में ध्वनि चल रही है। स्पीकर से नली के साथ-साथ पढ़िए: दबाव, खिंचाव, दबाव, खिंचाव। पाउडर नली के साथ यात्रा नहीं कर रहा, वह केवल यह चिह्नित कर रहा है कि हवा कहाँ ठसी है और कहाँ ढीली, और ध्वनि तरंग ठीक यही है: घनत्व का चलता प्रतिरूप, चलती हवा नहीं।"
+  },
+  "rx/c10_sound_10_5.webp": {
+   "en": "Four small beads hang from one taut steel wire, and the equal gaps between them are the whole measurement. The distance from the first bead to the second is one repeat of the pattern, and the second to the third is exactly the same again, because the wave repeats identically every wavelength. Read any two neighbouring beads rather than the first and the last: one wavelength is one step of the pattern, not the whole wire. The same spacing measured in time instead of distance gives the time period, and counting how many such steps pass a fixed point each second gives the frequency. Put those two facts together with the speed and you have v = ν × λ, which is why a wave in a given medium cannot change its frequency without changing its wavelength.",
+   "hi": "एक तनी इस्पात तार से चार छोटे मोती लटके हैं, और उनके बीच के बराबर अंतराल ही पूरा मापन है। पहले मोती से दूसरे तक की दूरी प्रतिरूप की एक पुनरावृत्ति है, और दूसरे से तीसरे तक ठीक वही फिर से, क्योंकि तरंग हर तरंगदैर्घ्य पर एक जैसी दोहराई जाती है। पहले और अंतिम के बजाय किन्हीं दो पड़ोसी मोतियों को पढ़िए: एक तरंगदैर्घ्य प्रतिरूप का एक कदम है, पूरा तार नहीं। यही अंतराल यदि दूरी के बजाय समय में मापा जाए तो आवर्तकाल मिलता है, और प्रति सेकंड कितने ऐसे कदम किसी स्थिर बिंदु से गुज़रते हैं यह गिनने पर आवृत्ति। इन दो तथ्यों को चाल के साथ जोड़िए और v = ν × λ मिलता है, इसीलिए किसी दिए गए माध्यम में तरंग आवृत्ति बदले बिना तरंगदैर्घ्य नहीं बदल सकती।"
+  },
+  "rx/c10_sound_10_6.webp": {
+   "en": "Three identical funnels, three identical balls, and one difference only: how far each ball has to fall. The lowest ball sits almost on the funnel mouth, the middle one about twice as high, the highest one highest of all. When a ball drops it strikes the air in the funnel and pushes a puff of air through the rubber tube into the collecting beaker below, and a ball dropped from higher strikes harder and sends a bigger puff. Read the three columns left to right and the pattern is the amplitude: the same apparatus, the same funnel, and a bigger effect from a bigger drop. Raise the ball further and the beaker receives more air while the shape of the disturbance stays the same, which is exactly the difference between a loud sound and a soft one.",
+   "hi": "तीन एक जैसे कीप, तीन एक जैसे गोले, और केवल एक अंतर: हर गोले को कितनी दूर गिरना है। सबसे नीचे वाला गोला लगभग कीप के मुँह पर है, बीच वाला लगभग दोगुनी ऊँचाई पर, और सबसे ऊपर वाला सबसे ऊँचा। गोला गिरकर कीप की हवा पर चोट करता है और हवा का एक झोंका रबर की नली से होकर नीचे इकट्ठा करने वाले बीकर में धकेल देता है, और ऊँचाई से गिरा गोला ज़ोर से चोट करके बड़ा झोंका भेजता है। तीनों स्तंभों को बाएँ से दाएँ पढ़िए और प्रतिरूप आयाम ही है: वही उपकरण, वही कीप, और बड़ी गिरावट से बड़ा प्रभाव। गोला और ऊँचा उठाइए और बीकर को अधिक हवा मिलती है जबकि व्याघात का आकार वही रहता है, और तेज़ तथा मंद ध्वनि में ठीक यही अंतर है।"
+  },
+  "rx/c10_sound_10_7.webp": {
+   "en": "Four hardwood balls of very different sizes sit in a row of brass cups, with one tuning fork standing behind them as a reference. The balls are not a musical scale, they are a way of holding four clearly different frequencies side by side so the eye can compare what the ear has to judge: the tiny ball is the shrill end and the large ball the deep end. Read them left to right and the pitch rises or falls depending on which way you read. The fork behind is the standard the whole chapter keeps returning to, because a fork gives nearly a single frequency while the balls only stand in for many. The point of the row is that pitch is perceived frequency, and that separating a sound's frequency from its loudness takes a comparison like this one.",
+   "hi": "बहुत भिन्न आकार के चार लकड़ी के गोले पीतल के कटोरों की पंक्ति में रखे हैं, और उनके पीछे संदर्भ के रूप में एक स्वरित्र खड़ा है। गोले कोई संगीत स्वरमाला नहीं हैं, वे चार स्पष्ट रूप से भिन्न आवृत्तियों को पास-पास रखने का तरीका हैं जिससे आँख वह तुलना कर सके जो कान को करनी है: छोटा गोला तीखा सिरा है और बड़ा गोला गहरा सिरा। इन्हें बाएँ से दाएँ पढ़िए और तारत्व ऊपर या नीचे जाता है, इस पर निर्भर कि किस ओर से पढ़ते हैं। पीछे खड़ा स्वरित्र वह मानक है जिस पर यह पूरा अध्याय बार-बार लौटता है, क्योंकि स्वरित्र लगभग एक ही आवृत्ति देता है जबकि गोले केवल अनेक के प्रतिनिधि हैं। पंक्ति का मर्म यह है कि तारत्व अनुभव की गई आवृत्ति है, और किसी ध्वनि की आवृत्ति को उसकी प्रबलता से अलग करने के लिए ऐसी ही तुलना चाहिए।"
+  },
+  "rx/c10_sound_10_8.webp": {
+   "en": "This is the echo experiment laid out as a distance problem. A horn stands at one end of the bench and faces a flat granite slab at the other, and between them a measured rope runs along the surface with three evenly spaced clicks resting on it. The horn sends a sound, the slab is rigid and smooth so it reflects that sound almost completely, and the returning sound is heard as a second click after the first. Read the bench as one line: horn, measured gap, slab. The distance that matters is out and back, so the gap is half the total path, which is exactly why the minimum echo distance comes out near 17 m for a 0.1 s delay. Cover the slab with felt and the reflection weakens, which is the absorbing case the softer objects in the room represent.",
+   "hi": "यह प्रतिध्वनि का प्रयोग दूरी के प्रश्न के रूप में सजाया गया है। बेंच के एक सिरे पर हॉर्न खड़ा है और दूसरे सिरे पर सपाट ग्रेनाइट पट्ट की ओर मुँह किए है, और उनके बीच सतह पर एक मापी गई रस्सी बिछी है जिस पर तीन बराबर दूरी की टिकें रखी हैं। हॉर्न ध्वनि भेजता है, पट्ट कठोर और चिकनी है इसलिए वह उस ध्वनि को लगभग पूरा परावर्तित कर देती है, और लौटती ध्वनि पहली टिक के बाद दूसरी टिक के रूप में सुनाई देती है। बेंच को एक रेखा की तरह पढ़िए: हॉर्न, मापा हुआ अंतराल, पट्ट। जो दूरी मायने रखती है वह जाने और लौटने की है, इसलिए अंतराल कुल पथ का आधा है, और इसीलिए 0.1 s विलंब के लिए न्यूनतम प्रतिध्वनि दूरी लगभग 17 m आती है। पट्ट को महसूस से ढक दीजिए और परावर्तन कमज़ोर पड़ जाता है, यही वह अवशोषक स्थिति है जिसका प्रतिनिधित्व कमरे की मुलायम वस्तुएँ करती हैं।"
+  },
+  "rx/c10_sound_10_9.webp": {
+   "en": "Two plates that differ in one respect only, and that one respect explains why a concert hall is draped in fabric. On the left the plate is bare polished steel, hard and smooth, so sound arriving at it bounces back almost completely and a listener hears a strong reflection. On the right the plate carries the same shape but its face is covered in a thick layer of soft felt, which soaks up the sound and returns very little, so the same click comes back faint or not at all. Read the pair as a single comparison, because everything except the surface is identical: same plate, same ball, same distance. A rough surface would behave like a third case, scattering the sound in many directions instead of reflecting or absorbing it, which is why the law of reflection alone is not enough to predict what you hear in a room.",
+   "hi": "दो पट्टें जो केवल एक बात में भिन्न हैं, और वही एक बात समझाती है कि संगीत हॉल में कपड़े क्यों लटकाए जाते हैं। बाईं ओर की पट्ट नंगी पॉलिश की हुई इस्पात है, कठोर और चिकनी, इसलिए उस पर पहुँचकर ध्वनि लगभग पूरी लौट आती है और श्रोता को प्रबल परावर्तन सुनाई देता है। दाईं ओर वही आकार की पट्ट है पर उसका मुँह मोटी मुलायम महसूस की परत से ढका है, जो ध्वनि सोख लेती है और बहुत कम लौटाती है, इसलिए वही टिक मंद सुनाई देती है या बिल्कुल नहीं। इस जोड़ी को एक ही तुलना की तरह पढ़िए, क्योंकि सतह के अतिरिक्त सब कुछ एक जैसा है: वही पट्ट, वही गोला, वही दूरी। खुरदरी सतह तीसरी स्थिति की तरह व्यवहार करेगी, वह ध्वनि को परावर्तित या अवशोषित करने के बजाय अनेक दिशाओं में बिखेर देगी, इसीलिए केवल परावर्तन का नियम यह बताने के लिए पर्याप्त नहीं कि कमरे में आपको क्या सुनाई देगा।"
+  },
+  "rx/c10_sound_10_10.webp": {
+   "en": "The detector is not making the sound, it is listening for a sound that nobody in the room can hear. A bat in the dark sends out bursts of ultrasonic waves far above 20 kHz, those bursts bounce off the moths circling the lamp, and the returning echoes tell the bat where the prey is: the same send, reflect and half-the-path rule that sonar uses under water. The hand-held detector gathers those echoes with a dish and turns them into clicks loud enough for a human ear, which is why the same instrument is used to survey bats, to measure a room, and to sense an obstacle behind a reversing car. Read the picture as three distances in a row: bat to moth, bat to detector, detector to ear.",
+   "hi": "संसूचक ध्वनि पैदा नहीं कर रहा, वह ऐसी ध्वनि सुन रहा है जिसे कमरे में कोई सुन नहीं सकता। अंधेरे में चमगादड़ 20 kHz से बहुत ऊपर की पराश्रव्य तरंगों के स्फुलिंग छोड़ता है, वे स्फुलिंग लैंप के चारों ओर मँडराते पतंगों से टकराकर लौटते हैं, और लौटती प्रतिध्वनियाँ चमगादड़ को बताती हैं कि शिकार कहाँ है: वही भेजो, परावर्तित करो और आधा पथ लो का नियम जो सोनार जल के नीचे प्रयोग करता है। हाथ में पकड़ा संसूचक उन प्रतिध्वनियों को तश्तरी से समेटकर मनुष्य के कान के लिए उतनी प्रबल टिकों में बदल देता है, इसीलिए वही उपकरण चमगादड़ों की गणना में, कमरे को मापने में और पीछे हटती कार के पीछे की बाधा भाँपने में प्रयोग होता है। चित्र को एक पंक्ति में तीन दूरियों की तरह पढ़िए: चमगादड़ से पतंगे तक, चमगादड़ से संसूचक तक, संसूचक से कान तक।"
+  },
+  "rx/sound--2.webp": {
+   "en": "Amplitude is what this plate is really about. Two waves are drawn against the same distance axis, and the crests line up with each other because the two have the same wavelength, but one curve rises much higher above the average density line than the other. The taller curve carries the greater amplitude and therefore the greater energy, which is the difference between a shout and a whisper at the same pitch. Read the crest heights against the dashed average line before reading the spacing: height answers how loud, spacing answers how high the note. The same amplitude idea explains why a wave spreads thinner as it travels, since the energy is shared over a wider and wider front.",
+   "hi": "इस पट्ट का विषय वस्तुतः आयाम है। एक ही दूरी अक्ष पर दो तरंगें खींची गई हैं, और दोनों के शिखर एक-दूसरे के साथ सीधे हैं क्योंकि दोनों का तरंगदैर्घ्य वही है, पर एक वक्र औसत घनत्व रेखा से दूसरे की तुलना में कहीं ऊँचा उठता है। ऊँचा वक्र अधिक आयाम और इसलिए अधिक ऊर्जा रखता है, और यही एक ही तारत्व पर चीख और फुसफुसाहट का अंतर है। अंतराल पढ़ने से पहले शिखरों की ऊँचाई को बिंदुयुक्त औसत रेखा के सापेक्ष पढ़िए: ऊँचाई बताती है कितना तेज़, अंतराल बताता है स्वर कितना ऊँचा। यही आयाम का विचार यह भी समझाता है कि तरंग चलते-चलते पतली क्यों पड़ती है, क्योंकि ऊर्जा बड़े से बड़े मोर्चे पर बँटती जाती है।"
+  },
+  "rx/sound--3.webp": {
+   "en": "The medium question is settled by what is present between the source and the listener. The same speaker and the same pattern of dense and sparse bands are drawn, but the space around the wave is what matters: where there are particles the wave can be carried, and where there are none it cannot. Read the bands first, then look at what fills the gaps, because the bands are only a description of how the particles are packed. Remove the particles and the pattern has nothing to travel in, which is exactly why a bell ringing inside an evacuated jar cannot be heard. The plate is the visual form of the sentence that sound is a mechanical wave and needs a material medium.",
+   "hi": "माध्यम का प्रश्न इसी से तय होता है कि स्रोत और श्रोता के बीच क्या मौजूद है। वही स्पीकर और घनी तथा विरल पट्टियों का वही प्रतिरूप खींचा गया है, पर तरंग के चारों ओर का स्थान ही मायने रखता है: जहाँ कण हैं वहाँ तरंग ढोई जा सकती है, और जहाँ नहीं हैं वहाँ नहीं। पहले पट्टियाँ पढ़िए, फिर देखिए कि अंतरालों में क्या भरा है, क्योंकि पट्टियाँ केवल यह बताती हैं कि कण कैसे ठसे हैं। कण हटा दीजिए और प्रतिरूप के पास चलने की कोई जगह नहीं बचती, और इसीलिए निर्वातित जार में बजती घंटी सुनाई नहीं देती। यह पट्ट उस वाक्य का दृश्य रूप है कि ध्वनि यांत्रिक तरंग है और उसे भौतिक माध्यम चाहिए।"
+  },
+  "rx/sound.webp": {
+   "en": "The picture sets a tuning fork beside the wave it sends out. On the left the fork stands with its two prongs and its stem, and in front of it the air is drawn as evenly spaced dots at rest. Once a prong moves inward it squeezes the nearest dots together into a dark dense band, and when it swings back those same dots spread out into a pale thin band, so the pattern running away from the fork is a regular alternation of compression and rarefaction. Read from the fork outward and the bands get neither closer nor farther apart, because the wave is travelling through a uniform medium. The single fact worth carrying away is that the dots do not travel with the wave: each dot only shifts a little about its own place while the dense band moves past it.",
+   "hi": "चित्र एक स्वरित्र को उसकी छोड़ी हुई तरंग के बगल में रखता है। बाईं ओर स्वरित्र अपनी दो भुजाओं और डंडी के साथ खड़ा है, और उसके सामने हवा को विराम अवस्था में बराबर दूरी के बिंदुओं के रूप में दिखाया गया है। भुजा भीतर आते ही वह निकटतम बिंदुओं को दबाकर एक गहरी घनी पट्टी बना देती है, और पीछे हटते ही वही बिंदु फैलकर हल्की पतली पट्टी बन जाते हैं, इसलिए स्वरित्र से दूर जाता प्रतिरूप संपीडन और विरलन का नियमित एकांतर है। स्वरित्र से बाहर की ओर पढ़िए और पट्टियाँ न पास आती हैं न दूर जाती हैं, क्योंकि तरंग एक समान माध्यम से चल रही है। साथ ले जाने योग्य एक बात यह है कि बिंदु तरंग के साथ यात्रा नहीं करते: हर बिंदु अपनी जगह के आसपास थोड़ा ही हिलता है जबकि घनी पट्टी उसे पार कर जाती है।"
+  },
+  "rx/sound--1.webp": {
+   "en": "This plate puts the same wave into two graphs so the two views can be compared directly. Along the top a loudspeaker drives the air and the pattern of dense and sparse regions runs away from it, drawn as displacement against distance: this is what the medium looks like at one instant, spread out through space. Along the bottom the same wave is drawn at a single fixed point, as displacement against time: this is what one particle does as the wave passes. Read the wavelength λ along the top and the time period along the bottom, and notice that both curves have the same shape because they describe the same wave. The speaker in both is the vibrating source, and the spacing of the pattern is what tells you the frequency once you know the speed.",
+   "hi": "यह पट्ट एक ही तरंग को दो आलेखों में रखती है जिससे दोनों दृष्टियों की सीधी तुलना हो सके। ऊपर लाउडस्पीकर हवा को चलाता है और घने तथा विरल क्षेत्रों का प्रतिरूप उससे दूर जाता है, जिसे दूरी के सापेक्ष विस्थापन के रूप में खींचा गया है: यही माध्यम एक क्षण में अंतरिक्ष में फैला हुआ जैसा दिखता है। नीचे वही तरंग किसी एक स्थिर बिंदु पर समय के सापेक्ष विस्थापन के रूप में खींची गई है: यही एक कण करता है जब तरंग गुज़रती है। ऊपर तरंगदैर्घ्य λ और नीचे आवर्तकाल पढ़िए, और ध्यान दीजिए कि दोनों वक्रों का आकार एक ही है क्योंकि वे एक ही तरंग बता रहे हैं। दोनों में लाउडस्पीकर कम्पनशील स्रोत है, और प्रतिरूप का अंतराल ही वह है जो चाल जानने पर आवृत्ति बताता है।"
+  },
+  "rx/c10_sound_10_4.webp": {
+   "en": "Four forms of the same brass wire are laid in a row, and the difference between them is what the medium does when a wave passes. The coil at the left can be squeezed and released, so a push travels along it as a moving band of close turns and open turns, exactly the compression and rarefaction pattern of a sound wave. The straight wire carries a much faster disturbance but shows nothing at rest, and the rigid rod barely moves at all, which is why a solid transmits sound fastest. Read the row left to right and the spring is the one that best shows a longitudinal wave: the metal does not travel, only the squeeze does.",
+   "hi": "एक ही पीतल के तार के चार रूप एक पंक्ति में रखे हैं, और उनमें जो अंतर है वही बताता है कि तरंग गुज़रते समय माध्यम क्या करता है। बाईं ओर की कुंडली को दबाया और छोड़ा जा सकता है, इसलिए धक्का उसमें पास-पास और खुले फेरों की चलती पट्टी के रूप में आगे बढ़ता है, ठीक ध्वनि तरंग के संपीडन और विरलन के प्रतिरूप की तरह। सीधा तार बहुत तेज़ व्याघात ढोता है पर विराम अवस्था में कुछ नहीं दिखाता, और दृढ़ छड़ लगभग नहीं हिलती, इसीलिए ठोस ध्वनि सबसे तेज़ पहुँचाता है। पंक्ति को बाएँ से दाएँ पढ़िए और स्प्रिंग ही सबसे अच्छी तरह अनुदैर्घ्य तरंग दिखाती है: धातु यात्रा नहीं करती, केवल दबाव करता है।"
   }
  },
  "labels": {
@@ -6323,104 +6486,6 @@
     "w": 268,
     "x": 1126,
     "y": 14
-   }
-  ],
-  "rx/echo_sonar.webp": [
-   {
-    "anchor_x": 310,
-    "anchor_y": 645,
-    "en": "Ocean Seabed (d = v·t/2)",
-    "h": 66,
-    "hi": "समुद्री तल गहराई",
-    "info_en": "Ocean Seabed (d = v·t/2): labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "समुद्री तल गहराई: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 14,
-    "y": 14
-   },
-   {
-    "anchor_x": 359,
-    "anchor_y": 261,
-    "en": "SONAR Transmitter & Detector",
-    "h": 66,
-    "hi": "सोनार प्रेषित्र व संसूचक",
-    "info_en": "SONAR Transmitter & Detector: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "सोनार प्रेषित्र व संसूचक: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 292,
-    "y": 14
-   },
-   {
-    "anchor_x": 359,
-    "anchor_y": 353,
-    "en": "Transmitted Sound Pulse",
-    "h": 66,
-    "hi": "प्रेषित ध्वनि तरंग",
-    "info_en": "Transmitted Sound Pulse: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "प्रेषित ध्वनि तरंग: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 570,
-    "y": 14
-   },
-   {
-    "anchor_x": 472,
-    "anchor_y": 484,
-    "en": "Reflected Seabed Echo",
-    "h": 66,
-    "hi": "समुद्र तल से परावर्तित प्रतिध्वनि",
-    "info_en": "Reflected Seabed Echo: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "समुद्र तल से परावर्तित प्रतिध्वनि: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 848,
-    "y": 14
-   },
-   {
-    "anchor_x": 845,
-    "anchor_y": 399,
-    "en": "Acoustic Sound Source",
-    "h": 66,
-    "hi": "ध्वनि स्रोत (स्पीकर)",
-    "info_en": "Acoustic Sound Source: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "ध्वनि स्रोत (स्पीकर): “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 268,
-    "x": 1126,
-    "y": 14
-   },
-   {
-    "anchor_x": 1014,
-    "anchor_y": 207,
-    "en": "Parabolic Echo Receiver",
-    "h": 66,
-    "hi": "परवलयिक प्रतिध्वनि ग्राही",
-    "info_en": "Parabolic Echo Receiver: labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "परवलयिक प्रतिध्वनि ग्राही: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 453,
-    "x": 14,
-    "y": 90
-   },
-   {
-    "anchor_x": 1098,
-    "anchor_y": 392,
-    "en": "Reflected Echo (≥ 0.1 s)",
-    "h": 66,
-    "hi": "परावर्तित प्रतिध्वनि (≥ 0.1 s)",
-    "info_en": "Reflected Echo (≥ 0.1 s): labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "परावर्तित प्रतिध्वनि (≥ 0.1 s): “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 453,
-    "x": 477,
-    "y": 90
-   },
-   {
-    "anchor_x": 1253,
-    "anchor_y": 338,
-    "en": "Rigid Reflecting Wall (d ≥ 17.2 m)",
-    "h": 66,
-    "hi": "कठोर परावर्तक सतह",
-    "info_en": "Rigid Reflecting Wall (d ≥ 17.2 m): labelled part of the illustration “Echo Reflection & SONAR”. Illustrative, not to scale.",
-    "info_hi": "कठोर परावर्तक सतह: “प्रतिध्वनि व सोनार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 453,
-    "x": 940,
-    "y": 90
    }
   ],
   "rx/ecosystem_biotic_abiotic.webp": [
@@ -20425,6 +20490,1184 @@
     "h": 92,
     "anchor_x": 900,
     "anchor_y": 470
+   }
+  ],
+  "rx/c9_atomic_9_1.webp": [
+   {
+    "anchor_x": 150,
+    "anchor_y": 400,
+    "en": "Large Sphere (Atom)",
+    "hi": "बड़ा गोला (परमाणु)",
+    "info_en": "Large Sphere (Atom): labelled part of the illustration “Indivisible Atoms”. Illustrative, not to scale.",
+    "info_hi": "बड़ा गोला (परमाणु): “अविभाज्य परमाणु” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 480,
+    "anchor_y": 360,
+    "en": "Solid, Not Hollow",
+    "hi": "ठोस, खोखला नहीं",
+    "info_en": "Solid, Not Hollow: labelled part of the illustration “Indivisible Atoms”. Illustrative, not to scale.",
+    "info_hi": "ठोस, खोखला नहीं: “अविभाज्य परमाणु” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 450,
+    "en": "Combined Pair",
+    "hi": "संयुक्त युग्म",
+    "info_en": "Combined Pair: labelled part of the illustration “Indivisible Atoms”. Illustrative, not to scale.",
+    "info_hi": "संयुक्त युग्म: “अविभाज्य परमाणु” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 830,
+    "anchor_y": 450,
+    "en": "Fixed Atom Count",
+    "hi": "निश्चित पूर्ण संख्या",
+    "info_en": "Fixed Whole Number Count: labelled part of the illustration “Indivisible Atoms”. Illustrative, not to scale.",
+    "info_hi": "निश्चित पूर्ण संख्या: “अविभाज्य परमाणु” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1150,
+    "anchor_y": 430,
+    "en": "Small Sphere (Atom)",
+    "hi": "छोटा गोला (परमाणु)",
+    "info_en": "Small Sphere (Atom): labelled part of the illustration “Indivisible Atoms”. Illustrative, not to scale.",
+    "info_hi": "छोटा गोला (परमाणु): “अविभाज्य परमाणु” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c9_atomic_9_2.webp": [
+   {
+    "anchor_x": 575,
+    "anchor_y": 400,
+    "en": "Sample from Source 1",
+    "hi": "स्रोत 1 का नमूना",
+    "info_en": "Sample from Source 1: labelled part of the illustration “Constant Proportions”. Illustrative, not to scale.",
+    "info_hi": "स्रोत 1 का नमूना: “निश्चित अनुपात” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 400,
+    "en": "Sample from Source 2",
+    "hi": "स्रोत 2 का नमूना",
+    "info_en": "Sample from Source 2: labelled part of the illustration “Constant Proportions”. Illustrative, not to scale.",
+    "info_hi": "स्रोत 2 का नमूना: “निश्चित अनुपात” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 815,
+    "anchor_y": 400,
+    "en": "Sample from Source 3",
+    "hi": "स्रोत 3 का नमूना",
+    "info_en": "Sample from Source 3: labelled part of the illustration “Constant Proportions”. Illustrative, not to scale.",
+    "info_hi": "स्रोत 3 का नमूना: “निश्चित अनुपात” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 620,
+    "en": "Identical Composition",
+    "hi": "समान संघटन",
+    "info_en": "Identical Composition: labelled part of the illustration “Constant Proportions”. Illustrative, not to scale.",
+    "info_hi": "समान संघटन: “निश्चित अनुपात” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1060,
+    "anchor_y": 610,
+    "en": "Droplet Added, Ratio Fixed",
+    "hi": "बूँद डाली, अनुपात वही",
+    "info_en": "Droplet Added, Ratio Fixed: labelled part of the illustration “Constant Proportions”. Illustrative, not to scale.",
+    "info_hi": "बूँद डाली, अनुपात वही: “निश्चित अनुपात” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c9_atomic_9_3.webp": [
+   {
+    "anchor_x": 168,
+    "anchor_y": 400,
+    "en": "Atom of A",
+    "hi": "A का परमाणु",
+    "info_en": "Atom of A: labelled part of the illustration “Sharing or Transferring”. Illustrative, not to scale.",
+    "info_hi": "A का परमाणु: “साझाकरण या स्थानांतरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 368,
+    "anchor_y": 400,
+    "en": "Atom of B",
+    "hi": "B का परमाणु",
+    "info_en": "Atom of B: labelled part of the illustration “Sharing or Transferring”. Illustrative, not to scale.",
+    "info_hi": "B का परमाणु: “साझाकरण या स्थानांतरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 678,
+    "anchor_y": 380,
+    "en": "Combined Pair",
+    "hi": "संयुक्त युग्म",
+    "info_en": "Combined Pair: labelled part of the illustration “Sharing or Transferring”. Illustrative, not to scale.",
+    "info_hi": "संयुक्त युग्म: “साझाकरण या स्थानांतरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 930,
+    "anchor_y": 380,
+    "en": "Atom Never Divided",
+    "hi": "परमाणु कभी विभाजित नहीं",
+    "info_en": "Atom Never Divided: labelled part of the illustration “Sharing or Transferring”. Illustrative, not to scale.",
+    "info_hi": "परमाणु कभी विभाजित नहीं: “साझाकरण या स्थानांतरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1180,
+    "anchor_y": 400,
+    "en": "Held Apart",
+    "hi": "अलग रखे गए",
+    "info_en": "Held Apart: labelled part of the illustration “Sharing or Transferring”. Illustrative, not to scale.",
+    "info_hi": "अलग रखे गए: “साझाकरण या स्थानांतरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c9_atomic_9_4.webp": [
+   {
+    "anchor_x": 480,
+    "anchor_y": 300,
+    "en": "Electrodes",
+    "hi": "इलेक्ट्रोड",
+    "info_en": "Electrodes: labelled part of the illustration “Conductivity Test”. Illustrative, not to scale.",
+    "info_hi": "इलेक्ट्रोड: “चालकता परीक्षण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 480,
+    "en": "Solution in Beaker",
+    "hi": "बीकर में विलयन",
+    "info_en": "Solution in Beaker: labelled part of the illustration “Conductivity Test”. Illustrative, not to scale.",
+    "info_hi": "बीकर में विलयन: “चालकता परीक्षण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 555,
+    "anchor_y": 335,
+    "en": "Cardboard Cover",
+    "hi": "गत्ते का ढक्कन",
+    "info_en": "Cardboard Cover: labelled part of the illustration “Conductivity Test”. Illustrative, not to scale.",
+    "info_hi": "गत्ते का ढक्कन: “चालकता परीक्षण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 935,
+    "anchor_y": 500,
+    "en": "Solid Samples",
+    "hi": "ठोस नमूने",
+    "info_en": "Solid Samples: labelled part of the illustration “Conductivity Test”. Illustrative, not to scale.",
+    "info_hi": "ठोस नमूने: “चालकता परीक्षण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 345,
+    "anchor_y": 520,
+    "en": "Battery",
+    "hi": "अल्प वोल्टता बैटरी",
+    "info_en": "Low-Voltage Battery: labelled part of the illustration “Conductivity Test”. Illustrative, not to scale.",
+    "info_hi": "अल्प वोल्टता बैटरी: “चालकता परीक्षण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c9_atomic_9_5.webp": [
+   {
+    "anchor_x": 200,
+    "anchor_y": 420,
+    "en": "One Bond, One Pair",
+    "hi": "एक बंध, एक युग्म",
+    "info_en": "One Bond, One Pair: labelled part of the illustration “Covalent Models”. Illustrative, not to scale.",
+    "info_hi": "एक बंध, एक युग्म: “सहसंयोजक प्रतिरूप” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 685,
+    "anchor_y": 350,
+    "en": "Central Atom",
+    "hi": "केंद्रीय परमाणु",
+    "info_en": "Central Atom: labelled part of the illustration “Covalent Models”. Illustrative, not to scale.",
+    "info_hi": "केंद्रीय परमाणु: “सहसंयोजक प्रतिरूप” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 830,
+    "anchor_y": 470,
+    "en": "Two Shared Pairs",
+    "hi": "दो साझा युग्म",
+    "info_en": "Two Shared Pairs: labelled part of the illustration “Covalent Models”. Illustrative, not to scale.",
+    "info_hi": "दो साझा युग्म: “सहसंयोजक प्रतिरूप” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1115,
+    "anchor_y": 355,
+    "en": "One Atom, Four Bonds",
+    "hi": "एक परमाणु, चार बंध",
+    "info_en": "One Atom, Four Bonds: labelled part of the illustration “Covalent Models”. Illustrative, not to scale.",
+    "info_hi": "एक परमाणु, चार बंध: “सहसंयोजक प्रतिरूप” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1215,
+    "anchor_y": 520,
+    "en": "Short Brass Pin",
+    "hi": "छोटी पीतल की कील",
+    "info_en": "Short Brass Pin: labelled part of the illustration “Covalent Models”. Illustrative, not to scale.",
+    "info_hi": "छोटी पीतल की कील: “सहसंयोजक प्रतिरूप” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c9_atomic_9_6.webp": [
+   {
+    "anchor_x": 205,
+    "anchor_y": 400,
+    "en": "Two Cation Charges",
+    "hi": "दो धन आवेश",
+    "info_en": "Two Cation Charges: labelled part of the illustration “Criss-Cross Charges”. Illustrative, not to scale.",
+    "info_hi": "दो धन आवेश: “आवेशों का तिर्यक गुणन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 405,
+    "anchor_y": 400,
+    "en": "Three Anion Charges",
+    "hi": "तीन ऋण आवेश",
+    "info_en": "Three Anion Charges: labelled part of the illustration “Criss-Cross Charges”. Illustrative, not to scale.",
+    "info_hi": "तीन ऋण आवेश: “आवेशों का तिर्यक गुणन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 400,
+    "en": "1 Cation, 2 Anions",
+    "hi": "एक धन + दो ऋण",
+    "info_en": "One Cation + Two Anions: labelled part of the illustration “Criss-Cross Charges”. Illustrative, not to scale.",
+    "info_hi": "एक धन + दो ऋण: “आवेशों का तिर्यक गुणन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 822,
+    "anchor_y": 400,
+    "en": "2 Cations, 3 Anions",
+    "hi": "दो धन + तीन ऋण",
+    "info_en": "Two Cations + Three Anions: labelled part of the illustration “Criss-Cross Charges”. Illustrative, not to scale.",
+    "info_hi": "दो धन + तीन ऋण: “आवेशों का तिर्यक गुणन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1105,
+    "anchor_y": 380,
+    "en": "Charges Balance",
+    "hi": "आवेश संतुलित हों",
+    "info_en": "Charges Must Balance: labelled part of the illustration “Criss-Cross Charges”. Illustrative, not to scale.",
+    "info_hi": "आवेश संतुलित हों: “आवेशों का तिर्यक गुणन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c9_atomic_9_7.webp": [
+   {
+    "anchor_x": 365,
+    "anchor_y": 470,
+    "en": "Model Molecule",
+    "hi": "गोली-छड़ी प्रतिरूप",
+    "info_en": "Ball-and-Stick Model: labelled part of the illustration “Molecular Mass”. Illustrative, not to scale.",
+    "info_hi": "गोली-छड़ी प्रतिरूप: “अणु द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 610,
+    "en": "Pan Not Lower",
+    "hi": "बायाँ पलड़ा नीचे नहीं",
+    "info_en": "Left Pan Unlowered: labelled part of the illustration “Molecular Mass”. Illustrative, not to scale.",
+    "info_hi": "बायाँ पलड़ा नीचे नहीं: “अणु द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 1030,
+    "anchor_y": 480,
+    "en": "Brass Weights",
+    "hi": "पीतल के बाट",
+    "info_en": "Brass Weights: labelled part of the illustration “Molecular Mass”. Illustrative, not to scale.",
+    "info_hi": "पीतल के बाट: “अणु द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1040,
+    "anchor_y": 610,
+    "en": "Pan Not Lower",
+    "hi": "दायाँ पलड़ा नीचे नहीं",
+    "info_en": "Right Pan Unlowered: labelled part of the illustration “Molecular Mass”. Illustrative, not to scale.",
+    "info_hi": "दायाँ पलड़ा नीचे नहीं: “अणु द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 240,
+    "en": "Level Beam",
+    "hi": "क्षैतिज डंडी",
+    "info_en": "Level Beam: labelled part of the illustration “Molecular Mass”. Illustrative, not to scale.",
+    "info_hi": "क्षैतिज डंडी: “अणु द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c9_atomic_9_8.webp": [
+   {
+    "anchor_x": 460,
+    "anchor_y": 320,
+    "en": "Ion Lattice",
+    "hi": "दोहराया गया आयन जालक",
+    "info_en": "Repeating Ion Lattice: labelled part of the illustration “Formula Unit Mass”. Illustrative, not to scale.",
+    "info_hi": "दोहराया गया आयन जालक: “सूत्र इकाई द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 380,
+    "en": "Alternate Charges",
+    "hi": "एकांतर आवेश",
+    "info_en": "Alternating Charges: labelled part of the illustration “Formula Unit Mass”. Illustrative, not to scale.",
+    "info_hi": "एकांतर आवेश: “सूत्र इकाई द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 1040,
+    "anchor_y": 520,
+    "en": "Simplest Block",
+    "hi": "सरलतम अनुपात गुटका",
+    "info_en": "Simplest Ratio Block: labelled part of the illustration “Formula Unit Mass”. Illustrative, not to scale.",
+    "info_hi": "सरलतम अनुपात गुटका: “सूत्र इकाई द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1000,
+    "anchor_y": 570,
+    "en": "Mass of the Block",
+    "hi": "एक गुटके का द्रव्यमान",
+    "info_en": "Mass of One Block: labelled part of the illustration “Formula Unit Mass”. Illustrative, not to scale.",
+    "info_hi": "एक गुटके का द्रव्यमान: “सूत्र इकाई द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 620,
+    "en": "No Molecules",
+    "hi": "अलग अणु नहीं",
+    "info_en": "No Separate Molecules: labelled part of the illustration “Formula Unit Mass”. Illustrative, not to scale.",
+    "info_hi": "अलग अणु नहीं: “सूत्र इकाई द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c9_atomic_9_9.webp": [
+   {
+    "anchor_x": 600,
+    "anchor_y": 380,
+    "en": "Flask A: Sodium Sulfate",
+    "hi": "फ्लास्क A: सोडियम सल्फेट",
+    "info_en": "Flask A: Sodium Sulfate: labelled part of the illustration “Mass Before and After”. Illustrative, not to scale.",
+    "info_hi": "फ्लास्क A: सोडियम सल्फेट: “पहले और बाद का द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 765,
+    "anchor_y": 380,
+    "en": "Flask B Poured In",
+    "hi": "फ्लास्क B डाला गया",
+    "info_en": "Flask B Poured In: labelled part of the illustration “Mass Before and After”. Illustrative, not to scale.",
+    "info_hi": "फ्लास्क B डाला गया: “पहले और बाद का द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 760,
+    "anchor_y": 430,
+    "en": "White Precipitate",
+    "hi": "सफेद अवक्षेप",
+    "info_en": "White Precipitate: labelled part of the illustration “Mass Before and After”. Illustrative, not to scale.",
+    "info_hi": "सफेद अवक्षेप: “पहले और बाद का द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 640,
+    "anchor_y": 570,
+    "en": "Both Flasks Still on Pan",
+    "hi": "दोनों फ्लास्क पलड़े पर",
+    "info_en": "Both Flasks Still on Pan: labelled part of the illustration “Mass Before and After”. Illustrative, not to scale.",
+    "info_hi": "दोनों फ्लास्क पलड़े पर: “पहले और बाद का द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 905,
+    "anchor_y": 250,
+    "en": "Stirring Rod",
+    "hi": "काँच की छड़",
+    "info_en": "Stirring Rod: labelled part of the illustration “Mass Before and After”. Illustrative, not to scale.",
+    "info_hi": "काँच की छड़: “पहले और बाद का द्रव्यमान” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_1.webp": [
+   {
+    "anchor_x": 690,
+    "anchor_y": 215,
+    "en": "Prongs (Tines)",
+    "hi": "भुजाएँ (दंत)",
+    "info_en": "Prongs (Tines): labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "भुजाएँ (दंत): “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 300,
+    "en": "Stem",
+    "hi": "डंडी",
+    "info_en": "Stem: labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "डंडी: “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 520,
+    "en": "Soft Rubber Pad",
+    "hi": "मुलायम रबर गद्दा",
+    "info_en": "Soft Rubber Pad: labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "मुलायम रबर गद्दा: “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 430,
+    "en": "Stem Grip",
+    "hi": "डंडी से पकड़ा",
+    "info_en": "Held by the Stem: labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "डंडी से पकड़ा: “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 880,
+    "anchor_y": 560,
+    "en": "Bench Surface",
+    "hi": "बेंच की सतह",
+    "info_en": "Bench Surface: labelled part of the illustration “Struck Tuning Fork”. Illustrative, not to scale.",
+    "info_hi": "बेंच की सतह: “आघातित स्वरित्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_2.webp": [
+   {
+    "anchor_x": 640,
+    "anchor_y": 300,
+    "en": "Sealed Jar",
+    "hi": "बंद काँच का जार",
+    "info_en": "Sealed Glass Jar: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "बंद काँच का जार: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 380,
+    "en": "Electric Bell",
+    "hi": "विद्युत घंटी",
+    "info_en": "Electric Bell: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "विद्युत घंटी: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 640,
+    "anchor_y": 560,
+    "en": "Rubber Gasket",
+    "hi": "रबर गैसकेट",
+    "info_en": "Rubber Gasket: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "रबर गैसकेट: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 880,
+    "anchor_y": 520,
+    "en": "Vacuum Hose",
+    "hi": "निर्वात नली",
+    "info_en": "Vacuum Hose: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "निर्वात नली: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1100,
+    "anchor_y": 500,
+    "en": "Rotary Pump",
+    "hi": "घूर्णी पंप",
+    "info_en": "Rotary Pump: labelled part of the illustration “Bell in a Vacuum Jar”. Illustrative, not to scale.",
+    "info_hi": "घूर्णी पंप: “निर्वात जार में घंटी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_3.webp": [
+   {
+    "anchor_x": 175,
+    "anchor_y": 300,
+    "en": "Speaker",
+    "hi": "लाउडस्पीकर",
+    "info_en": "Loudspeaker: labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "लाउडस्पीकर: “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 430,
+    "anchor_y": 380,
+    "en": "Squeezed Air",
+    "hi": "संपीडन (घना)",
+    "info_en": "Compression (Dense): labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "संपीडन (घना): “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 610,
+    "anchor_y": 380,
+    "en": "Thinned Air",
+    "hi": "विरलन (विरल)",
+    "info_en": "Rarefaction (Sparse): labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "विरलन (विरल): “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 920,
+    "anchor_y": 380,
+    "en": "Equal Bands",
+    "hi": "एकांतर पट्टियाँ",
+    "info_en": "Alternating Bands: labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "एकांतर पट्टियाँ: “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1130,
+    "anchor_y": 470,
+    "en": "Glass Tube",
+    "hi": "काँच की नली",
+    "info_en": "Glass Tube: labelled part of the illustration “Compressions and Rarefactions”. Illustrative, not to scale.",
+    "info_hi": "काँच की नली: “संपीडन और विरलन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_5.webp": [
+   {
+    "anchor_x": 230,
+    "anchor_y": 400,
+    "en": "First Bead",
+    "hi": "पहला मोती",
+    "info_en": "First Bead: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "पहला मोती: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 430,
+    "en": "Second Bead",
+    "hi": "दूसरा मोती",
+    "info_en": "Second Bead: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "दूसरा मोती: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 890,
+    "anchor_y": 440,
+    "en": "Third Bead",
+    "hi": "तीसरा मोती",
+    "info_en": "Third Bead: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "तीसरा मोती: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1195,
+    "anchor_y": 455,
+    "en": "Fourth Bead",
+    "hi": "चौथा मोती",
+    "info_en": "Fourth Bead: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "चौथा मोती: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 300,
+    "en": "Taut Steel Wire",
+    "hi": "तनी इस्पात तार",
+    "info_en": "Taut Steel Wire: labelled part of the illustration “One Wavelength”. Illustrative, not to scale.",
+    "info_hi": "तनी इस्पात तार: “एक तरंगदैर्घ्य” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_6.webp": [
+   {
+    "anchor_x": 386,
+    "anchor_y": 300,
+    "en": "Lowest Ball",
+    "hi": "एक ऊँचाई पर गोला",
+    "info_en": "Ball at One Height: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "एक ऊँचाई पर गोला: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 690,
+    "anchor_y": 220,
+    "en": "Higher Ball",
+    "hi": "दोगुनी ऊँचाई पर गोला",
+    "info_en": "Ball Twice as High: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "दोगुनी ऊँचाई पर गोला: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 975,
+    "anchor_y": 115,
+    "en": "Ball Highest",
+    "hi": "सबसे ऊँचा गोला",
+    "info_en": "Ball Highest: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "सबसे ऊँचा गोला: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 390,
+    "anchor_y": 380,
+    "en": "Funnel Mouth",
+    "hi": "कीप का मुँह",
+    "info_en": "Funnel Mouth: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "कीप का मुँह: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1040,
+    "anchor_y": 620,
+    "en": "Beaker",
+    "hi": "इकट्ठा करता बीकर",
+    "info_en": "Collecting Beaker: labelled part of the illustration “Falling Ball, Moving Air”. Illustrative, not to scale.",
+    "info_hi": "इकट्ठा करता बीकर: “गिरता गोला, चलती हवा” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_7.webp": [
+   {
+    "anchor_x": 240,
+    "anchor_y": 420,
+    "en": "Smallest Ball",
+    "hi": "सबसे छोटा गोला",
+    "info_en": "Smallest Ball: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "सबसे छोटा गोला: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 480,
+    "anchor_y": 430,
+    "en": "Small Ball",
+    "hi": "छोटा गोला",
+    "info_en": "Small Ball: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "छोटा गोला: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 720,
+    "anchor_y": 430,
+    "en": "Medium Ball",
+    "hi": "मध्यम गोला",
+    "info_en": "Medium Ball: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "मध्यम गोला: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 960,
+    "anchor_y": 430,
+    "en": "Largest Ball",
+    "hi": "सबसे बड़ा गोला",
+    "info_en": "Largest Ball: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "सबसे बड़ा गोला: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 1170,
+    "anchor_y": 350,
+    "en": "Reference Fork",
+    "hi": "संदर्भ स्वरित्र",
+    "info_en": "Reference Fork: labelled part of the illustration “Comparing Pitch”. Illustrative, not to scale.",
+    "info_hi": "संदर्भ स्वरित्र: “तारत्व की तुलना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_8.webp": [
+   {
+    "anchor_x": 200,
+    "anchor_y": 390,
+    "en": "Acoustic Horn",
+    "hi": "ध्वनिक हॉर्न",
+    "info_en": "Acoustic Horn: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "ध्वनिक हॉर्न: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 1240,
+    "anchor_y": 380,
+    "en": "Granite Slab",
+    "hi": "कठोर ग्रेनाइट पट्ट",
+    "info_en": "Rigid Granite Slab: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "कठोर ग्रेनाइट पट्ट: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 600,
+    "en": "Measured Rope",
+    "hi": "मापी गई रस्सी",
+    "info_en": "Measured Rope: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "मापी गई रस्सी: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 520,
+    "anchor_y": 620,
+    "en": "First Click",
+    "hi": "पहली टिक",
+    "info_en": "First Click: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "पहली टिक: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 900,
+    "anchor_y": 620,
+    "en": "Third Click",
+    "hi": "तीसरी टिक",
+    "info_en": "Third Click: labelled part of the illustration “Echo Distance”. Illustrative, not to scale.",
+    "info_hi": "तीसरी टिक: “प्रतिध्वनि की दूरी” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_9.webp": [
+   {
+    "anchor_x": 240,
+    "anchor_y": 300,
+    "en": "Bare Plate",
+    "hi": "नंगी इस्पात पट्ट",
+    "info_en": "Bare Steel Plate: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "नंगी इस्पात पट्ट: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 1130,
+    "anchor_y": 330,
+    "en": "Felt Plate",
+    "hi": "महसूस से ढकी पट्ट",
+    "info_en": "Felt-Covered Plate: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "महसूस से ढकी पट्ट: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 600,
+    "en": "Brass Ball",
+    "hi": "पीतल का गोला",
+    "info_en": "Brass Ball: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "पीतल का गोला: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 620,
+    "en": "Soft Felt Layer",
+    "hi": "मुलायम महसूस की परत",
+    "info_en": "Soft Felt Layer: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "मुलायम महसूस की परत: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 980,
+    "anchor_y": 600,
+    "en": "Other Ball",
+    "hi": "वही गोला, दूसरी ओर",
+    "info_en": "Same Ball, Other Side: labelled part of the illustration “Absorbing or Reflecting”. Illustrative, not to scale.",
+    "info_hi": "वही गोला, दूसरी ओर: “अवशोषण या परावर्तन” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_10.webp": [
+   {
+    "anchor_x": 430,
+    "anchor_y": 380,
+    "en": "Bat Detector",
+    "hi": "चमगादड़ संसूचक",
+    "info_en": "Bat Detector: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "चमगादड़ संसूचक: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 520,
+    "anchor_y": 300,
+    "en": "Parabolic Dish",
+    "hi": "परवलयिक तश्तरी",
+    "info_en": "Parabolic Dish: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "परवलयिक तश्तरी: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 380,
+    "anchor_y": 470,
+    "en": "Tuning Dial",
+    "hi": "ट्यूनिंग डायल",
+    "info_en": "Tuning Dial: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "ट्यूनिंग डायल: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1010,
+    "anchor_y": 240,
+    "en": "Moths at Lamp",
+    "hi": "अंधेरे में पतंगे",
+    "info_en": "Moths in the Dark: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "अंधेरे में पतंगे: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 760,
+    "anchor_y": 560,
+    "en": "Folded Cloth",
+    "hi": "मुड़ा कपड़ा",
+    "info_en": "Folded Cloth: labelled part of the illustration “Listening for Bats”. Illustrative, not to scale.",
+    "info_hi": "मुड़ा कपड़ा: “चमगादड़ों को सुनना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/c10_sound_10_4.webp": [
+   {
+    "anchor_x": 300,
+    "anchor_y": 420,
+    "en": "Coiled Spring",
+    "hi": "कुंडलित स्प्रिंग",
+    "info_en": "Coiled Spring: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "कुंडलित स्प्रिंग: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 430,
+    "en": "Straight Wire",
+    "hi": "सीधा तार",
+    "info_en": "Straight Wire: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "सीधा तार: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 900,
+    "anchor_y": 430,
+    "en": "Rigid Rod",
+    "hi": "दृढ़ छड़",
+    "info_en": "Rigid Rod: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "दृढ़ छड़: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 1170,
+    "anchor_y": 390,
+    "en": "Closed Ring",
+    "hi": "बंद वलय",
+    "info_en": "Closed Ring: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "बंद वलय: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 240,
+    "en": "Bench Surface",
+    "hi": "बेंच की सतह",
+    "info_en": "Bench Surface: a metal form that shows how a wave travels through a spring.",
+    "info_hi": "बेंच की सतह: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
+    "w": 268,
+    "h": 66,
+    "x": 292,
+    "y": 688
    }
   ]
  },
