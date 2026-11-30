@@ -37,6 +37,16 @@ const audit = () => {
       if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2) out.push("clipped " + el.className.split(" ")[0] + ": " + el.textContent.trim().slice(0, 40));
     });
     if (/ParseError/.test(pg.textContent)) out.push("formula ParseError");
+    /* a page that prints a figure study must not print the shorter figure note
+       underneath it: two paragraphs saying the same thing is not a textbook */
+    const study = pg.querySelector(".svf-figstudy");
+    const note = pg.querySelector(".svf-fignote");
+    if (study && !study.hidden && study.textContent.trim()) {
+      if (!study.querySelector(".svf-study-en") && !study.querySelector(".svf-study-body"))
+        out.push("figure study mounted without text");
+      if (note && getComputedStyle(note).display !== "none")
+        out.push("figure study and figure note printed together");
+    }
   });
   return out;
 };

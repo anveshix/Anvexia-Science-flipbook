@@ -92,6 +92,22 @@ for key, specs in data["labels"].items():
                 errors.append(f"{key}: chips overlap ({s['en']} / {b['en']})")
         boxes.append(s)
 
+# Figure study: the reading that fills the band under the figure key on the
+# right page. Bilingual, keyed to a plate that is actually placed, and long
+# enough to earn the space (a two-line note belongs in the figure note).
+n_study = 0
+for key, study in data.get("figureStudy", {}).items():
+    if f"{key}" not in {f.split("/", 1)[1] for f in files}:
+        errors.append(f"figure study for an unplaced plate: {key}")
+        continue
+    if not (study.get("en") and study.get("hi")):
+        errors.append(f"{key}: figure study needs both languages")
+        continue
+    for lang in ("en", "hi"):
+        if not 260 <= len(study[lang]) <= 900:
+            errors.append(f"{key}: figure study {lang} is {len(study[lang])} characters (260-900)")
+    n_study += 1
+
 # one copy per image: the store holds exactly the referenced files, no per-chapter copies
 store = {"rx/" + p.name for p in (ROOT / "assets/2d/rx").glob("*")}
 if store != {f.split("/", 1)[1] for f in files}:
@@ -116,4 +132,4 @@ if errors:
 sections = sum(len(s) for s in data["assets"].values())
 print(f"PASS realistic_plates: {len(files)} placements · {len({f.split('/', 1)[1] for f in files})} unique WebP plates stored once · "
       f"{sections} sections in {len(data['assets'])} chapters · {n_labels} anchored bilingual labels · "
-      f"{len(labels)} generated fallbacks intact")
+      f"{n_study} figure studies · {len(labels)} generated fallbacks intact")

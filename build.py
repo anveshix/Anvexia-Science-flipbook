@@ -162,7 +162,13 @@ def main():
     assert app_js.count("__EV_REALISTIC_ASSETS__") == 1
     app_resolved = app_js.replace("__EV_LABEL_DATA__", decoder).replace(
         "__EV_REALISTIC_ASSETS__", json.dumps(realistic["assets"], ensure_ascii=False, separators=(",", ":"), sort_keys=True))
+    # The figure study — the explanation printed under a plate's figure key.
+    # Plate keyed, so the same picture carries the same reading in every chapter.
+    study_map = realistic.get("figureStudy", {})
     sciverse_js = read("src/sciverse.js")
+    assert sciverse_js.count("__EV_FIGURE_STUDY__") == 1
+    sciverse_js = sciverse_js.replace(
+        "__EV_FIGURE_STUDY__", json.dumps(study_map, ensure_ascii=False, separators=(",", ":"), sort_keys=True))
 
     css, compacted = compact_bundle_assets(css_raw, src_scripts + [app_resolved, sciverse_js])
     scripts = compacted[:-2] + [unzlib, compacted[-2], compacted[-1]]

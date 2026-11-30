@@ -1,5 +1,13 @@
 # Realistic 2D draft integration — main local app
 
+## Figure study — the reading under the plate (2026-11-24)
+
+The right page of a spread used to end with the figure key and a two-line figure note, and on a 1440×900 or a 1280×720 screen the band under the key stayed blank: 76–156 px of empty paper on every one of the 266 spread pages. That space now carries a **figure study** — one authored paragraph (`src/realistic_plates.json` → `figureStudy`, keyed by plate) that explains how the numbered parts of *this* picture work together: the work calculation in 7.1, the sign rule for work in 7.2, the energy chain in 7.3, five conversions in one room in 7.4 and so on. It is bilingual, it is written from the NCERT text of its own section, and it never repeats the figure note: a page that prints a study hides the note (`svf-has-study`).
+
+Layout: the study is a fixed block like the key, so the picture gives way first — `max-height:52%` on the plate wrap for those pages. The plate keeps its own aspect inside the box (`object-fit:contain`), so the pins still land on their subjects, and `fitLive()` re-fits the page after the study is mounted (and after a plate cycle), so no page scrolls to reveal the reading: on 1280×720 the nine Class IX Work and Energy pages fit at `--fs` 0.76–0.80 with the plate 184–212 px tall; on 390×844 they fit at 0.80. Plates without a study keep the old layout and the figure note, so the feature can be rolled out chapter by chapter.
+
+Gates: `qa/realistic_plates.py` checks that every study is keyed to a placed plate, is bilingual and 260–900 characters per language; `qa/flipbook_layout.js` checks that a study is never printed together with the figure note and never mounted empty.
+
 ## Plate approval — 2026-11-24
 
 The reader is now 2D-only and every one of the **278** realistic plates it can show has been approved by the repository owner after automated technical verification. The register is `src/plate_approval.json` and the human-readable report is `docs/PLATE_APPROVAL.md`; `python3 qa/plate_approval.py --check` and `node qa/plate_approval_browser.js` keep it honest.
