@@ -349,6 +349,53 @@ const SCIVERSE = (function () {
     });
   }
 
+  /* The figure study: the reading that goes under a plate's figure key. The
+     key names each numbered part in one line; this paragraph explains how the
+     parts work together, so the space under the picture carries teaching, not
+     white paper. Authored per plate (src/realistic_plates.json), bilingual,
+     and only where the page has the room for it. */
+  const EV_FIGURE_STUDY = __EV_FIGURE_STUDY__;
+  function fillFigureStudy(box, key) {
+    if (!box) return false;
+    const study = key ? EV_FIGURE_STUDY[key] : null;
+    /* the study is the fuller version of the figure note: on a page that
+       carries both, the note would say the same thing twice */
+    const inner = box.closest(".svf-page-inner");
+    if (inner) inner.classList.toggle("svf-has-study", !!study);
+    if (!study) { box.replaceChildren(); box.hidden = true; return false; }
+    const h = document.createElement("h4");
+    h.className = "svf-study-h";
+    h.textContent = EV.lang === "hi" ? "चित्र पढ़ना" : EV.lang === "en" ? "Reading the figure" : "Reading the figure · चित्र पढ़ना";
+    const body = document.createElement("p");
+    body.className = "svf-study-body";
+    const en = study.en || "", hi = study.hi || "";
+    if (EV.lang === "both") {
+      const e = document.createElement("span"); e.className = "svf-study-en"; e.textContent = en;
+      const b = document.createElement("span"); b.className = "bi-hi"; b.textContent = hi;
+      body.append(e, b);
+    } else {
+      body.textContent = EV.lang === "hi" ? hi : en;
+    }
+    box.replaceChildren(h, body);
+    box.hidden = false;
+    return true;
+  }
+  /* Authored per plate, not per section: whichever plate is showing carries its
+     own reading, and a plate without one leaves the space to the figure note. */
+  function mountFigureStudy(root, w) {
+    const pages = new Set();
+    root.querySelectorAll(".svf-figstudy[data-svf-study]").forEach(box => {
+      const i = +box.dataset.svfStudy;
+      const sp = w.spreads[i];
+      if (!sp) return;
+      const file = plateFiles(w, sp)[flipPlateIdx[i] || 0] || "";
+      if (fillFigureStudy(box, file ? EVPLATE_KEY(w.id, file) : "")) pages.add(box.closest(".svf-page"));
+    });
+    /* the study is mounted after buildFlipbookPagesHtml, so the page is fitted
+       again with the reading in place instead of being measured without it */
+    pages.forEach(pg => fitLive(pg));
+  }
+
   function buildFlipbookPagesHtml(w) {
     const subjLabel = w.subject === "phy" ? BI("Physics", "भौतिक विज्ञान")
       : w.subject === "chem" ? BI("Chemistry", "रसायन विज्ञान")
@@ -467,6 +514,7 @@ const SCIVERSE = (function () {
               <p>${esc(BI("The illustration for this section is not available yet. Read the concept on the facing page.", "इस खंड का चित्र अभी उपलब्ध नहीं है। सामने के पृष्ठ पर अवधारणा पढ़ें।"))}</p>
             </div>
           `}
+          <div class="svf-figstudy" data-svf-study="${i}" hidden></div>
           ${figNote}
           <div class="svf-pnum">${spreadPage(i) + 1}</div>
         </div>
@@ -531,6 +579,7 @@ const SCIVERSE = (function () {
   function wireFlipInnerActions(book, w) {
     stopFlipDragPropagation(book);
     mountPlateLabels(book, w);
+    mountFigureStudy(book, w);
 
     book.querySelectorAll("[data-svf-goto]").forEach(btn => {
       btn.onclick = e => {
@@ -602,6 +651,9 @@ const SCIVERSE = (function () {
               if (typeof EVLABEL !== "undefined") EVLABEL.destroy(host);
               img.src = src;
               if (typeof EVLABEL !== "undefined") EVLABEL.render(host, EVPLATE_KEY(w.id, files[n]), { keyHost: host.parentElement, popInKey: true });
+              const studyBox = book.querySelector(`.svf-figstudy[data-svf-study="${sIdx}"]`);
+              fillFigureStudy(studyBox, EVPLATE_KEY(w.id, files[n]));
+              fitLive(studyBox && studyBox.closest(".svf-page"));
             });
           }
         }

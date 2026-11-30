@@ -146,18 +146,18 @@
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
-| 8.1 | Atoms as basic units of elements | तत्वों की मूल इकाई परमाणु | assessed |
-| 8.2 | Discovery of the electron | इलेक्ट्रॉन की खोज | assessed |
-| 8.3 | Proton and neutron | प्रोटॉन और न्यूट्रॉन | assessed |
-| 8.4 | Thomson's plum-pudding model | थॉमसन का प्लम-पुडिंग प्रतिरूप | assessed |
-| 8.5 | Rutherford's nuclear model | रदरफ़ोर्ड का नाभिकीय प्रतिरूप | assessed |
-| 8.6 | Bohr's model and shells | बोहर का प्रतिरूप और कोश | assessed |
-| 8.7 | Electron distribution up to Z = 18 | Z = 18 तक इलेक्ट्रॉन वितरण | assessed |
-| 8.8 | Atomic number and mass number | परमाणु क्रमांक और द्रव्यमान संख्या | assessed |
-| 8.9 | Isotopes and isobars | समस्थानिक और समभारिक | assessed |
-| 8.10 | Valency and combining capacity | संयोजकता और संयोजन क्षमता | assessed |
-| 8.11 | Symbols of elements | तत्वों के प्रतीक | assessed |
-| 8.12 | Symbols, valency and formulae | प्रतीक, संयोजकता और सूत्र | assessed |
+| 8.1 | Rediscovering the roots of atomic theory | परमाणु सिद्धांत की जड़ें फिर से खोजना | assessed |
+| 8.2 | A short historical journey through atomic models | परमाणु प्रतिरूपों की संक्षिप्त ऐतिहासिक यात्रा | assessed |
+| 8.2.1 | Thomson's model of an atom | थॉमसन का परमाणु प्रतिरूप | assessed |
+| 8.2.2 | Testing Thomson's model: the gold foil experiment | थॉमसन के प्रतिरूप की जाँच: स्वर्ण पत्र प्रयोग | assessed |
+| 8.2.3 | Bohr's model of the atom | बोहर का परमाणु प्रतिरूप | assessed |
+| 8.3 | What components contribute to the mass of an atom? | परमाणु के द्रव्यमान में कौन-से घटक योगदान करते हैं? | assessed |
+| 8.4 | Symbols of elements | तत्वों के प्रतीक | assessed |
+| 8.5 | Atomic number | परमाणु क्रमांक | assessed |
+| 8.6 | Mass number | द्रव्यमान संख्या | assessed |
+| 8.7 | How are electrons distributed in different energy levels? | इलेक्ट्रॉन भिन्न ऊर्जा स्तरों में कैसे वितरित होते हैं? | assessed |
+| 8.8 | Combining capacity of an atom: valency | परमाणु की संयोजन क्षमता: संयोजकता | assessed |
+| 8.9 | A deeper look into atomic structure: isotopes and isobars | परमाणु संरचना की गहरी झलक: समस्थानिक और समभारिक | assessed |
 
 ### IX · Atomic Foundations of Matter (`c9_atomic_foundations`) — 9 spreads · STUDENT
 

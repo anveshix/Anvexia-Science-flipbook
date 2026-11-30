@@ -357,6 +357,10 @@ def main():
         f"   CBSE 2026-27 · 26 assessed chapters · {CREDIT} */",
         "(function () {",
         "  const LAB = {};",
+        # One reader for the pack quiz: a pack's questions ARE its spreads'
+        # predictions, so derive them instead of shipping a second copy.
+        "  function QZP(list, key) { return list.map(function (s) { var p = s[key]; "
+        "return { q: p.q, options: p.options.slice(), a: p.a, why: p.why }; }); }",
     ]
     for c in chapters:
         ctrl = bilingual_controls(c)
@@ -391,11 +395,10 @@ def main():
                 return str(v)
             return js(v)
         lines.append(f"  WORLDS[{js(c['id'])}] = {emit(spreads)};")
-        # the inert pack still carries a quiz array, but it is the SAME item
-        # as the spread prediction: do not ship it twice in WORLDS.
-        quiz = [dict(q=s["predict"]["q"], options=s["predict"]["options"], a=s["predict"]["a"],
-                     why=s["predict"]["why"]) for s in spreads]
-        quiz_hi = [dict(q=s["predictHi"]["q"], options=s["predictHi"]["options"], a=s["predictHi"]["a"], why=s["predictHi"]["why"]) for s in spreads]
+        # The pack's quiz array is exactly the spread predictions under another
+        # name. Emitting it as a literal shipped every question twice (275 kB
+        # across the book) for no reader benefit, so the pack derives it from
+        # WORLDS at load time: same items, same order, one copy in the bundle.
         sections = [dict(id=t["sec"], en=t["en"], hi=t["hi"], spread=i, color=c["color"]) for i, t in enumerate(c["topics"])]
         groups = [dict(id=t["sec"], en=t["en"], hi=t["hi"], color=c["color"], spread=i,
                        desc=t["fact"][:48]) for i, t in enumerate(c["topics"])]
@@ -403,7 +406,9 @@ def main():
             id=c["id"], cls=c["cls"], title=c["en"], titleHi=c["hi"], source=c["source"],
             generated_by=f"EduVerse · CBSE 2026-27 · {c['en']} · {CREDIT}",
             grammar=c["grammar"], activities=len(spreads), exercises=len(spreads),
-            sections=sections, groups=groups, quiz=quiz, quizHi=quiz_hi,
+            sections=sections, groups=groups,
+            quiz={"__ref__": f"QZP(WORLDS[{js(c['id'])}],\"predict\")"},
+            quizHi={"__ref__": f"QZP(WORLDS[{js(c['id'])}],\"predictHi\")"},
             status=("reference" if c["id"] in REFERENCE_IDS else "assessed"))
         lines.append(f"  CHAPTER_PACKS[{js(c['id'])}] = {emit(pack)};")
 
