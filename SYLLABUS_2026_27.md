@@ -10,8 +10,8 @@
 | Student chapters | 26 (all live, one 3D spread per topic/subtopic) |
 | Reference packs | 3 (formative-only / outside syllabus, clearly labelled, Tools shelf only) |
 | Generated packs | 27 |
-| Generated spreads | 227 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
-| Topic status | assessed 211 · formative-only 8 · archive 8 |
+| Generated spreads | 230 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
+| Topic status | assessed 214 · formative-only 8 · archive 8 |
 | Compiler | `python3 tools/build_chapters.py` → `src/chapters_generated.js` |
 | Validator | `node qa/syllabus_smoke.js` asserts one section per topic, bilingual parity, model + challenge reachability |
 
@@ -159,21 +159,24 @@
 | 8.8 | Combining capacity of an atom: valency | परमाणु की संयोजन क्षमता: संयोजकता | assessed |
 | 8.9 | A deeper look into atomic structure: isotopes and isobars | परमाणु संरचना की गहरी झलक: समस्थानिक और समभारिक | assessed |
 
-### IX · Atomic Foundations of Matter (`c9_atomic_foundations`) — 9 spreads · STUDENT
+### IX · Atomic Foundations of Matter (`c9_atomic_foundations`) — 12 spreads · STUDENT
 
 *द्रव्य के परमाणविक आधार* · NCERT Exploration IX · Ch 9 · pp 162-183 · figure grammar `molecule` · formula `Mass conserved   ·   Fixed proportions`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
-| 9.1 | Law of conservation of mass | द्रव्यमान संरक्षण का नियम | assessed |
-| 9.2 | Law of constant proportion | निश्चित अनुपात का नियम | assessed |
-| 9.3 | Dalton's atomic theory | डाल्टन का परमाणु सिद्धान्त | assessed |
-| 9.4 | Molecules of elements | तत्वों के अणु | assessed |
-| 9.5 | Molecules of covalent compounds | सहसंयोजक यौगिकों के अणु | assessed |
-| 9.6 | Ions and ionic compounds | आयन और आयनिक यौगिक | assessed |
-| 9.7 | Writing chemical formulae | रासायनिक सूत्र लिखना | assessed |
-| 9.8 | Molecular mass | अणु द्रव्यमान | assessed |
-| 9.9 | Formula unit mass | सूत्र इकाई द्रव्यमान | assessed |
+| 9.1 | Law of Conservation of Mass | द्रव्यमान संरक्षण का नियम | assessed |
+| 9.2 | Law of Constant Proportions | निश्चित अनुपात का नियम | assessed |
+| 9.3 | Dalton's Atomic Theory | डाल्टन का परमाणु सिद्धांत | assessed |
+| 9.4 | How Atoms Combine | परमाणु कैसे मिलते हैं | assessed |
+| 9.4.1 | Bonding by sharing of electrons: covalent bond | इलेक्ट्रॉन साझाकरण से बंध: सहसंयोजक आबंध | assessed |
+| 9.4.2 | Bonding by electron transfer: ionic bond | इलेक्ट्रॉन स्थानांतरण से बंध: आयनिक आबंध | assessed |
+| 9.5 | Writing chemical formulae | रासायनिक सूत्र लिखना | assessed |
+| 9.5.1 | Writing chemical formulae of covalent compounds | सहसंयोजक यौगिकों के रासायनिक सूत्र लिखना | assessed |
+| 9.5.2 | Writing chemical formulae of ionic compounds | आयनिक यौगिकों के रासायनिक सूत्र लिखना | assessed |
+| 9.6 | Properties of the ionic and the covalent compounds | आयनिक और सहसंयोजक यौगिकों के गुण | assessed |
+| 9.7 | Molecular mass of covalent compounds | सहसंयोजक यौगिकों का अणु द्रव्यमान | assessed |
+| 9.8 | Formula unit mass of ionic compounds | आयनिक यौगिकों का सूत्र इकाई द्रव्यमान | assessed |
 
 ### IX · Sound Waves: Characteristics and Applications (`c9_sound`) — 10 spreads · STUDENT
 

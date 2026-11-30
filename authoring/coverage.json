@@ -560,56 +560,74 @@
       "sections": [
         {
           "id": "9.1",
-          "en": "Law of conservation of mass",
+          "en": "Law of Conservation of Mass",
           "hi": "द्रव्यमान संरक्षण का नियम",
           "status": "assessed"
         },
         {
           "id": "9.2",
-          "en": "Law of constant proportion",
+          "en": "Law of Constant Proportions",
           "hi": "निश्चित अनुपात का नियम",
           "status": "assessed"
         },
         {
           "id": "9.3",
-          "en": "Dalton's atomic theory",
-          "hi": "डाल्टन का परमाणु सिद्धान्त",
+          "en": "Dalton's Atomic Theory",
+          "hi": "डाल्टन का परमाणु सिद्धांत",
           "status": "assessed"
         },
         {
           "id": "9.4",
-          "en": "Molecules of elements",
-          "hi": "तत्वों के अणु",
+          "en": "How Atoms Combine",
+          "hi": "परमाणु कैसे मिलते हैं",
+          "status": "assessed"
+        },
+        {
+          "id": "9.4.1",
+          "en": "Bonding by sharing of electrons: covalent bond",
+          "hi": "इलेक्ट्रॉन साझाकरण से बंध: सहसंयोजक आबंध",
+          "status": "assessed"
+        },
+        {
+          "id": "9.4.2",
+          "en": "Bonding by electron transfer: ionic bond",
+          "hi": "इलेक्ट्रॉन स्थानांतरण से बंध: आयनिक आबंध",
           "status": "assessed"
         },
         {
           "id": "9.5",
-          "en": "Molecules of covalent compounds",
-          "hi": "सहसंयोजक यौगिकों के अणु",
-          "status": "assessed"
-        },
-        {
-          "id": "9.6",
-          "en": "Ions and ionic compounds",
-          "hi": "आयन और आयनिक यौगिक",
-          "status": "assessed"
-        },
-        {
-          "id": "9.7",
           "en": "Writing chemical formulae",
           "hi": "रासायनिक सूत्र लिखना",
           "status": "assessed"
         },
         {
-          "id": "9.8",
-          "en": "Molecular mass",
-          "hi": "अणु द्रव्यमान",
+          "id": "9.5.1",
+          "en": "Writing chemical formulae of covalent compounds",
+          "hi": "सहसंयोजक यौगिकों के रासायनिक सूत्र लिखना",
           "status": "assessed"
         },
         {
-          "id": "9.9",
-          "en": "Formula unit mass",
-          "hi": "सूत्र इकाई द्रव्यमान",
+          "id": "9.5.2",
+          "en": "Writing chemical formulae of ionic compounds",
+          "hi": "आयनिक यौगिकों के रासायनिक सूत्र लिखना",
+          "status": "assessed"
+        },
+        {
+          "id": "9.6",
+          "en": "Properties of the ionic and the covalent compounds",
+          "hi": "आयनिक और सहसंयोजक यौगिकों के गुण",
+          "status": "assessed"
+        },
+        {
+          "id": "9.7",
+          "en": "Molecular mass of covalent compounds",
+          "hi": "सहसंयोजक यौगिकों का अणु द्रव्यमान",
+          "status": "assessed"
+        },
+        {
+          "id": "9.8",
+          "en": "Formula unit mass of ionic compounds",
+          "hi": "आयनिक यौगिकों का सूत्र इकाई द्रव्यमान",
           "status": "assessed"
         }
       ]
@@ -1589,8 +1607,8 @@
   },
   "totals": {
     "packs": 27,
-    "spreads": 227,
-    "assessed": 211,
+    "spreads": 230,
+    "assessed": 214,
     "formative": 8,
     "archive": 8
   }

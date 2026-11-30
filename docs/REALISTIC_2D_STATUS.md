@@ -33,6 +33,53 @@ old 12-heading list, and `tools/plates_73/chem_plates.mjs` re-anchors five autho
 (`thomson_plum_pudding` 8.4→8.2.1, `atomic_and_mass_number` 8.8→8.6, `element_symbols_iupac`
 8.11→8.4, `symbols_valency_formulae` 8.12→8.8) so `qa/reviewed_plate_metadata.mjs` stays honest.
 
+## Class IX Ch 9 — Atomic Foundations of Matter (2026-11-24)
+
+Twelve spreads, one per NCERT heading (9.1 conservation of mass, 9.2 constant proportions,
+9.3 Dalton, 9.4 how atoms combine, 9.4.1 covalent sharing, 9.4.2 ionic transfer, 9.5 writing
+formulae, 9.5.1 covalent formulae, 9.5.2 ionic formulae, 9.6 properties of ionic and covalent
+compounds, 9.7 molecular mass, 9.8 formula unit mass), authored in `authoring/syllabus_ix.txt`
+with three NCERT bullets per section in both languages. The chapter replaces the old nine-row
+draft list, which had no spread for 9.5.1, 9.5.2, 9.6 or 9.4.1/9.4.2 and no plate that matched
+its own heading.
+
+**Nine new plates** (`assets/2d/gen/` → `assets/2d/rx/c9_atomic_9_1 … 9_9`, 1376×768) were
+generated as physical bench objects rather than diagrams, so a numbered pin always lands on
+something a photograph can actually show: 9_1 wooden spheres for indivisible atoms, 9_2 three
+bottles from three sources, 9_3 a clamp and a cradle for sharing versus transfer, 9_4 the
+conductivity bench, 9_5 three ball-and-stick models, 9_6 a bead tray with a level brass balance,
+9_7 the two-pan balance, 9_8 the lattice beside one brass formula-unit block, 9_9 two flasks
+weighed together. **Nine stock plates** carry the sections a photograph cannot teach:
+`conservation_of_mass`, `law_constant_proportion`, `molecule`, `covalent`, `ionic_bond_nacl`,
+`writing_chemical_formulae`, `molecular_mass_u`, `formula_unit_mass`, plus `atom.webp` retired
+from this chapter (it stays in 8.5). Eighteen placements across twelve sections, every one
+labelled with five anchored bilingual pins and a figure study.
+
+Two plate choices are deliberate and worth recording. `chemical_bonding_lewis.webp` sits in
+**neither** 9.5.1 nor 9.4.1: that plate is a metallic-bonding composite (delocalised electron sea
+and cation lattice), so it taught the wrong thing under a covalent-formula heading and was
+withdrawn from the chapter. 9.5.1 instead shows `c9_atomic_9_5`, the three wooden models that
+are literally NCERT's own worked examples (HCl, H2S, CCl4) and `covalent.webp` stays with 9.4.1
+where the sharing is taught.
+
+**Budget.** Ch 8 closed at 4,816,120 B with 183,880 B of headroom, and Ch 9's twelve spreads —
+new concepts, bullets and figure notes — land the book at **4,949,926 / 5,000,000 B**, with
+50,074 B left. The `QZP` pack-quiz reference added in Ch 8 is what made that possible; nothing
+new had to be compressed.
+
+**Tracking moved with the curriculum.** `EVRASTER` (`src/app.js`) and the `asset_file` column of
+`ROLLOUT_STATUS.csv` now follow the twelve sections. Three legacy JPEGs were added
+(`9-10-formulae-covalent`, `9-11-formulae-ionic`, `9-12-ionic-properties`) because the audit
+requires 277 unique draft JPEGs for 269 sections, and the six legacy files could not cover twelve
+rows. `tools/plates_73/chem_plates.mjs` re-anchors three authoring plates
+(`writing_chemical_formulae` 9.7→9.5, `molecular_mass_u` 9.8→9.7, `formula_unit_mass`
+9.9→9.8) so `qa/reviewed_plate_metadata.mjs` still matches its `sec:` comments.
+
+**Counts that moved:** 266→269 spreads and sections, 274→277 draft JPEGs, 632→635 label-space
+images, 2,051→2,099 pins, 29→46 figure studies, 381→389 placements. Six QA sources carried the
+old numbers and were updated with the data: `qa/plate_approval.py`, `qa/audit_draft_integration.py`,
+`qa/syllabus_smoke.js`, `qa/sciverse_smoke.js`, `qa/publish_browser_smoke.js`.
+
 ## Figure study — the reading under the plate (2026-11-24)
 
 The right page of a spread used to end with the figure key and a two-line figure note, and on a 1440×900 or a 1280×720 screen the band under the key stayed blank: 76–156 px of empty paper on every one of the 266 spread pages. That space now carries a **figure study** — one authored paragraph (`src/realistic_plates.json` → `figureStudy`, keyed by plate) that explains how the numbered parts of *this* picture work together: the work calculation in 7.1, the sign rule for work in 7.2, the energy chain in 7.3, five conversions in one room in 7.4 and so on. It is bilingual, it is written from the NCERT text of its own section, and it never repeats the figure note: a page that prints a study hides the note (`svf-has-study`).

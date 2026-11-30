@@ -896,19 +896,28 @@ const EVRASTER = (() => {
     "9.4": [
       "9-04-oxygen-element-molecule.jpg"
     ],
-    "9.5": [
+    "9.4.1": [
       "9-05-water-compound-molecule.jpg"
     ],
-    "9.6": [
+    "9.4.2": [
       "9-06-ions-ionic-compounds.jpg"
     ],
-    "9.7": [
+    "9.5": [
       "9-07-writing-chemical-formulae.jpg"
     ],
-    "9.8": [
+    "9.5.1": [
+      "9-10-formulae-covalent.jpg"
+    ],
+    "9.5.2": [
+      "9-12-ionic-properties.jpg"
+    ],
+    "9.6": [
+      "9-11-formulae-ionic.jpg"
+    ],
+    "9.7": [
       "9-08-molecular-mass-water.jpg"
     ],
-    "9.9": [
+    "9.8": [
       "9-09-formula-unit-mass-nacl.jpg"
     ]
   },

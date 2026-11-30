@@ -4,7 +4,7 @@
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1535 labels, all with Devanagari Hindi",
+   "detail": "1580 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -16,15 +16,15 @@
    "ok": true
   },
   "sectionMapping": {
-   "detail": "33 chapters / 266 sections",
+   "detail": "33 chapters / 269 sections",
    "ok": true
   },
   "uniqueContent": {
-   "detail": "349 unique SHA-256",
+   "detail": "358 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "349 plates",
+   "detail": "358 plates",
    "ok": true
   }
  },
@@ -140,10 +140,6 @@
     {
      "chapter": "c9_atom",
      "section": "8.5"
-    },
-    {
-     "chapter": "c9_atomic_foundations",
-     "section": "9.3"
     }
    ],
    "sha256": "847ff2e73a0060730752460597101c1ac5458a7a38f14cbcdee0021b45b901e7",
@@ -531,6 +527,150 @@
     }
    ],
    "sha256": "aa87bc6560101db84950bd9ceeebd4aeb83b8d18e625c12216b548f473b3a578",
+   "width": 1376
+  },
+  {
+   "bytes": 43282,
+   "credit": "",
+   "file": "rx/c9_atomic_9_1.webp",
+   "height": 768,
+   "id": "c9_atomic_9_1",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.3"
+    }
+   ],
+   "sha256": "251b0bd08089045466ae51edfab3b5a0a2cbd4c60a6a86e76d800d5e5cdd3df7",
+   "width": 1376
+  },
+  {
+   "bytes": 27470,
+   "credit": "",
+   "file": "rx/c9_atomic_9_2.webp",
+   "height": 768,
+   "id": "c9_atomic_9_2",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.2"
+    }
+   ],
+   "sha256": "52c988fba2c8ebc86c4eee5417e670b953d8dd45293270ed0716ac506286c1a7",
+   "width": 1376
+  },
+  {
+   "bytes": 51408,
+   "credit": "",
+   "file": "rx/c9_atomic_9_3.webp",
+   "height": 768,
+   "id": "c9_atomic_9_3",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.4"
+    }
+   ],
+   "sha256": "8f4522e3cf37cd048d66ca7cd638bdc7493590a246f6f5253a4e260f8deebd63",
+   "width": 1376
+  },
+  {
+   "bytes": 61926,
+   "credit": "",
+   "file": "rx/c9_atomic_9_4.webp",
+   "height": 768,
+   "id": "c9_atomic_9_4",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.6"
+    }
+   ],
+   "sha256": "ba5b8fb17af67f3abd2fc0ceb7861a4de907d9e1e0d1b04665bfd9ecdf3e0747",
+   "width": 1376
+  },
+  {
+   "bytes": 62996,
+   "credit": "",
+   "file": "rx/c9_atomic_9_5.webp",
+   "height": 768,
+   "id": "c9_atomic_9_5",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.5.1"
+    }
+   ],
+   "sha256": "00146cd639d84c529bf22a39e55b2d9da920f8876fb775480438af99a25331b1",
+   "width": 1376
+  },
+  {
+   "bytes": 179418,
+   "credit": "",
+   "file": "rx/c9_atomic_9_6.webp",
+   "height": 768,
+   "id": "c9_atomic_9_6",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.5.2"
+    }
+   ],
+   "sha256": "ae5203126577a14ac98211bdcdebaf24b01baf02173806bcfad7b3c377222450",
+   "width": 1376
+  },
+  {
+   "bytes": 74524,
+   "credit": "",
+   "file": "rx/c9_atomic_9_7.webp",
+   "height": 768,
+   "id": "c9_atomic_9_7",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.7"
+    }
+   ],
+   "sha256": "60d24d496b2af04bacc1b2ba958937f837c1d551fb7faa3cc7f472991ff7dd11",
+   "width": 1376
+  },
+  {
+   "bytes": 94276,
+   "credit": "",
+   "file": "rx/c9_atomic_9_8.webp",
+   "height": 768,
+   "id": "c9_atomic_9_8",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.8"
+    }
+   ],
+   "sha256": "08668464693eb3a62bb3336c66a8f06e0a2276e7c208dbe7d84133ef645e5f13",
+   "width": 1376
+  },
+  {
+   "bytes": 69346,
+   "credit": "",
+   "file": "rx/c9_atomic_9_9.webp",
+   "height": 768,
+   "id": "c9_atomic_9_9",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_atomic_foundations",
+     "section": "9.1"
+    }
+   ],
+   "sha256": "f0ecb518c47d9502338c131f0ccac40f2ab4e974d4adea1c6ee38428188a9354",
    "width": 1376
   },
   {
@@ -2195,7 +2335,7 @@
     },
     {
      "chapter": "c9_atomic_foundations",
-     "section": "9.5"
+     "section": "9.4.1"
     }
    ],
    "sha256": "57517348392de5a66cd38c3404fa8a57215b537822fab0285a74e192d6528600",
@@ -3055,7 +3195,7 @@
    "sections": [
     {
      "chapter": "c9_atomic_foundations",
-     "section": "9.9"
+     "section": "9.8"
     }
    ],
    "sha256": "dd90874b02e269786d702b730d796ec2a7f137e09fc388da906c37f7a5e132e6",
@@ -3523,7 +3663,7 @@
     },
     {
      "chapter": "c9_atomic_foundations",
-     "section": "9.6"
+     "section": "9.4.2"
     },
     {
      "chapter": "c9_atoms",
@@ -4123,7 +4263,7 @@
    "sections": [
     {
      "chapter": "c9_atomic_foundations",
-     "section": "9.8"
+     "section": "9.7"
     }
    ],
    "sha256": "eb8c93472557759c2052b6faaa4472cbe67a06107b37225513d541858d7b1101",
@@ -5963,7 +6103,7 @@
    "sections": [
     {
      "chapter": "c9_atomic_foundations",
-     "section": "9.7"
+     "section": "9.5"
     }
    ],
    "sha256": "3a4ff819b94092e44879b93e4d25fb8a38bd42c48c8e768949f16d6772d58943",
@@ -5973,17 +6113,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 21206134,
+  "bytes": 21870780,
   "chapters": 33,
   "creditsRecorded": 151,
   "dimensions": {
    "1258x698": 78,
-   "1376x768": 74,
+   "1376x768": 83,
    "1408x768": 197
   },
-  "labels": 1535,
-  "plates": 349,
-  "sections": 266,
-  "uniqueSha256": 349
+  "labels": 1580,
+  "plates": 358,
+  "sections": 269,
+  "uniqueSha256": 358
  }
 }
