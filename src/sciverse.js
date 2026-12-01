@@ -443,6 +443,11 @@ const SCIVERSE = (function () {
           <div class="svf-phead"><span>${esc(BI("Chapter overview", "अध्याय परिचय"))}</span><span>${esc(subjLabel)}</span></div>
           ${heroSrc ? `<figure class="svf-hero"><img src="${heroSrc}" alt="${esc(BI(w.title, w.titleHi))}" decoding="async" draggable="false"></figure>` : ""}
           <h3 class="svf-title">${EV.lang === "both" ? BX(w.title, w.titleHi) : esc(BI(w.title, w.titleHi))}</h3>
+          ${typeof RETIRED !== "undefined" && RETIRED[w.id]
+            ? `<p class="svf-retired">${esc(BI(
+                "Kept for reference — " + RETIRED[w.id].reason + ". Its plates and notes are still readable.",
+                "संदर्भ के लिए रखा गया — 2026-27 की NCERT पुस्तक का अध्याय नहीं। इसके चित्र और टिप्पणियाँ अब भी पढ़ी जा सकती हैं।"))}</p>`
+            : ""}
           <p class="svf-concept">${esc(BI("Each spread pairs one NCERT section (left) with its illustrated plate (right). Tap labels on the plate for bilingual notes, answer the question in the check strip, then turn the page.", "हर स्प्रेड में बाईं ओर NCERT खंड और दाईं ओर उसका चित्र है। द्विभाषी नोट्स के लिए लेबल दबाएँ, नीचे दिए प्रश्न का उत्तर दें, फिर पन्ना पलटें।"))}</p>
           <div class="svf-pnum">2</div>
         </div>
