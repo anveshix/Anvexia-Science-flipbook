@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * qa/syllabus_smoke.js
- * Headless smoke verification across all 33 chapters, 276 spreads, 29 EVPACK v2
- * chapter packs, bilingual strings, Three.js 3D rebuilds, and 284 2D plates.
+ * Headless smoke verification across all 33 chapters, 288 spreads, 29 EVPACK v2
+ * chapter packs, bilingual strings, Three.js 3D rebuilds, and 296 2D plates.
  */
 const fs = require("fs");
 const path = require("path");
@@ -147,19 +147,19 @@ for (const entry of packList) {
 
 const labelData = JSON.parse(fs.readFileSync(path.join(ROOT, "src/label_data.json"), "utf8"));
 const keys = Object.keys(labelData);
-if (keys.length !== 284) throw new Error("Expected 284 label_data keys, got " + keys.length);
+if (keys.length !== 296) throw new Error("Expected 296 label_data keys, got " + keys.length);
 for (const k of keys) {
   if (!fs.existsSync(path.join(ROOT, "assets/2d", k))) {
     throw new Error("Missing 2D plate on disk: assets/2d/" + k);
   }
 }
 
-if (summary.catalogueCount !== 33 || summary.spreads !== 276 || summary.built3d !== 276) {
+if (summary.catalogueCount !== 33 || summary.spreads !== 288 || summary.built3d !== 288) {
   throw new Error("Unexpected syllabus counts: " + JSON.stringify(summary));
 }
 
 console.log(
   `PASS syllabus_smoke: ${summary.catalogueCount} chapters · ${summary.spreads} spreads · ` +
-  `${summary.built3d}/276 3D scenes rebuilt · ${packList.length} EVPACK v2 files · ` +
-  `${keys.length}/284 2D plates verified`
+  `${summary.built3d}/288 3D scenes rebuilt · ${packList.length} EVPACK v2 files · ` +
+  `${keys.length}/296 2D plates verified`
 );

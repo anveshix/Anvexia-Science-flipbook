@@ -748,56 +748,128 @@
       "sections": [
         {
           "id": "11.1",
-          "en": "Asexual reproduction",
+          "en": "Asexual Reproduction",
           "hi": "अलैंगिक जनन",
           "status": "assessed"
         },
         {
+          "id": "11.1.1",
+          "en": "Vegetative propagation in agriculture",
+          "hi": "कृषि में वानस्पतिक प्रवर्धन",
+          "status": "assessed"
+        },
+        {
           "id": "11.2",
-          "en": "Budding, fragmentation and spores",
-          "hi": "मुकुलन, खंडन और बीजाणु",
+          "en": "Sexual Reproduction",
+          "hi": "लैंगिक जनन",
+          "status": "assessed"
+        },
+        {
+          "id": "11.2.1",
+          "en": "Meiosis and variation",
+          "hi": "अर्धसूत्री विभाजन और विभिन्नता",
+          "status": "assessed"
+        },
+        {
+          "id": "11.2.2",
+          "en": "Sexual reproduction in flowering plants",
+          "hi": "पुष्पी पादपों में लैंगिक जनन",
+          "status": "assessed"
+        },
+        {
+          "id": "11.2.3",
+          "en": "Self-pollination and cross-pollination",
+          "hi": "स्वपरागण और परपरागण",
+          "status": "assessed"
+        },
+        {
+          "id": "11.2.4",
+          "en": "Pollination strategies and success",
+          "hi": "परागण की रणनीतियाँ और सफलता",
+          "status": "assessed"
+        },
+        {
+          "id": "11.2.5",
+          "en": "Fertilisation and seed formation",
+          "hi": "निषेचन और बीज निर्माण",
           "status": "assessed"
         },
         {
           "id": "11.3",
-          "en": "Vegetative propagation",
-          "hi": "वानस्पतिक प्रवर्धन",
+          "en": "Sexual reproduction in animals",
+          "hi": "जन्तुओं में लैंगिक जनन",
           "status": "assessed"
         },
         {
           "id": "11.4",
-          "en": "Flower and its parts",
-          "hi": "पुष्प और उसके भाग",
+          "en": "Variation in animal strategies",
+          "hi": "जन्तु रणनीतियों में विभिन्नता",
           "status": "assessed"
         },
         {
           "id": "11.5",
-          "en": "Pollination and fertilisation in plants",
-          "hi": "पादपों में परागण और निषेचन",
+          "en": "Reproduction in human beings",
+          "hi": "मनुष्य में जनन",
           "status": "assessed"
         },
         {
-          "id": "11.6",
-          "en": "Seed dispersal and germination",
-          "hi": "बीज प्रकीर्णन और अंकुरण",
+          "id": "11.5.1",
+          "en": "Reproductive maturity",
+          "hi": "जनन परिपक्वता",
           "status": "assessed"
         },
         {
-          "id": "11.7",
-          "en": "Human male and female reproductive systems",
-          "hi": "मानव नर और मादा जनन तंत्र",
+          "id": "11.5.2",
+          "en": "Male reproductive system",
+          "hi": "नर जनन तंत्र",
           "status": "assessed"
         },
         {
-          "id": "11.8",
-          "en": "Gametes, menstrual cycle and pregnancy",
-          "hi": "युग्मक, मासिक चक्र और गर्भावस्था",
+          "id": "11.5.3",
+          "en": "Female reproductive system",
+          "hi": "मादा जनन तंत्र",
           "status": "assessed"
         },
         {
-          "id": "11.9",
-          "en": "Reproductive health, hygiene and birth control",
-          "hi": "जनन स्वास्थ्य, स्वच्छता और जन्म नियंत्रन",
+          "id": "11.5.4",
+          "en": "How reproductive cells are made",
+          "hi": "जनन कोशिकाएँ कैसे बनती हैं",
+          "status": "assessed"
+        },
+        {
+          "id": "11.5.5",
+          "en": "When a sperm meets an egg",
+          "hi": "जब शुक्राणु अंड से मिलता है",
+          "status": "assessed"
+        },
+        {
+          "id": "11.5.6",
+          "en": "When an egg is not fertilised",
+          "hi": "जब अंड निषेचित नहीं होता",
+          "status": "assessed"
+        },
+        {
+          "id": "11.5.7",
+          "en": "Pregnancy and childbirth",
+          "hi": "गर्भावस्था और प्रसव",
+          "status": "assessed"
+        },
+        {
+          "id": "11.5.8",
+          "en": "Mother's health during pregnancy",
+          "hi": "गर्भावस्था में माँ का स्वास्थ्य",
+          "status": "assessed"
+        },
+        {
+          "id": "11.5.9",
+          "en": "What sexual maturity means",
+          "hi": "यौन परिपक्वता का अर्थ",
+          "status": "assessed"
+        },
+        {
+          "id": "11.5.10",
+          "en": "Preventing unwanted pregnancy and infection",
+          "hi": "अनचाही गर्भावस्था और संक्रमण से बचाव",
           "status": "assessed"
         }
       ]
@@ -1649,8 +1721,8 @@
   },
   "totals": {
     "packs": 27,
-    "spreads": 237,
-    "assessed": 221,
+    "spreads": 249,
+    "assessed": 233,
     "formative": 8,
     "archive": 8
   }

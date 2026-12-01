@@ -899,32 +899,81 @@
   },
   "c9_reproduction9": {
    "11.1": [
-    "rx/binary_fission.webp"
+    "rx/local_c9_reproduction9_01_asexual_reproduction.webp",
+    "rx/binary_fission.webp",
+    "rx/budding_hydra.webp"
    ],
-   "11.2": [
-    "rx/budding_hydra.webp",
-    "rx/fungi_structure.webp"
-   ],
-   "11.3": [
+   "11.1.1": [
+    "rx/local_c9_reproduction9_02_vegetative_propagation_methods.webp",
     "rx/vegetative_propagation.webp"
    ],
-   "11.4": [
+   "11.2": [
+    "rx/local_c9_reproduction9_03_sexual_reproduction_meiosis.webp",
+    "rx/fungi_structure.webp"
+   ],
+   "11.2.1": [
+    "rx/local_c9_reproduction9_04_meiosis_variation_beads.webp"
+   ],
+   "11.2.2": [
+    "rx/local_c9_reproduction9_05_flower_four_whorls.webp",
     "rx/flower.webp"
    ],
-   "11.5": [
+   "11.2.3": [
+    "rx/local_c9_reproduction9_06_self_and_cross_pollination.webp",
     "rx/flower.webp"
    ],
-   "11.6": [
+   "11.2.4": [
+    "rx/local_c9_reproduction9_07_pollination_strategies.webp"
+   ],
+   "11.2.5": [
+    "rx/local_c9_reproduction9_08_fertilisation_to_fruit.webp",
     "rx/seeds_germination.webp"
    ],
-   "11.7": [
+   "11.3": [
+    "rx/local_c9_reproduction9_09_external_internal_fertilisation.webp"
+   ],
+   "11.4": [
+    "rx/local_c9_reproduction9_10_animal_egg_numbers.webp"
+   ],
+   "11.5": [
+    "rx/local_c9_reproduction9_11_human_reproduction_overview.webp"
+   ],
+   "11.5.1": [
+    "rx/local_c9_reproduction9_12_reproductive_maturity.webp"
+   ],
+   "11.5.2": [
+    "rx/local_c9_reproduction9_13_male_reproductive_system.webp",
     "rx/reproductive_system.webp"
    ],
-   "11.8": [
+   "11.5.3": [
+    "rx/local_c9_reproduction9_14_female_reproductive_system.webp",
+    "rx/reproductive_system.webp"
+   ],
+   "11.5.4": [
+    "rx/local_c9_reproduction9_15_sperm_and_egg.webp",
     "rx/gametes_cycle_pregnancy.webp"
    ],
-   "11.9": [
-    "rx/adolescent_reproductive_hygiene.webp"
+   "11.5.5": [
+    "rx/local_c9_reproduction9_16_sperm_meets_egg.webp",
+    "rx/fertilisation_implantation_cycle.webp"
+   ],
+   "11.5.6": [
+    "rx/local_c9_reproduction9_17_menstrual_cycle.webp",
+    "rx/hormonal_feedback_loop.webp"
+   ],
+   "11.5.7": [
+    "rx/local_c9_reproduction9_18_pregnancy_childbirth.webp"
+   ],
+   "11.5.8": [
+    "rx/local_c9_reproduction9_19_mother_health_pregnancy.webp"
+   ],
+   "11.5.9": [
+    "rx/local_c9_reproduction9_20_two_timetables.webp"
+   ],
+   "11.5.10": [
+    "rx/local_c9_reproduction9_21_contraception_and_sti.webp",
+    "rx/adolescent_reproductive_hygiene.webp",
+    "rx/contraceptive_methods_overview.webp"
    ]
   },
   "c9_sound": {
@@ -1227,7 +1276,28 @@
   "rx/c9_atom_8_5.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_atom_8_6.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_atom_8_7.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
-  "rx/c9_atom_8_8.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)"
+  "rx/c9_atom_8_8.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/local_c9_reproduction9_01_asexual_reproduction.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_02_vegetative_propagation_methods.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_03_sexual_reproduction_meiosis.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_04_meiosis_variation_beads.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_05_flower_four_whorls.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_06_self_and_cross_pollination.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_07_pollination_strategies.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_08_fertilisation_to_fruit.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_09_external_internal_fertilisation.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_10_animal_egg_numbers.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_11_human_reproduction_overview.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_12_reproductive_maturity.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_13_male_reproductive_system.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_14_female_reproductive_system.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_15_sperm_and_egg.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_16_sperm_meets_egg.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_17_menstrual_cycle.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_18_pregnancy_childbirth.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_19_mother_health_pregnancy.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_20_two_timetables.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+  "rx/local_c9_reproduction9_21_contraception_and_sti.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24"
  },
  "figureStudy": {
   "rx/c9_work_energy_7_1.webp": {
@@ -1469,6 +1539,90 @@
   "rx/c10_sound_10_4.webp": {
    "en": "Four forms of the same brass wire are laid in a row, and the difference between them is what the medium does when a wave passes. The coil at the left can be squeezed and released, so a push travels along it as a moving band of close turns and open turns, exactly the compression and rarefaction pattern of a sound wave. The straight wire carries a much faster disturbance but shows nothing at rest, and the rigid rod barely moves at all, which is why a solid transmits sound fastest. Read the row left to right and the spring is the one that best shows a longitudinal wave: the metal does not travel, only the squeeze does.",
    "hi": "एक ही पीतल के तार के चार रूप एक पंक्ति में रखे हैं, और उनमें जो अंतर है वही बताता है कि तरंग गुज़रते समय माध्यम क्या करता है। बाईं ओर की कुंडली को दबाया और छोड़ा जा सकता है, इसलिए धक्का उसमें पास-पास और खुले फेरों की चलती पट्टी के रूप में आगे बढ़ता है, ठीक ध्वनि तरंग के संपीडन और विरलन के प्रतिरूप की तरह। सीधा तार बहुत तेज़ व्याघात ढोता है पर विराम अवस्था में कुछ नहीं दिखाता, और दृढ़ छड़ लगभग नहीं हिलती, इसीलिए ठोस ध्वनि सबसे तेज़ पहुँचाता है। पंक्ति को बाएँ से दाएँ पढ़िए और स्प्रिंग ही सबसे अच्छी तरह अनुदैर्घ्य तरंग दिखाती है: धातु यात्रा नहीं करती, केवल दबाव करता है।"
+  },
+  "rx/local_c9_reproduction9_01_asexual_reproduction.webp": {
+   "en": "Four sources of a clone sit on one bench: a potato tuber with its eyes sprouting, a ginger rhizome with buds, a money-plant cutting and a Bryophyllum leaf carrying plantlets in its margin notches. Read them together and the rule behind asexual reproduction becomes plain. In each case one parent supplies every gene, no gamete is formed and none fuses, so the new plant is a near-exact copy of the old one. The eyes of the potato and the buds of the ginger are growing points on a fleshy underground stem; the cutting is a piece of ordinary stem; the leaf plantlets are buds on a leaf. Because the copy is exact, a disease that attacks the parent attacks all its offspring too, and there is no new variation for a farmer or a species to select from.",
+   "hi": "एक ही बेंच पर क्लोन के चार स्रोत रखे हैं: आँखों से अंकुरित होता आलू का कंद, कलियों वाला अदरक का प्रकंद, मनी प्लांट की कलम और किनारों की गड्ढों में नन्हे पौधे लिए ब्रायोफिलम की पत्ती। इन्हें साथ पढ़ें तो अलैंगिक जनन का नियम साफ हो जाता है। हर स्थिति में एक ही जनक सभी जीन देता है, कोई युग्मक नहीं बनता और कोई संलयन नहीं होता, इसलिए नया पौधा पुराने की लगभग पूरी प्रतिलिपि होता है। आलू की आँखें और अदरक की कलियाँ मांसल भूमिगत तने के बढ़ते बिंदु हैं, कलम तने का साधारण टुकड़ा है और पत्ती के नन्हे पौधे पत्ती पर उगी कलियाँ हैं। प्रतिलिपि पूरी होने से जो रोग जनक को लगता है वह उसकी सारी संतति को भी लगता है, और चुनने के लिए नई विविधता नहीं बचती।"
+  },
+  "rx/local_c9_reproduction9_02_vegetative_propagation_methods.webp": {
+   "en": "Four farming techniques are drawn side by side because they all answer one question: how do you get many plants of a variety that already works? Cutting is the simplest, a piece of stem with buds pushed into moist soil. Grafting joins a shoot of the fruiting variety to a rootstock chosen for strong roots, so the top makes the fruit and the bottom does the feeding. Layering roots a branch while it is still attached to the parent, then cuts it free. Tissue culture takes the smallest piece of all, a few cells on sterile nutrient gel, and raises thousands of plantlets from them. The apple, rose, sugarcane and banana in your market are all grown this way. One cost is shared by all four: the whole plantation is genetically one plant, so one pest can sweep through it.",
+   "hi": "खेती की चार विधियाँ साथ बनाई गई हैं क्योंकि सब एक ही प्रश्न का उत्तर देती हैं: जो किस्म पहले से अच्छी है उसके बहुत से पौधे कैसे पाएँ? कलम सबसे सरल है, कलियों वाला तना का टुकड़ा नम मिट्टी में दबा दिया जाता है। ग्राफ्टिंग में फल देने वाली किस्म की टहनी मजबूत जड़ों के लिए चुने गए मूलवृंत पर जोड़ दी जाती है, ऊपर का भाग फल बनाता है और नीचे का भाग पोषण करता है। लेयरिंग में टहनी जनक से जुड़ी रहते हुए मिट्टी में जड़ पकड़ती है, फिर काटकर अलग की जाती है। ऊतक संवर्धन सबसे छोटा टुकड़ा लेता है, रोगमुक्त पोषक जेल पर कुछ कोशिकाएँ, और उनसे हज़ारों पौधे उगा देता है। बाजार में मिलने वाला सेब, गुलाब, गन्ना और केला इसी तरह उगाया जाता है। चारों की एक कीमत समान है: पूरा बाग आनुवंशिक रूप से एक ही पौधा है, इसलिए एक कीट पूरे बाग में फैल सकता है।"
+  },
+  "rx/local_c9_reproduction9_03_sexual_reproduction_meiosis.webp": {
+   "en": "The left side shows one cell entering meiosis and leaving as four, and the card explains why that halving matters. A human body cell holds 46 chromosomes in 23 pairs. If two such cells simply fused, the child would start with 92 and the next generation with 184. Meiosis prevents that by copying the chromosomes once and dividing twice, so each gamete leaves with one chromosome from every pair, 23 in all. Sperm meets egg, 23 + 23 gives 46 again, and the count is restored. The same division also shuffles the pairs, which is why children of the same parents are not identical. Two parents, halving, then fusion: three steps that keep the number steady while the combination changes.",
+   "hi": "बाईं ओर एक कोशिका अर्धसूत्री विभाजन में प्रवेश करके चार बनकर निकलती है, और कार्ड बताता है कि यह आधा करना क्यों जरूरी है। मानव शरीर कोशिका में 23 जोड़ियों में 46 गुणसूत्र होते हैं। यदि ऐसी दो कोशिकाएँ सीधे मिल जाएँ तो संतति 92 से शुरू होगी और अगली पीढ़ी 184 से। अर्धसूत्री विभाजन इसे रोकता है: गुणसूत्र एक बार कॉपी होते हैं और विभाजन दो बार होता है, इसलिए हर युग्मक हर जोड़ी से एक गुणसूत्र लेकर निकलता है, कुल 23। शुक्राणु और अंड मिलते हैं, 23 + 23 फिर 46 बनते हैं और संख्या बहाल हो जाती है। यही विभाजन जोड़ियों को मिलाता-बदलता भी है, इसीलिए एक ही माता-पिता के बच्चे एक जैसे नहीं होते। दो जनक, आधा करना और फिर संलयन: तीन चरण जो संख्या स्थिर रखते हैं और संयोजन बदलते रहते हैं।"
+  },
+  "rx/local_c9_reproduction9_04_meiosis_variation_beads.webp": {
+   "en": "Coloured beads make the arithmetic of heredity visible. Line up three pairs and each pair can send either its maternal or its paternal bead to a gamete, independently of the other pairs: two choices, three times over, eight combinations from six beads. Now use the 23 pairs a human actually has and the same rule gives more than eight million different gametes from one person, before any crossing over is counted. Add the second parent and the number of possible children runs into the trillions, which is why full siblings are never identical. The picture is not about beads at all: it is the reason sexual reproduction keeps producing variation. Variation is what lets a population answer a new disease, a drier season or a pest that has learnt to attack it.",
+   "hi": "रंगीन मोती आनुवंशिकता का गणित सामने लाते हैं। तीन जोड़ियाँ कतार में रखें तो हर जोड़ी अपना माता या पिता का मोती स्वतंत्र रूप से युग्मक को दे सकती है: दो विकल्प, तीन बार, यानी छह मोतियों से आठ संयोजन। अब मनुष्य की वास्तविक 23 जोड़ियाँ लें तो यही नियम एक व्यक्ति से आठ लाख से अधिक भिन्न युग्मक देता है, और क्रॉसिंग ओवर गिना ही नहीं गया। दूसरा जनक जोड़ दें तो संभावित बच्चों की संख्या खरबों में पहुँच जाती है, इसीलिए सगे भाई-बहन कभी पूरी तरह एक जैसे नहीं होते। चित्र मोतियों का नहीं, इस बात का है कि लैंगिक जनन विविधता क्यों बनाता रहता है। यही विविधता किसी नए रोग, सूखे मौसम या ऐसे कीट का उत्तर देती है जो उस पर हमला करना सीख चुका है।"
+  },
+  "rx/local_c9_reproduction9_05_flower_four_whorls.webp": {
+   "en": "The flower is drawn as a cut-away so all four whorls can be read from the outside in. Green sepals form the outermost ring and do the guarding while the flower is a bud. Coloured petals lie inside them and do the advertising, offering colour, scent and often nectar. The third whorl is male, the stamens: a slender filament carries an anther that manufactures pollen. At the centre sits the fourth whorl, the pistil, with a sticky stigma to catch pollen, a style down which the pollen tube will grow, and a swollen ovary at the base. Inside that ovary the ovules wait, each with an egg cell. Every later event in plant reproduction follows from this arrangement: pollen from an anther must land on a stigma, and the ovule is what a seed will be made of.",
+   "hi": "पुष्प को काटकर दिखाया गया है ताकि चारों चक्र बाहर से भीतर की ओर पढ़े जा सकें। हरे बाह्यदल सबसे बाहरी घेरा बनाकर कली अवस्था में रक्षा करते हैं। उनके भीतर रंगीन दल होते हैं जो रंग, सुगंध और अक्सर मकरंद देकर कीटों को बुलाते हैं। तीसरा चक्र नर है, पुंकेसर: पतला तंतु परागकोश थामता है जो पराग बनाता है। केंद्र में चौथा चक्र, स्त्रीकेसर, है जिसमें पराग पकड़ने के लिए चिपचिपा वर्तिकाग्र, पराग नलिका के बढ़ने की वर्तिका और नीचे फूला हुआ अंडाशय होता है। उसी अंडाशय के भीतर बीजांड प्रतीक्षा करते हैं, हर एक में एक अंड कोशिका। पादप जनन की हर आगे की घटना इसी व्यवस्था से निकलती है: परागकोश का पराग वर्तिकाग्र पर पहुँचना चाहिए, और बीजांड से ही बीज बनता है।"
+  },
+  "rx/local_c9_reproduction9_06_self_and_cross_pollination.webp": {
+   "en": "Two flowers of the same kind are shown with their pollen paths. On the left the anther's pollen falls onto the stigma of the same flower or reaches another flower on the same plant: that is self-pollination, and the two gene sets that meet are almost the same, so the offspring stay very like the parent. On the right the pollen is carried to a different plant of the same species by wind or by an insect: that is cross-pollination, and the offspring receive a fresh combination. Cross-pollination needs a carrier and wastes a great deal of pollen, but it pays back in variation and in the vigour that often comes with it. Self-pollination needs no carrier and wastes little pollen, and it is safe when the plant stands alone, but repeated selfing weakens the line. The pollen tube, seen at the end of both paths, is how the male gamete finally reaches the egg.",
+   "hi": "एक ही जाति के दो पुष्प उनके पराग मार्गों के साथ दिखाए गए हैं। बाईं ओर परागकोश का पराग उसी पुष्प या उसी पौधे के दूसरे पुष्प के वर्तिकाग्र पर गिरता है: यह स्वपरागण है, और मिलने वाले दो जीन-समूह लगभग एक जैसे होते हैं, इसलिए संतति जनक जैसी ही रहती है। दाईं ओर पराग वायु या कीट द्वारा उसी प्रजाति के दूसरे पौधे तक पहुँचता है: यह परपरागण है और संतति को नया संयोजन मिलता है। परपरागण के लिए वाहक चाहिए और बहुत सारा पराग बर्बाद होता है, पर बदले में विविधता और उससे आने वाली ताकत मिलती है। स्वपरागण को वाहक नहीं चाहिए और पराग कम बर्बाद होता है, और अकेले खड़े पौधे के लिए यह सुरक्षित है, पर बार-बार स्वपरागण से वंश कमजोर पड़ता है। दोनों मार्गों के अंत में दिखती पराग नलिका ही वह रास्ता है जिससे नर युग्मक अंड तक पहुँचता है।"
+  },
+  "rx/local_c9_reproduction9_07_pollination_strategies.webp": {
+   "en": "Wind and insects are two solutions to the same problem, and the picture puts their numbers side by side. A wind-pollinated plant such as a grass or a maize cob makes an enormous amount of small, light, dry pollen, because almost all of it will miss a stigma; one plant may release lakhs of grains to set a few score seeds. Its flower is built for that loss: no bright petals, no scent, no nectar, and a feathery stigma hung out to comb grains from the air. An insect-pollinated plant spends its energy on attraction instead, on petals, scent and nectar, and then packs its pollen into sticky grains that stick to a bee's body and are delivered to the next flower. It makes far less pollen and wastes far less of it. Neither strategy is better; each is tuned to the place the plant grows, and the seed count is the test.",
+   "hi": "वायु और कीट एक ही समस्या के दो हल हैं, और चित्र उनकी संख्याएँ साथ रखता है। घास या मक्का जैसे वायु-परागित पौधे बहुत अधिक छोटा, हल्का, सूखा पराग बनाते हैं, क्योंकि उसका लगभग सारा भाग वर्तिकाग्र तक नहीं पहुँचेगा; एक पौधा कुछ दर्जन बीज बनाने के लिए लाखों कण छोड़ सकता है। उसका पुष्प इसी हानि के लिए बना है: न चमकीले दल, न गंध, न मकरंद, और हवा में लटका पंखदार वर्तिकाग्र जो कणों को छान लेता है। कीट-परागित पौधा अपनी ऊर्जा आकर्षण पर, दलों, गंध और मकरंद पर लगाता है, और पराग को चिपचिपे कणों में बनाता है जो मधुमक्खी के शरीर से चिपककर अगले पुष्प तक पहुँचते हैं। वह बहुत कम पराग बनाता है और उसका बहुत कम भाग बर्बाद करता है। कोई रणनीति श्रेष्ठ नहीं, हर एक उस स्थान के अनुसार ढली है जहाँ पौधा उगता है, और बने बीज ही उसकी परीक्षा हैं।"
+  },
+  "rx/local_c9_reproduction9_08_fertilisation_to_fruit.webp": {
+   "en": "The sequence runs from the stigma down into the ovary. A pollen grain lands, germinates and pushes a tube down the style until it reaches an ovule. There one male gamete fuses with the egg cell: fertilisation. The fused cell, the zygote, divides repeatedly and becomes the embryo, while the ovule around it hardens into a seed coat. Meanwhile the ovary wall, which until now only enclosed the ovules, swells and ripens into the fruit. That is why the parts map so neatly onto the market: a mango is one ovary and its stone is one seed, while a guava or a tomato is one ovary holding many seeds, one for every ovule that was fertilised. A flower that is not fertilised simply falls, and no fruit forms at all.",
+   "hi": "यह क्रम वर्तिकाग्र से नीचे अंडाशय तक चलता है। पराग कण पहुँचकर अंकुरित होता है और नलिका को वर्तिका से नीचे बीजांड तक बढ़ाता है। वहाँ एक नर युग्मक अंड कोशिका से मिलता है: निषेचन। मिली हुई कोशिका, युग्मनज, बार-बार विभाजित होकर भ्रूण बनाती है और उसके चारों ओर का बीजांड कठोर बीजावरण बन जाता है। इसी बीच अंडाशय की भित्ति, जो अब तक केवल बीजांडों को घेरे थी, फूलकर पककर फल बन जाती है। इसीलिए भाग बाजार से इतने ठीक मेल खाते हैं: आम एक अंडाशय है और उसकी गुठली एक बीज, जबकि अमरूद या टमाटर एक अंडाशय है जिसमें बहुत बीज हैं, हर निषेचित बीजांड के लिए एक। जिस पुष्प का निषेचन नहीं होता वह झड़ जाता है और फल बनता ही नहीं।"
+  },
+  "rx/local_c9_reproduction9_09_external_internal_fertilisation.webp": {
+   "en": "Two ways of bringing gametes together are set side by side. On the left a fish and a frog release eggs and sperm straight into the water, and fusion happens outside both bodies: external fertilisation. It needs no special plumbing, but it is unprotected, so these animals must produce enormous numbers of gametes, and most eggs are eaten or simply never meet a sperm. On the right, a reptile, a bird and a mammal all fertilise inside the female's body. Internal fertilisation is far more economical, and it lets reproduction leave the water altogether: the reptile and the bird then lay a shelled egg on land, while the mammal keeps the embryo inside and gives birth to live young which it feeds on milk. The move from water to land is written into this one difference.",
+   "hi": "युग्मकों को मिलाने के दो तरीके साथ रखे हैं। बाईं ओर मछली और मेंढक अंड व शुक्राणु सीधे जल में छोड़ते हैं और संलयन दोनों शरीरों के बाहर होता है: बाह्य निषेचन। इसमें विशेष व्यवस्था नहीं चाहिए, पर यह असुरक्षित है, इसलिए इन जीवों को बहुत अधिक युग्मक बनाने पड़ते हैं और अधिकांश अंड खा लिए जाते हैं या शुक्राणु से मिल ही नहीं पाते। दाईं ओर सरीसृप, पक्षी और स्तनपायी तीनों मादा के शरीर के भीतर निषेचन करते हैं। आंतरिक निषेचन कहीं अधिक किफायती है और इससे जनन जल से बाहर आ सकता है: सरीसृप और पक्षी फिर जमीन पर खोल वाला अंडा देते हैं, जबकि स्तनपायी भ्रूण को भीतर रखता है और जीवित बच्चे को जन्म देकर दूध पिलाता है। जल से थल की ओर यह यात्रा इसी एक अंतर में लिखी है।"
+  },
+  "rx/local_c9_reproduction9_10_animal_egg_numbers.webp": {
+   "en": "Four animals are arranged by the number of eggs they commit to one breeding attempt, and the pattern is the whole lesson. A fish or a frog releases an enormous clutch into water and then leaves it: hundreds to tens of thousands of eggs, of which a very few survive to breed. A lizard lays a modest clutch and sometimes guards it. A bird lays only a handful and then does everything a parent can do, incubating, feeding and defending, so most of its chicks live. The two numbers trade against each other. Every egg is cheap to make and easy to abandon; every chick is expensive, and the fewer there are the more each one can be given. There is no single best strategy, only a balance struck in each habitat.",
+   "hi": "चार जीव एक प्रजनन में जितने अंडे देते हैं उसी क्रम में रखे हैं, और पूरा पाठ इसी पैटर्न में है। मछली या मेंढक जल में विशाल संख्या में अंडे छोड़कर उन्हें छोड़ देते हैं: सैकड़ों से दसियों हज़ार, जिनमें से बहुत कम प्रजनन तक पहुँचते हैं। छिपकली सीमित अंडे देती है और कभी-कभी उनकी रखवाली करती है। पक्षी केवल कुछ अंडे देता है और फिर माता-पिता जो कर सकते हैं सब करता है, सेता है, खिलाता है और बचाता है, इसलिए उसके अधिकांश चूज़े जीवित रहते हैं। दोनों संख्याएँ एक-दूसरे के बदले मिलती हैं। हर अंडा बनाना सस्ता और छोड़ना आसान है; हर चूज़ा महँगा है, और जितने कम हों उतनी अधिक देखभाल हर एक को दी जा सकती है। कोई एक श्रेष्ठ रणनीति नहीं, हर आवास में एक अलग संतुलन बनता है।"
+  },
+  "rx/local_c9_reproduction9_11_human_reproduction_overview.webp": {
+   "en": "The whole of human reproduction is laid out as one line of five stages. Two gametes, a sperm carrying 23 chromosomes and an egg carrying 23, meet in the oviduct and fuse. The single cell they make, the zygote, has 46 chromosomes, half from each parent, and it immediately begins to divide. In about a week the ball of cells implants in the lining of the uterus, and from then on its food and oxygen come through the placenta, not from an egg yolk. For the first eight weeks it is called an embryo, while the organs are being laid down; after that it is a foetus, and the remaining months are mostly growth. At birth the uterus contracts and pushes the baby out, and the mother's milk takes over the feeding.",
+   "hi": "मानव जनन पाँच चरणों की एक पंक्ति में रखा है। दो युग्मक, 23 गुणसूत्रों वाला शुक्राणु और 23 वाला अंड, अंडवाहिनी में मिलकर संलयित होते हैं। उनसे बनी एक कोशिका, युग्मनज, में 46 गुणसूत्र होते हैं, आधे हर जनक से, और वह तुरंत विभाजित होने लगती है। लगभग एक सप्ताह में कोशिकाओं का गोला गर्भाशय की परत में स्थापित हो जाता है, और उसके बाद उसका भोजन और ऑक्सीजन अपरा से आते हैं, अंड की जर्दी से नहीं। पहले आठ सप्ताह तक इसे भ्रूण कहते हैं, जब अंग बन रहे होते हैं; उसके बाद यह भ्रूण कहलाता है और बाकी महीने मुख्यतः वृद्धि के हैं। जन्म के समय गर्भाशय संकुचित होकर बच्चे को बाहर धकेलता है, और माँ का दूध पोषण सँभाल लेता है।"
+  },
+  "rx/local_c9_reproduction9_12_reproductive_maturity.webp": {
+   "en": "A single body is followed through four stages of life to separate two things that are often confused. In childhood the reproductive organs exist but are immature and make no gametes. At puberty the brain releases hormones that wake them: the testes begin to make sperm, the ovaries begin to release eggs, and the body takes on its adult shape. Being able to reproduce, however, is not the same as being ready to. The body reaches reproductive maturity some years before a person has finished school, found work or become able to support a child. The plate puts the biological milestone and the social one on the same line so that the gap between them is visible: maturity is a fact of the body, while responsibility is a decision of the person.",
+   "hi": "एक ही शरीर को जीवन के चार चरणों से गुज़ारा गया है ताकि दो बातें अलग दिखें जिन्हें अक्सर मिला दिया जाता है। बचपन में जनन अंग होते हैं पर अपरिपक्व होते हैं और कोई युग्मक नहीं बनाते। यौवनारंभ पर मस्तिष्क हॉर्मोन छोड़ता है जो उन्हें जगाते हैं: वृषण शुक्राणु बनाने लगते हैं, अंडाशय अंड छोड़ने लगते हैं और शरीर वयस्क आकार ले लेता है। पर जनन कर पाना और उसके लिए तैयार होना एक बात नहीं है। शरीर जनन परिपक्वता उस समय से कुछ वर्ष पहले पा लेता है जब तक व्यक्ति पढ़ाई पूरी करता है, काम खोजता है या बच्चे का पालन कर पाने योग्य बनता है। पट्ट जैविक पड़ाव और सामाजिक पड़ाव को एक ही रेखा पर रखती है ताकि उनके बीच का अंतर दिखे: परिपक्वता शरीर का तथ्य है, जिम्मेदारी व्यक्ति का निर्णय।"
+  },
+  "rx/local_c9_reproduction9_13_male_reproductive_system.webp": {
+   "en": "The male system is drawn as a side view so the path of the sperm can be followed from where it is made to where it leaves. Sperm are produced in the two testes, which sit in the scrotum outside the body cavity. That position is not accidental: sperm form best a degree or two below body temperature, which is why the testes are kept outside. From each testis a tube, the vas deferens, carries sperm upward, and on the way the prostate and the seminal vesicles add a fluid that feeds them and gives them a medium to swim in. The mixture is semen. Testosterone, made in the same testes, is what produces the male features at puberty. Every part in the picture belongs to one of three jobs: making sperm, keeping it cool, or carrying it out.",
+   "hi": "नर जनन तंत्र पार्श्व दृश्य में बनाया गया है ताकि शुक्राणु का मार्ग बनने की जगह से निकलने की जगह तक देखा जा सके। शुक्राणु दो वृषणों में बनते हैं, जो शरीर गुहा के बाहर अंडकोश में रहते हैं। यह स्थिति संयोग नहीं: शुक्राणु शरीर के तापमान से एक-दो अंश नीचे सबसे अच्छे बनते हैं, इसीलिए वृषण बाहर रखे जाते हैं। हर वृषण से एक नली, शुक्रवाहक, शुक्राणुओं को ऊपर ले जाती है और रास्ते में प्रोस्टेट व शुक्राशय ऐसा द्रव जोड़ते हैं जो उन्हें पोषण देता है और तैरने का माध्यम बनता है। इस मिश्रण को वीर्य कहते हैं। उन्हीं वृषणों में बना टेस्टोस्टेरॉन यौवन पर नर लक्षण बनाता है। चित्र का हर भाग तीन कामों में से एक का है: शुक्राणु बनाना, उन्हें ठंडा रखना या बाहर ले जाना।"
+  },
+  "rx/local_c9_reproduction9_14_female_reproductive_system.webp": {
+   "en": "The female system is drawn as a front view with the uterus opened so the inside can be seen. Two ovaries sit on either side, each holding thousands of immature eggs from birth. In each cycle one egg matures, bursts out of the ovary and is caught by the funnel-shaped mouth of an oviduct. If sperm are present, fertilisation usually happens in the upper part of that tube. The tiny zygote then travels on into the uterus, a muscular organ with a thick lining, and implants there. The narrow cervix at the bottom is the gate, closed for most of pregnancy and opening wide at birth, and the vagina is the passage. Notice the asymmetry with the male system: the female organs are entirely inside the body, which is what makes internal development possible.",
+   "hi": "मादा जनन तंत्र सामने के दृश्य में बनाया गया है और गर्भाशय काटकर खोला गया है ताकि भीतर देखा जा सके। दोनों ओर दो अंडाशय हैं, हर एक में जन्म से ही हज़ारों अपरिपक्व अंड। हर चक्र में एक अंड परिपक्व होकर अंडाशय से निकलता है और अंडवाहिनी के कीपनुमा मुँह में आ जाता है। यदि शुक्राणु मौजूद हों तो निषेचन सामान्यतः उसी नली के ऊपरी भाग में होता है। फिर नन्हा युग्मनज गर्भाशय तक पहुँचता है, मोटी परत वाला मांसल अंग, और वहीं स्थापित होता है। नीचे की संकरी गर्भाशय ग्रीवा द्वार है, जो गर्भावस्था के अधिकांश समय बंद रहता है और जन्म के समय पूरा खुलता है, और योनि मार्ग है। नर तंत्र से असमानता देखिए: मादा अंग पूरी तरह शरीर के भीतर हैं, और इसी से भीतर विकास संभव होता है।"
+  },
+  "rx/local_c9_reproduction9_15_sperm_and_egg.webp": {
+   "en": "The two human gametes are drawn at the same scale so their difference is unmissable. A sperm is tiny, a streamlined head of 23 chromosomes with a tail that propels it, and it is made in millions every day because almost all of them will never reach an egg. An egg is one of the largest cells in the body, immobile, and stocked with the food and machinery that the first divisions will need; the female releases about one a month, not millions. Both were made by meiosis, so each carries 23 chromosomes, one from every pair. When one sperm fuses with one egg the zygote has 46 again, half of the genes from the father and half from the mother. The numbers explain the shapes: many small travellers, one large provisioned cell.",
+   "hi": "दोनों मानव युग्मक एक ही पैमाने पर बनाए हैं ताकि उनका अंतर छूटे नहीं। शुक्राणु सूक्ष्म है, 23 गुणसूत्रों वाला धारारेखीय सिर और आगे बढ़ाने वाली पूँछ, और वह हर दिन लाखों में बनता है क्योंकि उनमें से लगभग सभी कभी अंड तक नहीं पहुँचेंगे। अंड शरीर की सबसे बड़ी कोशिकाओं में से एक है, अचल, और उसमें वह भोजन व मशीनरी भरी है जो पहले विभाजनों को चाहिए; मादा महीने में लगभग एक छोड़ती है, लाखों नहीं। दोनों अर्धसूत्री विभाजन से बने, इसलिए हर एक में 23 गुणसूत्र हैं, हर जोड़ी से एक। जब एक शुक्राणु एक अंड से मिलता है तो युग्मनज में फिर 46 होते हैं, आधे जीन पिता से और आधे माँ से। संख्याएँ आकार समझाती हैं: बहुत से छोटे यात्री, एक बड़ी भंडार वाली कोशिका।"
+  },
+  "rx/local_c9_reproduction9_16_sperm_meets_egg.webp": {
+   "en": "This plate follows one egg through one week. An ovary releases a mature egg at ovulation and the funnel of the oviduct sweeps it in. Sperm, arriving from the uterus, swim up the same tube; many reach the egg, but only one crosses its coverings and fuses with it, and at that instant the egg seals itself against the rest. The zygote now divides while it travels, two cells, four, eight, until a small ball of cells reaches the uterus several days later. There it sinks into the thick lining, a process called implantation, and only then is the pregnancy established. Two points are worth holding on to: fertilisation happens in the tube, not the uterus, and it takes about a week for the embryo to reach the place where it will grow.",
+   "hi": "यह पट्ट एक अंड को एक सप्ताह तक साथ चलती है। अंडोत्सर्ग पर अंडाशय एक परिपक्व अंड छोड़ता है और अंडवाहिनी का कीप उसे अंदर ले लेता है। गर्भाशय से आते शुक्राणु उसी नली में ऊपर तैरते हैं; बहुत से अंड तक पहुँचते हैं, पर केवल एक उसके आवरण पार करके उससे मिलता है, और उसी क्षण अंड बाकी सबके लिए बंद हो जाता है। अब युग्मनज यात्रा करते हुए विभाजित होता है, दो कोशिकाएँ, चार, आठ, और कुछ दिन बाद कोशिकाओं का छोटा गोला गर्भाशय पहुँचता है। वहाँ वह मोटी परत में धँस जाता है, जिसे स्थापन कहते हैं, और तभी गर्भावस्था स्थापित होती है। दो बातें याद रखने योग्य हैं: निषेचन नली में होता है, गर्भाशय में नहीं, और भ्रूण को उस स्थान तक पहुँचने में लगभग एक सप्ताह लगता है जहाँ वह बढ़ेगा।"
+  },
+  "rx/local_c9_reproduction9_17_menstrual_cycle.webp": {
+   "en": "The menstrual cycle is drawn as a ring because it has no beginning and no end, only a repeating order. Read it from the first day of bleeding. For three to seven days the lining that was prepared for an embryo breaks down and leaves the body. At the same time a new egg is already maturing in an ovary, and the lining begins to rebuild. Around the fourteenth day the egg is released, and for the next two weeks the lining grows thick and spongy, ready to receive an embryo. If no embryo implants, the lining cannot be kept and is shed, and the cycle starts again. The whole round takes about 28 days, though anything from 21 to 35 is normal. The regularity of the cycle is a sign of health, and its length differs from person to person.",
+   "hi": "मासिक चक्र को वलय के रूप में बनाया गया है क्योंकि इसका न आदि है न अंत, केवल दोहराता क्रम। इसे रक्तस्राव के पहले दिन से पढ़ें। तीन से सात दिन तक वह परत टूटकर शरीर से निकल जाती है जो भ्रूण के लिए तैयार हुई थी। उसी समय अंडाशय में नया अंड परिपक्व हो रहा होता है, और परत फिर बनने लगती है। चौदहवें दिन के आसपास अंड छोड़ा जाता है, और अगले दो सप्ताह परत मोटी व स्पंजी होकर भ्रूण ग्रहण करने को तैयार हो जाती है। यदि कोई भ्रूण स्थापित नहीं होता तो परत टिक नहीं सकती और झड़ जाती है, और चक्र फिर शुरू हो जाता है। पूरा चक्र लगभग 28 दिन का होता है, पर 21 से 35 दिन सामान्य है। चक्र की नियमितता स्वास्थ्य का संकेत है और इसकी लंबाई हर व्यक्ति में भिन्न होती है।"
+  },
+  "rx/local_c9_reproduction9_18_pregnancy_childbirth.webp": {
+   "en": "Nine months are divided into three trimesters, and each has its own job. In the first three months the embryo is called an embryo precisely because its organs are being laid down; the heart, the brain and the limbs all take shape now, which is why this is the time when the mother must be most careful about medicines, alcohol and infection. From about the eighth week it is a foetus, and the placenta is already exchanging food, oxygen and waste with the mother's blood. In the second trimester it begins to move and its heartbeat can be heard. In the third the lungs mature, weight is gained quickly, and at the end strong contractions of the uterus push the baby out through the cervix.",
+   "hi": "नौ महीने तीन तिमाहियों में बँटे हैं और हर एक का अपना काम है। पहले तीन महीनों में उसे भ्रूण इसलिए कहते हैं क्योंकि उसी समय अंग बन रहे होते हैं; हृदय, मस्तिष्क और अंग-प्रत्यंग इसी समय आकार लेते हैं, इसीलिए यही वह समय है जब माँ को दवाओं, मदिरा और संक्रमण से सबसे अधिक सावधान रहना चाहिए। लगभग आठवें सप्ताह से वह भ्रूण कहलाता है, और अपरा तब तक माँ के रक्त के साथ भोजन, ऑक्सीजन और अपशिष्ट का आदान-प्रदान कर रही होती है। दूसरी तिमाही में वह हिलने लगता है और उसकी धड़कन सुनी जा सकती है। तीसरी में फेफड़े परिपक्व होते हैं, वजन तेजी से बढ़ता है, और अंत में गर्भाशय के तेज संकुचन बच्चे को गर्भाशय ग्रीवा से बाहर धकेलते हैं।"
+  },
+  "rx/local_c9_reproduction9_19_mother_health_pregnancy.webp": {
+   "en": "This plate puts the mother's health on the same bench as the foetus, because in pregnancy they cannot be separated. Everything the mother eats, drinks or breathes can reach the foetus through the placenta, which is an exchange surface and not a barrier. A balanced diet with extra protein, iron, calcium and folic acid prevents the anaemia and poor growth that are still common; regular antenatal check-ups catch high blood pressure and diabetes early enough to treat them; rest and help from the family protect her from exhausting work. After birth, colostrum and then breast milk carry antibodies that no substitute can supply. Care during pregnancy is not a luxury: it is the single largest factor in whether both survive and thrive.",
+   "hi": "यह पट्ट माँ के स्वास्थ्य को भ्रूण के साथ एक ही बेंच पर रखती है, क्योंकि गर्भावस्था में उन्हें अलग नहीं किया जा सकता। माँ जो कुछ खाती, पीती या साँस में लेती है वह अपरा से भ्रूण तक पहुँच सकता है, क्योंकि अपरा आदान-प्रदान की सतह है, अवरोध नहीं। अतिरिक्त प्रोटीन, लोहा, कैल्शियम और फोलिक अम्ल वाला संतुलित आहार उस रक्ताल्पता और कुपोषण को रोकता है जो अब भी सामान्य है; नियमित प्रसवपूर्व जाँच उच्च रक्तचाप और मधुमेह को इलाज योग्य समय पर पकड़ती है; विश्राम और परिवार का सहयोग उसे थका देने वाले काम से बचाता है। जन्म के बाद कोलोस्ट्रम और फिर माँ का दूध ऐसी प्रतिरक्षा देते हैं जो कोई विकल्प नहीं दे सकता। गर्भावस्था में देखभाल विलासिता नहीं: दोनों के जीवित रहने और स्वस्थ रहने का सबसे बड़ा कारक यही है।"
+  },
+  "rx/local_c9_reproduction9_20_two_timetables.webp": {
+   "en": "Two timetables are drawn against the same set of years, and the gap between them is the point. The first is biological: during adolescence the body matures, the testes and ovaries begin their work, and reproduction becomes physically possible. The second is personal: finishing school, earning, and becoming able to look after a child takes years more. The body does not wait for the second timetable, which is why an adolescent can be capable of reproduction and quite unprepared for parenthood at the same time. The plate is not asking anyone to be ashamed of the first line; it is showing that the two lines are different, and that knowing this is exactly what makes informed decisions possible.",
+   "hi": "दो समय-सारणियाँ वर्षों के एक ही समूह पर बनाई हैं, और उनके बीच का अंतर ही मुख्य बात है। पहली जैविक है: किशोरावस्था में शरीर परिपक्व होता है, वृषण और अंडाशय काम करने लगते हैं और जनन शारीरिक रूप से संभव हो जाता है। दूसरी व्यक्तिगत है: पढ़ाई पूरी करना, कमाना और बच्चे की देखभाल कर पाना कई और वर्ष लेता है। शरीर दूसरी सारणी की प्रतीक्षा नहीं करता, इसीलिए एक किशोर एक ही समय में जनन में समर्थ और माता-पिता बनने के लिए पूरी तरह अतैयार हो सकता है। पट्ट किसी को पहली रेखा पर लज्जित नहीं कर रही; वह दिखा रही है कि दोनों रेखाएँ अलग हैं, और यह जानना ही सही निर्णय लेना संभव बनाता है।"
+  },
+  "rx/local_c9_reproduction9_21_contraception_and_sti.webp": {
+   "en": "Four methods are drawn side by side because they do not do the same job, and the difference is the point. A condom is a physical barrier: it keeps sperm out of the vagina and it also keeps bacteria and viruses from passing between partners, so it is the only method here that prevents both pregnancy and infection. Hormonal pills work by stopping the ovary from releasing an egg, and the copper-T changes the uterus so that an embryo cannot implant; both are effective against pregnancy and neither protects against infection at all. Sterilisation is surgery and should be treated as permanent. The right choice depends on the person's health and plans, and a doctor or health worker should be consulted, not guessed. Whatever is chosen, a method that only prevents pregnancy leaves the couple responsible for protection from infection.",
+   "hi": "चार साधन साथ-साथ बनाए गए हैं क्योंकि वे एक ही काम नहीं करते, और यही अंतर मुख्य बात है। कंडोम भौतिक अवरोध है: यह शुक्राणुओं को योनि से बाहर रखता है और जीवाणुओं व विषाणुओं को भी एक साथी से दूसरे तक जाने से रोकता है, इसलिए इनमें यही एकमात्र साधन है जो गर्भावस्था और संक्रमण दोनों रोकता है। हॉर्मोनल गोलियाँ अंडाशय को अंड छोड़ने से रोककर काम करती हैं, और कॉपर-टी गर्भाशय को ऐसा बदलती है कि भ्रूण स्थापित न हो सके; दोनों गर्भावस्था के विरुद्ध प्रभावी हैं और कोई भी संक्रमण से रक्षा नहीं देता। नसबंदी शल्य क्रिया है और इसे स्थायी मानना चाहिए। सही चयन व्यक्ति के स्वास्थ्य और योजनाओं पर निर्भर है, और अनुमान के बजाय डॉक्टर या स्वास्थ्यकर्मी से परामर्श लेना चाहिए। चाहे कुछ भी चुना जाए, केवल गर्भावस्था रोकने वाला साधन संक्रमण से बचाव की जिम्मेदारी जोड़े पर ही छोड़ देता है।"
   }
  },
  "labels": {
@@ -21666,6 +21820,1308 @@
     "info_hi": "बेंच की सतह: धातु का वह रूप जो दिखाता है कि तरंग स्प्रिंग में कैसे चलती है।",
     "w": 268,
     "h": 66,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_01_asexual_reproduction.webp": [
+   {
+    "anchor_x": 245,
+    "anchor_y": 412,
+    "en": "One parent",
+    "h": 66,
+    "hi": "एक जनक",
+    "info_en": "A single parent supplies all the genes of the new plant, so no second individual is needed.",
+    "info_hi": "एक ही जनक नए पौधे के सभी जीन देता है, दूसरे जीव की आवश्यकता नहीं होती।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 320,
+    "anchor_y": 250,
+    "en": "No gametes",
+    "h": 66,
+    "hi": "युग्मक नहीं",
+    "info_en": "No sperm, no egg and no fusion: the new shoot starts from ordinary body cells of the parent.",
+    "info_hi": "न शुक्राणु, न अंड, न संलयन: नया अंकुर जनक की साधारण शरीर कोशिकाओं से बनता है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 470,
+    "anchor_y": 200,
+    "en": "Clones",
+    "h": 66,
+    "hi": "क्लोन",
+    "info_en": "Because there is no mixing of two gene sets, the offspring are near-identical clones of the parent.",
+    "info_hi": "दो जीन-समूहों का मेल न होने से संतति जनक की लगभग पूरी क्लोन होती है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 200,
+    "anchor_y": 448,
+    "en": "Potato eyes",
+    "h": 66,
+    "hi": "आलू की आँखें",
+    "info_en": "The dimples on a potato are buds; each eye can sprout into a separate plant when the tuber is planted.",
+    "info_hi": "आलू की गड्ढेदार आँखें कलियाँ हैं; कंद बोने पर हर आँख अलग पौधा बन सकती है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 520,
+    "anchor_y": 300,
+    "en": "Bryophyllum",
+    "h": 66,
+    "hi": "ब्रायोफिलम",
+    "info_en": "Bryophyllum leaves grow tiny plantlets in the notches of the margin, and each falls off to root.",
+    "info_hi": "ब्रायोफिलम की पत्ती के किनारे की गड्ढों में नन्हे पौधे उगते हैं, जो गिरकर जड़ पकड़ते हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_02_vegetative_propagation_methods.webp": [
+   {
+    "anchor_x": 170,
+    "anchor_y": 330,
+    "en": "Cutting",
+    "h": 66,
+    "hi": "कलम",
+    "info_en": "A stem piece with a few buds is planted and roots from its lower end: the cheapest way to copy a plant.",
+    "info_hi": "कुछ कलियों वाला तना का टुकड़ा बोया जाता है और निचले सिरे से जड़ निकलती है: कॉपी करने का सस्ता तरीका।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 330,
+    "anchor_y": 230,
+    "en": "Grafting",
+    "h": 66,
+    "hi": "ग्राफ्टिंग",
+    "info_en": "A shoot of a good variety is joined onto a hardy rootstock, so the fruit is good and the roots are strong.",
+    "info_hi": "अच्छी किस्म की टहनी मजबूत मूलवृंत पर जोड़ी जाती है, जिससे फल अच्छा और जड़ें मजबूत रहती हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 470,
+    "anchor_y": 330,
+    "en": "Layering",
+    "h": 66,
+    "hi": "लेयरिंग",
+    "info_en": "A branch is bent into the soil and roots while still attached, then cut free as a new plant.",
+    "info_hi": "टहनी जुड़ी रहते हुए मिट्टी में झुकाकर जड़ बनाई जाती है, फिर काटकर अलग पौधा बनाया जाता है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 250,
+    "en": "Tissue culture",
+    "h": 66,
+    "hi": "ऊतक संवर्धन",
+    "info_en": "A few cells grown on a sterile nutrient medium can multiply into thousands of identical plantlets.",
+    "info_hi": "रोगमुक्त पोषक माध्यम पर उगाई गई कुछ कोशिकाएँ हज़ारों एक जैसे पौधे बना सकती हैं।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 470,
+    "en": "Same genes",
+    "h": 66,
+    "hi": "समान जीन",
+    "info_en": "Every plant made this way carries exactly the genes of the stock plant, so the variety never drifts.",
+    "info_hi": "इस विधि से बना हर पौधा मूल पौधे के ठीक वही जीन रखता है, इसलिए किस्म कभी बदलती नहीं।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_03_sexual_reproduction_meiosis.webp": [
+   {
+    "anchor_x": 300,
+    "anchor_y": 360,
+    "en": "Two parents",
+    "h": 66,
+    "hi": "दो जनक",
+    "info_en": "Sexual reproduction uses gametes from two parents, so the offspring carry a new mix of genes.",
+    "info_hi": "लैंगिक जनन दो जनकों के युग्मकों का उपयोग करता है, इसलिए संतति में जीन का नया मेल होता है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 470,
+    "anchor_y": 240,
+    "en": "Meiosis",
+    "h": 66,
+    "hi": "अर्धसूत्री विभाजन",
+    "info_en": "One special division halves the chromosome number, so a gamete carries one chromosome of each pair.",
+    "info_hi": "एक विशेष विभाजन गुणसूत्र संख्या आधी करता है, इसलिए युग्मक हर जोड़ी का एक गुणसूत्र रखता है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 330,
+    "en": "Four gametes",
+    "h": 66,
+    "hi": "चार युग्मक",
+    "info_en": "A single meiosis gives four cells, each with half the chromosomes of the parent cell.",
+    "info_hi": "एक अर्धसूत्री विभाजन से चार कोशिकाएँ बनती हैं, हर एक में जनक कोशिका से आधे गुणसूत्र।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 470,
+    "anchor_y": 470,
+    "en": "23 chromosomes",
+    "h": 66,
+    "hi": "23 गुणसूत्र",
+    "info_en": "A human body cell has 46 chromosomes; each sperm or egg carries 23, one from every pair.",
+    "info_hi": "मानव शरीर कोशिका में 46 गुणसूत्र होते हैं; हर शुक्राणु या अंड में 23, हर जोड़ी से एक।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 470,
+    "en": "Zygote 46",
+    "h": 66,
+    "hi": "युग्मनज 46",
+    "info_en": "Fusion adds the two halves back: 23 + 23 = 46, so the child has the right number again.",
+    "info_hi": "संलयन दोनों अर्ध भाग जोड़ देता है: 23 + 23 = 46, इसलिए संतति में सही संख्या फिर आ जाती है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_04_meiosis_variation_beads.webp": [
+   {
+    "anchor_x": 224,
+    "anchor_y": 168,
+    "en": "Three pairs",
+    "h": 66,
+    "hi": "तीन जोड़ियाँ",
+    "info_en": "Three bead pairs stand in for three chromosome pairs, each pair holding one maternal and one paternal bead.",
+    "info_hi": "तीन मोती-जोड़ियाँ तीन गुणसूत्र जोड़ियों का रूप हैं, हर जोड़ी में एक माता और एक पिता का मोती।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 380,
+    "anchor_y": 300,
+    "en": "Eight mixes",
+    "h": 66,
+    "hi": "आठ मेल",
+    "info_en": "Each pair lines up independently, so three pairs already give two to the power three, eight combinations.",
+    "info_hi": "हर जोड़ी स्वतंत्र रूप से कतार में आती है, इसलिए तीन जोड़ियाँ ही आठ संयोजन देती हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 500,
+    "anchor_y": 300,
+    "en": "2^23",
+    "h": 66,
+    "hi": "2^23 संयोजन",
+    "info_en": "A human has 23 pairs, so independent separation alone gives more than eight million gamete types.",
+    "info_hi": "मनुष्य में 23 जोड़ियाँ हैं, इसलिए केवल स्वतंत्र पृथक्करण से ही आठ लाख से अधिक प्रकार के युग्मक बनते हैं।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 510,
+    "anchor_y": 470,
+    "en": "Unique child",
+    "h": 66,
+    "hi": "अनोखा बच्चा",
+    "info_en": "Which sperm meets which egg is chance on top of that, so each child is a combination never made before.",
+    "info_hi": "कौन-सा शुक्राणु किस अंड से मिलेगा यह ऊपर से संयोग है, इसलिए हर बच्चा पहले कभी न बना संयोजन है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 470,
+    "en": "Adaptation",
+    "h": 66,
+    "hi": "अनुकूलन",
+    "info_en": "That variation is the raw material of adaptation: some offspring may survive a change the parents cannot.",
+    "info_hi": "यही विविधता अनुकूलन की कच्ची सामग्री है: कुछ संतति ऐसे बदलाव में बच सकती है जो जनक नहीं बच पाए।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_05_flower_four_whorls.webp": [
+   {
+    "anchor_x": 300,
+    "anchor_y": 250,
+    "en": "Sepal",
+    "h": 66,
+    "hi": "बाह्यदल",
+    "info_en": "The outermost whorl of small green sepals encloses and protects the flower while it is still a bud.",
+    "info_hi": "सबसे बाहरी चक्र के छोटे हरे बाह्यदल कली अवस्था में पुष्प को घेरकर रक्षा करते हैं।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 210,
+    "en": "Petal",
+    "h": 66,
+    "hi": "दल",
+    "info_en": "Coloured petals sit inside the sepals and advertise the flower to insects and birds.",
+    "info_hi": "रंगीन दल बाह्यदलों के भीतर होते हैं और कीटों व पक्षियों को पुष्प की ओर बुलाते हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 420,
+    "anchor_y": 360,
+    "en": "Stamen",
+    "h": 66,
+    "hi": "पुंकेसर",
+    "info_en": "Each stamen is a filament topped by an anther, and the anther makes and releases pollen grains.",
+    "info_hi": "हर पुंकेसर एक तंतु है जिसके ऊपर परागकोश होता है, और परागकोश पराग कण बनाकर छोड़ता है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 430,
+    "en": "Pistil",
+    "h": 66,
+    "hi": "स्त्रीकेसर",
+    "info_en": "The pistil has a sticky stigma, a style and a swollen ovary at the base that holds the ovules.",
+    "info_hi": "स्त्रीकेसर में चिपचिपी वर्तिकाग्र, वर्तिका और नीचे बीजांड रखने वाला फूला हुआ अंडाशय होता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 590,
+    "anchor_y": 350,
+    "en": "Ovule",
+    "h": 66,
+    "hi": "बीजांड",
+    "info_en": "Each ovule holds an egg cell; after fertilisation it becomes the seed and the ovary becomes the fruit.",
+    "info_hi": "हर बीजांड में एक अंड कोशिका होती है; निषेचन के बाद वह बीज बनता है और अंडाशय फल।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_06_self_and_cross_pollination.webp": [
+   {
+    "anchor_x": 190,
+    "anchor_y": 240,
+    "en": "Anther",
+    "h": 66,
+    "hi": "परागकोश",
+    "info_en": "Pollen leaves the anther; how far it travels decides whether the flower is self- or cross-pollinated.",
+    "info_hi": "पराग परागकोश से निकलता है; वह कितनी दूर जाता है यह तय करता है कि परागण स्व- या पर- है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 250,
+    "anchor_y": 300,
+    "en": "Stigma",
+    "h": 66,
+    "hi": "वर्तिकाग्र",
+    "info_en": "The stigma is the receiving surface; pollen must land on it before a pollen tube can start.",
+    "info_hi": "वर्तिकाग्र ग्रहण करने वाली सतह है; पराग नलिका शुरू होने से पहले पराग को वहाँ पहुँचना चाहिए।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 160,
+    "anchor_y": 370,
+    "en": "Same flower",
+    "h": 66,
+    "hi": "एक ही पुष्प",
+    "info_en": "When pollen moves to the stigma of the same flower or plant, the plant is self-pollinated.",
+    "info_hi": "जब पराग उसी पुष्प या उसी पौधे के वर्तिकाग्र पर पहुँचता है तो पौधा स्वपरागित होता है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 430,
+    "anchor_y": 236,
+    "en": "Another plant",
+    "h": 66,
+    "hi": "दूसरा पौधा",
+    "info_en": "Pollen carried to a different plant of the same kind gives cross-pollination and a new gene mix.",
+    "info_hi": "उसी जाति के दूसरे पौधे पर पहुँचा पराग परपरागण देता है और जीन का नया मेल बनाता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 340,
+    "en": "Pollen tube",
+    "h": 66,
+    "hi": "पराग नलिका",
+    "info_en": "On the stigma the pollen grain sprouts a tube that grows down the style towards the ovule.",
+    "info_hi": "वर्तिकाग्र पर पराग कण नलिका उगाता है जो वर्तिका से नीचे बीजांड की ओर बढ़ती है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_07_pollination_strategies.webp": [
+   {
+    "anchor_x": 180,
+    "anchor_y": 190,
+    "en": "Wind",
+    "h": 66,
+    "hi": "वायु",
+    "info_en": "Wind-pollinated flowers are small, dull and scentless, and they release huge clouds of light pollen.",
+    "info_hi": "वायु-परागित पुष्प छोटे, फीके और गंधहीन होते हैं, और वे हल्के पराग के विशाल बादल छोड़ते हैं।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 470,
+    "anchor_y": 230,
+    "en": "Insect",
+    "h": 66,
+    "hi": "कीट",
+    "info_en": "Insect-pollinated flowers are large and scented with nectar, and their pollen is sticky and spiky.",
+    "info_hi": "कीट-परागित पुष्प बड़े, सुगंधित और मकरंद वाले होते हैं, उनका पराग चिपचिपा और काँटेदार होता है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 200,
+    "anchor_y": 300,
+    "en": "Feathery stigma",
+    "h": 66,
+    "hi": "पंखदार वर्तिकाग्र",
+    "info_en": "Grasses hang a feathery stigma out into the air to comb pollen out of the wind.",
+    "info_hi": "घासें पंखदार वर्तिकाग्र हवा में लटकाती हैं ताकि वायु से पराग छन जाए।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 380,
+    "anchor_y": 330,
+    "en": "Sticky pollen",
+    "h": 66,
+    "hi": "चिपचिपा पराग",
+    "info_en": "Sticky pollen clings to the visitor and is rubbed off on the next flower's stigma, so little is wasted.",
+    "info_hi": "चिपचिपा पराग आगंतुक से चिपकता है और अगले पुष्प के वर्तिकाग्र पर लग जाता है, इसलिए कम बर्बाद होता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 590,
+    "anchor_y": 400,
+    "en": "Seed set",
+    "h": 66,
+    "hi": "बीज निर्माण",
+    "info_en": "The number of seeds actually set shows how well the strategy worked, not how much pollen was made.",
+    "info_hi": "वास्तव में बने बीज बताते हैं कि रणनीति कितनी सफल रही, यह नहीं कि कितना पराग बना।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_08_fertilisation_to_fruit.webp": [
+   {
+    "anchor_x": 200,
+    "anchor_y": 240,
+    "en": "Pollen tube",
+    "h": 66,
+    "hi": "पराग नलिका",
+    "info_en": "The pollen grain grows a tube down the style, carrying the male gamete towards the ovule.",
+    "info_hi": "पराग कण वर्तिका से नीचे नलिका बढ़ाता है जो नर युग्मक को बीजांड की ओर ले जाती है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 300,
+    "en": "Fusion",
+    "h": 66,
+    "hi": "संलयन",
+    "info_en": "Inside the ovule one male gamete fuses with the egg cell; that single event is fertilisation.",
+    "info_hi": "बीजांड के भीतर एक नर युग्मक अंड कोशिका से मिलता है; यही एक घटना निषेचन है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 350,
+    "en": "Zygote",
+    "h": 66,
+    "hi": "युग्मनज",
+    "info_en": "The fused cell is the zygote, and it divides again and again to build the embryo.",
+    "info_hi": "मिली हुई कोशिका युग्मनज है, और वह बार-बार विभाजित होकर भ्रूण बनाती है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 430,
+    "anchor_y": 430,
+    "en": "Ovary → fruit",
+    "h": 66,
+    "hi": "अंडाशय → फल",
+    "info_en": "The ovary wall thickens and becomes the fruit, which protects the seeds and helps dispersal.",
+    "info_hi": "अंडाशय की भित्ति मोटी होकर फल बनती है, जो बीजों की रक्षा करता है और प्रकीर्णन में सहायक है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 590,
+    "anchor_y": 380,
+    "en": "Ovule → seed",
+    "h": 66,
+    "hi": "बीजांड → बीज",
+    "info_en": "Each fertilised ovule becomes one seed, so a fruit with many seeds had many ovules.",
+    "info_hi": "हर निषेचित बीजांड एक बीज बनता है, इसलिए जिस फल में बहुत बीज हैं उसमें उतने ही बीजांड थे।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_09_external_internal_fertilisation.webp": [
+   {
+    "anchor_x": 150,
+    "anchor_y": 390,
+    "en": "External",
+    "h": 66,
+    "hi": "बाह्य",
+    "info_en": "In external fertilisation eggs and sperm are shed into the water and fuse outside both bodies.",
+    "info_hi": "बाह्य निषेचन में अंड और शुक्राणु जल में छोड़े जाते हैं और दोनों शरीरों के बाहर मिलते हैं।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 230,
+    "anchor_y": 430,
+    "en": "Fish and frog",
+    "h": 66,
+    "hi": "मछली और मेंढक",
+    "info_en": "Fish and most frogs spawn in water, releasing huge numbers because most eggs are eaten or lost.",
+    "info_hi": "मछलियाँ और अधिकांश मेंढक जल में प्रजनन करते हैं, बहुत अधिक अंड छोड़ते हैं क्योंकि अधिकांश खा लिए जाते हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 396,
+    "en": "Internal",
+    "h": 66,
+    "hi": "आंतरिक",
+    "info_en": "In internal fertilisation the male deposits sperm inside the female's body, where the egg is fertilised.",
+    "info_hi": "आंतरिक निषेचन में नर शुक्राणु मादा के शरीर के भीतर छोड़ता है, जहाँ अंड निषेचित होता है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 500,
+    "anchor_y": 430,
+    "en": "Reptile and bird",
+    "h": 66,
+    "hi": "सरीसृप और पक्षी",
+    "info_en": "Reptiles and birds fertilise internally and then lay shelled eggs on land, away from water.",
+    "info_hi": "सरीसृप और पक्षी आंतरिक निषेचन करते हैं और फिर जल से दूर जमीन पर खोल वाले अंडे देते हैं।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 470,
+    "en": "Mammal",
+    "h": 66,
+    "hi": "स्तनपायी",
+    "info_en": "In mammals the embryo develops inside the mother, so the young are born alive and fed on milk.",
+    "info_hi": "स्तनपायियों में भ्रूण माँ के भीतर विकसित होता है, इसलिए बच्चे जीवित जन्मते हैं और दूध पीते हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_10_animal_egg_numbers.webp": [
+   {
+    "anchor_x": 140,
+    "anchor_y": 180,
+    "en": "Fish",
+    "h": 66,
+    "hi": "मछली",
+    "info_en": "A fish may shed hundreds to thousands of eggs in one spawning, with no care for any of them.",
+    "info_hi": "मछली एक प्रजनन में सैकड़ों से हज़ारों अंडे छोड़ सकती है, और किसी की देखभाल नहीं करती।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 140,
+    "anchor_y": 272,
+    "en": "Frog",
+    "h": 66,
+    "hi": "मेंढक",
+    "info_en": "A frog can lay tens of thousands of eggs in a single clutch, most of which never reach adulthood.",
+    "info_hi": "मेंढक एक बार में दसियों हज़ार अंडे दे सकता है, जिनमें से अधिकांश वयस्क तक नहीं पहुँचते।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 140,
+    "anchor_y": 364,
+    "en": "Lizard",
+    "h": 66,
+    "hi": "छिपकली",
+    "info_en": "A lizard lays a couple to a few dozen eggs, and a few parents guard the clutch.",
+    "info_hi": "छिपकली दो से कुछ दर्जन अंडे देती है, और कुछ जनक अंडों की रखवाली करते हैं।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 140,
+    "anchor_y": 456,
+    "en": "Bird",
+    "h": 66,
+    "hi": "पक्षी",
+    "info_en": "A bird lays only one to fifteen eggs, but incubates them and feeds the chicks.",
+    "info_hi": "पक्षी केवल एक से पंद्रह अंडे देता है, पर उन्हें सेता है और चूज़ों को खिलाता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 400,
+    "anchor_y": 540,
+    "en": "Survival",
+    "h": 66,
+    "hi": "उत्तरजीविता",
+    "info_en": "The fewer the eggs, the more care each one gets: the two numbers are traded against each other.",
+    "info_hi": "जितने कम अंडे, उतनी अधिक देखभाल: ये दोनों संख्याएँ एक-दूसरे के बदले मिलती हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_11_human_reproduction_overview.webp": [
+   {
+    "anchor_x": 96,
+    "anchor_y": 330,
+    "en": "Gametes",
+    "h": 66,
+    "hi": "युग्मक",
+    "info_en": "Human reproduction begins with two cells: a sperm from the father and an egg from the mother.",
+    "info_hi": "मानव जनन दो कोशिकाओं से शुरू होता है: पिता का शुक्राणु और माता का अंड।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 224,
+    "anchor_y": 330,
+    "en": "Zygote",
+    "h": 66,
+    "hi": "युग्मनज",
+    "info_en": "Their fusion makes one cell with 46 chromosomes, and that cell is the beginning of the baby.",
+    "info_hi": "इनके संलयन से 46 गुणसूत्रों वाली एक कोशिका बनती है, और वही कोशिका बच्चे की शुरुआत है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 352,
+    "anchor_y": 330,
+    "en": "Embryo",
+    "h": 66,
+    "hi": "भ्रूण",
+    "info_en": "Repeated division turns the zygote into an embryo, which implants in the wall of the uterus.",
+    "info_hi": "बार-बार विभाजन युग्मनज को भ्रूण बनाता है, जो गर्भाशय की भित्ति में स्थापित होता है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 480,
+    "anchor_y": 330,
+    "en": "Foetus",
+    "h": 66,
+    "hi": "भ्रूण (भ्रूणावस्था)",
+    "info_en": "After about eight weeks the main organs are formed and the developing baby is called a foetus.",
+    "info_hi": "लगभग आठ सप्ताह बाद मुख्य अंग बन जाते हैं और विकसित होते बच्चे को भ्रूण कहते हैं।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 608,
+    "anchor_y": 330,
+    "en": "Baby",
+    "h": 66,
+    "hi": "शिशु",
+    "info_en": "After about nine months contractions of the uterus push the baby out, and milk feeds it.",
+    "info_hi": "लगभग नौ महीने बाद गर्भाशय के संकुचन बच्चे को बाहर धकेलते हैं, और दूध उसका पोषण करता है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_12_reproductive_maturity.webp": [
+   {
+    "anchor_x": 120,
+    "anchor_y": 488,
+    "en": "Childhood",
+    "h": 66,
+    "hi": "बचपन",
+    "info_en": "In childhood the reproductive organs are present but immature and make no gametes.",
+    "info_hi": "बचपन में जनन अंग मौजूद होते हैं पर अपरिपक्व होते हैं और कोई युग्मक नहीं बनाते।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 440,
+    "en": "Puberty",
+    "h": 66,
+    "hi": "यौवनारंभ",
+    "info_en": "At puberty hormones from the brain start the changes that turn a child's body into an adult's.",
+    "info_hi": "यौवनारंभ पर मस्तिष्क के हॉर्मोन वे बदलाव शुरू करते हैं जो बच्चे के शरीर को वयस्क बनाते हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 460,
+    "anchor_y": 330,
+    "en": "Mature organs",
+    "h": 66,
+    "hi": "परिपक्व अंग",
+    "info_en": "The testes and ovaries enlarge and begin their work only after these hormones arrive.",
+    "info_hi": "वृषण और अंडाशय इन हॉर्मोनों के आने के बाद ही बढ़ते और काम करना शुरू करते हैं।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 420,
+    "anchor_y": 350,
+    "en": "Gametes",
+    "h": 66,
+    "hi": "युग्मक",
+    "info_en": "Maturity means the body can now make sperm or release eggs, and so can reproduce.",
+    "info_hi": "परिपक्वता का अर्थ है कि शरीर अब शुक्राणु बना सकता है या अंड छोड़ सकता है, यानी जनन कर सकता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 202,
+    "en": "Adulthood",
+    "h": 66,
+    "hi": "वयस्कता",
+    "info_en": "The body matures years before the person is ready for the responsibility of a family.",
+    "info_hi": "शरीर परिवार की जिम्मेदारी के लिए तैयार होने से कई वर्ष पहले ही परिपक्व हो जाता है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_13_male_reproductive_system.webp": [
+   {
+    "anchor_x": 278,
+    "anchor_y": 514,
+    "en": "Testis",
+    "h": 66,
+    "hi": "वृषण",
+    "info_en": "The two testes are the male gonads: they make sperm and the hormone testosterone.",
+    "info_hi": "दो वृषण नर जनन ग्रंथियाँ हैं: वे शुक्राणु और हॉर्मोन टेस्टोस्टेरॉन बनाते हैं।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 560,
+    "en": "Scrotum",
+    "h": 66,
+    "hi": "अंडकोश",
+    "info_en": "The scrotum holds the testes outside the body, where the temperature is slightly lower than inside.",
+    "info_hi": "अंडकोश वृषणों को शरीर के बाहर रखता है, जहाँ तापमान भीतर से थोड़ा कम होता है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 400,
+    "en": "Vas deferens",
+    "h": 66,
+    "hi": "शुक्रवाहक",
+    "info_en": "Sperm travel from each testis along a vas deferens towards the urethra.",
+    "info_hi": "शुक्राणु हर वृषण से शुक्रवाहक के रास्ते मूत्रमार्ग की ओर जाते हैं।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 342,
+    "anchor_y": 408,
+    "en": "Prostate",
+    "h": 66,
+    "hi": "प्रोस्टेट",
+    "info_en": "The prostate and seminal vesicles add fluid that nourishes the sperm and helps them swim.",
+    "info_hi": "प्रोस्टेट और शुक्राशय ऐसा द्रव जोड़ते हैं जो शुक्राणुओं को पोषण देता है और तैरने में मदद करता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 220,
+    "en": "Sperm",
+    "h": 66,
+    "hi": "शुक्राणु",
+    "info_en": "Each sperm is a tiny cell with a head of 23 chromosomes and a tail that drives it forward.",
+    "info_hi": "हर शुक्राणु 23 गुणसूत्रों वाले सिर और आगे बढ़ाने वाली पूँछ वाली एक सूक्ष्म कोशिका है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_14_female_reproductive_system.webp": [
+   {
+    "anchor_x": 212,
+    "anchor_y": 168,
+    "en": "Ovary",
+    "h": 66,
+    "hi": "अंडाशय",
+    "info_en": "The two ovaries hold immature eggs and release one mature egg in each cycle.",
+    "info_hi": "दो अंडाशय अपरिपक्व अंड रखते हैं और हर चक्र में एक परिपक्व अंड छोड़ते हैं।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 430,
+    "anchor_y": 250,
+    "en": "Oviduct",
+    "h": 66,
+    "hi": "अंडवाहिनी",
+    "info_en": "The oviduct is a tube with a funnel mouth; fertilisation normally happens inside it.",
+    "info_hi": "अंडवाहिनी कीपनुमा मुँह वाली नली है; निषेचन सामान्यतः इसी के भीतर होता है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 300,
+    "en": "Uterus",
+    "h": 66,
+    "hi": "गर्भाशय",
+    "info_en": "The uterus is a muscular pear-shaped organ where the embryo implants and grows.",
+    "info_hi": "गर्भाशय एक मांसल नाशपाती जैसा अंग है जहाँ भ्रूण स्थापित होकर विकसित होता है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 420,
+    "en": "Cervix",
+    "h": 66,
+    "hi": "गर्भाशय ग्रीवा",
+    "info_en": "The cervix is the narrow neck at the bottom of the uterus; it opens during childbirth.",
+    "info_hi": "गर्भाशय ग्रीवा गर्भाशय के नीचे की संकरी गर्दन है; जन्म के समय यह खुलती है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 480,
+    "en": "Vagina",
+    "h": 66,
+    "hi": "योनि",
+    "info_en": "The vagina is the muscular canal that receives sperm and forms the birth passage.",
+    "info_hi": "योनि वह मांसल नली है जो शुक्राणु ग्रहण करती है और जन्म मार्ग बनती है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_15_sperm_and_egg.webp": [
+   {
+    "anchor_x": 150,
+    "anchor_y": 250,
+    "en": "Meiosis",
+    "h": 66,
+    "hi": "अर्धसूत्री विभाजन",
+    "info_en": "Both gametes are made by meiosis, which halves 46 chromosomes to 23.",
+    "info_hi": "दोनों युग्मक अर्धसूत्री विभाजन से बनते हैं, जो 46 गुणसूत्रों को 23 कर देता है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 300,
+    "en": "23 each",
+    "h": 66,
+    "hi": "प्रत्येक में 23",
+    "info_en": "Sperm and egg each carry one chromosome from every pair, so together they make 46.",
+    "info_hi": "शुक्राणु और अंड दोनों हर जोड़ी से एक गुणसूत्र रखते हैं, इसलिए मिलकर 46 बनाते हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 430,
+    "anchor_y": 470,
+    "en": "Millions of sperm",
+    "h": 66,
+    "hi": "लाखों शुक्राणु",
+    "info_en": "The male makes millions of tiny motile sperm every day, each one built for one job: to travel.",
+    "info_hi": "नर हर दिन लाखों सूक्ष्म चलायमान शुक्राणु बनाता है, हर एक एक ही काम के लिए बना: यात्रा करना।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 500,
+    "anchor_y": 520,
+    "en": "One large egg",
+    "h": 66,
+    "hi": "एक बड़ा अंड",
+    "info_en": "The female releases about one large egg a month, packed with food for the first days.",
+    "info_hi": "मादा महीने में लगभग एक बड़ा अंड छोड़ती है, जिसमें पहले दिनों का भोजन भरा होता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 578,
+    "anchor_y": 300,
+    "en": "Zygote 46",
+    "h": 66,
+    "hi": "युग्मनज 46",
+    "info_en": "When they fuse, the zygote gets 23 + 23 = 46, half the genes from each parent.",
+    "info_hi": "संलयन पर युग्मनज को 23 + 23 = 46 मिलते हैं, आधे जीन हर जनक से।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_16_sperm_meets_egg.webp": [
+   {
+    "anchor_x": 196,
+    "anchor_y": 250,
+    "en": "Ovulation",
+    "h": 66,
+    "hi": "अंडोत्सर्ग",
+    "info_en": "About once a month one ovary releases a mature egg, and the oviduct's funnel catches it.",
+    "info_hi": "लगभग महीने में एक बार एक अंडाशय परिपक्व अंड छोड़ता है, और अंडवाहिनी का कीप उसे पकड़ लेता है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 330,
+    "en": "Oviduct",
+    "h": 66,
+    "hi": "अंडवाहिनी",
+    "info_en": "Fertilisation normally happens in the upper part of the oviduct, not in the uterus.",
+    "info_hi": "निषेचन सामान्यतः अंडवाहिनी के ऊपरी भाग में होता है, गर्भाशय में नहीं।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 330,
+    "anchor_y": 336,
+    "en": "One sperm",
+    "h": 66,
+    "hi": "एक शुक्राणु",
+    "info_en": "Many sperm arrive, but only one gets through the egg's coverings; the rest cannot enter.",
+    "info_hi": "बहुत से शुक्राणु पहुँचते हैं, पर केवल एक अंड के आवरण से पार पाता है; बाकी प्रवेश नहीं कर सकते।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 520,
+    "anchor_y": 356,
+    "en": "Zygote divides",
+    "h": 66,
+    "hi": "युग्मनज विभाजन",
+    "info_en": "The zygote divides as it travels, so a ball of cells arrives at the uterus.",
+    "info_hi": "युग्मनज यात्रा करते हुए विभाजित होता है, इसलिए गर्भाशय तक कोशिकाओं का गोला पहुँचता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 578,
+    "anchor_y": 300,
+    "en": "Implantation",
+    "h": 66,
+    "hi": "स्थापन",
+    "info_en": "About a week after fertilisation the ball sinks into the uterus lining and pregnancy begins.",
+    "info_hi": "निषेचन के लगभग एक सप्ताह बाद गोला गर्भाशय की परत में धँस जाता है और गर्भावस्था शुरू होती है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_17_menstrual_cycle.webp": [
+   {
+    "anchor_x": 430,
+    "anchor_y": 200,
+    "en": "Day 1–5 shed",
+    "h": 66,
+    "hi": "दिन 1–5 रक्तस्राव",
+    "info_en": "If the egg is not fertilised, the thickened lining breaks down and leaves as menstrual flow.",
+    "info_hi": "यदि अंड निषेचित नहीं होता तो मोटी हुई परत टूटकर मासिक रक्तस्राव के रूप में निकल जाती है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 350,
+    "anchor_y": 510,
+    "en": "Day 6–14 rebuild",
+    "h": 66,
+    "hi": "दिन 6–14 पुनर्निर्माण",
+    "info_en": "While an egg is maturing in the ovary, the uterus lining rebuilds itself and grows thicker.",
+    "info_hi": "जब अंडाशय में अंड परिपक्व होता है, गर्भाशय की परत फिर बनती है और मोटी होती जाती है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 500,
+    "anchor_y": 330,
+    "en": "Day 14 ovulation",
+    "h": 66,
+    "hi": "दिन 14 अंडोत्सर्ग",
+    "info_en": "Around the middle of the cycle the ovary releases the mature egg, ready for fertilisation.",
+    "info_hi": "चक्र के मध्य के आसपास अंडाशय परिपक्व अंड छोड़ता है, जो निषेचन के लिए तैयार है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 420,
+    "en": "Day 15–28 thicken",
+    "h": 66,
+    "hi": "दिन 15–28 और मोटी",
+    "info_en": "The lining becomes thick and spongy to receive an embryo; if none arrives it will be shed.",
+    "info_hi": "परत भ्रूण ग्रहण करने के लिए मोटी और स्पंजी हो जाती है; यदि कोई न आए तो वह झड़ जाएगी।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 350,
+    "anchor_y": 330,
+    "en": "Repeat",
+    "h": 66,
+    "hi": "पुनरावृत्ति",
+    "info_en": "The cycle repeats roughly every 28 days, and anywhere from 21 to 35 days is normal.",
+    "info_hi": "यह चक्र लगभग हर 28 दिन में दोहराता है, और 21 से 35 दिन तक सामान्य माना जाता है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_18_pregnancy_childbirth.webp": [
+   {
+    "anchor_x": 149,
+    "anchor_y": 330,
+    "en": "1st trimester",
+    "h": 66,
+    "hi": "पहली तिमाही",
+    "info_en": "In the first three months the organs form, so this is when the foetus is most vulnerable.",
+    "info_hi": "पहले तीन महीनों में अंग बनते हैं, इसलिए भ्रूण इस समय सबसे अधिक सुभेद्य होता है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 335,
+    "anchor_y": 330,
+    "en": "Foetus",
+    "h": 66,
+    "hi": "भ्रूण",
+    "info_en": "After eight weeks the embryo is called a foetus, and the placenta is its lifeline.",
+    "info_hi": "आठ सप्ताह बाद भ्रूण कहलाता है, और अपरा उसकी जीवन-रेखा है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 521,
+    "anchor_y": 330,
+    "en": "2nd trimester",
+    "h": 66,
+    "hi": "दूसरी तिमाही",
+    "info_en": "By the fourth to sixth month the foetus kicks, and its heartbeat can be heard.",
+    "info_hi": "चौथे से छठे महीने तक भ्रूण लात मारता है और उसकी धड़कन सुनी जा सकती है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 640,
+    "anchor_y": 330,
+    "en": "3rd trimester",
+    "h": 66,
+    "hi": "तीसरी तिमाही",
+    "info_en": "In the last three months the lungs mature and the foetus gains most of its weight.",
+    "info_hi": "अंतिम तीन महीनों में फेफड़े परिपक्व होते हैं और भ्रूण का अधिकांश वजन बढ़ता है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 646,
+    "anchor_y": 470,
+    "en": "Birth",
+    "h": 66,
+    "hi": "जन्म",
+    "info_en": "Powerful contractions of the uterus push the baby out through the cervix and vagina.",
+    "info_hi": "गर्भाशय के तेज संकुचन बच्चे को गर्भाशय ग्रीवा और योनि से बाहर धकेलते हैं।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_19_mother_health_pregnancy.webp": [
+   {
+    "anchor_x": 150,
+    "anchor_y": 330,
+    "en": "Balanced diet",
+    "h": 66,
+    "hi": "संतुलित आहार",
+    "info_en": "The mother needs extra protein, iron, calcium and folic acid, not simply more food.",
+    "info_hi": "माँ को अधिक भोजन नहीं, बल्कि अतिरिक्त प्रोटीन, लोहा, कैल्शियम और फोलिक अम्ल चाहिए।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 330,
+    "anchor_y": 330,
+    "en": "Check-ups",
+    "h": 66,
+    "hi": "जाँच",
+    "info_en": "Regular antenatal visits catch anaemia, high blood pressure and diabetes while they are treatable.",
+    "info_hi": "नियमित प्रसवपूर्व जाँच रक्ताल्पता, उच्च रक्तचाप और मधुमेह को इलाज योग्य अवस्था में पकड़ लेती है।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 520,
+    "anchor_y": 320,
+    "en": "Rest",
+    "h": 66,
+    "hi": "विश्राम",
+    "info_en": "Rest and sleep protect both the mother and the growing foetus, especially in the last months.",
+    "info_hi": "विश्राम और नींद माँ और बढ़ते भ्रूण दोनों की रक्षा करते हैं, विशेषकर अंतिम महीनों में।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 440,
+    "en": "Family support",
+    "h": 66,
+    "hi": "परिवार का सहयोग",
+    "info_en": "Help with work and the other children matters as much as medicine does.",
+    "info_hi": "काम और दूसरे बच्चों में मिली मदद दवा जितनी ही महत्वपूर्ण है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 200,
+    "anchor_y": 400,
+    "en": "Breast milk",
+    "h": 66,
+    "hi": "माँ का दूध",
+    "info_en": "Colostrum and breast milk give the newborn antibodies no other feed can replace.",
+    "info_hi": "कोलोस्ट्रम और माँ का दूध नवजात को ऐसी प्रतिरक्षा देता है जो और कोई आहार नहीं दे सकता।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_20_two_timetables.webp": [
+   {
+    "anchor_x": 200,
+    "anchor_y": 220,
+    "en": "Body matures",
+    "h": 66,
+    "hi": "शरीर परिपक्व",
+    "info_en": "The body reaches reproductive maturity during adolescence, on its own timetable.",
+    "info_hi": "शरीर किशोरावस्था में अपनी ही गति से जनन परिपक्वता पा लेता है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 312,
+    "anchor_y": 220,
+    "en": "Can reproduce",
+    "h": 66,
+    "hi": "जनन कर सकता",
+    "info_en": "Once gametes are produced, reproduction becomes physically possible, whether or not it is wise.",
+    "info_hi": "युग्मक बनने लगें तो जनन शारीरिक रूप से संभव हो जाता है, चाहे वह उचित हो या न हो।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 400,
+    "en": "Emotions later",
+    "h": 66,
+    "hi": "भावनात्मक तैयारी बाद में",
+    "info_en": "Emotional and social maturity usually arrives several years after the body's.",
+    "info_hi": "भावनात्मक और सामाजिक परिपक्वता सामान्यतः शरीर से कई वर्ष बाद आती है।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 500,
+    "anchor_y": 400,
+    "en": "Decisions",
+    "h": 66,
+    "hi": "निर्णय",
+    "info_en": "Education, health and the ability to support a child are decisions, not reflexes.",
+    "info_hi": "शिक्षा, स्वास्थ्य और बच्चे का पालन कर पाना निर्णय हैं, प्रतिक्रिया नहीं।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 300,
+    "en": "Responsibility",
+    "h": 66,
+    "hi": "जिम्मेदारी",
+    "info_en": "Two timetables run at once, and confusing them is the reason adolescent counselling matters.",
+    "info_hi": "दो समय-सारणियाँ साथ चलती हैं, और इन्हें मिला देना ही किशोर परामर्श का कारण है।",
+    "w": 268,
+    "x": 292,
+    "y": 688
+   }
+  ],
+  "rx/local_c9_reproduction9_21_contraception_and_sti.webp": [
+   {
+    "anchor_x": 145,
+    "anchor_y": 250,
+    "en": "Condom",
+    "h": 66,
+    "hi": "कंडोम",
+    "info_en": "A condom is a barrier that stops sperm and also blocks most sexually transmitted infections.",
+    "info_hi": "कंडोम एक अवरोध है जो शुक्राणु रोकता है और अधिकांश यौन संचारित संक्रमण भी रोकता है।",
+    "w": 268,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 335,
+    "anchor_y": 240,
+    "en": "Oral pills",
+    "h": 66,
+    "hi": "गर्भनिरोधक गोलियाँ",
+    "info_en": "Hormonal pills stop the ovary from releasing an egg, but they give no protection from infection.",
+    "info_hi": "हॉर्मोनल गोलियाँ अंडाशय को अंड छोड़ने से रोकती हैं, पर संक्रमण से कोई सुरक्षा नहीं देतीं।",
+    "w": 268,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 500,
+    "anchor_y": 250,
+    "en": "Copper-T",
+    "h": 66,
+    "hi": "कॉपर-टी",
+    "info_en": "A copper-T is placed in the uterus for years; it prevents implantation but not infection.",
+    "info_hi": "कॉपर-टी वर्षों तक गर्भाशय में रहती है; यह स्थापन रोकती है, संक्रमण नहीं।",
+    "w": 268,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 600,
+    "anchor_y": 240,
+    "en": "Surgery",
+    "h": 66,
+    "hi": "शल्य क्रिया",
+    "info_en": "Sterilisation is permanent and meant for people who have completed their family.",
+    "info_hi": "नसबंदी स्थायी है और उनके लिए है जिनका परिवार पूरा हो चुका है।",
+    "w": 268,
+    "x": 14,
+    "y": 688
+   },
+   {
+    "anchor_x": 630,
+    "anchor_y": 300,
+    "en": "STI risk",
+    "h": 66,
+    "hi": "संक्रमण का जोखिम",
+    "info_en": "Only the condom of these four protects against infection as well as pregnancy.",
+    "info_hi": "इन चारों में केवल कंडोम गर्भावस्था के साथ-साथ संक्रमण से भी बचाता है।",
+    "w": 268,
     "x": 292,
     "y": 688
    }

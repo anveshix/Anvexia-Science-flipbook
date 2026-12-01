@@ -10,8 +10,8 @@
 | Student chapters | 26 (all live, one 3D spread per topic/subtopic) |
 | Reference packs | 3 (formative-only / outside syllabus, clearly labelled, Tools shelf only) |
 | Generated packs | 27 |
-| Generated spreads | 237 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
-| Topic status | assessed 221 · formative-only 8 · archive 8 |
+| Generated spreads | 249 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
+| Topic status | assessed 233 · formative-only 8 · archive 8 |
 | Compiler | `python3 tools/build_chapters.py` → `src/chapters_generated.js` |
 | Validator | `node qa/syllabus_smoke.js` asserts one section per topic, bilingual parity, model + challenge reachability |
 
@@ -202,21 +202,33 @@
 | 10.8 | Ultrasonic and Infrasonic Waves, and their Applications | पराश्रव्य और अवश्रव्य तरंगें तथा उनके उपयोग | assessed |
 | 10.8.1 | Echolocation | प्रतिध्वनि-स्थिति | assessed |
 
-### IX · Reproduction: How Life Continues (`c9_reproduction9`) — 9 spreads · STUDENT
+### IX · Reproduction: How Life Continues (`c9_reproduction9`) — 21 spreads · STUDENT
 
 *जनन: जीवन कैसे आगे बढ़ता है* · NCERT Exploration IX · Ch 11 · pp 208-227 · figure grammar `cycle` · formula `Gametes → Fertilisation → Embryo → Offspring`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
-| 11.1 | Asexual reproduction | अलैंगिक जनन | assessed |
-| 11.2 | Budding, fragmentation and spores | मुकुलन, खंडन और बीजाणु | assessed |
-| 11.3 | Vegetative propagation | वानस्पतिक प्रवर्धन | assessed |
-| 11.4 | Flower and its parts | पुष्प और उसके भाग | assessed |
-| 11.5 | Pollination and fertilisation in plants | पादपों में परागण और निषेचन | assessed |
-| 11.6 | Seed dispersal and germination | बीज प्रकीर्णन और अंकुरण | assessed |
-| 11.7 | Human male and female reproductive systems | मानव नर और मादा जनन तंत्र | assessed |
-| 11.8 | Gametes, menstrual cycle and pregnancy | युग्मक, मासिक चक्र और गर्भावस्था | assessed |
-| 11.9 | Reproductive health, hygiene and birth control | जनन स्वास्थ्य, स्वच्छता और जन्म नियंत्रन | assessed |
+| 11.1 | Asexual Reproduction | अलैंगिक जनन | assessed |
+| 11.1.1 | Vegetative propagation in agriculture | कृषि में वानस्पतिक प्रवर्धन | assessed |
+| 11.2 | Sexual Reproduction | लैंगिक जनन | assessed |
+| 11.2.1 | Meiosis and variation | अर्धसूत्री विभाजन और विभिन्नता | assessed |
+| 11.2.2 | Sexual reproduction in flowering plants | पुष्पी पादपों में लैंगिक जनन | assessed |
+| 11.2.3 | Self-pollination and cross-pollination | स्वपरागण और परपरागण | assessed |
+| 11.2.4 | Pollination strategies and success | परागण की रणनीतियाँ और सफलता | assessed |
+| 11.2.5 | Fertilisation and seed formation | निषेचन और बीज निर्माण | assessed |
+| 11.3 | Sexual reproduction in animals | जन्तुओं में लैंगिक जनन | assessed |
+| 11.4 | Variation in animal strategies | जन्तु रणनीतियों में विभिन्नता | assessed |
+| 11.5 | Reproduction in human beings | मनुष्य में जनन | assessed |
+| 11.5.1 | Reproductive maturity | जनन परिपक्वता | assessed |
+| 11.5.2 | Male reproductive system | नर जनन तंत्र | assessed |
+| 11.5.3 | Female reproductive system | मादा जनन तंत्र | assessed |
+| 11.5.4 | How reproductive cells are made | जनन कोशिकाएँ कैसे बनती हैं | assessed |
+| 11.5.5 | When a sperm meets an egg | जब शुक्राणु अंड से मिलता है | assessed |
+| 11.5.6 | When an egg is not fertilised | जब अंड निषेचित नहीं होता | assessed |
+| 11.5.7 | Pregnancy and childbirth | गर्भावस्था और प्रसव | assessed |
+| 11.5.8 | Mother's health during pregnancy | गर्भावस्था में माँ का स्वास्थ्य | assessed |
+| 11.5.9 | What sexual maturity means | यौन परिपक्वता का अर्थ | assessed |
+| 11.5.10 | Preventing unwanted pregnancy and infection | अनचाही गर्भावस्था और संक्रमण से बचाव | assessed |
 
 ### IX · Patterns in Life: Diversity and Classification (`c9_diversity`) — 8 spreads · STUDENT
 

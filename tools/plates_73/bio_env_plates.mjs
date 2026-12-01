@@ -503,11 +503,11 @@ export const BIO_ENV_PLATES = [
     ])
   },
 
-  // #55 c9_reproduction9 §11.8 — Gametes, menstrual cycle and pregnancy
+  // #55 c9_reproduction9 §11.5.4 — How reproductive cells are made (gametes)
   {
     id: "gametes_cycle_pregnancy",
     wid: "c9_reproduction9",
-    sec: "11.8",
+    sec: "11.5.4",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1190 });
       // 1. Left: Haploid Ovum (n=23) + Flagellated Sperm (n=23)
@@ -558,11 +558,11 @@ export const BIO_ENV_PLATES = [
     ])
   },
 
-  // #56 c9_reproduction9 §11.9 — Reproductive health, hygiene and birth control
+  // #56 c9_reproduction9 §11.5.10 — Preventing unwanted pregnancy and infection
   {
     id: "adolescent_reproductive_hygiene",
     wid: "c9_reproduction9",
-    sec: "11.9",
+    sec: "11.5.10",
     render() {
       const { cv, ctx } = studioCanvas({ horizon: 1190 });
       // Four clean textbook health pillars left-to-right: Iron-rich Nutrition, Clean Hygiene, Medical Guidance, Family Planning

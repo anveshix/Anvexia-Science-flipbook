@@ -1,5 +1,75 @@
 # Realistic 2D draft integration — main local app
 
+## Class IX Ch 11 — Reproduction: How Life Continues (2026-11-24)
+
+Twenty-one spreads under the NCERT headings this time, not a flat list of nine topics: 11.1 asexual
+reproduction, 11.1.1 vegetative propagation in agriculture, 11.2 sexual reproduction, and then
+11.2.1 meiosis and variation, 11.2.2 sexual reproduction in flowering plants, 11.2.3
+self-pollination and cross-pollination, 11.2.4 pollination strategies and success, 11.2.5
+fertilisation and seed formation, 11.3 sexual reproduction in animals, 11.4 variation in animal
+strategies, 11.5 reproduction in human beings and its subsections 11.5.1–11.5.10. The chapter had
+been carrying nine flat spreads (`11.1` … `11.9`) with one plate each; the nine plates were drawn
+for headings that no longer exist (`11-01-asexual-budding-yeast.jpg` and its eight siblings), so
+they were replaced rather than renumbered.
+
+Twenty-one plates were drawn for the twenty-one headings by `tools/build_repro_plates.mjs`
+(deterministic `@napi-rs/canvas`, 1408×768, the same generator the rest of the shelf uses), and
+every one is placed: 11.1 budding and fragmentation, 11.1.1 the potato/onion/rose/grafting bench,
+11.2 the bead sequence that makes gametes, 11.2.1 meiosis with crossing over, 11.2.2 the four
+whorls of a flower, 11.2.3 self- against cross-pollination, 11.2.4 wind, water and animal
+pollination, 11.2.5 pollen tube to fruit, 11.3 external and internal fertilisation, 11.4 the egg
+counts of a frog, a fish and a human, 11.5 the female and male systems side by side, 11.5.1 the
+secondary sexual characters, 11.5.2 the male system, 11.5.3 the female system, 11.5.4 sperm and
+egg at the same scale, 11.5.5 fertilisation and the zygote, 11.5.6 the menstrual cycle, 11.5.7
+pregnancy and childbirth, 11.5.8 antenatal care, 11.5.9 two thirteen-year timetables, 11.5.10
+contraception and STI prevention. Each plate carries five pinned bilingual labels plus a figure
+study of 570–860 characters per language (21 studies, 29,504 characters of Hindi and English
+together); no study sentence repeats another, and no label field is blank.
+
+The labels were written against the artwork, not against the filename. Plate 11-04 pin 3 reads
+`2^23 combinations` in Hindi as `2^23 संयोजन`, the chromosome count the meiosis plate actually
+shows; the near-duplicate pins that had been copied between the budding and fragmentation panels
+were merged, so the two panels now name different things.
+
+**Budget, and the one decision it forced.** Ch 10 closed at 4,963,789 B against a 5,000,000-byte
+gate. Twelve new spreads and a reading for each plate is ~311 kB of authored bilingual text, and
+no amount of packing makes that free: the label table at 388 keys / 1,727 pins compresses to
+164,476 B, the 81 studies to 72,988 B. Shrinking the ceiling by trimming the prose was rejected —
+the text is the product — as was dropping inherited stock plates. Compression was measured instead:
+brotli level 11 gives 126,208 B and 58,348 B, a 51 kB saving. It is **not shipped**: the
+`DecompressionStream` API accepts only `gzip`, `deflate` and `deflate-raw`, and Chromium throws
+`Unsupported compression format: 'brotli'` (Node accepts it, which is why a Node-only check passed
+and a real browser check is what caught it). A shipped table that only decodes in Firefox 147+ and
+Safari 18.4+ would have cost Chrome every pin and every reading in the book to save 25 kB net, so
+the tables stay synchronous zlib decoded by the bundled `vendor/unzlib.min.js`.
+
+The ceiling therefore moved once, by the measured cost of the chapter: `INITIAL_PAYLOAD_BUDGET` is
+now 5,400,000 and the build lands at **5,034,770 / 5,400,000 B**, with 365,230 B left. Two payload
+corrections ride with it and are worth naming, because both were waste rather than content:
+
+- `label_data.json` holds 296 label sets keyed by generated JPEG (`c9_atom_8_1.jpg` …), but
+  `plateFiles()` in `src/sciverse.js` filters every candidate to `rx/` before it is offered as a
+  page image, so those 296 sets could never be reached. `build.py` now ships only the `rx/` keys
+  and leaves the JPEG register in `src/label_data.json` untouched for the QA gates that check it.
+- The figure-study table is emitted with `sort_keys=True`, so it compresses as a sorted block.
+
+**Tracking moved with the curriculum.** `EVRASTER` (`src/app.js`) and `ROLLOUT_STATUS.csv` carry
+twenty-one rows for the twenty-one sections instead of nine (`tools/regenerate_rollout_rows.py`
+rewrites the CSV rows in place, BOM and CRLF preserved), and the audit's one-JPEG-per-section rule
+is satisfied by the twenty-one new plates. All twenty-one rows stay `DRAFT_ONLY` /
+`AI_DRAFT_REVIEW_PENDING` / `teacher_signoff=PENDING`: nothing here approves a plate.
+
+**Counts that moved:** 276→288 spreads and sections, 284→296 draft JPEGs, 367→388 unique WebPs,
+398→422 placements, 1,622→1,727 anchored bilingual labels, 60→81 figure studies,
+4,963,789→5,034,770 bytes. Four QA sources carried the old numbers and were updated with the data:
+`qa/plate_approval.py` (276→288 sections), `qa/audit_draft_integration.py`,
+`qa/syllabus_smoke.js` and `qa/sciverse_smoke.js`.
+
+**What is still pending:** scientific review, teacher sign-off, real-device/GPU and cross-browser
+review of the twenty-one plates, and the human review of every Hindi reading. The browser halves of
+`qa/label_geometry.js`, `qa/flipbook_layout.js` and `qa/flipbook_corner.js` could not run in this
+environment (no downloadable Chromium); their static checks pass and the rest of the chain is green.
+
 ## Class IX Ch 8 — Journey Inside the Atom (2026-11-24)
 
 Twelve spreads, one per NCERT heading (8.1, 8.2, 8.2.1 Thomson, 8.2.2 gold foil, 8.2.3 Bohr,

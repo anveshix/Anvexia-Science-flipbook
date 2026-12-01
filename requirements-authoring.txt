@@ -1,0 +1,4 @@
+# Python packages the authoring/QA tooling needs on top of the standard library.
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements-authoring.txt
+# pillow: verifies and converts the authored studio JPEGs into the WebP plate store
+pillow>=11
