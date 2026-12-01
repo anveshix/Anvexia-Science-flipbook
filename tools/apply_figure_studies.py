@@ -102,6 +102,9 @@ def main(argv):
                     bad = True
         if bad:
             continue
+        # a `_sec` note says which section's reading this is; it is documentation
+        # for the reviewer, never part of what ships
+        study = {k: v for k, v in study.items() if not k.startswith("_")}
         if studies.get(plate) == {"en": study["en"], "hi": study["hi"]}:
             continue                          # already in the register, no-op
         studies[plate] = {"en": study["en"].strip(), "hi": study["hi"].strip()}

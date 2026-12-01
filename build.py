@@ -244,6 +244,10 @@ const EV_READY_MARK = 'sciverse-3d-v2';
     )
     full_html = full_html.replace("__EDUVERSE_CSP_META__", csp_meta)
     OUT.write_text(full_html, encoding="utf-8")
+    # Measure once, from the bytes we just wrote. Reading OUT.stat() further down
+    # raced the write on a slow filesystem and once printed a size 245 kB larger
+    # than the file, which read as the budget about to break.
+    out_bytes = OUT.read_bytes()
     CSP_EVIDENCE.write_text(json.dumps({
         "threeRevision": THREE_REVISION,
         "scriptBlocks": analysis["scriptBlocks"],
@@ -252,10 +256,10 @@ const EV_READY_MARK = 'sciverse-3d-v2';
         "styleHashes": analysis["styleHashes"],
         "policy": csp,
         "metaPolicy": meta_csp,
-        "sha256": hashlib.sha256(OUT.read_bytes()).hexdigest(),
-        "bytes": OUT.stat().st_size,
+        "sha256": hashlib.sha256(out_bytes).hexdigest(),
+        "bytes": len(out_bytes),
     }, indent=2) + "\n", encoding="utf-8")
-    size = OUT.stat().st_size
+    size = len(out_bytes)
     if size >= INITIAL_PAYLOAD_BUDGET:
         raise SystemExit(f"INITIAL PAYLOAD BUDGET EXCEEDED: {size} >= {INITIAL_PAYLOAD_BUDGET} bytes")
     external = re.findall(r'(?:src|href)\s*=\s*["\']https?://[^"\']+', full_html)

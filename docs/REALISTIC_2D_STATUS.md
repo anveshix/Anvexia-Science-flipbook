@@ -1,5 +1,48 @@
 # Realistic 2D draft integration — main local app
 
+## Class IX finished, and the ledger made honest (2026-11-24)
+
+Class IX is now **complete**: every one of its 157 sections shows a reading under the figure key.
+Four plates closed the last gaps (`rx/states.webp` for 1.1 and 1.3, `rx/diffusion.webp` for 1.2,
+`rx/tyndall--2.webp` for 5.3, `rx/newton_laws--1.webp` for 6.5, and `rx/disease_transmission_modes`
+/ `rx/disease_prevention_immunity` for the two `c9_disease` spreads), taking the register from
+229 to **235 figure studies**. Class X remains at 120 sections without a reading — that is the
+remaining work in the book, and it is not hidden: 163 of 288 sections carry a reading, 125 do not.
+
+### The placeholder titles are gone
+
+Four chapters (`c9_matter`, `c9_pure`, `c9_atoms`, `c9_disease`) are permanently out of syllabus, but
+they still resolve for saved shelves and service workers, and their spreads were titled by a
+fallback that produced `"Concept 2"` and `"Concept 3"`. `src/spec.js` now carries a `RETIRED` map
+naming each chapter's reason and giving every spread the heading it was actually authored under
+("Colloids and the Tyndall effect", "The law of conservation of mass", "Means of spread of
+infectious diseases"). The fallback itself was changed too: it can no longer emit a bare
+`"Concept N"` — if a sentence yields no usable title it names the chapter and the spread
+(`c10_light · spread 7`), so a placeholder can never again pass for a title.
+
+### The rollout ledger said PENDING about 288 labelled sections
+
+`ROLLOUT_STATUS.csv` is a review ledger, and the shape of the problem was that 276 of 288 rows
+disagreed with the label register: 59 said `PENDING` about sections whose plates carried as many as
+27 pins, and the rest said `PARTIAL_UNVERIFIED`. A ledger that is wrong about the facts makes
+reviewers distrust it about the judgements, which defeats its purpose.
+
+`tools/sync_rollout_labels.py` derives **one column only** — `anchored_bilingual_labels` — from
+`src/realistic_plates.json`, prints every change it makes, and preserves BOM and CRLF. It touches
+nothing that expresses a human decision: `teacher_signoff`, `realistic_image_review`,
+`asset_generation_status` and `integrated_in_main_app` stay exactly as written. After the sync all
+288 rows read `PASS` for labels and still read `PENDING` / `pending` / `AI_DRAFT_REVIEW_PENDING` /
+`DRAFT_ONLY` for every judgement. Nothing in this batch approves a plate.
+
+### A number worth correcting
+
+An earlier build of this batch printed `5,394,259 / 5,400,000`, which would have left 5.7 kB of
+headroom and looked like the ceiling was about to break. It was a measurement artefact: the size is
+read from `index.html` while that file is still being rewritten. Measured on the settled file,
+twice and deterministically, the bundle is **5,149,686 / 5,400,000 B** — 250,314 B of headroom.
+`build.py` now prints `built … (N bytes)` from the same settled handle it prints the budget line
+from, so the two can no longer disagree.
+
 ## Class IX — every declared chapter now carries a reading (2026-11-24)
 
 Nine of the thirteen declared Class IX chapters had **no figure studies at all**: the band under the
