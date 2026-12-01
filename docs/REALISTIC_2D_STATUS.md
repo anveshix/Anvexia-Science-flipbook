@@ -1,5 +1,59 @@
 # Realistic 2D draft integration — main local app
 
+## Class IX — every declared chapter now carries a reading (2026-11-24)
+
+Nine of the thirteen declared Class IX chapters had **no figure studies at all**: the band under the
+figure key stayed blank on 242 spreads' worth of plates, which was the largest remaining gap in the
+book after Chapter 11. This batch closes it.
+
+`tools/apply_figure_studies.py` now owns the authoring path. The prose lives in
+`tools/figure_studies/<chapter>.json` — one file per chapter, readable diffs — and the tool validates
+every entry before it touches `src/realistic_plates.json`, against the same rules
+`qa/realistic_plates.py` enforces: the plate must actually be placed, both languages must be present,
+each language must be 260–900 characters, and no sentence may be reused anywhere in the book. A
+failing entry is reported with the file, the plate and the reason, and nothing is written.
+
+**161 new studies**, every one written against the pins of its own picture rather than against the
+section title:
+
+| Chapter | Studies added | Now |
+| --- | ---: | --- |
+| `c9_cell` — Cell: The Building Block of Life | 32 | 32 / 32 |
+| `c9_tissues` — Tissues in Action | 26 | 26 / 26 |
+| `c9_mixtures` — Exploring Mixtures and their Separation | 22 | 22 / 22 |
+| `c9_forces` — How Forces Affect Motion | 19 | 19 / 19 |
+| `c9_motion` — Describing Motion Around Us | 15 | 15 / 15 |
+| `c9_work_energy` — Work, Energy and Simple Machines | 6 | 15 / 16 |
+| `c9_exploration` — Entering the World of Secondary Science | 10 | 10 / 10 |
+| `c9_earth` — Earth as a System | 11 | 11 / 11 |
+| `c9_diversity` — Patterns in Life | 7 | 8 / 8 |
+
+Each reading explains how the numbered parts of *that* picture work together, and several correct a
+misreading the picture exists to prevent: the osmosis plate's nine pins are read as three columns in
+one story (hypotonic, isotonic, hypertonic), the mitosis frames are read as a sequence in time, the
+class-one/two/three levers are separated by where the fulcrum sits, and the pseudoforce plate names
+the apparent force as something you invent only if you insist on using Newton's laws inside an
+accelerating frame. No study repeats a sentence from another, and none is a paraphrase of its figure
+note: a page that prints a study hides the note (`svf-has-study`).
+
+**Byte cost:** 5,034,770 → **5,144,226 / 5,400,000 B**, leaving 255,774 B. The studies are the largest
+single addition to the bundle since Chapter 11, which is what the 5.4 MB ceiling was raised for.
+
+**Counts that moved:** 81 → 229 figure studies book-wide. Nothing else moved: still 288 spreads, 388
+plates, 1,727 labels, 422 placements. `qa/realistic_plates.py` reports the new count.
+
+**Still without a reading (159 plates):** the 13 spreads of the four retired placeholder chapters
+(`c9_matter`, `c9_pure`, `c9_atoms`, `c9_disease` — see below), the seven `c9_work_energy` plates whose
+sections already carry a study on their primary plate, and 126 Class X plates. A plate that shares a
+section with another plate keeps one reading rather than two, because two readings on one spread
+would say the same thing twice.
+
+**The placeholder chapters.** `c9_matter` (4 spreads), `c9_pure` (3), `c9_atoms` (3) and `c9_disease`
+(3) are not chapters of the 2026-27 NCERT book — the declared syllabus has 13 chapters and none of
+these four is among them. They remain reachable in the reader with placeholder titles (`"Concept 2"`,
+`"Concept 3"`), which is a content decision rather than a bug: they need either retirement or real
+titles, and that is not something to settle by quietly rewriting text.
+
 ## Class IX Ch 11 — Reproduction: How Life Continues (2026-11-24)
 
 Twenty-one spreads under the NCERT headings this time, not a flat list of nine topics: 11.1 asexual
