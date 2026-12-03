@@ -976,31 +976,67 @@ const EVRASTER = (() => {
   },
   "c9_reproduction9": {
     "11.1": [
-      "11-01-asexual-budding-yeast.jpg"
+      "11-01-asexual-reproduction.jpg"
+    ],
+    "11.1.1": [
+      "11-02-vegetative-propagation-methods.jpg"
     ],
     "11.2": [
-      "11-02-budding-fragmentation-spores.jpg"
+      "11-03-sexual-reproduction-meiosis.jpg"
+    ],
+    "11.2.1": [
+      "11-04-meiosis-variation-beads.jpg"
+    ],
+    "11.2.2": [
+      "11-05-flower-four-whorls.jpg"
+    ],
+    "11.2.3": [
+      "11-06-self-and-cross-pollination.jpg"
+    ],
+    "11.2.4": [
+      "11-07-pollination-strategies.jpg"
+    ],
+    "11.2.5": [
+      "11-08-fertilisation-to-fruit.jpg"
     ],
     "11.3": [
-      "11-03-vegetative-potato.jpg"
+      "11-09-external-internal-fertilisation.jpg"
     ],
     "11.4": [
-      "11-04-flower-parts.jpg"
+      "11-10-animal-egg-numbers.jpg"
     ],
     "11.5": [
-      "11-05-pollination-fertilisation.jpg"
+      "11-11-human-reproduction-overview.jpg"
     ],
-    "11.6": [
-      "11-06-seed-dispersal-germination.jpg"
+    "11.5.1": [
+      "11-12-reproductive-maturity.jpg"
     ],
-    "11.7": [
-      "11-07-human-reproductive-systems.jpg"
+    "11.5.2": [
+      "11-13-male-reproductive-system.jpg"
     ],
-    "11.8": [
-      "11-08-cycle-pregnancy.jpg"
+    "11.5.3": [
+      "11-14-female-reproductive-system.jpg"
     ],
-    "11.9": [
-      "11-09-reproductive-health.jpg"
+    "11.5.4": [
+      "11-15-sperm-and-egg.jpg"
+    ],
+    "11.5.5": [
+      "11-16-sperm-meets-egg.jpg"
+    ],
+    "11.5.6": [
+      "11-17-menstrual-cycle.jpg"
+    ],
+    "11.5.7": [
+      "11-18-pregnancy-childbirth.jpg"
+    ],
+    "11.5.8": [
+      "11-19-mother-health-pregnancy.jpg"
+    ],
+    "11.5.9": [
+      "11-20-two-timetables.jpg"
+    ],
+    "11.5.10": [
+      "11-21-contraception-and-sti.jpg"
     ]
   },
   "c9_diversity": {

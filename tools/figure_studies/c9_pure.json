@@ -1,0 +1,14 @@
+{
+ "rx/separation.webp|c9_pure/1": {
+  "en": "This section is about mixtures and solutions, and the apparatus on this plate is the one that shows what a solution is not. Read the filter paper as the boundary test: a solution passes through unchanged because its particles are of molecular size and there is nothing to hold back, so a filtrate that looks identical to what was poured in is the evidence that the mixture was homogeneous. Read the residue as the thing a true solution never leaves.",
+  "hi": "यह खंड मिश्रणों और विलयनों का है, और इस चित्र का उपकरण वही है जो दिखाता है कि विलयन क्या नहीं है। छानने के कागज़ को सीमा-परीक्षण मानिए: विलयन बिना बदले निकल जाता है क्योंकि उसके कण आणविक आकार के हैं और रोकने को कुछ नहीं, इसलिए जो छनित डाले गए द्रव जैसा ही दिखे वह प्रमाण है कि मिश्रण समांगी था। अवशेष को वह वस्तु मानिए जो वास्तविक विलयन कभी नहीं छोड़ता।"
+ },
+ "rx/tyndall.webp|c9_pure/2": {
+  "en": "This section is about colloids, and the beam on this plate is the identification a solution cannot fake. A true solution's particles are too small to scatter visible light, so no beam appears; a colloid's are large enough, so the path glows. Read the colloid pin as a category defined by behaviour rather than composition, since milk, fog and paint share nothing chemically except a particle size in the right range.",
+  "hi": "यह खंड कोलॉइड का है, और इस चित्र का पुंज वह पहचान है जिसे विलयन नहीं दिखा सकता। वास्तविक विलयन के कण इतने छोटे हैं कि दृश्य प्रकाश प्रकीर्ण नहीं कर सकते, इसलिए पुंज दिखता ही नहीं; कोलॉइड के कण इतने बड़े हैं कि पथ चमक उठता है। कोलॉइड वाले चिह्न को संरचना नहीं, व्यवहार से परिभाषित श्रेणी मानिए, क्योंकि दूध, कोहरा और पेंट रासायनिक रूप से कुछ भी साझा नहीं करते सिवाय सही परास के कण-आकार के।"
+ },
+ "rx/fractional_distillation.webp|c9_pure/3": {
+  "en": "This section is about separating the components of a mixture, and the column is what a mixture of liquids demands. Read the boiling flask as the source of vapour and the condenser as the place where it is returned to liquid, then read the column between them as the part that separates rather than collects. Without it the apparatus gives one enriched mixture; with it the same apparatus gives fractions, which is why the refinery tower on the last pin is drawn at all.",
+  "hi": "यह खंड मिश्रण के घटक अलग करने का है, और स्तंभ वही है जो द्रवों का मिश्रण माँगता है। उबलते फ्लास्क को वाष्प का स्रोत और संघनित्र को वह स्थान मानिए जहाँ वह फिर द्रव बनता है, फिर उनके बीच के स्तंभ को वह भाग मानिए जो अलग करता है, इकट्ठा नहीं करता। उसके बिना उपकरण एक समृद्ध मिश्रण देता है; उसके साथ वही उपकरण भाग देता है, इसीलिए अंतिम चिह्न पर रिफ़ाइनरी टावर बना हुआ है।"
+ }
+}

@@ -2,10 +2,10 @@
 """Audit every runtime draft mapping, rollout row, label entry, and 2D asset.
 
 Checks:
-- All 276 rollout rows in ROLLOUT_STATUS.csv across all 33 chapters
+- All 288 rollout rows in ROLLOUT_STATUS.csv across all 33 chapters
 - Exact chapter-qualified section keys & supplemental image order vs EVRASTER
-- All 274 regular local JPEGs in assets/2d/<chapter>/*.jpg (1408x768 verified)
-- Exact 274-key / 516-hotspot parity with src/label_data.json
+- All 288 runtime JPEGs in assets/2d/<chapter>/*.jpg (1408x768 verified)
+- Exact 296-key / 681-hotspot parity with src/label_data.json
 - All unique runtime-mapped shared WebPs, including ZIP and local HTTP byte parity
 - Optional eduverse-publish.zip and local HTTP (:8080) byte-for-byte parity
 """
@@ -55,12 +55,12 @@ raw = js.split("const EVRASTER = (() => {", 1)[1].split("  const assets = ", 1)[
 assets = json.loads(raw)
 
 label_data = json.loads((ROOT / "src/label_data.json").read_text(encoding="utf-8"))
-assert len(label_data) == 284, f"Expected 284 label_data keys, got {len(label_data)}"
-assert sum(len(v) for v in label_data.values()) == 590, "Expected 590 hotspots in label_data.json"
+assert len(label_data) == 296, f"Expected 296 label_data keys, got {len(label_data)}"
+assert sum(len(v) for v in label_data.values()) == 681, "Expected 681 hotspots in label_data.json"
 
 with (BASE / "ROLLOUT_STATUS.csv").open(encoding="utf-8-sig", newline="") as f:
     rows = list(csv.DictReader(f))
-assert len({(r["chapter_id"], r["section"]) for r in rows}) == len(rows) == 276
+assert len({(r["chapter_id"], r["section"]) for r in rows}) == len(rows) == 288
 
 status = {(r["chapter_id"], r["section"]): r for r in rows if r["asset_generation_status"] == "AI_DRAFT_REVIEW_PENDING"}
 keys = {(chapter, section) for chapter, group in assets.items() for section in group}
@@ -83,7 +83,7 @@ for chapter, section in sorted(keys):
         refs.append("assets/2d/" + path)
         short_keys.append(path)
 
-assert len(refs) == len(set(refs)) == 284
+assert len(refs) == len(set(refs)) == 296
 assert set(short_keys) == set(label_data.keys()), "Mismatch between EVRASTER assets and label_data.json"
 
 realistic = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
@@ -131,7 +131,7 @@ if not args.no_http:
 
 print(
     f"PASS: {len(keys)} mapped spreads in {len(assets)} chapters; "
-    f"{len(refs)} 1408x768 JPEGs; 516 bilingual hotspots; {len(webp_refs)} unique mapped WebPs; "
+    f"{len(refs)} 1408x768 JPEGs; {sum(len(v) for v in label_data.values())} bilingual hotspots; {len(webp_refs)} unique mapped WebPs; "
     f"ZIP={'verified (JPEGs + mapped WebPs)' if zpath.exists() else 'skipped'}; "
     f"HTTP(:8080)={'verified' if http_checked else 'skipped'}."
 )

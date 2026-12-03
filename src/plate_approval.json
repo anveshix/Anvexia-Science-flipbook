@@ -1,10 +1,10 @@
 {
- "approvedAt": "2026-11-30",
+ "approvedAt": "2026-12-01",
  "approvedBy": "Anvexia repository owner",
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1622 labels, all with Devanagari Hindi",
+   "detail": "1727 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -16,15 +16,15 @@
    "ok": true
   },
   "sectionMapping": {
-   "detail": "33 chapters / 276 sections",
+   "detail": "33 chapters / 288 sections",
    "ok": true
   },
   "uniqueContent": {
-   "detail": "367 unique SHA-256",
+   "detail": "388 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "367 plates",
+   "detail": "388 plates",
    "ok": true
   }
  },
@@ -59,7 +59,7 @@
    "sections": [
     {
      "chapter": "c9_reproduction9",
-     "section": "11.9"
+     "section": "11.5.10"
     }
    ],
    "sha256": "fb8a8ea48c821ea46aa09b67a9f699c162e76382fcb1ebe9a0be550f52315b15",
@@ -363,7 +363,7 @@
     },
     {
      "chapter": "c9_reproduction9",
-     "section": "11.2"
+     "section": "11.1"
     }
    ],
    "sha256": "ea293c6fe32fba8836dbec78f2ea2fbc778bb735b28add4bbdf4e32c8e062139",
@@ -2444,6 +2444,10 @@
     {
      "chapter": "c10_repro",
      "section": "7.8"
+    },
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.10"
     }
    ],
    "sha256": "cded628a91d04f31797979f5a92f5ca922eb791215bccc8a8e36e7f155e6ad98",
@@ -3236,6 +3240,10 @@
     {
      "chapter": "c10_repro",
      "section": "7.7"
+    },
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.5"
     }
    ],
    "sha256": "ccafcbea0ed64697414ca4a686ef618b6872618e4b6c2513adcef7770716769c",
@@ -3271,11 +3279,11 @@
     },
     {
      "chapter": "c9_reproduction9",
-     "section": "11.4"
+     "section": "11.2.2"
     },
     {
      "chapter": "c9_reproduction9",
-     "section": "11.5"
+     "section": "11.2.3"
     }
    ],
    "sha256": "d065711184728011d845b6bc4b96c395b566e74e3d70e61a18561ec016e6301f",
@@ -3451,7 +3459,7 @@
    "sections": [
     {
      "chapter": "c9_reproduction9",
-     "section": "11.8"
+     "section": "11.5.4"
     }
    ],
    "sha256": "a6186d0eb2fdbc171807eb7a3d19dc5b2f8ae0233b40174256e1226044e075ec",
@@ -3620,6 +3628,10 @@
     {
      "chapter": "c10_control",
      "section": "6.8"
+    },
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.6"
     }
    ],
    "sha256": "44e48ad4881b205b2badb4e8d829ff79dab883bb2af26484f01627fec07cc3e1",
@@ -4139,6 +4151,342 @@
     }
    ],
    "sha256": "53228cda8a3aa70f28ec7c26fd1fc47be65fba6b5b969fa953e6f5cc0d2fdcb5",
+   "width": 1408
+  },
+  {
+   "bytes": 41142,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_01_asexual_reproduction.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_01_asexual_reproduction",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.1"
+    }
+   ],
+   "sha256": "0a6f3a6607baa5aae80aa672b4603aad7042a9c287ee389cff695cfe230c172d",
+   "width": 1408
+  },
+  {
+   "bytes": 44622,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_02_vegetative_propagation_methods.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_02_vegetative_propagation_methods",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.1.1"
+    }
+   ],
+   "sha256": "2530829a0fb9bf80f5aa81a8cd254fc810f8da9df9247ef480c89e314a2bdf0e",
+   "width": 1408
+  },
+  {
+   "bytes": 50634,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_03_sexual_reproduction_meiosis.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_03_sexual_reproduction_meiosis",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.2"
+    }
+   ],
+   "sha256": "9c78be19dbb0409cf62594e6022a933fe01cf073529c86da12f7ed0b14526a41",
+   "width": 1408
+  },
+  {
+   "bytes": 45006,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_04_meiosis_variation_beads.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_04_meiosis_variation_beads",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.2.1"
+    }
+   ],
+   "sha256": "c42250f9ec4037f9b87cef555ca88a525aa35591235909f79edd4f5ce30654c0",
+   "width": 1408
+  },
+  {
+   "bytes": 48518,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_05_flower_four_whorls.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_05_flower_four_whorls",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.2.2"
+    }
+   ],
+   "sha256": "16f6f818d354bfa34377dc9bdbf81cd2c69b828c321a237468ed7b3c8cc180b8",
+   "width": 1408
+  },
+  {
+   "bytes": 44090,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_06_self_and_cross_pollination.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_06_self_and_cross_pollination",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.2.3"
+    }
+   ],
+   "sha256": "64f0238baae3f0bcd5938e40309dbb2d23d306c1761d3fc61aba833a2e1e42e8",
+   "width": 1408
+  },
+  {
+   "bytes": 52812,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_07_pollination_strategies.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_07_pollination_strategies",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.2.4"
+    }
+   ],
+   "sha256": "59d4df630e1aaa89f340714f0301b2f04d64fa04898604de0bd63a9c6f152799",
+   "width": 1408
+  },
+  {
+   "bytes": 46638,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_08_fertilisation_to_fruit.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_08_fertilisation_to_fruit",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.2.5"
+    }
+   ],
+   "sha256": "41f164d386e725ed39f819bfcad244adc1a3baf2b59ce427b297881aa9cd813c",
+   "width": 1408
+  },
+  {
+   "bytes": 44006,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_09_external_internal_fertilisation.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_09_external_internal_fertilisation",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.3"
+    }
+   ],
+   "sha256": "15bfa946eddd6dcd423d4ca130ec12965b64822b6473ac6b56d9559c4ba1be3e",
+   "width": 1408
+  },
+  {
+   "bytes": 46392,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_10_animal_egg_numbers.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_10_animal_egg_numbers",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.4"
+    }
+   ],
+   "sha256": "a8bddfeb8870963c883d5b24a4d66d492ddce97790672408406457cae13aff06",
+   "width": 1408
+  },
+  {
+   "bytes": 45144,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_11_human_reproduction_overview.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_11_human_reproduction_overview",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5"
+    }
+   ],
+   "sha256": "9c369a5864a5968d45cf12bdbb05c94ff0c7cfa56867cf1daf199a4c724e8e2a",
+   "width": 1408
+  },
+  {
+   "bytes": 43150,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_12_reproductive_maturity.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_12_reproductive_maturity",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.1"
+    }
+   ],
+   "sha256": "02d63ca29bc5e52d00630f2c293634c52decf492157afb24e86ba9b71674929f",
+   "width": 1408
+  },
+  {
+   "bytes": 41686,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_13_male_reproductive_system.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_13_male_reproductive_system",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.2"
+    }
+   ],
+   "sha256": "790831d811844bc7358f53056047d6c4b0029b33ab7608e3f09bce55c9797cf0",
+   "width": 1408
+  },
+  {
+   "bytes": 42312,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_14_female_reproductive_system.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_14_female_reproductive_system",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.3"
+    }
+   ],
+   "sha256": "38b3b836ac8dd5c5fedd77900710b60ce45f306a9cf52ffa86163732db508a11",
+   "width": 1408
+  },
+  {
+   "bytes": 54348,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_15_sperm_and_egg.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_15_sperm_and_egg",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.4"
+    }
+   ],
+   "sha256": "e91034b4b34eac6f1b04cdab763e59ca357aa7a93376d623737500b2b89bf246",
+   "width": 1408
+  },
+  {
+   "bytes": 45342,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_16_sperm_meets_egg.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_16_sperm_meets_egg",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.5"
+    }
+   ],
+   "sha256": "940941d07cb90b2e160c6ce557d1ae8281f14a744858a10e6cee02538e3e37ee",
+   "width": 1408
+  },
+  {
+   "bytes": 42638,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_17_menstrual_cycle.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_17_menstrual_cycle",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.6"
+    }
+   ],
+   "sha256": "43874be06aebd1ba27663c9266c9d33e89ecfecee1f6bdaaaf575cb344e41892",
+   "width": 1408
+  },
+  {
+   "bytes": 41038,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_18_pregnancy_childbirth.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_18_pregnancy_childbirth",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.7"
+    }
+   ],
+   "sha256": "cae9407f584a4860c8893357354b1f76c67329b5da33cc573f14336214762256",
+   "width": 1408
+  },
+  {
+   "bytes": 45816,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_19_mother_health_pregnancy.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_19_mother_health_pregnancy",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.8"
+    }
+   ],
+   "sha256": "4cd11792097a39182560a92553576ff73beaf0366760ebbfe1bb53e290f49034",
+   "width": 1408
+  },
+  {
+   "bytes": 43362,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_20_two_timetables.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_20_two_timetables",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.9"
+    }
+   ],
+   "sha256": "3f79172b29740b0fe3a2ee580f53c4c5fc34f9eb843d3f4b82143c4384a99321",
+   "width": 1408
+  },
+  {
+   "bytes": 47632,
+   "credit": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+   "file": "rx/local_c9_reproduction9_21_contraception_and_sti.webp",
+   "height": 768,
+   "id": "local_c9_reproduction9_21_contraception_and_sti",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.10"
+    }
+   ],
+   "sha256": "3e9e7d46c32904e2055f64a890e59acb7b92b6a000ae88615724b823ec4df6df",
    "width": 1408
   },
   {
@@ -5395,7 +5743,11 @@
     },
     {
      "chapter": "c9_reproduction9",
-     "section": "11.7"
+     "section": "11.5.2"
+    },
+    {
+     "chapter": "c9_reproduction9",
+     "section": "11.5.3"
     }
    ],
    "sha256": "6e6aabce46da779c684399f966fa9bbebb9e5f69f2caf28eb0daf0bb44031589",
@@ -5655,7 +6007,7 @@
     },
     {
      "chapter": "c9_reproduction9",
-     "section": "11.6"
+     "section": "11.2.5"
     }
    ],
    "sha256": "d6cb5449bb545c2c45d3ad8e342e042d94be41310d0b457e0dbe35e81bdaf493",
@@ -6163,7 +6515,7 @@
     },
     {
      "chapter": "c9_reproduction9",
-     "section": "11.3"
+     "section": "11.1.1"
     }
    ],
    "sha256": "c5d0cdcdfdb3e213f121722be897502b470ac5ebd6da91c9c9dec6461a0289fe",
@@ -6265,17 +6617,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 22560312,
+  "bytes": 23516640,
   "chapters": 33,
-  "creditsRecorded": 151,
+  "creditsRecorded": 172,
   "dimensions": {
    "1258x698": 78,
    "1376x768": 92,
-   "1408x768": 197
+   "1408x768": 218
   },
-  "labels": 1622,
-  "plates": 367,
-  "sections": 276,
-  "uniqueSha256": 367
+  "labels": 1727,
+  "plates": 388,
+  "sections": 288,
+  "uniqueSha256": 388
  }
 }

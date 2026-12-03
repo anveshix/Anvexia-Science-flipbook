@@ -355,9 +355,22 @@ const SCIVERSE = (function () {
      white paper. Authored per plate (src/realistic_plates.json), bilingual,
      and only where the page has the room for it. */
   const EV_FIGURE_STUDY = __EV_FIGURE_STUDY__;
-  function fillFigureStudy(box, key) {
+  /* A plate can be placed on more than one section (Chapter 2 puts one salt
+     plate on three), and the reading a section needs is not always the one the
+     picture carries in general. The register therefore also allows a study
+     keyed "plate|chapter/section", which wins for that section only; the plate
+     reading stays as the fallback so every section keeps one either way. */
+  function studyFor(key, wid, section) {
+    if (!key) return null;
+    if (wid && section) {
+      const scoped = EV_FIGURE_STUDY[key + "|" + wid + "/" + section];
+      if (scoped) return scoped;
+    }
+    return EV_FIGURE_STUDY[key] || null;
+  }
+  function fillFigureStudy(box, key, wid, section) {
     if (!box) return false;
-    const study = key ? EV_FIGURE_STUDY[key] : null;
+    const study = studyFor(key, wid, section);
     /* the study is the fuller version of the figure note: on a page that
        carries both, the note would say the same thing twice */
     const inner = box.closest(".svf-page-inner");
@@ -389,7 +402,7 @@ const SCIVERSE = (function () {
       const sp = w.spreads[i];
       if (!sp) return;
       const file = plateFiles(w, sp)[flipPlateIdx[i] || 0] || "";
-      if (fillFigureStudy(box, file ? EVPLATE_KEY(w.id, file) : "")) pages.add(box.closest(".svf-page"));
+      if (fillFigureStudy(box, file ? EVPLATE_KEY(w.id, file) : "", w.id, sp.section)) pages.add(box.closest(".svf-page"));
     });
     /* the study is mounted after buildFlipbookPagesHtml, so the page is fitted
        again with the reading in place instead of being measured without it */
@@ -443,6 +456,11 @@ const SCIVERSE = (function () {
           <div class="svf-phead"><span>${esc(BI("Chapter overview", "अध्याय परिचय"))}</span><span>${esc(subjLabel)}</span></div>
           ${heroSrc ? `<figure class="svf-hero"><img src="${heroSrc}" alt="${esc(BI(w.title, w.titleHi))}" decoding="async" draggable="false"></figure>` : ""}
           <h3 class="svf-title">${EV.lang === "both" ? BX(w.title, w.titleHi) : esc(BI(w.title, w.titleHi))}</h3>
+          ${typeof RETIRED !== "undefined" && RETIRED[w.id]
+            ? `<p class="svf-retired">${esc(BI(
+                "Kept for reference — " + RETIRED[w.id].reason + ". Its plates and notes are still readable.",
+                "संदर्भ के लिए रखा गया — 2026-27 की NCERT पुस्तक का अध्याय नहीं। इसके चित्र और टिप्पणियाँ अब भी पढ़ी जा सकती हैं।"))}</p>`
+            : ""}
           <p class="svf-concept">${esc(BI("Each spread pairs one NCERT section (left) with its illustrated plate (right). Tap labels on the plate for bilingual notes, answer the question in the check strip, then turn the page.", "हर स्प्रेड में बाईं ओर NCERT खंड और दाईं ओर उसका चित्र है। द्विभाषी नोट्स के लिए लेबल दबाएँ, नीचे दिए प्रश्न का उत्तर दें, फिर पन्ना पलटें।"))}</p>
           <div class="svf-pnum">2</div>
         </div>
@@ -652,7 +670,8 @@ const SCIVERSE = (function () {
               img.src = src;
               if (typeof EVLABEL !== "undefined") EVLABEL.render(host, EVPLATE_KEY(w.id, files[n]), { keyHost: host.parentElement, popInKey: true });
               const studyBox = book.querySelector(`.svf-figstudy[data-svf-study="${sIdx}"]`);
-              fillFigureStudy(studyBox, EVPLATE_KEY(w.id, files[n]));
+              const spNow = w.spreads[sIdx] || {};
+              fillFigureStudy(studyBox, EVPLATE_KEY(w.id, files[n]), w.id, spNow.section);
               fitLive(studyBox && studyBox.closest(".svf-page"));
             });
           }

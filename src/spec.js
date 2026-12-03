@@ -160,6 +160,18 @@ function S(type, title, hiTitle, section, o) {
   };
 }
 
+/* Chapters that are no longer part of the syllabus still resolve, because a
+   saved shelf or a service worker may still point at them; but they say so in
+   their own titles instead of falling back to "Concept 2". `retired` carries the
+   reason, and `sectionTitles` gives each spread the heading it was authored
+   under, so no spread has to invent one from its first sentence. */
+const RETIRED = {
+  c9_matter: { reason: "Not a chapter of the 2026-27 NCERT Class IX book", sectionTitles: { "1.1": "Matter is made of tiny particles", "1.2": "Diffusion and intermingling of particles", "1.3": "The three states of matter compared", "1.4": "Evaporation and cooling" } },
+  c9_pure: { reason: "Not a chapter of the 2026-27 NCERT Class IX book", sectionTitles: { "1": "Mixtures and solutions", "2": "Colloids and the Tyndall effect", "3": "Separating the components of a mixture" } },
+  c9_atoms: { reason: "Not a chapter of the 2026-27 NCERT Class IX book", sectionTitles: { "1": "Atoms, molecules and formulae", "2": "Ionic compounds and bonding", "3": "The law of conservation of mass" } },
+  c9_disease: { reason: "Not a chapter of the 2026-27 NCERT Class IX book", sectionTitles: { "1": "Health, disease and infectious agents", "2": "Means of spread of infectious diseases", "3": "Treatment, prevention and immunisation" } }
+};
+
 const WORLDS = {
   c9_matter: [
     S("particles", "Matter is made of particles", "पदार्थ कणों से बना है", "1.1", {
@@ -435,9 +447,14 @@ function routeScene(text) {
 function sentences(text) {
   return text.replace(/\s+/g, " ").split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length > 25);
 }
-function titleFrom(s, i) {
+function titleFrom(s, i, wid, section) {
+  const curated = wid && RETIRED[wid] && RETIRED[wid].sectionTitles && RETIRED[wid].sectionTitles[section];
+  if (curated) return curated;
   const words = s.replace(/[^\w\s\-–:,]/g, " ").split(/\s+/).slice(0, 7).join(" ");
-  return (words.charAt(0).toUpperCase() + words.slice(1)) || ("Concept " + (i + 1));
+  const derived = words.charAt(0).toUpperCase() + words.slice(1);
+  /* last resort only: a numbered placeholder is honest about being a placeholder
+     and says which chapter it belongs to, so it can never be mistaken for a title */
+  return derived || (wid ? wid + " · spread " + (i + 1) : "Spread " + (i + 1));
 }
 function extractVocab(s) {
   const stop = new Set(["The", "This", "These", "When", "Some", "Many", "Every", "Because", "However", "Also", "There", "Which", "Such", "During", "After", "Before"]);
@@ -492,7 +509,7 @@ function compileChapter(text, meta) {
     for (let i = 0; i < n; i++) {
       const chunk = sents.slice(i * per, (i + 1) * per).join(" ");
       const type = routeScene(chunk);
-      const title = titleFrom(sents[i * per] || chunk, i);
+      const title = titleFrom(sents[i * per] || chunk, i, base ? base.id : null, String(i + 1));
       spreads.push(S(type, title, title, String(i + 1), {
         c: chunk || "Idea from the uploaded chapter.",
         v: extractVocab(chunk), p: genericPredict(type, chunk),

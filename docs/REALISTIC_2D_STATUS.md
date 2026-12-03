@@ -1,5 +1,379 @@
 # Realistic 2D draft integration — main local app
 
+## Current state (2026-11-24)
+
+- **388/388 placed plates** have a bilingual reading; **288/288 sections** show one.
+- **74 shared plate-groups, 168 section-slots, all differentiated** — no section reads a paragraph
+  written for a neighbouring section, in either class.
+- Build **5,340,476 / 5,400,000 B**, 0 external refs, esbuild; every gate passes
+  (`realistic_plates`, `syllabus_smoke`, `sciverse_smoke`, `import_realistic_plates`,
+  `reviewed_plate_metadata`, `plate_approval --check`, `audit_draft_integration`, `label_geometry`,
+  `publish_archive_regression`).
+- **Signed off: nothing.** Every row is `DRAFT_ONLY` / `PENDING`; no Hindi reading has been
+  human-reviewed. Coverage and differentiation are authoring facts, not approvals.
+
+## The last placeholder class: pin descriptions (1210 of 1727)
+
+Every plate has a reading and every section has its own, but the *pin* text under
+a label is still generic on most plates: `Nucleus: labelled part of the
+illustration "Cell". Illustrative, not to scale.` — correct, honest about the
+illustration being illustrative, and saying nothing a student could not get from
+the pin name. 517 pins have a real sentence; 1210 do not. Five Class X chapters are
+already complete (`c10_periodic`, `c10_sources`, `c10_repro`* , `c10_carbon`
+mostly, and the reference plates), because earlier passes authored those.
+
+| chapter | generic pin texts |
+|---|---|
+| `c10_acids` | 62 / 62 |
+| `c10_carbon` | 23 / 55 |
+| `c10_control` | 35 / 43 |
+| `c10_electricity` | 36 / 39 |
+| `c10_env` | 19 / 26 |
+| `c10_eye` | 61 / 65 |
+| `c10_heredity` | 24 / 28 |
+| `c10_life` | 108 / 112 |
+| `c10_light` | 34 / 38 |
+| `c10_magnetism` | 41 / 53 |
+| `c10_metals` | 36 / 43 |
+| `c10_reactions` | 39 / 47 |
+| `c10_repro` | 33 / 49 |
+| `c9_atom` | 25 / 85 |
+| `c9_atomic_foundations` | 55 / 71 |
+| `c9_cell` | 139 / 143 |
+| `c9_diversity` | 10 / 30 |
+| `c9_earth` | 45 / 45 |
+| `c9_exploration` | 5 / 37 |
+| `c9_forces` | 68 / 75 |
+| `c9_matter` | 16 / 16 |
+| `c9_mixtures` | 70 / 89 |
+| `c9_motion` | 64 / 64 |
+| `c9_sound` | 68 / 73 |
+| `c9_tissues` | 83 / 95 |
+| `c9_work_energy` | 11 / 66 |
+
+**Why this is not done yet, and what it would cost.** The labels ship inside
+`index.html`, which has a hard ceiling. Measured, not estimated: the authored
+pins average 104 bytes of compressed payload each (register labels are 109,338 B
+with 517 authored pins, 55,391 B with all of them short). The 1210 remaining pins
+carry **988 distinct label names**, so the full fix is roughly **100 KB**, and
+only **59 KB** of the 5,400,000 B budget is free.
+
+The options, in the order they preserve quality:
+
+1. **Raise the ceiling** by ~100 KB, the way Chapter 11's twelve extra spreads
+   already raised it to 5.4 MB. One line in `build.py`, paid on every first load.
+2. **Author the pins chapter by chapter and stop when the budget stops**, which
+   fixes roughly three of the five remaining Class X chapters and none of Class IX.
+3. **Author the ~90 highest-value pins** — those whose label is jargon a student
+   actually has to look up (`Histone Nucleosomes`, `Centriole`, `Liebig Water
+   Condenser`) — which fits inside the free 59 KB at about 650 pins worth of
+   budget and leaves proper nouns that explain themselves ("Test Tube") generic.
+
+The third is what fits today. The first is what finishes it.
+
+\* `c10_repro` shows 0 generic in the census only because those plates' labels
+came through the reproduction authoring pack; they were written in the same
+passes as the readings they sit under.
+
+## Every plate in the book has a reading (2026-11-24, second pass)
+
+Class X is finished: **388 of 388 placed plates carry a bilingual reading**, and
+all 288 sections of all 33 chapters show one. The Class X work was 120 sections
+with nothing under the figure key; it is now zero, including the three reference
+packs that sit outside the assessed 13 chapters (Periodic Classification,
+Sources of Energy, Sustainable Management), because a reference plate that
+misleads is worse than no reference.
+
+While checking that the count reached zero, the earlier Class IX audit turned out
+to have been measured the wrong way. It counted *sections*, and a section counts
+as covered if any one of its plates has a study, so `11.5.4` and `11.5.10` were
+sitting with no reading behind a sibling plate. Measured by plate, the book had
+three gaps, not one. All three are closed.
+
+Payload **5,340,476 / 5,400,000 B** with esbuild (it was 5,258,456 B before the
+section readings below were added).
+
+### Readings are per plate, so a shared plate had to repeat itself — now it does not
+
+The register keys a study by plate, and **74 plate-groups are placed on more than one section**,
+covering **168 section-slots** — `rx/important_salts.webp` on three sections of Chapter 2,
+`rx/biogeochemical_cycles.webp` on four of Chapter 13, `rx/lens--1.webp` on three of Chapter 9.
+Each of those sections used to show one reading written for one of them, so a section whose
+heading asked for something slightly different was reading its neighbour's paragraph.
+
+A study may now be keyed `rx/plate.webp|chapter/section`, which wins for that section only; the
+plate reading stays as the fallback, so no section can lose its reading when an override is added
+or removed. The scope is validated twice — `tools/apply_figure_studies.py` refuses an override for
+a section that does not place the plate, and `qa/realistic_plates.py` checks the same invariant
+along with the length and language rules. The gate was confirmed to fail on a deliberately wrong
+scope before it was trusted.
+
+**All 168 slots now have a reading written for their own section**: 76 in Class X (44 of the
+groups), the rest in Class IX. The audit that proves it is a set difference, run whenever the
+register changes:
+
+```python
+place = {p: [(ch, s) for ch, sv in assets.items() for s, ps in sv.items() if p in ps] ...}
+uncovered = [(p, s) for p, secs in place.items() if len(secs) > 1
+             for s in secs if f"{p}|{s}" not in figureStudyBySection]
+# -> []
+```
+
+The queue below is kept as the record of what was done, one row per shared plate, so the work is
+visible rather than claimed.
+
+| chapter | plate | sections | differentiated |
+|---|---|---|---|
+| `c10_life` | `rx/absorption_roots.webp` | 5.7, 3.5 | 2/2 |
+| `c9_cell` | `rx/bacteriophage_virus.webp` | 2.3, 1, 12.3, 12.8 | 4/4 |
+| `c10_repro` | `rx/binary_fission.webp` | 7.2, 11.1 | 2/2 |
+| `c9_earth` | `rx/biogeochemical_cycles.webp` | 13.5, 13.6, 13.7, 13.8 | 4/4 |
+| `c10_repro` | `rx/budding_hydra.webp` | 7.2, 11.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_1.webp` | 10.1, 10.1.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_10.webp` | 10.8, 10.8.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_2.webp` | 10.2, 10.2.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_5.webp` | 10.6, 10.6.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_6.webp` | 10.4, 10.6.2 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_8.webp` | 10.7, 10.7.1 | 2/2 |
+| `c10_carbon` | `rx/carbon_homologous.webp` | 4.2, 4.2.4 | 2/2 |
+| `c9_cell` | `rx/cell_plant.webp` | 2.2, 2.5 | 2/2 |
+| `c10_control` | `rx/chemical_coordination_plants.webp` | 6.1, 6.2 | 2/2 |
+| `c10_heredity` | `rx/chromosome_structure.webp` | 8.6, 2.6 | 2/2 |
+| `c10_electricity` | `rx/circuit.webp` | 11.1, 11.2 | 2/2 |
+| `c9_atomic_foundations` | `rx/conservation_of_mass.webp` | 9.1, 3 | 2/2 |
+| `c10_repro` | `rx/contraceptive_methods_overview.webp` | 7.8, 11.5.10 | 2/2 |
+| `c10_metals` | `rx/corrosion_rancidity.webp` | 3.7, 1.9 | 2/2 |
+| `c10_carbon` | `rx/covalent.webp` | 4.1, 4.2.1, 9.4.1 | 3/3 |
+| `c9_earth` | `rx/differential_heating--1.webp` | 13.2, 13.3 | 2/2 |
+| `c10_eye` | `rx/dispersion.webp` | 10.5, 10.6 | 2/2 |
+| `c10_electricity` | `rx/domestic_circuit.webp` | 11.9, 12.8 | 2/2 |
+| `c10_reactions` | `rx/double_displacement.webp` | 1.5, 1.6 | 2/2 |
+| `c10_carbon` | `rx/ethanol_esterification.webp` | 4.4.1, 4.4.2b | 2/2 |
+| `c9_matter` | `rx/evaporation.webp` | 1.4, 5.7 | 2/2 |
+| `c10_metals` | `rx/extraction_metals.webp` | 3.5, 3.6 | 2/2 |
+| `c10_repro` | `rx/fertilisation_implantation_cycle.webp` | 7.7, 11.5.5 | 2/2 |
+| `c10_repro` | `rx/flower.webp` | 7.4, 11.2.2, 11.2.3 | 3/3 |
+| `c10_env` | `rx/food_pyramid.webp` | 13.3, 13.4 | 2/2 |
+| `c9_mixtures` | `rx/fractional_distillation.webp` | 5.8, 3 | 2/2 |
+| `c9_motion` | `rx/frames_vectors_motion.webp` | 4.1, 4.2 | 2/2 |
+| `c9_diversity` | `rx/fungi_structure.webp` | 12.3, 11.2 | 2/2 |
+| `c10_heredity` | `rx/genetics_dna.webp` | 8.1, 8.3 | 2/2 |
+| `c9_forces` | `rx/hookes_law_spring.webp` | 6.2, 7.6 | 2/2 |
+| `c10_control` | `rx/hormonal_feedback_loop.webp` | 6.8, 11.5.6 | 2/2 |
+| `c10_eye` | `rx/human_eye_anatomy.webp` | 10.1, 10.2 | 2/2 |
+| `c10_acids` | `rx/important_salts.webp` | 2.7, 2.8, 2.9 | 3/3 |
+| `c10_metals` | `rx/ionic_bond_nacl.webp` | 3.4, 9.4.2, 2 | 3/3 |
+| `c10_light` | `rx/lens--1.webp` | 9.3.3, 9.3.7, 9.3.8 | 3/3 |
+| `c10_light` | `rx/lens--2.webp` | 9.3.3, 9.3.8 | 2/2 |
+| `c10_light` | `rx/lens.webp` | 9.3.3, 9.3.7 | 2/2 |
+| `c10_acids` | `rx/metal_acid.webp` | 2.1, 3.2 | 2/2 |
+| `c9_atomic_foundations` | `rx/molecule.webp` | 9.4, 1 | 2/2 |
+| `c9_motion` | `rx/motion--1.webp` | 4.4, 4.6 | 2/2 |
+| `c9_motion` | `rx/motion--2.webp` | 4.5, 4.7, 4.8 | 3/3 |
+| `c9_motion` | `rx/motion.webp` | 4.1, 4.3 | 2/2 |
+| `c10_magnetism` | `rx/motor--1.webp` | 12.5, 12.6 | 2/2 |
+| `c10_magnetism` | `rx/motor.webp` | 12.5, 12.9 | 2/2 |
+| `c10_control` | `rx/nervous_system--1.webp` | 6.3, 3.9 | 2/2 |
+| `c10_control` | `rx/nervous_system.webp` | 6.3, 6.4, 6.5 | 3/3 |
+| `c9_forces` | `rx/newton_laws--2.webp` | 6.4, 6.7 | 2/2 |
+| `c9_forces` | `rx/newton_laws--3.webp` | 6.8, 6.9 | 2/2 |
+| `c9_forces` | `rx/newton_laws.webp` | 6.1, 6.6, 6.7, 6.8 | 4/4 |
+| `c10_electricity` | `rx/ohm.webp` | 11.3, 11.4 | 2/2 |
+| `c10_acids` | `rx/ph.webp` | 2.5, 2.6 | 2/2 |
+| `c10_life` | `rx/photosynthesis.webp` | 5.1, 5.2, 2.7 | 3/3 |
+| `c10_env` | `rx/pollution.webp` | 13.5, 13.6, 13.9 | 3/3 |
+| `c10_env` | `rx/population.webp` | 13.7, M.1 | 2/2 |
+| `c10_light` | `rx/reflection.webp` | 9.1, 9.2 | 2/2 |
+| `c10_light` | `rx/refraction.webp` | 9.3, 9.3.1 | 2/2 |
+| `c10_repro` | `rx/reproductive_system.webp` | 7.5, 7.6, 11.5.2, 11.5.3 | 4/4 |
+| `c10_repro` | `rx/seeds_germination.webp` | 7.4, 11.2.5 | 2/2 |
+| `c9_mixtures` | `rx/separation.webp` | 5.1, 5.7, 1 | 3/3 |
+| `c9_sound` | `rx/sound--1.webp` | 10.5, 10.6 | 2/2 |
+| `c9_sound` | `rx/sound--2.webp` | 10.6.2, 10.6.3 | 2/2 |
+| `c9_matter` | `rx/states.webp` | 1.1, 1.3 | 2/2 |
+| `c9_tissues` | `rx/tissue_epithelial.webp` | 3.1, 3.7 | 2/2 |
+| `c10_control` | `rx/tissue_nervous.webp` | 6.3, 3.9 | 2/2 |
+| `c10_life` | `rx/transpiration.webp` | 5.7, 3.5 | 2/2 |
+| `c10_eye` | `rx/tyndall.webp` | 10.7, 5.4, 2 | 3/3 |
+| `c10_repro` | `rx/vegetative_propagation.webp` | 7.3, 11.1.1 | 2/2 |
+| `c9_work_energy` | `rx/work_energy.webp` | 7.4, 7.7 | 2/2 |
+| `c9_work_energy` | `rx/work_energy_theorem_cart.webp` | 7.1, 7.3, 7.5 | 3/3 |
+
+Two things this does **not** do. It does not change coverage — the register still holds 388 plate
+readings for 388 placed plates, and 288 of 288 sections had one before this pass began. And it does
+not review anything: every new reading is authored-unreviewed like the ones before it, the Hindi
+included, and `ROLLOUT_STATUS.csv` still reads `PENDING` on every sign-off column.
+
+Payload **5,340,476 / 5,400,000 B** with esbuild; the 168 overrides cost about 79 KB, which is
+why the budget headroom is now 59 KB rather than 138 KB.
+
+## Class IX finished, and the ledger made honest (2026-11-24)
+
+Class IX is now **complete**: every one of its 157 sections shows a reading under the figure key.
+Four plates closed the last gaps (`rx/states.webp` for 1.1 and 1.3, `rx/diffusion.webp` for 1.2,
+`rx/tyndall--2.webp` for 5.3, `rx/newton_laws--1.webp` for 6.5, and `rx/disease_transmission_modes`
+/ `rx/disease_prevention_immunity` for the two `c9_disease` spreads), taking the register from
+229 to **235 figure studies**. Class X remains at 120 sections without a reading — that is the
+remaining work in the book, and it is not hidden: 163 of 288 sections carry a reading, 125 do not.
+
+### The placeholder titles are gone
+
+Four chapters (`c9_matter`, `c9_pure`, `c9_atoms`, `c9_disease`) are permanently out of syllabus, but
+they still resolve for saved shelves and service workers, and their spreads were titled by a
+fallback that produced `"Concept 2"` and `"Concept 3"`. `src/spec.js` now carries a `RETIRED` map
+naming each chapter's reason and giving every spread the heading it was actually authored under
+("Colloids and the Tyndall effect", "The law of conservation of mass", "Means of spread of
+infectious diseases"). The fallback itself was changed too: it can no longer emit a bare
+`"Concept N"` — if a sentence yields no usable title it names the chapter and the spread
+(`c10_light · spread 7`), so a placeholder can never again pass for a title.
+
+### The rollout ledger said PENDING about 288 labelled sections
+
+`ROLLOUT_STATUS.csv` is a review ledger, and the shape of the problem was that 276 of 288 rows
+disagreed with the label register: 59 said `PENDING` about sections whose plates carried as many as
+27 pins, and the rest said `PARTIAL_UNVERIFIED`. A ledger that is wrong about the facts makes
+reviewers distrust it about the judgements, which defeats its purpose.
+
+`tools/sync_rollout_labels.py` derives **one column only** — `anchored_bilingual_labels` — from
+`src/realistic_plates.json`, prints every change it makes, and preserves BOM and CRLF. It touches
+nothing that expresses a human decision: `teacher_signoff`, `realistic_image_review`,
+`asset_generation_status` and `integrated_in_main_app` stay exactly as written. After the sync all
+288 rows read `PASS` for labels and still read `PENDING` / `pending` / `AI_DRAFT_REVIEW_PENDING` /
+`DRAFT_ONLY` for every judgement. Nothing in this batch approves a plate.
+
+### A number worth correcting
+
+An earlier build of this batch printed `5,394,259 / 5,400,000`, which would have left 5.7 kB of
+headroom and looked like the ceiling was about to break. It was a measurement artefact: the size is
+read from `index.html` while that file is still being rewritten. Measured on the settled file,
+twice and deterministically, the bundle is **5,149,686 / 5,400,000 B** — 250,314 B of headroom.
+`build.py` now prints `built … (N bytes)` from the same settled handle it prints the budget line
+from, so the two can no longer disagree.
+
+## Class IX — every declared chapter now carries a reading (2026-11-24)
+
+Nine of the thirteen declared Class IX chapters had **no figure studies at all**: the band under the
+figure key stayed blank on 242 spreads' worth of plates, which was the largest remaining gap in the
+book after Chapter 11. This batch closes it.
+
+`tools/apply_figure_studies.py` now owns the authoring path. The prose lives in
+`tools/figure_studies/<chapter>.json` — one file per chapter, readable diffs — and the tool validates
+every entry before it touches `src/realistic_plates.json`, against the same rules
+`qa/realistic_plates.py` enforces: the plate must actually be placed, both languages must be present,
+each language must be 260–900 characters, and no sentence may be reused anywhere in the book. A
+failing entry is reported with the file, the plate and the reason, and nothing is written.
+
+**161 new studies**, every one written against the pins of its own picture rather than against the
+section title:
+
+| Chapter | Studies added | Now |
+| --- | ---: | --- |
+| `c9_cell` — Cell: The Building Block of Life | 32 | 32 / 32 |
+| `c9_tissues` — Tissues in Action | 26 | 26 / 26 |
+| `c9_mixtures` — Exploring Mixtures and their Separation | 22 | 22 / 22 |
+| `c9_forces` — How Forces Affect Motion | 19 | 19 / 19 |
+| `c9_motion` — Describing Motion Around Us | 15 | 15 / 15 |
+| `c9_work_energy` — Work, Energy and Simple Machines | 6 | 15 / 16 |
+| `c9_exploration` — Entering the World of Secondary Science | 10 | 10 / 10 |
+| `c9_earth` — Earth as a System | 11 | 11 / 11 |
+| `c9_diversity` — Patterns in Life | 7 | 8 / 8 |
+
+Each reading explains how the numbered parts of *that* picture work together, and several correct a
+misreading the picture exists to prevent: the osmosis plate's nine pins are read as three columns in
+one story (hypotonic, isotonic, hypertonic), the mitosis frames are read as a sequence in time, the
+class-one/two/three levers are separated by where the fulcrum sits, and the pseudoforce plate names
+the apparent force as something you invent only if you insist on using Newton's laws inside an
+accelerating frame. No study repeats a sentence from another, and none is a paraphrase of its figure
+note: a page that prints a study hides the note (`svf-has-study`).
+
+**Byte cost:** 5,034,770 → **5,144,226 / 5,400,000 B**, leaving 255,774 B. The studies are the largest
+single addition to the bundle since Chapter 11, which is what the 5.4 MB ceiling was raised for.
+
+**Counts that moved:** 81 → 229 figure studies book-wide. Nothing else moved: still 288 spreads, 388
+plates, 1,727 labels, 422 placements. `qa/realistic_plates.py` reports the new count.
+
+**Still without a reading (159 plates):** the 13 spreads of the four retired placeholder chapters
+(`c9_matter`, `c9_pure`, `c9_atoms`, `c9_disease` — see below), the seven `c9_work_energy` plates whose
+sections already carry a study on their primary plate, and 126 Class X plates. A plate that shares a
+section with another plate keeps one reading rather than two, because two readings on one spread
+would say the same thing twice.
+
+**The placeholder chapters.** `c9_matter` (4 spreads), `c9_pure` (3), `c9_atoms` (3) and `c9_disease`
+(3) are not chapters of the 2026-27 NCERT book — the declared syllabus has 13 chapters and none of
+these four is among them. They remain reachable in the reader with placeholder titles (`"Concept 2"`,
+`"Concept 3"`), which is a content decision rather than a bug: they need either retirement or real
+titles, and that is not something to settle by quietly rewriting text.
+
+## Class IX Ch 11 — Reproduction: How Life Continues (2026-11-24)
+
+Twenty-one spreads under the NCERT headings this time, not a flat list of nine topics: 11.1 asexual
+reproduction, 11.1.1 vegetative propagation in agriculture, 11.2 sexual reproduction, and then
+11.2.1 meiosis and variation, 11.2.2 sexual reproduction in flowering plants, 11.2.3
+self-pollination and cross-pollination, 11.2.4 pollination strategies and success, 11.2.5
+fertilisation and seed formation, 11.3 sexual reproduction in animals, 11.4 variation in animal
+strategies, 11.5 reproduction in human beings and its subsections 11.5.1–11.5.10. The chapter had
+been carrying nine flat spreads (`11.1` … `11.9`) with one plate each; the nine plates were drawn
+for headings that no longer exist (`11-01-asexual-budding-yeast.jpg` and its eight siblings), so
+they were replaced rather than renumbered.
+
+Twenty-one plates were drawn for the twenty-one headings by `tools/build_repro_plates.mjs`
+(deterministic `@napi-rs/canvas`, 1408×768, the same generator the rest of the shelf uses), and
+every one is placed: 11.1 budding and fragmentation, 11.1.1 the potato/onion/rose/grafting bench,
+11.2 the bead sequence that makes gametes, 11.2.1 meiosis with crossing over, 11.2.2 the four
+whorls of a flower, 11.2.3 self- against cross-pollination, 11.2.4 wind, water and animal
+pollination, 11.2.5 pollen tube to fruit, 11.3 external and internal fertilisation, 11.4 the egg
+counts of a frog, a fish and a human, 11.5 the female and male systems side by side, 11.5.1 the
+secondary sexual characters, 11.5.2 the male system, 11.5.3 the female system, 11.5.4 sperm and
+egg at the same scale, 11.5.5 fertilisation and the zygote, 11.5.6 the menstrual cycle, 11.5.7
+pregnancy and childbirth, 11.5.8 antenatal care, 11.5.9 two thirteen-year timetables, 11.5.10
+contraception and STI prevention. Each plate carries five pinned bilingual labels plus a figure
+study of 570–860 characters per language (21 studies, 29,504 characters of Hindi and English
+together); no study sentence repeats another, and no label field is blank.
+
+The labels were written against the artwork, not against the filename. Plate 11-04 pin 3 reads
+`2^23 combinations` in Hindi as `2^23 संयोजन`, the chromosome count the meiosis plate actually
+shows; the near-duplicate pins that had been copied between the budding and fragmentation panels
+were merged, so the two panels now name different things.
+
+**Budget, and the one decision it forced.** Ch 10 closed at 4,963,789 B against a 5,000,000-byte
+gate. Twelve new spreads and a reading for each plate is ~311 kB of authored bilingual text, and
+no amount of packing makes that free: the label table at 388 keys / 1,727 pins compresses to
+164,476 B, the 81 studies to 72,988 B. Shrinking the ceiling by trimming the prose was rejected —
+the text is the product — as was dropping inherited stock plates. Compression was measured instead:
+brotli level 11 gives 126,208 B and 58,348 B, a 51 kB saving. It is **not shipped**: the
+`DecompressionStream` API accepts only `gzip`, `deflate` and `deflate-raw`, and Chromium throws
+`Unsupported compression format: 'brotli'` (Node accepts it, which is why a Node-only check passed
+and a real browser check is what caught it). A shipped table that only decodes in Firefox 147+ and
+Safari 18.4+ would have cost Chrome every pin and every reading in the book to save 25 kB net, so
+the tables stay synchronous zlib decoded by the bundled `vendor/unzlib.min.js`.
+
+The ceiling therefore moved once, by the measured cost of the chapter: `INITIAL_PAYLOAD_BUDGET` is
+now 5,400,000 and the build lands at **5,034,770 / 5,400,000 B**, with 365,230 B left. Two payload
+corrections ride with it and are worth naming, because both were waste rather than content:
+
+- `label_data.json` holds 296 label sets keyed by generated JPEG (`c9_atom_8_1.jpg` …), but
+  `plateFiles()` in `src/sciverse.js` filters every candidate to `rx/` before it is offered as a
+  page image, so those 296 sets could never be reached. `build.py` now ships only the `rx/` keys
+  and leaves the JPEG register in `src/label_data.json` untouched for the QA gates that check it.
+- The figure-study table is emitted with `sort_keys=True`, so it compresses as a sorted block.
+
+**Tracking moved with the curriculum.** `EVRASTER` (`src/app.js`) and `ROLLOUT_STATUS.csv` carry
+twenty-one rows for the twenty-one sections instead of nine (`tools/regenerate_rollout_rows.py`
+rewrites the CSV rows in place, BOM and CRLF preserved), and the audit's one-JPEG-per-section rule
+is satisfied by the twenty-one new plates. All twenty-one rows stay `DRAFT_ONLY` /
+`AI_DRAFT_REVIEW_PENDING` / `teacher_signoff=PENDING`: nothing here approves a plate.
+
+**Counts that moved:** 276→288 spreads and sections, 284→296 draft JPEGs, 367→388 unique WebPs,
+398→422 placements, 1,622→1,727 anchored bilingual labels, 60→81 figure studies,
+4,963,789→5,034,770 bytes. Four QA sources carried the old numbers and were updated with the data:
+`qa/plate_approval.py` (276→288 sections), `qa/audit_draft_integration.py`,
+`qa/syllabus_smoke.js` and `qa/sciverse_smoke.js`.
+
+**What is still pending:** scientific review, teacher sign-off, real-device/GPU and cross-browser
+review of the twenty-one plates, and the human review of every Hindi reading. The browser halves of
+`qa/label_geometry.js`, `qa/flipbook_layout.js` and `qa/flipbook_corner.js` could not run in this
+environment (no downloadable Chromium); their static checks pass and the rest of the chain is green.
+
 ## Class IX Ch 8 — Journey Inside the Atom (2026-11-24)
 
 Twelve spreads, one per NCERT heading (8.1, 8.2, 8.2.1 Thomson, 8.2.2 gold foil, 8.2.3 Bohr,

@@ -95,6 +95,24 @@ for key, specs in data["labels"].items():
 # Figure study: the reading that fills the band under the figure key on the
 # right page. Bilingual, keyed to a plate that is actually placed, and long
 # enough to earn the space (a two-line note belongs in the figure note).
+def script_errors(where, study):
+    """Both languages, in the script each one is meant to be written in.
+
+    Present-or-absent is not a language check: an English sentence pasted into
+    `hi` passes it and then ships as a Hindi reading, and a Devanagari line
+    inside `en` renders in the English band.
+    """
+    out = []
+    en, hi = study.get("en") or "", study.get("hi") or ""
+    if not (en and hi):
+        return [f"{where}: needs both languages"]
+    devanagari = sum(1 for ch in hi if 0x900 <= ord(ch) <= 0x97F)
+    if devanagari < len(hi) * 0.5:
+        out.append(f"{where}: the Hindi reading is not mostly Devanagari")
+    if any(0x900 <= ord(ch) <= 0x97F for ch in en):
+        out.append(f"{where}: the English reading contains Devanagari")
+    return out
+
 n_study = 0
 for key, study in data.get("figureStudy", {}).items():
     if f"{key}" not in {f.split("/", 1)[1] for f in files}:
@@ -103,10 +121,59 @@ for key, study in data.get("figureStudy", {}).items():
     if not (study.get("en") and study.get("hi")):
         errors.append(f"{key}: figure study needs both languages")
         continue
+    errors.extend(script_errors(key, study))
     for lang in ("en", "hi"):
         if not 260 <= len(study[lang]) <= 900:
             errors.append(f"{key}: figure study {lang} is {len(study[lang])} characters (260-900)")
     n_study += 1
+
+# Section-scoped studies: a plate placed on several sections can carry one
+# reading in general and another for a single section, keyed
+# "plate|chapter/section". The override must point at a plate that is really on
+# that section, or it is a reading nobody will ever see.
+placed_by = {}
+for wid, sections in data["assets"].items():
+    for sec, plates in sections.items():
+        for f in plates:
+            placed_by.setdefault(f, set()).add((wid, sec))
+n_section_study = 0
+for key, study in data.get("figureStudyBySection", {}).items():
+    if "|" not in key:
+        errors.append(f"section study key needs 'plate|chapter/section': {key}")
+        continue
+    plate, where = key.split("|", 1)
+    if "/" not in where:
+        errors.append(f"section study needs chapter/section: {key}")
+        continue
+    wid, sec = where.split("/", 1)
+    if (wid, sec) not in placed_by.get(plate, set()):
+        errors.append(f"section study for {plate} on {wid} {sec}, which does not place it")
+        continue
+    if not (study.get("en") and study.get("hi")):
+        errors.append(f"{key}: section study needs both languages")
+        continue
+    errors.extend(script_errors(key, study))
+    for lang in ("en", "hi"):
+        if not 260 <= len(study[lang]) <= 900:
+            errors.append(f"{key}: section study {lang} is {len(study[lang])} characters (260-900)")
+    n_section_study += 1
+
+# Every section that shares a plate with another must carry its own reading for
+# that plate. A shared plate's default study was written for one of the sections
+# that shows it, so any section without an override is silently reading a
+# neighbour's paragraph. 168 overrides are in place and the runtime silently
+# falls back, so without this check a removed override would still render and
+# still pass every other gate.
+unscoped = []
+for plate, where in sorted(placed_by.items()):
+    if len(where) < 2:
+        continue
+    for wid, sec in sorted(where):
+        if f"{plate}|{wid}/{sec}" not in data.get("figureStudyBySection", {}):
+            unscoped.append(f"{wid}/{sec} ({plate})")
+if unscoped:
+    errors.append(f"{len(unscoped)} shared-plate sections have no reading of their own, "
+                  f"e.g. {', '.join(unscoped[:4])}")
 
 # one copy per image: the store holds exactly the referenced files, no per-chapter copies
 store = {"rx/" + p.name for p in (ROOT / "assets/2d/rx").glob("*")}
@@ -132,4 +199,6 @@ if errors:
 sections = sum(len(s) for s in data["assets"].values())
 print(f"PASS realistic_plates: {len(files)} placements · {len({f.split('/', 1)[1] for f in files})} unique WebP plates stored once · "
       f"{sections} sections in {len(data['assets'])} chapters · {n_labels} anchored bilingual labels · "
-      f"{n_study} figure studies · {len(labels)} generated fallbacks intact")
+      f"{n_study} figure studies"
+      + (f" (+{n_section_study} section-scoped)" if n_section_study else "")
+      + f" · {len(labels)} generated fallbacks intact")

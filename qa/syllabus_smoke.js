@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * qa/syllabus_smoke.js
- * Headless smoke verification across all 33 chapters, 276 spreads, 29 EVPACK v2
- * chapter packs, bilingual strings, Three.js 3D rebuilds, and 284 2D plates.
+ * Headless smoke verification across all 33 chapters, 288 spreads, 29 EVPACK v2
+ * chapter packs, bilingual strings, Three.js 3D rebuilds, and 296 2D plates.
  */
 const fs = require("fs");
 const path = require("path");
@@ -111,6 +111,21 @@ const summary = vm.runInContext(`
       for (const sp of list) {
         spreads++;
         if (!sp.title || !(sp.sec || sp.section)) throw new Error("Missing title/sec in " + c.id);
+        /* This block runs inside a template literal, which eats one level of
+           backslashes: /\s/ would reach the vm as /s/ and match nothing. So the
+           patterns here use character classes and string tests only. */
+        const title = String(sp.title).trim();
+        const tail = title.split(" \u00b7 ").pop();
+        const placeholder = /^spread [0-9]+$/.test(tail)
+          || !/[A-Za-z]/.test(title) && !title.split("").some(ch => ch.charCodeAt(0) >= 0x900 && ch.charCodeAt(0) <= 0x97F)
+          || title.length < 3;
+        if (placeholder) {
+          throw new Error("Placeholder title in " + c.id + " " + (sp.sec || sp.section) + ": " + title);
+        }
+        const lastWord = title.split(" ").pop().toLowerCase().split("").filter(ch => ch >= "a" && ch <= "z").join("");
+        if (["and", "of", "the", "in", "to", "with", "for", "on", "by", "from", "that", "which", "a", "an"].indexOf(lastWord) >= 0) {
+          throw new Error("Title ends mid-phrase in " + c.id + " " + (sp.sec || sp.section) + ": " + title);
+        }
         const blk = sp.scene && sp.scene.type && typeof BLOCKS !== "undefined" ? BLOCKS[sp.scene.type] : null;
         const params = {};
         if (blk && Array.isArray(blk.controls)) {
@@ -147,19 +162,19 @@ for (const entry of packList) {
 
 const labelData = JSON.parse(fs.readFileSync(path.join(ROOT, "src/label_data.json"), "utf8"));
 const keys = Object.keys(labelData);
-if (keys.length !== 284) throw new Error("Expected 284 label_data keys, got " + keys.length);
+if (keys.length !== 296) throw new Error("Expected 296 label_data keys, got " + keys.length);
 for (const k of keys) {
   if (!fs.existsSync(path.join(ROOT, "assets/2d", k))) {
     throw new Error("Missing 2D plate on disk: assets/2d/" + k);
   }
 }
 
-if (summary.catalogueCount !== 33 || summary.spreads !== 276 || summary.built3d !== 276) {
+if (summary.catalogueCount !== 33 || summary.spreads !== 288 || summary.built3d !== 288) {
   throw new Error("Unexpected syllabus counts: " + JSON.stringify(summary));
 }
 
 console.log(
   `PASS syllabus_smoke: ${summary.catalogueCount} chapters · ${summary.spreads} spreads · ` +
-  `${summary.built3d}/276 3D scenes rebuilt · ${packList.length} EVPACK v2 files · ` +
-  `${keys.length}/284 2D plates verified`
+  `${summary.built3d}/288 3D scenes rebuilt · ${packList.length} EVPACK v2 files · ` +
+  `${keys.length}/296 2D plates verified`
 );
