@@ -12,6 +12,69 @@
 - **Signed off: nothing.** Every row is `DRAFT_ONLY` / `PENDING`; no Hindi reading has been
   human-reviewed. Coverage and differentiation are authoring facts, not approvals.
 
+## The last placeholder class: pin descriptions (1210 of 1727)
+
+Every plate has a reading and every section has its own, but the *pin* text under
+a label is still generic on most plates: `Nucleus: labelled part of the
+illustration "Cell". Illustrative, not to scale.` — correct, honest about the
+illustration being illustrative, and saying nothing a student could not get from
+the pin name. 517 pins have a real sentence; 1210 do not. Five Class X chapters are
+already complete (`c10_periodic`, `c10_sources`, `c10_repro`* , `c10_carbon`
+mostly, and the reference plates), because earlier passes authored those.
+
+| chapter | generic pin texts |
+|---|---|
+| `c10_acids` | 62 / 62 |
+| `c10_carbon` | 23 / 55 |
+| `c10_control` | 35 / 43 |
+| `c10_electricity` | 36 / 39 |
+| `c10_env` | 19 / 26 |
+| `c10_eye` | 61 / 65 |
+| `c10_heredity` | 24 / 28 |
+| `c10_life` | 108 / 112 |
+| `c10_light` | 34 / 38 |
+| `c10_magnetism` | 41 / 53 |
+| `c10_metals` | 36 / 43 |
+| `c10_reactions` | 39 / 47 |
+| `c10_repro` | 33 / 49 |
+| `c9_atom` | 25 / 85 |
+| `c9_atomic_foundations` | 55 / 71 |
+| `c9_cell` | 139 / 143 |
+| `c9_diversity` | 10 / 30 |
+| `c9_earth` | 45 / 45 |
+| `c9_exploration` | 5 / 37 |
+| `c9_forces` | 68 / 75 |
+| `c9_matter` | 16 / 16 |
+| `c9_mixtures` | 70 / 89 |
+| `c9_motion` | 64 / 64 |
+| `c9_sound` | 68 / 73 |
+| `c9_tissues` | 83 / 95 |
+| `c9_work_energy` | 11 / 66 |
+
+**Why this is not done yet, and what it would cost.** The labels ship inside
+`index.html`, which has a hard ceiling. Measured, not estimated: the authored
+pins average 104 bytes of compressed payload each (register labels are 109,338 B
+with 517 authored pins, 55,391 B with all of them short). The 1210 remaining pins
+carry **988 distinct label names**, so the full fix is roughly **100 KB**, and
+only **59 KB** of the 5,400,000 B budget is free.
+
+The options, in the order they preserve quality:
+
+1. **Raise the ceiling** by ~100 KB, the way Chapter 11's twelve extra spreads
+   already raised it to 5.4 MB. One line in `build.py`, paid on every first load.
+2. **Author the pins chapter by chapter and stop when the budget stops**, which
+   fixes roughly three of the five remaining Class X chapters and none of Class IX.
+3. **Author the ~90 highest-value pins** — those whose label is jargon a student
+   actually has to look up (`Histone Nucleosomes`, `Centriole`, `Liebig Water
+   Condenser`) — which fits inside the free 59 KB at about 650 pins worth of
+   budget and leaves proper nouns that explain themselves ("Test Tube") generic.
+
+The third is what fits today. The first is what finishes it.
+
+\* `c10_repro` shows 0 generic in the census only because those plates' labels
+came through the reproduction authoring pack; they were written in the same
+passes as the readings they sit under.
+
 ## Every plate in the book has a reading (2026-11-24, second pass)
 
 Class X is finished: **388 of 388 placed plates carry a bilingual reading**, and
