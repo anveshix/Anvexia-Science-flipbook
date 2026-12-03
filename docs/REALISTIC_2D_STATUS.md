@@ -1,5 +1,17 @@
 # Realistic 2D draft integration — main local app
 
+## Current state (2026-11-24)
+
+- **388/388 placed plates** have a bilingual reading; **288/288 sections** show one.
+- **74 shared plate-groups, 168 section-slots, all differentiated** — no section reads a paragraph
+  written for a neighbouring section, in either class.
+- Build **5,340,476 / 5,400,000 B**, 0 external refs, esbuild; every gate passes
+  (`realistic_plates`, `syllabus_smoke`, `sciverse_smoke`, `import_realistic_plates`,
+  `reviewed_plate_metadata`, `plate_approval --check`, `audit_draft_integration`, `label_geometry`,
+  `publish_archive_regression`).
+- **Signed off: nothing.** Every row is `DRAFT_ONLY` / `PENDING`; no Hindi reading has been
+  human-reviewed. Coverage and differentiation are authoring facts, not approvals.
+
 ## Every plate in the book has a reading (2026-11-24, second pass)
 
 Class X is finished: **388 of 388 placed plates carry a bilingual reading**, and
@@ -15,94 +27,122 @@ as covered if any one of its plates has a study, so `11.5.4` and `11.5.10` were
 sitting with no reading behind a sibling plate. Measured by plate, the book had
 three gaps, not one. All three are closed.
 
-Payload **5,258,456 / 5,400,000 B** with esbuild.
+Payload **5,340,476 / 5,400,000 B** with esbuild (it was 5,258,456 B before the
+section readings below were added).
 
-### Readings are per plate, so a shared plate repeats itself
+### Readings are per plate, so a shared plate had to repeat itself — now it does not
 
-The register keys a study by plate, and 51 plate-groups are placed on more than
-one section — `rx/important_salts.webp` on three sections of Chapter 2,
-`rx/biogeochemical_cycles.webp` on four of Chapter 13, `rx/lens--1.webp` on three
-of Chapter 9. Each of those sections was showing one reading written for one of
-them.
+The register keys a study by plate, and **74 plate-groups are placed on more than one section**,
+covering **168 section-slots** — `rx/important_salts.webp` on three sections of Chapter 2,
+`rx/biogeochemical_cycles.webp` on four of Chapter 13, `rx/lens--1.webp` on three of Chapter 9.
+Each of those sections used to show one reading written for one of them, so a section whose
+heading asked for something slightly different was reading its neighbour's paragraph.
 
-A study may now be keyed `rx/plate.webp|chapter/section`, which wins for that
-section only; the plate reading stays as the fallback, so no section can lose
-its reading when an override is added or removed. The scope is validated twice —
-`tools/apply_figure_studies.py` refuses an override for a section that does not
-place the plate, and `qa/realistic_plates.py` checks the same invariant along
-with the length and language rules. The gate was confirmed to fail on a
-deliberately wrong scope before it was trusted.
+A study may now be keyed `rx/plate.webp|chapter/section`, which wins for that section only; the
+plate reading stays as the fallback, so no section can lose its reading when an override is added
+or removed. The scope is validated twice — `tools/apply_figure_studies.py` refuses an override for
+a section that does not place the plate, and `qa/realistic_plates.py` checks the same invariant
+along with the length and language rules. The gate was confirmed to fail on a deliberately wrong
+scope before it was trusted.
 
-Done so far: all three sections of `rx/important_salts.webp` (bleaching powder
-and Plaster of Paris now say what the picture does not show) and all four of
-`rx/biogeochemical_cycles.webp`.
+**All 168 slots now have a reading written for their own section**: 76 in Class X (44 of the
+groups), the rest in Class IX. The audit that proves it is a set difference, run whenever the
+register changes:
 
-**Outstanding queue — the remaining shared-plate groups.** These are not gaps in
-coverage: every one of these sections already shows a correct, complete reading.
-What is missing is that two or more neighbouring sections read the *same*
-paragraph where the section's own heading asks for something slightly different.
-The list is here so the work is visible rather than carried silently.
+```python
+place = {p: [(ch, s) for ch, sv in assets.items() for s, ps in sv.items() if p in ps] ...}
+uncovered = [(p, s) for p, secs in place.items() if len(secs) > 1
+             for s in secs if f"{p}|{s}" not in figureStudyBySection]
+# -> []
+```
+
+The queue below is kept as the record of what was done, one row per shared plate, so the work is
+visible rather than claimed.
 
 | chapter | plate | sections | differentiated |
 |---|---|---|---|
-| `c10_acids` | `rx/ph.webp` | 2.5, 2.6 | 0/2 |
-| `c10_acids` | `rx/important_salts.webp` | 2.7, 2.8, 2.9 | 2/3 |
-| `c10_carbon` | `rx/covalent.webp` | 4.1, 4.2.1 | 0/2 |
-| `c10_carbon` | `rx/carbon_homologous.webp` | 4.2, 4.2.4 | 0/2 |
-| `c10_carbon` | `rx/ethanol_esterification.webp` | 4.4.1, 4.4.2b | 0/2 |
-| `c10_control` | `rx/chemical_coordination_plants.webp` | 6.1, 6.2 | 0/2 |
-| `c10_control` | `rx/nervous_system.webp` | 6.3, 6.4, 6.5 | 0/3 |
-| `c10_electricity` | `rx/circuit.webp` | 11.1, 11.2 | 0/2 |
-| `c10_electricity` | `rx/ohm.webp` | 11.3, 11.4 | 0/2 |
-| `c10_env` | `rx/food_pyramid.webp` | 13.3, 13.4 | 0/2 |
-| `c10_env` | `rx/pollution.webp` | 13.5, 13.6 | 0/2 |
-| `c10_eye` | `rx/human_eye_anatomy.webp` | 10.1, 10.2 | 0/2 |
-| `c10_eye` | `rx/dispersion.webp` | 10.5, 10.6 | 0/2 |
-| `c10_heredity` | `rx/genetics_dna.webp` | 8.1, 8.3 | 0/2 |
-| `c10_life` | `rx/photosynthesis.webp` | 5.1, 5.2 | 0/2 |
-| `c10_light` | `rx/reflection.webp` | 9.1, 9.2 | 0/2 |
-| `c10_light` | `rx/refraction.webp` | 9.3, 9.3.1 | 0/2 |
-| `c10_light` | `rx/lens.webp` | 9.3.3, 9.3.7 | 0/2 |
-| `c10_light` | `rx/lens--1.webp` | 9.3.3, 9.3.7, 9.3.8 | 0/3 |
-| `c10_light` | `rx/lens--2.webp` | 9.3.3, 9.3.8 | 0/2 |
-| `c10_magnetism` | `rx/motor.webp` | 12.5, 12.9 | 0/2 |
-| `c10_magnetism` | `rx/motor--1.webp` | 12.5, 12.6 | 0/2 |
-| `c10_metals` | `rx/extraction_metals.webp` | 3.5, 3.6 | 0/2 |
-| `c10_reactions` | `rx/double_displacement.webp` | 1.5, 1.6 | 0/2 |
-| `c10_repro` | `rx/reproductive_system.webp` | 7.5, 7.6 | 0/2 |
-| `c9_cell` | `rx/cell_plant.webp` | 2.2, 2.5 | 0/2 |
-| `c9_diversity` | `rx/bacteriophage_virus.webp` | 12.3, 12.8 | 0/2 |
-| `c9_earth` | `rx/differential_heating--1.webp` | 13.2, 13.3 | 0/2 |
+| `c10_life` | `rx/absorption_roots.webp` | 5.7, 3.5 | 2/2 |
+| `c9_cell` | `rx/bacteriophage_virus.webp` | 2.3, 1, 12.3, 12.8 | 4/4 |
+| `c10_repro` | `rx/binary_fission.webp` | 7.2, 11.1 | 2/2 |
 | `c9_earth` | `rx/biogeochemical_cycles.webp` | 13.5, 13.6, 13.7, 13.8 | 4/4 |
-| `c9_forces` | `rx/newton_laws.webp` | 6.1, 6.6, 6.7, 6.8 | 0/4 |
-| `c9_forces` | `rx/newton_laws--2.webp` | 6.4, 6.7 | 0/2 |
-| `c9_forces` | `rx/newton_laws--3.webp` | 6.8, 6.9 | 0/2 |
-| `c9_matter` | `rx/states.webp` | 1.1, 1.3 | 0/2 |
-| `c9_mixtures` | `rx/separation.webp` | 5.1, 5.7 | 0/2 |
-| `c9_motion` | `rx/frames_vectors_motion.webp` | 4.1, 4.2 | 0/2 |
-| `c9_motion` | `rx/motion.webp` | 4.1, 4.3 | 0/2 |
-| `c9_motion` | `rx/motion--1.webp` | 4.4, 4.6 | 0/2 |
-| `c9_motion` | `rx/motion--2.webp` | 4.5, 4.7, 4.8 | 0/3 |
-| `c9_reproduction9` | `rx/flower.webp` | 11.2.2, 11.2.3 | 0/2 |
-| `c9_reproduction9` | `rx/reproductive_system.webp` | 11.5.2, 11.5.3 | 0/2 |
-| `c9_sound` | `rx/c10_sound_10_1.webp` | 10.1, 10.1.1 | 0/2 |
-| `c9_sound` | `rx/c10_sound_10_2.webp` | 10.2, 10.2.1 | 0/2 |
-| `c9_sound` | `rx/c10_sound_10_6.webp` | 10.4, 10.6.2 | 0/2 |
-| `c9_sound` | `rx/sound--1.webp` | 10.5, 10.6 | 0/2 |
-| `c9_sound` | `rx/c10_sound_10_5.webp` | 10.6, 10.6.1 | 0/2 |
-| `c9_sound` | `rx/sound--2.webp` | 10.6.2, 10.6.3 | 0/2 |
-| `c9_sound` | `rx/c10_sound_10_8.webp` | 10.7, 10.7.1 | 0/2 |
-| `c9_sound` | `rx/c10_sound_10_10.webp` | 10.8, 10.8.1 | 0/2 |
-| `c9_tissues` | `rx/tissue_epithelial.webp` | 3.1, 3.7 | 0/2 |
-| `c9_work_energy` | `rx/work_energy_theorem_cart.webp` | 7.1, 7.3, 7.5 | 0/3 |
-| `c9_work_energy` | `rx/work_energy.webp` | 7.4, 7.7 | 0/2 |
+| `c10_repro` | `rx/budding_hydra.webp` | 7.2, 11.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_1.webp` | 10.1, 10.1.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_10.webp` | 10.8, 10.8.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_2.webp` | 10.2, 10.2.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_5.webp` | 10.6, 10.6.1 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_6.webp` | 10.4, 10.6.2 | 2/2 |
+| `c9_sound` | `rx/c10_sound_10_8.webp` | 10.7, 10.7.1 | 2/2 |
+| `c10_carbon` | `rx/carbon_homologous.webp` | 4.2, 4.2.4 | 2/2 |
+| `c9_cell` | `rx/cell_plant.webp` | 2.2, 2.5 | 2/2 |
+| `c10_control` | `rx/chemical_coordination_plants.webp` | 6.1, 6.2 | 2/2 |
+| `c10_heredity` | `rx/chromosome_structure.webp` | 8.6, 2.6 | 2/2 |
+| `c10_electricity` | `rx/circuit.webp` | 11.1, 11.2 | 2/2 |
+| `c9_atomic_foundations` | `rx/conservation_of_mass.webp` | 9.1, 3 | 2/2 |
+| `c10_repro` | `rx/contraceptive_methods_overview.webp` | 7.8, 11.5.10 | 2/2 |
+| `c10_metals` | `rx/corrosion_rancidity.webp` | 3.7, 1.9 | 2/2 |
+| `c10_carbon` | `rx/covalent.webp` | 4.1, 4.2.1, 9.4.1 | 3/3 |
+| `c9_earth` | `rx/differential_heating--1.webp` | 13.2, 13.3 | 2/2 |
+| `c10_eye` | `rx/dispersion.webp` | 10.5, 10.6 | 2/2 |
+| `c10_electricity` | `rx/domestic_circuit.webp` | 11.9, 12.8 | 2/2 |
+| `c10_reactions` | `rx/double_displacement.webp` | 1.5, 1.6 | 2/2 |
+| `c10_carbon` | `rx/ethanol_esterification.webp` | 4.4.1, 4.4.2b | 2/2 |
+| `c9_matter` | `rx/evaporation.webp` | 1.4, 5.7 | 2/2 |
+| `c10_metals` | `rx/extraction_metals.webp` | 3.5, 3.6 | 2/2 |
+| `c10_repro` | `rx/fertilisation_implantation_cycle.webp` | 7.7, 11.5.5 | 2/2 |
+| `c10_repro` | `rx/flower.webp` | 7.4, 11.2.2, 11.2.3 | 3/3 |
+| `c10_env` | `rx/food_pyramid.webp` | 13.3, 13.4 | 2/2 |
+| `c9_mixtures` | `rx/fractional_distillation.webp` | 5.8, 3 | 2/2 |
+| `c9_motion` | `rx/frames_vectors_motion.webp` | 4.1, 4.2 | 2/2 |
+| `c9_diversity` | `rx/fungi_structure.webp` | 12.3, 11.2 | 2/2 |
+| `c10_heredity` | `rx/genetics_dna.webp` | 8.1, 8.3 | 2/2 |
+| `c9_forces` | `rx/hookes_law_spring.webp` | 6.2, 7.6 | 2/2 |
+| `c10_control` | `rx/hormonal_feedback_loop.webp` | 6.8, 11.5.6 | 2/2 |
+| `c10_eye` | `rx/human_eye_anatomy.webp` | 10.1, 10.2 | 2/2 |
+| `c10_acids` | `rx/important_salts.webp` | 2.7, 2.8, 2.9 | 3/3 |
+| `c10_metals` | `rx/ionic_bond_nacl.webp` | 3.4, 9.4.2, 2 | 3/3 |
+| `c10_light` | `rx/lens--1.webp` | 9.3.3, 9.3.7, 9.3.8 | 3/3 |
+| `c10_light` | `rx/lens--2.webp` | 9.3.3, 9.3.8 | 2/2 |
+| `c10_light` | `rx/lens.webp` | 9.3.3, 9.3.7 | 2/2 |
+| `c10_acids` | `rx/metal_acid.webp` | 2.1, 3.2 | 2/2 |
+| `c9_atomic_foundations` | `rx/molecule.webp` | 9.4, 1 | 2/2 |
+| `c9_motion` | `rx/motion--1.webp` | 4.4, 4.6 | 2/2 |
+| `c9_motion` | `rx/motion--2.webp` | 4.5, 4.7, 4.8 | 3/3 |
+| `c9_motion` | `rx/motion.webp` | 4.1, 4.3 | 2/2 |
+| `c10_magnetism` | `rx/motor--1.webp` | 12.5, 12.6 | 2/2 |
+| `c10_magnetism` | `rx/motor.webp` | 12.5, 12.9 | 2/2 |
+| `c10_control` | `rx/nervous_system--1.webp` | 6.3, 3.9 | 2/2 |
+| `c10_control` | `rx/nervous_system.webp` | 6.3, 6.4, 6.5 | 3/3 |
+| `c9_forces` | `rx/newton_laws--2.webp` | 6.4, 6.7 | 2/2 |
+| `c9_forces` | `rx/newton_laws--3.webp` | 6.8, 6.9 | 2/2 |
+| `c9_forces` | `rx/newton_laws.webp` | 6.1, 6.6, 6.7, 6.8 | 4/4 |
+| `c10_electricity` | `rx/ohm.webp` | 11.3, 11.4 | 2/2 |
+| `c10_acids` | `rx/ph.webp` | 2.5, 2.6 | 2/2 |
+| `c10_life` | `rx/photosynthesis.webp` | 5.1, 5.2, 2.7 | 3/3 |
+| `c10_env` | `rx/pollution.webp` | 13.5, 13.6, 13.9 | 3/3 |
+| `c10_env` | `rx/population.webp` | 13.7, M.1 | 2/2 |
+| `c10_light` | `rx/reflection.webp` | 9.1, 9.2 | 2/2 |
+| `c10_light` | `rx/refraction.webp` | 9.3, 9.3.1 | 2/2 |
+| `c10_repro` | `rx/reproductive_system.webp` | 7.5, 7.6, 11.5.2, 11.5.3 | 4/4 |
+| `c10_repro` | `rx/seeds_germination.webp` | 7.4, 11.2.5 | 2/2 |
+| `c9_mixtures` | `rx/separation.webp` | 5.1, 5.7, 1 | 3/3 |
+| `c9_sound` | `rx/sound--1.webp` | 10.5, 10.6 | 2/2 |
+| `c9_sound` | `rx/sound--2.webp` | 10.6.2, 10.6.3 | 2/2 |
+| `c9_matter` | `rx/states.webp` | 1.1, 1.3 | 2/2 |
+| `c9_tissues` | `rx/tissue_epithelial.webp` | 3.1, 3.7 | 2/2 |
+| `c10_control` | `rx/tissue_nervous.webp` | 6.3, 3.9 | 2/2 |
+| `c10_life` | `rx/transpiration.webp` | 5.7, 3.5 | 2/2 |
+| `c10_eye` | `rx/tyndall.webp` | 10.7, 5.4, 2 | 3/3 |
+| `c10_repro` | `rx/vegetative_propagation.webp` | 7.3, 11.1.1 | 2/2 |
+| `c9_work_energy` | `rx/work_energy.webp` | 7.4, 7.7 | 2/2 |
+| `c9_work_energy` | `rx/work_energy_theorem_cart.webp` | 7.1, 7.3, 7.5 | 3/3 |
 
-Twenty-six of these groups are in Class X and twenty-five in Class IX. The
-highest-value ones to do next are the ones where the sections genuinely teach
-different things: `c10_control` `rx/nervous_system.webp` (6.3 neuron, 6.4 reflex,
-6.5 brain), `c10_light` `rx/lens--1.webp` (virtual image, real image, and the
-magnification case), and `c10_acids` `rx/ph.webp` (the scale itself versus pH in
-daily life).
+Two things this does **not** do. It does not change coverage — the register still holds 388 plate
+readings for 388 placed plates, and 288 of 288 sections had one before this pass began. And it does
+not review anything: every new reading is authored-unreviewed like the ones before it, the Hindi
+included, and `ROLLOUT_STATUS.csv` still reads `PENDING` on every sign-off column.
+
+Payload **5,340,476 / 5,400,000 B** with esbuild; the 168 overrides cost about 79 KB, which is
+why the budget headroom is now 59 KB rather than 138 KB.
 
 ## Class IX finished, and the ledger made honest (2026-11-24)
 
