@@ -111,6 +111,21 @@ const summary = vm.runInContext(`
       for (const sp of list) {
         spreads++;
         if (!sp.title || !(sp.sec || sp.section)) throw new Error("Missing title/sec in " + c.id);
+        /* This block runs inside a template literal, which eats one level of
+           backslashes: /\s/ would reach the vm as /s/ and match nothing. So the
+           patterns here use character classes and string tests only. */
+        const title = String(sp.title).trim();
+        const tail = title.split(" \u00b7 ").pop();
+        const placeholder = /^spread [0-9]+$/.test(tail)
+          || !/[A-Za-z]/.test(title) && !title.split("").some(ch => ch.charCodeAt(0) >= 0x900 && ch.charCodeAt(0) <= 0x97F)
+          || title.length < 3;
+        if (placeholder) {
+          throw new Error("Placeholder title in " + c.id + " " + (sp.sec || sp.section) + ": " + title);
+        }
+        const lastWord = title.split(" ").pop().toLowerCase().split("").filter(ch => ch >= "a" && ch <= "z").join("");
+        if (["and", "of", "the", "in", "to", "with", "for", "on", "by", "from", "that", "which", "a", "an"].indexOf(lastWord) >= 0) {
+          throw new Error("Title ends mid-phrase in " + c.id + " " + (sp.sec || sp.section) + ": " + title);
+        }
         const blk = sp.scene && sp.scene.type && typeof BLOCKS !== "undefined" ? BLOCKS[sp.scene.type] : null;
         const params = {};
         if (blk && Array.isArray(blk.controls)) {
