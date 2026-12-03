@@ -1,0 +1,14 @@
+{
+ "rx/molecule.webp|c9_atoms/1": {
+  "en": "This section builds from atom to molecule to formula, and the plate gives the first two steps as a count. One atom of an element, then two hydrogens joined to one oxygen for water, then two oxygens joined to each other, then one carbon with two oxygens. Read the bond pins as the whole reason a molecule has a fixed formula, since the number of links an atom can make is not chosen by the writer but by the atom.",
+  "hi": "यह खंड परमाणु से अणु और फिर सूत्र तक बनता है, और चित्र पहले दो चरण गिनती के रूप में देता है। किसी तत्व का एक परमाणु, फिर जल के लिए दो हाइड्रोजन एक ऑक्सीजन से जुड़े, फिर दो ऑक्सीजन एक-दूसरे से जुड़े, फिर एक कार्बन दो ऑक्सीजन के साथ। बंध वाले चिह्नों को इस बात का पूरा कारण मानिए कि अणु का सूत्र निश्चित होता है, क्योंकि परमाणु कितने जोड़ बना सकता है यह लिखने वाला नहीं, परमाणु तय करता है।"
+ },
+ "rx/ionic_bond_nacl.webp|c9_atoms/2": {
+  "en": "This section is about ionic compounds, and the plate shows the transfer that makes them: sodium's lone outer electron leaves, chlorine gains it, and the two ions that remain attract rather than share. Read the ion pins as the reason the compound is written NaCl and not Na₂Cl: one electron moved, so one of each is needed. Read the shape that follows from that, since attraction between opposite charges acts in all directions and packs the ions into a lattice rather than a molecule.",
+  "hi": "यह खंड आयनिक यौगिकों का है, और चित्र वह स्थानांतरण दिखाता है जो उन्हें बनाता है: सोडियम का अकेला बाहरी इलेक्ट्रॉन निकल जाता है, क्लोरीन उसे ले लेता है, और बचे दोनों आयन साझा नहीं करते, आकर्षित होते हैं। आयन वाले चिह्नों को इस बात का कारण मानिए कि यौगिक NaCl लिखा जाता है, Na₂Cl नहीं: एक इलेक्ट्रॉन गया, इसलिए दोनों में से एक-एक चाहिए। इससे बनने वाली आकृति पढ़ें, क्योंकि विपरीत आवेशों का आकर्षण सब दिशाओं में काम करता है और आयनों को अणु नहीं, जालक में जमा देता है।"
+ },
+ "rx/conservation_of_mass.webp|c9_atoms/3": {
+  "en": "This section states the law of conservation of mass, and the cork on this flask is the reason the statement is testable. Read the sealed system first: with the flask closed, nothing escapes, so the balance must read the same before and after the precipitate forms, and that equality is the law. Read the precipitate as the visible evidence that the atoms rearranged, since the same atoms that were dissolved are now in a solid, and the mass has not changed.",
+  "hi": "यह खंड द्रव्यमान संरक्षण का नियम कहता है, और इस फ्लास्क पर लगा कॉर्क ही कारण है कि कथन जाँचा जा सकता है। पहले बंद तंत्र पढ़ें: फ्लास्क बंद होने पर कुछ बाहर नहीं जाता, इसलिए अवक्षेप बनने से पहले और बाद तुला को वही पढ़ना चाहिए, और वही समानता नियम है। अवक्षेप को इस बात का दिखता प्रमाण मानिए कि परमाणु पुनर्व्यवस्थित हुए, क्योंकि जो परमाणु घुले थे वही अब ठोस में हैं, और द्रव्यमान नहीं बदला।"
+ }
+}
