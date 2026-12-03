@@ -23,6 +23,11 @@ Usage:
     tools/apply_figure_studies.py --check             # validate only, change nothing
     tools/apply_figure_studies.py --chapter c10_acids # only plates placed in that chapter
 
+A key may be "plate|chapter/section" to author a reading for one section only,
+which is how a plate placed on several sections stops repeating itself. Those
+entries are validated against the register too: the plate must be placed on that
+exact chapter and section, or the override would never be read.
+
 The chapter filter reads the register, not the filenames: a filter that matched
 nothing used to pass silently, which is the one failure mode that makes a check
 worthless. It now stops with an error instead.
@@ -48,6 +53,17 @@ def sentences(text):
     """
     parts = re.split(r"(?<=[.!?।])\s+", text.strip())
     return {p.strip() for p in parts if len(p.strip()) >= 40}
+
+
+def split_key(key):
+    """"rx/a.webp" -> (plate, None); "rx/a.webp|c10_x/2.8" -> (plate, (chapter, section))."""
+    if "|" not in key:
+        return key, None
+    plate, where = key.split("|", 1)
+    if "/" not in where:
+        raise SystemExit(f"{key}: a section key must look like chapter/section")
+    chapter, section = where.split("/", 1)
+    return plate, (chapter, section)
 
 
 def load_source():
@@ -83,13 +99,14 @@ def main(argv):
     placed = {f for chapter in register["assets"].values() for files in chapter.values() for f in files}
     studies = register.setdefault("figureStudy", {})
     already = len(studies)          # on disk, before any of this run is counted
+    by_section = register.setdefault("figureStudyBySection", {})
     source = load_source()
 
     if chapter is not None:
         if chapter not in register["assets"]:
             raise SystemExit(f"no such chapter in the register: {chapter}")
         in_chapter = {f for files in register["assets"][chapter].values() for f in files}
-        source = {k: v for k, v in source.items() if k in in_chapter}
+        source = {k: v for k, v in source.items() if split_key(k)[0] in in_chapter}
         if not source:
             raise SystemExit(f"no authored studies for plates placed in {chapter}")
 
@@ -103,9 +120,15 @@ def main(argv):
 
     for plate, (study, path) in sorted(source.items()):
         where = f"{path.name}: {plate}"
+        plate, scope = split_key(plate)
         if plate not in placed:
             errors.append(f"{where}: not placed in any chapter's assets")
             continue
+        if scope:
+            chapter, section = scope
+            if plate not in register["assets"].get(chapter, {}).get(section, []):
+                errors.append(f"{where}: {plate} is not placed on {chapter} {section}")
+                continue
         if not isinstance(study, dict) or not study.get("en") or not study.get("hi"):
             errors.append(f"{where}: needs both 'en' and 'hi'")
             continue
@@ -122,13 +145,21 @@ def main(argv):
                     bad = True
         if bad:
             continue
-        # a `_sec` note says which section's reading this is; it is documentation
+        # a note key says which section's reading this is; it is documentation
         # for the reviewer, never part of what ships
         study = {k: v for k, v in study.items() if not k.startswith("_")}
-        if studies.get(plate) == {"en": study["en"], "hi": study["hi"]}:
-            continue                          # already in the register, no-op
-        studies[plate] = {"en": study["en"].strip(), "hi": study["hi"].strip()}
-        applied.append(plate)
+        body = {"en": study["en"].strip(), "hi": study["hi"].strip()}
+        if scope:                             # section-scoped override
+            scoped_key = plate + "|" + scope[0] + "/" + scope[1]
+            if by_section.get(scoped_key) == body:
+                continue
+            by_section[scoped_key] = body
+            applied.append(scoped_key)
+        else:
+            if studies.get(plate) == body:
+                continue                      # already in the register, no-op
+            studies[plate] = body
+            applied.append(plate)
 
     if errors:
         print("FAIL apply_figure_studies:\n  " + "\n  ".join(errors[:40]))
@@ -141,6 +172,8 @@ def main(argv):
         return 0
 
     if applied:
+        if not by_section:
+            register.pop("figureStudyBySection", None)   # keep the register clean
         REGISTER.write_text(
             json.dumps(register, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
             encoding="utf-8")

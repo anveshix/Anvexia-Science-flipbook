@@ -187,6 +187,12 @@ def main():
     # The figure study — the explanation printed under a plate's figure key.
     # Plate keyed, so the same picture carries the same reading in every chapter.
     study_map = realistic.get("figureStudy", {})
+    # "plate|chapter/section" entries are section-scoped overrides; everything
+    # else is a plate reading. Both go into one lookup table.
+    section_studies = realistic.get("figureStudyBySection", {})
+    if section_studies:
+        study_map = dict(study_map)
+        study_map.update(section_studies)
     raw_studies = json.dumps(study_map, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
     b64_studies = base64.b64encode(zlib.compress(raw_studies, 9)).decode("ascii")
     study_decoder = (

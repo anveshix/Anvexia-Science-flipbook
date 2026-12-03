@@ -108,6 +108,36 @@ for key, study in data.get("figureStudy", {}).items():
             errors.append(f"{key}: figure study {lang} is {len(study[lang])} characters (260-900)")
     n_study += 1
 
+# Section-scoped studies: a plate placed on several sections can carry one
+# reading in general and another for a single section, keyed
+# "plate|chapter/section". The override must point at a plate that is really on
+# that section, or it is a reading nobody will ever see.
+placed_by = {}
+for wid, sections in data["assets"].items():
+    for sec, plates in sections.items():
+        for f in plates:
+            placed_by.setdefault(f, set()).add((wid, sec))
+n_section_study = 0
+for key, study in data.get("figureStudyBySection", {}).items():
+    if "|" not in key:
+        errors.append(f"section study key needs 'plate|chapter/section': {key}")
+        continue
+    plate, where = key.split("|", 1)
+    if "/" not in where:
+        errors.append(f"section study needs chapter/section: {key}")
+        continue
+    wid, sec = where.split("/", 1)
+    if (wid, sec) not in placed_by.get(plate, set()):
+        errors.append(f"section study for {plate} on {wid} {sec}, which does not place it")
+        continue
+    if not (study.get("en") and study.get("hi")):
+        errors.append(f"{key}: section study needs both languages")
+        continue
+    for lang in ("en", "hi"):
+        if not 260 <= len(study[lang]) <= 900:
+            errors.append(f"{key}: section study {lang} is {len(study[lang])} characters (260-900)")
+    n_section_study += 1
+
 # one copy per image: the store holds exactly the referenced files, no per-chapter copies
 store = {"rx/" + p.name for p in (ROOT / "assets/2d/rx").glob("*")}
 if store != {f.split("/", 1)[1] for f in files}:
@@ -132,4 +162,6 @@ if errors:
 sections = sum(len(s) for s in data["assets"].values())
 print(f"PASS realistic_plates: {len(files)} placements · {len({f.split('/', 1)[1] for f in files})} unique WebP plates stored once · "
       f"{sections} sections in {len(data['assets'])} chapters · {n_labels} anchored bilingual labels · "
-      f"{n_study} figure studies · {len(labels)} generated fallbacks intact")
+      f"{n_study} figure studies"
+      + (f" (+{n_section_study} section-scoped)" if n_section_study else "")
+      + f" · {len(labels)} generated fallbacks intact")
