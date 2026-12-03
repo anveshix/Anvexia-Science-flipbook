@@ -138,6 +138,23 @@ for key, study in data.get("figureStudyBySection", {}).items():
             errors.append(f"{key}: section study {lang} is {len(study[lang])} characters (260-900)")
     n_section_study += 1
 
+# Every section that shares a plate with another must carry its own reading for
+# that plate. A shared plate's default study was written for one of the sections
+# that shows it, so any section without an override is silently reading a
+# neighbour's paragraph. 168 overrides are in place and the runtime silently
+# falls back, so without this check a removed override would still render and
+# still pass every other gate.
+unscoped = []
+for plate, where in sorted(placed_by.items()):
+    if len(where) < 2:
+        continue
+    for wid, sec in sorted(where):
+        if f"{plate}|{wid}/{sec}" not in data.get("figureStudyBySection", {}):
+            unscoped.append(f"{wid}/{sec} ({plate})")
+if unscoped:
+    errors.append(f"{len(unscoped)} shared-plate sections have no reading of their own, "
+                  f"e.g. {', '.join(unscoped[:4])}")
+
 # one copy per image: the store holds exactly the referenced files, no per-chapter copies
 store = {"rx/" + p.name for p in (ROOT / "assets/2d/rx").glob("*")}
 if store != {f.split("/", 1)[1] for f in files}:
