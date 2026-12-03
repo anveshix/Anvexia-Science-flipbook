@@ -95,6 +95,24 @@ for key, specs in data["labels"].items():
 # Figure study: the reading that fills the band under the figure key on the
 # right page. Bilingual, keyed to a plate that is actually placed, and long
 # enough to earn the space (a two-line note belongs in the figure note).
+def script_errors(where, study):
+    """Both languages, in the script each one is meant to be written in.
+
+    Present-or-absent is not a language check: an English sentence pasted into
+    `hi` passes it and then ships as a Hindi reading, and a Devanagari line
+    inside `en` renders in the English band.
+    """
+    out = []
+    en, hi = study.get("en") or "", study.get("hi") or ""
+    if not (en and hi):
+        return [f"{where}: needs both languages"]
+    devanagari = sum(1 for ch in hi if 0x900 <= ord(ch) <= 0x97F)
+    if devanagari < len(hi) * 0.5:
+        out.append(f"{where}: the Hindi reading is not mostly Devanagari")
+    if any(0x900 <= ord(ch) <= 0x97F for ch in en):
+        out.append(f"{where}: the English reading contains Devanagari")
+    return out
+
 n_study = 0
 for key, study in data.get("figureStudy", {}).items():
     if f"{key}" not in {f.split("/", 1)[1] for f in files}:
@@ -103,6 +121,7 @@ for key, study in data.get("figureStudy", {}).items():
     if not (study.get("en") and study.get("hi")):
         errors.append(f"{key}: figure study needs both languages")
         continue
+    errors.extend(script_errors(key, study))
     for lang in ("en", "hi"):
         if not 260 <= len(study[lang]) <= 900:
             errors.append(f"{key}: figure study {lang} is {len(study[lang])} characters (260-900)")
@@ -133,6 +152,7 @@ for key, study in data.get("figureStudyBySection", {}).items():
     if not (study.get("en") and study.get("hi")):
         errors.append(f"{key}: section study needs both languages")
         continue
+    errors.extend(script_errors(key, study))
     for lang in ("en", "hi"):
         if not 260 <= len(study[lang]) <= 900:
             errors.append(f"{key}: section study {lang} is {len(study[lang])} characters (260-900)")
