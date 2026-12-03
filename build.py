@@ -57,8 +57,19 @@ def safe(s, kind):
     return s
 
 
+MINIFIER = None     # set by compact_bundle_assets so the size report can name it
+
+
 def compact_bundle_assets(css_raw, js_list):
-    """Compact inline CSS and JS whitespace/syntax without renaming any globals."""
+    """Compact inline CSS and JS whitespace/syntax without renaming any globals.
+
+    esbuild is what ships. The pure-Python fallback below is only a
+    whitespace collapser: it leaves roughly 245 KB in the bundle that esbuild
+    removes, which is more than the whole budget headroom. The payload number is
+    therefore only meaningful when esbuild ran, and this records which one did so
+    the build report can say it instead of quietly printing a scarier number.
+    """
+    global MINIFIER
     if (ROOT / "node_modules" / "esbuild").exists():
         helper = (
             'const fs=require("fs"),esbuild=require("esbuild");'
@@ -76,8 +87,10 @@ def compact_bundle_assets(css_raw, js_list):
             check=True,
         )
         parsed = json.loads(proc.stdout)
+        MINIFIER = "esbuild"
         return parsed["css"], parsed["js"]
     # Pure-Python deterministic fallback when node_modules is absent
+    MINIFIER = "python-fallback"
     css_min = re.sub(r"/\*[\s\S]*?\*/", "", css_raw)
     css_min = re.sub(r"\n[ \t]*", "\n", css_min)
     js_min = [re.sub(r"\n[ \t]+", "\n", s) for s in js_list]
@@ -260,8 +273,13 @@ const EV_READY_MARK = 'sciverse-3d-v2';
         "bytes": len(out_bytes),
     }, indent=2) + "\n", encoding="utf-8")
     size = len(out_bytes)
+    if MINIFIER != "esbuild":
+        print("WARNING: esbuild is missing (run `npm install`). The Python fallback leaves "
+              "~245 KB that esbuild removes, so this payload figure overstates the shipped "
+              "bundle and a budget failure here may not be a real one.")
     if size >= INITIAL_PAYLOAD_BUDGET:
-        raise SystemExit(f"INITIAL PAYLOAD BUDGET EXCEEDED: {size} >= {INITIAL_PAYLOAD_BUDGET} bytes")
+        raise SystemExit(f"INITIAL PAYLOAD BUDGET EXCEEDED: {size} >= {INITIAL_PAYLOAD_BUDGET} bytes "
+                         f"(minifier: {MINIFIER})")
     external = re.findall(r'(?:src|href)\s*=\s*["\']https?://[^"\']+', full_html)
     if external:
         raise SystemExit("EXTERNAL REFS in bundle: " + repr(external[:3]))
@@ -273,6 +291,7 @@ const EV_READY_MARK = 'sciverse-3d-v2';
     print(f"Prompt 5 inert packs {pack_stats['count']} · {pack_stats['bytes']:,} bytes · "
           f"{pack_stats['quizTotal']} bilingual MCQs · parsed on demand by EVLAZY")
     print(f"initial payload {size:,} / {INITIAL_PAYLOAD_BUDGET:,} bytes · external refs 0")
+    print(f"minifier: {MINIFIER}")
 
 
 if __name__ == "__main__":

@@ -19,9 +19,13 @@ Every entry is validated before anything is written, against the rules
   * a sentence may not be reused elsewhere in the book (studies must earn their space)
 
 Usage:
-    tools/apply_figure_studies.py            # write every tools/figure_studies/*.json
-    tools/apply_figure_studies.py --check    # validate only, change nothing
-    tools/apply_figure_studies.py c9_cell    # one chapter
+    tools/apply_figure_studies.py                     # write every tools/figure_studies/*.json
+    tools/apply_figure_studies.py --check             # validate only, change nothing
+    tools/apply_figure_studies.py --chapter c10_acids # only plates placed in that chapter
+
+The chapter filter reads the register, not the filenames: a filter that matched
+nothing used to pass silently, which is the one failure mode that makes a check
+worthless. It now stops with an error instead.
 """
 import json
 import re
@@ -64,12 +68,30 @@ def load_source():
 
 def main(argv):
     check = "--check" in argv
-    wanted = [a for a in argv[1:] if not a.startswith("-")]
+    chapter = None
+    positional = []
+    rest = argv[1:]
+    for i, arg in enumerate(rest):
+        if arg == "--chapter" and i + 1 < len(rest):
+            chapter = rest[i + 1]
+        elif not arg.startswith("-") and (i == 0 or rest[i - 1] != "--chapter"):
+            positional.append(arg)
+    if chapter is None and positional:
+        chapter = positional[0]
 
     register = json.loads(REGISTER.read_text(encoding="utf-8"))
     placed = {f for chapter in register["assets"].values() for files in chapter.values() for f in files}
     studies = register.setdefault("figureStudy", {})
+    already = len(studies)          # on disk, before any of this run is counted
     source = load_source()
+
+    if chapter is not None:
+        if chapter not in register["assets"]:
+            raise SystemExit(f"no such chapter in the register: {chapter}")
+        in_chapter = {f for files in register["assets"][chapter].values() for f in files}
+        source = {k: v for k, v in source.items() if k in in_chapter}
+        if not source:
+            raise SystemExit(f"no authored studies for plates placed in {chapter}")
 
     errors, applied = [], []
     # sentences already in the book, so a new study cannot repeat an old one
@@ -80,8 +102,6 @@ def main(argv):
                 seen.setdefault(s, key)
 
     for plate, (study, path) in sorted(source.items()):
-        if wanted and not any(f"_{w}" in plate or plate.startswith(f"rx/{w}_") for w in wanted):
-            continue
         where = f"{path.name}: {plate}"
         if plate not in placed:
             errors.append(f"{where}: not placed in any chapter's assets")
@@ -115,15 +135,18 @@ def main(argv):
         return 1
 
     if check:
-        print(f"OK apply_figure_studies --check: {len(source)} authored studies valid, "
-              f"{len(applied)} would be written, {len(studies)} in the register")
+        print(f"OK apply_figure_studies --check: {len(source)} authored studies valid"
+              f"{f' for {chapter}' if chapter else ''}, {len(applied)} would be written, "
+              f"{already} already in the register")
         return 0
 
     if applied:
         REGISTER.write_text(
             json.dumps(register, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
             encoding="utf-8")
-    print(f"figure studies: {len(applied)} written, {len(studies)} now in the register "
+    print(f"figure studies: {len(applied)} written"
+          f"{f' for {chapter} ({len(source)} authored)' if chapter else ''}, "
+          f"{len(studies)} now in the register "
           f"({len(placed)} plates placed, {len(placed) - len(studies)} still without a reading)")
     return 0
 
