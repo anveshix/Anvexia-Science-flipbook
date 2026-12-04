@@ -72,5 +72,5 @@ python3 make_publish.py --headers-only
 npm run qa
 
 # Start local preview server on http://0.0.0.0:8080
-npm start
+npm start          # same layout as the offline ZIP, but refuses .git/, node_modules/ and .venv/
 ```
