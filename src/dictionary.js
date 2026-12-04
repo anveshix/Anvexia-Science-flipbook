@@ -37,7 +37,7 @@ const EVDICT = (function () {
     "ui.openBook": { en: "Open Book", hi: "किताब खोलें" },
     "ui.cameraAngle": { en: "Camera angle", hi: "कैमरा कोण" },
     "ui.full3d": { en: "Full 3D view", hi: "पूर्ण 3D दृश्य" },
-    "ui.quickCheck": { en: "Quick check", hi: "त्वरित जाँच" },
+    "ui.quickCheck": { en: "Practice", hi: "अभ्यास" },
     "ui.straightView": { en: "Straight projector view · alignment locked", hi: "सीधा प्रोजेक्टर दृश्य · संरेखण लॉक" },
     "ui.highContrast": { en: "Classroom high contrast · readable from 30 ft", hi: "कक्षा उच्च-कॉन्ट्रास्ट · 30 फ़ुट से पढ़ने योग्य" },
     "ui.studioTheme": { en: "Studio dark theme (click for classroom high contrast)", hi: "स्टूडियो गहरी थीम (कक्षा उच्च-कॉन्ट्रास्ट के लिए क्लिक करें)" },

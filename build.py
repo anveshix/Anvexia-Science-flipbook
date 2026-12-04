@@ -167,7 +167,7 @@ def main():
         "src/world.js",
         "src/chapter_packs.js", "src/state_manager.js",
         "src/chapter_bind.js", "src/projector.js",
-        "src/pack_loader.js",
+        "src/pack_loader.js", "src/practice.js",
     ]]
     app_js = read("src/app.js")
     realistic = json.loads(read("src/realistic_plates.json"))

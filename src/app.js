@@ -5,7 +5,7 @@
 
 const EV = {
   lang: "both", view: "world", world: null, compiled: null, extraChapters: [],
-  progress: {}, quizAnswers: {}, demo: false, precision: false, locked: {},
+  progress: {}, quizAnswers: {}, practice: null, demo: false, precision: false, locked: {},
   panels: { left: false, right: false }, theme: "classroom", boardText: "detail", ultra: false, prefer2d: true,
   lastTouched: 0, lastModel: null, toastTimer: null
 };
@@ -322,6 +322,8 @@ function renderLesson() {
     const lr = EVFSM.transition("prediction", "LOCK", { answer: pg.answer }, pkey(w, sp));
     if (EVFSM.strict() && !lr.ok) { toast(lr.reason, "warn"); return; }
     pg.locked = true; EVFSM.observe("prediction", "locked", "app.js:lockPredict", pkey(w, sp));
+    /* Passive feed for the adaptive engine: every in-book answer counts. */
+    if (typeof EVADAPT !== "undefined") EVADAPT.record(sp.id, pg.answer === P(sp).a);
     saveProgress(); renderLesson(); renderMeters();
     toastKey(pg.answer === P(sp).a ? "toast.good" : "toast.locked",
       pg.answer === P(sp).a ? "Correct answer. Now read the explanation." : "Answer recorded. Now read the explanation.", "ok");
@@ -2135,17 +2137,149 @@ function screenSpec() {
     </div>
   </div>`;
 }
+/* ---------------------------------------------------- adaptive practice (P0)
+   Hub → one-question runner → results. History is kept by EVADAPT
+   (src/practice.js); this block is only the view layer. */
+function practiceState() {
+  if (!EV.practice) EV.practice = { phase: "hub", mode: null, qs: [], i: 0, picked: null, checked: false, ok: false, results: [] };
+  return EV.practice;
+}
+function practicePaint() { html($("screenInner"), renderScreen("quiz")); bindQuiz(); }
+function practiceStart(mode) {
+  const ps = practiceState();
+  const ch = mode === "chapter" && EV.world ? EV.world.id : null;
+  const qs = EVADAPT.buildSession(mode, ch);
+  if (!qs.length) { toast(BI("Nothing to review right now — try the diagnostic", "अभी दोहराने को कुछ नहीं — डायग्नोस्टिक लें"), "warn"); return; }
+  ps.phase = "run"; ps.mode = mode; ps.qs = qs; ps.i = 0; ps.picked = null; ps.checked = false; ps.ok = false; ps.results = [];
+  practicePaint();
+}
+function practiceLeave() { const ps = practiceState(); ps.phase = "hub"; EVFSM.transition("quiz", "RESET", {}); practicePaint(); }
+function practiceRetry() { practiceStart(practiceState().mode); }
+function practiceCheck() {
+  const ps = practiceState(); if (ps.checked || ps.picked === null) return;
+  const q = ps.qs[ps.i], ok = ps.picked === q.a;
+  ps.checked = true; ps.ok = ok;
+  EVADAPT.record(q.id, ok);
+  ps.results.push({ id: q.id, ch: q.ch, ok, t: q.t, th: q.th });
+  EVFSM.transition("quiz", "ANSWER", {});
+  practicePaint();
+}
+function practiceNext() {
+  const ps = practiceState();
+  ps.i++; ps.picked = null; ps.checked = false; ps.ok = false;
+  if (ps.i >= ps.qs.length) {
+    ps.phase = "done";
+    EVFSM.transition("quiz", "COMPLETE", { answered: ps.results.length });
+    const sc = ps.results.filter(r => r.ok).length;
+    if (ps.qs.length && sc / ps.qs.length >= 0.8 && typeof SCIVERSE !== "undefined" && SCIVERSE.celebrate) SCIVERSE.celebrate("quiz");
+  }
+  practicePaint();
+}
 function screenQuiz() {
-  const w = EV.world || getWorld("c10_carbon"), qs = QZ(w);
-  return screenHead(t("chapterQuiz"), `${BI(w.title, w.titleHi)} · ${qs.length} ${uiTxt("ui.questions")} · ${uiTxt("ui.quizSub")}`,
-    `<div class="score-badge" id="scoreBadge">—</div>`, "chapterQuiz") + `
-  <div class="quiz-list">${qs.map((q, i) => `
-    <div class="quiz-item" data-qi="${i}"><div class="qi-num">${String(i + 1).padStart(2, "0")}</div>
-      <div><h3>${esc(q.q)}</h3>
-      <div class="qi-opts">${q.options.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}"><span>${String.fromCharCode(65 + j)}. ${esc(o)}</span></label>`).join("")}</div>
-      <div class="qi-why" id="why${i}" hidden></div></div></div>`).join("")}
+  const ps = EV.practice;
+  if (ps && ps.phase === "run") return screenPracticeRun(ps);
+  if (ps && ps.phase === "done") return screenPracticeDone(ps);
+  return screenPracticeHub();
+}
+function screenPracticeHub() {
+  const st = EVADAPT.stats(), map = EVADAPT.mastery(), w = EV.world;
+  const LVL = { new: BX("New", "नया"), weak: BX("Weak", "कमज़ोर"), good: BX("Good", "अच्छा"), mastered: BX("Mastered", "पार") };
+  const modeCard = (mode, en, hi, subEn, subHi, count, on) => `
+    <button class="pr-mode" data-prmode="${mode}" ${on ? "" : "disabled"}>
+      <b>${BX(en, hi)}</b><span>${BX(subEn, subHi)}</span><em>${count}</em></button>`;
+  const unseen = Math.max(0, st.total - st.tested);
+  const weakCount = st.weak || unseen;
+  const rows = map.map(m => {
+    const pct = m.score === null ? 0 : Math.round(m.score * 100);
+    return `<button class="pr-row" data-propen="${m.ch}">
+      <span class="pr-cls">${m.cls}</span>
+      <span class="pr-name">${BX(m.en, m.hi)}</span>
+      <span class="pr-track"><i class="pr-fill lv-${m.level}" style="width:${m.seen ? Math.max(6, pct) : 0}%"></i></span>
+      <span class="pr-pct">${m.seen ? pct + "%" : "—"}</span>
+      <span class="pr-lvl lv-${m.level}">${LVL[m.level]}</span>
+      <small>${m.seen}/${m.total}</small></button>`;
+  }).join("");
+  return screenHead(BI("Practice", "अभ्यास"),
+    BI("Adaptive revision from your own answers — offline, private, no account.",
+       "अपने ही उत्तरों से अनुकूलित दोहराव — ऑफ़लाइन, निजी, बिना खाते के।"),
+    `<div class="score-badge" id="scoreBadge">${st.taken}</div>`, null, null) + `
+  <div class="pr-stats">
+    <div class="pr-stat"><b>${st.tested}/${st.total}</b><small>${BX("tested", "परखेगए")}</small></div>
+    <div class="pr-stat"><b>${st.due}</b><small>${BX("due now", "अभीदोहराएँ")}</small></div>
+    <div class="pr-stat"><b>${st.weak}</b><small>${BX("weak", "कमज़ोर")}</small></div>
+    <div class="pr-stat"><b>${st.mastered}</b><small>${BX("mastered", "पार")}</small></div>
   </div>
-  <div class="row"><button class="btn primary" id="btnQuizSubmit" data-i18n="quizFinish">${esc(t("quizFinish"))}</button><button class="btn ghost" id="btnQuizRetry" data-i18n="quizRetry">${esc(t("quizRetry"))}</button><span id="quizResult"></span></div>`;
+  <div class="pr-modes">
+    ${modeCard("diagnostic", "Diagnostic", "नैदानिक", "20 questions · spread across chapters", "20 प्रश्न · सभी अध्यायों में से", Math.min(20, st.total), true)}
+    ${modeCard("review", "Due review", "आज की सूची", "Spaced by your history", "आपके इतिहास के अनुसार", st.due, st.due > 0)}
+    ${modeCard("weak", "Weak spots", "कमज़ोर जगहें", st.weak ? "Lowest scores first" : "Unseen questions", st.weak ? "सबसे कम अंक पहले" : "अनदेखे प्रश्न", weakCount, weakCount > 0)}
+    ${w ? modeCard("chapter", "This chapter", "यह अध्याय", w.title, w.titleHi, w.spreads.length, true) : ""}
+  </div>
+  <div class="card pr-map">
+    <div class="card-head"><b>${BX("Chapter mastery map", "अध्याय दक्षता मानचित्र")}</b><span>${st.taken} ${BX("answers recorded", "उत्तर दर्ज")}</span></div>
+    <div class="pr-rows">${rows}</div>
+    <div class="row"><button class="btn ghost tiny" id="prForget">${BX("Clear practice history", "अभ्यास इतिहास हटाएँ")}</button></div>
+  </div>`;
+}
+function screenPracticeRun(ps) {
+  const q = ps.qs[ps.i], chTitle = EVADAPT.chapterTitle(q.ch);
+  const opts = q.opts.map((o, i) => {
+    let cls = "popt";
+    if (ps.checked) cls += i === q.a ? " correct" : (i === ps.picked ? " wrong" : " dim");
+    else if (ps.picked === i) cls += " picked";
+    const label = EV.lang === "both" && q.optsh ? BX(o, q.optsh[i]) : esc(EV.lang === "hi" && q.optsh ? q.optsh[i] : o);
+    return `<button class="${cls}" data-propt="${i}" ${ps.checked ? "disabled" : ""}><b>${String.fromCharCode(65 + i)}</b><span>${label}</span></button>`;
+  }).join("");
+  const qLabel = EV.lang === "both" && q.qh ? BX(q.q, q.qh) : esc(EV.lang === "hi" && q.qh ? q.qh : q.q);
+  const why = EV.lang === "both" && q.whyh ? BX(q.why, q.whyh) : esc(EV.lang === "hi" && q.whyh ? q.whyh : q.why);
+  const soFar = ps.results.filter(r => r.ok).length;
+  const dots = ps.qs.map((_, i) => {
+    if (i < ps.i) return `<i class="on ${ps.results[i] && ps.results[i].ok ? "ok" : "no"}"></i>`;
+    return `<i class="${i === ps.i ? "cur" : ""}"></i>`;
+  }).join("");
+  return screenHead(BI("Practice", "अभ्यास"),
+    `${ps.i + 1} / ${ps.qs.length} · ${BX(chTitle.en, chTitle.hi)} · ${BX("score", "अंक")} ${soFar}`,
+    `<button class="btn ghost tiny" id="prLeave">${BX("Leave", "बाहर")}</button>`, null, null) + `
+  <div class="predict pr-run">
+    <div class="predict-q">${qLabel}</div>
+    <div class="predict-opts">${opts}</div>
+    <div class="predict-foot">
+      ${ps.checked
+        ? `<button class="btn primary small" id="prNext">${ps.i + 1 >= ps.qs.length ? BX("See results", "परिणाम देखें") : BX("Next", "आगे")} →</button>`
+        : `<button class="btn primary small" id="prCheck" ${ps.picked === null ? "disabled" : ""}>${BX("Check", "जाँचें")}</button>`}
+      <small>${ps.checked ? "" : BX("Pick one answer", "एक उत्तर चुनें")}</small>
+    </div>
+    ${ps.checked ? `<div class="pr-why ${ps.ok ? "ok" : "no"}"><b>${ps.ok ? "✓ " + BX("Correct", "सही") : "✗ " + BX("Not quite", "गलत")}</b> ${why}</div>` : ""}
+  </div>
+  <div class="pr-dots">${dots}</div>`;
+}
+function screenPracticeDone(ps) {
+  const score = ps.results.filter(r => r.ok).length, n = ps.results.length || 1;
+  const byCh = {};
+  ps.results.forEach(r => { const c = byCh[r.ch] || (byCh[r.ch] = { ok: 0, n: 0 }); c.n++; if (r.ok) c.ok++; });
+  const chRows = Object.keys(byCh).map(ch => {
+    const t = EVADAPT.chapterTitle(ch), c = byCh[ch], pct = Math.round(c.ok / c.n * 100);
+    const lv = pct >= 85 ? "mastered" : pct >= 60 ? "good" : "weak";
+    return `<div class="pr-row static"><span class="pr-cls">${EVADAPT.chapterCls(ch)}</span>
+      <span class="pr-name">${BX(t.en, t.hi)}</span>
+      <span class="pr-track"><i class="pr-fill lv-${lv}" style="width:${Math.max(6, pct)}%"></i></span>
+      <span class="pr-pct">${pct}%</span><small>${c.ok}/${c.n}</small></div>`;
+  }).join("");
+  const wrong = ps.results.filter(r => !r.ok);
+  const wrongList = wrong.length ? `
+    <div class="card"><div class="card-head"><b>${BX("Revise these next", "इन्हें अगले दोहराएँ")}</b></div>
+    <div class="pr-rows">${wrong.map(r => `<button class="pr-row" data-propen="${r.ch}">
+      <span class="pr-name">${BX(r.t, r.th)}</span><span class="pr-pct">✗</span>
+      <small>${BX("open", "खोलें")}</small></button>`).join("")}</div></div>` : "";
+  return screenHead(BI("Session complete", "सत्र पूर्ण"),
+    `${BX("score", "अंक")} ${score} / ${n}`, "", null, null) + `
+  <div class="pr-done">
+    <div class="pr-score ${score / n >= 0.8 ? "good" : score / n >= 0.6 ? "mid" : "low"}">${score}<small>/${n}</small></div>
+    <div class="card pr-map"><div class="card-head"><b>${BX("This session", "यह सत्र")}</b></div><div class="pr-rows">${chRows}</div></div>
+    ${wrongList}
+    <div class="row"><button class="btn primary" id="prRetry">${BX("Retry", "फिर से खेलें")}</button>
+      <button class="btn ghost" id="prHub">${BX("Back to hub", "मुख्य पर लौटें")}</button></div>
+  </div>`;
 }
 function screenResearch() {
   const rows = REPOS.map((r, i) => `<tr class="tier-${r.tier.toLowerCase()}">
@@ -2311,28 +2445,28 @@ function validateSpecUI() {
   toast(rep.every(r => r.status === "pass") ? t("passed") + " · " + rep.length + " " + uiTxt("ui.checks") : t("review") + " · " + rep.filter(r => r.status === "review").length + " " + uiTxt("ui.notes"));
 }
 function bindQuiz() {
-  document.querySelectorAll(".qi-opts input").forEach(i => i.addEventListener("change", () =>
-    EVFSM.transition("quiz", "ANSWER", {})));
-  $("btnQuizSubmit").onclick = () => {
-    const w = EV.world || getWorld("c10_carbon"), qs = QZ(w); let score = 0;
-    qs.forEach((q, i) => {
-      const sel = document.querySelector(`input[name="q${i}"]:checked`), v = sel ? +sel.value : -1;
-      const why = $("why" + i);
-      if (why) { why.hidden = false; why.className = "qi-why " + (v === q.a ? "ok" : "no"); why.innerHTML = `<b>${v === q.a ? "✓" : "✗"}</b> ${esc(q.why)}`; }
-      if (v === q.a) score++;
+  const ps = EV.practice;
+  document.querySelectorAll("[data-prmode]").forEach(b => b.onclick = () => practiceStart(b.dataset.prmode));
+  document.querySelectorAll("[data-propen]").forEach(b => b.onclick = () => openChapter(b.dataset.propen));
+  const fg = $("prForget");
+  if (fg) fg.onclick = () => {
+    if (!confirm(BI("Clear all practice history?", "सारा अभ्यास इतिहास हटाएँ?"))) return;
+    EVADAPT.forget(); EV.practice = null; practicePaint();
+    toast(BI("Practice history cleared", "अभ्यास इतिहास हटाया गया"), "ok");
+  };
+  if (!ps) return;
+  if (ps.phase === "run") {
+    document.querySelectorAll("[data-propt]").forEach(b => b.onclick = () => {
+      if (ps.checked) return;
+      ps.picked = +b.dataset.propt; EVFSM.transition("quiz", "ANSWER", {}); practicePaint();
     });
-    EVFSM.transition("quiz", "COMPLETE", { answered: document.querySelectorAll(".qi-opts input:checked").length });
-    $("scoreBadge").textContent = score + " / " + qs.length;
-    $("quizResult").innerHTML = `<b>${esc(t("score"))}: ${score} / ${qs.length}</b>`;
-    if (qs.length && score / qs.length >= 0.8 && typeof SCIVERSE !== "undefined" && SCIVERSE.celebrate) SCIVERSE.celebrate("quiz");
-    if (score === qs.length) toastKey("toast.perfect", "Perfect score ★", "ok"); else toast(`${score} / ${qs.length}`);
-  };
-  $("btnQuizRetry").onclick = () => {
-    EVFSM.transition("quiz", "RESET", {});
-    document.querySelectorAll(".qi-opts input").forEach(i => i.checked = false);
-    document.querySelectorAll(".qi-why").forEach(d => { d.hidden = true; d.textContent = ""; });
-    $("scoreBadge").textContent = "—"; $("quizResult").textContent = "";
-  };
+    const c = $("prCheck"); if (c) c.onclick = practiceCheck;
+    const nx = $("prNext"); if (nx) nx.onclick = practiceNext;
+    const lv = $("prLeave"); if (lv) lv.onclick = practiceLeave;
+  } else if (ps.phase === "done") {
+    const rt = $("prRetry"); if (rt) rt.onclick = practiceRetry;
+    const hb = $("prHub"); if (hb) hb.onclick = practiceLeave;
+  }
 }
 
 /* ----------------------------------------------------------------- WORLD glue */
