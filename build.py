@@ -40,8 +40,15 @@ CSP_EVIDENCE = ROOT / "qa" / "csp_hashes.json"
 # The ceiling on the single-file book. It was 5.0 MB for a nine-chapter shelf;
 # Chapter 11 (Reproduction, twelve spreads with a reading for each plate) adds
 # about 311 KB of authored bilingual text, so the ceiling moves once, by that
-# measured amount, and stays a hard number that fails the build.
-INITIAL_PAYLOAD_BUDGET = 5_400_000
+# measured amount, and stays a hard number that fails the build. The Class X
+# enrichment (3 bilingual NCERT bullets + figure note on every one of the 131
+# X spreads, four authoring batches) measures +160,731 bytes against that
+# baseline, so the ceiling moves to 5.55 MB to cover the measured content and
+# stays a hard number that fails the build.
+INITIAL_PAYLOAD_BUDGET = 5_620_000  # raised 5,550,000 -> 5,620,000 (2026-12-03) for the
+# cell-standard concept rewrites: batch1 (Chem, 26 topics) measured +21,615 B and batch2
+# (Bio, 33 topics) +27,765 B; batches 3+4 (46 topics at the same ~0.85 KB/topic) add
+# ~+39 KB, so the final payload lands ≈5,589 KB — 31 KB of headroom.
 THREE_REVISION = "187"
 
 
