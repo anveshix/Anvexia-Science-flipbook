@@ -462,6 +462,16 @@ def main():
     lines.append("  CATALOGUE.push.apply(CATALOGUE, " + emit(newrows) + ");")
     lines.append("  STUDENT_CHAPTERS.length = 0;")
     lines.append("  STUDENT_CHAPTERS.push.apply(STUDENT_CHAPTERS, " + emit(STUDENT_ORDER) + ");")
+    # display order: CATALOGUE follows the student NCERT sequence (picker, list,
+    # librarian rows). Retired + reference rows keep their relative order after
+    # the student block. Emitted after the push so the index is complete.
+    lines.append("  const EV_ORDER_IDX = {};")
+    lines.append("  STUDENT_CHAPTERS.forEach((id, i) => { EV_ORDER_IDX[id] = i; });")
+    lines.append("  CATALOGUE.sort((a, b) => {")
+    lines.append("    const ai = Object.prototype.hasOwnProperty.call(EV_ORDER_IDX, a.id) ? EV_ORDER_IDX[a.id] : STUDENT_CHAPTERS.length;")
+    lines.append("    const bi = Object.prototype.hasOwnProperty.call(EV_ORDER_IDX, b.id) ? EV_ORDER_IDX[b.id] : STUDENT_CHAPTERS.length;")
+    lines.append("    return ai - bi;")
+    lines.append("  });")
     lines.append("  window.EV_SYLLABUS = " + emit(dict(
         session="2026-27", credit=CREDIT, assessed=STUDENT_ORDER,
         reference=sorted(REFERENCE_IDS),
