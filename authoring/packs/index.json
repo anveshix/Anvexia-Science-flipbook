@@ -9,7 +9,7 @@
   "reference": 3,
   "quizPerPack": 20,
   "quizTotal": 580,
-  "totalPackBytes": 1168845,
+  "totalPackBytes": 1166778,
   "initialPayloadBudget": 5000000,
   "lazy": "inert <script type=application/json> parsed on demand, 0 fetch/XHR",
   "formats": [
@@ -146,7 +146,7 @@
       "sections": 10,
       "blocks": 6,
       "quiz": 20,
-      "bytes": 28138,
+      "bytes": 26071,
       "file": "authoring/packs/c10_light.json"
     },
     {
