@@ -42,11 +42,16 @@ const ctx = {
 ctx.window = ctx;
 ctx.globalThis = ctx;
 vm.createContext(ctx);
+// No CHAPTER_PACKS stub: src/light_chapter.js declares it (carbon + light
+// entries) and chapters_generated.js assigns the rest into it, so load order
+// mirrors build.py — spec, carbon, light, generated.
 vm.runInContext(
-  "var CHAPTER_PACKS = {}; var QZP = function(){ return []; };" +
+  "var QZP = function(){ return []; };" +
   "var WY = function(x){ return x; }; var FX = {};" +
   "var BI = function(a){ return a; };", ctx);
-for (const f of ["src/spec.js", "src/chapters_generated.js", chapterFile]) {
+const loadList = ["src/spec.js", "src/carbon_chapter.js", "src/light_chapter.js", "src/chapters_generated.js"];
+if (!loadList.includes(chapterFile)) loadList.push(chapterFile);
+for (const f of loadList) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), ctx, { filename: f });
 }
 const grab = (expr) => JSON.parse(vm.runInContext("JSON.stringify(" + expr + ")", ctx));
