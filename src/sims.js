@@ -93,7 +93,12 @@ const EVSIMS = (() => {
     reflection_light_travels_in_rays_laws: { label: () => BI("Laws of Reflection", "परावर्तन नियम"), mount: b => opticLab("reflect", b) },
     slab_refraction_refractive_inde: { label: () => BI("Snell's Law", "स्नेल नियम"), mount: b => opticLab("snell", b) },
     lensformula_lens_formula_magnification: { label: () => BI("Lens Formula", "लेंस सूत्र"), mount: b => opticLab("lensf", b) },
-    lenspower_power_of_a_lens_dioptre_co: { label: () => BI("Lens Power", "लेंस क्षमता"), mount: b => opticLab("lensp", b) }
+    lenspower_power_of_a_lens_dioptre_co: { label: () => BI("Lens Power", "लेंस क्षमता"), mount: b => opticLab("lensp", b) },
+    /* Class X — batch21: eye (myopia, prism) + magnetism (wire, loop/solenoid) */
+    c10_eye_10_3: { label: () => BI("Myopia Correction", "दूरदृष्टि सुधार"), mount: b => eyeLab("myopia", b) },
+    c10_eye_10_5: { label: () => BI("Prism & Dispersion", "प्रिज़्म व वर्ण-विक्षेपण"), mount: b => eyeLab("prism", b) },
+    c10_magnetism_12_2: { label: () => BI("Field Around a Wire", "तार का क्षेत्र"), mount: b => magLab("straight", b) },
+    c10_magnetism_12_4: { label: () => BI("Loop & Solenoid Field", "लूप व सोलेनॉइड क्षेत्र"), mount: b => magLab("loop", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1410,6 +1415,351 @@ const EVSIMS = (() => {
       alSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Eye labs — batch 21: myopia correction + prism dispersion.
+     ============================================================ */
+  function eyeLab(mode, body) {
+    const hint = mode === "myopia"
+      ? BI("Set the far point — the concave lens power follows.",
+           "दूर बिंदु सेट करें — अवतल लेंस क्षमता अनुसरण करती।")
+      : BI("Wider prism angle — bigger deviation, wider spectrum.",
+           "चौड़ा प्रिज़्म कोण — अधिक विचलन, चौड़ा वर्णक्रम।");
+    let controls = "";
+    if (mode === "myopia") controls =
+      '<label class="sim-ctl"><span>' + BI("Far point (m)", "दूर बिंदु (m)") + '</span>' +
+      '<input type="range" min="1" max="5" step="1" value="2"><output>2</output></label>';
+    if (mode === "prism") controls =
+      '<label class="sim-ctl"><span>' + BI("Prism angle A", "प्रिज़्म कोण A") + '</span>' +
+      '<input type="range" min="10" max="60" step="5" value="30"><output>30°</output></label>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Eye lab · नेत्र प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r2 => r2.nextElementSibling);
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      if (mode === "myopia") {
+        const fp = +ranges[0].value;
+        outs[0].textContent = fp;
+        const P = (-1 / fp);
+        reads[0].textContent = P.toFixed(2).replace("-", "-") + " D";
+        reads[1].textContent = BI("Concave lens", "अवतल लेंस");
+        labA.textContent = BI("Correcting power", "सुधार क्षमता");
+        labB.textContent = BI("Lens type", "लेंस प्रकार");
+        eq.textContent = "P = −1/f = −1/" + fp + " m";
+        chip.textContent = BI("image pulled back onto the retina", "चित्र रेटिना पर वापस खिंचता");
+      } else {
+        const A = +ranges[0].value;
+        outs[0].textContent = A + "°";
+        const dev = 0.5 * A; /* n=1.5 thin prism: δ=(n−1)A */
+        reads[0].textContent = "δ = " + dev.toFixed(1) + "°";
+        reads[1].textContent = "n = 1.50";
+        labA.textContent = BI("Minimum deviation", "न्यूनतम विचलन");
+        labB.textContent = BI("Refractive index", "अपवर्तनांक");
+        eq.textContent = "δ = (n −1)A =0.5 × " + A + "°";
+        chip.textContent = BI("white light splits — violet bends most",
+                              "श्वेत प्रकाश बँटता — बैंगनी सबसे अधिक");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "myopia") {
+        const fp = +ranges[0].value;
+        /* eye outline */
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
+        c.beginPath(); c.ellipse(430, 200, 130, 100, 0, 0, Math.PI * 2); c.stroke();
+        /* retina arc (back) */
+        c.strokeStyle = "#ef5350"; c.lineWidth = 6;
+        c.beginPath(); c.arc(430, 200, 95, -1.1, 1.1); c.stroke();
+        /* lens */
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
+        c.beginPath(); c.ellipse(330, 200, 14, 55, 0, 0, Math.PI * 2); c.stroke();
+        /* concave correction lens in front */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+        c.beginPath(); c.ellipse(240, 200, 10, 55, 0, -Math.PI / 2, Math.PI / 2); c.stroke();
+        c.beginPath(); c.ellipse(240, 200, 10, 55, 0, Math.PI / 2, (3 * Math.PI) / 2); c.stroke();
+        /* rays: enter parallel → diverge slightly → focus on retina */
+        c.strokeStyle = "rgba(255,209,102,.85)"; c.lineWidth = 2.5;
+        for (let k = -1; k <= 1; k++) {
+          c.beginPath();
+          c.moveTo(60, 200 + k * 46);
+          c.lineTo(240, 200 + k * 46);          /* hit concave */
+          c.lineTo(330, 200 + k * 62);          /* diverged */
+          c.lineTo(520, 200 + k * 4);           /* converge to retina */
+          c.stroke();
+        }
+        /* focal point marker */
+        const fx2 = 430 + (fp - 3) * 18;
+        c.fillStyle = "#4fd1a5";
+        c.beginPath(); c.arc(Math.min(545, Math.max(430, fx2)), 200, 7, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("far point", "दूर बिंदु"), 430, 70);
+        c.fillStyle = "#ffd166";
+        c.fillText(BI("concave", "अवतल"), 240, 320);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("far point = " + fp + " m · P = " + (-1 / fp).toFixed(2) + " D", 320, 385);
+      } else {
+        const A = +ranges[0].value;
+        /* prism triangle grows with angle */
+        const h = 60 + A * 1.6;
+        const cx2 = 300, base = 300;
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+        c.fillStyle = "rgba(127,208,239,.18)";
+        c.beginPath();
+        c.moveTo(cx2, base - h);
+        c.lineTo(cx2 - 90, base);
+        c.lineTo(cx2 + 90, base);
+        c.closePath();
+        c.fill(); c.stroke();
+        /* white ray in */
+        c.strokeStyle = "#eaf6ff"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(40, base - h * 0.6); c.lineTo(cx2 - 40, base - h * 0.45); c.stroke();
+        /* dispersed fan out — spread scales with A */
+        const spread = A / 60;
+        const cols = ["#ef5350", "#ff8a5c", "#ffd166", "#4fd1a5", "#42a5f5", "#7e57c2"];
+        cols.forEach((col, i2) => {
+          const ang = (-0.1 + (i2 / (cols.length - 1)) * 0.9) * (0.4 + spread);
+          c.strokeStyle = col; c.lineWidth = 3;
+          c.beginPath();
+          c.moveTo(cx2 + 40, base - h * 0.35);
+          c.lineTo(cx2 + 40 + Math.cos(ang) * 240, base - h * 0.35 + Math.sin(ang) * 240);
+          c.stroke();
+        });
+        /* labels */
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("A = " + A + "°", cx2, base - h - 20);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("δ = " + (0.5 * A).toFixed(1) + "° · violet bends most", 420, 385);
+      }
+    }
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Magnetism labs — batch 21: straight wire + loop/solenoid.
+     ============================================================ */
+  function magLab(mode, body) {
+    const hint = mode === "straight"
+      ? BI("More current — tighter, stronger concentric circles.",
+           "अधिक धारा — घने व बलवत्तर वृत्त।")
+      : BI("Loop or solenoid — the field inside adds up.",
+           "लूप या सोलेनॉइड — भीतर का क्षेत्र जुड़ता है।");
+    let controls = "";
+    if (mode === "straight") controls =
+      '<label class="sim-ctl"><span>' + BI("Current (A)", "धारा (A)") + '</span>' +
+      '<input type="range" min="1" max="10" step="1" value="5"><output>5</output></label>';
+    if (mode === "loop") controls =
+      '<label class="sim-ctl"><span>' + BI("Current (A)", "धारा (A)") + '</span>' +
+      '<input type="range" min="1" max="10" step="1" value="5"><output>5</output></label>' +
+      '<div class="sim-seg" role="group" aria-label="Shape · आकार">' +
+      '<button type="button" data-mk="loop" aria-pressed="true">' + BI("Circular loop", "वृत्तीय लूप") + '</button>' +
+      '<button type="button" data-mk="solenoid" aria-pressed="false">' + BI("Solenoid", "सोलेनॉइड") + '</button></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Magnetism lab · चुम्बकत्व प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const mkSegs = [...body.querySelectorAll("[data-mk]")];
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r2 => r2.nextElementSibling);
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let mkKind = "loop";
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      const I = +ranges[0].value;
+      outs[0].textContent = I;
+      if (mode === "straight") {
+        const B = 4 * I; /* µT at r=5 cm: μ₀I/2πr */
+        reads[0].textContent = B.toFixed(0) + " µT";
+        reads[1].textContent = "I = " + I + " A";
+        labA.textContent = BI("B at5 cm", "B (5 cm पर)");
+        labB.textContent = BI("Current", "धारा");
+        eq.textContent = "B = μ₀I/2πr · r =5 cm";
+        chip.textContent = BI("right-hand thumb — circles around the wire",
+                              "दाएँ हाथ का अंगूठा — तार के चारों ओर वृत्त");
+      } else if (mkKind === "loop") {
+        const B = (4 * Math.PI * I) / (2 * 0.05) * 1e6 * 1e-7 * 10; /* simplified → µT */
+        const Bt = 4 * Math.PI * 1e-7 * I / (2 * 0.05) * 1e6;       /* µT:62.8 at I=5 */
+        reads[0].textContent = Bt.toFixed(1) + " µT";
+        reads[1].textContent = BI("Circular loop", "वृत्तीय लूप");
+        labA.textContent = BI("B at centre", "केंद्र पर B");
+        labB.textContent = BI("Shape", "आकार");
+        eq.textContent = "B = μ₀I/2R · R =5 cm";
+        chip.textContent = BI("field through the loop — one strong face", "लूप से होकर क्षेत्र — एक बलवत्त चेहरा");
+      } else {
+        const Bt = 4 * Math.PI * 1e-7 * 1000 * I * 1e3; /* mT: n=1000/m →6.28 at I=5 */
+        reads[0].textContent = Bt.toFixed(2) + " mT";
+        reads[1].textContent = BI("Solenoid", "सोलेनॉइड");
+        labA.textContent = BI("B inside", "भीतर B");
+        labB.textContent = BI("Shape", "आकार");
+        eq.textContent = "B = μ₀nI · n =1000 turns/m";
+        chip.textContent = BI("uniform field inside — like a bar magnet", "भीतर एकसमान क्षेत्र — चुम्बक जैसा");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      const I = +ranges[0].value;
+      if (mode === "straight") {
+        const cx2 = 320, cy2 = 200;
+        /* concentric circles — count & brightness scale with I */
+        const rings = 3 + Math.round(I / 2);
+        for (let k = 1; k <= rings; k++) {
+          const r2 = k * 34;
+          c.strokeStyle = "rgba(127,208,239," + (0.75 - k * 0.07) + ")";
+          c.lineWidth = 2.5;
+          c.beginPath(); c.arc(cx2, cy2, r2, 0, Math.PI * 2); c.stroke();
+          /* direction arrow on ring */
+          const a2 = pulse * (1 + I / 10) + k;
+          c.fillStyle = "#4fd1a5";
+          const ax2 = cx2 + Math.cos(a2) * r2, ay2 = cy2 + Math.sin(a2) * r2;
+          c.beginPath(); c.arc(ax2, ay2, 5, 0, Math.PI * 2); c.fill();
+        }
+        /* wire (out of page = dot) */
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.arc(cx2, cy2, 16, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#0a1826"; c.lineWidth = 3;
+        c.beginPath(); c.arc(cx2, cy2, 8, 0, Math.PI * 2); c.stroke();
+        c.fillStyle = "#0a1826"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("⊙", cx2, cy2 + 5);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("current out of page", "धारा पृष्ठ से बाहर"), cx2, 60);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("I = " + I + " A · B = " + (4 * I) + " µT at5 cm", 320, 385);
+      } else if (mkKind === "loop") {
+        const cx2 = 320, cy2 = 200;
+        /* loop seen edge-on? draw face-on circle */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 7;
+        c.beginPath(); c.arc(cx2, cy2, 110, 0, Math.PI * 2); c.stroke();
+        /* current dots around loop */
+        for (let k = 0; k < 8; k++) {
+          const a2 = (k / 8) * Math.PI * 2 + pulse * (0.5 + I / 10);
+          c.fillStyle = "#ef5350";
+          c.beginPath(); c.arc(cx2 + Math.cos(a2) * 110, cy2 + Math.sin(a2) * 110, 7, 0, Math.PI * 2); c.fill();
+        }
+        /* field lines through centre (dots = out) */
+        c.strokeStyle = "rgba(79,209,165,.7)"; c.lineWidth = 2.5;
+        for (let k = -2; k <= 2; k++) {
+          c.beginPath();
+          c.moveTo(cx2 + k * 40, cy2 - 70);
+          c.lineTo(cx2 + k * 40, cy2 + 70);
+          c.stroke();
+        }
+        c.fillStyle = "#4fd1a5";
+        for (let k = -2; k <= 2; k++) {
+          c.beginPath(); c.arc(cx2 + k * 40, cy2 + Math.sin(pulse * 3 + k) * 12, 6, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("field lines pierce the loop", "क्षेत्र रेखाएँ लूप को भेदती"), cx2, 60);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("I = " + I + " A · B centre = " + (4 * Math.PI * I / (2 * 0.05) * 1e6 * 1e-7 * 10).toFixed(1) + " µT", 320, 385);
+      } else {
+        /* solenoid: coil + uniform inside field */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+        const turns = 9;
+        for (let k = 0; k < turns; k++) {
+          const x2 = 140 + k * 44;
+          c.beginPath();
+          c.ellipse(x2, 200, 20, 80, 0, -Math.PI / 2, Math.PI / 2);
+          c.stroke();
+        }
+        /* core axis + field lines */
+        c.strokeStyle = "rgba(79,209,165,.85)"; c.lineWidth = 3;
+        for (let k = -1; k <= 1; k++) {
+          c.beginPath();
+          c.moveTo(130, 200 + k * 40);
+          c.lineTo(530, 200 + k * 40);
+          c.stroke();
+          /* arrowheads moving right */
+          const t2 = (pulse * (0.4 + I / 12) + (k + 1) * 0.3) % 1;
+          const hx2 = 130 + t2 * 400;
+          c.fillStyle = "#4fd1a5";
+          c.beginPath();
+          c.moveTo(hx2 + 10, 200 + k * 40);
+          c.lineTo(hx2 - 6, 200 + k * 40 - 7);
+          c.lineTo(hx2 - 6, 200 + k * 40 + 7);
+          c.closePath(); c.fill();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("uniform B inside the coil", "कॉइल के भीतर एकसमान B"), 320, 60);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("I = " + I + " A · n =1000/m · B = " + (4 * Math.PI * 1e-7 * 1000 * I * 1e3).toFixed(2) + " mT", 320, 385);
+      }
+    }
+    mkSegs.forEach(s2 => s2.addEventListener("click", () => {
+      mkKind = s2.dataset.mk;
+      mkSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    ranges.forEach(r2 => r2.addEventListener("input", update));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);

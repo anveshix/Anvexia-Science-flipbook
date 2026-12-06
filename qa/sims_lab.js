@@ -1050,4 +1050,45 @@ assert.strictEqual(lpReads[0].textContent, "10.00 D", "contact power");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch20 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch21: myopia, prism, wire field, loop/solenoid ------------ */
+const B21 = ["c10_eye_10_3", "c10_eye_10_5", "c10_magnetism_12_2", "c10_magnetism_12_4"];
+B21.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch21 lab missing: " + id));
+/* myopia: far point2 → −0.50 D concave */
+EVSIMS.open("c10_eye_10_3");
+ov = document.querySelector(".simmodal");
+let myReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(myReads[0].textContent, "-0.50 D", "far point2 power");
+assert.strictEqual(myReads[1].textContent, "Concave lens", "concave type");
+let myR = ov.querySelector('input[type="range"]');
+myR.value = "5"; myR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(myReads[0].textContent, "-0.20 D", "far point5 power");
+ov.querySelector(".simmodal-close").click();
+/* prism: A=30 → δ15.0°; A=60 →30.0° */
+EVSIMS.open("c10_eye_10_5");
+ov = document.querySelector(".simmodal");
+let prReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(prReads[0].textContent, "δ = 15.0°", "deviation at30");
+let prR = ov.querySelector('input[type="range"]');
+prR.value = "60"; prR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(prReads[0].textContent, "δ = 30.0°", "deviation at60");
+ov.querySelector(".simmodal-close").click();
+/* straight wire: I=5 →20 µT; I=10 →40 µT */
+EVSIMS.open("c10_magnetism_12_2");
+ov = document.querySelector(".simmodal");
+let stReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(stReads[0].textContent, "20 µT", "B at I=5");
+let stR = ov.querySelector('input[type="range"]');
+stR.value = "10"; stR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(stReads[0].textContent, "40 µT", "B at I=10");
+ov.querySelector(".simmodal-close").click();
+/* loop/solenoid: loop I=5 →62.8 µT; solenoid →6.28 mT */
+EVSIMS.open("c10_magnetism_12_4");
+ov = document.querySelector(".simmodal");
+let soReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(soReads[0].textContent, "62.8 µT", "loop centre B");
+ov.querySelector('[data-mk="solenoid"]').click();
+assert.strictEqual(soReads[0].textContent, "6.28 mT", "solenoid B");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch21 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
