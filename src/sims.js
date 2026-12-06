@@ -112,7 +112,9 @@ const EVSIMS = (() => {
     showcase_colloids_and_the_tyndall_e: { label: () => BI("Colloids & Tyndall", "कोलॉइड व टिंडल"), mount: b => mixLab("tyndall", b) },
     showcase_mixtures_and_solutions: { label: () => BI("Mixtures & Solutions", "मिश्रण व विलयन"), mount: b => mixLab("masspct", b) },
     molecule_atoms_molecules_and_formul: { label: () => BI("Atoms, Molecules & Formulae", "परमाणु, अणु व सूत्र"), mount: b => atomLab("valency", b) },
-    showcase_ionic_compounds_and_bondin: { label: () => BI("Ionic Bonding", "आयनिक बंधन"), mount: b => atomLab("ionic", b) }
+    showcase_ionic_compounds_and_bondin: { label: () => BI("Ionic Bonding", "आयनिक बंधन"), mount: b => atomLab("ionic", b) },
+    /* Batch25 — c9_exploration: last zero-lab chapter (variables/evidence) */
+    c9_exploration_1_4: { label: () => BI("Variables & Evidence", "चर व प्रमाण"), mount: b => explLab("variables", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1483,6 +1485,125 @@ const EVSIMS = (() => {
       alSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Exploration lab — batch 25: variables & evidence (last
+     zero-lab chapter — methodology made tangible).
+     ============================================================ */
+  function explLab(mode, body) {
+    const hint = BI("Move the one thing you change — the rest stays fixed.",
+                   "जो एक चीज़ बदलते हैं उसे चलाएँ — बाकी सब स्थिर।");
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Variables lab · चर प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' +
+      '<label class="sim-ctl"><span>' + BI("Light given (h)", "दिया गया प्रकाश (घंटे)") + '</span>' +
+      '<input type="range" min="0" max="12" step="1" value="4"><output>4</output></label>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r2 => r2.nextElementSibling);
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      const x = +ranges[0].value;
+      outs[0].textContent = x;
+      const h = Math.min(30, x * 5);
+      reads[0].textContent = BI("Light: " + x + " h", "प्रकाश: " + x + " घंटे");
+      reads[1].textContent = BI("Height: " + h + " cm", "ऊँचाई: " + h + " cm");
+      labA.textContent = BI("Independent (we set)", "स्वतंत्र (हम तय)");
+      labB.textContent = BI("Dependent (we measure)", "आश्रित (हम मापते)");
+      eq.textContent = "IV = light hours → DV = plant height (cm)";
+      chip.textContent = BI("controls fixed: same pot, water, species, soil",
+                            "नियंत्रण स्थिर: वही गमला, पानी, प्रजाति, मिट्टी");
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      const x = +ranges[0].value;
+      const hCm = Math.min(30, x * 5);
+      /* sun scales with light */
+      c.fillStyle = "#ffd166";
+      c.beginPath(); c.arc(110, 90, 20 + x * 2, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "rgba(255,209,102," + (0.15 + x / 12 * 0.8) + ")";
+      c.lineWidth = 3;
+      for (let i2 = 0; i2 < 8; i2++) {
+        const a2 = (i2 / 8) * Math.PI * 2 + pulse * 0.3;
+        c.beginPath();
+        c.moveTo(110 + Math.cos(a2) * (30 + x * 2), 90 + Math.sin(a2) * (30 + x * 2));
+        c.lineTo(110 + Math.cos(a2) * (44 + x * 2), 90 + Math.sin(a2) * (44 + x * 2));
+        c.stroke();
+      }
+      /* pot + plant scaled by height */
+      c.fillStyle = "#8d6e63";
+      c.beginPath();
+      c.moveTo(180, 340); c.lineTo(300, 340); c.lineTo(288, 390); c.lineTo(192, 390);
+      c.closePath(); c.fill();
+      const plantH = 40 + (hCm / 30) * 180;
+      c.strokeStyle = "#43a047"; c.lineWidth = 8; c.lineCap = "round";
+      c.beginPath(); c.moveTo(240, 340); c.lineTo(240, 340 - plantH); c.stroke();
+      /* leaves */
+      c.fillStyle = "#66bb6a";
+      c.beginPath(); c.ellipse(260, 340 - plantH + 30, 34, 14, -0.5, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(220, 340 - plantH + 55, 34, 14, 0.5, 0, Math.PI * 2); c.fill();
+      /* height ruler */
+      c.strokeStyle = "#41607c"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(330, 340); c.lineTo(330, 340 - plantH); c.stroke();
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
+      c.fillText(hCm + " cm", 340, 340 - plantH / 2);
+      /* mini graph: DV vs IV */
+      const gx0 = 430, gy0 = 340, gw = 170, gh = 220;
+      c.strokeStyle = "#41607c"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(gx0, gy0); c.lineTo(gx0, gy0 - gh);
+      c.moveTo(gx0, gy0); c.lineTo(gx0 + gw, gy0); c.stroke();
+      c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+      c.beginPath();
+      for (let t2 = 0; t2 <= 12; t2++) {
+        const hv = Math.min(30, t2 * 5);
+        const px2 = gx0 + (t2 / 12) * gw, py2 = gy0 - (hv / 30) * gh;
+        if (t2 === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+      }
+      c.stroke();
+      const cx2 = gx0 + (x / 12) * gw, cy2 = gy0 - (hCm / 30) * gh;
+      c.fillStyle = "#ffd166";
+      c.beginPath(); c.arc(cx2, cy2, 8, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#9fc3dd"; c.font = "600 11px Arial,sans-serif"; c.textAlign = "center";
+      c.fillText(BI("DV vs IV", "DV बनाम IV"), gx0 + gw / 2, gy0 + 24);
+      c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+      c.fillText("light " + x + " h → height " + hCm + " cm", 320, 60);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);

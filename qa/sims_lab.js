@@ -1191,4 +1191,19 @@ for (const rid of ["showcase_colloids_and_the_tyndall_e", "showcase_mixtures_and
 }
 assert(!document.querySelector(".simmodal"), "batch24 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch25: exploration variables (last zero-lab chapter) ------------ */
+assert.strictEqual(EVSIMS.has("c9_exploration_1_4"), true, "batch25 lab missing");
+EVSIMS.open("c9_exploration_1_4");
+ov = document.querySelector(".simmodal");
+let ex2Reads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ex2Reads[0].textContent, "Light: 4 h", "IV at default");
+assert.strictEqual(ex2Reads[1].textContent, "Height: 20 cm", "DV at default");
+let ex2R = ov.querySelector('input[type="range"]');
+ex2R.value = "6"; ex2R.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ex2Reads[1].textContent, "Height: 30 cm", "DV plateaus at30");
+ex2R.value = "0"; ex2R.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ex2Reads[1].textContent, "Height: 0 cm", "DV zero without light");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch25 lab closes cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

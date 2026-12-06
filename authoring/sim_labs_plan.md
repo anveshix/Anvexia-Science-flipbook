@@ -10,7 +10,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 
 | Chapter | Spread decisions |
 |---|---|
-| c9_exploration (6) | — all (methodology/reading chapter) |
+| c9_exploration (6) | ✅ variables & evidence (batch25 `c9_exploration_1_4`) · rest — (methodology reading) |
 | c9_cell (11) | ✅2_2 plant-vs-animal (D, explorer) · ✅2_4 membrane/osmosis (P) · ✅2_7 chloroplast → photosynthesis (P, alias) · ✅2_9 mitosis-vs-meiosis (D) · rest — (slug-world ids dead: chapters_generated overwrites WORLDS.c9_cell with numbered ids) |
 | c9_tissues (11) | ✅3_5 xylem/phloem transport flow (P) · rest — (structure reading) |
 | c9_motion (9) | ✅4_2 walker (G) · ✅4_6 d–t graph (G) · ✅4_7 v–t graph (G) · ✅4_9 circular v/r (G) · ⬜4_3/4_4/4_5 covered by graph labs · ⬜4_1/4_8 — |
@@ -26,7 +26,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_matter (4) | ✅ **all4 shipped this batch**: particles (states), diffusion, evaporation+cooling, states compared |
 | c9_pure (3) | ✅ showcase_separating_the_components_ (D steps) · rest — |
 | c9_atoms (3) | ✅ showcase_the_law_of_conservation_of (C) · rest — |
-| c9_disease (3) | — all (health/reading) |
+| c9_disease (3) | ✅ infectious agents (batch24 `cell_health_disease_infectious_`) · rest — (spread/prevention reading) |
 
 ## Class X
 
@@ -46,8 +46,8 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c10_magnetism (9) | ✅12_2 straight-conductor field lines (P) (batch21 `c10_magnetism_12_2`)· ✅12_4 loop/solenoid field (P) (batch21 `c10_magnetism_12_4`)· rest — |
 | c10_env (7) | ✅13_3 (batch22 `c10_env_13_3`) ten-percent law energy pyramid (G) · rest — |
 | c10_periodic (5) | ✅P_5 modern-table trends (G, batch23 `c10_periodic_P_5`) · rest — |
-| c10_sources (4) | — all (outside 2026-27 syllabus) |
-| c10_sustainable (4) | — all (outside 2026-27 syllabus) |
+| c10_sources (4) | ✅ conventional vs non-conventional (batch24 `c10_sources_S_1`) · S_2/3/4 — (covered by classifier) |
+| c10_sustainable (4) | ✅ coal/petroleum &3Rs (batch24 `c10_sustainable_M_4`) · rest — |
 
 ## Progress
 - Shipped: c9_matter ×4 (batch1), c10_electricity Ohm's, c10_light mirror ray = **6 labs**
