@@ -24,7 +24,10 @@ const EVSIMS = (() => {
     c9_motion_4_2: { label: () => BI("Distance & Displacement", "दूरी व विस्थापन"), mount: b => motionLab("walker", b) },
     c9_motion_4_6: { label: () => BI("Distance–Time Graph", "दूरी–समय आलेख"), mount: b => motionLab("dt", b) },
     c9_motion_4_7: { label: () => BI("Velocity–Time Graph", "वेग–समय आलेख"), mount: b => motionLab("vt", b) },
-    c9_motion_4_9: { label: () => BI("Uniform Circular Motion", "एकसमान वृत्तीय गति"), mount: b => motionLab("circ", b) }
+    c9_motion_4_9: { label: () => BI("Uniform Circular Motion", "एकसमान वृत्तीय गति"), mount: b => motionLab("circ", b) },
+    c9_mixtures_5_4: { label: () => BI("Tyndall Effect", "टिंडल प्रभाव"), mount: b => mixLab("tyndall", b) },
+    c9_mixtures_5_5: { label: () => BI("Mass Percentage", "द्रव्यमान प्रतिशत"), mount: b => mixLab("masspct", b) },
+    c9_mixtures_5_7: { label: () => BI("Filtration", "निस्यंदन"), mount: b => mixLab("filter", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -760,6 +763,225 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Mixture labs — batch 5 (c9_mixtures): Tyndall beam, mass%,
+     filtration flow.
+     ============================================================ */
+  function mixLab(mode, body) {
+    const hint = {
+      tyndall: BI("Switch solution ↔ colloid — only the colloid shows the beam.",
+                  "विलयन ↔ कोलॉइड बदलें — केवल कोलॉइड में किरण दिखती है।"),
+      masspct: BI("Mass of solute over total mass, times a hundred.",
+                  "द्रव्य का द्रव्यमान कुल द्रव्यमान पर, गुणा सौ।"),
+      filter: BI("Sand stays on the paper — clear water runs through.",
+                 "रेत कागज़ पर रहती है — साफ़ जल नीचे चलता है।")
+    }[mode];
+    let controls = "";
+    if (mode === "tyndall") controls =
+      '<div class="sim-seg" role="group" aria-label="Mixture type · मिश्रण प्रकार">' +
+      '<button type="button" data-mix="s" aria-pressed="true">' + BI("True solution", "वास्तविक विलयन") + '</button>' +
+      '<button type="button" data-mix="c" aria-pressed="false">' + BI("Colloid", "कोलॉइड") + '</button></div>' +
+      '<label class="sim-ctl"><span>' + BI("Particles suspended", "निलंबित कण") + '</span>' +
+      '<input type="range" min="10" max="100" step="1" value="55"><output>55</output></label>';
+    if (mode === "masspct") controls =
+      '<label class="sim-ctl"><span>' + BI("Solute mass", "द्रव्य द्रव्यमान") + '</span>' +
+      '<input type="range" min="0" max="100" step="1" value="25"><output>25 g</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Solvent mass", "विलायक द्रव्यमान") + '</span>' +
+      '<input type="range" min="0" max="200" step="1" value="75"><output>75 g</output></label>';
+    if (mode === "filter") controls =
+      '<label class="sim-ctl"><span>' + BI("Mixture poured", "डाला मिश्रण") + '</span>' +
+      '<input type="range" min="0" max="100" step="1" value="50"><output>50 ml</output></label>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Mixture demo · मिश्रण प्रदर्शन"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT mixture separation · मिश्रण पृथक्करण", "मिश्रण पृथक्करण") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const segs = [...body.querySelectorAll("[data-mix]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let mixKind = "s"; /* tyndall: s = solution, c = colloid */
+
+    function update() {
+      if (mode === "tyndall") {
+        const dens = +ranges[0].value;
+        outs[0].textContent = dens;
+        const colloid = mixKind === "c";
+        reads[0].textContent = colloid ? BI("Yes", "हाँ") : BI("No", "नहीं");
+        reads[1].textContent = colloid ? BI("colloid particles", "कोलॉइड कण")
+                                       : BI("molecules (too small)", "अणु (बहुत छोटे)");
+        labA.textContent = BI("Beam visible inside", "भीतर किरण दिखे");
+        labB.textContent = BI("Scattered by", "जो प्रकीर्णित करे");
+        eq.textContent = BI("Tyndall effect — scattering by colloid-sized particles",
+                            "टिंडल प्रभाव — कोलॉइड-आकार कणों से प्रकीर्णन");
+        chip.textContent = colloid ? BI("colloid scatters the beam", "कोलॉइड किरण प्रकीर्णित करता है")
+                                   : BI("true solution — beam passes unseen", "वास्तविक विलयन — किरण अदृश्य");
+      } else if (mode === "masspct") {
+        const s = +ranges[0].value, w = +ranges[1].value;
+        outs[0].textContent = s + " g"; outs[1].textContent = w + " g";
+        const total = s + w, pct = total ? (s / total) * 100 : 0;
+        reads[0].textContent = pct.toFixed(1) + " %";
+        reads[1].textContent = total + " g";
+        labA.textContent = BI("Mass percent", "द्रव्यमान प्रतिशत");
+        labB.textContent = BI("Total mass", "कुल द्रव्यमान");
+        eq.textContent = BI("mass% = solute ÷ total × 100",
+                            "द्रव्यमान% = द्रव्य ÷ कुल ×100");
+        chip.textContent = total === 0 ? BI("add solute and solvent", "द्रव्य व विलायक डालें")
+                                       : BI("solute + solvent = solution", "द्रव्य + विलायक = विलयन");
+      } else {
+        const poured = +ranges[0].value;
+        outs[0].textContent = poured + " ml";
+        reads[0].textContent = (poured * 0.2).toFixed(1) + " g";
+        reads[1].textContent = (poured * 0.8).toFixed(1) + " ml";
+        labA.textContent = BI("Residue (sand)", "अवशेष (रेत)");
+        labB.textContent = BI("Filtrate (water)", "निस्यंद (जल)");
+        eq.textContent = BI("filtration: insoluble solid stays on the paper",
+                            "निस्यंदन: अविलेय ठोस कागज़ पर रहता है");
+        chip.textContent = poured === 0 ? BI("pour the mixture", "मिश्रण डालें")
+                                        : BI("sand insoluble — paper traps it", "रेत अविलेय — कागज़ रोकता है");
+      }
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "tyndall") {
+        const dens = +ranges[0].value;
+        const colloid = mixKind === "c";
+        /* glass cell */
+        c.fillStyle = "#0d2135"; c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+        c.fillRect(200, 110, 300, 180); c.strokeRect(200, 110, 300, 180);
+        c.fillStyle = colloid ? "rgba(127,208,239,.14)" : "rgba(127,208,239,.05)";
+        c.fillRect(202, 112, 296, 176);
+        /* lamp */
+        c.fillStyle = "#ffd166"; c.fillRect(70, 175, 60, 50);
+        c.fillStyle = "#0a1826"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("LAMP", 100, 205);
+        /* beam: visible before/after cell always; inside only if colloid */
+        c.fillStyle = "rgba(255,244,180,.85)";
+        c.fillRect(130, 192, 70, 16);
+        if (colloid) {
+          c.fillStyle = "rgba(255,244,180," + (0.35 + dens / 220) + ")";
+          c.fillRect(200, 192, 300, 16);
+          /* scattered particles glinting in the beam */
+          c.fillStyle = "#fff7c2";
+          for (let i = 0; i < Math.round(dens / 6); i++) {
+            const px2 = 210 + ((i * 97) % 280), py2 = 120 + ((i * 61) % 160);
+            const inBeam = py2 > 186 && py2 < 214;
+            c.globalAlpha = inBeam ? 0.95 : 0.3;
+            c.beginPath(); c.arc(px2, py2, inBeam ? 4 : 2.5, 0, Math.PI * 2); c.fill();
+          }
+          c.globalAlpha = 1;
+        }
+        c.fillStyle = "rgba(255,244,180,.85)"; c.fillRect(500, 192, 70, 16);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(colloid ? BI("beam path glows", "किरण पथ चमकता है") : BI("beam invisible inside", "भीतर किरण अदृश्य"),
+                   350, 330);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("colloid particles ≈1–100 nm", "कोलॉइड कण ≈1–100 nm"), 350, 356);
+      } else if (mode === "masspct") {
+        const s = +ranges[0].value, w = +ranges[1].value;
+        const total = s + w, pct = total ? (s / total) * 100 : 0;
+        /* beaker */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(220, 70); c.lineTo(220, 350); c.lineTo(420, 350); c.lineTo(420, 70); c.stroke();
+        const fill = Math.min(1, total / 300);
+        const level = 350 - fill * 260;
+        /* colour depth grows with percent */
+        c.fillStyle = "rgba(79,209,165," + (0.15 + (pct / 100) * 0.75) + ")";
+        c.fillRect(221, level, 198, 350 - level - 1);
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(pct.toFixed(1) + "% " + BI("solute", "द्रव्य"), 320, level - 14);
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+        c.fillText(s + " g + " + w + " g = " + total + " g", 320, 378);
+        /* mass blocks */
+        c.fillStyle = "#ffd166";
+        c.fillRect(470, 350 - (s / 300) * 260, 60, (s / 300) * 260);
+        c.fillStyle = "#7fd0ef";
+        c.fillRect(545, 350 - (w / 300) * 260, 60, (w / 300) * 260);
+        c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif";
+        c.fillText("solute", 500, 372);
+        c.fillStyle = "#7fd0ef"; c.fillText("solvent", 575, 372);
+      } else {
+        const poured = +ranges[0].value;
+        /* funnel + filter paper */
+        c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(210, 70); c.lineTo(330, 70); c.lineTo(285, 170);
+        c.lineTo(285, 210); c.lineTo(255, 210); c.lineTo(255, 170); c.closePath(); c.stroke();
+        c.fillStyle = "#f2ead6";
+        c.beginPath(); c.moveTo(216, 76); c.lineTo(324, 76); c.lineTo(283, 164);
+        c.lineTo(257, 164); c.closePath(); c.fill();
+        /* residue (sand) on paper grows with poured */
+        const sandH = (poured / 100) * 60;
+        c.fillStyle = "#c8a35a";
+        c.beginPath();
+        c.moveTo(258, 164); c.lineTo(282, 164);
+        c.lineTo(282 - sandH * 0.2, 164 - sandH * 0.45);
+        c.lineTo(258 + sandH * 0.2, 164 - sandH * 0.45);
+        c.closePath(); c.fill();
+        /* drips */
+        c.fillStyle = "rgba(127,208,239,.9)";
+        const drops = Math.round(poured / 12);
+        for (let i = 0; i < drops; i++) {
+          const t2 = ((pulse * 0.9 + i * 0.31) % 1);
+          c.beginPath(); c.arc(270, 220 + t2 * 80, 4, 0, Math.PI * 2); c.fill();
+        }
+        /* filtrate beaker */
+        c.strokeStyle = "#41607c";
+        c.beginPath(); c.moveTo(225, 300); c.lineTo(225, 375); c.lineTo(315, 375); c.lineTo(315, 300); c.stroke();
+        const fLevel = 375 - (poured * 0.8 / 100) * 70;
+        c.fillStyle = "rgba(127,208,239,.35)";
+        c.fillRect(226, fLevel, 88, 374 - fLevel);
+        /* labels */
+        c.fillStyle = "#c8a35a"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
+        c.fillText(BI("residue: sand", "अवशेष: रेत"), 350, 130);
+        c.fillStyle = "#7fd0ef"; c.fillText(BI("filtrate: clear water", "निस्यंद: साफ़ जल"), 350, 340);
+        c.fillStyle = "#9fc3dd"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("filter paper traps insoluble sand", "निस्यंद कागज़ अविलेय रेत रोकता है"), 350, 366);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    segs.forEach(s2 => s2.addEventListener("click", () => {
+      mixKind = s2.dataset.mix;
+      segs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 

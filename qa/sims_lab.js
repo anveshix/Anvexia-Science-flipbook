@@ -290,4 +290,40 @@ assert.strictEqual(cReads2[1].textContent, "2.0 rad/s", "ω = 2");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "motion labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 labs — registry, math, drawing, close paths PASS");
+/* ------------------- mixture labs (batch 5: c9_mixtures) --------------- */
+const MIXES = ["c9_mixtures_5_4", "c9_mixtures_5_5", "c9_mixtures_5_7"];
+MIXES.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "mixture lab missing: " + id));
+/* Tyndall: solution hides the beam, colloid shows it */
+EVSIMS.open("c9_mixtures_5_4");
+ov = document.querySelector(".simmodal");
+let yReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(yReads[0].textContent, "No", "solution beam hidden");
+ov.querySelector('[data-mix="c"]').click();
+assert.strictEqual(yReads[0].textContent, "Yes", "colloid beam visible");
+assert.strictEqual(ov.querySelector('[data-mix="c"]').getAttribute("aria-pressed"), "true", "colloid pressed");
+ov.querySelector(".simmodal-close").click();
+/* mass%: solute / total ×100 */
+EVSIMS.open("c9_mixtures_5_5");
+ov = document.querySelector(".simmodal");
+let mpReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(mpReads[0].textContent, "25.0 %", "25/100 default");
+assert.strictEqual(mpReads[1].textContent, "100 g", "total100");
+let mRs = ov.querySelectorAll('input[type="range"]');
+mRs[0].value = "10"; mRs[1].value = "40";
+mRs.forEach(r => r.dispatchEvent(new window.Event("input", { bubbles: true })));
+assert.strictEqual(mpReads[0].textContent, "20.0 %", "10/50 =20%");
+assert.strictEqual(mpReads[1].textContent, "50 g", "total50");
+ov.querySelector(".simmodal-close").click();
+/* filtration:20% residue,80% filtrate */
+EVSIMS.open("c9_mixtures_5_7");
+ov = document.querySelector(".simmodal");
+let flReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(flReads[0].textContent, "10.0 g", "50 ml →10 g residue");
+assert.strictEqual(flReads[1].textContent, "40.0 ml", "50 ml →40 ml filtrate");
+let fR = ov.querySelector('input[type="range"]');
+fR.value = "100"; fR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(flReads[0].textContent, "20.0 g", "100 ml →20 g residue");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "mixture labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 labs — registry, math, drawing, close paths PASS");
