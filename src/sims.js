@@ -27,7 +27,11 @@ const EVSIMS = (() => {
     c9_motion_4_9: { label: () => BI("Uniform Circular Motion", "एकसमान वृत्तीय गति"), mount: b => motionLab("circ", b) },
     c9_mixtures_5_4: { label: () => BI("Tyndall Effect", "टिंडल प्रभाव"), mount: b => mixLab("tyndall", b) },
     c9_mixtures_5_5: { label: () => BI("Mass Percentage", "द्रव्यमान प्रतिशत"), mount: b => mixLab("masspct", b) },
-    c9_mixtures_5_7: { label: () => BI("Filtration", "निस्यंदन"), mount: b => mixLab("filter", b) }
+    c9_mixtures_5_7: { label: () => BI("Filtration", "निस्यंदन"), mount: b => mixLab("filter", b) },
+    c9_forces_6_4: { label: () => BI("Balanced vs Unbalanced", "संतुलित व असंतुलित बल"), mount: b => forceLab("forces", b) },
+    c9_forces_6_5: { label: () => BI("Friction", "घर्षण"), mount: b => forceLab("friction", b) },
+    c9_forces_6_7: { label: () => BI("F = ma", "F = ma"), mount: b => forceLab("fma", b) },
+    c9_forces_6_9: { label: () => BI("Conservation of Momentum", "संवेग संरक्षण"), mount: b => forceLab("momentum", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -763,6 +767,241 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Force labs — batch 6 (c9_forces): balanced/unbalanced,
+     friction, F = ma, conservation of momentum.
+     ============================================================ */
+  function forceLab(mode, body) {
+    const hint = {
+      forces: BI("Equal arrows cancel — unequal arrows move the box.",
+                 "बराबर तीर रद्द — असमान तीर डिब्बा चलाते हैं।"),
+      friction: BI("Friction matches the push until it can't — then the block slides.",
+                   "घर्षण धक्के के बराबर रहता है जब तक न सके — फिर खिसकता है।"),
+      fma: BI("Double the force, double the acceleration — halve the mass, double it again.",
+              "बल दुगुना → त्वरण दुगुना; द्रव्यमान आधा → फिर दुगुना।"),
+      momentum: BI("Bodies stick after the hit — total momentum stays the same.",
+                   "टक्कर के बाद जुड़ जाते हैं — कुल संवेग समान रहता है।")
+    }[mode];
+    const ctl = {
+      forces: '<label class="sim-ctl"><span>' + BI("Push ← (left)", "धक्का ← (बाएँ)") + '</span>' +
+        '<input type="range" min="0" max="30" step="1" value="10"><output>10 N</output></label>' +
+        '<label class="sim-ctl"><span>' + BI("Push → (right)", "धक्का → (दाएँ)") + '</span>' +
+        '<input type="range" min="0" max="30" step="1" value="10"><output>10 N</output></label>',
+      friction: '<label class="sim-ctl"><span>' + BI("Applied force", "आरोपित बल") + '</span>' +
+        '<input type="range" min="0" max="50" step="1" value="10"><output>10 N</output></label>' +
+        '<label class="sim-ctl"><span>' + BI("Roughness (μ)", "खुरदरापन (μ)") + '</span>' +
+        '<input type="range" min="0" max="0.5" step="0.05" value="0.3"><output>0.30</output></label>',
+      fma: '<label class="sim-ctl"><span>' + BI("Force F", "बल F") + '</span>' +
+        '<input type="range" min="0" max="50" step="1" value="20"><output>20 N</output></label>' +
+        '<label class="sim-ctl"><span>' + BI("Mass m", "द्रव्यमान m") + '</span>' +
+        '<input type="range" min="1" max="20" step="1" value="4"><output>4 kg</output></label>',
+      momentum: '<label class="sim-ctl"><span>' + BI("Mass m₁ (striker)", "द्रव्यमान m₁ (आक्रामक)") + '</span>' +
+        '<input type="range" min="1" max="10" step="1" value="4"><output>4 kg</output></label>' +
+        '<label class="sim-ctl"><span>' + BI("Speed u₁", "चाल u₁") + '</span>' +
+        '<input type="range" min="0" max="10" step="1" value="6"><output>6 m/s</output></label>'
+    }[mode];
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Force demo · बल प्रदर्शन"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + ctl +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("Newton's laws · न्यूटन के नियम", "न्यूटन के नियम") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let boxX = 320; /* forces mode drift */
+    let colT = 0; /* momentum collision phase0→1 */
+    function update() {
+      if (mode === "forces") {
+        const fl = +ranges[0].value, fr = +ranges[1].value;
+        outs[0].textContent = fl + " N"; outs[1].textContent = fr + " N";
+        const net = fl - fr;
+        reads[0].textContent = (net > 0 ? "+" : "") + net.toFixed(1) + " N";
+        reads[1].textContent = net === 0 ? BI("at rest", "विश्राम")
+          : net > 0 ? BI("moves right →", "दाएँ चलता है →") : BI("← moves left", "← बाएँ चलता है");
+        labA.textContent = BI("Net force", "शुद्ध बल");
+        labB.textContent = BI("Motion", "गति");
+        eq.textContent = BI("equal forces → balanced → no change of state",
+                            "समान बल → संतुलित → अवस्था में परिवर्तन नहीं");
+        chip.textContent = net === 0 ? BI("balanced forces", "संतुलित बल")
+                                     : BI("unbalanced forces change motion", "असंतुलित बल गति बदलते हैं");
+      } else if (mode === "friction") {
+        const F = +ranges[0].value, mu = +ranges[1].value;
+        outs[0].textContent = F + " N"; outs[1].textContent = mu.toFixed(2);
+        const fMax = mu * 100;
+        const f = F <= fMax ? F : fMax;
+        reads[0].textContent = f.toFixed(1) + " N";
+        reads[1].textContent = F > fMax ? BI("sliding", "खिसक रहा है") : BI("static — at rest", "स्थैतिक — विश्राम");
+        labA.textContent = BI("Friction force", "घर्षण बल");
+        labB.textContent = BI("Block state", "खंड की अवस्था");
+        eq.textContent = BI("f ≤ μN; slides when F > μN", "f ≤ μN; F > μN पर खिसकन");
+        chip.textContent = F > fMax ? BI("kinetic friction caps at μN", "गतिज घर्षण μN पर सीमित")
+                                    : BI("static friction matches the push", "स्थैतिक घर्षण धक्के के बराबर");
+      } else if (mode === "fma") {
+        const F = +ranges[0].value, m = +ranges[1].value;
+        outs[0].textContent = F + " N"; outs[1].textContent = m + " kg";
+        const a = F / m;
+        reads[0].textContent = a.toFixed(1) + " m/s²";
+        reads[1].textContent = (a * 3).toFixed(1) + " m/s";
+        labA.textContent = BI("Acceleration a", "त्वरण a");
+        labB.textContent = BI("Speed gain in3 s", "3 s में चाल वृद्धि");
+        eq.textContent = BI("F = m a → " + F + " N = " + m + " kg × " + a.toFixed(1) + " m/s²",
+                            "F = m a → " + F + " N = " + m + " kg × " + a.toFixed(1) + " m/s²");
+        chip.textContent = BI("twice the force → twice the a", "बल दुगुना → a दुगुना");
+      } else {
+        const m1 = +ranges[0].value, u1 = +ranges[1].value;
+        outs[0].textContent = m1 + " kg"; outs[1].textContent = u1 + " m/s";
+        const m2 = 6, p = m1 * u1, v = p / (m1 + m2);
+        reads[0].textContent = p.toFixed(1) + " kg·m/s";
+        reads[1].textContent = p.toFixed(1) + " kg·m/s";
+        labA.textContent = BI("Momentum before", "पहले संवेग");
+        labB.textContent = BI("Momentum after", "बाद संवेग");
+        eq.textContent = BI("m₁u₁ = (m₁+m₂)v → v = " + v.toFixed(1) + " m/s",
+                            "m₁u₁ = (m₁+m₂)v → v = " + v.toFixed(1) + " m/s");
+        chip.textContent = BI("momentum conserved — bodies move together",
+                              "संवेग संरक्षित — दोनों साथ चलते हैं");
+      }
+    }
+    function arrow(x2, y2, dx, color, label) {
+      const c = ctx;
+      c.strokeStyle = color; c.fillStyle = color; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 + dx, y2); c.stroke();
+      const s2 = Math.sign(dx) || 1;
+      c.beginPath(); c.moveTo(x2 + dx, y2);
+      c.lineTo(x2 + dx - s2 * 14, y2 - 9); c.lineTo(x2 + dx - s2 * 14, y2 + 9);
+      c.closePath(); c.fill();
+      c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+      c.fillText(label, x2 + dx / 2, y2 - 16);
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "forces") {
+        const fl = +ranges[0].value, fr = +ranges[1].value;
+        /* ground */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(40, 300); c.lineTo(600, 300); c.stroke();
+        /* box drifts with net force */
+        const net = fl - fr;
+        boxX += net * 0.15;
+        if (boxX < 120) boxX = 120; if (boxX > 520) boxX = 520;
+        c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
+        c.fillRect(boxX - 45, 240, 90, 60); c.strokeRect(boxX - 45, 240, 90, 60);
+        /* force arrows scaled:4 px per N */
+        arrow(boxX - 55, 270, -fl * 4, "#7fd0ef", "← " + fl + " N");
+        arrow(boxX + 55, 270, fr * 4, "#ff8a5c", fr + " N →");
+        if (net !== 0) arrow(boxX, 200, net * 4, "#ffd166", "net " + Math.abs(net) + " N");
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(net === 0 ? BI("arrows cancel — box stays", "तीर रद्द — डिब्बा स्थिर")
+                             : BI("longer arrow wins", "लंबा तीर जीतता है"), 320, 360);
+      } else if (mode === "friction") {
+        const F = +ranges[0].value, mu = +ranges[1].value;
+        const fMax = mu * 100, sliding = F > fMax;
+        const f = sliding ? fMax : F;
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(40, 300); c.lineTo(600, 300); c.stroke();
+        const bx2 = sliding ? 160 + ((pulse * 60) % 340) : 320;
+        c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
+        c.fillRect(bx2 - 50, 240, 100, 60); c.strokeRect(bx2 - 50, 240, 100, 60);
+        arrow(bx2 + 60, 270, F * 4, "#ff8a5c", "F = " + F + " N");
+        arrow(bx2 - 60, 270, -f * 4, "#7fd0ef", "f = " + f.toFixed(1) + " N");
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(sliding ? BI("sliding — friction capped at μN", "खिसक रहा — घर्षण μN पर सीमित")
+                           : BI("static — friction balances the push", "स्थैतिक — घर्षण धक्के को संतुलित करता"),
+                   320, 360);
+      } else if (mode === "fma") {
+        const F = +ranges[0].value, m = +ranges[1].value;
+        const a = F / m;
+        /* trolley on wheels */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(40, 310); c.lineTo(600, 310); c.stroke();
+        const tx2 = 90 + Math.min(430, a * 45);
+        c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
+        c.fillRect(tx2, 240, 120, 60); c.strokeRect(tx2, 240, 120, 60);
+        c.fillStyle = "#eaf6ff";
+        c.beginPath(); c.arc(tx2 + 30, 312, 12, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(tx2 + 90, 312, 12, 0, Math.PI * 2); c.fill();
+        arrow(tx2 + 130, 270, Math.max(8, F * 3), "#ff8a5c", "F = " + F + " N");
+        /* mass blocks visual: bigger square for bigger m */
+        const side = 24 + m * 3;
+        c.fillStyle = "#7fd0ef"; c.globalAlpha = 0.85;
+        c.fillRect(560 - side, 310 - side, side, side);
+        c.globalAlpha = 1;
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("m = " + m + " kg", 560 - side / 2, 310 - side - 8);
+        c.fillStyle = "#ffd166"; c.font = "700 16px Arial,sans-serif";
+        c.fillText("a = " + a.toFixed(1) + " m/s²", 320, 80);
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+        c.fillText(BI("same F, lighter mass → bigger a", "समान F, हल्का द्रव्यमान → बड़ा a"), 320, 370);
+      } else {
+        const m1 = +ranges[0].value, u1 = +ranges[1].value;
+        const m2 = 6, v = (m1 * u1) / (m1 + m2);
+        /* phase: approach (0–1) then together */
+        colT = (colT + 0.006 * (0.3 + u1 * 0.1)) % 1.6;
+        const r1 = 14 + m1 * 2.4, r2 = 14 + m2 * 2.4;
+        let x1, x2, joined = false;
+        if (colT < 1) {
+          x1 = 60 + colT * (300 - 60);
+          x2 = 470;
+        } else {
+          joined = true;
+          const vx2 = v * 18;
+          const jx = 340 + (colT - 1) * vx2 * 40;
+          x1 = jx; x2 = jx + r1 + r2;
+        }
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(30, 320); c.lineTo(610, 320); c.stroke();
+        c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(x1, 260, r1, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ff8a5c"; c.beginPath(); c.arc(x2, 260, r2, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("m₁", x1, 265); c.fillText("m₂", x2, 265);
+        if (!joined && u1 > 0) arrow(x1 - r1 - 10, 200, -Math.max(20, u1 * 6), "#7fd0ef", "u₁ = " + u1);
+        if (joined) {
+          c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("stuck together — v = " + v.toFixed(1) + " m/s", "जुड़े — v = " + v.toFixed(1) + " m/s"),
+                     320, 100);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+        c.fillText("m₂ =6 kg at rest", 500, 356);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 
