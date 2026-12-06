@@ -45,7 +45,7 @@ CSP_EVIDENCE = ROOT / "qa" / "csp_hashes.json"
 # X spreads, four authoring batches) measures +160,731 bytes against that
 # baseline, so the ceiling moves to 5.55 MB to cover the measured content and
 # stays a hard number that fails the build.
-INITIAL_PAYLOAD_BUDGET = 5_780_000  # raised 5,550,000 -> 5,620,000 (2026-12-03) for the
+INITIAL_PAYLOAD_BUDGET = 5_795_000  # raised 5,550,000 -> 5,620,000 (2026-12-03) for the
 # cell-standard concept rewrites: batch1 (Chem, 26 topics) measured +21,615 B and batch2
 # (Bio, 33 topics) +27,765 B; batches 3+4 (46 topics at the same ~0.85 KB/topic) add
 # ~+39 KB, so the final payload lands ≈5,589 KB — 31 KB of headroom.
@@ -81,6 +81,9 @@ INITIAL_PAYLOAD_BUDGET = 5_780_000  # raised 5,550,000 -> 5,620,000 (2026-12-03)
 # payload 5,754,754 with ~10 KB headroom for batch11 (c9_diversity / c9_earth).
 # Raised 5,765,000 -> 5,780,000 (2026-12-06, same day): batch11 earthLab3 modes (taxonomy,
 # EM spectrum, water cycle) ≈10.4 KB; payload 5,765,192 with ~15 KB headroom for batch12.
+# Raised 5,780,000 -> 5,795,000 (2026-12-06, same day): batch12+13 — pureLab2 modes ≈9.4 KB
+# + chemLab4 modes (balance, displacement, pH, indicators) ≈15.6 KB; payload 5,790,191 with
+# ~5 KB headroom for batch14 (c10_acids titration + metals).
 THREE_REVISION = "187"
 
 

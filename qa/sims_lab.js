@@ -656,4 +656,62 @@ assert(ov.querySelector(".sim-nature").textContent.includes("conserved"), "conse
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "showcase labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 + showcase×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ----------------- chemistry labs (batch 13: c10_reactions) ---------- */
+const CHEMS = ["reaction_chemical_equations_must_ba", "flow_types_of_chemical_reaction",
+               "ph_neutralisation_and_ph", "ph_acids_bases_and_salts_"];
+CHEMS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "chem lab missing: " + id));
+/* balancing: default balanced; wrong O2 breaks oxygen */
+EVSIMS.open("reaction_chemical_equations_must_ba");
+ov = document.querySelector(".simmodal");
+let blReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(blReads[0].textContent, "H: 4 = 4", "H balanced at h2o=2");
+assert.strictEqual(blReads[1].textContent, "O: 4 = 4", "O balanced at o2=2 (CH4+2O2→CO2+2H2O)");
+assert(ov.querySelector(".sim-nature").textContent.includes("balanced"), "balanced chip");
+let blRs = ov.querySelectorAll('input[type="range"]');
+blRs[0].value = "3"; blRs[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(blReads[1].textContent, "O: 6 ≠ 4", "o2=3 breaks oxygen");
+assert(!ov.querySelector(".sim-nature").textContent.includes("balanced —"), "unbalanced chip");
+blRs[0].value = "2"; blRs[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+ov.querySelector(".simmodal-close").click();
+/* displacement: Zn reacts, Cu does not */
+EVSIMS.open("flow_types_of_chemical_reaction");
+ov = document.querySelector(".simmodal");
+let dsReads = ov.querySelectorAll(".sim-read b");
+assert(dsReads[0].textContent.includes("Yes"), "Zn+CuSO4 reacts");
+assert.strictEqual(dsReads[1].textContent, "Zn > Cu", "reactivity order");
+ov.querySelector('[data-ds="cu"]').click();
+assert(dsReads[0].textContent.includes("No reaction"), "Cu+ZnSO4 does not react");
+assert.strictEqual(dsReads[1].textContent, "Cu < Zn", "reverse order");
+ov.querySelector(".simmodal-close").click();
+/* pH scale */
+EVSIMS.open("ph_neutralisation_and_ph");
+ov = document.querySelector(".simmodal");
+let phReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(phReads[0].textContent, "pH 7", "default neutral");
+assert.strictEqual(phReads[1].textContent, "Neutral", "nature neutral");
+let phR = ov.querySelector('input[type="range"]');
+phR.value = "2"; phR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(phReads[1].textContent, "Strong acid", "pH2 strong acid");
+phR.value = "13"; phR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(phReads[1].textContent, "Strong base", "pH13 strong base");
+ov.querySelector(".simmodal-close").click();
+/* indicators: litmus red in acid, blue in base; phenolphthalein pink in base */
+EVSIMS.open("ph_acids_bases_and_salts_");
+ov = document.querySelector(".simmodal");
+let indReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(indReads[0].textContent, "Red", "litmus acid → Red");
+assert.strictEqual(indReads[1].textContent, "Acidic", "solution acidic");
+ov.querySelector('[data-sol="base"]').click();
+assert.strictEqual(indReads[0].textContent, "Blue", "litmus base → Blue");
+ov.querySelector('[data-ind="phph"]').click();
+assert.strictEqual(indReads[0].textContent, "Pink", "phenolphthalein base → Pink");
+ov.querySelector('[data-sol="acid"]').click();
+assert.strictEqual(indReads[0].textContent, "Colorless", "phenolphthalein acid → Colorless");
+ov.querySelector('[data-ind="mo"]').click();
+assert.strictEqual(indReads[0].textContent, "Red", "methyl orange acid → Red");
+ov.querySelector('[data-sol="base"]').click();
+assert.strictEqual(indReads[0].textContent, "Yellow", "methyl orange base → Yellow");
+ov.querySelector('.simmodal-close').click();
+assert(!document.querySelector(".simmodal"), "chem labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 + showcase×2 + chem×4 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

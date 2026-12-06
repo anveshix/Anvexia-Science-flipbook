@@ -32,8 +32,8 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 
 | Chapter | Spread decisions |
 |---|---|
-| c10_reactions (9) | ⬜1_2 balancing equations (C) · ⬜1_5 displacement reactivity (D) · rest — |
-| c10_acids (9) | ⬜2_5 pH scale slider (C) · ⬜2_4 neutralisation/titration (C) · ⬜2_3 indicators (D) · rest — |
+| c10_reactions (9) | ✅balancing equations (C) · ✅displacement reactivity (D) · rest — |
+| c10_acids (9) | ✅pH scale slider (C, on neutralisation spread) · ⬜titration (C) — batch14 · ✅indicators (D, on acids salts spread) · rest — |
 | c10_metals (8) | ⬜3_3 reactivity series ordering (D) · ⬜3_5 extraction steps (D) · rest — |
 | c10_carbon (16) | ⬜ allotrope switch diamond/graphite/fullerene (D) · ⬜ homologous CH₂ ladder (C) · ⬜ micelle soap action (P) · rest — |
 | c10_life (9) | ⬜5_2 photosynthesis inputs/outputs (D) · ⬜5_4 digestion flow (D) · rest — |
