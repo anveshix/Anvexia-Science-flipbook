@@ -31,7 +31,10 @@ const EVSIMS = (() => {
     c9_forces_6_4: { label: () => BI("Balanced vs Unbalanced", "संतुलित व असंतुलित बल"), mount: b => forceLab("forces", b) },
     c9_forces_6_5: { label: () => BI("Friction", "घर्षण"), mount: b => forceLab("friction", b) },
     c9_forces_6_7: { label: () => BI("F = ma", "F = ma"), mount: b => forceLab("fma", b) },
-    c9_forces_6_9: { label: () => BI("Conservation of Momentum", "संवेग संरक्षण"), mount: b => forceLab("momentum", b) }
+    c9_forces_6_9: { label: () => BI("Conservation of Momentum", "संवेग संरक्षण"), mount: b => forceLab("momentum", b) },
+    c9_work_energy_7_1: { label: () => BI("Work = F·s·cosθ", "कार्य = F·s·cosθ"), mount: b => workLab("work", b) },
+    c9_work_energy_7_7: { label: () => BI("Energy Conservation", "ऊर्जा संरक्षण"), mount: b => workLab("pendulum", b) },
+    c9_work_energy_7_9: { label: () => BI("Levers & Pulleys", "पाटा व खिंचाई"), mount: b => workLab("machine", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -767,6 +770,305 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Work & energy labs — batch 7 (c9_work_energy): W = F·s·cosθ,
+     pendulum conservation, lever/pulley MA.
+     ============================================================ */
+  function workLab(mode, body) {
+    const hint = {
+      work: BI("Pull at an angle — only the along-motion component does work.",
+               "कोण पर खींचें — केवल गति के अनुकौण घटक कार्य करता है।"),
+      pendulum: BI("Same energy, changing form — height buys speed.",
+                   "वही ऊर्जा, रूप बदलता — ऊँचाई चाल खरीदती है।"),
+      machine: BI("A longer effort arm or more strands — less effort.",
+                  "लंबा प्रयास-भुजा या अधिक तंतु — कम प्रयास।")
+    }[mode];
+    let controls = "";
+    if (mode === "work") controls =
+      '<label class="sim-ctl"><span>' + BI("Force F", "बल F") + '</span>' +
+      '<input type="range" min="0" max="50" step="1" value="10"><output>10 N</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Displacement s", "विस्थापन s") + '</span>' +
+      '<input type="range" min="0" max="20" step="1" value="5"><output>5 m</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Angle θ", "कोण θ") + '</span>' +
+      '<input type="range" min="0" max="90" step="15" value="0"><output>0°</output></label>';
+    if (mode === "pendulum") controls =
+      '<label class="sim-ctl"><span>' + BI("Release height", "छोड़ने की ऊँचाई") + '</span>' +
+      '<input type="range" min="5" max="50" step="1" value="20"><output>20 cm</output></label>';
+    if (mode === "machine") controls = '<div class="w-ctl"></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Work & energy · कार्य व ऊर्जा"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' +
+      (mode === "machine"
+        ? '<div class="sim-seg" role="group" aria-label="Machine · यंत्र">' +
+          '<button type="button" data-mc="lever" aria-pressed="true">' + BI("Lever", "पाटा") + '</button>' +
+          '<button type="button" data-mc="pulley" aria-pressed="false">' + BI("Pulley", "खिंचाई") + '</button></div>' + controls
+        : controls) +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT work-energy · कार्य-ऊर्जा", "कार्य-ऊर्जा") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let ranges = [];
+    let machine = "lever"; /* machine mode */
+    const outs = [];
+
+    function renderCtl() {
+      const box = body.querySelector(".w-ctl");
+      if (!box) return;
+      box.innerHTML = machine === "lever"
+        ? '<label class="sim-ctl"><span>' + BI("Effort arm", "प्रयास भुजा") + '</span>' +
+          '<input type="range" min="10" max="50" step="1" value="30"><output>30 cm</output></label>' +
+          '<label class="sim-ctl"><span>' + BI("Load arm", "भार भुजा") + '</span>' +
+          '<input type="range" min="5" max="30" step="1" value="10"><output>10 cm</output></label>'
+        : '<label class="sim-ctl"><span>' + BI("Rope strands (n)", "रस्सी तंतु (n)") + '</span>' +
+          '<input type="range" min="1" max="4" step="1" value="2"><output>2</output></label>';
+      ranges = [...box.querySelectorAll('input[type="range"]')];
+      ranges.forEach(r2 => {
+        r2.addEventListener("input", update);
+        outs.push ? null : null;
+      });
+      update();
+    }
+    function update() {
+      if (mode === "work") {
+        const F = +ranges[0].value, s = +ranges[1].value, th = +ranges[2].value;
+        outs[0] = ranges[0].nextElementSibling; outs[1] = ranges[1].nextElementSibling; outs[2] = ranges[2].nextElementSibling;
+        outs[0].textContent = F + " N"; outs[1].textContent = s + " m"; outs[2].textContent = th + "°";
+        const rad = th * Math.PI / 180, comp = F * Math.cos(rad), W = comp * s;
+        reads[0].textContent = W.toFixed(1) + " J";
+        reads[1].textContent = comp.toFixed(1) + " N";
+        labA.textContent = BI("Work done", "कार्य");
+        labB.textContent = BI("F along motion", "गति के अनुकौण F");
+        eq.textContent = BI("W = F s cosθ = " + F + "×" + s + "×cos" + th + "° = " + W.toFixed(1) + " J",
+                            "W = F s cosθ = " + F + "×" + s + "×cos" + th + "° = " + W.toFixed(1) + " J");
+        chip.textContent = th === 90 ? BI("θ = 90° — zero work (force ⊥ motion)", "θ =90° — शून्य कार्य (बल ⊥ गति)")
+          : th > 0 ? BI("only the component along s works", "केवल s के अनुकौण घटक कार्य करता")
+                   : BI("force fully along the motion", "बल पूर्णतः गति के अनुकौण");
+      } else if (mode === "pendulum") {
+        const hCm = +ranges[0].value;
+        outs[0] = ranges[0].nextElementSibling;
+        outs[0].textContent = hCm + " cm";
+        const h = hCm / 100, m = 0.5, g = 9.8;
+        const E = m * g * h;
+        reads[0].textContent = E.toFixed(1) + " J";
+        reads[1].textContent = E.toFixed(1) + " J";
+        labA.textContent = BI("PE at release", "छोड़ने पर PE");
+        labB.textContent = BI("KE at bottom", "नीचे KE");
+        eq.textContent = BI("m g h = ½ m v² → v = " + Math.sqrt(2 * g * h).toFixed(1) + " m/s",
+                            "m g h = ½ m v² → v = " + Math.sqrt(2 * g * h).toFixed(1) + " m/s");
+        chip.textContent = BI("energy changes form — total stays", "ऊर्जा रूप बदलती — कुल स्थिर");
+      } else {
+        if (machine === "lever") {
+          const ea = +ranges[0].value, la = +ranges[1].value;
+          outs[0] = ranges[0].nextElementSibling; outs[1] = ranges[1].nextElementSibling;
+          outs[0].textContent = ea + " cm"; outs[1].textContent = la + " cm";
+          const MA = ea / la, effort = 50 / MA;
+          reads[0].textContent = MA.toFixed(1) + "×";
+          reads[1].textContent = effort.toFixed(1) + " N";
+          labA.textContent = BI("Mechanical advantage", "यांत्रिक लाभ");
+          labB.textContent = BI("Effort for50 N load", "50 N भार हेतु प्रयास");
+          eq.textContent = BI("MA = effort arm ÷ load arm", "MA = प्रयास भुजा ÷ भार भुजा");
+          chip.textContent = BI("longer effort arm → less effort", "लंबी प्रयास भुजा → कम प्रयास");
+        } else {
+          const n = +ranges[0].value;
+          outs[0] = ranges[0].nextElementSibling;
+          outs[0].textContent = n;
+          const MA = n, effort = 50 / MA;
+          reads[0].textContent = MA.toFixed(1) + "×";
+          reads[1].textContent = effort.toFixed(1) + " N";
+          labA.textContent = BI("Mechanical advantage", "यांत्रिक लाभ");
+          labB.textContent = BI("Effort for50 N load", "50 N भार हेतु प्रयास");
+          eq.textContent = BI("MA = strands supporting the load", "MA = भार वहन करते तंतु");
+          chip.textContent = BI("more strands → less effort", "अधिक तंतु → कम प्रयास");
+        }
+      }
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "work") {
+        const F = +ranges[0].value, s = +ranges[1].value, th = +ranges[2].value;
+        const rad = th * Math.PI / 180;
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(40, 310); c.lineTo(600, 310); c.stroke();
+        const bx2 = 140 + s * 12;
+        c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
+        c.fillRect(bx2, 250, 90, 60); c.strokeRect(bx2, 250, 90, 60);
+        /* displacement arrow */
+        c.strokeStyle = "#7fd0ef"; c.fillStyle = "#7fd0ef"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(120, 345); c.lineTo(120 + s * 12, 345); c.stroke();
+        c.beginPath(); c.moveTo(120 + s * 12, 345);
+        c.lineTo(120 + s * 12 - 12, 338); c.lineTo(120 + s * 12 - 12, 352); c.closePath(); c.fill();
+        c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("s = " + s + " m", 120 + s * 6, 372);
+        /* force arrow at angle θ from box */
+        const ox = bx2 + 45, oy = 250, len = Math.max(20, F * 3.4);
+        const dx = Math.cos(rad) * len, dy = -Math.sin(rad) * len;
+        c.strokeStyle = "#ff8a5c"; c.fillStyle = "#ff8a5c"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(ox, oy); c.lineTo(ox + dx, oy + dy); c.stroke();
+        c.beginPath(); c.moveTo(ox + dx, oy + dy);
+        c.lineTo(ox + dx - Math.cos(rad - 0.4) * 14, oy + dy + Math.sin(rad - 0.4) * 14);
+        c.lineTo(ox + dx - Math.cos(rad + 0.4) * 14, oy + dy + Math.sin(rad + 0.4) * 14);
+        c.closePath(); c.fill();
+        c.fillText("F = " + F + " N", ox + dx + 10, oy + dy - 10);
+        /* angle arc */
+        if (th > 0) {
+          c.strokeStyle = "#ffd166"; c.lineWidth = 2;
+          c.beginPath(); c.arc(ox, oy, 40, -rad, 0); c.stroke();
+          c.fillStyle = "#ffd166";
+          c.fillText("θ = " + th + "°", ox + 52, oy - 16);
+        }
+        /* component projection */
+        c.setLineDash([5, 5]); c.strokeStyle = "rgba(255,209,102,.7)"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(ox, oy); c.lineTo(ox + Math.cos(rad) * len, oy); c.stroke();
+        c.setLineDash([]);
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+        c.fillText(th === 90 ? BI("no work — force ⊥ motion", "कोई कार्य नहीं — बल ⊥ गति")
+                             : BI("only F cosθ moves the box", "केवल F cosθ डिब्बा चलाता"), 320, 60);
+      } else if (mode === "pendulum") {
+        const hCm = +ranges[0].value;
+        const h = hCm / 100, m = 0.5, g = 9.8, L = 1.4; /* string length, m */
+        const phiMax = Math.min(1.05, Math.acos(Math.max(-1, 1 - h / L)));
+        const phi = phiMax * Math.sin(pulse * Math.sqrt(g / L) * 1.6);
+        const px2 = 320 + Math.sin(phi) * L * 130, py2 = 90 + Math.cos(phi) * L * 130;
+        /* pivot + string */
+        c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(320, 80); c.lineTo(px2, py2); c.stroke();
+        c.fillStyle = "#eaf6ff";
+        c.fillRect(300, 64, 40, 16);
+        /* swing arc */
+        c.strokeStyle = "#2c4a63"; c.setLineDash([6, 6]); c.lineWidth = 2;
+        c.beginPath(); c.arc(320, 90, L * 130, Math.PI / 2 - phiMax, Math.PI / 2 + phiMax); c.stroke();
+        c.setLineDash([]);
+        /* bob */
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.arc(px2, py2, 18, 0, Math.PI * 2); c.fill();
+        /* live heights + energy bars */
+        const hNow = L * (1 - Math.cos(phi));
+        const E = m * g * h, PE = m * g * hNow, KE = E - PE;
+        const barX = 540, barH = 240;
+        c.fillStyle = "#1d3b52"; c.fillRect(barX, 70, 34, barH);
+        c.fillRect(barX + 46, 70, 34, barH);
+        const peH = Math.max(0, Math.min(1, PE / (m * g * L))) * barH;
+        const keH = Math.max(0, Math.min(1, KE / (m * g * L))) * barH;
+        c.fillStyle = "#7fd0ef"; c.fillRect(barX, 70 + barH - peH, 34, peH);
+        c.fillStyle = "#ff8a5c"; c.fillRect(barX + 46, 70 + barH - keH, 34, keH);
+        c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("PE", barX + 17, 330); c.fillText("KE", barX + 63, 330);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("total = " + E.toFixed(1) + " J", barX + 34, 356);
+        c.textAlign = "left";
+        c.fillText(BI("height ↔ speed", "ऊँचाई ↔ चाल"), 60, 370);
+      } else {
+        if (machine === "lever") {
+          const ea = +ranges[0].value, la = +ranges[1].value;
+          /* fulcrum */
+          const fx2 = 320, fy2 = 300;
+          c.fillStyle = "#8fb7a0";
+          c.beginPath(); c.moveTo(fx2, fy2); c.lineTo(fx2 - 26, fy2 + 44); c.lineTo(fx2 + 26, fy2 + 44);
+          c.closePath(); c.fill();
+          /* beam tilted slightly (effort down) */
+          const tilt = -0.12;
+          const bx1 = fx2 - ea * 5, bx2 = fx2 + la * 5;
+          c.strokeStyle = "#eaf6ff"; c.lineWidth = 7;
+          c.beginPath();
+          c.moveTo(bx1, fy2 + Math.tan(tilt) * (bx1 - fx2));
+          c.lineTo(bx2, fy2 + Math.tan(tilt) * (bx2 - fx2));
+          c.stroke();
+          /* effort arrow (down at effort arm end) */
+          const ex2 = bx1, ey2 = fy2 + Math.tan(tilt) * (bx1 - fx2);
+          c.strokeStyle = "#ffd166"; c.fillStyle = "#ffd166"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(ex2, ey2 - 70); c.lineTo(ex2, ey2 - 12); c.stroke();
+          c.beginPath(); c.moveTo(ex2, ey2); c.lineTo(ex2 - 8, ey2 - 16); c.lineTo(ex2 + 8, ey2 - 16);
+          c.closePath(); c.fill();
+          c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("effort", "प्रयास"), ex2, ey2 - 82);
+          /* load block */
+          const lx2 = bx2, ly2 = fy2 + Math.tan(tilt) * (bx2 - fx2);
+          c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2;
+          c.fillRect(lx2 - 26, ly2 - 46, 52, 46); c.strokeRect(lx2 - 26, ly2 - 46, 52, 46);
+          c.fillStyle = "#eaf6ff"; c.fillText("50 N", lx2, ly2 - 18);
+          /* arm labels */
+          c.fillStyle = "#7fd0ef";
+          c.fillText(ea + " cm", (ex2 + fx2) / 2, fy2 + 34);
+          c.fillStyle = "#ff8a5c";
+          c.fillText(la + " cm", (fx2 + lx2) / 2, fy2 + 34);
+        } else {
+          const n = +ranges[0].value;
+          /* wheel */
+          c.strokeStyle = "#eaf6ff"; c.lineWidth = 4;
+          c.beginPath(); c.arc(320, 120, 54, 0, Math.PI * 2); c.stroke();
+          c.fillStyle = "#8a6d3b";
+          c.beginPath(); c.arc(320, 120, 8, 0, Math.PI * 2); c.fill();
+          /* rope over wheel */
+          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(250, 130); c.lineTo(250, 300); c.stroke();
+          c.beginPath(); c.moveTo(390, 130); c.lineTo(390, 300); c.stroke();
+          /* load block + strands */
+          c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
+          c.fillRect(270, 290, 100, 54); c.strokeRect(270, 290, 100, 54);
+          c.fillStyle = "#eaf6ff"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("50 N", 320, 322);
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+          for (let i = 0; i < n; i++) {
+            const sx2 = 280 + (i + 0.5) * (80 / n);
+            c.beginPath(); c.moveTo(sx2, 140); c.lineTo(sx2, 290); c.stroke();
+          }
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(n + " " + BI("strands lift the load", "तंतु भार उठाते"), 320, 70);
+          c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+          c.fillText(BI("fixed + movable pulley set", "स्थिर + चल पुली युक्ति"), 320, 375);
+        }
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    if (mode === "machine") {
+      const segs2 = [...body.querySelectorAll("[data-mc]")];
+      segs2.forEach(s2 => s2.addEventListener("click", () => {
+        machine = s2.dataset.mc;
+        segs2.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+        renderCtl();
+      }));
+      renderCtl();
+    } else {
+      ranges = [...body.querySelectorAll('input[type="range"]')];
+      ranges.forEach(r2 => r2.addEventListener("input", update));
+      update();
+    }
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 

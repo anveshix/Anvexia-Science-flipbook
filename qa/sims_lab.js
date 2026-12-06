@@ -375,4 +375,47 @@ assert.strictEqual(moReads[1].textContent, "12.0 kg·m/s", "still conserved");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "force labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 labs — registry, math, drawing, close paths PASS");
+/* ------------------- work-energy labs (batch 7) ------------------------ */
+const WORKS = ["c9_work_energy_7_1", "c9_work_energy_7_7", "c9_work_energy_7_9"];
+WORKS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "work lab missing: " + id));
+/* W = F s cosθ */
+EVSIMS.open("c9_work_energy_7_1");
+ov = document.querySelector(".simmodal");
+let wkReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(wkReads[0].textContent, "50.0 J", "F10 s5 θ0 →50 J");
+assert.strictEqual(wkReads[1].textContent, "10.0 N", "full component along motion");
+let wkRs = ov.querySelectorAll('input[type="range"]');
+wkRs[2].value = "90"; wkRs[2].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(wkReads[0].textContent, "0.0 J", "θ=90° zero work");
+assert.strictEqual(wkReads[1].textContent, "0.0 N", "component vanishes");
+assert(ov.querySelector(".sim-nature").textContent.includes("zero"), "zero-work chip");
+wkRs[2].value = "60"; wkRs[2].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(wkReads[0].textContent, "25.0 J", "F10 s5 cos60 →25 J");
+ov.querySelector(".simmodal-close").click();
+/* pendulum: PE release = KE bottom */
+EVSIMS.open("c9_work_energy_7_7");
+ov = document.querySelector(".simmodal");
+let pdReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(pdReads[0].textContent, "1.0 J", "PE at20 cm");
+assert.strictEqual(pdReads[1].textContent, "1.0 J", "KE equals PE (conserved)");
+let pdR = ov.querySelector('input[type="range"]');
+pdR.value = "50"; pdR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(pdReads[0].textContent, "2.5 J", "PE at50 cm =0.5×9.8×0.5");
+assert.strictEqual(pdReads[1].textContent, "2.5 J", "KE still equals PE");
+ov.querySelector(".simmodal-close").click();
+/* lever + pulley MA */
+EVSIMS.open("c9_work_energy_7_9");
+ov = document.querySelector(".simmodal");
+let mcReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(mcReads[0].textContent, "3.0×", "lever MA =30/10");
+assert.strictEqual(mcReads[1].textContent, "16.7 N", "effort =50/3");
+ov.querySelector('[data-mc="pulley"]').click();
+assert.strictEqual(ov.querySelector('[data-mc="pulley"]').getAttribute("aria-pressed"), "true", "pulley pressed");
+let pR = ov.querySelector('.w-ctl input[type="range"]');
+pR.value = "4"; pR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(mcReads[0].textContent, "4.0×", "pulley MA =4 strands");
+assert.strictEqual(mcReads[1].textContent, "12.5 N", "effort =50/4");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "work labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 labs — registry, math, drawing, close paths PASS");
