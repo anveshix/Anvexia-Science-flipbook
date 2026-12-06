@@ -14,7 +14,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_cell (11) | ⬜2_2 plant-vs-animal toggle (D) · ⬜2_4 membrane/osmosis (P) · ⬜2_9 mitosis-vs-meiosis stages (D) · rest — |
 | c9_tissues (11) | ✅3_5 xylem/phloem transport flow (P) · rest — (structure reading) |
 | c9_motion (9) | ✅4_2 walker (G) · ✅4_6 d–t graph (G) · ✅4_7 v–t graph (G) · ✅4_9 circular v/r (G) · ⬜4_3/4_4/4_5 covered by graph labs · ⬜4_1/4_8 — |
-| c9_mixtures (10) | ⬜5_4 Tyndall beam (P) · ⬜5_5 mass% mixing (C) · ⬜5_7 filtration flow (D) · rest — |
+| c9_mixtures (10) | ✅5_4 Tyndall beam (P) · ✅5_5 mass% mixing (C) · ✅5_7 filtration flow (D) · rest — |
 | c9_forces (9) | ⬜6_4 balanced-vs-unbalanced arrows (P) · ⬜6_5 friction slider (P) · ⬜6_7 F = ma (C) · ⬜6_9 momentum conservation collision (P) · ⬜6_1/6_2/6_3/6_6/6_8 — |
 | c9_work_energy (9) | ⬜7_1 W = F·s (C) · ⬜7_7 conservation pendulum (P) · ⬜7_9 lever/pulley MA (D) · ⬜7_2–7_6/7_8 — (covered by W/energy labs) |
 | c9_atom (12) | ⬜8_2_2 gold-foil deflection (D) · ⬜8_7 electron shells filling (C) · ⬜8_8 valency (C) · rest — |
