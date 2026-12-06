@@ -72,7 +72,12 @@ const EVSIMS = (() => {
     homologous_the_ch_ladder: { label: () => BI("Homologous CH₂ Ladder", "समसूत्री CH₂ सीढ़ी"), mount: b => carbonLab("homologous", b) },
     micelle_how_soap_lifts_oily_dirt: { label: () => BI("Micelle & Soap", "माइसेल व साबुन"), mount: b => carbonLab("micelle", b) },
     showcase_c10_life_spread_2: { label: () => BI("Photosynthesis", "प्रकाश संश्लेषण"), mount: b => lifeLab("photo", b) },
-    showcase_c10_life_spread_3: { label: () => BI("Transpiration", "वाष्पोत्सर्जन"), mount: b => lifeLab("transpire", b) }
+    showcase_c10_life_spread_3: { label: () => BI("Transpiration", "वाष्पोत्सर्जन"), mount: b => lifeLab("transpire", b) },
+    /* Class X — batch16: control (reflex, neuron) + repro (fission, pollination) */
+    flow_the_reflex_arc: { label: () => BI("Reflex Arc", "प्रतिवर्ती चाप"), mount: b => nerveLab("reflex", b) },
+    cell_neuron_structure: { label: () => BI("Neuron Structure", "न्यूरॉन संरचना"), mount: b => nerveLab("neuron", b) },
+    showcase_c10_repro_spread_2: { label: () => BI("Fission & Budding", "द्विखंडन व कलीकरण"), mount: b => bioLab("fission", b) },
+    showcase_c10_repro_spread_3: { label: () => BI("Pollination", "परागण"), mount: b => bioLab("pollination", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1399,6 +1404,187 @@ const EVSIMS = (() => {
   }
 
   /* ============================================================
+     Nerve labs — batch 16: reflex arc + neuron structure.
+     ============================================================ */
+  function nerveLab(mode, body) {
+    const hint = mode === "reflex"
+      ? BI("A stimulus fires — signal races to the cord and back.",
+          "उत्तेजना — संकेत तंत्रिका-तंतु से तंत्रिका-तंत्र तक दौड़ता।")
+      : BI("Pick a part — dendrite receives, axon sends.",
+          "अंग चुनें — दंतिका ग्रहण करती, अक्षीय अंत भेजती है।");
+    let controls = "";
+    if (mode === "reflex") controls =
+      '<div class="sim-seg" role="group" aria-label="Stimulus · उत्तेजना">' +
+      '<button type="button" data-nx="pinch" aria-pressed="true">' + BI("Pinch", "चुभन") + '</button>' +
+      '<button type="button" data-nx="heat" aria-pressed="false">' + BI("Heat", "गर्मी") + '</button></div>';
+    if (mode === "neuron") controls =
+      '<div class="sim-seg" role="group" aria-label="Part · अंग">' +
+      '<button type="button" data-np="dendrite" aria-pressed="true">' + BI("Dendrite", "दंतिका") + '</button>' +
+      '<button type="button" data-np="soma" aria-pressed="false">' + BI("Soma", "कोशिका-द्रव्य") + '</button>' +
+      '<button type="button" data-np="axon" aria-pressed="false">' + BI("Axon", "अक्षीय अंत") + '</button>' +
+      '<button type="button" data-np="synapse" aria-pressed="false">Synapse</button></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Nerve lab · तंत्रिका प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const nxSegs = [...body.querySelectorAll("[data-nx]")];
+    const npSegs = [...body.querySelectorAll("[data-np]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let nxKind = "pinch", npKind = "dendrite";
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      if (mode === "reflex") {
+        const rec = nxKind === "pinch" ? BI("Pain receptor", "पीड़ा ग्राही")
+                                       : BI("Heat receptor", "ताप ग्राही");
+        reads[0].textContent = rec;
+        reads[1].textContent = BI("Withdraw — no brain wait", "वापसी — मस्तिष्क प्रतीक्षा नहीं");
+        labA.textContent = BI("Receptor", "ग्राही");
+        labB.textContent = BI("Response", "प्रतिक्रिया");
+        eq.textContent = BI("stimulus → receptor → sensory nerve → cord → motor nerve → muscle",
+                            "उत्तेजना → ग्राही → इंद्रिय तंतु → तंत्र → मोटर तंतु → पेशी");
+        chip.textContent = BI("fastest route — skips the brain", "सबसे तेज़ मार्ग — मस्तिष्क छोड़ता");
+      } else {
+        const P = {
+          dendrite: [BI("Dendrite", "दंतिका"), BI("Receives signals", "संकेत ग्रहण")],
+          soma: [BI("Soma (cell body)", "कोशिका-द्रव्य"), BI("Integrates — nucleus lives here", "एकीकरण — केंद्रक यहीं")],
+          axon: [BI("Axon", "अक्षीय अंत"), BI("Carries impulse away", "आवेग बाहर भेजता")],
+          synapse: [BI("Synapse", "सिनैप्स"), BI("Gap — chemical handoff", "अंतराल — रासायनिक हस्तांतरण")]
+        }[npKind];
+        reads[0].textContent = P[0];
+        reads[1].textContent = P[1];
+        labA.textContent = BI("Part", "अंग");
+        labB.textContent = BI("Function", "कार्य");
+        eq.textContent = BI("one direction: dendrite → soma → axon → synapse",
+                            "एक दिशा: दंतिका → कोशिका-द्रव्य → अक्षीय → सिनैप्स");
+        chip.textContent = BI("impulse travels one way", "आवेग एक ही दिशा में चलता");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "reflex") {
+        /* body outline + arc path with traveling signal */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(180, 60); c.lineTo(180, 340);   /* back (cord) */
+        c.stroke();
+        c.fillStyle = "#5b7893"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("spinal cord", "मेरुरज्जु"), 180, 40);
+        /* hand at top with pinch/heat marker */
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 2.5;
+        c.strokeRect(420, 60, 120, 80);
+        c.fillStyle = nxKind === "pinch" ? "#ef5350" : "#ff8a5c";
+        c.beginPath(); c.arc(480, 100, 16 + Math.sin(pulse * 6) * 4, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif";
+        c.fillText(nxKind === "pinch" ? BI("pinch!", "चुभन!") : BI("hot!", "गर्म!"), 480, 148);
+        /* muscle at bottom */
+        c.fillStyle = "#7e57c2";
+        c.beginPath(); c.ellipse(480, 320, 60, 34, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#eaf6ff"; c.fillText(BI("muscle", "पेशी"), 480, 325);
+        /* path: hand→cord (sensory) and cord→muscle (motor) */
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(420, 100); c.quadraticCurveTo(300, 90, 180, 130); c.stroke();
+        c.strokeStyle = "#ffd166";
+        c.beginPath(); c.moveTo(180, 250); c.quadraticCurveTo(320, 300, 420, 320); c.stroke();
+        /* traveling pulse: sensory leg then motor leg (loop2.4s) */
+        const t2 = (pulse % 2.4) / 2.4;
+        let px2, py2, col;
+        if (t2 < 0.5) {
+          const u2 = t2 / 0.5;
+          const a2 = 1 - u2;
+          px2 = a2 * a2 * 420 + 2 * a2 * u2 * 300 + u2 * u2 * 180;
+          py2 = a2 * a2 * 100 + 2 * a2 * u2 * 90 + u2 * u2 * 130;
+          col = "#4fd1a5";
+        } else {
+          const u2 = (t2 - 0.5) / 0.5;
+          const a2 = 1 - u2;
+          px2 = a2 * a2 * 180 + 2 * a2 * u2 * 320 + u2 * u2 * 420;
+          py2 = a2 * a2 * 250 + 2 * a2 * u2 * 300 + u2 * u2 * 320;
+          col = "#ffd166";
+        }
+        c.fillStyle = col;
+        c.beginPath(); c.arc(px2, py2, 10, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("green: sensory · yellow: motor", "हरा: इंद्रिय · पीला: मोटर"), 320, 385);
+      } else {
+        /* neuron drawing with highlighted part */
+        const hi = npKind;
+        const col = p2 => (hi === p2 ? "#ffd166" : "#90a4ae");
+        /* dendrites (left branches) */
+        c.strokeStyle = col("dendrite"); c.lineWidth = hi === "dendrite" ? 5 : 3;
+        for (let i = -2; i <= 2; i++) {
+          c.beginPath();
+          c.moveTo(150, 210);
+          c.quadraticCurveTo(90, 210 + i * 40, 40, 190 + i * 55);
+          c.stroke();
+        }
+        /* soma */
+        c.fillStyle = hi === "soma" ? "#ffd166" : "#78909c";
+        c.beginPath(); c.ellipse(190, 210, 55, 48, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826"; c.beginPath(); c.arc(190, 210, 20, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#b0bec5"; c.font = "700 11px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("nucleus", 190, 214);
+        /* axon with myelin segments */
+        c.strokeStyle = col("axon"); c.lineWidth = hi === "axon" ? 6 : 4;
+        c.beginPath(); c.moveTo(245, 210); c.lineTo(560, 210); c.stroke();
+        c.fillStyle = hi === "axon" ? "#ffd166" : "#546e7a";
+        for (let i = 0; i < 5; i++) c.fillRect(270 + i * 58, 198, 42, 24);
+        /* synapse gap at right */
+        c.fillStyle = hi === "synapse" ? "#ffd166" : "#ef5350";
+        for (let i = 0; i < 4; i++) {
+          c.beginPath(); c.arc(575 + (i % 2) * 18, 195 + Math.floor(i / 2) * 30 + Math.sin(pulse * 4 + i) * 4, 6, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("signal flows left → right", "संकेत बाएँ → दाएँ"), 320, 330);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(npKind, 320, 385);
+      }
+    }
+    nxSegs.forEach(s2 => s2.addEventListener("click", () => {
+      nxKind = s2.dataset.nx;
+      nxSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    npSegs.forEach(s2 => s2.addEventListener("click", () => {
+      npKind = s2.dataset.np;
+      npSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+    };
+  }
+
+  /* ============================================================
      Carbon labs — batch 15: homologous CH₂ ladder + micelle.
      ============================================================ */
   function carbonLab(mode, body) {
@@ -2201,7 +2387,9 @@ const EVSIMS = (() => {
       variation: BI("Crossing over shuffles genes — more crossovers, more variety.",
                     "आनुवंशिक पुनर्व्यवस्था — अधिक क्रॉसओवर, अधिक विविधता।"),
       pollination: BI("Same flower or another plant — pollen decides the offspring.",
-                      "वही फूल या दूसरा पौधा — पराग ही संतान तय करता।")
+                      "वही फूल या दूसरा पौधा — पराग ही संतान तय करता।"),
+      fission: BI("One parent splits — or a bud grows and drops off.",
+                  "एक माता-पिता बँटता — या कली बनकर अलग होती।")
     }[mode];
     let controls = "";
     if (mode === "division") controls =
@@ -2217,6 +2405,10 @@ const EVSIMS = (() => {
       '<div class="sim-seg" role="group" aria-label="Pollination type · परागण प्रकार">' +
       '<button type="button" data-po="self" aria-pressed="true">' + BI("Self", "स्व-परागण") + '</button>' +
       '<button type="button" data-po="cross" aria-pressed="false">' + BI("Cross", "आलोक-परागण") + '</button></div>';
+    if (mode === "fission") controls =
+      '<div class="sim-seg" role="group" aria-label="Type · प्रकार">' +
+      '<button type="button" data-fi="binary" aria-pressed="true">' + BI("Binary fission", "द्विखंडन") + '</button>' +
+      '<button type="button" data-fi="budding" aria-pressed="false">' + BI("Budding", "कलीकरण") + '</button></div>';
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Reproduction demo · प्रजनन प्रदर्शन"></canvas></div>' +
       '<div class="sim-panel">' +
@@ -2235,9 +2427,10 @@ const EVSIMS = (() => {
     const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
     const dvSegs = [...body.querySelectorAll("[data-dv]")];
     const poSegs = [...body.querySelectorAll("[data-po]")];
+    const fiSegs = [...body.querySelectorAll("[data-fi]")];
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
-    let divKind = "mitosis", poKind = "self";
+    let divKind = "mitosis", poKind = "self", fiKind = "binary";
 
     function update() {
       if (mode === "division") {
@@ -2265,7 +2458,7 @@ const EVSIMS = (() => {
         chip.textContent = ev === 0 ? BI("parental types only — no variation", "केवल मातृ-पैतृक प्रकार — कोई भिन्नता नहीं")
           : ev >= 3 ? BI("high variation — new trait combinations", "उच्च भिन्नता — नए लक्षण संयोजन")
                     : BI("some variation appears", "कुछ भिन्नता दिखती");
-      } else {
+      } else if (mode === "pollination") {
         const cross = poKind === "cross";
         reads[0].textContent = cross ? BI("Another plant", "दूसरा पौधा") : BI("Same flower", "वही फूल");
         reads[1].textContent = cross ? BI("High", "उच्च") : BI("Low", "निम्न");
@@ -2278,6 +2471,20 @@ const EVSIMS = (() => {
                                       "आलोक-परागण विविधता बढ़ाता")
                                  : BI("self-pollination keeps traits stable",
                                       "स्व-परागण लक्षण स्थिर रखता");
+      } else {
+        const budding = fiKind === "budding";
+        reads[0].textContent = budding ? BI("Budding (Hydra)", "कलीकरण (हाइड्रा)")
+                                       : BI("Binary fission (Amoeba)", "द्विखंडन (अमीबा)");
+        reads[1].textContent = budding ? BI("Bud detaches as tiny copy", "कली छोटी प्रतिलिपि बनकर अलग")
+                                       : BI("1 →2 identical cells", "1 →2 समान कोशिकाएँ");
+        labA.textContent = BI("Process", "प्रक्रिया");
+        labB.textContent = BI("Outcome", "परिणाम");
+        eq.textContent = budding ? BI("parent grows a bud → bud drops off",
+                                      "माता-पिता पर कली → कली अलग होती")
+                                 : BI("nucleus divides → cell splits in two",
+                                      "केंद्रक बँटता → कोशिका दो में विभाजित");
+        chip.textContent = BI("asexual — one parent, clones",
+                              "अलैंगिक — एक माता-पिता, क्लोन");
       }
     }
     function drawChromosome(x2, y2, ang, col, split) {
@@ -2386,7 +2593,7 @@ const EVSIMS = (() => {
         c.fillText(BI("green = recombinant gametes", "हरा = पुनर्संयोजक युग्मज"), 505, 330);
         c.fillStyle = "#ffd166"; c.font = "700 15px Arial,sans-serif";
         c.fillText(pct.toFixed(1) + "% " + BI("recombinant", "पुनर्संयोजक"), 320, 70);
-      } else {
+      } else if (mode === "pollination") {
         const cross = poKind === "cross";
         /* two plants */
         function plant(px2, col) {
@@ -2429,6 +2636,44 @@ const EVSIMS = (() => {
         c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
         c.fillText(cross ? BI("pollen travels to another flower", "पराग दूसरे फूल तक जाता")
                          : BI("pollen lands on the same flower", "पराग उसी फूल पर पड़ता"), 320, 70);
+      } else {
+        const budding = fiKind === "budding";
+        if (!budding) {
+          /* binary fission: amoeba pinching in two */
+          const sep = (Math.sin(pulse * 1.6) + 1) / 2; /*0..1 */
+          const gap = 20 + sep * 90;
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+          c.fillStyle = "rgba(127,208,239,.25)";
+          c.beginPath(); c.ellipse(320 - gap / 2, 210, 90 - sep * 30, 80, 0, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+          c.beginPath(); c.ellipse(320 + gap / 2, 210, 90 - sep * 30, 80, 0, 0, Math.PI * 2);
+          c.fill(); c.stroke();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(320 - gap / 2, 210, 14, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(320 + gap / 2, 210, 14, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("nucleus splits first", "पहले केंद्रक बँटता"), 320, 340);
+        } else {
+          /* budding: hydra with bud growing */
+          c.strokeStyle = "#8fb7a0"; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(300, 350); c.quadraticCurveTo(290, 220, 310, 140); c.stroke();
+          /* tentacles */
+          c.lineWidth = 4;
+          for (let i = -3; i <= 3; i++) {
+            c.beginPath(); c.moveTo(310, 140);
+            c.quadraticCurveTo(310 + i * 22, 110, 310 + i * 30, 95 + Math.abs(i) * 8);
+            c.stroke();
+          }
+          /* bud grows with pulse */
+          const bud = 18 + ((Math.sin(pulse * 1.4) + 1) / 2) * 30;
+          c.fillStyle = "rgba(143,183,160,.7)";
+          c.beginPath(); c.arc(360, 220, bud, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#8fb7a0"; c.stroke();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(360, 220, 8, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("bud grows → detaches", "कली बढ़ती → अलग होती"), 320, 385);
+        }
       }
     }
     function fit() {
@@ -2457,6 +2702,11 @@ const EVSIMS = (() => {
     poSegs.forEach(s2 => s2.addEventListener("click", () => {
       poKind = s2.dataset.po;
       poSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    fiSegs.forEach(s2 => s2.addEventListener("click", () => {
+      fiKind = s2.dataset.fi;
+      fiSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);

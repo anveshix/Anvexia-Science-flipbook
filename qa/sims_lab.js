@@ -806,4 +806,48 @@ assert.strictEqual(trReads[0].textContent, "140%", "windy rate");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch15 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch16: reflex, neuron, fission, pollination-copy ------------ */
+const B16 = ["flow_the_reflex_arc", "cell_neuron_structure",
+             "showcase_c10_repro_spread_2", "showcase_c10_repro_spread_3"];
+B16.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch16 lab missing: " + id));
+/* reflex: pinch receptor; heat receptor */
+EVSIMS.open("flow_the_reflex_arc");
+ov = document.querySelector(".simmodal");
+let nrxReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(nrxReads[0].textContent, "Pain receptor", "pinch receptor");
+ov.querySelector('[data-nx="heat"]').click();
+assert.strictEqual(nrxReads[0].textContent, "Heat receptor", "heat receptor");
+assert.strictEqual(nrxReads[1].textContent, "Withdraw — no brain wait", "reflex response");
+ov.querySelector(".simmodal-close").click();
+/* neuron: dendrite receives; axon carries */
+EVSIMS.open("cell_neuron_structure");
+ov = document.querySelector(".simmodal");
+let nrReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(nrReads[0].textContent, "Dendrite", "default dendrite");
+assert.strictEqual(nrReads[1].textContent, "Receives signals", "dendrite function");
+ov.querySelector('[data-np="axon"]').click();
+assert.strictEqual(nrReads[0].textContent, "Axon", "axon part");
+assert(nrReads[1].textContent.includes("away"), "axon carries away");
+ov.querySelector(".simmodal-close").click();
+/* fission: binary vs budding */
+EVSIMS.open("showcase_c10_repro_spread_2");
+ov = document.querySelector(".simmodal");
+let fiReads = ov.querySelectorAll(".sim-read b");
+assert(fiReads[0].textContent.includes("Binary fission"), "default binary");
+assert(fiReads[1].textContent.includes("identical"), "1→2 identical");
+ov.querySelector('[data-fi="budding"]').click();
+assert(fiReads[0].textContent.includes("Budding"), "budding process");
+assert(fiReads[1].textContent.includes("Bud detaches"), "bud detaches");
+ov.querySelector(".simmodal-close").click();
+/* pollination copy: self/cross (reused bioLab mode) */
+EVSIMS.open("showcase_c10_repro_spread_3");
+ov = document.querySelector(".simmodal");
+let po2Reads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(po2Reads[0].textContent, "Same flower", "self default");
+ov.querySelector('[data-po="cross"]').click();
+assert.strictEqual(po2Reads[0].textContent, "Another plant", "cross pollen");
+assert.strictEqual(po2Reads[1].textContent, "High", "cross variation high");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch16 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×2 + nerve×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

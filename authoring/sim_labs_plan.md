@@ -37,8 +37,8 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c10_metals (8) | ✅3_3 reactivity series (D, batch14 `showcase_metals_and_non_metals_`) · ⬜3_5 extraction steps (D) · rest — |
 | c10_carbon (16) | ✅ allotrope switch diamond/graphite/fullerene (D, batch14 `allotrope_one_element_three_structur`) · ✅ homologous CH₂ ladder (C, batch15 `homologous_the_ch_ladder`) · ✅ micelle soap action (P, batch15 `micelle_how_soap_lifts_oily_dirt`) · rest — |
 | c10_life (9) | ✅ photosynthesis inputs/outputs (D, batch15 `showcase_c10_life_spread_2`) · ✅ transpiration (batch15 `showcase_c10_life_spread_3`) · ⬜ digestion flow (D) · ⬜ respiration — rest — |
-| c10_control (8) | ⬜6_4 reflex arc animation (D) · ⬜6_1 tropic movements (D) · rest — |
-| c10_repro (9) | ⬜7_2 fission/budding animation (P) · ⬜7_4 pollination in plants (D) · rest — |
+| c10_control (8) | ✅ reflex arc animation (D, batch16 `flow_the_reflex_arc`) · ✅ neuron structure (batch16 `cell_neuron_structure`) · ⬜6_1 tropic movements (D) · rest — |
+| c10_repro (9) | ✅ fission/budding animation (P, batch16 `showcase_c10_repro_spread_2`) · ✅ pollination in plants (D, batch16 `showcase_c10_repro_spread_3` reuses bioLab) · rest — |
 | c10_heredity (7) | ⬜8_3 monohybrid Punnett (C) · ⬜8_4 dihybrid Punnett (C) · ⬜8_6 sex determination XY (D) · rest — |
 | c10_light (10) | ✅ mirror formula lab (spread 4) · ⬜0 laws of reflection angle (D) · ⬜5 Snell's law (D) · ⬜8 lens formula (C — mirrorLab sibling) · ⬜9 lens power (C) · ⬜1/2/3/6/7 covered or — |
 | c10_eye (8) | ⬜10_3 myopia correction (D) · ⬜10_5 prism dispersion (D — covers10_6) · rest — |
