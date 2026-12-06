@@ -11,7 +11,8 @@
    interactive area — never over it. Keep this for all future changes. */
 const EVSIMS = (() => {
   const LABS = Object.assign(Object.create(null), {
-    c10_electricity_11_3: { label: () => BI("Ohm's Law Lab", "ओम का नियम प्रयोग"), mount: ohmsLaw }
+    c10_electricity_11_3: { label: () => BI("Ohm's Law Lab", "ओम का नियम प्रयोग"), mount: ohmsLaw },
+    mirrorformula_mirror_formula_magnificati: { label: () => BI("Ray Diagram Lab", "दर्पण आरेख प्रयोग"), mount: mirrorLab }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -218,6 +219,222 @@ const EVSIMS = (() => {
       cancelAnimationFrame(raf); ro.disconnect();
       ctl.forEach(c => c.removeEventListener("input", update));
       if (bench) { try { bench.dispose(); } catch (e) {} }
+    };
+  }
+
+  /* ========================== mirror ray lab ============================= */
+  /* NCERT sign convention: light runs left → right, the mirror sits at the
+     pole on the right, u is always negative, f < 0 concave / f > 0 convex.
+     Three construction rays (parallel→F, through F→parallel, through C→back)
+     all pass through the image; virtual parts are drawn dashed behind the
+     mirror. Static scene with marching dashes so the light looks alive. */
+  function mirrorLab(body) {
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Mirror ray diagram · दर्पण किरण आरेख"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + BI("Move the object, switch the mirror — the rays follow the rules.", "वस्तु खिसकाएँ, दर्पण बदलें — किरणें नियम पर चलेंगी।") + '</p>' +
+      '<div class="sim-seg" role="group" aria-label="Mirror type · दर्पण प्रकार">' +
+      '<button type="button" data-m="c" aria-pressed="true">' + BI("Concave", "अवतल") + '</button>' +
+      '<button type="button" data-m="v" aria-pressed="false">' + BI("Convex", "उत्तल") + '</button></div>' +
+      '<label class="sim-ctl"><span>' + BI("Object distance u", "वस्तु दूरी u") + '</span>' +
+      '<input type="range" min="6" max="60" step="1" value="30"><output>u = −30</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Focal length f", "फोकस दूरी f") + '</span>' +
+      '<input type="range" min="5" max="15" step="1" value="10"><output>f = −10</output></label>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>−15.0</b><span>' + BI("Image distance v", "प्रतिबिम्ब दूरी v") + '</span></div>' +
+      '<div class="sim-read"><b>−0.50</b><span>' + BI("Magnification m", "आवर्धन m") + '</span></div></div>' +
+      '<div class="sim-eq">1/f = 1/v + 1/u</div>' +
+      '<div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT signs: light travels left → right", "NCERT चिह्न: प्रकाश बाएँ → दाएँ") + '</p>' +
+      '</div>';
+
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ctl = [...body.querySelectorAll('input[type="range"]')];
+    const sU = ctl[0], sF = ctl[1];
+    const outU = sU.nextElementSibling, outF = sF.nextElementSibling;
+    const seg = [...body.querySelectorAll(".sim-seg button")];
+    const reads = body.querySelectorAll(".sim-read b");
+    const eq = body.querySelector(".sim-eq"), nature = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400, mx = 520, cy = 196, H = 2.5;
+    let conc = true, U = 30, F = 10, v = -15, m = -0.5, finV = true;
+    let S = 8, dash = 0, last = performance.now(), raf = 0, scale = 1;
+
+    const neg = x => "−" + Math.abs(x);
+    const signed = (x, d) => (x < 0 ? "−" : "+") + Math.abs(x).toFixed(d);
+    const fmtv = x => (x < 0 ? "−" : "+") + Math.abs(x).toFixed(1);
+
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+
+    function draw() {
+      const f = conc ? -F : F, u = -U;
+      const inv = 1 / f - 1 / u;
+      finV = Math.abs(inv) > 1e-9 && Math.abs(1 / inv) <= 60;
+      v = Math.abs(inv) > 1e-9 ? 1 / inv : Infinity;
+      m = isFinite(v) ? -v / u : Infinity;
+      const mh = finV ? m * H : null;
+      const y2 = H * f / (f - u);
+      const y3ok = Math.abs(2 * f - u) > 0.5;
+      const y3 = y3ok ? H * 2 * f / (2 * f - u) : null;
+      const vis = Math.max(U, finV ? Math.abs(v) : 0, 2 * F, 10);
+      const tall = Math.max(H, finV ? Math.abs(mh) : 0, Math.abs(y2), y3ok ? Math.abs(y3) : 0);
+      S = Math.min((mx - 66) / vis, (cy - 46) / (tall + 1.1));
+      const X = q => mx + q * S, Y = q => cy - q * S;
+      const xL = (34 - mx) / S; /* left canvas edge in units */
+
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+
+      /* principal axis + pole / focus / centre ticks */
+      c.strokeStyle = "#41607c"; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(24, cy); c.lineTo(LW - 16, cy); c.stroke();
+      c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
+      const tick = (qu, lab) => {
+        const px = X(qu);
+        if (px < 30 || px > mx - 4) return;
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 1.5;
+        c.beginPath(); c.moveTo(px, cy - 7); c.lineTo(px, cy + 7); c.stroke();
+        c.fillStyle = "#cfe3f5"; c.fillText(lab, px, cy + 24);
+      };
+      tick(0, "P"); tick(f, "F"); if (Math.abs(2 * f) < vis) tick(2 * f, "C");
+
+      /* mirror: concave ")" hatched on the back-right, convex "(" back-left */
+      const yM = Math.min(tall + 0.7, (cy - 26) / S);
+      c.strokeStyle = "#d7ecff"; c.lineWidth = 4;
+      c.beginPath();
+      for (let i = -14; i <= 14; i++) {
+        const yu = (i / 14) * yM;
+        const xu = conc ? 2 * f + Math.sqrt(Math.max(0, 4 * f * f - yu * yu))
+                        : 2 * f - Math.sqrt(Math.max(0, 4 * f * f - yu * yu));
+        const px = X(xu), py = Y(yu);
+        i === -14 ? c.moveTo(px, py) : c.lineTo(px, py);
+      }
+      c.stroke();
+      c.strokeStyle = "#5b7893"; c.lineWidth = 2;
+      for (let i = -6; i <= 6; i++) {
+        const yu = (i / 6) * yM * 0.94;
+        const xu = conc ? 2 * f + Math.sqrt(Math.max(0, 4 * f * f - yu * yu))
+                        : 2 * f - Math.sqrt(Math.max(0, 4 * f * f - yu * yu));
+        const px = X(xu), py = Y(yu);
+        c.beginPath(); c.moveTo(px, py); c.lineTo(px + (conc ? 11 : -11), py + 7); c.stroke();
+      }
+
+      /* three construction rays — incident solid, reflected solid on the real
+         side, dashed where the eye only traces them behind the mirror */
+      const ray = (pts, dashed) => {
+        if (!pts || pts.length < 2) return;
+        c.save();
+        c.strokeStyle = "#8fe3ff"; c.lineWidth = 2.2;
+        c.shadowColor = "#4ac6ff"; c.shadowBlur = 6;
+        if (dashed) { c.setLineDash([7, 6]); c.shadowBlur = 0; c.globalAlpha = 0.9; }
+        else { c.setLineDash([12, 8]); c.lineDashOffset = -dash; }
+        c.beginPath();
+        c.moveTo(X(pts[0][0]), Y(pts[0][1]));
+        for (let i = 1; i < pts.length; i++) c.lineTo(X(pts[i][0]), Y(pts[i][1]));
+        c.stroke();
+        c.restore();
+      };
+      const inc = [[u, H], [0, H]];
+      ray(inc); ray([[u, H], [0, y2]]);
+      if (y3ok) ray([[u, H], [0, y3]]);
+      /* R1: mirror → through F, on to the image (or the left edge) */
+      if (finV && v < 0) ray([[0, H], [v, mh]]);
+      else ray([[0, H], [xL, H * (1 - xL / f)]]);
+      if (finV && v > 0) ray([[0, H], [v, mh]], true);
+      /* R2: mirror → parallel, on to the image */
+      if (finV && v < 0) ray([[0, y2], [v, mh]]);
+      else ray([[0, y2], [xL, y2]]);
+      if (finV && v > 0) ray([[0, y2], [v, mh]], true);
+      /* R3: back along itself; dashed continuation when the image hides behind */
+      if (y3ok && finV && v > 0) ray([[0, y3], [v, mh]], true);
+
+      /* object and image arrows (image dashed when virtual) */
+      c.setLineDash([]);
+      const arrow = (x0, hTop, color, dashed, lab) => {
+        const px = X(x0), py = Y(hTop);
+        c.save();
+        if (dashed) c.setLineDash([6, 5]);
+        c.strokeStyle = color; c.fillStyle = color; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(px, cy); c.lineTo(px, py); c.stroke();
+        const dir = hTop >= 0 ? -1 : 1;
+        c.beginPath();
+        c.moveTo(px, py);
+        c.lineTo(px - 6, py + dir * 10);
+        c.lineTo(px + 6, py + dir * 10);
+        c.closePath(); c.fill();
+        c.restore();
+        c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(lab, px + (x0 < u / 2 ? -14 : 14), py + (hTop >= 0 ? -4 : 14));
+      };
+      arrow(u, H, "#ff8a5c", false, "O");
+      if (finV) arrow(v, mh, "#4fd1a5", v > 0, "I");
+
+      /* dimension brackets under the axis, textbook style */
+      const dim = (x0, lab, color) => {
+        const a = X(x0), b = X(0), yd = cy + 66;
+        c.strokeStyle = color; c.lineWidth = 1.2;
+        c.save(); c.setLineDash([4, 4]); c.globalAlpha = 0.8;
+        c.beginPath(); c.moveTo(a, cy + 8); c.lineTo(a, yd); c.stroke();
+        c.restore();
+        c.beginPath(); c.moveTo(a, yd); c.lineTo(b, yd); c.stroke();
+        [a, b].forEach(px => { c.beginPath(); c.moveTo(px, yd - 5); c.lineTo(px, yd + 5); c.stroke(); });
+        c.fillStyle = color; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(lab, (a + b) / 2, yd - 9);
+      };
+      dim(u, "u = " + neg(U), "#ffd166");
+      if (finV) dim(v, "v = " + fmtv(v), v < 0 ? "#8fe3ff" : "#4fd1a5");
+
+      if (!finV) {
+        c.fillStyle = "#ff9d8a"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("u = f  →  image at infinity", "u = f  →  प्रतिबिम्ब अनंत पर"), mx - 150, cy - 46);
+      }
+    }
+
+    function update() {
+      U = +sU.value; F = +sF.value;
+      outU.textContent = "u = " + neg(U);
+      outF.textContent = "f = " + (conc ? neg(F) : "+" + F);
+      draw();
+      const fin = finV && isFinite(v);
+      reads[0].textContent = fin ? fmtv(v) : "∞";
+      reads[1].textContent = fin ? signed(m, 2) : "∞";
+      nature.textContent = !fin
+        ? BI("At infinity", "अनंत पर")
+        : v < 0 ? BI("Real, inverted", "वास्तविक, उल्टा")
+                : BI("Virtual, erect", "आभासी, सीधा");
+      eq.textContent = fin
+        ? "1/(" + (conc ? neg(F) : "+" + F) + ") = 1/(" + reads[0].textContent + ") + 1/(" + neg(U) + ")"
+        : "1/f = 1/v + 1/u → v = ∞";
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      dash += dt * 42;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ctl.forEach(c => c.addEventListener("input", update));
+    seg.forEach(b => b.addEventListener("click", () => {
+      conc = b.dataset.m === "c";
+      seg.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.m === (conc ? "c" : "v"))));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    fit(); update();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ctl.forEach(c => c.removeEventListener("input", update));
+      /* the toggle buttons die with the overlay DOM — nothing else to free */
     };
   }
 

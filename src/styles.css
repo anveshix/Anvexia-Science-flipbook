@@ -1557,6 +1557,11 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
 .sim-read b{display:block;font-size:20px;color:#4fd1a5}
 .sim-read span{display:block;margin-top:2px;font:600 11.5px Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#9fc3dd}
 .sim-eq{background:#12293f;border:1px dashed #2f9fd0;border-radius:8px;padding:7px 9px;text-align:center;font:700 15px Georgia,serif;color:#eaf6ff}
+.sim-seg{display:flex;gap:6px}
+.sim-seg button{flex:1;min-height:34px;border:1px solid #2f6db0;border-radius:7px;background:#12293f;color:#d9edfa;font:700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer}
+.sim-seg button[aria-pressed="true"]{background:#1F5FBF;border-color:#7fc3ff;color:#fff}
+.sim-seg button:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
+.sim-nature{background:#12293f;border:1px solid #274b68;border-radius:8px;padding:7px 9px;text-align:center;font:700 13.5px Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#4fd1a5}
 .sim-graph{display:block;align-self:center}
 .sim-cap{margin:0;font:600 12px/1.4 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#9fc3dd;text-align:center}
 @media (max-width:840px){
