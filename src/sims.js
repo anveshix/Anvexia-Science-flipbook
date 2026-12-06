@@ -20,7 +20,11 @@ const EVSIMS = (() => {
     cell_the_cell_is_the_basic_unit: { label: () => BI("Cell Explorer", "कोशिका अन्वेषक"), mount: b => cellLab("cell", b) },
     osmosis_osmosis_across_the_membran: { label: () => BI("Osmosis Lab", "परासरण प्रयोग"), mount: b => cellLab("osmosis", b) },
     photosynthesis_chloroplasts_capture_light: { label: () => BI("Photosynthesis Lab", "प्रकाश संश्लेषण प्रयोग"), mount: b => cellLab("photosynthesis", b) },
-    c9_tissues_3_5: { label: () => BI("Xylem & Phloem Transport", "जाइलम-फ्लोएम परिवहन"), mount: transportLab }
+    c9_tissues_3_5: { label: () => BI("Xylem & Phloem Transport", "जाइलम-फ्लोएम परिवहन"), mount: transportLab },
+    c9_motion_4_2: { label: () => BI("Distance & Displacement", "दूरी व विस्थापन"), mount: b => motionLab("walker", b) },
+    c9_motion_4_6: { label: () => BI("Distance–Time Graph", "दूरी–समय आलेख"), mount: b => motionLab("dt", b) },
+    c9_motion_4_7: { label: () => BI("Velocity–Time Graph", "वेग–समय आलेख"), mount: b => motionLab("vt", b) },
+    c9_motion_4_9: { label: () => BI("Uniform Circular Motion", "एकसमान वृत्तीय गति"), mount: b => motionLab("circ", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -756,6 +760,285 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Motion labs — batch 4 (c9_motion): walker (distance vs
+     displacement), d–t graph, v–t graph, uniform circular.
+     ============================================================ */
+  function motionLab(mode, body) {
+    const hint = {
+      walker: BI("Walk the loop — distance grows, displacement takes the shortcut.",
+                 "चक्कर लगाएँ — दूरी बढ़ती है, विस्थापन सीधा रास्ता लेता है।"),
+      dt: BI("Steeper line means faster — the slope IS the speed.",
+             "तीखी रेखा = तेज़ — ढाल ही चाल है।"),
+      vt: BI("Area under the line is the displacement.",
+             "रेखा के नीचे का क्षेत्रफल = विस्थापन।"),
+      circ: BI("Speed stays the same — direction keeps turning.",
+               "चाल समान — दिशा बदलती रहती है।")
+    }[mode];
+    const ctl = {
+      walker: '<label class="sim-ctl"><span>' + BI("Distance walked", "चली गई दूरी") + '</span>' +
+        '<input type="range" min="0" max="70" step="0.5" value="0"><output>0.0 m</output></label>',
+      dt: '<label class="sim-ctl"><span>' + BI("Speed", "चाल") + '</span>' +
+        '<input type="range" min="0" max="10" step="0.5" value="3"><output>3.0 m/s</output></label>',
+      vt: '<label class="sim-ctl"><span>' + BI("Initial velocity u", "प्रारंभिक वेग u") + '</span>' +
+        '<input type="range" min="0" max="10" step="0.5" value="0"><output>0.0 m/s</output></label>' +
+        '<label class="sim-ctl"><span>' + BI("Acceleration a", "त्वरण a") + '</span>' +
+        '<input type="range" min="-3" max="5" step="0.5" value="2"><output>2.0 m/s²</output></label>',
+      circ: '<label class="sim-ctl"><span>' + BI("Radius r", "त्रिज्या r") + '</span>' +
+        '<input type="range" min="1" max="10" step="0.5" value="3"><output>3.0 m</output></label>' +
+        '<label class="sim-ctl"><span>' + BI("Speed v", "चाल v") + '</span>' +
+        '<input type="range" min="1" max="10" step="0.5" value="4"><output>4.0 m/s</output></label>'
+    }[mode];
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Motion graph · गति आलेख"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + ctl +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT motion graphs · गति आलेख", "गति आलेख") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    /* walker path: A(80,320)→B(400,320)→C(400,80)→D(80,80)→A,16 px per metre */
+    const PATH = [[80, 320], [400, 320], [400, 80], [80, 80], [80, 320]];
+    const LEGS = [20, 15, 20, 15];
+
+    function walkerPos(dWalk) {
+      let d = dWalk;
+      for (let i = 0; i < LEGS.length; i++) {
+        if (d <= LEGS[i] || i === LEGS.length - 1) {
+          const t2 = Math.min(1, d / LEGS[i]);
+          return [PATH[i][0] + (PATH[i + 1][0] - PATH[i][0]) * t2,
+                  PATH[i][1] + (PATH[i + 1][1] - PATH[i][1]) * t2];
+        }
+        d -= LEGS[i];
+      }
+      return PATH[0];
+    }
+    function update() {
+      if (mode === "walker") {
+        const dW = +ranges[0].value;
+        outs[0].textContent = dW.toFixed(1) + " m";
+        const [px2, py2] = walkerPos(dW);
+        const disp = Math.hypot(px2 - 80, py2 - 320) / 16;
+        reads[0].textContent = dW.toFixed(1) + " m";
+        reads[1].textContent = disp.toFixed(1) + " m";
+        labA.textContent = BI("Distance", "दूरी");
+        labB.textContent = BI("Displacement", "विस्थापन");
+        eq.textContent = BI("displacement ≤ distance; = 0 back at start",
+                            "विस्थापन ≤ दूरी; शुरू पर लौटने पर = 0");
+        chip.textContent = dW > 0 && disp < 0.05
+          ? BI("loop closed — displacement zero", "चक्कर पूरा — विस्थापन शून्य")
+          : BI("shortest straight line from the start", "शुरुआत से सीधी सबसे छोटी रेखा");
+      } else if (mode === "dt") {
+        const v = +ranges[0].value;
+        outs[0].textContent = v.toFixed(1) + " m/s";
+        reads[0].textContent = v.toFixed(1) + " m/s";
+        reads[1].textContent = (v * 10).toFixed(1) + " m";
+        labA.textContent = BI("Speed (slope)", "चाल (ढाल)");
+        labB.textContent = BI("Distance at t = 10 s", "t =10 s पर दूरी");
+        eq.textContent = BI("slope = Δd / Δt", "ढाल = Δd / Δt");
+        chip.textContent = v === 0 ? BI("at rest — flat line", "विश्राम — समतल रेखा")
+                                   : BI("steeper line = greater speed", "तीखी रेखा = अधिक चाल");
+      } else if (mode === "vt") {
+        const u = +ranges[0].value, a = +ranges[1].value;
+        outs[0].textContent = u.toFixed(1) + " m/s";
+        outs[1].textContent = a.toFixed(1) + " m/s²";
+        const v5 = u + a * 5, s5 = u * 5 + 0.5 * a * 25;
+        reads[0].textContent = v5.toFixed(1) + " m/s";
+        reads[1].textContent = s5.toFixed(1) + " m";
+        labA.textContent = BI("v at t = 5 s", "t =5 s पर v");
+        labB.textContent = BI("Displacement (area)", "विस्थापन (क्षेत्रफल)");
+        eq.textContent = BI("area under v–t = displacement; v = u + at",
+                            "v–t का क्षेत्रफल = विस्थापन; v = u + at");
+        chip.textContent = a > 0 ? BI("speeding up", "तेज़ हो रही है")
+          : a < 0 ? BI("slowing down", "धीमी हो रही है")
+                  : BI("uniform velocity", "एकसमान वेग");
+      } else {
+        const r2 = +ranges[0].value, v = +ranges[1].value;
+        outs[0].textContent = r2.toFixed(1) + " m";
+        outs[1].textContent = v.toFixed(1) + " m/s";
+        const T = 2 * Math.PI * r2 / v, w = v / r2;
+        reads[0].textContent = T.toFixed(1) + " s";
+        reads[1].textContent = w.toFixed(1) + " rad/s";
+        labA.textContent = BI("Time period T", "आवर्तकाल T");
+        labB.textContent = BI("Angular speed ω", "कोणीय चाल ω");
+        eq.textContent = BI("v = ω r · T = 2πr / v", "v = ω r · T =2πr / v");
+        chip.textContent = BI("speed constant, direction changing", "चाल समान, दिशा बदलती");
+      }
+    }
+    function axes(x0, y0, w2, h2, xLab, yLab) {
+      const c = ctx;
+      c.strokeStyle = "#41607c"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y0 - h2); c.moveTo(x0, y0);
+      c.lineTo(x0 + w2, y0); c.stroke();
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
+      c.fillText(xLab, x0 + w2 - 40, y0 + 26);
+      c.save(); c.translate(x0 - 34, y0 - h2 + 46); c.rotate(-Math.PI / 2);
+      c.fillText(yLab, 0, 0); c.restore();
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "walker") {
+        const dW = +ranges[0].value;
+        /* full path */
+        c.strokeStyle = "#2c4a63"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(PATH[0][0], PATH[0][1]);
+        PATH.slice(1).forEach(p2 => c.lineTo(p2[0], p2[1]));
+        c.stroke();
+        /* walked portion */
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(PATH[0][0], PATH[0][1]);
+        let d = dW;
+        for (let i = 0; i < LEGS.length && d > 0; i++) {
+          const seg = Math.min(d, LEGS[i]);
+          const t2 = seg / LEGS[i];
+          c.lineTo(PATH[i][0] + (PATH[i + 1][0] - PATH[i][0]) * t2,
+                   PATH[i][1] + (PATH[i + 1][1] - PATH[i][1]) * t2);
+          d -= seg;
+        }
+        c.stroke();
+        const [px2, py2] = walkerPos(dW);
+        /* displacement arrow */
+        c.strokeStyle = "#ffd166"; c.fillStyle = "#ffd166"; c.lineWidth = 2.5;
+        c.setLineDash([7, 6]);
+        c.beginPath(); c.moveTo(80, 320); c.lineTo(px2, py2); c.stroke();
+        c.setLineDash([]);
+        c.beginPath(); c.arc(px2, py2, 8, 0, Math.PI * 2); c.fill();
+        c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillStyle = "#7fd0ef"; c.fillText("A", 80, 348);
+        c.fillStyle = "#ffd166"; c.fillText(BI("displacement", "विस्थापन"), (80 + px2) / 2, (320 + py2) / 2 - 10);
+        c.fillStyle = "#9fc3dd"; c.textAlign = "left";
+        c.fillText("20 m →", 220, 348);
+        c.fillText("↑15 m", 412, 200);
+        c.fillText("←20 m", 200, 68);
+        c.fillText("↓15 m", 44, 200);
+      } else if (mode === "dt") {
+        const v = +ranges[0].value;
+        const x0 = 70, y0 = 330, w2 = 520, h2 = 270;
+        /* grid */
+        c.strokeStyle = "#1d3b52"; c.lineWidth = 1;
+        for (let i = 1; i <= 10; i++) {
+          c.beginPath(); c.moveTo(x0 + (i / 10) * w2, y0); c.lineTo(x0 + (i / 10) * w2, y0 - h2); c.stroke();
+        }
+        for (let i = 1; i <= 5; i++) {
+          c.beginPath(); c.moveTo(x0, y0 - (i / 5) * h2); c.lineTo(x0 + w2, y0 - (i / 5) * h2); c.stroke();
+        }
+        axes(x0, y0, w2, h2, "t (s)", "d (m)");
+        c.fillStyle = "#5b7893"; c.font = "11px Arial,sans-serif";
+        c.fillText("10", x0 + w2 - 6, y0 + 16);
+        c.fillText("100", x0 - 26, y0 - h2 + 10);
+        /* the d–t line: d = v·t (t to10 s, d scale100 m) */
+        const dEnd = v * 10;
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(x0, y0);
+        c.lineTo(x0 + w2, y0 - (dEnd / 100) * h2); c.stroke();
+        /* slope triangle */
+        if (v > 0) {
+          c.strokeStyle = "#ffd166"; c.setLineDash([6, 5]); c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(x0 + w2 * 0.5, y0 - (v * 5 / 100) * h2);
+          c.lineTo(x0 + w2, y0 - (v * 5 / 100) * h2);
+          c.lineTo(x0 + w2, y0 - (v * 10 / 100) * h2);
+          c.closePath(); c.stroke(); c.setLineDash([]);
+          c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "left";
+          c.fillText("slope = " + v.toFixed(1) + " m/s", x0 + w2 * 0.52, y0 - (v * 5 / 100) * h2 - 10);
+        }
+      } else if (mode === "vt") {
+        const u = +ranges[0].value, a = +ranges[1].value;
+        const x0 = 70, y0 = 250, w2 = 520, h2 = 200; /* y0 = zero line (v can go negative) */
+        /* grid */
+        c.strokeStyle = "#1d3b52"; c.lineWidth = 1;
+        for (let i = 1; i <= 5; i++) {
+          c.beginPath(); c.moveTo(x0 + (i / 5) * w2, y0 - h2); c.lineTo(x0 + (i / 5) * w2, y0 + 90); c.stroke();
+        }
+        axes(x0, y0 + 90, w2, h2 + 90, "t (s)", "v (m/s)");
+        c.strokeStyle = "#41607c"; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + w2, y0); c.stroke();
+        c.fillStyle = "#5b7893"; c.font = "11px Arial,sans-serif"; c.textAlign = "right";
+        c.fillText("0", x0 - 6, y0 + 4);
+        c.fillText("5 s", x0 + w2, y0 + 90 + 16);
+        /* v = u + at over0..5 s, v axis −15..25 → h2 px for25 above zero */
+        const vy = v2 => y0 - (v2 / 25) * h2;
+        const v5 = u + a * 5;
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(x0, vy(u)); c.lineTo(x0 + w2, vy(v5)); c.stroke();
+        /* area shading (trapezoid, clipped at zero line visually simple) */
+        c.fillStyle = "rgba(255,209,102,.18)";
+        c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, vy(u));
+        c.lineTo(x0 + w2, vy(v5)); c.lineTo(x0 + w2, y0); c.closePath(); c.fill();
+        c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "left";
+        c.fillText(BI("area = displacement", "क्षेत्रफल = विस्थापन"), x0 + 150, y0 - 40);
+      } else {
+        const r2 = +ranges[0].value, v = +ranges[1].value;
+        const cx2 = 320, cy2 = 210, R = 24 + r2 * 13;
+        /* circle path */
+        c.strokeStyle = "#2c4a63"; c.lineWidth = 4;
+        c.beginPath(); c.arc(cx2, cy2, R, 0, Math.PI * 2); c.stroke();
+        const ang = pulse * (v / r2);
+        const bx2 = cx2 + Math.cos(ang) * R, by2 = cy2 + Math.sin(ang) * R;
+        /* radius */
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(cx2, cy2); c.lineTo(bx2, by2); c.stroke();
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("r = " + r2.toFixed(1) + " m", (cx2 + bx2) / 2, (cy2 + by2) / 2 - 8);
+        /* velocity tangent (perpendicular) */
+        const tx2 = -Math.sin(ang), ty2 = Math.cos(ang);
+        c.strokeStyle = "#ffd166"; c.fillStyle = "#ffd166"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(bx2, by2); c.lineTo(bx2 + tx2 * 56, by2 + ty2 * 56); c.stroke();
+        c.beginPath();
+        const ex2 = bx2 + tx2 * 56, ey2 = by2 + ty2 * 56;
+        c.moveTo(ex2, ey2);
+        c.lineTo(ex2 - tx2 * 12 - Math.cos(ang) * 6, ey2 - ty2 * 12 - Math.sin(ang) * 6);
+        c.lineTo(ex2 - tx2 * 12 + Math.cos(ang) * 6, ey2 - ty2 * 12 + Math.sin(ang) * 6);
+        c.closePath(); c.fill();
+        c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif";
+        c.fillText("v = " + v.toFixed(1) + " m/s", ex2 + 18, ey2);
+        /* ball + centre */
+        c.fillStyle = "#4fd1a5";
+        c.beginPath(); c.arc(bx2, by2, 10, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#eaf6ff";
+        c.beginPath(); c.arc(cx2, cy2, 5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "left";
+        c.fillText(BI("v always tangent to the circle", "v सदैव वृत्त की स्पर्शरेखा"), 150, 375);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 

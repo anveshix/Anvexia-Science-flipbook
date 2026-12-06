@@ -237,4 +237,57 @@ assert.strictEqual(ov.querySelector('[data-v="p"]').getAttribute("aria-pressed")
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "transport lab closes cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport labs — registry, math, drawing, close paths PASS");
+/* ------------------- motion labs (batch 4: c9_motion) ------------------- */
+const MOTION = ["c9_motion_4_2", "c9_motion_4_6", "c9_motion_4_7", "c9_motion_4_9"];
+MOTION.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "motion lab missing: " + id));
+/* walker: distance vs displacement around the loop */
+EVSIMS.open("c9_motion_4_2");
+ov = document.querySelector(".simmodal");
+let wReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(wReads[0].textContent, "0.0 m", "starts at zero distance");
+assert.strictEqual(wReads[1].textContent, "0.0 m", "starts at zero displacement");
+let wR = ov.querySelector('input[type="range"]');
+wR.value = "35"; wR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(wReads[0].textContent, "35.0 m", "half loop distance");
+assert.strictEqual(wReads[1].textContent, "25.0 m", "corner C displacement √(20²+15²): " + wReads[1].textContent);
+wR.value = "70"; wR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(wReads[1].textContent, "0.0 m", "loop closed displacement zero");
+assert(ov.querySelector(".sim-nature").textContent.includes("zero"), "loop-closed chip");
+ov.querySelector(".simmodal-close").click();
+/* d–t graph: slope = speed */
+EVSIMS.open("c9_motion_4_6");
+ov = document.querySelector(".simmodal");
+let dReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(dReads[0].textContent, "3.0 m/s", "default slope3");
+assert.strictEqual(dReads[1].textContent, "30.0 m", "d at t=10");
+let dR = ov.querySelector('input[type="range"]');
+dR.value = "7"; dR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(dReads[0].textContent, "7.0 m/s", "slope7");
+ov.querySelector(".simmodal-close").click();
+/* v–t graph: v = u + at, area = displacement */
+EVSIMS.open("c9_motion_4_7");
+ov = document.querySelector(".simmodal");
+let vReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(vReads[0].textContent, "10.0 m/s", "u0 a2 → v(5)=10");
+assert.strictEqual(vReads[1].textContent, "25.0 m", "area = 25");
+let vRs = ov.querySelectorAll('input[type="range"]');
+vRs[1].value = "-2"; vRs[1].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(vReads[0].textContent, "-10.0 m/s", "retardation v(5)=−10");
+assert.strictEqual(ov.querySelector(".sim-nature").textContent.includes("slowing"), true, "slowing chip");
+vRs[1].value = "0"; vRs[1].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(ov.querySelector(".sim-nature").textContent.includes("uniform"), "uniform chip at a=0");
+ov.querySelector(".simmodal-close").click();
+/* uniform circular motion: T = 2πr/v, ω = v/r */
+EVSIMS.open("c9_motion_4_9");
+ov = document.querySelector(".simmodal");
+let cReads2 = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(cReads2[0].textContent, "4.7 s", "T r3 v4 = 4.7: " + cReads2[0].textContent);
+assert.strictEqual(cReads2[1].textContent, "1.3 rad/s", "ω = 4/3");
+let cRs = ov.querySelectorAll('input[type="range"]');
+cRs[0].value = "2"; cRs[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(cReads2[0].textContent, "3.1 s", "T r2 v4 = π ≈3.1");
+assert.strictEqual(cReads2[1].textContent, "2.0 rad/s", "ω = 2");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "motion labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 labs — registry, math, drawing, close paths PASS");
