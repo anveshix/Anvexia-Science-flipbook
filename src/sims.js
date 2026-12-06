@@ -39,7 +39,10 @@ const EVSIMS = (() => {
     c9_atom_8_7: { label: () => BI("Electron Shells", "इलेक्ट्रॉन कक्षाएँ"), mount: b => atomLab("shells", b) },
     c9_atom_8_8: { label: () => BI("Valency & Electron Dots", "संयोजकता व बिंदु"), mount: b => atomLab("valency", b) },
     c9_atomic_foundations_9_4_1: { label: () => BI("Covalent Sharing", "सहसंयोजक साझा"), mount: b => atomLab("covalent", b) },
-    c9_atomic_foundations_9_4_2: { label: () => BI("Ionic Transfer", "आयनिक हस्तांतरण"), mount: b => atomLab("ionic", b) }
+    c9_atomic_foundations_9_4_2: { label: () => BI("Ionic Transfer", "आयनिक हस्तांतरण"), mount: b => atomLab("ionic", b) },
+    c9_sound_10_6: { label: () => BI("Wave Characteristics", "तरंग विशेषताएँ"), mount: b => soundLab("wave", b) },
+    c9_sound_10_6_3: { label: () => BI("Speed of Sound", "ध्वनि की चाल"), mount: b => soundLab("speed", b) },
+    c9_sound_10_7_1: { label: () => BI("Echo & Distance", "प्रतिध्वनि व दूरी"), mount: b => soundLab("echo", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -775,6 +778,206 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Sound labs — batch 9 (c9_sound): wave characteristics,
+     speed of sound vs temperature, echo distance-time.
+     ============================================================ */
+  function soundLab(mode, body) {
+    const hint = {
+      wave: BI("Stretch the wave — amplitude and frequency at will.",
+               "तरंग खिंचें — आयाम व आवृत्ति अपनी मर्ज़ी से।"),
+      speed: BI("Warmer air — faster sound.",
+                "गर्म हवा — तेज़ ध्वनि।"),
+      echo: BI("Double the distance — double the wait for the echo.",
+               "दूरी दुगुनी — प्रतिध्वनि में दुगुनी देरी।")
+    }[mode];
+    const ctl = {
+      wave: '<label class="sim-ctl"><span>' + BI("Frequency f", "आवृत्ति f") + '</span>' +
+        '<input type="range" min="1" max="8" step="1" value="4"><output>4 Hz</output></label>' +
+        '<label class="sim-ctl"><span>' + BI("Amplitude A", "आयाम A") + '</span>' +
+        '<input type="range" min="1" max="8" step="1" value="4"><output>4</output></label>',
+      speed: '<label class="sim-ctl"><span>' + BI("Air temperature", "वायु ताप") + '</span>' +
+        '<input type="range" min="0" max="50" step="1" value="20"><output>20 °C</output></label>',
+      echo: '<label class="sim-ctl"><span>' + BI("Distance to wall", "भित्ति तक दूरी") + '</span>' +
+        '<input type="range" min="10" max="500" step="10" value="170"><output>170 m</output></label>'
+    }[mode];
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Sound wave · ध्वनि तरंग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + ctl +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT sound · ध्वनि", "ध्वनि") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+
+    function update() {
+      if (mode === "wave") {
+        const f = +ranges[0].value, A = +ranges[1].value;
+        outs[0].textContent = f + " Hz"; outs[1].textContent = A;
+        const v = 100; /* cm/s teaching medium */
+        const lam = v / f;
+        reads[0].textContent = lam.toFixed(1) + " cm";
+        reads[1].textContent = (1 / f).toFixed(3) + " s";
+        labA.textContent = BI("Wavelength λ", "तरंगदैर्ध्य λ");
+        labB.textContent = BI("Period T", "आवर्तकाल T");
+        eq.textContent = BI("v = f λ → " + v + " = " + f + " × " + lam.toFixed(1) + " cm/s",
+                            "v = f λ → " + v + " = " + f + " × " + lam.toFixed(1) + " cm/s");
+        chip.textContent = BI("bigger A = louder · bigger f = shriller",
+                              "बड़ा A = तेज़ · बड़ा f = तीखा");
+      } else if (mode === "speed") {
+        const T = +ranges[0].value;
+        outs[0].textContent = T + " °C";
+        const v = 331 + 0.6 * T;
+        reads[0].textContent = v.toFixed(1) + " m/s";
+        reads[1].textContent = T + " °C";
+        labA.textContent = BI("Speed in air", "वायु में चाल");
+        labB.textContent = BI("Temperature", "ताप");
+        eq.textContent = BI("v = 331 + 0.6 T → " + v.toFixed(1) + " m/s",
+                            "v =331 +0.6 T → " + v.toFixed(1) + " m/s");
+        chip.textContent = T >= 35 ? BI("hot air — faster molecules, faster sound", "गर्म हवा — तेज़ अणु, तेज़ ध्वनि")
+          : T <= 10 ? BI("cold air — slower sound", "ठंडी हवा — धीमी ध्वनि")
+                    : BI("sound needs a medium — it travels in air", "ध्वनि को माध्यम चाहिए — हवा में चलती");
+      } else {
+        const d = +ranges[0].value;
+        outs[0].textContent = d + " m";
+        const t = 2 * d / 340;
+        reads[0].textContent = t.toFixed(2) + " s";
+        reads[1].textContent = d + " m";
+        labA.textContent = BI("Echo returns after", "प्रतिध्वनि लौटे");
+        labB.textContent = BI("One-way distance", "एक-दिशा दूरी");
+        eq.textContent = BI("time = 2d / v → 2×" + d + " /340 = " + t.toFixed(2) + " s",
+                            "समय =2d / v →2×" + d + " /340 = " + t.toFixed(2) + " s");
+        chip.textContent = BI("sound goes there and back —2d", "ध्वनि जाती और लौटती —2d");
+      }
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "wave") {
+        const f = +ranges[0].value, A = +ranges[1].value;
+        const mid = 210, amp = 12 + A * 14;
+        /* axis */
+        c.strokeStyle = "#41607c"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(40, mid); c.lineTo(600, mid); c.stroke();
+        /* live sine */
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 3.5;
+        c.beginPath();
+        const lamPx = 560 / (f * 1.5); /* f cycles across */
+        for (let x2 = 40; x2 <= 600; x2 += 4) {
+          const y2 = mid - Math.sin((x2 - 40) / lamPx * Math.PI * 2 + pulse * 4) * amp;
+          if (x2 === 40) c.moveTo(x2, y2); else c.lineTo(x2, y2);
+        }
+        c.stroke();
+        /* λ marker between two crests */
+        const c1x = 40 + lamPx * 0.25 + pulse * 0, c2x = c1x + lamPx;
+        c.strokeStyle = "#ffd166"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(c1x, 60); c.lineTo(c2x, 60); c.stroke();
+        c.beginPath(); c.moveTo(c1x, 54); c.lineTo(c1x, 66); c.moveTo(c2x, 54); c.lineTo(c2x, 66); c.stroke();
+        c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("λ = " + (100 / f).toFixed(1) + " cm", (c1x + c2x) / 2, 48);
+        /* amplitude marker */
+        c.strokeStyle = "#ff8a5c";
+        c.beginPath(); c.moveTo(560, mid); c.lineTo(560, mid - amp); c.stroke();
+        c.fillStyle = "#ff8a5c"; c.fillText("A", 574, mid - amp / 2);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(f + " Hz · " + A + " amplitude", 320, 375);
+      } else if (mode === "speed") {
+        const T = +ranges[0].value;
+        const v = 331 + 0.6 * T;
+        /* speaker */
+        c.fillStyle = "#8a6d3b"; c.fillRect(70, 170, 54, 70);
+        c.fillStyle = "#eaf6ff"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("SRC", 97, 250);
+        /* expanding wavefronts — spacing grows with v */
+        const spacing = 40 + (v - 331) * 0.9;
+        for (let i = 0; i < 6; i++) {
+          const x2 = 140 + ((i * spacing + pulse * v * 0.7) % 460);
+          c.strokeStyle = "rgba(127,208,239," + (0.75 - (x2 - 140) / 700) + ")";
+          c.lineWidth = 3;
+          c.beginPath(); c.arc(124, 205, x2 - 124, -0.9, 0.9); c.stroke();
+        }
+        c.fillStyle = "#ffd166"; c.font = "700 16px Arial,sans-serif";
+        c.fillText(v.toFixed(1) + " m/s", 400, 90);
+        c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif";
+        c.fillText("T = " + T + " °C", 400, 118);
+        c.fillStyle = "#5b7893";
+        c.fillText(BI("warmer → faster molecules → faster compression waves",
+                      "गर्म → तेज़ अणु → तेज़ संपीड़न तरंगें"), 320, 375);
+      } else {
+        const d = +ranges[0].value;
+        /* person + wall */
+        c.fillStyle = "#eaf6ff";
+        c.beginPath(); c.arc(90, 250, 14, 0, Math.PI * 2); c.fill();
+        c.fillRect(83, 264, 14, 46);
+        c.fillStyle = "#8fb7a0"; c.fillRect(560, 80, 40, 240);
+        c.fillStyle = "#eaf6ff"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("wall", "भित्ति"), 580, 70);
+        /* ground */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(40, 312); c.lineTo(610, 312); c.stroke();
+        /* distance label */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(110, 345); c.lineTo(555, 345); c.stroke();
+        c.fillStyle = "#ffd166"; c.font = "700 14px Arial,sans-serif";
+        c.fillText("d = " + d + " m", 330, 368);
+        /* outbound + return pulses */
+        const cyc = (pulse * 0.5) % 2;
+        if (cyc < 1) {
+          const x2 = 110 + cyc * 445;
+          c.fillStyle = "#7fd0ef";
+          c.beginPath(); c.arc(x2, 240, 9, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#7fd0ef"; c.fillText("→ " + BI("going", "जा रही"), x2, 214);
+        } else {
+          const x2 = 555 - (cyc - 1) * 445;
+          c.fillStyle = "#ff8a5c";
+          c.beginPath(); c.arc(x2, 240, 9, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#ff8a5c"; c.fillText(BI("returning", "लौट रही") + " →", x2, 214);
+        }
+        const t = 2 * d / 340;
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+        c.fillText(BI("echo after ", "प्रतिध्वनि ") + t.toFixed(2) + " s", 330, 120);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("v =340 m/s", 330, 146);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 

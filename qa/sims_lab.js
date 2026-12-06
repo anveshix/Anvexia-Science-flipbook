@@ -481,4 +481,42 @@ assert.strictEqual(ov.querySelector('[data-ion="mgo"]').getAttribute("aria-press
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "atom labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 labs — registry, math, drawing, close paths PASS");
+/* --------------------- sound labs (batch 9: c9_sound) ------------------ */
+const SOUNDS = ["c9_sound_10_6", "c9_sound_10_6_3", "c9_sound_10_7_1"];
+SOUNDS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "sound lab missing: " + id));
+/* wave: λ = v/f, T = 1/f */
+EVSIMS.open("c9_sound_10_6");
+ov = document.querySelector(".simmodal");
+let wvReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(wvReads[0].textContent, "25.0 cm", "f4 → λ25");
+assert.strictEqual(wvReads[1].textContent, "0.250 s", "f4 → T0.250");
+let wvRs = ov.querySelectorAll('input[type="range"]');
+wvRs[0].value = "5"; wvRs[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(wvReads[0].textContent, "20.0 cm", "f5 → λ20");
+ov.querySelector(".simmodal-close").click();
+/* speed of sound: v =331 +0.6T */
+EVSIMS.open("c9_sound_10_6_3");
+ov = document.querySelector(".simmodal");
+let spReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(spReads[0].textContent, "343.0 m/s", "T20 →343");
+let spR = ov.querySelector('input[type="range"]');
+spR.value = "0"; spR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(spReads[0].textContent, "331.0 m/s", "T0 →331");
+spR.value = "50"; spR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(spReads[0].textContent, "361.0 m/s", "T50 →361");
+ov.querySelector(".simmodal-close").click();
+/* echo: t =2d/340 */
+EVSIMS.open("c9_sound_10_7_1");
+ov = document.querySelector(".simmodal");
+let ecReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ecReads[0].textContent, "1.00 s", "d170 →1.00 s");
+assert.strictEqual(ecReads[1].textContent, "170 m", "distance readout");
+let ecR = ov.querySelector('input[type="range"]');
+ecR.value = "340"; ecR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ecReads[0].textContent, "2.00 s", "d340 →2.00 s");
+ecR.value = "100"; ecR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ecReads[0].textContent, "0.59 s", "d100 →0.59 s (200/340)");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "sound labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 labs — registry, math, drawing, close paths PASS");
