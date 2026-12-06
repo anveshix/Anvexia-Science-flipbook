@@ -45,7 +45,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c10_electricity (9) | ✅ Ohm's law (spread2) · ✅11_4 resistivity ρ (C, batch19 `c10_electricity_11_4`) · ✅11_5 series (C, batch19) · ✅11_6 parallel (C, batch19) · ✅11_7 Joule heating (C, batch19) · rest — |
 | c10_magnetism (9) | ✅12_2 straight-conductor field lines (P) (batch21 `c10_magnetism_12_2`)· ✅12_4 loop/solenoid field (P) (batch21 `c10_magnetism_12_4`)· rest — |
 | c10_env (7) | ✅13_3 (batch22 `c10_env_13_3`) ten-percent law energy pyramid (G) · rest — |
-| c10_periodic (5) | ⬜P_5 modern-table trends (G) · rest — |
+| c10_periodic (5) | ✅P_5 modern-table trends (G, batch23 `c10_periodic_P_5`) · rest — |
 | c10_sources (4) | — all (outside 2026-27 syllabus) |
 | c10_sustainable (4) | — all (outside 2026-27 syllabus) |
 
