@@ -1091,4 +1091,41 @@ assert.strictEqual(soReads[0].textContent, "6.28 mT", "solenoid B");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch21 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch22: ten percent law, extraction, vegetative ------------ */
+const B22 = ["c10_env_13_3", "c10_metals_3_5", "c10_repro_7_3"];
+B22.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch22 lab missing: " + id));
+/* ten percent law: level0 →1000 J; level2 →10 J; level4 →0.01 J */
+EVSIMS.open("c10_env_13_3");
+ov = document.querySelector(".simmodal");
+let evReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(evReads[0].textContent, "1000 J", "producer energy");
+let evR = ov.querySelector('input[type="range"]');
+evR.value = "2"; evR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(evReads[0].textContent, "10 J", "secondary consumer energy");
+evR.value = "4"; evR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(evReads[0].textContent, "0.10 J", "top predator energy");
+ov.querySelector(".simmodal-close").click();
+/* extraction: concentration → refining stages */
+EVSIMS.open("c10_metals_3_5");
+ov = document.querySelector(".simmodal");
+let exReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(exReads[0].textContent, "Concentration", "stage1");
+let exR = ov.querySelector('input[type="range"]');
+exR.value = "1"; exR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(exReads[0].textContent, "Roasting", "stage2 roasting");
+exR.value = "3"; exR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(exReads[0].textContent, "Refining", "stage4 refining");
+ov.querySelector(".simmodal-close").click();
+/* vegetative: cutting Rose; grafting Mango */
+EVSIMS.open("c10_repro_7_3");
+ov = document.querySelector(".simmodal");
+let vgReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(vgReads[0].textContent, "Cutting", "cutting method");
+assert(vgReads[1].textContent.includes("Rose"), "cutting example");
+ov.querySelector('[data-vg="grafting"]').click();
+assert.strictEqual(vgReads[0].textContent, "Grafting", "grafting method");
+assert(vgReads[1].textContent.includes("Mango"), "grafting example");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch22 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
