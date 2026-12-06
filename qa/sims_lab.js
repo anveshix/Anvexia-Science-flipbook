@@ -326,4 +326,53 @@ assert.strictEqual(flReads[0].textContent, "20.0 g", "100 ml →20 g residue");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "mixture labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 labs — registry, math, drawing, close paths PASS");
+/* --------------------- force labs (batch 6: c9_forces) ----------------- */
+const FORCES = ["c9_forces_6_4", "c9_forces_6_5", "c9_forces_6_7", "c9_forces_6_9"];
+FORCES.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "force lab missing: " + id));
+/* balanced vs unbalanced */
+EVSIMS.open("c9_forces_6_4");
+ov = document.querySelector(".simmodal");
+let bReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(bReads[0].textContent, "0.0 N", "equal pushes net zero");
+assert(bReads[1].textContent.includes("rest"), "balanced → at rest: " + bReads[1].textContent);
+let bRs = ov.querySelectorAll('input[type="range"]');
+bRs[0].value = "25"; bRs[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(bReads[0].textContent, "+15.0 N", "25−10 net +15");
+assert(bReads[1].textContent.includes("right"), "unbalanced → moves right");
+ov.querySelector(".simmodal-close").click();
+/* friction: static matches, kinetic caps at μN */
+EVSIMS.open("c9_forces_6_5");
+ov = document.querySelector(".simmodal");
+let frReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(frReads[0].textContent, "10.0 N", "static friction = applied10");
+assert(frReads[1].textContent.includes("static"), "block at rest initially");
+let frRs = ov.querySelectorAll('input[type="range"]');
+frRs[0].value = "40"; frRs[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(frReads[0].textContent, "30.0 N", "kinetic caps at μN =0.3×100");
+assert(frReads[1].textContent.includes("sliding"), "block slides when F>μN");
+ov.querySelector(".simmodal-close").click();
+/* F = ma */
+EVSIMS.open("c9_forces_6_7");
+ov = document.querySelector(".simmodal");
+let fmReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(fmReads[0].textContent, "5.0 m/s²", "20 N /4 kg =5");
+assert.strictEqual(fmReads[1].textContent, "15.0 m/s", "gain in3 s");
+let fmRs = ov.querySelectorAll('input[type="range"]');
+fmRs[0].value = "10"; fmRs[1].value = "4";
+fmRs.forEach(r => r.dispatchEvent(new window.Event("input", { bubbles: true })));
+assert.strictEqual(fmReads[0].textContent, "2.5 m/s²", "10 N /4 kg =2.5");
+ov.querySelector(".simmodal-close").click();
+/* conservation of momentum: before = after */
+EVSIMS.open("c9_forces_6_9");
+ov = document.querySelector(".simmodal");
+let moReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(moReads[0].textContent, "24.0 kg·m/s", "m1=4 u1=6 → p=24");
+assert.strictEqual(moReads[1].textContent, "24.0 kg·m/s", "after = before (conserved)");
+let moRs = ov.querySelectorAll('input[type="range"]');
+moRs[0].value = "2"; moRs[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(moReads[0].textContent, "12.0 kg·m/s", "m1=2 → p=12");
+assert.strictEqual(moReads[1].textContent, "12.0 kg·m/s", "still conserved");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "force labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 labs — registry, math, drawing, close paths PASS");
