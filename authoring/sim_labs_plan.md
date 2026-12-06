@@ -42,7 +42,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c10_heredity (7) | ✅8_3 monohybrid Punnett (C, batch17 `c10_heredity_8_3`) · ✅8_4 dihybrid Punnett (C, batch17 `c10_heredity_8_4`) · ✅8_6 sex determination XY (D, batch17 `c10_heredity_8_6`) · rest — |
 | c10_light (10) | ✅ mirror formula lab (spread 4) · ⬜0 laws of reflection angle (D) · ⬜5 Snell's law (D) · ⬜8 lens formula (C — mirrorLab sibling) · ⬜9 lens power (C) · ⬜1/2/3/6/7 covered or — |
 | c10_eye (8) | ⬜10_3 myopia correction (D) · ⬜10_5 prism dispersion (D — covers10_6) · rest — |
-| c10_electricity (9) | ✅ Ohm's law (spread2) · ⬜11_4 resistivity ρ (C) · ⬜11_5 series (C) · ⬜11_6 parallel (C) · ⬜11_7 Joule heating (C) · rest — |
+| c10_electricity (9) | ✅ Ohm's law (spread2) · ✅11_4 resistivity ρ (C, batch19 `c10_electricity_11_4`) · ✅11_5 series (C, batch19) · ✅11_6 parallel (C, batch19) · ✅11_7 Joule heating (C, batch19) · rest — |
 | c10_magnetism (9) | ⬜12_2 straight-conductor field lines (P) · ⬜12_4 loop/solenoid field (P) · rest — |
 | c10_env (7) | ⬜13_3 ten-percent law energy pyramid (G) · rest — |
 | c10_periodic (5) | ⬜P_5 modern-table trends (G) · rest — |

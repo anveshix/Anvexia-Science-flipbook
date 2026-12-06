@@ -971,4 +971,42 @@ assert(axReads[1].textContent.includes("Bends right"), "bends right");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch18 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch19: resistivity, series, parallel, Joule ------------ */
+const B19 = ["c10_electricity_11_4", "c10_electricity_11_5",
+             "c10_electricity_11_6", "c10_electricity_11_7"];
+B19.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch19 lab missing: " + id));
+/* resistivity: nichrome L=5 →5.00 Ω; copperρ1.7 */
+EVSIMS.open("c10_electricity_11_4");
+ov = document.querySelector(".simmodal");
+let reReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(reReads[0].textContent, "5.00 Ω", "nichrome R at L=5");
+assert(reReads[1].textContent.startsWith("100"), "nichrome rho");
+ov.querySelector('[data-rc="copper"]').click();
+assert(reReads[1].textContent.startsWith("1.7"), "copper rho");
+ov.querySelector(".simmodal-close").click();
+/* series:2+3 →5 Ω,1.20 A */
+EVSIMS.open("c10_electricity_11_5");
+ov = document.querySelector(".simmodal");
+let seReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(seReads[0].textContent, "5 Ω", "series sum");
+assert.strictEqual(seReads[1].textContent, "1.20 A", "series current");
+ov.querySelector(".simmodal-close").click();
+/* parallel:2||3 →1.20 Ω,5.00 A */
+EVSIMS.open("c10_electricity_11_6");
+ov = document.querySelector(".simmodal");
+let paReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(paReads[0].textContent, "1.20 Ω", "parallel equivalent");
+assert.strictEqual(paReads[1].textContent, "5.00 A", "parallel current");
+ov.querySelector(".simmodal-close").click();
+/* Joule: I=2 →200 J */
+EVSIMS.open("c10_electricity_11_7");
+ov = document.querySelector(".simmodal");
+let joReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(joReads[0].textContent, "200 J", "Joule heat I=2");
+let joR = ov.querySelector('input[type="range"]');
+joR.value = "4"; joR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(joReads[0].textContent, "800 J", "Joule heat I=4");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch19 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
