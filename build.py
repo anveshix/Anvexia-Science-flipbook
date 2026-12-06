@@ -45,7 +45,7 @@ CSP_EVIDENCE = ROOT / "qa" / "csp_hashes.json"
 # X spreads, four authoring batches) measures +160,731 bytes against that
 # baseline, so the ceiling moves to 5.55 MB to cover the measured content and
 # stays a hard number that fails the build.
-INITIAL_PAYLOAD_BUDGET = 5_660_000  # raised 5,550,000 -> 5,620,000 (2026-12-03) for the
+INITIAL_PAYLOAD_BUDGET = 5_680_000  # raised 5,550,000 -> 5,620,000 (2026-12-03) for the
 # cell-standard concept rewrites: batch1 (Chem, 26 topics) measured +21,615 B and batch2
 # (Bio, 33 topics) +27,765 B; batches 3+4 (46 topics at the same ~0.85 KB/topic) add
 # ~+39 KB, so the final payload lands ≈5,589 KB — 31 KB of headroom.
@@ -61,6 +61,9 @@ INITIAL_PAYLOAD_BUDGET = 5_660_000  # raised 5,550,000 -> 5,620,000 (2026-12-03)
 # Raised 5,650,000 -> 5,660,000 (2026-12-06, same day): chapter-wise batch1 — the matter
 # particle engine (4 modes: states/diffusion/evaporation/compare) measured ≈13 KB;
 # payload ≈5,650,764 with ~9 KB headroom for chapter batch2 (c9_cell).
+# Raised 5,660,000 -> 5,680,000 (2026-12-06, same day): batch2 c9_cell — cellLab (osmosis,
+# photosynthesis, organelle explorer) measured ≈15 KB; payload 5,665,925 with ~14 KB
+# headroom for batch3 (c9_tissues / c9_motion).
 THREE_REVISION = "187"
 
 
