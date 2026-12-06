@@ -565,18 +565,12 @@ const EVLABEL=(()=>{
     const layer=document.createElement('div');layer.className='ev-label-layer';
     const keyEl=document.createElement('div');keyEl.className='ev-label-key';
     keyEl.setAttribute('role','group');keyEl.setAttribute('aria-label',BI('Figure key','चित्र कुंजी'));
-    const popInKey=!!opts.popInKey;
+    /* STANDING RULE (class IX/X viewers): the description never overlays the
+       artwork — pins stay on the picture, the note always opens in the figure
+       key panel outside the image (zoom, flipbook and draft plates alike). */
     const info=document.createElement('div');info.className='ev-label-pop';info.id='evLabelInfo'+(++serial);info.hidden=true;info.setAttribute('role','region');info.setAttribute('aria-live','polite');info.tabIndex=0;
     const heading=document.createElement('strong'),body=document.createElement('span'),close=document.createElement('button');
     close.type='button';close.className='ev-label-close';close.textContent='×';close.setAttribute('aria-label',BI('Close information','जानकारी बंद करें'));
-    if(!popInKey){
-      /* inside the plate: the note opens in the widest band clear of labels */
-      const occupied=specs.map(s=>[Math.max(0,s.y/768*100-1),Math.min(100,(s.y+s.h)/768*100+1)]).sort((a,b)=>a[0]-b[0]);
-      let cursor=1,best=[1,1];
-      for(const [a,b] of occupied){if(a-cursor>best[1]-best[0])best=[cursor,a];cursor=Math.max(cursor,b)}
-      if(99-cursor>best[1]-best[0])best=[cursor,99];
-      info.style.top=best[0]+'%';info.style.maxHeight=(best[1]-best[0])+'%';
-    }
     info.append(heading,body,close);
     let selected=null;
     function closeInfo(){info.hidden=true;if(selected){selected.setAttribute('aria-expanded','false');selected=null}}
@@ -588,7 +582,7 @@ const EVLABEL=(()=>{
       pin.setAttribute('aria-expanded','true');item.setAttribute('aria-expanded','true');
       heading.textContent=BI(spec.en,spec.hi);body.textContent=BI(spec.info_en,spec.info_hi);
       info.hidden=false;
-      if(popInKey&&info.scrollIntoView)info.scrollIntoView({block:'nearest'});
+      if(info.scrollIntoView)info.scrollIntoView({block:'nearest'});
     }
     /* pins sit on the authored anchor (or the centre of the authored box) */
     const pts=specs.map(spec=>({x:spec.anchor_x!=null?spec.anchor_x:spec.x+spec.w/2,y:spec.anchor_y!=null?spec.anchor_y:spec.y+spec.h/2}));
@@ -612,7 +606,7 @@ const EVLABEL=(()=>{
       item.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
       layer.append(pin);keyEl.append(item);
     });
-    if(popInKey) keyEl.append(info); else layer.append(info);
+    keyEl.append(info);
     host.append(layer);
     const keyHost=opts.keyHost||host;
     if(opts.keyBefore&&opts.keyBefore.parentNode===keyHost) keyHost.insertBefore(keyEl,opts.keyBefore);

@@ -123,9 +123,11 @@ function verifyStaticGeometry() {
           }
           for (let i = 0; i < items.length; i++) {
             items[i].click();
-            const pop = layer.querySelector(".ev-label-pop") || keyEl.querySelector(".ev-label-pop"), pr = pop.getBoundingClientRect();
+            const pop = keyEl.querySelector(".ev-label-pop") || layer.querySelector(".ev-label-pop"), pr = pop.getBoundingClientRect();
             if (pop.hidden || !pop.textContent.includes(entries[i].info_en) || !pop.textContent.includes(entries[i].info_hi)) errors.push(key + ": info " + i);
-            if (pr.left < lr.left - 0.5 || pr.right > lr.right + 0.5 || pr.top < lr.top - 0.5 || pr.bottom > lr.bottom + 0.5) errors.push(key + ": popup outside image");
+            /* STANDING RULE: the note lives OUTSIDE the picture — never over the artwork */
+            if (rect(pr, lr)) errors.push(key + ": popup overlays the image");
+            if (!pop.closest(".ev-label-key")) errors.push(key + ": popup not in the figure key");
             n++;
           }
           /* every pin opens its own note too (close the open note first:

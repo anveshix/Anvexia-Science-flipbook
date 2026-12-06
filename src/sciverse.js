@@ -745,17 +745,15 @@ const SCIVERSE = (function () {
       const c = pg.cloneNode(true);
       c.style.cssText = "display:block;position:relative;width:" + pw + "px;height:" + ph + "px";
       box.appendChild(c);
+      /* Full-width layout pass: text NEVER shrinks (--fs stays 1); a page
+         that no longer fits simply becomes scrollable instead. */
       const inner = c.querySelector(".svf-page-inner");
-      let fs = 1;
-      while (inner && fs > 0.72 && (inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1)) {
-        fs = Math.round((fs - 0.04) * 100) / 100;
-        inner.style.setProperty("--fs", fs);
-      }
+      const over = !!inner && (inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1);
       /* on the inner element: StPageFlip rewrites the page's own style attribute */
       const live = pg.querySelector(".svf-page-inner");
       if (live) {
-        live.style.setProperty("--fs", fs);
-        setPageScrollable(live, !!inner && inner.scrollHeight > inner.clientHeight + 1);
+        live.style.setProperty("--fs", "1");
+        setPageScrollable(live, over);
       }
       c.remove();
     });
@@ -766,12 +764,9 @@ const SCIVERSE = (function () {
   function fitLive(pg) {
     const inner = pg && pg.querySelector(".svf-page-inner");
     if (!inner || !inner.clientHeight) return;
-    let fs = parseFloat(inner.style.getPropertyValue("--fs")) || 1;
-    while (fs > 0.72 && (inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1)) {
-      fs = Math.round((fs - 0.04) * 100) / 100;
-      inner.style.setProperty("--fs", fs);
-    }
-    setPageScrollable(inner, inner.scrollHeight > inner.clientHeight + 1);
+    /* never shrink the text: keep --fs at 1 and let the page scroll */
+    inner.style.setProperty("--fs", "1");
+    setPageScrollable(inner, inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1);
   }
 
   function openFlipbook(chapterId, spreadIdx, customWorld) {
@@ -821,8 +816,8 @@ const SCIVERSE = (function () {
     const availW = Math.max(320, rect.width || (window.innerWidth - 12));
     const availH = Math.max(360, rect.height || (window.innerHeight - 96));
     const portrait = availW < 900 || availW / availH < 1.15;
-    const pageW = portrait ? Math.max(300, Math.floor(availW - 8)) : Math.max(360, Math.floor((availW - 12) / 2));
-    const pageH = Math.max(360, Math.floor(availH - 6));
+    const pageW = portrait ? Math.max(300, Math.floor(availW - 2)) : Math.max(360, Math.floor((availW - 4) / 2));
+    const pageH = Math.max(360, Math.floor(availH - 2));
 
     const pageEls = book.querySelectorAll(".svf-page");
     if (typeof window.PageFlip === "function" && pageEls.length > 0) {
@@ -831,9 +826,9 @@ const SCIVERSE = (function () {
         height: pageH,
         size: "stretch",
         minWidth: portrait ? pageW : 280,   /* StPageFlip goes single-page only below 2×minWidth */
-        maxWidth: 2600,
+        maxWidth: 4096,
         minHeight: 340,
-        maxHeight: 1900,
+        maxHeight: 2400,
         maxShadowOpacity: 0.42,
         showCover: true,
         usePortrait: portrait,
