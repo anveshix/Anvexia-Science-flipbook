@@ -24,8 +24,8 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_diversity (8) | ✅12_7 taxonomic hierarchy stepper (D) · rest — |
 | c9_earth (9) | ✅13_2 EM spectrum (G) · ✅13_5 water cycle (D) · rest — |
 | c9_matter (4) | ✅ **all4 shipped this batch**: particles (states), diffusion, evaporation+cooling, states compared |
-| c9_pure (3) | ⬜ showcase_separating components (D steps) · rest — |
-| c9_atoms (3) | ⬜ showcase conservation-of-mass balance (C) · rest — |
+| c9_pure (3) | ✅ showcase_separating_the_components_ (D steps) · rest — |
+| c9_atoms (3) | ✅ showcase_the_law_of_conservation_of (C) · rest — |
 | c9_disease (3) | — all (health/reading) |
 
 ## Class X
