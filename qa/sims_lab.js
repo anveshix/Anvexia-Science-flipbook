@@ -1145,4 +1145,50 @@ assert.strictEqual(ptReads[1].textContent, "Non-metal", "Cl non-metal");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch23 lab closes cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch24: zero-lab chapters + showcase reuses ------------ */
+const B24 = ["cell_health_disease_infectious_", "c10_sources_S_1", "c10_sustainable_M_4",
+             "showcase_colloids_and_the_tyndall_e", "showcase_mixtures_and_solutions",
+             "molecule_atoms_molecules_and_formul", "showcase_ionic_compounds_and_bondin"];
+B24.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch24 lab missing: " + id));
+/* disease: virus → COVID; bacteria → typhoid; fungus → athletes foot */
+EVSIMS.open("cell_health_disease_infectious_");
+ov = document.querySelector(".simmodal");
+let hpReads = ov.querySelectorAll(".sim-read b");
+assert(hpReads[0].textContent.includes("COVID"), "virus example");
+ov.querySelector('[data-pa="bacteria"]').click();
+assert(hpReads[0].textContent.includes("Typhoid"), "bacteria example");
+assert(hpReads[1].textContent.includes("Antibiotics"), "bacteria treatment");
+ov.querySelector('[data-pa="fungus"]').click();
+assert(hpReads[0].textContent.includes("Athlete"), "fungus example");
+ov.querySelector(".simmodal-close").click();
+/* sources: Coal conventional/non-renewable; Solar non-conventional/renewable */
+EVSIMS.open("c10_sources_S_1");
+ov = document.querySelector(".simmodal");
+let scReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(scReads[0].textContent, "Conventional", "coal conventional");
+assert.strictEqual(scReads[1].textContent, "Non-renewable", "coal finite");
+let scR = ov.querySelector('input[type="range"]');
+scR.value = "3"; scR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(scReads[0].textContent, "Non-conventional", "solar non-conventional");
+assert.strictEqual(scReads[1].textContent, "Renewable", "solar renewable");
+ov.querySelector(".simmodal-close").click();
+/*3Rs: reduce → recycle */
+EVSIMS.open("c10_sustainable_M_4");
+ov = document.querySelector(".simmodal");
+let rs3Reads = ov.querySelectorAll(".sim-read b");
+assert(rs3Reads[0].textContent.includes("Use less"), "reduce meaning");
+ov.querySelector('[data-rr="recycle"]').click();
+assert(rs3Reads[0].textContent.includes("Process waste"), "recycle meaning");
+ov.querySelector(".simmodal-close").click();
+/* showcase reuses: open + readouts populated + close */
+for (const rid of ["showcase_colloids_and_the_tyndall_e", "showcase_mixtures_and_solutions",
+                   "molecule_atoms_molecules_and_formul", "showcase_ionic_compounds_and_bondin"]) {
+  EVSIMS.open(rid);
+  ov = document.querySelector(".simmodal");
+  const rr = ov.querySelectorAll(".sim-read b");
+  assert(rr.length === 2 && rr[0].textContent.length > 0, "reuse lab reads: " + rid);
+  ov.querySelector(".simmodal-close").click();
+}
+assert(!document.querySelector(".simmodal"), "batch24 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

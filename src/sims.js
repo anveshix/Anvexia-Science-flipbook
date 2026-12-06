@@ -104,7 +104,15 @@ const EVSIMS = (() => {
     c10_metals_3_5: { label: () => BI("Extraction of Metals", "धातु निष्कर्षण"), mount: b => chemLab("extract", b) },
     c10_repro_7_3: { label: () => BI("Vegetative Propagation", "कायिक प्रचार"), mount: b => bioLab("veg", b) },
     /* Class X — batch23: periodic table trends (final plan row) */
-    c10_periodic_P_5: { label: () => BI("Periodic Trends", "आवर्ती रुझान"), mount: b => periodLab("trends", b) }
+    c10_periodic_P_5: { label: () => BI("Periodic Trends", "आवर्ती रुझान"), mount: b => periodLab("trends", b) },
+    /* Batch24 — zero-lab chapters + showcase gaps */
+    cell_health_disease_infectious_: { label: () => BI("Infectious Agents", "संक्रामक कारक"), mount: b => healthLab("pathogen", b) },
+    c10_sources_S_1: { label: () => BI("Conventional vs Non-conventional", "पारंपरिक बनाम गैर-पारंपरिक"), mount: b => srcLab("conv", b) },
+    c10_sustainable_M_4: { label: () => BI("Coal, Petroleum &3Rs", "कोयला, पेट्रोलियम व3R"), mount: b => srcLab("threeR", b) },
+    showcase_colloids_and_the_tyndall_e: { label: () => BI("Colloids & Tyndall", "कोलॉइड व टिंडल"), mount: b => mixLab("tyndall", b) },
+    showcase_mixtures_and_solutions: { label: () => BI("Mixtures & Solutions", "मिश्रण व विलयन"), mount: b => mixLab("masspct", b) },
+    molecule_atoms_molecules_and_formul: { label: () => BI("Atoms, Molecules & Formulae", "परमाणु, अणु व सूत्र"), mount: b => atomLab("valency", b) },
+    showcase_ionic_compounds_and_bondin: { label: () => BI("Ionic Bonding", "आयनिक बंधन"), mount: b => atomLab("ionic", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1475,6 +1483,330 @@ const EVSIMS = (() => {
       alSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Health lab — batch 24: infectious agents (zero-lab chapter).
+     ============================================================ */
+  function healthLab(mode, body) {
+    const hint = BI("Pick a pathogen — see what it causes and how to stop it.",
+                   "रोगाणु चुनें — क्या करता है व कैसे रोकें देखें।");
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Pathogen lab · रोगाणु प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' +
+      '<div class="sim-seg" role="group" aria-label="Pathogen · रोगाणु">' +
+      '<button type="button" data-pa="virus" aria-pressed="true">' + BI("Virus", "विषाणु") + '</button>' +
+      '<button type="button" data-pa="bacteria" aria-pressed="false">' + BI("Bacteria", "जीवाणु") + '</button>' +
+      '<button type="button" data-pa="fungus" aria-pressed="false">' + BI("Fungus", "कवक") + '</button></div>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const paSegs = [...body.querySelectorAll("[data-pa]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let paKind = "virus";
+    const P = {
+      virus: [BI("COVID-19, influenza, AIDS", "कोविड-19, इन्फ्लूएंज़ा, एड्स"),
+              BI("Vaccines — no antibiotic", "टीके — एंटीबायोटिक नहीं")],
+      bacteria: [BI("Typhoid, TB, cholera", "टाइफ़ाइड, क्षयरोग, हैज़ा"),
+                 BI("Antibiotics attack cell walls", "एंटीबायोटिक कोशिका भित्ति प्रहार")],
+      fungus: [BI("Athlete's foot, ringworm", "एथलीट फ़ुट, दाद"),
+               BI("Antifungals + hygiene", "एंटीफ़ंगल + स्वच्छता")]
+    };
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      reads[0].textContent = P[paKind][0];
+      reads[1].textContent = P[paKind][1];
+      labA.textContent = BI("Causes", "रोग");
+      labB.textContent = BI("Fight with", "उपचार");
+      eq.textContent = paKind === "virus"
+        ? BI("needs a living host — replicates inside cells", "जीवित मेज़ान चाहिए — कोशिकाओं में प्रतिकृति")
+        : paKind === "bacteria"
+          ? BI("single-celled — some helpful (curd)", "एककोशिकीय — कुछ उपयोगी (दही)")
+          : BI("spores spread easily — damp places", "बीजाणु आसानी फैलते — नम स्थान");
+      chip.textContent = paKind === "virus"
+        ? BI("antibiotics useless against viruses", "विषाणु पर एंटीबायोटिक बेअसर")
+        : paKind === "bacteria"
+          ? BI("some bacteria are friends — curd & gut", "कुछ जीवाणु मित्र — दही व आँत")
+          : BI("hygiene + dryness stop fungal growth", "स्वच्छता + सुखापन कवक रोकते");
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      const cx2 = 320, cy2 = 200;
+      if (paKind === "virus") {
+        /* spike-protein ball */
+        c.fillStyle = "rgba(239,83,80,.7)";
+        c.beginPath(); c.arc(cx2, cy2, 70, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#ef5350"; c.lineWidth = 4;
+        for (let i2 = 0; i2 < 14; i2++) {
+          const a2 = (i2 / 14) * Math.PI * 2 + pulse * 0.2;
+          const x2 = cx2 + Math.cos(a2) * 70, y2 = cy2 + Math.sin(a2) * 70;
+          c.beginPath(); c.moveTo(x2, y2);
+          c.lineTo(cx2 + Math.cos(a2) * 96, cy2 + Math.sin(a2) * 96);
+          c.stroke();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(cx2 + Math.cos(a2) * 100, cy2 + Math.sin(a2) * 100, 7, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = "rgba(239,83,80,.7)";
+        }
+        c.fillStyle = "#0a1826"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("RNA", cx2, cy2 + 5);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("virus — genetic material + protein coat", "विषाणु — आनुवंशिक सामग्री + प्रोटीन कोट"), 320, 350);
+      } else if (paKind === "bacteria") {
+        /* rod-shaped bacteria with flagella */
+        c.fillStyle = "rgba(127,208,239,.7)";
+        c.beginPath(); c.ellipse(cx2, cy2, 110, 55, -0.2, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+        c.stroke();
+        /* nucleus region */
+        c.fillStyle = "rgba(10,24,38,.6)";
+        c.beginPath(); c.ellipse(cx2 - 20, cy2, 50, 28, -0.2, 0, Math.PI * 2); c.fill();
+        /* flagella */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+        for (let k = -1; k <= 1; k++) {
+          c.beginPath();
+          for (let t2 = 0; t2 <= 20; t2++) {
+            const px2 = cx2 + 110 + t2 * 8;
+            const py2 = cy2 + k * 18 + Math.sin(t2 * 0.9 + pulse * 6) * 8;
+            if (t2 === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+          }
+          c.stroke();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("bacteria — single cell + flagellum", "जीवाणु — एक कोशिका + कशेरुकी"), 320, 350);
+      } else {
+        /* fungus: hyphae + spores */
+        c.strokeStyle = "#ab47bc"; c.lineWidth = 4;
+        for (let k = -2; k <= 2; k++) {
+          c.beginPath();
+          c.moveTo(cx2, cy2 + 60);
+          c.quadraticCurveTo(cx2 + k * 60, cy2 - 20, cx2 + k * 80, cy2 - 90);
+          c.stroke();
+          /* spore heads pulsing */
+          c.fillStyle = "#ce93d8";
+          c.beginPath();
+          c.arc(cx2 + k * 80, cy2 - 96, 10 + Math.sin(pulse * 3 + k) * 2, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.fillStyle = "#ab47bc";
+        c.beginPath(); c.ellipse(cx2, cy2 + 70, 90, 30, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("fungus — hyphae release spores", "कवक — धागे बीजाणु छोड़ते"), 320, 350);
+      }
+      c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+      c.fillText(paKind, 320, 385);
+    }
+    paSegs.forEach(s2 => s2.addEventListener("click", () => {
+      paKind = s2.dataset.pa;
+      paSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }
+
+  /* ============================================================
+     Sources/sustainability lab — batch 24: conventional vs
+     non-conventional + the3Rs.
+     ============================================================ */
+  function srcLab(mode, body) {
+    const hint = mode === "conv"
+      ? BI("Slide through the sources — conventional or not, finite or not.",
+           "स्रोतों से गुज़रें — पारंपरिक या नहीं, सीमित या नहीं।")
+      : BI("Reduce, reuse, recycle — the waste ladder.",
+           "कम करें, दोबारा करें, पुनर्चक्रित करें — कचरा सीढ़ी।");
+    let controls = "";
+    if (mode === "conv") controls =
+      '<label class="sim-ctl"><span>' + BI("Energy source", "ऊर्जा स्रोत") + '</span>' +
+      '<input type="range" min="0" max="5" step="1" value="0"><output>Coal</output></label>';
+    if (mode === "threeR") controls =
+      '<div class="sim-seg" role="group" aria-label="R · R">' +
+      '<button type="button" data-rr="reduce" aria-pressed="true">' + BI("Reduce", "कम करें") + '</button>' +
+      '<button type="button" data-rr="reuse" aria-pressed="false">' + BI("Reuse", "पुन: उपयोग") + '</button>' +
+      '<button type="button" data-rr="recycle" aria-pressed="false">' + BI("Recycle", "पुनर्चक्रण") + '</button></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Sources lab · स्रोत प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const rrSegs = [...body.querySelectorAll("[data-rr]")];
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r2 => r2.nextElementSibling);
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let rrKind = "reduce";
+    const SRC = [
+      [BI("Coal", "कोयला"), BI("Conventional", "पारंपरिक"), BI("Non-renewable", "अनवर्तनीय")],
+      [BI("Petroleum", "पेट्रोलियम"), BI("Conventional", "पारंपरिक"), BI("Non-renewable", "अनवर्तनीय")],
+      [BI("Natural gas", "प्राकृतिक गैस"), BI("Conventional", "पारंपरिक"), BI("Non-renewable", "अनवर्तनीय")],
+      [BI("Solar", "सौर"), BI("Non-conventional", "गैर-पारंपरिक"), BI("Renewable", "नवीकरणीय")],
+      [BI("Wind", "पवन"), BI("Non-conventional", "गैर-पारंपरिक"), BI("Renewable", "नवीकरणीय")],
+      [BI("Tidal", "ज्वारीय"), BI("Non-conventional", "गैर-पारंपरिक"), BI("Renewable", "नवीकरणीय")]
+    ];
+    const RR = {
+      reduce: [BI("Use less at source", "स्रोत पर ही कम"),
+               BI("Cloth bags, save electricity", "कपड़े के थैले, बिजली बचत")],
+      reuse: [BI("Use the same thing again", "वही वस्तु दोबारा"),
+              BI("Refill bottles, reuse paper", "बोतल भरें, कागज़ दोबारा")],
+      recycle: [BI("Process waste into new items", "कचरे से नई वस्तु"),
+                BI("Paper from rags, metal scrap", "कपड़े से कागज़, धातु कबाड़ा")]
+    };
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      if (mode === "conv") {
+        const idx = +ranges[0].value;
+        outs[0].textContent = SRC[idx][0];
+        reads[0].textContent = SRC[idx][1];
+        reads[1].textContent = SRC[idx][2];
+        labA.textContent = BI("Type", "प्रकार");
+        labB.textContent = BI("Supply", "आपूर्ति");
+        eq.textContent = SRC[idx][0] + " → " + SRC[idx][1] + " · " + SRC[idx][2];
+        chip.textContent = SRC[idx][2].includes("Non-renewable")
+          ? BI("formed over millions of years — will run out", "करोड़ों वर्षों में बनते — समाप्त होंगे")
+          : BI("nature replaces it — use it wisely", "प्रकृति दोबारा बनाती — समझदारी से उपयोग");
+      } else {
+        const R = RR[rrKind];
+        reads[0].textContent = R[0];
+        reads[1].textContent = R[1];
+        labA.textContent = BI("Meaning", "अर्थ");
+        labB.textContent = BI("Example", "उदाहरण");
+        eq.textContent = "Reduce → Reuse → Recycle — best first";
+        chip.textContent = rrKind === "reduce" ? BI("prevention is better than cure", "रोकथाम इलाज से बेहतर")
+          : rrKind === "reuse" ? BI("second life beats recycling", "दूसरा जीवन पुनर्चक्रण से बेहतर")
+                               : BI("last resort — before the landfill", "अंतिम उपाय — कचरा-दान से पहले");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "conv") {
+        const idx = +ranges[0].value;
+        const renewable = SRC[idx][2].includes("Renewable");
+        /* two bins: conventional | non-conventional */
+        const binX = SRC[idx][1].includes("Conventional") && !SRC[idx][1].includes("Non")
+          ? 150 : 490;
+        /* left bin label */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.strokeRect(60, 120, 220, 200);
+        c.strokeRect(360, 120, 220, 200);
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("Conventional", "पारंपरिक"), 170, 105);
+        c.fillText(BI("Non-conventional", "गैर-पारंपरिक"), 470, 105);
+        /* source chip falling into correct bin */
+        const t2 = (pulse * 0.7) % 1;
+        const targetX = binX < 300 ? 170 : 470;
+        const chipY = t2 < 0.6 ? 40 + (t2 / 0.6) * 140 : 180;
+        c.fillStyle = renewable ? "#4fd1a5" : "#ff8a5c";
+        c.beginPath();
+        c.roundRect ? c.roundRect(targetX - 60, chipY, 120, 44, 8)
+                    : c.rect(targetX - 60, chipY, 120, 44);
+        c.fill();
+        c.fillStyle = "#0a1826"; c.font = "700 15px Arial,sans-serif";
+        c.fillText(SRC[idx][0], targetX, chipY + 28);
+        /* renewable vs finite arrow */
+        c.fillStyle = renewable ? "#4fd1a5" : "#ff8a5c";
+        c.font = "700 13px Arial,sans-serif";
+        c.fillText(renewable ? BI("∞ renewable", "∞ नवीकरणीय") : BI("finite stock", "सीमित भंडार"), 320, 370);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(SRC[idx][1] + " · " + SRC[idx][2], 320, 60);
+      } else {
+        /* three bins with waste flowing into the active one */
+        const bins = [
+          [BI("Reduce", "कम"), "#4fd1a5"],
+          [BI("Reuse", "पुन:"), "#ffd166"],
+          [BI("Recycle", "पुनर्चक्र"), "#7fd0ef"]
+        ];
+        const activeIdx = rrKind === "reduce" ? 0 : rrKind === "reuse" ? 1 : 2;
+        bins.forEach((b2, i2) => {
+          const x2 = 90 + i2 * 170;
+          const active = i2 === activeIdx;
+          c.strokeStyle = active ? b2[1] : "#41607c";
+          c.lineWidth = active ? 5 : 3;
+          c.strokeRect(x2, 180, 140, 150);
+          c.fillStyle = active ? (b2[1] + "33") : "rgba(29,59,82,.5)";
+          c.fillRect(x2, 180, 140, 150);
+          c.fillStyle = active ? b2[1] : "#5b7893";
+          c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(b2[0], x2 + 70, 160);
+          c.font = "700 26px Arial,sans-serif";
+          c.fillText(String(i2 + 1), x2 + 70, 265);
+        });
+        /* ladder arrows */
+        c.strokeStyle = "#5b7893"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(80, 360); c.lineTo(560, 360); c.stroke();
+        c.fillStyle = "#9fc3dd"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("best → last resort", "बेहतर → अंतिम उपाय"), 320, 382);
+        /* falling waste item into active bin */
+        const t2 = (pulse * 0.8) % 1;
+        const targetX = 90 + activeIdx * 170 + 70;
+        c.fillStyle = "#8d6e63";
+        c.fillRect(targetX - 14, 40 + t2 * 120, 28, 24);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("waste item", "कचरा"), 320, 60);
+      }
+    }
+    rrSegs.forEach(s2 => s2.addEventListener("click", () => {
+      rrKind = s2.dataset.rr;
+      rrSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    ranges.forEach(r2 => r2.addEventListener("input", update));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
