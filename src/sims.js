@@ -78,7 +78,12 @@ const EVSIMS = (() => {
     /* Class X — batch17: heredity (Punnett mono/di + sex determination) */
     c10_heredity_8_3: { label: () => BI("Monohybrid Punnett", "एकसंकर पनेट"), mount: b => genLab("mono", b) },
     c10_heredity_8_4: { label: () => BI("Dihybrid Punnett", "द्विसंकर पनेट"), mount: b => genLab("di", b) },
-    c10_heredity_8_6: { label: () => BI("Sex Determination", "लिंग निर्धारण"), mount: b => genLab("sexdet", b) }
+    c10_heredity_8_6: { label: () => BI("Sex Determination", "लिंग निर्धारण"), mount: b => genLab("sexdet", b) },
+    /* Class X — batch18: life digestion/respiration + control tropic/hormones */
+    c10_life_5_4: { label: () => BI("Digestion Flow", "पाचन प्रवाह"), mount: b => lifeLab("digest", b) },
+    c10_life_5_5: { label: () => BI("Respiration & Breathing", "श्वसन व साँस"), mount: b => lifeLab("resp", b) },
+    c10_control_6_1: { label: () => BI("Tropic Movements", "प्रेरक अभिवृद्धि"), mount: b => plantLab("tropic", b) },
+    c10_control_6_2: { label: () => BI("Plant Hormones", "पादप हार्मोन"), mount: b => plantLab("hormone", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1798,6 +1803,206 @@ const EVSIMS = (() => {
   /* ============================================================
      Carbon labs — batch 15: homologous CH₂ ladder + micelle.
      ============================================================ */
+  /* ============================================================
+     Plant labs — batch 18: tropic movements + auxin hormones.
+     ============================================================ */
+  function plantLab(mode, body) {
+    const hint = mode === "tropic"
+      ? BI("Pick a stimulus — the shoot answers directionally.",
+          "उत्तेजना चुनें — कली दिशात्मक उत्तर देती है।")
+      : BI("Light side vs shaded side — auxin redistributes.",
+          "प्रकाश वाली छाया वाली ओर — ऑक्सिन पुनर्वितरित।");
+    let controls = "";
+    if (mode === "tropic") controls =
+      '<div class="sim-seg" role="group" aria-label="Stimulus · उत्तेजना">' +
+      '<button type="button" data-tr="light" aria-pressed="true">' + BI("Light", "प्रकाश") + '</button>' +
+      '<button type="button" data-tr="gravity" aria-pressed="false">' + BI("Gravity", "गुरुत्व") + '</button>' +
+      '<button type="button" data-tr="touch" aria-pressed="false">' + BI("Touch", "स्पर्श") + '</button></div>';
+    if (mode === "hormone") controls =
+      '<div class="sim-seg" role="group" aria-label="Light from · प्रकाश किस ओर">' +
+      '<button type="button" data-hl="left" aria-pressed="true">' + BI("From left", "बाएँ से") + '</button>' +
+      '<button type="button" data-hl="right" aria-pressed="false">' + BI("From right", "दाएँ से") + '</button></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Plant lab · पादप प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const trSegs = [...body.querySelectorAll("[data-tr]")];
+    const hlSegs = [...body.querySelectorAll("[data-hl]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let trKind = "light", hlKind = "left";
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      if (mode === "tropic") {
+        const T = {
+          light: [BI("Phototropism", "प्रकात्रोपिज़्म"), BI("Shoot bends toward light", "कली प्रकाश की ओर झुकती")],
+          gravity: [BI("Gravitropism", "गुरुत्वोन्मुखता"), BI("Roots down, shoot up", "जड़ें नीचे, कली ऊपर")],
+          touch: [BI("Thigmotropism", "स्पर्शोन्मुखता"), BI("Tendril coils around support", "बेल सहारे पर लिपटती")]
+        }[trKind];
+        reads[0].textContent = T[0];
+        reads[1].textContent = T[1];
+        labA.textContent = BI("Response type", "प्रतिक्रिया प्रकार");
+        labB.textContent = BI("Direction", "दिशा");
+        eq.textContent = BI("stimulus → asymmetric growth → bending", "उत्तेजना → असममित वृद्धि → झुकाव");
+        chip.textContent = BI("growth side decides the bend", "वृद्धि वाला भाग झुकाव तय करता");
+      } else {
+        const fromLeft = hlKind === "left";
+        reads[0].textContent = fromLeft ? BI("Right (shaded)", "दायाँ (छायांकित)") : BI("Left (shaded)", "बायाँ (छायांकित)");
+        reads[1].textContent = fromLeft ? BI("Bends left → toward light", "बाएँ झुकता → प्रकाश की ओर")
+                                        : BI("Bends right → toward light", "दाएँ झुकता → प्रकाश की ओर");
+        labA.textContent = BI("Auxin accumulates", "ऑक्सिन जमा");
+        labB.textContent = BI("Shoot response", "कली प्रतिक्रिया");
+        eq.textContent = BI("auxin → cell elongation on shaded side", "ऑक्सिन → छाया वाली ओर कोशिका लंबाई");
+        chip.textContent = BI("more elongation on shaded side = bend to light",
+                              "छाया वाली ओर अधिक लंबाई = प्रकाश की ओर झुकाव");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      /* pot */
+      c.fillStyle = "#8d6e63";
+      c.beginPath();
+      c.moveTo(250, 330); c.lineTo(390, 330); c.lineTo(370, 390); c.lineTo(270, 390);
+      c.closePath(); c.fill();
+      if (mode === "tropic") {
+        const bend = trKind === "light" ? -0.5 : trKind === "touch" ? 0.7 : 0;
+        const rootBend = trKind === "gravity" ? 0.4 : 0;
+        /* shoot */
+        c.strokeStyle = "#43a047"; c.lineWidth = 10; c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(320, 330);
+        c.quadraticCurveTo(320 + Math.sin(pulse) * 3, 240, 320 + bend * 130, 130);
+        c.stroke();
+        /* leaves */
+        c.fillStyle = "#66bb6a";
+        const tipX = 320 + bend * 130;
+        c.beginPath(); c.ellipse(tipX - 25, 140, 30, 14, -0.6, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(tipX + 25, 140, 30, 14, 0.6, 0, Math.PI * 2); c.fill();
+        /* roots for gravity */
+        c.strokeStyle = "#a1887f"; c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(320, 340);
+        c.quadraticCurveTo(300, 370, 270 + rootBend * 60, 395);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(320, 340);
+        c.quadraticCurveTo(345, 370, 375 + rootBend * 60, 395);
+        c.stroke();
+        /* stimulus icon */
+        if (trKind === "light") {
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(90, 90, 30, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "rgba(255,209,102,.7)"; c.lineWidth = 3;
+          for (let i2 = 0; i2 < 6; i2++) {
+            const a2 = (i2 / 6) * Math.PI * 2 + pulse * 0.3;
+            c.beginPath();
+            c.moveTo(90 + Math.cos(a2) * 38, 90 + Math.sin(a2) * 38);
+            c.lineTo(90 + Math.cos(a2) * 52, 90 + Math.sin(a2) * 52);
+            c.stroke();
+          }
+        } else if (trKind === "gravity") {
+          c.fillStyle = "#9fc3dd"; c.font = "700 20px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("↓ g", 540, 90);
+        } else {
+          /* touch pole */
+          c.strokeStyle = "#90a4ae"; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(470, 120); c.lineTo(470, 330); c.stroke();
+          /* coiling tendril */
+          c.strokeStyle = "#81c784"; c.lineWidth = 4;
+          c.beginPath();
+          for (let i2 = 0; i2 <= 30; i2++) {
+            const t2 = i2 / 30;
+            const px2 = 360 + t2 * 100 + Math.sin(t2 * 12 + pulse * 3) * 12;
+            const py2 = 300 - t2 * 120;
+            if (i2 === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+          }
+          c.stroke();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("asymmetric growth bends the shoot", "असममित वृद्धि कली को मोड़ती"), 320, 60);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(trKind, 320, 385);
+      } else {
+        const fromLeft = hlKind === "left";
+        /* sun */
+        const sunX = fromLeft ? 80 : 560;
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.arc(sunX, 80, 32, 0, Math.PI * 2); c.fill();
+        /* shoot bends toward light (away from shaded elongation side) */
+        const bend = fromLeft ? -0.55 : 0.55;
+        c.strokeStyle = "#43a047"; c.lineWidth = 10; c.lineCap = "round";
+        c.beginPath();
+        c.moveTo(320, 330);
+        c.quadraticCurveTo(320, 240, 320 + bend * 130, 130);
+        c.stroke();
+        /* auxin glow on shaded side (opposite of light) */
+        const shadeX = fromLeft ? 1 : -1; /* right side shaded if light left */
+        const gx2 = 320 + shadeX * 26;
+        c.fillStyle = "rgba(255,209,102,.55)";
+        c.beginPath(); c.ellipse(gx2, 240, 16, 70, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("auxin", gx2, 330);
+        /* elongation arrows on shaded side */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+        for (let i2 = 0; i2 < 3; i2++) {
+          const y2 = 200 + i2 * 40;
+          c.beginPath();
+          c.moveTo(gx2 + shadeX * 20, y2);
+          c.lineTo(gx2 + shadeX * 46, y2);
+          c.stroke();
+        }
+        const tipX = 320 + bend * 130;
+        c.fillStyle = "#66bb6a";
+        c.beginPath(); c.ellipse(tipX - (fromLeft ? 20 : -20), 140, 28, 13, fromLeft ? -0.6 : 0.6, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("light redistributes auxin", "प्रकाश ऑक्सिन को पुनर्वितरित करता"), 320, 50);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(fromLeft ? BI("light from left", "बाएँ से प्रकाश") : BI("light from right", "दाएँ से प्रकाश"), 320, 385);
+      }
+    }
+    trSegs.forEach(s2 => s2.addEventListener("click", () => {
+      trKind = s2.dataset.tr;
+      trSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    hlSegs.forEach(s2 => s2.addEventListener("click", () => {
+      hlKind = s2.dataset.hl;
+      hlSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+    };
+  }
+
   function carbonLab(mode, body) {
     const cHint = mode === "homologous"
       ? BI("Slide n — the chain grows by one CH₂ every step.",
@@ -1986,6 +2191,16 @@ const EVSIMS = (() => {
       ranges = [...controls.querySelectorAll("input")];
       outs = [...controls.querySelectorAll("output")];
       segs = [...controls.querySelectorAll("[data-co2]")];
+    } else if (mode === "digest") {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Alimentary stage", "आहारनल चरण") +
+        '</span><input type="range" min="0" max="3" step="1" value="0"><output>Mouth</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
+    } else if (mode === "resp") {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Breaths per minute", "प्रति मिनट साँसें") +
+        '</span><input type="range" min="12" max="30" step="1" value="12"><output>12</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
     } else {
       controls.innerHTML = '<div class="sim-seg" role="group" aria-label="Condition · परिस्थिति">' +
         '<button type="button" data-wc="dry" aria-pressed="true">' + BI("Dry", "शुष्क") + '</button>' +
@@ -2025,6 +2240,33 @@ const EVSIMS = (() => {
         chip.textContent = light === 0 ? BI("dark — no photosynthesis", "अँधेरा — कोई प्रकाश संश्लेषण नहीं")
           : co2Kind === "low" ? BI("CO₂ is the limiting factor", "CO₂ सीमक कारक है")
                               : BI("light + CO₂ drive the rate", "प्रकाश + CO₂ दर चलाते");
+      } else if (mode === "digest") {
+        const st = +ranges[0].value;
+        const D = [
+          [BI("Mouth", "मुख"), BI("Chewing + amylase", "चबाना + एमाइलेज"), "starch → maltose"],
+          [BI("Stomach", "जठर"), BI("Acid + pepsin", "अम्ल + पेप्सिन"), "protein → peptides"],
+          [BI("Small intestine", "क्षुद्रांत्र"), BI("Bile + pancreatic juice", "पित्त + अग्न्याशय रस"), "fats/proteins/glucose absorbed"],
+          [BI("Large intestine", "बृहदांत्र"), BI("Water absorbed", "जल अवशोषण"), "undigested waste → rectum"]
+        ][st];
+        outs[0].textContent = BI(["Mouth", "Stomach", "Small intestine", "Large intestine"][st],
+                                 ["मुख", "जठर", "क्षुद्रांत्र", "बृहदांत्र"][st]);
+        reads[0].textContent = D[0];
+        reads[1].textContent = D[1];
+        labA.textContent = BI("Organ", "अंग");
+        labB.textContent = BI("Action", "क्रिया");
+        eq.textContent = D[2];
+        chip.textContent = BI("one-way tube — peristalsis pushes food", "एक-दिशीय नली — पेरिस्टाल्सिस भोजन धकेलती");
+      } else if (mode === "resp") {
+        const rate = +ranges[0].value;
+        const vol = (rate * 0.5).toFixed(1);
+        outs[0].textContent = rate;
+        reads[0].textContent = rate + " /min";
+        reads[1].textContent = vol + " L/min";
+        labA.textContent = BI("Breath rate", "श्वसन दर");
+        labB.textContent = BI("Ventilation", "वायु विनिमय");
+        eq.textContent = BI("tidal volume500 mL × rate = minute ventilation", "प्राणतंत्र500 mL × दर = मिनट वेंटिलेशन");
+        chip.textContent = rate > 20 ? BI("exercise — faster, deeper breaths", "व्यायाम — तेज़, गहरी साँसें")
+                                    : BI("resting rhythm", "विश्राम लय");
       } else {
         const W = { dry: ["100", BI("Fast", "तेज़"), "stomata open — dry air pulls vapour"],
                     humid: ["30", BI("Slow", "धीमा"), "humid air — little gradient"],
@@ -2079,7 +2321,7 @@ const EVSIMS = (() => {
         }
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText("light " + light + "% · " + co2Kind + " CO₂", 320, 385);
-      } else {
+      } else if (mode === "transpire") {
         /* tree with vapour puffs scaled by condition */
         const rate = wcKind === "dry" ? 1 : wcKind === "humid" ? 0.3 : 1.4;
         c.fillStyle = "#6d4c41"; c.fillRect(300, 220, 34, 140);
@@ -2100,10 +2342,71 @@ const EVSIMS = (() => {
         c.globalAlpha = 1;
         c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(BI("vapour lost through stomata", "रंध्रों से वाष्प हानि"), 320, 385);
+      } else if (mode === "digest") {
+        /* alimentary tract with highlighted stage */
+        const st = +ranges[0].value;
+        const segCol = i2 => (i2 === st ? "#ffd166" : "#546e7a");
+        /* tract: mouth → oesophagus → stomach → small intestine → large intestine */
+        c.strokeStyle = segCol(0); c.lineWidth = st === 0 ? 8 : 5;
+        c.beginPath(); c.arc(160, 90, 26, 0, Math.PI * 2); c.stroke();      /* mouth */
+        c.strokeStyle = segCol(1); c.lineWidth = st === 1 ? 8 : 5;
+        c.beginPath(); c.moveTo(160, 116); c.lineTo(160, 170); c.stroke();  /* oesophagus→stomach */
+        c.beginPath(); c.ellipse(180, 210, 55, 42, -0.3, 0, Math.PI * 2); c.stroke(); /* stomach */
+        c.strokeStyle = segCol(2); c.lineWidth = st === 2 ? 8 : 5;
+        c.beginPath();                                                     /* small intestine coils */
+        c.moveTo(160, 250);
+        for (let i2 = 0; i2 < 5; i2++) {
+          c.quadraticCurveTo(120 + (i2 % 2) * 130, 270 + i2 * 22, 190 + (i2 % 2) * 40, 285 + i2 * 20);
+        }
+        c.stroke();
+        c.strokeStyle = segCol(3); c.lineWidth = st === 3 ? 8 : 5;
+        c.beginPath();                                                     /* large intestine frame */
+        c.moveTo(120, 330); c.lineTo(120, 300); c.lineTo(430, 300); c.lineTo(430, 345); c.lineTo(300, 345);
+        c.stroke();
+        /* food bolus moving through highlighted region */
+        const t2 = (pulse * 0.5) % 1;
+        const bolus = [[160, 90], [180, 210], [300, 300], [430, 340]][st];
+        c.fillStyle = "#8d6e63";
+        c.beginPath(); c.arc(bolus[0] + Math.sin(t2 * 6) * 8, bolus[1] + Math.cos(t2 * 6) * 6, 9, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("one-way tube — digestion is sequential", "एक-दिशीय नली — पाचन क्रमिक"), 300, 385);
+      } else {
+        /* respiration: lungs + alveoli exchange scaled by rate */
+        const rate = +ranges[0].value;
+        const amp = 0.4 + (rate / 30) * 0.6;
+        const breath = (Math.sin(pulse * (rate / 9)) + 1) / 2;
+        /* trachea */
+        c.strokeStyle = "#90a4ae"; c.lineWidth = 8;
+        c.beginPath(); c.moveTo(320, 60); c.lineTo(320, 150); c.stroke();
+        /* lungs inflate with breath */
+        const inflate = 1 + breath * 0.15 * amp;
+        c.fillStyle = "rgba(239,83,80,.55)";
+        c.beginPath(); c.ellipse(240, 240, 70 * inflate, 110 * inflate, 0.2, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(400, 240, 70 * inflate, 110 * inflate, -0.2, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#ef5350"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(320, 150); c.quadraticCurveTo(280, 170, 250, 190); c.stroke();
+        c.beginPath(); c.moveTo(320, 150); c.quadraticCurveTo(360, 170, 390, 190); c.stroke();
+        /* gas labels moving with breath */
+        c.fillStyle = "#4fd1a5"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        const inT = breath > 0.5;
+        c.fillText(inT ? "O₂ →" : "← O₂", 170, 120);
+        c.fillStyle = "#ff8a5c";
+        c.fillText(inT ? "← CO₂" : "CO₂ →", 470, 120);
+        /* alveoli dots */
+        c.fillStyle = "rgba(255,255,255,.7)";
+        for (let i2 = 0; i2 < 8; i2++) {
+          c.beginPath();
+          c.arc(220 + (i2 % 4) * 16, 220 + Math.floor(i2 / 4) * 40 + breath * 6, 6, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("alveoli: O₂ in, CO₂ out", "अल्वियोलि: O₂ अंदर, CO₂ बाहर"), 320, 385);
       }
     }
     segs.forEach(s2 => s2.addEventListener("click", () => {
-      if (mode === "photo") co2Kind = s2.dataset.co2; else wcKind = s2.dataset.wc;
+      if (mode === "photo") co2Kind = s2.dataset.co2;
+      else if (mode === "digest" || mode === "resp") { /* slider only */ }
+      else wcKind = s2.dataset.wc;
       segs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));

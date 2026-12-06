@@ -925,4 +925,50 @@ assert.strictEqual(sxReads[1].textContent, "50% ZW", "bird females");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch17 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×2 + nerve×2 + gen×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch18: digestion, respiration, tropic, auxin ------------ */
+const B18 = ["c10_life_5_4", "c10_life_5_5", "c10_control_6_1", "c10_control_6_2"];
+B18.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch18 lab missing: " + id));
+/* digestion: mouth → small intestine actions */
+EVSIMS.open("c10_life_5_4");
+ov = document.querySelector(".simmodal");
+let dgReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(dgReads[0].textContent, "Mouth", "stage mouth");
+assert(dgReads[1].textContent.includes("amylase"), "mouth amylase");
+let dgR = ov.querySelector('input[type="range"]');
+dgR.value = "2"; dgR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(dgReads[0].textContent, "Small intestine", "stage small intestine");
+assert(dgReads[1].textContent.includes("Bile"), "bile action");
+ov.querySelector(".simmodal-close").click();
+/* respiration:12 →6.0 L/min;30 →15.0 L/min */
+EVSIMS.open("c10_life_5_5");
+ov = document.querySelector(".simmodal");
+let rsReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(rsReads[0].textContent, "12 /min", "resting rate");
+assert.strictEqual(rsReads[1].textContent, "6.0 L/min", "resting ventilation");
+let rsR = ov.querySelector('input[type="range"]');
+rsR.value = "30"; rsR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(rsReads[0].textContent, "30 /min", "exercise rate");
+assert.strictEqual(rsReads[1].textContent, "15.0 L/min", "exercise ventilation");
+ov.querySelector(".simmodal-close").click();
+/* tropic: light → phototropism; gravity → roots down */
+EVSIMS.open("c10_control_6_1");
+ov = document.querySelector(".simmodal");
+let tpReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(tpReads[0].textContent, "Phototropism", "light response");
+ov.querySelector('[data-tr="gravity"]').click();
+assert.strictEqual(tpReads[0].textContent, "Gravitropism", "gravity response");
+assert(tpReads[1].textContent.includes("Roots down"), "roots down");
+ov.querySelector(".simmodal-close").click();
+/* auxin: light left → auxin right, bends left */
+EVSIMS.open("c10_control_6_2");
+ov = document.querySelector(".simmodal");
+let axReads = ov.querySelectorAll(".sim-read b");
+assert(axReads[0].textContent.includes("Right"), "auxin shaded right");
+assert(axReads[1].textContent.includes("Bends left"), "bends toward light");
+ov.querySelector('[data-hl="right"]').click();
+assert(axReads[0].textContent.includes("Left"), "auxin shaded left");
+assert(axReads[1].textContent.includes("Bends right"), "bends right");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch18 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
