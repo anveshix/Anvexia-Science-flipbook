@@ -119,7 +119,12 @@ const EVSIMS = (() => {
     c9_tissues_3_1: { label: () => BI("Tissue Explorer", "ऊतक अन्वेषक"), mount: b => tissueLab("types", b) },
     c9_diversity_12_2: { label: () => BI("Five Kingdoms", "पाँच राज्य"), mount: b => kingdomLab("five", b) },
     c9_reproduction9_11_1: { label: () => BI("Asexual Reproduction", "अलैंगिक जनन"), mount: b => bioLab("fission", b) },
-    c9_reproduction9_11_1_1: { label: () => BI("Vegetative in Agriculture", "कृषि में कायिक"), mount: b => bioLab("veg", b) }
+    c9_reproduction9_11_1_1: { label: () => BI("Vegetative in Agriculture", "कृषि में कायिक"), mount: b => bioLab("veg", b) },
+    /* Batch27 — env magnification (new) + sound/atomic reuses */
+    c10_env_13_4: { label: () => BI("Biological Magnification", "जैविक वर्धन"), mount: b => envLab("magnify", b) },
+    c9_sound_10_2_1: { label: () => BI("Needs a Medium", "माध्यम आवश्यक"), mount: b => soundLab("speed", b) },
+    c9_sound_10_8_1: { label: () => BI("Echolocation", "प्रतिध्वनि स्थानन"), mount: b => soundLab("echo", b) },
+    c9_atomic_foundations_9_5_1: { label: () => BI("Covalent Formulae", "सहसंयोजित सूत्र"), mount: b => chemLab("formula", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1500,6 +1505,11 @@ const EVSIMS = (() => {
   }
 
   /* ============================================================
+     Env magnification — batch 27: pesticide climbs the food chain.
+     ============================================================ */
+  function envLab2Magnify() { /* placeholder removed */ }
+
+  /* ============================================================
      Tissue lab — batch 26: five tissue types explorer.
      ============================================================ */
   function tissueLab(mode, body) {
@@ -2428,8 +2438,12 @@ const EVSIMS = (() => {
      Environment lab — batch 22: ten percent law.
      ============================================================ */
   function envLab(mode, body) {
-    const hint = BI("Climb the trophic ladder — only10% of energy moves up.",
-                   "खाद्य-स्तर सीढ़ी चढ़ें — केवल10% ऊर्जा आगे बढ़ती।");
+    const mag = mode === "magnify";
+    const hint = mag
+      ? BI("Pesticide builds ×10 up the chain — the top carries most.",
+           "कीटनाशक श्रृंखला में ×10 बढ़ता है — शीर्ष पर सबसे अधिक।")
+      : BI("Climb the trophic ladder — only10% of energy moves up.",
+           "खाद्य-स्तर सीढ़ी चढ़ें — केवल10% ऊर्जा आगे बढ़ती।");
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Energy pyramid · ऊर्जा पिरामिड"></canvas></div>' +
       '<div class="sim-panel">' +
@@ -2447,10 +2461,13 @@ const EVSIMS = (() => {
     const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
     const ranges = [...body.querySelectorAll('input[type="range"]')];
     const outs = ranges.map(r2 => r2.nextElementSibling);
+    const ctlLbl = body.querySelector(".sim-ctl span");
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
     const LEVELS = ["Producers", "Primary consumers", "Secondary consumers", "Tertiary consumers", "Top predators"];
     const LEVELS_HI = ["उत्पादक", "प्राथमिक उपभोक्ता", "द्वितीयक उपभोक्ता", "तृतीयक उपभोक्ता", "शीर्ष शिकारी"];
+    const MAGS = ["Crops (1 ppm)", "Herbivore (10 ppm)", "Carnivore (100 ppm)", "Top predator (1000 ppm)", "Apex (10000 ppm)"];
+    const MAGS_HI = ["फ़सल (1 ppm)", "शाकाहारी (10 ppm)", "मांसाहारी (100 ppm)", "शीर्ष शिकारी (1000 ppm)", "अग्र (10000 ppm)"];
     function fit() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
@@ -2469,6 +2486,19 @@ const EVSIMS = (() => {
     }
     function update() {
       const lvl = +ranges[0].value;
+      if (mag) {
+        outs[0].textContent = BI(MAGS[lvl], MAGS_HI[lvl]);
+        const conc = Math.pow(10, lvl);
+        reads[0].textContent = conc.toLocaleString("en") + " ppm";
+        reads[1].textContent = BI(LEVELS[lvl], LEVELS_HI[lvl]);
+        labA.textContent = BI("Pesticide here", "कीटनाशक यहाँ");
+        labB.textContent = BI("Level", "स्तर");
+        eq.textContent = "×10 per step · " + conc.toLocaleString("en") + " ppm at level " + lvl;
+        chip.textContent = BI("non-biodegradable — accumulates, never clears",
+                              "अपघटनीय नहीं — जमता रहता, कभी साफ़ नहीं");
+        if (ctlLbl) ctlLbl.textContent = BI("Sampled level", "नमूना स्तर");
+        return;
+      }
       outs[0].textContent = BI(LEVELS[lvl], LEVELS_HI[lvl]);
       const energy = Number((1000 * Math.pow(0.1, lvl)).toPrecision(12));
       reads[0].textContent = energy >= 1
@@ -2479,6 +2509,7 @@ const EVSIMS = (() => {
       labB.textContent = BI("Level", "स्तर");
       eq.textContent = "Eₙ =1000 × (0.1)ⁿ J · level " + lvl;
       chip.textContent = BI("90% lost as heat at every step", "हर चरण में90% ऊष्मा रूप में नष्ट");
+      if (ctlLbl) ctlLbl.textContent = BI("Trophic level", "खाद्य स्तर");
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
@@ -2501,22 +2532,29 @@ const EVSIMS = (() => {
         c.fill();
         if (active) {
           c.strokeStyle = "#eaf6ff"; c.lineWidth = 4; c.stroke();
-          /* energy number on band */
-          const energy = 1000 * Math.pow(0.1, i2);
+          /* energy or pesticide number on band */
+          const valTxt = mag
+            ? Math.pow(10, i2).toLocaleString("en") + " ppm"
+            : (i2, (1000 * Math.pow(0.1, i2)) >= 1
+                ? 1000 * Math.pow(0.1, i2) + " J"
+                : (1000 * Math.pow(0.1, i2)).toFixed(2) + " J");
           c.fillStyle = "#0a1826"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
-          c.fillText((energy >= 1 ? energy : energy.toFixed(2)) + " J", 320, bandY - 26);
+          c.fillText(valTxt, 320, bandY - 26);
         }
         c.globalAlpha = 1;
       }
-      /* loss arrows between bands */
-      c.fillStyle = "rgba(239,83,80,.8)"; c.font = "600 11px Arial,sans-serif"; c.textAlign = "center";
+      /* loss / magnification arrows between bands */
+      c.fillStyle = mag ? "rgba(255,209,102,.9)" : "rgba(239,83,80,.8)";
+      c.font = "600 11px Arial,sans-serif"; c.textAlign = "center";
       for (let i2 = 0; i2 < 4; i2++) {
-        c.fillText("−90% heat", 540, 320 - i2 * 60);
+        c.fillText(mag ? "×10" : "−90% heat", 540, 320 - i2 * 60);
       }
       c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
-      c.fillText(BI("energy pyramid —10% moves up", "ऊर्जा पिरामिड —10% ऊपर जाता"), 320, 50);
+      c.fillText(mag
+        ? BI("bioaccumulation — ×10 each level", "जैव-संचय — हर स्तर ×10")
+        : BI("energy pyramid —10% moves up", "ऊर्जा पिरामिड —10% ऊपर जाता"), 320, 50);
       c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-      c.fillText(LEVELS[lvl] + " · n=" + lvl, 320, 385);
+      c.fillText(mag ? MAGS[lvl] : LEVELS[lvl] + " · n=" + lvl, 320, 385);
     }
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     ranges.forEach(r2 => r2.addEventListener("input", update));

@@ -1206,4 +1206,58 @@ assert.strictEqual(ex2Reads[1].textContent, "Height: 0 cm", "DV zero without lig
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch25 lab closes cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch26: tissue explorer, five kingdoms + repro reuses ------------ */
+assert.strictEqual(EVSIMS.has("c9_tissues_3_1"), true, "batch26 tissue lab missing");
+assert.strictEqual(EVSIMS.has("c9_diversity_12_2"), true, "batch26 kingdom lab missing");
+EVSIMS.open("c9_tissues_3_1");
+ov = document.querySelector(".simmodal");
+let tkReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(tkReads[0].textContent, "Growing tips — root & shoot", "meristematic default");
+ov.querySelector('[data-tt="mus"]').click();
+assert.strictEqual(tkReads[0].textContent, "Skeletal, cardiac, smooth", "muscular location");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "tissue lab closes cleanly");
+EVSIMS.open("c9_diversity_12_2");
+ov = document.querySelector(".simmodal");
+let kgdReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(kgdReads[0].textContent, "Prokaryotic · no nucleus", "monera default");
+ov.querySelector('[data-kg="animalia"]').click();
+assert.strictEqual(kgdReads[0].textContent, "Eukaryotic · no wall", "animalia cell");
+assert.strictEqual(kgdReads[1].textContent, "Multicellular heterotrophs", "animalia members");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "kingdom lab closes cleanly");
+EVSIMS.open("c9_reproduction9_11_1");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelector(".sim-read b").textContent.length > 10, "repro reuse lab renders");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch26 reuse closes cleanly");
+
+/* ------------- batch27: env magnification + sound/atomic reuses ------------ */
+assert.strictEqual(EVSIMS.has("c10_env_13_4"), true, "batch27 magnify lab missing");
+EVSIMS.open("c10_env_13_4");
+ov = document.querySelector(".simmodal");
+let mgReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(mgReads[0].textContent, "1 ppm", "crops default1 ppm");
+let mgR = ov.querySelector('input[type="range"]');
+mgR.value = "3"; mgR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(mgReads[0].textContent, "1,000 ppm", "top predator1000 ppm");
+mgR.value = "4"; mgR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(mgReads[0].textContent, "10,000 ppm", "apex10000 ppm");
+assert(ov.querySelector(".sim-nature").textContent.includes("accumulates"), "magnify chip");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "magnify lab closes cleanly");
+EVSIMS.open("c9_sound_10_2_1");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelector(".sim-read b").textContent.includes("m/s"), "medium reuse reads m/s: " + ov.querySelector(".sim-read b").textContent);
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_sound_10_8_1");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelector(".sim-read b").textContent.length > 2, "echolocation reuse reads: " + ov.querySelector(".sim-read b").textContent);
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_atomic_foundations_9_5_1");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelector(".sim-read b").textContent.length > 2, "formula reuse renders");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch27 reuses close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
