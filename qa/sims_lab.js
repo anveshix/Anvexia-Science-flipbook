@@ -132,4 +132,45 @@ assert(drawn.includes("u = −10"), "canvas dimension label drawn");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "mirror lab close failed");
 
-console.log("functional: Ohm's law + mirror ray labs — registry, math, drawing, close paths PASS");
+/* --------------------- matter labs (batch1: c9_matter) ------------------ */
+const MATTER = [
+  "particles_matter_is_made_of_particle",
+  "diffusion_diffusion_and_interminglin",
+  "plot_evaporation_and_cooling",
+  "race_states_of_matter_compared"
+];
+MATTER.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "matter lab missing: " + id));
+/* states: the temperature slider drives the state readout + property chip */
+EVSIMS.open("particles_matter_is_made_of_particle");
+ov = document.querySelector(".simmodal");
+let sReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(sReads[0].textContent, "Liquid", "25 °C default liquid: " + sReads[0].textContent);
+let sT = ov.querySelector('input[type="range"]');
+sT.value = "-10"; sT.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(sReads[0].textContent, "Solid", "−10 °C solid: " + sReads[0].textContent);
+sT.value = "130"; sT.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(sReads[0].textContent, "Gas", "130 °C gas: " + sReads[0].textContent);
+assert(ov.querySelector(".sim-nature").textContent.length > 0, "property chip populated");
+ov.querySelector(".simmodal-close").click();
+/* evaporation: defaults + wind slider */
+EVSIMS.open("plot_evaporation_and_cooling");
+ov = document.querySelector(".simmodal");
+const eReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(eReads[0].textContent, "0", "escaped starts0");
+assert.strictEqual(eReads[1].textContent, "45.0 °C", "liquid now starts at set T: " + eReads[1].textContent);
+assert.strictEqual(ov.querySelectorAll('input[type="range"]').length, 2, "T + wind sliders");
+ov.querySelector(".simmodal-close").click();
+/* diffusion: starts unmixed with a reset */
+EVSIMS.open("diffusion_diffusion_and_interminglin");
+ov = document.querySelector(".simmodal");
+assert.strictEqual(ov.querySelectorAll(".sim-read b")[0].textContent, "0%", "starts unmixed");
+assert(ov.querySelector('[data-act]'), "reset button missing");
+ov.querySelector(".simmodal-close").click();
+/* compare: three property cards */
+EVSIMS.open("race_states_of_matter_compared");
+ov = document.querySelector(".simmodal");
+assert.strictEqual(ov.querySelectorAll(".sim-card").length, 3, "three state cards");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "matter labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 labs — registry, math, drawing, close paths PASS");

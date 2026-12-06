@@ -12,7 +12,11 @@
 const EVSIMS = (() => {
   const LABS = Object.assign(Object.create(null), {
     c10_electricity_11_3: { label: () => BI("Ohm's Law Lab", "ओम का नियम प्रयोग"), mount: ohmsLaw },
-    mirrorformula_mirror_formula_magnificati: { label: () => BI("Ray Diagram Lab", "दर्पण आरेख प्रयोग"), mount: mirrorLab }
+    mirrorformula_mirror_formula_magnificati: { label: () => BI("Ray Diagram Lab", "दर्पण आरेख प्रयोग"), mount: mirrorLab },
+    particles_matter_is_made_of_particle: { label: () => BI("Particle Model", "कण मॉडल"), mount: b => matterLab("states", b) },
+    diffusion_diffusion_and_interminglin: { label: () => BI("Diffusion Lab", "प्रसार प्रयोग"), mount: b => matterLab("diffusion", b) },
+    plot_evaporation_and_cooling: { label: () => BI("Evaporation & Cooling", "वाष्पोत्सर्जन व शीतलन"), mount: b => matterLab("evaporation", b) },
+    race_states_of_matter_compared: { label: () => BI("States Compared", "अवस्थाएँ तुलना"), mount: b => matterLab("compare", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -435,6 +439,319 @@ const EVSIMS = (() => {
       cancelAnimationFrame(raf); ro.disconnect();
       ctl.forEach(c => c.removeEventListener("input", update));
       /* the toggle buttons die with the overlay DOM — nothing else to free */
+    };
+  }
+
+  /* =========================== matter labs =============================== */
+  /* Chapter-wise batch1 (c9_matter): one particle engine, four modes —
+     states (T drives solid/liquid/gas), diffusion (random walk, % mixed),
+     evaporative cooling (escape + temperature feedback), side-by-side compare. */
+  function matterLab(mode, body) {
+    const hint = {
+      states: BI("Drag the temperature — watch the particles rearrange.", "ताप खिसकाएँ — कणों को नया ढाँचा लेते देखें।"),
+      diffusion: BI("Scent spreads by random motion. Warmer = faster.", "गंध यादृच्छिक गति से फैलती है। गर्म = तेज़।"),
+      evaporation: BI("Fast surface particles escape and cool the rest.", "तेज़ सतह कण छूटकर शेष को ठंडा करते हैं।"),
+      compare: BI("Three states, one particle model — side by side.", "तीन अवस्थाएँ, एक कण मॉडल — साथ-साथ।")
+    }[mode];
+    let controls = "";
+    if (mode === "states") controls =
+      '<label class="sim-ctl"><span>' + BI("Temperature T", "ताप T") + '</span>' +
+      '<input type="range" min="-20" max="150" step="1" value="25"><output>25 °C</output></label>';
+    if (mode === "diffusion") controls =
+      '<label class="sim-ctl"><span>' + BI("Temperature T", "ताप T") + '</span>' +
+      '<input type="range" min="0" max="100" step="1" value="25"><output>25 °C</output></label>' +
+      '<div class="sim-seg"><button type="button" data-act="reset">' + BI("Reset", "फिर से") + '</button></div>';
+    if (mode === "evaporation") controls =
+      '<label class="sim-ctl"><span>' + BI("Water temperature", "जल का ताप") + '</span>' +
+      '<input type="range" min="10" max="90" step="1" value="45"><output>45 °C</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Wind", "हवा") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="0"><output>0</output></label>' +
+      '<div class="sim-seg"><button type="button" data-act="reset">' + BI("Refill", "फिर भरें") + '</button></div>';
+    const cards = mode === "compare"
+      ? '<div class="sim-cards">' +
+        '<div class="sim-card"><b>' + BI("Solid", "ठोस") + '</b> · ' + BI("fixed shape & volume", "निश्चित आकार व आयतन") + '</div>' +
+        '<div class="sim-card"><b>' + BI("Liquid", "तरल") + '</b> · ' + BI("fixed volume, flows", "निश्चित आयतन, प्रवाह") + '</div>' +
+        '<div class="sim-card"><b>' + BI("Gas", "गैस") + '</b> · ' + BI("expands to fill", "विस्तार कर भरती है") + '</div></div>'
+      : "";
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Particle simulation · कण अनुकरण"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      (mode === "compare" ? cards :
+        '<div class="sim-reads">' +
+        '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+        '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+        '<div class="sim-eq"></div><div class="sim-nature"></div>') +
+      '<p class="sim-cap">' + BI("Every gas is mostly empty space", "गैस ज़्यादातर खाली जगह है") + '</p>' +
+      '</div>';
+
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400;
+    const BOX = { x: 74, y: 54, w: 492, h: 300 };
+    let scale = 1, raf = 0, last = performance.now(), t0 = performance.now();
+    let T = mode === "evaporation" ? 45 : mode === "diffusion" ? 25 : 25;
+    let wind = 0, escaped = 0, ps = [], vapor = [];
+
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    function seed() {
+      ps = []; vapor = []; escaped = 0; t0 = performance.now();
+      if (mode === "states") {
+        const cols = 12, rows = 8;
+        for (let i = 0; i < cols * rows; i++) {
+          ps.push({ x: BOX.x + 40 + (i % cols) * ((BOX.w - 80) / (cols - 1)),
+                    y: BOX.y + 60 + Math.floor(i / cols) * ((BOX.h - 110) / (rows - 1)),
+                    vx: 0, vy: 0, sx: 0, sy: 0, alive: true });
+        }
+        ps.forEach(p => { p.sx = p.x; p.sy = p.y; });
+      } else if (mode === "diffusion") {
+        for (let i = 0; i < 60; i++) ps.push({ x: rnd(BOX.x + 8, BOX.x + BOX.w / 2 - 8), y: rnd(BOX.y + 8, BOX.y + BOX.h - 8), vx: 0, vy: 0, kind: 1, alive: true });
+        for (let i = 0; i < 55; i++) ps.push({ x: rnd(BOX.x + BOX.w / 2 + 8, BOX.x + BOX.w - 8), y: rnd(BOX.y + 8, BOX.y + BOX.h - 8), vx: 0, vy: 0, kind: 0, alive: true });
+      } else if (mode === "evaporation") {
+        for (let i = 0; i < 90; i++) ps.push({ x: rnd(BOX.x + 10, BOX.x + BOX.w - 10), y: rnd(BOX.y + BOX.h * 0.6, BOX.y + BOX.h - 8), vx: rnd(-20, 20), vy: rnd(-20, 20), alive: true });
+      } else {
+        /* compare: three chambers share one list via chamber index */
+        for (let ch = 0; ch < 3; ch++) {
+          const cx = 60 + ch * 180;
+          for (let i = 0; i < 30; i++) {
+            ps.push({ ch, x: cx + 24 + (i % 6) * 22, y: 90 + Math.floor(i / 6) * 34,
+                      vx: 0, vy: 0, sx: cx + 24 + (i % 6) * 22, sy: 90 + Math.floor(i / 6) * 34, alive: true });
+          }
+        }
+      }
+    }
+
+    function step(dt, now) {
+      const alive = ps.filter(p => p.alive);
+      if (mode === "states") {
+        const st = T < 0 ? 0 : T < 100 ? 1 : 2;
+        const k = st === 0 ? 34 : st === 1 ? 9 : 0;
+        const damp = st === 0 ? 0.86 : 0.94;
+        const jit = st === 0 ? (T + 30) * 0.9 : st === 1 ? (T + 5) * 1.6 : 0;
+        if (st < 2) {
+          /* slots: rigid lattice for solid, settled lower rows for liquid */
+          const rowsN = st === 0 ? 8 : 5;
+          alive.forEach((p, i) => {
+            const col = i % 12, row = Math.floor(i / 12) % rowsN;
+            const sx = BOX.x + 40 + col * ((BOX.w - 80) / 11);
+            const sy = st === 0 ? BOX.y + 50 + row * ((BOX.h - 90) / 7)
+                                : BOX.y + BOX.h - 40 - (4 - row) * 34;
+            p.vx += (sx - p.x) * k * dt; p.vy += (sy - p.y) * k * dt;
+            p.vx += rnd(-jit, jit) * dt; p.vy += rnd(-jit, jit) * dt;
+            p.vx *= damp; p.vy *= damp;
+            p.x += p.vx * dt; p.y += p.vy * dt;
+          });
+        } else {
+          const spd = (T + 273) * 0.11;
+          alive.forEach(p => {
+            const s = Math.hypot(p.vx, p.vy) || 1;
+            p.vx += (p.vx / s) * (spd - s) * 2 * dt + rnd(-30, 30) * dt;
+            p.vy += (p.vy / s) * (spd - s) * 2 * dt + rnd(-30, 30) * dt;
+            p.x += p.vx * dt; p.y += p.vy * dt;
+            if (p.x < BOX.x + 6) { p.x = BOX.x + 6; p.vx = Math.abs(p.vx); }
+            if (p.x > BOX.x + BOX.w - 6) { p.x = BOX.x + BOX.w - 6; p.vx = -Math.abs(p.vx); }
+            if (p.y < BOX.y + 6) { p.y = BOX.y + 6; p.vy = Math.abs(p.vy); }
+            if (p.y > BOX.y + BOX.h - 6) { p.y = BOX.y + BOX.h - 6; p.vy = -Math.abs(p.vy); }
+          });
+        }
+      } else if (mode === "diffusion") {
+        const spd = 26 + T * 0.75;
+        alive.forEach(p => {
+          p.vx += rnd(-spd, spd) * dt * 3; p.vy += rnd(-spd, spd) * dt * 3;
+          const s = Math.hypot(p.vx, p.vy) || 1;
+          if (s > spd) { p.vx *= spd / s; p.vy *= spd / s; }
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.x < BOX.x + 5) { p.x = BOX.x + 5; p.vx = Math.abs(p.vx); }
+          if (p.x > BOX.x + BOX.w - 5) { p.x = BOX.x + BOX.w - 5; p.vx = -Math.abs(p.vx); }
+          if (p.y < BOX.y + 5) { p.y = BOX.y + 5; p.vy = Math.abs(p.vy); }
+          if (p.y > BOX.y + BOX.h - 5) { p.y = BOX.y + BOX.h - 5; p.vy = -Math.abs(p.vy); }
+        });
+      } else if (mode === "evaporation") {
+        const rem = alive.length, N = 90;
+        const Tnow = 25 + (T - 25) * (rem / N);
+        const spdNow = 24 + (Tnow - 20) * 1.5 + wind * 8;
+        const thresh = Math.max(6, (Tnow - 18) * 0.55 + 10 - wind * 3.5);
+        alive.forEach(p => {
+          p.vx += rnd(-spdNow, spdNow) * dt * 2.4 + wind * 14 * dt;
+          p.vy += rnd(-spdNow, spdNow) * dt * 2.4;
+          const s = Math.hypot(p.vx, p.vy) || 1;
+          const cap = spdNow * 1.6;
+          if (s > cap) { p.vx *= cap / s; p.vy *= cap / s; }
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.x < BOX.x + 5) { p.x = BOX.x + 5; p.vx = Math.abs(p.vx); }
+          if (p.x > BOX.x + BOX.w - 5) { p.x = BOX.x + BOX.w - 5; p.vx = -Math.abs(p.vx); }
+          if (p.y > BOX.y + BOX.h - 5) { p.y = BOX.y + BOX.h - 5; p.vy = -Math.abs(p.vy); }
+          if (p.y < BOX.y + 4) {
+            if (s > thresh && p.vy < 0) { p.alive = false; escaped++; vapor.push({ x: p.x, y: BOX.y - rnd(4, 40), life: 1.6 }); }
+            else { p.y = BOX.y + 4; p.vy = Math.abs(p.vy) * 0.7; }
+          }
+        });
+        vapor = vapor.filter(v2 => (v2.life -= dt) > 0);
+        if (escaped > 0 && rem <= 2) seed(); /* auto-refill when empty */
+      } else {
+        /* compare: fixed behaviours per chamber —0 solid,1 liquid,2 gas */
+        alive.forEach(p => {
+          if (p.ch === 0) {
+            p.vx += (p.sx - p.x) * 40 * dt + rnd(-24, 24) * dt;
+            p.vy += (p.sy - p.y) * 40 * dt + rnd(-24, 24) * dt;
+            p.vx *= 0.86; p.vy *= 0.86;
+          } else if (p.ch === 1) {
+            p.vx += rnd(-40, 40) * dt; p.vy += rnd(-40, 40) * dt;
+            p.vy += (320 - p.y) * 2.2 * dt;
+            p.vx *= 0.93; p.vy *= 0.93;
+            if (p.y > 330) { p.y = 330; p.vy = -Math.abs(p.vy); }
+          } else {
+            const s = Math.hypot(p.vx, p.vy) || 1, tgt = 70;
+            p.vx += (p.vx / s) * (tgt - s) * 2 * dt + rnd(-40, 40) * dt;
+            p.vy += (p.vy / s) * (tgt - s) * 2 * dt + rnd(-40, 40) * dt;
+          }
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          const cx = 60 + p.ch * 180;
+          if (p.x < cx + 6) { p.x = cx + 6; p.vx = Math.abs(p.vx); }
+          if (p.x > cx + 154) { p.x = cx + 154; p.vx = -Math.abs(p.vx); }
+          if (p.y < 76) { p.y = 76; p.vy = Math.abs(p.vy); }
+          if (p.y > 336) { p.y = 336; p.vy = -Math.abs(p.vy); }
+        });
+      }
+    }
+
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      c.strokeStyle = "#41607c"; c.lineWidth = 2;
+      if (mode === "compare") {
+        for (let ch = 0; ch < 3; ch++) {
+          const cx = 60 + ch * 180;
+          c.strokeRect(cx, 70, 160, 270);
+        }
+        c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        const names = [["Solid", "ठोस"], ["Liquid", "तरल"], ["Gas", "गैस"]];
+        names.forEach((nm, ch) => {
+          c.fillStyle = "#cfe3f5";
+          c.fillText(BI(nm[0], nm[1]), 60 + ch * 180 + 80, 362);
+        });
+        const cols = ["#6ab8ff", "#4fd1a5", "#ffd166"];
+        c.fillStyle = "#0a1826";
+        ps.forEach(p => {
+          c.fillStyle = cols[p.ch];
+          c.beginPath(); c.arc(p.x, p.y, 5, 0, Math.PI * 2); c.fill();
+        });
+        return;
+      }
+      /* open-top vessel for evaporation, closed box otherwise */
+      c.beginPath();
+      if (mode === "evaporation") {
+        c.moveTo(BOX.x, BOX.y); c.lineTo(BOX.x, BOX.y + BOX.h);
+        c.lineTo(BOX.x + BOX.w, BOX.y + BOX.h); c.lineTo(BOX.x + BOX.w, BOX.y);
+      } else c.rect(BOX.x, BOX.y, BOX.w, BOX.h);
+      c.stroke();
+      if (mode === "diffusion") {
+        c.save(); c.setLineDash([5, 6]); c.strokeStyle = "#2c4a63";
+        c.beginPath(); c.moveTo(BOX.x + BOX.w / 2, BOX.y); c.lineTo(BOX.x + BOX.w / 2, BOX.y + BOX.h); c.stroke(); c.restore();
+      }
+      const st = mode === "states" ? (T < 0 ? 0 : T < 100 ? 1 : 2) : -1;
+      const col = st === 0 ? "#6ab8ff" : st === 1 ? "#4fd1a5" : "#ffd166";
+      c.fillStyle = mode === "diffusion" ? "" : col;
+      ps.forEach(p => {
+        if (!p.alive) return;
+        c.fillStyle = mode === "diffusion" ? (p.kind ? "#ff8a5c" : "#3a5a75") : col;
+        c.beginPath(); c.arc(p.x, p.y, mode === "states" ? 5.5 : 5, 0, Math.PI * 2); c.fill();
+      });
+      if (mode === "evaporation") {
+        c.fillStyle = "rgba(159,195,221,.75)";
+        vapor.forEach(v2 => { c.globalAlpha = Math.max(0, v2.life / 1.6) * 0.8; c.beginPath(); c.arc(v2.x, v2.y, 3, 0, Math.PI * 2); c.fill(); });
+        c.globalAlpha = 1;
+      }
+      c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "left";
+      if (mode === "states") {
+        c.fillText(BI(["Solid", "Liquid", "Gas"][st], ["ठोस", "तरल", "गैस"][st]) + "  ·  " + T + " °C", BOX.x + 4, BOX.y - 12);
+        c.font = "600 12px Arial,sans-serif"; c.fillStyle = "#5b7893";
+        c.fillText("0 °C", BOX.x + BOX.w - 120, BOX.y - 12);
+        c.fillText("100 °C", BOX.x + BOX.w - 64, BOX.y - 12);
+      }
+      if (mode === "diffusion") {
+        const scent = ps.filter(p => p.alive && p.kind && p.x < BOX.x + BOX.w / 2).length;
+        const frac = scent / 60;
+        c.fillText(Math.round((1 - Math.abs(frac - 0.5) * 2) * 100) + "% " + BI("mixed", "मिश्रित"), BOX.x + 4, BOX.y - 12);
+      }
+      if (mode === "evaporation") {
+        const rem = ps.filter(p => p.alive).length;
+        const Tnow = 25 + (T - 25) * (rem / 90);
+        c.fillText(escaped + " /90 " + BI("escaped", "छूटे") + "  ·  " + Tnow.toFixed(1) + " °C", BOX.x + 4, BOX.y - 12);
+      }
+    }
+
+    function update() {
+      if (mode === "states") {
+        T = +ranges[0].value;
+        outs[0].textContent = T + " °C";
+        const st = T < 0 ? 0 : T < 100 ? 1 : 2;
+        reads[0].textContent = BI(["Solid", "Liquid", "Gas"][st], ["ठोस", "तरल", "गैस"][st]);
+        reads[1].textContent = T + " °C";
+        labA.textContent = BI("State", "अवस्था");
+        labB.textContent = BI("Temperature", "ताप");
+        eq.textContent = BI("water: melts at 0 °C, boils at 100 °C", "जल: पिघलन0 °C,उबाल100 °C");
+        chip.textContent = BI(["rigid lattice", "flows, fixed volume", "fills the container"][st],
+                              ["कठोर जाली", "प्रवाह, निश्चित आयतन", "पात्र भरती है"][st]);
+      } else if (mode === "diffusion") {
+        T = +ranges[0].value;
+        outs[0].textContent = T + " °C";
+        const scent = ps.filter(p => p.alive && p.kind && p.x < BOX.x + BOX.w / 2).length;
+        const frac = ps.filter(p => p.alive && p.kind).length ? scent / ps.filter(p => p.alive && p.kind).length : 0;
+        reads[0].textContent = Math.round((1 - Math.abs(frac - 0.5) * 2) * 100) + "%";
+        reads[1].textContent = ((performance.now() - t0) / 1000).toFixed(1) + " s";
+        labA.textContent = BI("Mixed", "मिश्रण");
+        labB.textContent = BI("Elapsed", "समय");
+        eq.textContent = BI("random walk · rate rises with T", "यादृच्छिक चाल · दर T से बढ़ती है");
+        chip.textContent = BI("diffusion never stops", "प्रसार कभी नहीं रुकता");
+      } else if (mode === "evaporation") {
+        T = +ranges[0].value; wind = +ranges[1].value;
+        outs[0].textContent = T + " °C"; outs[1].textContent = String(wind);
+        const rem = ps.filter(p => p.alive).length;
+        const Tnow = 25 + (T - 25) * (rem / 90);
+        reads[0].textContent = String(escaped);
+        reads[1].textContent = Tnow.toFixed(1) + " °C";
+        labA.textContent = BI("Escaped", "छूटे कण");
+        labB.textContent = BI("Liquid now", "अब ताप");
+        eq.textContent = BI("evaporation absorbs heat", "वाष्पीकरण ताप अवशोषित करता है");
+        chip.textContent = BI("cooling: " + (T - Tnow >= 0.05 ? "−" + (T - Tnow).toFixed(1) : "0.0") + " °C",
+                              "शीतलन: " + (T - Tnow >= 0.05 ? "−" + (T - Tnow).toFixed(1) : "0.0") + " °C");
+      }
+      /* compare: panel carries the three property cards — no readouts to update */
+    }
+
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      step(dt, now);
+      draw();
+      if (mode !== "states" && mode !== "compare" && Math.floor(now / 250) !== Math.floor((now - dt * 1000) / 250)) update();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r => r.addEventListener("input", update));
+    const act = body.querySelector("[data-act]");
+    if (act) act.addEventListener("click", () => { seed(); update(); });
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    seed(); fit(); update();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r => r.removeEventListener("input", update));
     };
   }
 

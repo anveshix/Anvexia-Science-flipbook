@@ -1,0 +1,55 @@
+# Try-It Labs — chapter-wise plan (every spread reviewed)
+
+Legend: ✅ shipped · ⬜ planned (type) · — no lab (reading/method topic; reason noted)
+Types: **P** particle/physics animation · **G** interactive graph · **D** diagram stepper ·
+**C** calculator/cross · **3D** three.js bench · **X** experiment flow
+Workflow per chapter: implement → `python3 build.py` → `npm run qa` → commit → push → PR → merge.
+Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders via `EVSIMS.has(sp.id)`.
+
+## Class IX
+
+| Chapter | Spread decisions |
+|---|---|
+| c9_exploration (6) | — all (methodology/reading chapter) |
+| c9_cell (11) | ⬜2_2 plant-vs-animal toggle (D) · ⬜2_4 membrane/osmosis (P) · ⬜2_9 mitosis-vs-meiosis stages (D) · rest — |
+| c9_tissues (11) | ⬜3_5 xylem/phloem transport flow (P) · rest — (structure reading) |
+| c9_motion (9) | ⬜4_2 distance-vs-displacement walker (G) · ⬜4_6 distance–time graph builder (G) · ⬜4_7 velocity–time graph (G) · ⬜4_9 uniform circular motion v/r (G) · ⬜4_3/4_4/4_5 covered by graph labs · ⬜4_1/4_8 — |
+| c9_mixtures (10) | ⬜5_4 Tyndall beam (P) · ⬜5_5 mass% mixing (C) · ⬜5_7 filtration flow (D) · rest — |
+| c9_forces (9) | ⬜6_4 balanced-vs-unbalanced arrows (P) · ⬜6_5 friction slider (P) · ⬜6_7 F = ma (C) · ⬜6_9 momentum conservation collision (P) · ⬜6_1/6_2/6_3/6_6/6_8 — |
+| c9_work_energy (9) | ⬜7_1 W = F·s (C) · ⬜7_7 conservation pendulum (P) · ⬜7_9 lever/pulley MA (D) · ⬜7_2–7_6/7_8 — (covered by W/energy labs) |
+| c9_atom (12) | ⬜8_2_2 gold-foil deflection (D) · ⬜8_7 electron shells filling (C) · ⬜8_8 valency (C) · rest — |
+| c9_atomic_foundations (12) | ⬜9_4_1 covalent sharing (D) · ⬜9_4_2 ionic transfer (D) · rest — |
+| c9_sound (17) | ⬜10_6 wave characteristics λ/f/amp (G) · ⬜10_6_3 speed of sound (C) · ⬜10_7_1 echo distance-time (D) · rest — |
+| c9_reproduction9 (21) | ⬜11_2_1 meiosis & variation (D) · ⬜11_2_3 self-vs-cross pollination (D) · rest — (reading; human-repro kept text-only) |
+| c9_diversity (8) | ⬜12_7 taxonomic hierarchy stepper (D) · rest — |
+| c9_earth (9) | ⬜13_2 EM spectrum wavelength slider (G) · ⬜13_5 water cycle animation (D) · rest — |
+| c9_matter (4) | ✅ **all4 shipped this batch**: particles (states), diffusion, evaporation+cooling, states compared |
+| c9_pure (3) | ⬜ showcase_separating components (D steps) · rest — |
+| c9_atoms (3) | ⬜ showcase conservation-of-mass balance (C) · rest — |
+| c9_disease (3) | — all (health/reading) |
+
+## Class X
+
+| Chapter | Spread decisions |
+|---|---|
+| c10_reactions (9) | ⬜1_2 balancing equations (C) · ⬜1_5 displacement reactivity (D) · rest — |
+| c10_acids (9) | ⬜2_5 pH scale slider (C) · ⬜2_4 neutralisation/titration (C) · ⬜2_3 indicators (D) · rest — |
+| c10_metals (8) | ⬜3_3 reactivity series ordering (D) · ⬜3_5 extraction steps (D) · rest — |
+| c10_carbon (16) | ⬜ allotrope switch diamond/graphite/fullerene (D) · ⬜ homologous CH₂ ladder (C) · ⬜ micelle soap action (P) · rest — |
+| c10_life (9) | ⬜5_2 photosynthesis inputs/outputs (D) · ⬜5_4 digestion flow (D) · rest — |
+| c10_control (8) | ⬜6_4 reflex arc animation (D) · ⬜6_1 tropic movements (D) · rest — |
+| c10_repro (9) | ⬜7_2 fission/budding animation (P) · ⬜7_4 pollination in plants (D) · rest — |
+| c10_heredity (7) | ⬜8_3 monohybrid Punnett (C) · ⬜8_4 dihybrid Punnett (C) · ⬜8_6 sex determination XY (D) · rest — |
+| c10_light (10) | ✅ mirror formula lab (spread 4) · ⬜0 laws of reflection angle (D) · ⬜5 Snell's law (D) · ⬜8 lens formula (C — mirrorLab sibling) · ⬜9 lens power (C) · ⬜1/2/3/6/7 covered or — |
+| c10_eye (8) | ⬜10_3 myopia correction (D) · ⬜10_5 prism dispersion (D — covers10_6) · rest — |
+| c10_electricity (9) | ✅ Ohm's law (spread2) · ⬜11_4 resistivity ρ (C) · ⬜11_5 series (C) · ⬜11_6 parallel (C) · ⬜11_7 Joule heating (C) · rest — |
+| c10_magnetism (9) | ⬜12_2 straight-conductor field lines (P) · ⬜12_4 loop/solenoid field (P) · rest — |
+| c10_env (7) | ⬜13_3 ten-percent law energy pyramid (G) · rest — |
+| c10_periodic (5) | ⬜P_5 modern-table trends (G) · rest — |
+| c10_sources (4) | — all (outside 2026-27 syllabus) |
+| c10_sustainable (4) | — all (outside 2026-27 syllabus) |
+
+## Progress
+- Shipped: c9_matter ×4 (batch1), c10_electricity Ohm's, c10_light mirror ray = **6 labs**
+- Queue (in syllabus order after batch1): c9_cell → c9_tissues → c9_motion → … (see tables)
+- Every batch: build + full `npm run qa` (sims_lab asserts registry + math) must pass before push.
