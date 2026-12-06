@@ -17,9 +17,6 @@ const EVSIMS = (() => {
     diffusion_diffusion_and_interminglin: { label: () => BI("Diffusion Lab", "प्रसार प्रयोग"), mount: b => matterLab("diffusion", b) },
     plot_evaporation_and_cooling: { label: () => BI("Evaporation & Cooling", "वाष्पोत्सर्जन व शीतलन"), mount: b => matterLab("evaporation", b) },
     race_states_of_matter_compared: { label: () => BI("States Compared", "अवस्थाएँ तुलना"), mount: b => matterLab("compare", b) },
-    cell_the_cell_is_the_basic_unit: { label: () => BI("Cell Explorer", "कोशिका अन्वेषक"), mount: b => cellLab("cell", b) },
-    osmosis_osmosis_across_the_membran: { label: () => BI("Osmosis Lab", "परासरण प्रयोग"), mount: b => cellLab("osmosis", b) },
-    photosynthesis_chloroplasts_capture_light: { label: () => BI("Photosynthesis Lab", "प्रकाश संश्लेषण प्रयोग"), mount: b => cellLab("photosynthesis", b) },
     /* runtime aliases: chapters_generated overwrites WORLDS.c9_cell with the
        numbered spread ids, so the launcher matches on those (slug keys above
        stay for the spec-world variant) */
@@ -60,24 +57,24 @@ const EVSIMS = (() => {
     showcase_separating_the_components_: { label: () => BI("Separating Mixtures", "मिश्रण पृथक्करण"), mount: b => pureLab("separating", b) },
     showcase_the_law_of_conservation_of: { label: () => BI("Conservation of Mass", "द्रव्यमान संरक्षण"), mount: b => pureLab("balance", b) },
     /* Class X — batch13 (c10_reactions + acids indicator spread) */
-    reaction_chemical_equations_must_ba: { label: () => BI("Balance the Equation", "समीकरण संतुलन"), mount: b => chemLab("balance", b) },
-    flow_types_of_chemical_reaction: { label: () => BI("Displacement Reaction", "उपस्थापन अभिक्रिया"), mount: b => chemLab("displace", b) },
-    ph_neutralisation_and_ph: { label: () => BI("pH Scale", "pH मापांक"), mount: b => chemLab("ph", b) },
-    ph_acids_bases_and_salts_: { label: () => BI("Indicators", "सूचक"), mount: b => chemLab("indicator", b) },
+    c10_reactions_1_2: { label: () => BI("Balance the Equation", "समीकरण संतुलन"), mount: b => chemLab("balance", b) },
+    c10_reactions_1_5: { label: () => BI("Displacement Reaction", "उपस्थापन अभिक्रिया"), mount: b => chemLab("displace", b) },
+    c10_acids_2_5: { label: () => BI("pH Scale", "pH मापांक"), mount: b => chemLab("ph", b) },
+    c10_acids_2_3: { label: () => BI("Indicators", "सूचक"), mount: b => chemLab("indicator", b) },
     /* Class X — batch14: titration, metals reactivity, carbon allotropes */
-    showcase_c10_acids_spread_2: { label: () => BI("Acid–Base Titration", "अम्ल-क्षार उपचयन"), mount: b => chemLab("titration", b) },
-    showcase_metals_and_non_metals_: { label: () => BI("Reactivity Series", "क्रियाशीलता श्रृंखला"), mount: b => chemLab("reactivity", b) },
+    c10_acids_2_4: { label: () => BI("Acid–Base Titration", "अम्ल-क्षार उपचयन"), mount: b => chemLab("titration", b) },
+    c10_metals_3_3: { label: () => BI("Reactivity Series", "क्रियाशीलता श्रृंखला"), mount: b => chemLab("reactivity", b) },
     allotrope_one_element_three_structur: { label: () => BI("Allotropes of Carbon", "कार्बन के रूपांतर"), mount: b => chemLab("allotrope", b) },
     /* Class X — batch15: carbon chain/micelle + life (photo/transpiration) */
     homologous_the_ch_ladder: { label: () => BI("Homologous CH₂ Ladder", "समसूत्री CH₂ सीढ़ी"), mount: b => carbonLab("homologous", b) },
     micelle_how_soap_lifts_oily_dirt: { label: () => BI("Micelle & Soap", "माइसेल व साबुन"), mount: b => carbonLab("micelle", b) },
-    showcase_c10_life_spread_2: { label: () => BI("Photosynthesis", "प्रकाश संश्लेषण"), mount: b => lifeLab("photo", b) },
-    showcase_c10_life_spread_3: { label: () => BI("Transpiration", "वाष्पोत्सर्जन"), mount: b => lifeLab("transpire", b) },
+    c10_life_5_2: { label: () => BI("Photosynthesis", "प्रकाश संश्लेषण"), mount: b => lifeLab("photo", b) },
+    c10_life_5_7: { label: () => BI("Transpiration", "वाष्पोत्सर्जन"), mount: b => lifeLab("transpire", b) },
     /* Class X — batch16: control (reflex, neuron) + repro (fission, pollination) */
-    flow_the_reflex_arc: { label: () => BI("Reflex Arc", "प्रतिवर्ती चाप"), mount: b => nerveLab("reflex", b) },
-    cell_neuron_structure: { label: () => BI("Neuron Structure", "न्यूरॉन संरचना"), mount: b => nerveLab("neuron", b) },
-    showcase_c10_repro_spread_2: { label: () => BI("Fission & Budding", "द्विखंडन व कलीकरण"), mount: b => bioLab("fission", b) },
-    showcase_c10_repro_spread_3: { label: () => BI("Pollination", "परागण"), mount: b => bioLab("pollination", b) }
+    c10_control_6_4: { label: () => BI("Reflex Arc", "प्रतिवर्ती चाप"), mount: b => nerveLab("reflex", b) },
+    c10_control_6_3: { label: () => BI("Neuron Structure", "न्यूरॉन संरचना"), mount: b => nerveLab("neuron", b) },
+    c10_repro_7_2: { label: () => BI("Fission & Budding", "द्विखंडन व कलीकरण"), mount: b => bioLab("fission", b) },
+    c10_repro_7_4: { label: () => BI("Pollination", "परागण"), mount: b => bioLab("pollination", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 

@@ -34,6 +34,49 @@ const m = html.match(/<script>\s*const EVSIMS=[\s\S]*?<\/script>/);
 assert(m, "EVSIMS script block not extractable");
 const code = m[0].replace(/^<script>\s*/, "").replace(/<\/script>$/, "");
 
+/* ------------------- runtime id oracle (PR #45 hardening) -------------------
+   Every EVSIMS registry key must exist as a runtime world spread id —
+   spec-level ids are NOT enough when chapters_generated.js overwrites
+   WORLDS (numbered ids win). Loads the same chain the page loads. */
+{
+  const vm = require("vm");
+  const load = f => fs.readFileSync(path.join(ROOT, "src", f), "utf8");
+  const ctx = {
+    console, QZP: e => ({ html: s => s }), WY: o => o, FX: e => String(e),
+    BI: (a) => a, LAB: {}, CHAPTER_PACKS: { IX: [], X: [] },
+    STUDENT_CHAPTERS: [], EV_SYLLABUS: {}, clamp: (v, a, b) => Math.min(b, Math.max(a, v)),
+    window: {}, EV: { lang: "en" }
+  };
+  vm.createContext(ctx);
+  /* Page order matters: light_chapter declares const CHAPTER_PACKS before
+     chapters_generated assigns into it — run each file as its own script. */
+  const loaded = [];
+  for (const f of ["spec.js", "light_chapter.js", "carbon_chapter.js", "chapters_generated.js"]) {
+    try { vm.runInContext(load(f), ctx, { filename: f }); loaded.push(f); }
+    catch (e) { console.log("runtime-id: skip " + f + " (" + e.message.slice(0, 60) + ")"); }
+  }
+  assert(loaded.includes("spec.js") && loaded.includes("chapters_generated.js"),
+    "core sources failed to load: " + loaded.join(","));
+  vm.runInContext(`
+    ;globalThis.__RUNTIME_IDS = (() => {
+      const ids = new Set();
+      const all = new Set(Object.keys(WORLDS));
+      try { CATALOGUE.forEach(c => all.add(c.id)); } catch (e) {}
+      for (const k of all) {
+        try { getWorld(k).spreads.forEach(s => ids.add(s.id)); } catch (e) {}
+      }
+      return ids;
+    })();`, ctx);
+  const runtimeIds = ctx.__RUNTIME_IDS;
+  assert(runtimeIds && runtimeIds.size > 100, "runtime world id dump failed");
+  const regKeys = [...code.matchAll(/(?:^|[,{])([a-z][a-z0-9_]*):\{label:/g)].map(x => x[1]);
+  assert(regKeys.length >= 50, "registry key parse failed: " + regKeys.length);
+  const orphans = regKeys.filter(k => !runtimeIds.has(k));
+  assert.strictEqual(orphans.length, 0,
+    "registry keys NOT in runtime WORLDS (orphan labs): " + orphans.join(", "));
+  console.log("runtime-id: " + regKeys.length + " registry keys all exist in runtime WORLDS PASS");
+}
+
 const dom = new JSDOM("<!doctype html><html><body></body></html>", { pretendToBeVisual: true });
 const { window } = dom;
 const { document } = window;
@@ -175,13 +218,13 @@ assert(!document.querySelector(".simmodal"), "matter labs close cleanly");
 
 /* ------------------- cell labs (batch 2: c9_cell) ----------------------- */
 const CELLS = [
-  "cell_the_cell_is_the_basic_unit",
-  "osmosis_osmosis_across_the_membran",
-  "photosynthesis_chloroplasts_capture_light"
+  "c9_cell_2_2",
+  "c9_cell_2_4",
+  "c9_cell_2_7"
 ];
 CELLS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "cell lab missing: " + id));
 /* osmosis: default flows in; hypertonic flips the flow; cell-type toggle */
-EVSIMS.open("osmosis_osmosis_across_the_membran");
+EVSIMS.open("c9_cell_2_4");
 ov = document.querySelector(".simmodal");
 let fRead = ov.querySelectorAll(".sim-read b");
 assert(fRead[0].textContent.includes("into cell"), "default hypotonic flow in: " + fRead[0].textContent);
@@ -194,7 +237,7 @@ plantBtn.click();
 assert.strictEqual(plantBtn.getAttribute("aria-pressed"), "true", "plant toggle pressed");
 ov.querySelector(".simmodal-close").click();
 /* photosynthesis: light drives rate to zero / max */
-EVSIMS.open("photosynthesis_chloroplasts_capture_light");
+EVSIMS.open("c9_cell_2_7");
 ov = document.querySelector(".simmodal");
 let pReads = ov.querySelectorAll(".sim-read b");
 assert(pReads[0].textContent.endsWith("%"), "rate readout: " + pReads[0].textContent);
@@ -207,7 +250,7 @@ assert.strictEqual(pReads[0].textContent, "100%", "all inputs max → 100%");
 assert(pReads[1].textContent.includes("mg"), "glucose readout");
 ov.querySelector(".simmodal-close").click();
 /* cell explorer: default nucleus, plant adds wall + chloroplast */
-EVSIMS.open("cell_the_cell_is_the_basic_unit");
+EVSIMS.open("c9_cell_2_2");
 ov = document.querySelector(".simmodal");
 let cReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(cReads[0].textContent, "Nucleus", "default organelle: " + cReads[0].textContent);
@@ -657,11 +700,11 @@ ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "showcase labs close cleanly");
 
 /* ----------------- chemistry labs (batch 13: c10_reactions) ---------- */
-const CHEMS = ["reaction_chemical_equations_must_ba", "flow_types_of_chemical_reaction",
-               "ph_neutralisation_and_ph", "ph_acids_bases_and_salts_"];
+const CHEMS = ["c10_reactions_1_2", "c10_reactions_1_5",
+               "c10_acids_2_5", "c10_acids_2_3"];
 CHEMS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "chem lab missing: " + id));
 /* balancing: default balanced; wrong O2 breaks oxygen */
-EVSIMS.open("reaction_chemical_equations_must_ba");
+EVSIMS.open("c10_reactions_1_2");
 ov = document.querySelector(".simmodal");
 let blReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(blReads[0].textContent, "H: 4 = 4", "H balanced at h2o=2");
@@ -674,7 +717,7 @@ assert(!ov.querySelector(".sim-nature").textContent.includes("balanced —"), "u
 blRs[0].value = "2"; blRs[0].dispatchEvent(new window.Event("input", { bubbles: true }));
 ov.querySelector(".simmodal-close").click();
 /* displacement: Zn reacts, Cu does not */
-EVSIMS.open("flow_types_of_chemical_reaction");
+EVSIMS.open("c10_reactions_1_5");
 ov = document.querySelector(".simmodal");
 let dsReads = ov.querySelectorAll(".sim-read b");
 assert(dsReads[0].textContent.includes("Yes"), "Zn+CuSO4 reacts");
@@ -684,7 +727,7 @@ assert(dsReads[0].textContent.includes("No reaction"), "Cu+ZnSO4 does not react"
 assert.strictEqual(dsReads[1].textContent, "Cu < Zn", "reverse order");
 ov.querySelector(".simmodal-close").click();
 /* pH scale */
-EVSIMS.open("ph_neutralisation_and_ph");
+EVSIMS.open("c10_acids_2_5");
 ov = document.querySelector(".simmodal");
 let phReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(phReads[0].textContent, "pH 7", "default neutral");
@@ -696,7 +739,7 @@ phR.value = "13"; phR.dispatchEvent(new window.Event("input", { bubbles: true })
 assert.strictEqual(phReads[1].textContent, "Strong base", "pH13 strong base");
 ov.querySelector(".simmodal-close").click();
 /* indicators: litmus red in acid, blue in base; phenolphthalein pink in base */
-EVSIMS.open("ph_acids_bases_and_salts_");
+EVSIMS.open("c10_acids_2_3");
 ov = document.querySelector(".simmodal");
 let indReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(indReads[0].textContent, "Red", "litmus acid → Red");
@@ -715,11 +758,11 @@ ov.querySelector('.simmodal-close').click();
 assert(!document.querySelector(".simmodal"), "chem labs close cleanly");
 
 /* ------------- batch14: titration, reactivity, allotropes ------------ */
-const B14 = ["showcase_c10_acids_spread_2", "showcase_metals_and_non_metals_",
+const B14 = ["c10_acids_2_4", "c10_metals_3_3",
              "allotrope_one_element_three_structur"];
 B14.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch14 lab missing: " + id));
 /* titration: pH rises to7 at25 mL, then basic */
-EVSIMS.open("showcase_c10_acids_spread_2");
+EVSIMS.open("c10_acids_2_4");
 ov = document.querySelector(".simmodal");
 let ttReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(ttReads[0].textContent, "1.0", "start pH1");
@@ -732,7 +775,7 @@ ttR.value = "50"; ttR.dispatchEvent(new window.Event("input", { bubbles: true })
 assert.strictEqual(ttReads[0].textContent, "14.0", "excess base pH14");
 ov.querySelector(".simmodal-close").click();
 /* reactivity: Mg displaces Fe, Cu cannot displace Zn */
-EVSIMS.open("showcase_metals_and_non_metals_");
+EVSIMS.open("c10_metals_3_3");
 ov = document.querySelector(".simmodal");
 let rrReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(rrReads[0].textContent, "Yes", "Mg + FeSO4 reacts");
@@ -758,7 +801,7 @@ assert(!document.querySelector(".simmodal"), "batch14 labs close cleanly");
 
 /* ------------- batch15: homologous, micelle, photosynthesis, transpiration ------------ */
 const B15 = ["homologous_the_ch_ladder", "micelle_how_soap_lifts_oily_dirt",
-             "showcase_c10_life_spread_2", "showcase_c10_life_spread_3"];
+             "c10_life_5_2", "c10_life_5_7"];
 B15.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch15 lab missing: " + id));
 /* homologous: C2H630u → C8H18114u */
 EVSIMS.open("homologous_the_ch_ladder");
@@ -782,7 +825,7 @@ assert.strictEqual(miReads[0].textContent, "Yes", "micelle at100");
 assert.strictEqual(miReads[1].textContent, "Lifted away", "oil lifted");
 ov.querySelector(".simmodal-close").click();
 /* photosynthesis: dark →0; bright+high CO2 →10.0; low CO2 →4.0 */
-EVSIMS.open("showcase_c10_life_spread_2");
+EVSIMS.open("c10_life_5_2");
 ov = document.querySelector(".simmodal");
 let foReads = ov.querySelectorAll(".sim-read b");
 let foR = ov.querySelector('input[type="range"]');
@@ -794,7 +837,7 @@ ov.querySelector('[data-co2="low"]').click();
 assert.strictEqual(foReads[0].textContent, "4.0", "low CO2 limits");
 ov.querySelector(".simmodal-close").click();
 /* transpiration: dry fast100%, humid slow30%, windy140% */
-EVSIMS.open("showcase_c10_life_spread_3");
+EVSIMS.open("c10_life_5_7");
 ov = document.querySelector(".simmodal");
 let trReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(trReads[0].textContent, "100%", "dry rate");
@@ -807,11 +850,11 @@ ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch15 labs close cleanly");
 
 /* ------------- batch16: reflex, neuron, fission, pollination-copy ------------ */
-const B16 = ["flow_the_reflex_arc", "cell_neuron_structure",
-             "showcase_c10_repro_spread_2", "showcase_c10_repro_spread_3"];
+const B16 = ["c10_control_6_4", "c10_control_6_3",
+             "c10_repro_7_2", "c10_repro_7_4"];
 B16.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch16 lab missing: " + id));
 /* reflex: pinch receptor; heat receptor */
-EVSIMS.open("flow_the_reflex_arc");
+EVSIMS.open("c10_control_6_4");
 ov = document.querySelector(".simmodal");
 let nrxReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(nrxReads[0].textContent, "Pain receptor", "pinch receptor");
@@ -820,7 +863,7 @@ assert.strictEqual(nrxReads[0].textContent, "Heat receptor", "heat receptor");
 assert.strictEqual(nrxReads[1].textContent, "Withdraw — no brain wait", "reflex response");
 ov.querySelector(".simmodal-close").click();
 /* neuron: dendrite receives; axon carries */
-EVSIMS.open("cell_neuron_structure");
+EVSIMS.open("c10_control_6_3");
 ov = document.querySelector(".simmodal");
 let nrReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(nrReads[0].textContent, "Dendrite", "default dendrite");
@@ -830,7 +873,7 @@ assert.strictEqual(nrReads[0].textContent, "Axon", "axon part");
 assert(nrReads[1].textContent.includes("away"), "axon carries away");
 ov.querySelector(".simmodal-close").click();
 /* fission: binary vs budding */
-EVSIMS.open("showcase_c10_repro_spread_2");
+EVSIMS.open("c10_repro_7_2");
 ov = document.querySelector(".simmodal");
 let fiReads = ov.querySelectorAll(".sim-read b");
 assert(fiReads[0].textContent.includes("Binary fission"), "default binary");
@@ -840,7 +883,7 @@ assert(fiReads[0].textContent.includes("Budding"), "budding process");
 assert(fiReads[1].textContent.includes("Bud detaches"), "bud detaches");
 ov.querySelector(".simmodal-close").click();
 /* pollination copy: self/cross (reused bioLab mode) */
-EVSIMS.open("showcase_c10_repro_spread_3");
+EVSIMS.open("c10_repro_7_4");
 ov = document.querySelector(".simmodal");
 let po2Reads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(po2Reads[0].textContent, "Same flower", "self default");
