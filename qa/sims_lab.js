@@ -418,4 +418,67 @@ assert.strictEqual(mcReads[1].textContent, "12.5 N", "effort =50/4");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "work labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 labs — registry, math, drawing, close paths PASS");
+/* --------------------- atom labs (batch 8) ----------------------------- */
+const ATOMS = ["c9_atom_8_2_2", "c9_atom_8_7", "c9_atom_8_8",
+               "c9_atomic_foundations_9_4_1", "c9_atomic_foundations_9_4_2"];
+ATOMS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "atom lab missing: " + id));
+/* gold-foil: thickness drives pass/deflect percentages */
+EVSIMS.open("c9_atom_8_2_2");
+ov = document.querySelector(".simmodal");
+let gfReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(gfReads[0].textContent, "100%", "zero foil → all pass");
+assert.strictEqual(gfReads[1].textContent, "0%", "zero foil → none deflect");
+let gfR = ov.querySelector('input[type="range"]');
+gfR.value = "5"; gfR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(gfReads[0].textContent, "33%", "thick foil →33% pass (0.8^5)");
+assert.strictEqual(gfReads[1].textContent, "67%", "67% deflected");
+ov.querySelector(".simmodal-close").click();
+/* shells:2,8,8,2 filling */
+EVSIMS.open("c9_atom_8_7");
+ov = document.querySelector(".simmodal");
+let shReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(shReads[0].textContent, "2,6", "O config");
+assert.strictEqual(shReads[1].textContent, "6", "O outermost");
+let shR = ov.querySelector('input[type="range"]');
+shR.value = "20"; shR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(shReads[0].textContent, "2,8,8,2", "Ca config");
+shR.value = "10"; shR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(ov.querySelector(".sim-nature").textContent.includes("noble"), "Ne noble chip");
+ov.querySelector(".simmodal-close").click();
+/* valency: dots + H bonding */
+EVSIMS.open("c9_atom_8_8");
+ov = document.querySelector(".simmodal");
+let vaReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(vaReads[0].textContent, "6", "O valency6");
+assert.strictEqual(vaReads[1].textContent, "2 H", "O binds2 H");
+let vaR = ov.querySelector('input[type="range"]');
+vaR.value = "17"; vaR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(vaReads[0].textContent, "7", "Cl valency7");
+assert.strictEqual(vaReads[1].textContent, "1 H", "Cl binds1 H");
+vaR.value = "10"; vaR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(vaReads[0].textContent, "0", "Ne valency0");
+ov.querySelector(".simmodal-close").click();
+/* covalent: single → triple */
+EVSIMS.open("c9_atomic_foundations_9_4_1");
+ov = document.querySelector(".simmodal");
+let coReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(coReads[0].textContent, "single", "default single bond");
+let coR = ov.querySelector('input[type="range"]');
+coR.value = "3"; coR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(coReads[0].textContent, "triple", "3 pairs → triple");
+assert.strictEqual(coReads[1].textContent, "3 pairs", "pair count");
+ov.querySelector(".simmodal-close").click();
+/* ionic: NaCl1 e⁻ → MgO2 e⁻ */
+EVSIMS.open("c9_atomic_foundations_9_4_2");
+ov = document.querySelector(".simmodal");
+let ioReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ioReads[0].textContent, "1 electron", "NaCl transfers1");
+assert.strictEqual(ioReads[1].textContent, "Na⁺ Cl⁻", "NaCl ions");
+ov.querySelector('[data-ion="mgo"]').click();
+assert.strictEqual(ioReads[0].textContent, "2 electrons", "MgO transfers2");
+assert.strictEqual(ioReads[1].textContent, "Mg²⁺ O²⁻", "MgO ions");
+assert.strictEqual(ov.querySelector('[data-ion="mgo"]').getAttribute("aria-pressed"), "true", "MgO pressed");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "atom labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 labs — registry, math, drawing, close paths PASS");
