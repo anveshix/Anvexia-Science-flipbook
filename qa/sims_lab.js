@@ -1009,4 +1009,45 @@ assert.strictEqual(joReads[0].textContent, "800 J", "Joule heat I=4");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch19 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch20: reflection laws, Snell, lens f, lens P ------------ */
+const B20 = ["reflection_light_travels_in_rays_laws", "slab_refraction_refractive_inde",
+             "lensformula_lens_formula_magnification", "lenspower_power_of_a_lens_dioptre_co"];
+B20.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch20 lab missing: " + id));
+/* reflection: i=r always */
+EVSIMS.open("reflection_light_travels_in_rays_laws");
+ov = document.querySelector(".simmodal");
+let rfReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(rfReads[0].textContent, "θi = 30°", "default incidence");
+assert.strictEqual(rfReads[1].textContent, "θr = 30°", "reflection equals");
+let rfR = ov.querySelector('input[type="range"]');
+rfR.value = "45"; rfR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(rfReads[0].textContent, "θi = 45°", "incidence45");
+assert.strictEqual(rfReads[1].textContent, "θr = 45°", "reflection45");
+ov.querySelector(".simmodal-close").click();
+/* Snell: i=30 glass → r=19.5°, n=1.50 */
+EVSIMS.open("slab_refraction_refractive_inde");
+ov = document.querySelector(".simmodal");
+let snReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(snReads[0].textContent, "r = 19.5°", "glass r at30");
+assert.strictEqual(snReads[1].textContent, "n = 1.50", "glass n");
+ov.querySelector('[data-om="water"]').click();
+assert.strictEqual(snReads[1].textContent, "n = 1.33", "water n");
+ov.querySelector(".simmodal-close").click();
+/* lens formula: u=30 f=10 → v=15.0, m=0.50 */
+EVSIMS.open("lensformula_lens_formula_magnification");
+ov = document.querySelector(".simmodal");
+let lfReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(lfReads[0].textContent, "v = 15.0 cm", "image distance");
+assert.strictEqual(lfReads[1].textContent, "m = 0.50", "magnification");
+ov.querySelector(".simmodal-close").click();
+/* lens power: f=20 →5.00 D; contact →10.00 D */
+EVSIMS.open("lenspower_power_of_a_lens_dioptre_co");
+ov = document.querySelector(".simmodal");
+let lpReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(lpReads[0].textContent, "5.00 D", "single power");
+ov.querySelector('[data-op="contact"]').click();
+assert.strictEqual(lpReads[0].textContent, "10.00 D", "contact power");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch20 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
