@@ -1209,11 +1209,14 @@ body:has(.modal:not([hidden])) .home-fab{display:grid}
 }
 
 /* Zoom overlay: no extra WebGL canvas; model is a one-shot high-res image. */
-.evzoom{position:fixed;inset:0;z-index:20000;background:rgba(2,9,17,.91);display:grid;place-items:center;padding:12px}
-.evzoom-dialog{width:min(1500px,100%);height:100%;max-height:100%;display:flex;flex-direction:column;gap:8px;border:1px solid #73cceb;border-radius:12px;background:#0b1a2b;color:#fff;padding:10px;box-sizing:border-box}
-.evzoom-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.evzoom-head h2{font-size:18px;margin:0}.evzoom-close{width:44px;height:44px;border:1px solid #a8cfe5;border-radius:8px;background:#14324d;color:#fff;font-size:30px;line-height:1;cursor:pointer}.evzoom-close:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
-.evzoom-content{min-height:0;flex:1;display:flex;justify-content:center;align-items:center;overflow:auto}.evzoom-image{display:block;max-width:100%;max-height:100%;object-fit:contain}.evzoom-note{font-size:14px;margin:0;color:#d4e8f5}.evzoom-note[hidden]{display:none}
-.evzoom-image{max-width:calc(100vw - 48px);max-height:calc(100vh - 132px);width:auto;height:auto}
+/* STANDING RULE (class IX/X image viewers): an enlarged image opens near-
+   fullscreen and uses the maximum available space (only a tiny edge margin),
+   and description text NEVER overrides the picture — notes open in the figure
+   key / caption panels OUTSIDE the image. Keep this for all future changes. */
+.evzoom{position:fixed;inset:0;z-index:20000;background:rgba(2,9,17,.94);display:grid;place-items:center;padding:4px}
+.evzoom-dialog{width:calc(100vw - 8px);height:calc(100vh - 8px);max-height:none;display:flex;flex-direction:column;gap:6px;border:1px solid #73cceb;border-radius:10px;background:#0b1a2b;color:#fff;padding:6px;box-sizing:border-box}
+.evzoom-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;min-width:0}.evzoom-head h2{font-size:16px;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.evzoom-close{width:40px;height:40px;border:1px solid #a8cfe5;border-radius:8px;background:#14324d;color:#fff;font-size:28px;line-height:1;cursor:pointer;flex:none}.evzoom-close:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
+.evzoom-content{min-height:0;flex:11 auto;display:flex;justify-content:center;align-items:center;overflow:auto}.evzoom-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.evzoom-note{font-size:13px;margin:0;color:#d4e8f5;flex:none}.evzoom-note[hidden]{display:none}
 /* Keep zoom and navigation reachable on narrow screens without removing controls. */
 @media(max-width:700px){
  .dock .page-bar{gap:4px;padding-left:6px;padding-right:6px}
@@ -1242,7 +1245,7 @@ body[data-theme="classroom"] .pager-tools #btnAIDraft.active{background:#173d57;
 
 .evzoom-next{min-height:44px;min-width:70px;border:1px solid #a8cfe5;border-radius:8px;background:#14324d;color:#fff;font-weight:700;cursor:pointer}.evzoom-next:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
 
-.evzoom-caption{margin:0;color:#fff;font:700 15px Arial,'Noto Sans Devanagari Embedded',sans-serif}
+.evzoom-caption{flex:none;margin:0;color:#fff;font:700 14px Arial,'Noto Sans Devanagari Embedded',sans-serif;max-height:64px;overflow-y:auto;line-height:1.35}
 
 /* Clickable annotations: the artwork carries only small numbered pins. Every
    word lives in a figure key under the plate, so the illustration is never
@@ -1259,17 +1262,17 @@ body[data-theme="classroom"] .pager-tools #btnAIDraft.active{background:#173d57;
 .ev-key-item .ev-key-hi{display:block;color:#6B2140;font-size:11.5px;line-height:1.18;overflow-wrap:anywhere;word-break:break-word}
 .ev-key-item:hover,.ev-key-item:focus-visible,.ev-key-item[aria-expanded="true"]{border-color:#1F5FBF;background:#EEF4FC;outline:none}
 /* the note opens under the key, never over the picture */
-.ev-label-key>.ev-label-pop{position:absolute;left:0;right:0;top:100%;margin-top:4px;width:auto;max-height:170px;overflow:auto;z-index:8}
-.ev-label-pop{position:absolute;left:53%;top:14%;width:45%;max-height:70%;overflow:auto;pointer-events:auto;background:#061c2a;color:#fff;border:2px solid #64dbed;border-radius:8px;padding:7px 36px 7px 9px;box-sizing:border-box;box-shadow:0 4px 15px #000a;font:600 clamp(12px,1vw,16px)/1.32 Arial,'Noto Sans Devanagari Embedded',sans-serif}
+/* the note opens under the key, never over the picture */
+.ev-label-pop{position:absolute;left:0;right:0;top:100%;margin-top:4px;width:auto;max-height:170px;overflow:auto;pointer-events:auto;background:#061c2a;color:#fff;border:2px solid #64dbed;border-radius:8px;padding:7px 36px 7px 9px;box-sizing:border-box;box-shadow:0 4px 15px #000a;font:600 clamp(12px,1vw,16px)/1.32 Arial,'Noto Sans Devanagari Embedded',sans-serif;z-index:8}
 .ev-label-pop[hidden]{display:none!important}
 .ev-label-pop strong{display:block;color:#bfefff;margin-bottom:3px}
 .ev-label-close{position:absolute;right:3px;top:3px;min-width:28px;min-height:28px;color:#fff;background:#24465b;border:1px solid #bce9f5;border-radius:5px;cursor:pointer}
 .ev-label-close:focus-visible{outline:2px solid #ffda70}
-.evzoom-picture{position:relative;display:inline-flex;flex-direction:column;max-width:100%;max-height:100%;flex:none}.evzoom-picture .evzoom-image{object-fit:contain}
-/* leave room for the figure key under the enlarged plate */
-.evzoom-picture:has(.ev-label-key) .evzoom-image{max-height:calc(100vh - 330px)}
+.evzoom-picture{position:relative;display:flex;flex-direction:column;justify-content:center;align-self:stretch;min-width:0;min-height:0;max-width:100%;max-height:100%;flex:11 auto}
+.evzoom-picture .evzoom-image{flex:01 auto;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain}
+.evzoom-picture .ev-label-key{flex:none;max-height:30vh;overflow:auto;margin-top:4px}
 .ai-draft-plate>.ev-label-key{flex:none;margin:4px 6px}
-.ev-label-hint{margin:0;color:#b8f2ff;font:600 13px Arial,'Noto Sans Devanagari Embedded',sans-serif}.ev-label-hint[hidden]{display:none!important}
+.ev-label-hint{margin:0;color:#b8f2ff;font:600 13px Arial,'Noto Sans Devanagari Embedded',sans-serif;flex:none}.ev-label-hint[hidden]{display:none!important}
 
 /* Classroom reading polish: keep the textbook and its 3D geometry intact. */
 html,body{font-family:Arial,'Noto Sans Devanagari Embedded',sans-serif}
@@ -1297,9 +1300,7 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
  .p4-btn,.p4-bar .p4-lang{min-height:40px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.lib-page,.lp-cover{transition:none!important;animation:none!important}}
-/* Leave room for the zoom caption and make long explanations scrollable. */
-.evzoom-image{max-height:calc(100vh - 240px)}
-.evzoom-caption{flex:0 0 auto;max-height:72px;overflow-y:auto;line-height:1.35}
+/* Caption/notes stay compact so the picture keeps maximum space. */
 .evzoom-caption:focus-visible{outline:2px solid #ffda70;outline-offset:2px}
 
 /* ==========================================================================
