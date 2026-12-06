@@ -21,8 +21,8 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_atomic_foundations (12) | ✅9_4_1 covalent sharing (D) · ✅9_4_2 ionic transfer (D) · rest — |
 | c9_sound (17) | ✅10_6 wave λ/f/amp (G) · ✅10_6_3 speed of sound (C) · ✅10_7_1 echo distance-time (D) · rest — |
 | c9_reproduction9 (21) | ✅11_2_1 meiosis & variation (D) · ✅11_2_3 self-vs-cross pollination (D) · rest — (reading; human-repro kept text-only) |
-| c9_diversity (8) | ⬜12_7 taxonomic hierarchy stepper (D) · rest — |
-| c9_earth (9) | ⬜13_2 EM spectrum wavelength slider (G) · ⬜13_5 water cycle animation (D) · rest — |
+| c9_diversity (8) | ✅12_7 taxonomic hierarchy stepper (D) · rest — |
+| c9_earth (9) | ✅13_2 EM spectrum (G) · ✅13_5 water cycle (D) · rest — |
 | c9_matter (4) | ✅ **all4 shipped this batch**: particles (states), diffusion, evaporation+cooling, states compared |
 | c9_pure (3) | ⬜ showcase_separating components (D steps) · rest — |
 | c9_atoms (3) | ⬜ showcase conservation-of-mass balance (C) · rest — |
