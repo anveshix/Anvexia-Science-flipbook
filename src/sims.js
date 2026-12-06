@@ -83,7 +83,12 @@ const EVSIMS = (() => {
     c10_life_5_4: { label: () => BI("Digestion Flow", "पाचन प्रवाह"), mount: b => lifeLab("digest", b) },
     c10_life_5_5: { label: () => BI("Respiration & Breathing", "श्वसन व साँस"), mount: b => lifeLab("resp", b) },
     c10_control_6_1: { label: () => BI("Tropic Movements", "प्रेरक अभिवृद्धि"), mount: b => plantLab("tropic", b) },
-    c10_control_6_2: { label: () => BI("Plant Hormones", "पादप हार्मोन"), mount: b => plantLab("hormone", b) }
+    c10_control_6_2: { label: () => BI("Plant Hormones", "पादप हार्मोन"), mount: b => plantLab("hormone", b) },
+    /* Class X — batch19: electricity resistivity/series/parallel/Joule */
+    c10_electricity_11_4: { label: () => BI("Resistivity ρ", "प्रतिरोधकता ρ"), mount: b => circuitLab("resistivity", b) },
+    c10_electricity_11_5: { label: () => BI("Series Resistors", "श्रेणीक्रम प्रतिरोध"), mount: b => circuitLab("series", b) },
+    c10_electricity_11_6: { label: () => BI("Parallel Resistors", "समांतर प्रतिरोध"), mount: b => circuitLab("parallel", b) },
+    c10_electricity_11_7: { label: () => BI("Joule Heating", "जूल तापन"), mount: b => circuitLab("joule", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1400,6 +1405,258 @@ const EVSIMS = (() => {
       alSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Circuit labs — batch 19: resistivity, series, parallel, Joule.
+     ============================================================ */
+  function circuitLab(mode, body) {
+    const hint = mode === "resistivity"
+      ? BI("Same wire, longer or another metal — R grows with ρL.",
+           "वही तार, लम्बा या भिन्न धातु — R ρL के साथ बढ़ता।")
+      : mode === "series"
+        ? BI("Resistances add in series — one path for the current.",
+             "श्रेणी में प्रतिरोध जुड़ते — धारा के लिए एक मार्ग।")
+        : mode === "parallel"
+          ? BI("Parallel paths share the current — equivalent drops below the smaller.",
+               "समांतर मार्ग धारा बाँटते — तुल्य छोटे से भी कम।")
+          : BI("Current squared times R times t — heat in the resistor.",
+               "धातु वर्ग × R × t — प्रतिरोध में ऊष्मा।");
+    let controls = "";
+    if (mode === "resistivity") controls =
+      '<label class="sim-ctl"><span>' + BI("Length (m)", "लंबाई (m)") + '</span>' +
+      '<input type="range" min="1" max="10" step="1" value="5"><output>5</output></label>' +
+      '<div class="sim-seg" role="group" aria-label="Material · धातु">' +
+      '<button type="button" data-rc="nichrome" aria-pressed="true">Nichrome</button>' +
+      '<button type="button" data-rc="copper" aria-pressed="false">Copper</button></div>';
+    if (mode === "series" || mode === "parallel") controls =
+      '<label class="sim-ctl"><span>R₁ (Ω)</span>' +
+      '<input type="range" min="1" max="10" step="1" value="2"><output>2</output></label>' +
+      '<label class="sim-ctl"><span>R₂ (Ω)</span>' +
+      '<input type="range" min="1" max="10" step="1" value="3"><output>3</output></label>';
+    if (mode === "joule") controls =
+      '<label class="sim-ctl"><span>' + BI("Current (A)", "धारा (A)") + '</span>' +
+      '<input type="range" min="1" max="5" step="1" value="2"><output>2</output></label>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Circuit lab · परिपथ प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const rcSegs = [...body.querySelectorAll("[data-rc]")];
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r2 => r2.nextElementSibling);
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let rcKind = "nichrome";
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      if (mode === "resistivity") {
+        const L = +ranges[0].value;
+        outs[0].textContent = L;
+        const rho = rcKind === "nichrome" ? 100 : 1.7;         /* ×10⁻⁸ Ω·m */
+        const R = (rho * 1e-8 * L) / 1e-6;                      /* A =1 mm² */
+        reads[0].textContent = R.toFixed(2) + " Ω";
+        reads[1].textContent = rho + " ×10⁻⁸ Ω·m";
+        labA.textContent = BI("Resistance", "प्रतिरोध");
+        labB.textContent = BI("Resistivity ρ", "प्रतिरोधकता ρ");
+        eq.textContent = "R = ρL/A · A =1 mm²";
+        chip.textContent = rcKind === "nichrome"
+          ? BI("alloy — high ρ, heats well", "मिश्रधातु — उच्च ρ, अच्छा ताप")
+          : BI("pure metal — low ρ, easy current", "शुद्ध धातु — निम्न आसान धारा");
+      } else if (mode === "series") {
+        const r1 = +ranges[0].value, r2 = +ranges[1].value;
+        outs[0].textContent = r1; outs[1].textContent = r2;
+        const req = r1 + r2, i = 6 / req;
+        reads[0].textContent = req + " Ω";
+        reads[1].textContent = i.toFixed(2) + " A";
+        labA.textContent = BI("R_eq (series)", "R_eq (श्रेणी)");
+        labB.textContent = BI("Current (6 V)", "धारा (6 V)");
+        eq.textContent = "R_eq = R₁ + R₂ = " + r1 + " + " + r2 + " = " + req + " Ω";
+        chip.textContent = BI("one path — same current through both", "एक मार्ग — दोनों से समान धारा");
+      } else if (mode === "parallel") {
+        const r1 = +ranges[0].value, r2 = +ranges[1].value;
+        outs[0].textContent = r1; outs[1].textContent = r2;
+        const req = (r1 * r2) / (r1 + r2), i = 6 / req;
+        reads[0].textContent = req.toFixed(2) + " Ω";
+        reads[1].textContent = i.toFixed(2) + " A";
+        labA.textContent = BI("R_eq (parallel)", "R_eq (समांतर)");
+        labB.textContent = BI("Total current (6 V)", "कुल धारा (6 V)");
+        eq.textContent = "1/R_eq = 1/" + r1 + " + 1/" + r2 + " → " + req.toFixed(2) + " Ω";
+        chip.textContent = BI("equivalent smaller than either branch", "तुल्य किसी शाखा से छोटा");
+      } else {
+        const i = +ranges[0].value;
+        outs[0].textContent = i;
+        const H = i * i * 5 * 10; /* R=5Ω, t=10s */
+        reads[0].textContent = H + " J";
+        reads[1].textContent = "I²Rt = " + i + "²×5×10";
+        labA.textContent = BI("Heat energy", "ऊष्मा ऊर्जा");
+        labB.textContent = BI("Formula", "सूत्र");
+        eq.textContent = "H = I²Rt · R =5 Ω · t =10 s";
+        chip.textContent = i >= 4 ? BI("high current — resistor glows hot", "उच्च धारा — प्रतिरोध गर्म")
+                                  : BI("heat rises with I²", "ऊष्मा I² के साथ बढ़ती");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      /* battery */
+      c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(100, 300); c.lineTo(100, 200); c.stroke();
+      c.lineWidth = 5;
+      c.beginPath(); c.moveTo(85, 240); c.lineTo(115, 240); c.stroke();
+      c.lineWidth = 2;
+      c.beginPath(); c.moveTo(92, 255); c.lineTo(108, 255); c.stroke();
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+      c.fillText("6 V", 100, 285);
+      if (mode === "series") {
+        const r1 = +ranges[0].value, r2 = +ranges[1].value;
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(100, 200); c.lineTo(200, 200);
+        c.lineTo(200, 150); c.lineTo(440, 150);
+        c.lineTo(440, 200); c.lineTo(540, 200); c.lineTo(540, 300); c.lineTo(100, 300);
+        c.stroke();
+        /* zigzag resistors in one row */
+        const drawZig = (x0, val, lab) => {
+          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x0, 150);
+          for (let k = 0; k < 6; k++) c.lineTo(x0 + 15 + k * 20, k % 2 ? 132 : 168);
+          c.lineTo(x0 + 150, 150);
+          c.stroke();
+          c.fillStyle = "#eaf6ff"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(lab + " = " + val + " Ω", x0 + 75, 115);
+        };
+        drawZig(210, r1, "R₁");
+        drawZig(370 - 160, r2, "R₂");
+        /* current dots moving around single loop */
+        const t2 = (pulse * 0.6) % 1;
+        const per = 2 * (440 + 150) + 2 * 100;
+        /* simple: dots along top wire */
+        for (let d = 0; d < 4; d++) {
+          const u2 = (t2 + d / 4) % 1;
+          const x2 = 100 + u2 * 440;
+          c.fillStyle = "#4fd1a5";
+          c.beginPath(); c.arc(Math.min(540, x2), 200, 6, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("single loop — one current", "एक लूप — एक धारा"), 320, 385);
+      } else if (mode === "parallel") {
+        const r1 = +ranges[0].value, r2 = +ranges[1].value;
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(100, 200); c.lineTo(240, 200);
+        c.moveTo(240, 140); c.lineTo(520, 140);
+        c.moveTo(240, 260); c.lineTo(520, 260);
+        c.moveTo(240, 140); c.lineTo(240, 260);
+        c.moveTo(520, 140); c.lineTo(520, 260);
+        c.moveTo(520, 200); c.lineTo(540, 200); c.lineTo(540, 300); c.lineTo(100, 300);
+        c.stroke();
+        const branch = (y2, val, lab) => {
+          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(300, y2);
+          for (let k = 0; k < 5; k++) c.lineTo(315 + k * 20, y2 + (k % 2 ? -14 : 14));
+          c.lineTo(420, y2);
+          c.stroke();
+          c.fillStyle = "#eaf6ff"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(lab + " = " + val + " Ω", 360, y2 + (y2 < 200 ? -24 : 38));
+        };
+        branch(140, r1, "R₁");
+        branch(260, r2, "R₂");
+        /* current splits */
+        c.fillStyle = "#4fd1a5";
+        const t2 = (pulse * 0.7) % 1;
+        c.beginPath(); c.arc(240 + t2 * 280, 140, 6, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(240 + t2 * 280, 260, 6, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("two paths — current shares", "दो मार्ग — धारा बँटती"), 320, 385);
+      } else if (mode === "resistivity") {
+        const L = +ranges[0].value;
+        const rho = rcKind === "nichrome" ? 100 : 1.7;
+        /* wire whose length scales with L */
+        const w = 80 + L * 44;
+        c.strokeStyle = rcKind === "nichrome" ? "#90a4ae" : "#d4af37";
+        c.lineWidth = 10;
+        c.beginPath(); c.moveTo(320 - w / 2, 200); c.lineTo(320 + w / 2, 200); c.stroke();
+        /* terminals */
+        c.fillStyle = "#eaf6ff"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("L = " + L + " m", 320, 160);
+        c.fillText(rho + " ×10⁻⁸ Ω·m", 320, 250);
+        /* heat glow for nichrome long wires */
+        const R = (rho * 1e-8 * L) / 1e-6;
+        if (rcKind === "nichrome" && L >= 7) {
+          c.fillStyle = "rgba(255,138,92," + (0.2 + (L - 7) * 0.2) + ")";
+          c.beginPath(); c.ellipse(320, 200, w / 2 + 14, 26, 0, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif";
+        c.fillText("R = " + R.toFixed(2) + " Ω", 320, 320);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(rcKind, 320, 385);
+      } else {
+        const i = +ranges[0].value;
+        /* resistor heating with I² */
+        const heat = Math.min(1, (i * i) / 25);
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(100, 200); c.lineTo(220, 200);
+        c.moveTo(420, 200); c.lineTo(540, 200); c.lineTo(540, 300); c.lineTo(100, 300);
+        c.stroke();
+        /* glowing resistor */
+        c.strokeStyle = `rgb(${Math.round(255)},${Math.round(160 - heat * 80)},${Math.round(90 - heat * 60)})`;
+        c.lineWidth = 12;
+        c.beginPath(); c.moveTo(220, 200);
+        for (let k = 0; k < 6; k++) c.lineTo(240 + k * 30, k % 2 ? 175 : 225);
+        c.lineTo(420, 200);
+        c.stroke();
+        /* heat rays scaled by I² */
+        c.fillStyle = "rgba(255,138,92," + (0.3 + heat * 0.6) + ")";
+        c.font = "700 22px Arial,sans-serif"; c.textAlign = "center";
+        const rays = Math.round(heat * 6);
+        for (let k = 0; k < rays; k++) {
+          c.fillText("~", 250 + k * 30, 150 - Math.sin(pulse * 4 + k) * 8);
+        }
+        const H = i * i * 5 * 10;
+        c.fillStyle = "#eaf6ff"; c.font = "700 16px Arial,sans-serif";
+        c.fillText("I = " + i + " A → H = " + H + " J", 320, 300);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("heat grows with I²", "ऊष्मा I² के साथ"), 320, 385);
+      }
+    }
+    rcSegs.forEach(s2 => s2.addEventListener("click", () => {
+      rcKind = s2.dataset.rc;
+      rcSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    ranges.forEach(r2 => r2.addEventListener("input", update));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
