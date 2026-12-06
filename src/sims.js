@@ -74,7 +74,11 @@ const EVSIMS = (() => {
     c10_control_6_4: { label: () => BI("Reflex Arc", "प्रतिवर्ती चाप"), mount: b => nerveLab("reflex", b) },
     c10_control_6_3: { label: () => BI("Neuron Structure", "न्यूरॉन संरचना"), mount: b => nerveLab("neuron", b) },
     c10_repro_7_2: { label: () => BI("Fission & Budding", "द्विखंडन व कलीकरण"), mount: b => bioLab("fission", b) },
-    c10_repro_7_4: { label: () => BI("Pollination", "परागण"), mount: b => bioLab("pollination", b) }
+    c10_repro_7_4: { label: () => BI("Pollination", "परागण"), mount: b => bioLab("pollination", b) },
+    /* Class X — batch17: heredity (Punnett mono/di + sex determination) */
+    c10_heredity_8_3: { label: () => BI("Monohybrid Punnett", "एकसंकर पनेट"), mount: b => genLab("mono", b) },
+    c10_heredity_8_4: { label: () => BI("Dihybrid Punnett", "द्विसंकर पनेट"), mount: b => genLab("di", b) },
+    c10_heredity_8_6: { label: () => BI("Sex Determination", "लिंग निर्धारण"), mount: b => genLab("sexdet", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1397,6 +1401,216 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Genetics labs — batch 17: Punnett mono/di + sex determination.
+     ============================================================ */
+  function genLab(mode, body) {
+    const hint = mode === "mono"
+      ? BI("Pick the parents — read the F2 ratio off the grid.",
+          "माता-पिता चुनें — जाल से F2 अनुपात पढ़ें।")
+      : mode === "di"
+        ? BI("Two traits at once —9 :3 :3 :1, or a test cross1 :1 :1 :1.",
+             "दो लक्षण —9 :3 :3 :1, या परीक्षण संकरण1 :1 :1 :1।")
+        : BI("The father's gamete decides — watch the branches.",
+             "पिता का गुणक तय करता — शाखाएँ देखें।");
+    let controls = "";
+    if (mode === "mono") controls =
+      '<div class="sim-seg" role="group" aria-label="Cross · संकरण">' +
+      '<button type="button" data-gp="self" aria-pressed="true">Tt × Tt</button>' +
+      '<button type="button" data-gp="test" aria-pressed="false">TT × tt</button></div>';
+    if (mode === "di") controls =
+      '<div class="sim-seg" role="group" aria-label="Cross · संकरण">' +
+      '<button type="button" data-gd="di" aria-pressed="true">RrYy × RrYy</button>' +
+      '<button type="button" data-gd="test" aria-pressed="false">RRyy × rrYy</button></div>';
+    if (mode === "sexdet") controls =
+      '<div class="sim-seg" role="group" aria-label="Organism · जीव">' +
+      '<button type="button" data-gs="human" aria-pressed="true">' + BI("Human", "मनुष्य") + '</button>' +
+      '<button type="button" data-gs="bird" aria-pressed="false">' + BI("Bird", "पक्षी") + '</button></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Genetics lab · आनुवंशिकी प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const gpSegs = [...body.querySelectorAll("[data-gp]")];
+    const gdSegs = [...body.querySelectorAll("[data-gd]")];
+    const gsSegs = [...body.querySelectorAll("[data-gs]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let gpKind = "self", gdKind = "di", gsKind = "human";
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      if (mode === "mono") {
+        const self = gpKind === "self";
+        reads[0].textContent = self ? "3 : 1" : "4 : 0";
+        reads[1].textContent = self ? BI("75% tall", "75% लम्बे") : BI("100% tall", "100% लम्बे");
+        labA.textContent = BI("Phenotype ratio", "भेनोटाइप अनुपात");
+        labB.textContent = BI("Dominant", "प्रभावी");
+        eq.textContent = self ? "Tt × Tt → TT Tt Tt tt (1 :2 :1)"
+                              : "TT × tt → all Tt (F1)";
+        chip.textContent = self ? BI("segregation returns dwarf in¼ F2", "पृथक्करण F2 में¼ बौना लाता")
+                                : BI("F1 all hybrid — dwarf hidden", "F1 सभी संकर — बौनापन छिपा");
+      } else if (mode === "di") {
+        const di = gdKind === "di";
+        reads[0].textContent = di ? "9 : 3 : 3 : 1" : "1 : 1 : 1 : 1";
+        reads[1].textContent = di ? BI("4 phenotypes", "4 भेनोटाइप") : BI("1 :1 :1 :1", "1 :1 :1 :1");
+        labA.textContent = BI("Phenotype ratio", "भेनोटाइप अनुपात");
+        labB.textContent = BI("Classes", "वर्ग");
+        eq.textContent = di ? "RrYy × RrYy →9 :3 :3 :1 (independent assortment)"
+                            : "RRyy × rrYy →1 :1 :1 :1 (test cross)";
+        chip.textContent = di ? BI("two genes assort independently", "दो जीन स्वतंत्र रूप से बँटते")
+                              : BI("test cross reveals the hidden genotype", "परीक्षण संकरण छिपा जीनप्ररूप दिखाता");
+      } else {
+        const human = gsKind === "human";
+        reads[0].textContent = human ? "50% XX" : "50% ZZ";
+        reads[1].textContent = human ? "50% XY" : "50% ZW";
+        labA.textContent = human ? BI("Girls (XX)", "लड़कियाँ (XX)") : BI("Males (ZZ)", "नर (ZZ)");
+        labB.textContent = human ? BI("Boys (XY)", "लड़के (XY)") : BI("Females (ZW)", "मादा (ZW)");
+        eq.textContent = human ? "XX × XY → eggs X · sperm X or Y"
+                               : "ZZ × ZW → eggs Z or W · sperm Z";
+        chip.textContent = human ? BI("the sperm's second letter decides", "शुक्राणु का दूसरा अक्षर तय करता")
+                                 : BI("birds: ZW mother decides", "पक्षी: ZW माता तय करती");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "mono") {
+        const self = gpKind === "self";
+        const rows = self ? ["T", "t"] : ["T", "t"];
+        const cols = self ? ["T", "t"] : ["T", "t"];
+        const cells = self ? [["TT", "Tt"], ["Tt", "tt"]] : [["Tt", "Tt"], ["Tt", "Tt"]];
+        const gx0 = 220, gy0 = 90, cs = 90;
+        c.strokeStyle = "#41607c"; c.lineWidth = 2.5;
+        c.fillStyle = "#9fc3dd"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+        rows.forEach((r2, i) => c.fillText(r2, gx0 - 40, gy0 + cs * i + cs / 2 + 6));
+        cols.forEach((cl, j) => c.fillText(cl, gx0 + cs * j + cs / 2, gy0 - 20));
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("gametes", "गुणक"), gx0 - 40, gy0 - 20);
+        for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+          const x2 = gx0 + j * cs, y2 = gy0 + i * cs;
+          const g = cells[i][j];
+          const dominant = g.includes("T") && (g === "TT" || g === "Tt");
+          c.fillStyle = g === "TT" ? "rgba(79,209,165,.35)" : g === "Tt" ? "rgba(127,208,239,.3)" : "rgba(239,83,80,.3)";
+          c.fillRect(x2 + 3, y2 + 3, cs - 6, cs - 6);
+          c.strokeStyle = "#41607c"; c.strokeRect(x2 + 3, y2 + 3, cs - 6, cs - 6);
+          c.fillStyle = "#eaf6ff"; c.font = "700 22px Arial,sans-serif";
+          c.fillText(g, x2 + cs / 2, y2 + cs / 2 + 8);
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif";
+        c.fillText(self ? BI("F2 from F1 selfing", "F1 स्व-संकरण से F2") : BI("pure lines cross", "शुद्ध लाइन संकरण"), 320, 310);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(self ? "Tt × Tt" : "TT × tt", 320, 385);
+      } else if (mode === "di") {
+        const di = gdKind === "di";
+        /*4×4 grid, highlighted cycling cell */
+        const heads1 = di ? ["RY", "Ry", "rY", "ry"] : ["Ry", "ry"];
+        const heads2 = di ? ["RY", "Ry", "rY", "ry"] : ["RY", "rY"];
+        const n = di ? 4 : 2;
+        const cs = di ? 78 : 110;
+        const gx0 = 320 - (n * cs) / 2, gy0 = 70;
+        const combo = (a, b) => {
+          const t = (a[0] + b[0]).split("").sort().join("");
+          const y = (a[1] + b[1]).split("").sort().join("");
+          return (t.includes("R") ? "R" : "r") + (y.includes("Y") ? "Y" : "y");
+        };
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        heads1.forEach((h2, j) => c.fillText(h2, gx0 + cs * j + cs / 2, gy0 - 16));
+        heads2.forEach((h2, i) => c.fillText(h2, gx0 - 34, gy0 + cs * i + cs / 2 + 5));
+        const hot = Math.floor(pulse * 3) % (n * n);
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+          const g = combo(heads1[j], heads2[i]);
+          const x2 = gx0 + j * cs, y2 = gy0 + i * cs;
+          const dom = g === "RRYY" ? 1 : g.includes("R") && g.includes("Y") ? 1 : 0;
+          c.fillStyle = (g[0] === "R" ? (g[1] === "Y" ? "rgba(79,209,165,.32)" : "rgba(127,208,239,.28)")
+                                      : (g[1] === "Y" ? "rgba(255,209,102,.28)" : "rgba(239,83,80,.28)"));
+          c.fillRect(x2 + 2, y2 + 2, cs - 4, cs - 4);
+          c.strokeStyle = (i * n + j) === hot ? "#ffd166" : "#41607c";
+          c.lineWidth = (i * n + j) === hot ? 4 : 2;
+          c.strokeRect(x2 + 2, y2 + 2, cs - 4, cs - 4);
+          c.fillStyle = "#eaf6ff"; c.font = "700 " + (di ? 15 : 19) + "px Arial,sans-serif";
+          c.fillText(g, x2 + cs / 2, y2 + cs / 2 + 5);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(di ? "RrYy × RrYy" : "RRyy × rrYy", 320, 385);
+      } else {
+        const human = gsKind === "human";
+        /* parents + gametes + branches */
+        c.fillStyle = "#eaf6ff"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(human ? "♀ XX" : "♀ ZW", 180, 70);
+        c.fillText(human ? "♂ XY" : "♂ ZZ", 460, 70);
+        /* gametes */
+        const egg = human ? ["X"] : ["Z", "W"];
+        const sperm = human ? ["X", "Y"] : ["Z"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+        egg.forEach((g2, i) => c.fillText(g2, 180, 150 + i * 40));
+        sperm.forEach((g2, i) => c.fillText(g2, 460, 150 + i * 40));
+        /* offspring boxes */
+        const offs = human ? [["XX", "#ef5350"], ["XY", "#42a5f5"]] : [["ZZ", "#42a5f5"], ["ZW", "#ef5350"]];
+        offs.forEach((o2, i) => {
+          const bx2 = 230 + i * 180, by2 = 300;
+          c.fillStyle = o2[1] === "#ef5350" ? "rgba(239,83,80,.3)" : "rgba(66,165,245,.3)";
+          c.fillRect(bx2, by2, 120, 60);
+          c.strokeStyle = o2[1]; c.lineWidth = 3; c.strokeRect(bx2, by2, 120, 60);
+          c.fillStyle = "#eaf6ff"; c.font = "700 22px Arial,sans-serif";
+          c.fillText(o2[0], bx2 + 60, by2 + 38);
+          /* branch lines with pulse */
+          c.strokeStyle = o2[1]; c.setLineDash([6, 5]); c.lineWidth = 2.5;
+          c.beginPath();
+          c.moveTo(180 + (i === 0 ? 0 : 40), 175);
+          c.quadraticCurveTo(320, 230, bx2 + 60, by2);
+          c.stroke();
+          c.setLineDash([]);
+        });
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(human ? "sperm carries X or Y" : "egg carries Z or W", 320, 385);
+      }
+    }
+    gpSegs.forEach(s2 => s2.addEventListener("click", () => {
+      gpKind = s2.dataset.gp;
+      gpSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    gdSegs.forEach(s2 => s2.addEventListener("click", () => {
+      gdKind = s2.dataset.gd;
+      gdSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    gsSegs.forEach(s2 => s2.addEventListener("click", () => {
+      gsKind = s2.dataset.gs;
+      gsSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
     };
   }
 

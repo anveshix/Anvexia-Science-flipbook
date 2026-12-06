@@ -893,4 +893,36 @@ assert.strictEqual(po2Reads[1].textContent, "High", "cross variation high");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch16 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×2 + nerve×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch17: Punnett mono/di + sex determination ------------ */
+const B17 = ["c10_heredity_8_3", "c10_heredity_8_4", "c10_heredity_8_6"];
+B17.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch17 lab missing: " + id));
+/* monohybrid: Tt×Tt →3:1; TT×tt →4:0 */
+EVSIMS.open("c10_heredity_8_3");
+ov = document.querySelector(".simmodal");
+let mo2Reads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(mo2Reads[0].textContent, "3 : 1", "Tt×Tt ratio");
+assert.strictEqual(mo2Reads[1].textContent, "75% tall", "75% dominant");
+ov.querySelector('[data-gp="test"]').click();
+assert.strictEqual(mo2Reads[0].textContent, "4 : 0", "TT×tt all dominant");
+ov.querySelector(".simmodal-close").click();
+/* dihybrid: RrYy →9:3:3:1; test cross →1:1:1:1 */
+EVSIMS.open("c10_heredity_8_4");
+ov = document.querySelector(".simmodal");
+let diReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(diReads[0].textContent, "9 : 3 : 3 : 1", "dihybrid ratio");
+ov.querySelector('[data-gd="test"]').click();
+assert.strictEqual(diReads[0].textContent, "1 : 1 : 1 : 1", "test cross ratio");
+ov.querySelector(".simmodal-close").click();
+/* sex determination: human50/50; bird ZZ/ZW */
+EVSIMS.open("c10_heredity_8_6");
+ov = document.querySelector(".simmodal");
+let sxReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(sxReads[0].textContent, "50% XX", "human girls");
+assert.strictEqual(sxReads[1].textContent, "50% XY", "human boys");
+ov.querySelector('[data-gs="bird"]').click();
+assert.strictEqual(sxReads[0].textContent, "50% ZZ", "bird males");
+assert.strictEqual(sxReads[1].textContent, "50% ZW", "bird females");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch17 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×5 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×2 + nerve×2 + gen×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
