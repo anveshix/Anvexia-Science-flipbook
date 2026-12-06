@@ -98,7 +98,11 @@ const EVSIMS = (() => {
     c10_eye_10_3: { label: () => BI("Myopia Correction", "दूरदृष्टि सुधार"), mount: b => eyeLab("myopia", b) },
     c10_eye_10_5: { label: () => BI("Prism & Dispersion", "प्रिज़्म व वर्ण-विक्षेपण"), mount: b => eyeLab("prism", b) },
     c10_magnetism_12_2: { label: () => BI("Field Around a Wire", "तार का क्षेत्र"), mount: b => magLab("straight", b) },
-    c10_magnetism_12_4: { label: () => BI("Loop & Solenoid Field", "लूप व सोलेनॉइड क्षेत्र"), mount: b => magLab("loop", b) }
+    c10_magnetism_12_4: { label: () => BI("Loop & Solenoid Field", "लूप व सोलेनॉइड क्षेत्र"), mount: b => magLab("loop", b) },
+    /* Class X — batch22: env10% law, metals extraction, vegetative propagation */
+    c10_env_13_3: { label: () => BI("Ten Percent Law", "दशमांश नियम"), mount: b => envLab("tenpc", b) },
+    c10_metals_3_5: { label: () => BI("Extraction of Metals", "धातु निष्कर्षण"), mount: b => chemLab("extract", b) },
+    c10_repro_7_3: { label: () => BI("Vegetative Propagation", "कायिक प्रचार"), mount: b => bioLab("veg", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -887,6 +891,9 @@ const EVSIMS = (() => {
       '<button type="button" data-rs="feso4" aria-pressed="true">FeSO₄</button>' +
       '<button type="button" data-rs="cuso4" aria-pressed="false">CuSO₄</button>' +
       '<button type="button" data-rs="znso4" aria-pressed="false">ZnSO₄</button></div>';
+    if (mode === "extract") controls =
+      '<label class="sim-ctl"><span>' + BI("Extraction stage", "निष्कर्षण चरण") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="0"><output>Concentration</output></label>';
     if (mode === "allotrope") controls =
       '<div class="sim-seg" role="group" aria-label="Allotrope · रूपांतर">' +
       '<button type="button" data-al="diamond" aria-pressed="true">' + BI("Diamond", "हीरा") + '</button>' +
@@ -1052,6 +1059,24 @@ const EVSIMS = (() => {
                                        "श्रृंखला में ऊपर वाली नीचे वाली को हटाती")
                                   : BI("lower metal cannot displace the higher",
                                        "निचली धातु ऊपर वाली को नहीं हटा सकती");
+      } else if (mode === "extract") {
+        const st = +ranges[0].value;
+        const E = [
+          [BI("Concentration", "सांद्रीकरण"), BI("Gravity separation / froth", "गुरुत्व / झाग विधि"), "ore enriched — gangue removed"],
+          [BI("Roasting", "उष्मन"), BI("sulphide → oxide + SO₂", "सल्फाइड → ऑक्साइड + SO₂"), "2ZnS +3O₂ →2ZnO +2SO₂"],
+          [BI("Reduction", "अपचय"), BI("oxide + C/CO → metal", "ऑक्साइड + C/CO → धातु"), "ZnO + C → Zn + CO"],
+          [BI("Refining", "शोधन"), BI("electrolytic purification", "विद्युत अपचय शोधन"), "impure anode → pure cathode"]
+        ][st];
+        outs[0].textContent = BI(["Concentration", "Roasting", "Reduction", "Refining"][st],
+                                 ["सांद्रीकरण", "उष्मन", "अपचय", "शोधन"][st]);
+        reads[0].textContent = E[0];
+        reads[1].textContent = E[1];
+        labA.textContent = BI("Stage", "चरण");
+        labB.textContent = BI("What happens", "क्या होता");
+        eq.textContent = E[2];
+        chip.textContent = st === 3 ? BI("anode dissolves, metal plates on cathode",
+                                         "एनोड घुलता, धातु कैथोड पर जमती")
+                                    : BI("一步步 → pure metal", "चरण-दर-चरण → शुद्ध धातु");
       } else {
         const A = {
           diamond: [BI("tetrahedral3-D network", "चतुष्फलक3-D जाल"),
@@ -1308,6 +1333,39 @@ const EVSIMS = (() => {
         c.fillStyle = reacts ? "#4fd1a5" : "#ef5350"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(reacts ? BI("✓ " + m2 + " displaces " + sm, "✓ " + m2 + " " + sm + " को हटाता")
                           : BI("✗ no reaction", "✗ कोई अभिक्रिया नहीं"), 320, 385);
+      } else if (mode === "extract") {
+        const st = +ranges[0].value;
+        const stages = [
+          [BI("Crushed ore", "कुचला अयस्क"), BI("froth / gravity", "झाग / गुरुत्व")],
+          [BI("Roasting furnace", "उष्ण भट्टी"), BI("SO₂ escapes", "SO₂ निकलती")],
+          [BI("Reduction furnace", "अपचय भट्ट"), BI("metal + CO", "धातु + CO")],
+          [BI("Electrolytic cell", "विद्युत कोशिका"), BI("pure cathode", "शुद्ध कैथोड")]
+        ][st];
+        /* four-station flow line */
+        c.strokeStyle = "#41607c"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(90, 200); c.lineTo(550, 200); c.stroke();
+        for (let i2 = 0; i2 < 4; i2++) {
+          const x2 = 120 + i2 * 140;
+          const active = i2 === st;
+          c.fillStyle = active ? "#ffd166" : "#1d3b52";
+          c.beginPath(); c.arc(x2, 200, active ? 44 : 34, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = active ? "#eaf6ff" : "#41607c"; c.lineWidth = active ? 4 : 2;
+          c.stroke();
+          c.fillStyle = active ? "#0a1826" : "#9fc3dd";
+          c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(String(i2 + 1), x2, 206);
+          c.fillStyle = active ? "#ffd166" : "#5b7893";
+          c.font = "600 11px Arial,sans-serif";
+          c.fillText(["Conc.", "Roast", "Reduce", "Refine"][i2], x2, 268);
+        }
+        /* moving pellet along flow */
+        const t2 = (pulse * 0.4) % 1;
+        c.fillStyle = "#4fd1a5";
+        c.beginPath(); c.arc(120 + t2 * 420, 200, 9, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+        c.fillText(stages[0] + " → " + stages[1], 320, 110);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("step " + (st + 1) + " /4", 320, 385);
       } else {
         /* allotrope drawings */
         const cx2 = 300, cy2 = 210;
@@ -1416,6 +1474,110 @@ const EVSIMS = (() => {
       update();
     }));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Environment lab — batch 22: ten percent law.
+     ============================================================ */
+  function envLab(mode, body) {
+    const hint = BI("Climb the trophic ladder — only10% of energy moves up.",
+                   "खाद्य-स्तर सीढ़ी चढ़ें — केवल10% ऊर्जा आगे बढ़ती।");
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Energy pyramid · ऊर्जा पिरामिड"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' +
+      '<label class="sim-ctl"><span>' + BI("Trophic level", "खाद्य स्तर") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>Producers</output></label>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r2 => r2.nextElementSibling);
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    const LEVELS = ["Producers", "Primary consumers", "Secondary consumers", "Tertiary consumers", "Top predators"];
+    const LEVELS_HI = ["उत्पादक", "प्राथमिक उपभोक्ता", "द्वितीयक उपभोक्ता", "तृतीयक उपभोक्ता", "शीर्ष शिकारी"];
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      const lvl = +ranges[0].value;
+      outs[0].textContent = BI(LEVELS[lvl], LEVELS_HI[lvl]);
+      const energy = Number((1000 * Math.pow(0.1, lvl)).toPrecision(12));
+      reads[0].textContent = energy >= 1
+        ? (Number.isInteger(energy) ? energy : energy.toFixed(2)) + " J"
+        : energy.toFixed(2) + " J";
+      reads[1].textContent = BI(LEVELS[lvl], LEVELS_HI[lvl]);
+      labA.textContent = BI("Energy available", "उपलब्ध ऊर्जा");
+      labB.textContent = BI("Level", "स्तर");
+      eq.textContent = "Eₙ =1000 × (0.1)ⁿ J · level " + lvl;
+      chip.textContent = BI("90% lost as heat at every step", "हर चरण में90% ऊष्मा रूप में नष्ट");
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      const lvl = +ranges[0].value;
+      /* pyramid bands: producers widest at bottom */
+      const cols = ["#43a047", "#8bc34a", "#ffd166", "#ff8a5c", "#ef5350"];
+      for (let i2 = 0; i2 < 5; i2++) {
+        const bandY = 340 - i2 * 60;
+        const halfW = 240 - i2 * 44;
+        const active = i2 === lvl;
+        c.fillStyle = cols[i2];
+        c.globalAlpha = active ? 0.95 : 0.4;
+        c.beginPath();
+        c.moveTo(320 - halfW, bandY);
+        c.lineTo(320 + halfW, bandY);
+        c.lineTo(320 + halfW - 44, bandY - 56);
+        c.lineTo(320 - halfW + 44, bandY - 56);
+        c.closePath();
+        c.fill();
+        if (active) {
+          c.strokeStyle = "#eaf6ff"; c.lineWidth = 4; c.stroke();
+          /* energy number on band */
+          const energy = 1000 * Math.pow(0.1, i2);
+          c.fillStyle = "#0a1826"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText((energy >= 1 ? energy : energy.toFixed(2)) + " J", 320, bandY - 26);
+        }
+        c.globalAlpha = 1;
+      }
+      /* loss arrows between bands */
+      c.fillStyle = "rgba(239,83,80,.8)"; c.font = "600 11px Arial,sans-serif"; c.textAlign = "center";
+      for (let i2 = 0; i2 < 4; i2++) {
+        c.fillText("−90% heat", 540, 320 - i2 * 60);
+      }
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+      c.fillText(BI("energy pyramid —10% moves up", "ऊर्जा पिरामिड —10% ऊपर जाता"), 320, 50);
+      c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+      c.fillText(LEVELS[lvl] + " · n=" + lvl, 320, 385);
+    }
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    ranges.forEach(r2 => r2.addEventListener("input", update));
     update(); fit();
     raf = requestAnimationFrame(frame);
     return () => {
@@ -3834,7 +3996,9 @@ const EVSIMS = (() => {
       pollination: BI("Same flower or another plant — pollen decides the offspring.",
                       "वही फूल या दूसरा पौधा — पराग ही संतान तय करता।"),
       fission: BI("One parent splits — or a bud grows and drops off.",
-                  "एक माता-पिता बँटता — या कली बनकर अलग होती।")
+                  "एक माता-पिता बँटता — या कली बनकर अलग होती।"),
+      veg: BI("A piece of the parent grows into a new plant.",
+              "माता-पिता का टुकड़ा नया पौधा बनता।")
     }[mode];
     let controls = "";
     if (mode === "division") controls =
@@ -3854,6 +4018,11 @@ const EVSIMS = (() => {
       '<div class="sim-seg" role="group" aria-label="Type · प्रकार">' +
       '<button type="button" data-fi="binary" aria-pressed="true">' + BI("Binary fission", "द्विखंडन") + '</button>' +
       '<button type="button" data-fi="budding" aria-pressed="false">' + BI("Budding", "कलीकरण") + '</button></div>';
+    if (mode === "veg") controls =
+      '<div class="sim-seg" role="group" aria-label="Method · विधि">' +
+      '<button type="button" data-vg="cutting" aria-pressed="true">' + BI("Cutting", "कलम") + '</button>' +
+      '<button type="button" data-vg="layering" aria-pressed="false">' + BI("Layering", "परत)") + '</button>' +
+      '<button type="button" data-vg="grafting" aria-pressed="false">' + BI("Grafting", "चढ़ाई") + '</button></div>';
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Reproduction demo · प्रजनन प्रदर्शन"></canvas></div>' +
       '<div class="sim-panel">' +
@@ -3873,9 +4042,10 @@ const EVSIMS = (() => {
     const dvSegs = [...body.querySelectorAll("[data-dv]")];
     const poSegs = [...body.querySelectorAll("[data-po]")];
     const fiSegs = [...body.querySelectorAll("[data-fi]")];
+    const vgSegs = [...body.querySelectorAll("[data-vg]")];
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
-    let divKind = "mitosis", poKind = "self", fiKind = "binary";
+    let divKind = "mitosis", poKind = "self", fiKind = "binary", vgKind = "cutting";
 
     function update() {
       if (mode === "division") {
@@ -3916,7 +4086,7 @@ const EVSIMS = (() => {
                                       "आलोक-परागण विविधता बढ़ाता")
                                  : BI("self-pollination keeps traits stable",
                                       "स्व-परागण लक्षण स्थिर रखता");
-      } else {
+      } else if (mode === "fission") {
         const budding = fiKind === "budding";
         reads[0].textContent = budding ? BI("Budding (Hydra)", "कलीकरण (हाइड्रा)")
                                        : BI("Binary fission (Amoeba)", "द्विखंडन (अमीबा)");
@@ -3930,6 +4100,19 @@ const EVSIMS = (() => {
                                       "केंद्रक बँटता → कोशिका दो में विभाजित");
         chip.textContent = BI("asexual — one parent, clones",
                               "अलैंगिक — एक माता-पिता, क्लोन");
+      } else {
+        const V = {
+          cutting: [BI("Cutting", "कलम"), BI("Rose, sugarcane", "गुलाब, गन्ना")],
+          layering: [BI("Layering", "परत"), BI("Jasmine, strawberry", "जैस्मिन, स्ट्रॉबेरी")],
+          grafting: [BI("Grafting", "चढ़ाई"), BI("Mango, lemon", "आम, नींबू")]
+        }[vgKind];
+        reads[0].textContent = V[0];
+        reads[1].textContent = V[1];
+        labA.textContent = BI("Method", "विधि");
+        labB.textContent = BI("Examples", "उदाहरण");
+        eq.textContent = BI("no seeds — new plant from parent parts",
+                            "बीज नहीं — माता-पिता के अंगों से नया पौधा");
+        chip.textContent = BI("artificial vegetative propagation", "कृत्रिम कायिक प्रचार");
       }
     }
     function drawChromosome(x2, y2, ang, col, split) {
@@ -4081,7 +4264,7 @@ const EVSIMS = (() => {
         c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
         c.fillText(cross ? BI("pollen travels to another flower", "पराग दूसरे फूल तक जाता")
                          : BI("pollen lands on the same flower", "पराग उसी फूल पर पड़ता"), 320, 70);
-      } else {
+      } else if (mode === "fission") {
         const budding = fiKind === "budding";
         if (!budding) {
           /* binary fission: amoeba pinching in two */
@@ -4119,6 +4302,69 @@ const EVSIMS = (() => {
           c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(BI("bud grows → detaches", "कली बढ़ती → अलग होती"), 320, 385);
         }
+      } else {
+        /* vegetative propagation drawings */
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.strokeStyle = "#43a047"; c.lineWidth = 6; c.lineCap = "round";
+        if (vgKind === "cutting") {
+          /* stem cutting in soil */
+          c.beginPath(); c.moveTo(320, 120); c.lineTo(320, 300); c.stroke();
+          c.strokeStyle = "#66bb6a"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(320, 160); c.quadraticCurveTo(380, 140, 410, 110); c.stroke();
+          c.beginPath(); c.moveTo(320, 200); c.quadraticCurveTo(260, 180, 235, 150); c.stroke();
+          /* soil */
+          c.fillStyle = "#6d4c41"; c.fillRect(220, 300, 200, 60);
+          /* roots growing with pulse */
+          c.strokeStyle = "#a1887f"; c.lineWidth = 3;
+          for (let i2 = -2; i2 <= 2; i2++) {
+            c.beginPath();
+            c.moveTo(320, 300);
+            c.quadraticCurveTo(320 + i2 * 24, 330, 320 + i2 * 40, 355);
+            c.stroke();
+          }
+          c.fillText(BI("stem cutting roots in soil", "मिट्टी में कलम की जड़ें"), 320, 80);
+        } else if (vgKind === "layering") {
+          /* parent plant with bent branch pinned to soil */
+          c.beginPath(); c.moveTo(200, 320); c.lineTo(200, 150); c.stroke();
+          c.strokeStyle = "#66bb6a";
+          c.beginPath();
+          c.moveTo(200, 180);
+          c.quadraticCurveTo(340, 160, 430, 300);
+          c.stroke();
+          /* pinned point + new roots */
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(430, 300, 8 + Math.sin(pulse * 3) * 2, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#6d4c41"; c.fillRect(380, 310, 120, 40);
+          c.strokeStyle = "#a1887f"; c.lineWidth = 3;
+          for (let i2 = -1; i2 <= 1; i2++) {
+            c.beginPath(); c.moveTo(430, 315);
+            c.quadraticCurveTo(430 + i2 * 20, 335, 430 + i2 * 34, 352);
+            c.stroke();
+          }
+          /* new shoot up */
+          c.strokeStyle = "#43a047"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(430, 300); c.lineTo(430, 200); c.stroke();
+          c.fillText(BI("branch pinned to soil", "शाखा मिट्टी में दबाई"), 320, 80);
+        } else {
+          /* grafting: scion on stock */
+          c.strokeStyle = "#8d6e63"; c.lineWidth = 10;
+          c.beginPath(); c.moveTo(280, 350); c.lineTo(280, 220); c.stroke(); /* stock */
+          c.strokeStyle = "#43a047"; c.lineWidth = 7;
+          c.beginPath(); c.moveTo(360, 120); c.lineTo(345, 220); c.stroke(); /* scion */
+          /* join point */
+          c.fillStyle = "#ffd166";
+          c.fillRect(275, 215, 75, 16);
+          c.strokeStyle = "#ef5350"; c.lineWidth = 3;
+          c.strokeRect(275, 215, 75, 16);
+          /* leaves on scion */
+          c.fillStyle = "#66bb6a";
+          c.beginPath(); c.ellipse(370, 140, 30, 13, -0.5, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.ellipse(340, 115, 28, 12, 0.4, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("scion joined to stock", "बीजियों को बूएं से जोड़ा"), 320, 80);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(vgKind, 320, 385);
       }
     }
     function fit() {
@@ -4152,6 +4398,11 @@ const EVSIMS = (() => {
     fiSegs.forEach(s2 => s2.addEventListener("click", () => {
       fiKind = s2.dataset.fi;
       fiSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    vgSegs.forEach(s2 => s2.addEventListener("click", () => {
+      vgKind = s2.dataset.vg;
+      vgSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
