@@ -19,7 +19,8 @@ const EVSIMS = (() => {
     race_states_of_matter_compared: { label: () => BI("States Compared", "अवस्थाएँ तुलना"), mount: b => matterLab("compare", b) },
     cell_the_cell_is_the_basic_unit: { label: () => BI("Cell Explorer", "कोशिका अन्वेषक"), mount: b => cellLab("cell", b) },
     osmosis_osmosis_across_the_membran: { label: () => BI("Osmosis Lab", "परासरण प्रयोग"), mount: b => cellLab("osmosis", b) },
-    photosynthesis_chloroplasts_capture_light: { label: () => BI("Photosynthesis Lab", "प्रकाश संश्लेषण प्रयोग"), mount: b => cellLab("photosynthesis", b) }
+    photosynthesis_chloroplasts_capture_light: { label: () => BI("Photosynthesis Lab", "प्रकाश संश्लेषण प्रयोग"), mount: b => cellLab("photosynthesis", b) },
+    c9_tissues_3_5: { label: () => BI("Xylem & Phloem Transport", "जाइलम-फ्लोएम परिवहन"), mount: transportLab }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -755,6 +756,144 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Transport lab — batch 3 (c9_tissues 3_5): xylem lifts water
+     one way; phloem moves food source → sink.
+     ============================================================ */
+  function transportLab(body) {
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Vascular transport · संवहन ऊतक परिवहन"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + BI("Xylem lifts water up; phloem moves food both ways.",
+                                  "जाइलम जल ऊपर उठाता है; फ्लोएम भोजन दोनों ओर चलाता है।") + '</p>' +
+      '<div class="sim-seg" role="group" aria-label="Vessel type · वाहिका प्रकार">' +
+      '<button type="button" data-v="x" aria-pressed="true">' + BI("Xylem", "जाइलम") + '</button>' +
+      '<button type="button" data-v="p" aria-pressed="false">' + BI("Phloem", "फ्लोएम") + '</button></div>' +
+      '<label class="sim-ctl"><span class="drv-lab"></span>' +
+      '<input type="range" min="0" max="100" step="1" value="40"><output>40</output></label>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("vascular bundles · संवहन बंडल", "संवहन बंडल") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const segs = [...body.querySelectorAll("[data-v]")];
+    const range = body.querySelector('input[type="range"]');
+    const out = range.nextElementSibling;
+    const drvLab = body.querySelector(".drv-lab");
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let vessel = "x", drive = 40;
+    const parts = [];
+    for (let i = 0; i < 26; i++) parts.push({ t: i / 26, lane: i % 2 });
+
+    function speed() { return (2 + drive * 0.32); } /* cm/s readout, deterministic */
+    function update() {
+      drive = +range.value;
+      out.textContent = drive;
+      const up = vessel === "x";
+      drvLab.textContent = up ? BI("Transpiration pull (stomata)", "वाष्पोत्सर्जन खिंचाव (रंध्र)")
+                              : BI("Sugar loading at source", "स्रोत पर शर्करा भारण");
+      reads[0].textContent = up ? BI("root → leaf", "जड़ → पत्ती") : BI("source ⇄ sink", "स्रोत ⇄ सिंक");
+      reads[1].textContent = speed().toFixed(1) + " cm/s";
+      labA.textContent = BI("Direction", "दिशा");
+      labB.textContent = BI("Flow speed", "प्रवाह चाल");
+      eq.textContent = up ? BI("transpiration pull → cohesive water column",
+                               "वाष्पोत्सर्जन खिंचाव → सजात जल स्तंभ")
+                          : BI("pressure flow: sugars loaded, then unloaded",
+                               "दाब प्रवाह: शर्करा चढ़ती, फिर उतरती");
+      chip.textContent = up ? BI("xylem: dead tubes, one-way up", "जाइलम: मृत नलियाँ, एकदिशा ऊपर")
+                            : BI("phloem: living sieve tubes, two-way", "फ्लोएम: जीवित छिद्र नलियाँ, द्विदिशा");
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      /* stem */
+      c.fillStyle = "#15324b"; c.strokeStyle = "#41607c"; c.lineWidth = 3;
+      c.fillRect(270, 40, 100, 330); c.strokeRect(270, 40, 100, 330);
+      /* roots */
+      c.strokeStyle = "#8a7a5c"; c.lineWidth = 4;
+      [[300, 370, 250, 396], [340, 370, 400, 394], [320, 370, 322, 398]].forEach(r2 => {
+        c.beginPath(); c.moveTo(r2[0], r2[1]); c.lineTo(r2[2], r2[3]); c.stroke();
+      });
+      /* leaf (source) */
+      c.fillStyle = "#1f5138"; c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+      c.beginPath(); c.ellipse(430, 80, 75, 42, -0.35, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
+      c.fillText(BI("leaf (source)", "पत्ती (स्रोत)"), 470, 40);
+      c.fillText(BI("root (sink)", "जड़ (सिंक)"), 250, 396);
+      /* two channels: xylem left (blue), phloem right (amber) */
+      const xX = 288, pX = 336, w2 = 18;
+      c.fillStyle = "rgba(127,208,239,.12)"; c.fillRect(xX, 50, w2, 310);
+      c.fillStyle = "rgba(255,209,102,.10)"; c.fillRect(pX, 50, w2, 310);
+      c.fillStyle = "#7fd0ef"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+      c.fillText(BI("XYLEM", "जाइलम"), xX + w2 / 2, 34);
+      c.fillStyle = "#ffd166"; c.fillText(BI("PHLOEM", "फ्लोएम"), pX + w2 / 2, 34);
+      /* moving contents */
+      const up = vessel === "x";
+      const dirY = up ? -1 : 1;
+      parts.forEach(p2 => {
+        const x2 = up ? xX + w2 / 2 : pX + w2 / 2;
+        c.fillStyle = up ? "#7fd0ef" : "#ffd166";
+        c.beginPath(); c.arc(x2 + (p2.lane ? 4 : -4), 60 + p2.t * 300, 4.5, 0, Math.PI * 2); c.fill();
+        if (up || (p2.t + pulse * (0.1 + drive * 0.004)) % 1 > 0) {
+          /* motion streak for the active vessel */
+          c.strokeStyle = up ? "rgba(127,208,239,.5)" : "rgba(255,209,102,.5)";
+          c.lineWidth = 2;
+          const yy = 60 + (((p2.t + pulse * (0.08 + drive * 0.005) * (up ? 1 : (p2.lane ? 1 : -1))) % 1) + 1) % 1 * 300;
+          c.beginPath(); c.moveTo(x2 + (p2.lane ? 4 : -4), yy); c.lineTo(x2 + (p2.lane ? 4 : -4), yy + (up ? 10 : -10)); c.stroke();
+        }
+      });
+      /* direction arrow overlay */
+      c.strokeStyle = up ? "#7fd0ef" : "#ffd166"; c.fillStyle = up ? "#7fd0ef" : "#ffd166";
+      c.lineWidth = 3;
+      const ax = up ? xX - 16 : pX + w2 + 16;
+      c.beginPath(); c.moveTo(ax, 330); c.lineTo(ax, 90); c.stroke();
+      c.beginPath(); c.moveTo(ax, 80); c.lineTo(ax - 7, 98); c.lineTo(ax + 7, 98); c.closePath(); c.fill();
+      if (!up) {
+        c.beginPath(); c.moveTo(ax, 90); c.lineTo(ax, 330); c.stroke();
+        c.beginPath(); c.moveTo(ax, 340); c.lineTo(ax - 7, 322); c.lineTo(ax + 7, 322); c.closePath(); c.fill();
+      }
+      c.textAlign = "left"; c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+      c.fillText(up ? BI("water + minerals ↑", "जल + खनिज ↑") : BI("sucrose ⇄", "सुक्रोज़ ⇄"), 452, 360);
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt * (0.4 + drive * 0.01);
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    segs.forEach(s2 => s2.addEventListener("click", () => {
+      vessel = s2.dataset.v;
+      segs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    range.addEventListener("input", update);
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      range.removeEventListener("input", update);
     };
   }
 

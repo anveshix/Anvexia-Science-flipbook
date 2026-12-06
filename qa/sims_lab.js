@@ -220,4 +220,21 @@ assert.strictEqual(cReads[0].textContent, "Mitochondria", "selection updates: " 
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "cell labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 labs — registry, math, drawing, close paths PASS");
+/* ----------------- transport lab (batch 3: c9_tissues 3_5) ------------- */
+assert.strictEqual(EVSIMS.has("c9_tissues_3_5"), true, "xylem/phloem lab missing");
+EVSIMS.open("c9_tissues_3_5");
+ov = document.querySelector(".simmodal");
+let tReads = ov.querySelectorAll(".sim-read b");
+assert(tReads[0].textContent.includes("root"), "xylem default root→leaf: " + tReads[0].textContent);
+let tSpeed = tReads[1].textContent;
+let tR = ov.querySelector('input[type="range"]');
+tR.value = "90"; tR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.notStrictEqual(tReads[1].textContent, tSpeed, "slider changes flow speed");
+assert(tReads[1].textContent.includes("cm/s"), "speed units: " + tReads[1].textContent);
+ov.querySelector('[data-v="p"]').click();
+assert(tReads[0].textContent.includes("source"), "phloem source⇄sink: " + tReads[0].textContent);
+assert.strictEqual(ov.querySelector('[data-v="p"]').getAttribute("aria-pressed"), "true", "phloem pressed");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "transport lab closes cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport labs — registry, math, drawing, close paths PASS");
