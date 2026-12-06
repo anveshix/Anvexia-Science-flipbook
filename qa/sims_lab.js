@@ -714,4 +714,46 @@ assert.strictEqual(indReads[0].textContent, "Yellow", "methyl orange base → Ye
 ov.querySelector('.simmodal-close').click();
 assert(!document.querySelector(".simmodal"), "chem labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 + showcase×2 + chem×4 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch14: titration, reactivity, allotropes ------------ */
+const B14 = ["showcase_c10_acids_spread_2", "showcase_metals_and_non_metals_",
+             "allotrope_one_element_three_structur"];
+B14.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch14 lab missing: " + id));
+/* titration: pH rises to7 at25 mL, then basic */
+EVSIMS.open("showcase_c10_acids_spread_2");
+ov = document.querySelector(".simmodal");
+let ttReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ttReads[0].textContent, "1.0", "start pH1");
+assert.strictEqual(ttReads[1].textContent, "Colorless", "acidic → colourless");
+let ttR = ov.querySelector('input[type="range"]');
+ttR.value = "25"; ttR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ttReads[0].textContent, "7.0", "endpoint pH7");
+assert.strictEqual(ttReads[1].textContent, "Pink", "endpoint pink");
+ttR.value = "50"; ttR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ttReads[0].textContent, "14.0", "excess base pH14");
+ov.querySelector(".simmodal-close").click();
+/* reactivity: Mg displaces Fe, Cu cannot displace Zn */
+EVSIMS.open("showcase_metals_and_non_metals_");
+ov = document.querySelector(".simmodal");
+let rrReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(rrReads[0].textContent, "Yes", "Mg + FeSO4 reacts");
+assert.strictEqual(rrReads[1].textContent, "Mg > Fe", "order Mg>Fe");
+ov.querySelector('[data-rm="cu"]').click();
+assert.strictEqual(rrReads[0].textContent, "No", "Cu + FeSO4 no");
+ov.querySelector('[data-rs="znso4"]').click();
+assert.strictEqual(rrReads[1].textContent, "Cu < Zn", "Cu<Zn order");
+ov.querySelector('.simmodal-close').click();
+/* allotropes: diamond / graphite / fullerene */
+EVSIMS.open("allotrope_one_element_three_structur");
+ov = document.querySelector(".simmodal");
+let alReads = ov.querySelectorAll(".sim-read b");
+assert(alReads[0].textContent.includes("tetrahedral"), "diamond structure");
+assert(alReads[1].textContent.includes("hardest"), "diamond property");
+ov.querySelector('[data-al="graphite"]').click();
+assert(alReads[0].textContent.includes("layers"), "graphite layers");
+assert(alReads[1].textContent.includes("conducts"), "graphite conducts");
+ov.querySelector('[data-al="fullerene"]').click();
+assert(alReads[0].textContent.includes("C60"), "fullerene C60");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch14 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 + showcase×2 + chem×7 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

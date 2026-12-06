@@ -63,7 +63,11 @@ const EVSIMS = (() => {
     reaction_chemical_equations_must_ba: { label: () => BI("Balance the Equation", "समीकरण संतुलन"), mount: b => chemLab("balance", b) },
     flow_types_of_chemical_reaction: { label: () => BI("Displacement Reaction", "उपस्थापन अभिक्रिया"), mount: b => chemLab("displace", b) },
     ph_neutralisation_and_ph: { label: () => BI("pH Scale", "pH मापांक"), mount: b => chemLab("ph", b) },
-    ph_acids_bases_and_salts_: { label: () => BI("Indicators", "सूचक"), mount: b => chemLab("indicator", b) }
+    ph_acids_bases_and_salts_: { label: () => BI("Indicators", "सूचक"), mount: b => chemLab("indicator", b) },
+    /* Class X — batch14: titration, metals reactivity, carbon allotropes */
+    showcase_c10_acids_spread_2: { label: () => BI("Acid–Base Titration", "अम्ल-क्षार उपचयन"), mount: b => chemLab("titration", b) },
+    showcase_metals_and_non_metals_: { label: () => BI("Reactivity Series", "क्रियाशीलता श्रृंखला"), mount: b => chemLab("reactivity", b) },
+    allotrope_one_element_three_structur: { label: () => BI("Allotropes of Carbon", "कार्बन के रूपांतर"), mount: b => chemLab("allotrope", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -840,6 +844,23 @@ const EVSIMS = (() => {
       '<button type="button" data-sol="acid" aria-pressed="true">' + BI("Acid", "अम्ल") + '</button>' +
       '<button type="button" data-sol="neutral" aria-pressed="false">' + BI("Neutral", "तटस्थ") + '</button>' +
       '<button type="button" data-sol="base" aria-pressed="false">' + BI("Base", "क्षार") + '</button></div>';
+    if (mode === "titration") controls =
+      '<label class="sim-ctl"><span>' + BI("NaOH added (mL)", "NaOH डाला (mL)") + '</span>' +
+      '<input type="range" min="0" max="50" step="1" value="0"><output>0 mL</output></label>';
+    if (mode === "reactivity") controls =
+      '<div class="sim-seg" role="group" aria-label="Metal · धातु">' +
+      '<button type="button" data-rm="mg" aria-pressed="true">Mg</button>' +
+      '<button type="button" data-rm="zn" aria-pressed="false">Zn</button>' +
+      '<button type="button" data-rm="cu" aria-pressed="false">Cu</button></div>' +
+      '<div class="sim-seg" role="group" aria-label="Solution · विलयन">' +
+      '<button type="button" data-rs="feso4" aria-pressed="true">FeSO₄</button>' +
+      '<button type="button" data-rs="cuso4" aria-pressed="false">CuSO₄</button>' +
+      '<button type="button" data-rs="znso4" aria-pressed="false">ZnSO₄</button></div>';
+    if (mode === "allotrope") controls =
+      '<div class="sim-seg" role="group" aria-label="Allotrope · रूपांतर">' +
+      '<button type="button" data-al="diamond" aria-pressed="true">' + BI("Diamond", "हीरा") + '</button>' +
+      '<button type="button" data-al="graphite" aria-pressed="false">' + BI("Graphite", "ग्रेफाइट") + '</button>' +
+      '<button type="button" data-al="fullerene" aria-pressed="false">Fullerene</button></div>';
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Chemistry demo · रसायन प्रदर्शन"></canvas></div>' +
       '<div class="sim-panel">' +
@@ -859,9 +880,16 @@ const EVSIMS = (() => {
     const dsSegs = [...body.querySelectorAll("[data-ds]")];
     const indSegs = [...body.querySelectorAll("[data-ind]")];
     const solSegs = [...body.querySelectorAll("[data-sol]")];
+    const rmSegs = [...body.querySelectorAll("[data-rm]")];
+    const rsSegs = [...body.querySelectorAll("[data-rs]")];
+    const alSegs = [...body.querySelectorAll("[data-al]")];
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
     let dsKind = "zn", indKind = "litmus", solKind = "acid";
+    let rmKind = "mg", rsKind = "feso4", alKind = "diamond";
+    const SERIES = { K: 0, Na: 1, Ca: 2, Mg: 3, Al: 4, Zn: 5, Fe: 6, Pb: 7, H: 8, Cu: 9, Ag: 10, Au: 11 };
+    const SOLUTION_METAL = { feso4: "Fe", cuso4: "Cu", znso4: "Zn" };
+    const RM_SYM = { mg: "Mg", zn: "Zn", cu: "Cu" };
 
     const IND = {
       litmus: { acid: ["Red", "लाल"], neutral: ["Red", "लाल"], base: ["Blue", "नीला"],
@@ -943,7 +971,7 @@ const EVSIMS = (() => {
         chip.textContent = p === 7 ? BI("neutral — pure water at25 °C", "तटस्थ —25 °C पर शुद्ध जल")
           : p < 7 ? BI("acidic — H⁺ ions exceed OH⁻", "अम्लीय — H⁺ अणु अधिक")
                   : BI("basic — OH⁻ ions exceed H⁺", "क्षारीय — OH⁻ अणु अधिक");
-      } else {
+      } else if (mode === "indicator") {
         const ind = IND[indKind];
         const col = ind[solKind];
         reads[0].textContent = BI(col[0], IND_HI[indKind][solKind]);
@@ -963,6 +991,53 @@ const EVSIMS = (() => {
           : indKind === "litmus" && solKind === "acid" ? "लिटमस अम्ल में लाल"
           : indKind === "mo" && solKind === "acid" ? "मेथिल ऑरेंज अम्ल में लाल"
           : "सूचक का रंग प्रकृति बताता");
+      } else if (mode === "titration") {
+        const v = +ranges[0].value;
+        outs[0].textContent = v + " mL";
+        let pH;
+        if (v < 25) pH = 1 + (v / 25) * 5.9;
+        else if (v === 25) pH = 7;
+        else pH = 7 + ((v - 25) / 25) * 7;
+        pH = Math.min(14, pH);
+        reads[0].textContent = pH.toFixed(1);
+        reads[1].textContent = pH >= 7 ? BI("Pink", "गुलाबी") : BI("Colorless", "रहित");
+        labA.textContent = BI("pH of mixture", "मिश्रण का pH");
+        labB.textContent = BI("Phenolphthalein", "फेनोलफ्थेलीन");
+        eq.textContent = "HCl + NaOH → NaCl + H₂O";
+        chip.textContent = v === 25 ? BI("endpoint — exactly neutral", "समापन बिंदु — ठीक तटस्थ")
+          : pH < 7 ? BI("acid still in excess", "अम्ल अभी अधिक")
+                   : pH > 7 ? BI("base in excess", "क्षार अधिक")
+                            : BI("neutralised", "उपचयित");
+      } else if (mode === "reactivity") {
+        const m2 = RM_SYM[rmKind], sm = SOLUTION_METAL[rsKind];
+        const reacts = SERIES[m2] < SERIES[sm];
+        reads[0].textContent = reacts ? BI("Yes", "हाँ") : BI("No", "नहीं");
+        reads[1].textContent = m2 + " " + (reacts ? ">" : "<") + " " + sm;
+        labA.textContent = BI("Displaces?", "हटाता?");
+        labB.textContent = BI("Reactivity order", "क्रियाशीलता क्रम");
+        eq.textContent = reacts ? m2 + " + " + sm + "SO₄ → " + m2 + "SO₄ + " + sm
+                                : m2 + " + " + sm + "SO₄ → no reaction";
+        chip.textContent = reacts ? BI("higher in the series displaces the lower",
+                                       "श्रृंखला में ऊपर वाली नीचे वाली को हटाती")
+                                  : BI("lower metal cannot displace the higher",
+                                       "निचली धातु ऊपर वाली को नहीं हटा सकती");
+      } else {
+        const A = {
+          diamond: [BI("tetrahedral3-D network", "चतुष्फलक3-D जाल"),
+                    BI("hardest natural substance", "प्राकृतिक सबसे कठोर")],
+          graphite: [BI("hexagonal layers (sliding)", "षट्कोणीय परतें (खिसकती)"),
+                     BI("conducts electricity — lubricant", "विद्युत चालक — स्नेहक")],
+          fullerene: [BI("C60 buckyball cage", "C60 बकीबॉल जाल"),
+                      BI("football-shaped molecule", "फुटबॉल आकार अणु")]
+        }[alKind];
+        reads[0].textContent = A[0];
+        reads[1].textContent = A[1];
+        labA.textContent = BI("Structure", "संरचना");
+        labB.textContent = BI("Key property", "मुख्य गुण");
+        eq.textContent = BI("same carbon, different arrangement", "समान कार्बन, भिन्न व्यवस्था");
+        chip.textContent = alKind === "graphite" ? BI("layers slide — soft & slippery", "परतें खिसकती — नरम व चिकनी")
+          : alKind === "fullerene" ? BI("closed cage of60 carbons", "60 कार्बन का बंद जाल")
+                                   : BI("every C bonded to4 others", "हर C चार से जुड़ा");
       }
     }
     function draw() {
@@ -1086,7 +1161,7 @@ const EVSIMS = (() => {
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText(BI("red acidic · green neutral · blue-violet basic",
                       "लाल अम्लीय · हरा तटस्थ · नीला-बैंगनी क्षारीय"), 320, 370);
-      } else {
+      } else if (mode === "indicator") {
         const col = IND_COL[indKind][solKind];
         /* three tubes: acid / neutral / base with current indicator colours */
         const tubes = [["Acid", IND_COL[indKind].acid], ["Neutral", IND_COL[indKind].neutral], ["Base", IND_COL[indKind].base]];
@@ -1114,6 +1189,151 @@ const EVSIMS = (() => {
         });
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText(IND[indKind].rule, 320, 385);
+      } else if (mode === "titration") {
+        const v = +ranges[0].value;
+        let pH;
+        if (v < 25) pH = 1 + (v / 25) * 5.9;
+        else if (v === 25) pH = 7;
+        else pH = Math.min(14, 7 + ((v - 25) / 25) * 7);
+        /* burette */
+        c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(150, 40); c.lineTo(150, 160); c.stroke();
+        c.strokeRect(130, 40, 40, 90);
+        c.fillStyle = "rgba(127,208,239,.4)";
+        c.fillRect(131, 40 + (1 - v / 50) * 88, 38, Math.max(2, (v / 50) * 88));
+        /* drips */
+        c.fillStyle = "rgba(127,208,239,.9)";
+        const drips = Math.min(6, Math.ceil(v / 8));
+        for (let i = 0; i < drips; i++) {
+          const t2 = ((pulse * 1.2 + i * 0.17) % 1);
+          c.beginPath(); c.arc(150, 170 + t2 * 70, 4, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("NaOH", 150, 30);
+        /* flask */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath();
+        c.moveTo(260, 200); c.lineTo(260, 240); c.lineTo(220, 330);
+        c.lineTo(420, 330); c.lineTo(380, 240); c.lineTo(380, 200);
+        c.stroke();
+        /* solution colour: colourless acidic → pink at/above7 */
+        const flaskCol = pH >= 7 ? "rgba(236,64,122,.75)" : "rgba(236,64,122,.06)";
+        c.fillStyle = flaskCol;
+        c.beginPath();
+        c.moveTo(232, 285); c.lineTo(408, 285); c.lineTo(420, 330); c.lineTo(220, 330);
+        c.closePath(); c.fill();
+        /* pH curve mini-graph */
+        const gx0 = 460, gy0 = 320, gw = 150, gh = 220;
+        c.strokeStyle = "#41607c"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(gx0, gy0); c.lineTo(gx0, gy0 - gh); c.moveTo(gx0, gy0);
+        c.lineTo(gx0 + gw, gy0); c.stroke();
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+        c.beginPath();
+        for (let t2 = 0; t2 <= v; t2++) {
+          let pp;
+          if (t2 < 25) pp = 1 + (t2 / 25) * 5.9;
+          else if (t2 === 25) pp = 7;
+          else pp = Math.min(14, 7 + ((t2 - 25) / 25) * 7);
+          const px2 = gx0 + (t2 / 50) * gw, py2 = gy0 - (pp / 14) * gh;
+          if (t2 === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+        }
+        c.stroke();
+        c.fillStyle = "#ffd166"; c.beginPath();
+        c.arc(gx0 + (v / 50) * gw, gy0 - (pH / 14) * gh, 6, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("pH curve", gx0 + gw / 2, 60);
+        c.fillText(v + " mL", 150, 385);
+      } else if (mode === "reactivity") {
+        const m2 = RM_SYM[rmKind], sm = SOLUTION_METAL[rsKind];
+        const reacts = SERIES[m2] < SERIES[sm];
+        /* reactivity strip */
+        const series = ["K", "Na", "Ca", "Mg", "Al", "Zn", "Fe", "Pb", "H", "Cu", "Ag", "Au"];
+        c.fillStyle = "#1d3b52"; c.fillRect(40, 40, 560, 46);
+        c.strokeStyle = "#41607c"; c.lineWidth = 2; c.strokeRect(40, 40, 560, 46);
+        c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        series.forEach((el, i) => {
+          c.fillStyle = el === m2 ? "#4fd1a5" : el === sm ? "#ff8a5c" : "#9fc3dd";
+          c.fillText(el, 62 + i * 46, 68);
+        });
+        c.fillStyle = "#5b7893"; c.font = "600 11px Arial,sans-serif";
+        c.fillText(BI("reactivity increases ←", "क्रियाशीलता बढ़ती ←"), 320, 104);
+        /* beaker */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(200, 160); c.lineTo(200, 350); c.lineTo(440, 350); c.lineTo(440, 160); c.stroke();
+        c.fillStyle = reacts ? "rgba(159,195,221,.3)" : "rgba(30,136,229,.45)";
+        c.fillRect(201, 200, 238, 149);
+        /* metal strip */
+        c.fillStyle = reacts ? "#9e9e9e" : (m2 === "Cu" ? "#d4af37" : "#9e9e9e");
+        c.fillRect(300, 160, 26, 150);
+        c.fillStyle = "#eaf6ff"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(m2, 313, 152);
+        /* deposits when reaction */
+        if (reacts) {
+          c.fillStyle = sm === "Cu" ? "#b87333" : "#9e9e9e";
+          for (let i = 0; i < 9; i++) {
+            c.beginPath(); c.arc(305 + ((i * 21) % 18), 265 + ((i * 29) % 55), 4, 0, Math.PI * 2); c.fill();
+          }
+        }
+        c.fillStyle = reacts ? "#4fd1a5" : "#ef5350"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(reacts ? BI("✓ " + m2 + " displaces " + sm, "✓ " + m2 + " " + sm + " को हटाता")
+                          : BI("✗ no reaction", "✗ कोई अभिक्रिया नहीं"), 320, 385);
+      } else {
+        /* allotrope drawings */
+        const cx2 = 300, cy2 = 210;
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        if (alKind === "diamond") {
+          /* tetrahedral lattice */
+          const nodes = [[cx2, cy2 - 90], [cx2 - 90, cy2 + 40], [cx2 + 90, cy2 + 40],
+                         [cx2, cy2 + 10], [cx2 - 50, cy2 - 40], [cx2 + 50, cy2 - 40],
+                         [cx2 - 70, cy2 + 100], [cx2 + 70, cy2 + 100], [cx2, cy2 + 130]];
+          c.strokeStyle = "#b9f6ca"; c.lineWidth = 2.5;
+          const links = [[0, 4], [0, 5], [4, 1], [5, 2], [4, 3], [5, 3], [3, 1], [3, 2],
+                         [1, 6], [2, 7], [3, 8], [6, 8], [7, 8]];
+          links.forEach(l2 => {
+            c.beginPath(); c.moveTo(nodes[l2[0]][0], nodes[l2[0]][1]);
+            c.lineTo(nodes[l2[1]][0], nodes[l2[1]][1]); c.stroke();
+          });
+          c.fillStyle = "#b9f6ca";
+          nodes.forEach(n2 => { c.beginPath(); c.arc(n2[0], n2[1], 9, 0, Math.PI * 2); c.fill(); });
+          c.fillText(BI("each C bonded to4 — rigid3-D net", "हर C चार से जुड़ा — कठोर3-D जाल"), 320, 385);
+        } else if (alKind === "graphite") {
+          /* three sliding hexagon layers */
+          for (let L = 0; L < 3; L++) {
+            const oy2 = cy2 - 70 + L * 60 + Math.sin(pulse * 1.5 + L) * 6;
+            const shift = Math.sin(pulse + L) * 10;
+            c.strokeStyle = "#90a4ae"; c.lineWidth = 3;
+            for (let h2 = 0; h2 < 5; h2++) {
+              const hx2 = cx2 - 120 + h2 * 56 + shift + (L % 2) * 28;
+              c.beginPath();
+              for (let k = 0; k <= 6; k++) {
+                const a2 = (k / 6) * Math.PI * 2 + Math.PI / 6;
+                const px2 = hx2 + Math.cos(a2) * 24, py2 = oy2 + Math.sin(a2) * 14;
+                if (k === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+              }
+              c.stroke();
+            }
+          }
+          c.fillStyle = "#90a4ae";
+          c.fillText(BI("layers slide — soft, conducts", "परतें खिसकती — नरम, चालक"), 320, 385);
+        } else {
+          /* C60 buckyball: pentagon-hint circle with nodes */
+          c.strokeStyle = "#ce93d8"; c.lineWidth = 2.5;
+          c.beginPath(); c.arc(cx2, cy2, 110, 0, Math.PI * 2); c.stroke();
+          for (let i = 0; i < 20; i++) {
+            const a2 = (i / 20) * Math.PI * 2 + pulse * 0.3;
+            const r2 = i % 2 ? 60 : 95;
+            const nx2 = cx2 + Math.cos(a2) * r2, ny2 = cy2 + Math.sin(a2) * r2 * 0.9;
+            c.fillStyle = "#ce93d8";
+            c.beginPath(); c.arc(nx2, ny2, 7, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = "rgba(206,147,216,.6)"; c.lineWidth = 1.5;
+            const a3 = ((i + 1) / 20) * Math.PI * 2 + pulse * 0.3;
+            const r3 = (i + 1) % 2 ? 60 : 95;
+            c.beginPath(); c.moveTo(nx2, ny2);
+            c.lineTo(cx2 + Math.cos(a3) * r3, cy2 + Math.sin(a3) * r3 * 0.9); c.stroke();
+          }
+          c.fillStyle = "#ce93d8";
+          c.fillText("C₆₀ —60 carbons in a cage", 320, 385);
+        }
       }
     }
     function fit() {
@@ -1147,6 +1367,21 @@ const EVSIMS = (() => {
     solSegs.forEach(s2 => s2.addEventListener("click", () => {
       solKind = s2.dataset.sol;
       solSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    rmSegs.forEach(s2 => s2.addEventListener("click", () => {
+      rmKind = s2.dataset.rm;
+      rmSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    rsSegs.forEach(s2 => s2.addEventListener("click", () => {
+      rsKind = s2.dataset.rs;
+      rsSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    alSegs.forEach(s2 => s2.addEventListener("click", () => {
+      alKind = s2.dataset.al;
+      alSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
