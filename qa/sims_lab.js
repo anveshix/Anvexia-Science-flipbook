@@ -17,7 +17,9 @@ assert(html.includes("data-svf-sim"), "spread template has no Try-It launcher");
 assert(/\.simmodal\{position:fixed/.test(html), "lab modal CSS missing");
 assert(/\.svf-sim\{/.test(html), "Try-It button CSS missing");
 assert(html.includes("Ohm's Law Lab"), "lab title missing");
-console.log("static: EVSIMS bundle, §11.3 registry, launcher template, modal CSS PASS");
+assert(/\.sim-stage\{/.test(html), "WebGL bench stage CSS missing");
+assert(html.includes("sim-stage"), "WebGL bench stage missing");
+console.log("static: EVSIMS bundle, §11.3 registry, launcher template, modal CSS, WebGL stage PASS");
 
 /* --------------------------- functional (jsdom) -------------------------- */
 let JSDOM = null;
