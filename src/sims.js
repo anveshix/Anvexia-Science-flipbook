@@ -114,7 +114,12 @@ const EVSIMS = (() => {
     molecule_atoms_molecules_and_formul: { label: () => BI("Atoms, Molecules & Formulae", "परमाणु, अणु व सूत्र"), mount: b => atomLab("valency", b) },
     showcase_ionic_compounds_and_bondin: { label: () => BI("Ionic Bonding", "आयनिक बंधन"), mount: b => atomLab("ionic", b) },
     /* Batch25 — c9_exploration: last zero-lab chapter (variables/evidence) */
-    c9_exploration_1_4: { label: () => BI("Variables & Evidence", "चर व प्रमाण"), mount: b => explLab("variables", b) }
+    c9_exploration_1_4: { label: () => BI("Variables & Evidence", "चर व प्रमाण"), mount: b => explLab("variables", b) },
+    /* Batch26 — thin-chapter fills: tissue explorer, five kingdoms, repro reuses */
+    c9_tissues_3_1: { label: () => BI("Tissue Explorer", "ऊतक अन्वेषक"), mount: b => tissueLab("types", b) },
+    c9_diversity_12_2: { label: () => BI("Five Kingdoms", "पाँच राज्य"), mount: b => kingdomLab("five", b) },
+    c9_reproduction9_11_1: { label: () => BI("Asexual Reproduction", "अलैंगिक जनन"), mount: b => bioLab("fission", b) },
+    c9_reproduction9_11_1_1: { label: () => BI("Vegetative in Agriculture", "कृषि में कायिक"), mount: b => bioLab("veg", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1492,6 +1497,348 @@ const EVSIMS = (() => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
+  }
+
+  /* ============================================================
+     Tissue lab — batch 26: five tissue types explorer.
+     ============================================================ */
+  function tissueLab(mode, body) {
+    const hint = BI("Pick a tissue — where it lives and what it does.",
+                   "ऊतक चुनें — कहाँ रहता व क्या करता।");
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Tissue lab · ऊतक प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' +
+      '<div class="sim-seg" role="group" aria-label="Tissue · ऊतक">' +
+      '<button type="button" data-tt="meri" aria-pressed="true">' + BI("Meristematic", "मरिस्टेम") + '</button>' +
+      '<button type="button" data-tt="epi" aria-pressed="false">' + BI("Epithelial", "उपकला") + '</button>' +
+      '<button type="button" data-tt="con" aria-pressed="false">' + BI("Connective", "संयोजी") + '</button>' +
+      '<button type="button" data-tt="mus" aria-pressed="false">' + BI("Muscular", "पेशी") + '</button>' +
+      '<button type="button" data-tt="nerv" aria-pressed="false">' + BI("Nervous", "स्नायु") + '</button></div>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const ttSegs = [...body.querySelectorAll("[data-tt]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let ttKind = "meri";
+    const T = {
+      meri: [BI("Growing tips — root & shoot", "वृद्धि सिरे — जड़ व कली"),
+             BI("Divides continuously", "निरंतर विभाजित"), "small cells, thin walls, no vacuoles"],
+      epi: [BI("Skin, gut lining, glands", "त्वचा, आँत आवरण, ग्रंथियाँ"),
+            BI("Protection + secretion", "संरक्षण + स्राव"), "tightly packed cells cover surfaces"],
+      con: [BI("Blood, bone, cartilage, tendon", "रक्त, हड्डी, उपास्थि, स्नायुबंधन"),
+            BI("Support + transport", "सहारा + परिवहन"), "cells in matrix — varied jobs"],
+      mus: [BI("Skeletal, cardiac, smooth", "कंकाल, हृदय, चिकनी"),
+            BI("Contraction & movement", "संकुचन व गति"), "elongated fibres that shorten"],
+      nerv: [BI("Brain, spinal cord, nerves", "मस्तिष्क, मेरुरज्जु, तंत्रिकाएँ"),
+             BI("Fast signalling", "तेज़ संकेत"), "neuron: dendrite → axon → synapse"]
+    };
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      reads[0].textContent = T[ttKind][0];
+      reads[1].textContent = T[ttKind][1];
+      labA.textContent = BI("Location", "स्थान");
+      labB.textContent = BI("Function", "कार्य");
+      eq.textContent = T[ttKind][2];
+      chip.textContent = ttKind === "meri" ? BI("only plant tissue that keeps dividing", "पौधे का एकमात्र ऊतक जो बँटता रहता")
+        : ttKind === "epi" ? BI("covers every surface in sheets", "हर सतह को परत में ढकता")
+        : ttKind === "con" ? BI("matrix does the heavy lifting", "मैट्रिक्स मुख्य काम करती")
+        : ttKind === "mus" ? BI("three kinds — one purpose: shorten", "तीन प्रकार — एक उद्देश्य: संकुचन")
+                            : BI("fastest network in the body", "शरीर का सबसे तेज़ जाल");
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      const cx2 = 320, cy2 = 200;
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+      if (ttKind === "meri") {
+        /* small dividing cells grid */
+        for (let r2 = 0; r2 < 3; r2++) for (let q = 0; q < 5; q++) {
+          const x2 = 160 + q * 80, y2 = 130 + r2 * 70;
+          const div = (r2 + q) % 3 === 0;
+          c.strokeStyle = div ? "#ffd166" : "#4fd1a5";
+          c.lineWidth = div ? 4 : 2.5;
+          c.strokeRect(x2 - 30, y2 - 24, 60, 48);
+          if (div) {
+            c.beginPath(); c.moveTo(x2, y2 - 24); c.lineTo(x2, y2 + 24); c.stroke();
+          }
+          c.fillStyle = div ? "rgba(255,209,102,.3)" : "rgba(79,209,165,.2)";
+          c.fillRect(x2 - 30, y2 - 24, 60, 48);
+        }
+        c.fillText(BI("small cells · actively dividing · thin walls", "छोटी कोशिकाएँ · सक्रिय विभाजन · पतली भित्ति"), 320, 370);
+      } else if (ttKind === "epi") {
+        /* tightly packed sheet */
+        for (let q = 0; q < 7; q++) for (let r2 = 0; r2 < 2; r2++) {
+          const x2 = 130 + q * 65, y2 = 160 + r2 * 60;
+          c.fillStyle = "rgba(127,208,239,.3)";
+          c.beginPath();
+          c.moveTo(x2 - 28, y2 + 24);
+          c.lineTo(x2 - 28, y2 - 20);
+          c.quadraticCurveTo(x2, y2 - 34, x2 + 28, y2 - 20);
+          c.lineTo(x2 + 28, y2 + 24);
+          c.closePath(); c.fill();
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 2.5; c.stroke();
+          c.fillStyle = "#0a1826"; c.beginPath(); c.arc(x2, y2, 8, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("packed sheet · free surface on top", "सटी परत · ऊपर मुक्त सतह"), 320, 370);
+      } else if (ttKind === "con") {
+        /* cells scattered in matrix */
+        c.strokeStyle = "rgba(255,209,102,.4)"; c.lineWidth = 8;
+        for (let k = -1; k <= 1; k++) {
+          c.beginPath();
+          c.moveTo(140, 200 + k * 70);
+          c.quadraticCurveTo(320, 170 + k * 70, 500, 210 + k * 70);
+          c.stroke();
+        }
+        const cells = [[200, 170], [330, 230], [430, 160], [250, 280], [460, 270], [160, 240]];
+        cells.forEach((p2, i2) => {
+          c.fillStyle = "#7fd0ef";
+          c.beginPath();
+          c.ellipse(p2[0], p2[1], 16, 10, pulse * 0.5 + i2, 0, Math.PI * 2);
+          c.fill();
+        });
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("cells + fibres in a matrix", "मैट्रिक्स में कोशिकाएँ + रेशे"), 320, 370);
+      } else if (ttKind === "mus") {
+        /* striped muscle fibres */
+        for (let f2 = 0; f2 < 4; f2++) {
+          const y2 = 130 + f2 * 55;
+          c.strokeStyle = "#ef5350"; c.lineWidth = 18;
+          c.beginPath(); c.moveTo(120, y2); c.lineTo(520, y2); c.stroke();
+          c.strokeStyle = "#0a1826"; c.lineWidth = 3;
+          for (let x2 = 130; x2 < 520; x2 += 26) {
+            c.beginPath(); c.moveTo(x2, y2 - 9); c.lineTo(x2, y2 + 9); c.stroke();
+          }
+          /* contraction wave */
+          const t2 = (pulse * 1.2 + f2 * 0.2) % 1;
+          c.fillStyle = "rgba(255,209,102,.7)";
+          c.beginPath(); c.arc(120 + t2 * 400, y2, 8, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("striated fibres · contraction wave", "पट्टिबद्ध रेशे · संकुचन तरंग"), 320, 370);
+      } else {
+        /* neuron */
+        c.strokeStyle = "#ab47bc"; c.lineWidth = 4;
+        for (let k = -2; k <= 2; k++) {
+          c.beginPath();
+          c.moveTo(160, 210);
+          c.quadraticCurveTo(110, 210 + k * 34, 70, 210 + k * 55);
+          c.stroke();
+        }
+        c.fillStyle = "#ab47bc";
+        c.beginPath(); c.arc(190, 210, 36, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826"; c.beginPath(); c.arc(190, 210, 13, 0, Math.PI * 2); c.fill();
+        /* axon with myelin + pulse */
+        c.strokeStyle = "#ab47bc"; c.lineWidth = 7;
+        c.beginPath(); c.moveTo(226, 210); c.lineTo(520, 210); c.stroke();
+        c.fillStyle = "#7e57c2";
+        for (let i2 = 0; i2 < 5; i2++) c.fillRect(250 + i2 * 56, 198, 42, 24);
+        const t2 = (pulse * 1.4) % 1;
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.arc(226 + t2 * 294, 210, 9, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("signal: dendrite → soma → axon", "संकेत: दंतिका → कोशिका → अक्षीय"), 320, 370);
+      }
+      c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+      c.fillText(ttKind, 320, 392);
+    }
+    ttSegs.forEach(s2 => s2.addEventListener("click", () => {
+      ttKind = s2.dataset.tt;
+      ttSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
+  }
+
+  /* ============================================================
+     Diversity lab — batch 26: five kingdoms.
+     ============================================================ */
+  function kingdomLab(mode, body) {
+    const hint = BI("Five kingdoms — cell type, nutrition, example.",
+                   "पाँच राज्य — कोशिका, पोषण, उदाहरण।");
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Kingdom lab · राज्य प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' +
+      '<div class="sim-seg" role="group" aria-label="Kingdom · राज्य">' +
+      '<button type="button" data-kg="monera" aria-pressed="true">Monera</button>' +
+      '<button type="button" data-kg="protista" aria-pressed="false">Protista</button>' +
+      '<button type="button" data-kg="fungi" aria-pressed="false">Fungi</button>' +
+      '<button type="button" data-kg="plantae" aria-pressed="false">Plantae</button>' +
+      '<button type="button" data-kg="animalia" aria-pressed="false">Animalia</button></div>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const kgSegs = [...body.querySelectorAll("[data-kg]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let kgKind = "monera";
+    const K = {
+      monera: [BI("Prokaryotic · no nucleus", "प्रोकैरियोटिक · केंद्रक नहीं"),
+               BI("Bacteria — E. coli, cyanobacteria", "जीवाणु — E. coli, नीलहरित"), "no membrane-bound organelles"],
+      protista: [BI("Eukaryotic · single cell", "यूकैरियोटिक · एककोशिकीय"),
+                 BI("Amoeba, Paramecium, algae", "अमीबा, पैरामीशियम, शैवाल"), "first true eukaryotes"],
+      fungi: [BI("Eukaryotic · cell wall of chitin", "यूकैरियोटिक · काइटिन भित्ति"),
+              BI("Yeast, mushroom, mould", "खमीर, कुकुरमुत्ता, फफूँद"), "absorptive heterotrophs"],
+      plantae: [BI("Eukaryotic · cellulose wall", "यूकैरियोटिक · सेलूलोज़ भित्ति"),
+                BI("Multicellular autotrophs", "बहुकोशिकीय स्वपोषी"), "photosynthesis — chloroplasts"],
+      animalia: [BI("Eukaryotic · no wall", "यूकैरियोटिक · भित्ति नहीं"),
+                 BI("Multicellular heterotrophs", "बहुकोशिकीय विषमपोषी"), "ingest — move & respond"]
+    };
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      reads[0].textContent = K[kgKind][0];
+      reads[1].textContent = K[kgKind][1];
+      labA.textContent = BI("Cell", "कोशिका");
+      labB.textContent = BI("Members", "सदस्य");
+      eq.textContent = K[kgKind][2];
+      chip.textContent = kgKind === "monera" ? BI("only kingdom without a nucleus", "एकमात्र राज्य बिना केंद्रक")
+        : kgKind === "protista" ? BI("the stepping stone to complex life", "जटिल जीवन की सोपान")
+        : kgKind === "fungi" ? BI("decomposers — nature's recyclers", "अपघटक — प्रकृति के पुनर्चक्रक")
+        : kgKind === "plantae" ? BI("make their own food", "स्वयं भोजन बनाते")
+                                : BI("eat, move, sense", "खाते, चलते, अनुभव करते");
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      const cx2 = 320, cy2 = 195;
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+      if (kgKind === "monera") {
+        /* scattered bacteria */
+        for (let i2 = 0; i2 < 7; i2++) {
+          const a2 = (i2 / 7) * Math.PI * 2 + pulse * 0.4;
+          const x2 = cx2 + Math.cos(a2) * 130, y2 = cy2 + Math.sin(a2) * 90;
+          c.fillStyle = "rgba(127,208,239,.7)";
+          c.beginPath(); c.ellipse(x2, y2, 34, 16, a2, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#ffd166"; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(x2 + 30, y2);
+          c.quadraticCurveTo(x2 + 50, y2 + Math.sin(pulse * 5 + i2) * 10, x2 + 66, y2);
+          c.stroke();
+        }
+        c.fillText(BI("prokaryotic cells — no nucleus", "प्रोकैरियोटिक कोशिकाएँ — केंद्रक नहीं"), 320, 370);
+      } else if (kgKind === "protista") {
+        /* amoeba with pseudopods */
+        c.fillStyle = "rgba(79,209,165,.7)";
+        c.beginPath();
+        for (let a2 = 0; a2 < Math.PI * 2; a2 += 0.3) {
+          const r2 = 70 + Math.sin(a2 * 3 + pulse * 2) * 22;
+          const px2 = cx2 + Math.cos(a2) * r2, py2 = cy2 + Math.sin(a2) * r2 * 0.85;
+          if (a2 === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+        }
+        c.closePath(); c.fill();
+        c.fillStyle = "#0a1826";
+        c.beginPath(); c.arc(cx2 - 15, cy2 - 10, 16, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.arc(cx2 + 30, cy2 + 18, 8, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("amoeba — pseudopods reach out", "अमीबा — छद्मपाद निकलते"), 320, 370);
+      } else if (kgKind === "fungi") {
+        /* mushroom + hyphae */
+        c.strokeStyle = "#ab47bc"; c.lineWidth = 3;
+        for (let k = -3; k <= 3; k++) {
+          c.beginPath();
+          c.moveTo(cx2, cy2 + 80);
+          c.quadraticCurveTo(cx2 + k * 50, cy2 + 40, cx2 + k * 70, cy2 + 90);
+          c.stroke();
+        }
+        c.fillStyle = "#ce93d8";
+        c.beginPath(); c.ellipse(cx2, cy2 - 20, 95, 55, 0, Math.PI, 0); c.fill();
+        c.fillStyle = "#f3e5f5";
+        c.fillRect(cx2 - 18, cy2 - 20, 36, 80);
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("mushroom fruiting body + hyphae", "कुकुरमुत्ता + धागे"), 320, 370);
+      } else if (kgKind === "plantae") {
+        /* plant cells with chloroplasts */
+        for (let r2 = 0; r2 < 2; r2++) for (let q = 0; q < 3; q++) {
+          const x2 = 200 + q * 120, y2 = 155 + r2 * 90;
+          c.fillStyle = "rgba(67,160,71,.3)";
+          c.fillRect(x2 - 50, y2 - 36, 100, 72);
+          c.strokeStyle = "#43a047"; c.lineWidth = 4;
+          c.strokeRect(x2 - 50, y2 - 36, 100, 72);
+          for (let g = 0; g < 3; g++) {
+            c.fillStyle = "#66bb6a";
+            c.beginPath();
+            c.ellipse(x2 - 25 + g * 25, y2 + (g % 2 ? 12 : -12), 12, 7, pulse + g, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("cellulose walls + chloroplasts", "सेलूलोज़ भित्ति + हरितलवक"), 320, 370);
+      } else {
+        /* animal cell cluster (no wall) */
+        const cells = [[240, 170], [340, 150], [410, 220], [300, 250], [210, 240], [370, 300]];
+        cells.forEach((p2, i2) => {
+          c.fillStyle = "rgba(255,138,92,.55)";
+          c.beginPath();
+          const wob = Math.sin(pulse * 2 + i2) * 4;
+          c.ellipse(p2[0], p2[1], 46 + wob, 36 - wob * 0.5, i2, 0, Math.PI * 2);
+          c.fill();
+          c.strokeStyle = "#ff8a5c"; c.lineWidth = 2.5; c.stroke();
+          c.fillStyle = "#0a1826";
+          c.beginPath(); c.arc(p2[0], p2[1], 10, 0, Math.PI * 2); c.fill();
+        });
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("flexible cells — no wall, no chloroplast", "लचीली कोशिकाएँ — भित्ति व हरितलवक नहीं"), 320, 370);
+      }
+      c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+      c.fillText(kgKind, 320, 392);
+    }
+    kgSegs.forEach(s2 => s2.addEventListener("click", () => {
+      kgKind = s2.dataset.kg;
+      kgSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }
 
   /* ============================================================
