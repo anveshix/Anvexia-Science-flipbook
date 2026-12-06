@@ -1,6 +1,11 @@
 /* Anvexia Try-It labs — small interactive simulations mounted from a spread.
    Pilot: Class X §11.3 Ohm's law (c10_electricity_11_3); more labs register
    in LABS keyed by spread id.
+   The lab renders a realistic WebGL bench (three.js, already shipped for
+   mode=3d): panel meters with spring-damped needles, a resistor whose colour
+   bands follow R, copper wiring and moving charges. When WebGL/THREE is
+   unavailable it falls back to the original flat circuit — same math, same
+   panel.
    STANDING RULE (viewer): a lab opens near-fullscreen with only a tiny edge
    margin, and every piece of descriptive text lives in a panel OUTSIDE the
    interactive area — never over it. Keep this for all future changes. */
@@ -67,7 +72,8 @@ const EVSIMS = (() => {
       '<p class="sim-cap">' + BI("Straight line, slope = R", "सीधी रेखा, ढाल = R") + '</p>' +
       '</div>';
 
-    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const host = body.querySelector(".sim-circuit");
+    const cv = host.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
     const gcv = body.querySelector(".sim-graph"), gctx = gcv.getContext("2d");
     const ctl = [...body.querySelectorAll('input[type="range"]')];
     const sV = ctl[0], sR = ctl[1];
@@ -77,15 +83,22 @@ const EVSIMS = (() => {
     let V = 6, R = 6, I = 1, dash = 0, last = performance.now(), raf = 0;
     let scale = 1, gscale = 1;
 
-        function fit() {
+    /* realistic WebGL bench when three.js + WebGL are here, flat circuit otherwise */
+    let bench = null;
+    try { bench = initBench(host); } catch (e) { bench = null; }
+    if (bench) cv.remove();
+
+    function fit() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const box = cv.parentElement, bw = box.clientWidth, bh = box.clientHeight;
-      if (bw > 0 && bh > 0) {
-        scale = Math.min(bw / LW, bh / LH);
-        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
-        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
-        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-      }
+      if (!bench) {
+        const bw = host.clientWidth, bh = host.clientHeight;
+        if (bw > 0 && bh > 0) {
+          scale = Math.min(bw / LW, bh / LH);
+          cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+          cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+          ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        }
+      } else bench.resize();
       const gw = gcv.parentElement.clientWidth;
       if (gw > 0) {
         gscale = Math.max(0.5, (gw - 8) / GW);
@@ -93,10 +106,10 @@ const EVSIMS = (() => {
         gcv.width = Math.round(GW * gscale * dpr); gcv.height = Math.round(GH * gscale * dpr);
         gctx.setTransform(gscale * dpr, 0, 0, gscale * dpr, 0, 0);
       }
-      drawCircuit(); drawGraph();
+      if (bench) drawGraph(); else { drawCircuit(); drawGraph(); }
     }
 
-    /* rectangle loop: (80,80)→(560,80)→(560,320)→(80,320), clockwise */
+    /* ------------------------- flat fallback circuit ------------------------ */
     const SEG = [[80, 80, 560, 80], [560, 80, 560, 320], [560, 320, 80, 320], [80, 320, 80, 80]];
     const PERIM = SEG.reduce((n, s) => n + Math.hypot(s[2] - s[0], s[3] - s[1]), 0);
     function ptAt(d) {
@@ -126,45 +139,40 @@ const EVSIMS = (() => {
       ctx.fillStyle = "#0a1826"; ctx.fillRect(0, 0, LW, LH);
       ctx.beginPath(); ctx.rect(80, 80, 480, 240);
       ctx.strokeStyle = "#7fd0ef"; ctx.lineWidth = 3; ctx.stroke();
-      /* moving charges — speed rises with current */
       ctx.fillStyle = "#ffd166"; ctx.shadowColor = "#ffd166"; ctx.shadowBlur = 6;
       for (let i = 0; i < 12; i++) {
         const [x, y] = ptAt(dash + i * (PERIM / 12));
         ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
       }
       ctx.shadowBlur = 0;
-      /* battery (left wire) */
       ctx.fillStyle = "#0a1826"; ctx.fillRect(72, 186, 16, 30);
       ctx.strokeStyle = "#eaf6ff"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(60, 194); ctx.lineTo(100, 194); ctx.stroke();
-      ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(71, 210); ctx.lineTo(89, 210); ctx.stroke();
       ctx.font = "700 13px Arial,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#9be7ff";
       ctx.fillText(V + " V", 104, 174);
-      /* ammeter (top wire) */
       gauge(320, 80, 26, I, 6, "A", I.toFixed(2) + " A");
-      /* resistor (right wire) */
       ctx.fillStyle = "#0a1826"; ctx.fillRect(549, 152, 22, 96);
       ctx.beginPath(); ctx.moveTo(560, 155);
-      const zz = [[570, 165], [550, 175], [570, 185], [550, 195], [570, 205], [550, 215], [570, 225], [550, 235], [560, 245]];
-      zz.forEach(p => ctx.lineTo(p[0], p[1]));
+      [[570, 165], [550, 175], [570, 185], [550, 195], [570, 205], [550, 215], [570, 225], [550, 235], [560, 245]]
+        .forEach(p => ctx.lineTo(p[0], p[1]));
       ctx.strokeStyle = "#eaf6ff"; ctx.lineWidth = 2.5; ctx.stroke();
       ctx.textAlign = "right"; ctx.fillStyle = "#9be7ff";
       ctx.fillText("R = " + R + " Ω", 634, 142);
-      /* voltmeter in parallel with the resistor */
       ctx.beginPath();
       ctx.moveTo(560, 158); ctx.lineTo(452, 158); ctx.lineTo(452, 174);
       ctx.moveTo(560, 242); ctx.lineTo(452, 242); ctx.lineTo(452, 226);
       ctx.strokeStyle = "#7fd0ef"; ctx.lineWidth = 2.5; ctx.stroke();
       gauge(452, 200, 26, V, 12, "V", V + " V", true);
-      /* law, stated where the circuit lives */
       ctx.textAlign = "left"; ctx.font = "700 16px Georgia,serif"; ctx.fillStyle = "#557a99";
       ctx.fillText("V = IR", 92, 364);
     }
+
+    /* -------------------------------- V–I graph ---------------------------- */
     function drawGraph() {
       gctx.clearRect(0, 0, GW, GH);
       gctx.fillStyle = "#0d2135"; gctx.fillRect(0, 0, GW, GH);
-      const x0 = 40, y0 = 148, pw = 246, ph = 132; /* x:0–6 A, y:0–12 V */
+      const x0 = 40, y0 = 148, pw = 246, ph = 132;
       const px = i => x0 + (i / 6) * pw, py = v => y0 - (v / 12) * ph;
       gctx.strokeStyle = "#1d3b52"; gctx.lineWidth = 1;
       for (let i = 1; i <= 6; i++) { gctx.beginPath(); gctx.moveTo(px(i), y0); gctx.lineTo(px(i), y0 - ph); gctx.stroke(); }
@@ -177,7 +185,6 @@ const EVSIMS = (() => {
       for (let v = 3; v <= 12; v += 3) gctx.fillText(String(v), x0 - 5, py(v) + 3);
       gctx.textAlign = "left"; gctx.fillText("I (A)", x0 + pw - 26, y0 + 24);
       gctx.save(); gctx.translate(13, y0 - ph + 38); gctx.rotate(-Math.PI / 2); gctx.fillText("V (V)", 0, 0); gctx.restore();
-      /* V = R·I : slope changes with the resistance slider */
       const iEnd = Math.min(6, 12 / R);
       gctx.beginPath(); gctx.moveTo(px(0), py(0)); gctx.lineTo(px(iEnd), py(R * iEnd));
       gctx.strokeStyle = "#4fd1a5"; gctx.lineWidth = 2.5; gctx.stroke();
@@ -187,25 +194,321 @@ const EVSIMS = (() => {
       gctx.beginPath(); gctx.arc(px(I), py(V), 5, 0, Math.PI * 2);
       gctx.fillStyle = "#ffd166"; gctx.shadowColor = "#ffd166"; gctx.shadowBlur = 7; gctx.fill(); gctx.shadowBlur = 0;
     }
+
     function update() {
       V = +sV.value; R = +sR.value; I = V / R;
       outV.textContent = V + " V"; outR.textContent = R + " Ω";
       reads[0].textContent = I.toFixed(2) + " A";
       reads[1].textContent = (V * I).toFixed(1) + " W";
       eq.textContent = "V = IR → " + V + " V = " + I.toFixed(2) + " A × " + R + " Ω";
-      drawCircuit(); drawGraph();
+      if (bench) bench.set(V, R, I); else drawCircuit();
+      drawGraph();
     }
     function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      dash += dt * (36 + I * 44);
-      drawCircuit();
+      if (bench) bench.tick(dt, I);
+      else { dash += dt * (36 + I * 44); drawCircuit(); }
       raf = requestAnimationFrame(frame);
     }
     ctl.forEach(c => c.addEventListener("input", update));
-    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    const ro = new ResizeObserver(fit); ro.observe(host);
     fit(); update();
     raf = requestAnimationFrame(frame);
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); ctl.forEach(c => c.removeEventListener("input", update)); };
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ctl.forEach(c => c.removeEventListener("input", update));
+      if (bench) { try { bench.dispose(); } catch (e) {} }
+    };
+  }
+
+  /* ============================ WebGL bench ============================== */
+  function initBench(host) {
+    if (typeof THREE === "undefined") return null;
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
+    } catch (e) { return null; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+    if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setClearColor(0x0a1826, 1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const canvas = renderer.domElement;
+    canvas.className = "sim-stage";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", "3D circuit bench · 3D परिपथ मेज़");
+    canvas.style.touchAction = "none";
+    host.appendChild(canvas);
+
+    const scene = new THREE.Scene();
+    const cam = new THREE.PerspectiveCamera(38, 1.6, 0.1, 60);
+    const target = new THREE.Vector3(0, 0.45, -0.2);
+    let yaw = 0.28, polar = 1.02, dist = 9.8;
+    function placeCam() {
+      cam.position.set(
+        target.x + dist * Math.sin(polar) * Math.sin(yaw),
+        target.y + dist * Math.cos(polar),
+        target.z + dist * Math.sin(polar) * Math.cos(yaw)
+      );
+      cam.lookAt(target);
+    }
+    placeCam();
+
+    scene.add(new THREE.HemisphereLight(0xdfeaff, 0x18242f, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 2.7);
+    key.position.set(5, 9, 4); key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    Object.assign(key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 });
+    key.shadow.bias = -0.0005;
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0x9fc4ff, 0.65);
+    fill.position.set(-6, 4, -5); scene.add(fill);
+
+    const disposables = [];
+    const mat = m => { disposables.push(m); return m; };
+    const geo = g => { disposables.push(g); return g; };
+    const std = (o) => mat(new THREE.MeshStandardMaterial(o));
+    function mesh(g, m, x, y, z, shadow) {
+      const o = new THREE.Mesh(g, m);
+      o.position.set(x, y, z);
+      if (shadow) { o.castShadow = true; o.receiveShadow = true; }
+      scene.add(o); return o;
+    }
+
+    /* bench */
+    mesh(geo(new THREE.PlaneGeometry(26, 18)), std({ color: 0x16222f, roughness: 0.95 }), 0, 0, 0).rotation.x = -Math.PI / 2;
+
+    /* battery: black can, copper caps, label ring */
+    const bat = new THREE.Group();
+    const bodyG = geo(new THREE.CylinderGeometry(0.5, 0.5, 2.0, 28)); bodyG.rotateX(Math.PI / 2);
+    const body = new THREE.Mesh(bodyG, std({ color: 0x22262b, roughness: 0.6, metalness: 0.35 }));
+    body.castShadow = true; bat.add(body);
+    const capG1 = geo(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 28)); capG1.rotateX(Math.PI / 2);
+    const capG2 = geo(new THREE.CylinderGeometry(0.34, 0.34, 0.12, 24)); capG2.rotateX(Math.PI / 2);
+    const nubG = geo(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 20)); nubG.rotateX(Math.PI / 2);
+    const copper = std({ color: 0xb87333, roughness: 0.32, metalness: 0.9 });
+    const c1 = new THREE.Mesh(capG1, copper); c1.position.z = 1.02; c1.castShadow = true; bat.add(c1);
+    const c2 = new THREE.Mesh(capG2, copper); c2.position.z = -1.04; bat.add(c2);
+    const nub = new THREE.Mesh(nubG, copper); nub.position.z = 1.12; nub.castShadow = true; bat.add(nub);
+    const labelCv = document.createElement("canvas"); labelCv.width = 512; labelCv.height = 128;
+    const lc = labelCv.getContext("2d");
+    lc.fillStyle = "#e8e2d0"; lc.fillRect(0, 0, 512, 128);
+    lc.fillStyle = "#1a1a1a"; lc.font = "bold 54px Arial,sans-serif"; lc.textAlign = "center";
+    lc.fillText("DC SUPPLY  0–12 V", 256, 78);
+    const labelTex = mat(new THREE.CanvasTexture(labelCv));
+    if (THREE.SRGBColorSpace) labelTex.colorSpace = THREE.SRGBColorSpace;
+    const ringG = geo(new THREE.CylinderGeometry(0.51, 0.51, 1.1, 28, 1, true)); ringG.rotateX(Math.PI / 2);
+    const ring = new THREE.Mesh(ringG, std({ map: labelTex, roughness: 0.7 }));
+    bat.add(ring);
+    bat.position.set(-3.2, 0.5, 0); scene.add(bat);
+
+    /* panel meter: housing, cream dial, static scale, sprung needle, glass */
+    const BAND = ["#0a0a0a", "#7a4a1e", "#c62828", "#e8590c", "#f4c20d", "#2e7d32", "#1565c0", "#6a1b9a", "#9e9e9e", "#f5f5f5"];
+    const GOLD = "#d4af37";
+    function dialTexture(unit, max, step) {
+      const c = document.createElement("canvas"); c.width = 1024; c.height = 640;
+      const g = c.getContext("2d");
+      g.fillStyle = "#f2ead6"; g.fillRect(0, 0, 1024, 640);
+      g.strokeStyle = "#b9ad8f"; g.lineWidth = 10; g.strokeRect(5, 5, 1014, 630);
+      const px = 512, py = 548, R0 = 390, a = t => (-90 - 58 + t * 116) * Math.PI / 180;
+      const pt = (t, r) => [px + Math.cos(a(t)) * r, py + Math.sin(a(t)) * r];
+      /* red zone at the top of the scale */
+      g.strokeStyle = "#c62828"; g.lineWidth = 16;
+      g.beginPath(); g.arc(px, py, R0, a(0.85), a(1)); g.stroke();
+      g.strokeStyle = "#1a1a1a"; g.fillStyle = "#1a1a1a"; g.textAlign = "center";
+      const majors = Math.round(max / step);
+      for (let i = 0; i <= majors; i++) {
+        const t = i / majors;
+        const [x1, y1] = pt(t, R0), [x2, y2] = pt(t, R0 - 42);
+        g.lineWidth = 7; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+        const [nx, ny] = pt(t, R0 - 88);
+        g.font = "bold 42px Arial,sans-serif"; g.fillText(String(i * step), nx, ny + 15);
+        if (i < majors) {
+          const [m1x, m1y] = pt(t + 0.5 / majors, R0), [m2x, m2y] = pt(t + 0.5 / majors, R0 - 22);
+          g.lineWidth = 3; g.beginPath(); g.moveTo(m1x, m1y); g.lineTo(m2x, m2y); g.stroke();
+        }
+      }
+      g.font = "bold 76px Georgia,serif"; g.fillText(unit, px, 452);
+      g.font = "bold 30px Arial,sans-serif"; g.fillText("0–" + max + " " + unit, px, 500);
+      g.font = "600 22px Arial,sans-serif"; g.fillStyle = "#6b644f"; g.fillText("ANVEXIA", px, 618);
+      const t = new THREE.CanvasTexture(c);
+      if (THREE.SRGBColorSpace) t.colorSpace = THREE.SRGBColorSpace;
+      disposables.push(t); return t;
+    }
+    function makeMeter(unit, max, step, x, z) {
+      const grp = new THREE.Group();
+      const house = new THREE.Mesh(
+        geo(new THREE.BoxGeometry(1.7, 1.32, 0.56)),
+        std({ color: 0x2b3947, roughness: 0.45, metalness: 0.55 })
+      );
+      house.position.y = 0.73; house.castShadow = true; house.receiveShadow = true; grp.add(house);
+      const face = new THREE.Mesh(
+        geo(new THREE.PlaneGeometry(1.5, 1.1)),
+        std({ map: dialTexture(unit, max, step), roughness: 0.85 })
+      );
+      face.position.set(0, 0.78, 0.282); grp.add(face);
+      const pivotY = 0.78 + (0.5 - 548 / 640) * 1.1;
+      const needleGrp = new THREE.Group();
+      needleGrp.position.set(0, pivotY, 0.30);
+      const needle = new THREE.Mesh(
+        geo(new THREE.BoxGeometry(0.026, 0.44, 0.01)),
+        std({ color: 0xc62828, roughness: 0.5 })
+      );
+      needle.position.y = 0.21; needleGrp.add(needle);
+      const tail = new THREE.Mesh(
+        geo(new THREE.BoxGeometry(0.03, 0.09, 0.012)),
+        std({ color: 0x333333, roughness: 0.6 })
+      );
+      tail.position.y = -0.045; needleGrp.add(tail);
+      const hub = new THREE.Mesh(
+        geo(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 16)),
+        std({ color: 0x3a3f45, metalness: 0.7, roughness: 0.35 })
+      );
+      hub.rotation.x = Math.PI / 2; needleGrp.add(hub);
+      grp.add(needleGrp);
+      const glass = new THREE.Mesh(
+        geo(new THREE.PlaneGeometry(1.5, 1.1)),
+        std({ color: 0xffffff, transparent: true, opacity: 0.07, roughness: 0.08, metalness: 0 })
+      );
+      glass.position.set(0, 0.78, 0.312); grp.add(glass);
+      /* bezel screws */
+      const screwG = geo(new THREE.CylinderGeometry(0.045, 0.045, 0.03, 12));
+      const screwM = std({ color: 0xb9c2c9, metalness: 0.85, roughness: 0.3 });
+      [[-0.76, 1.34], [0.76, 1.34], [-0.76, 0.14], [0.76, 0.14]].forEach(([sx, sy]) => {
+        const s = new THREE.Mesh(screwG, screwM);
+        s.rotation.x = Math.PI / 2; s.position.set(sx, sy, 0.29); grp.add(s);
+      });
+      /* binding posts */
+      const postG = geo(new THREE.CylinderGeometry(0.055, 0.055, 0.16, 14));
+      const postM = std({ color: 0x8a939b, metalness: 0.8, roughness: 0.35 });
+      [-0.5, 0.5].forEach(px2 => {
+        const p = new THREE.Mesh(postG, postM);
+        p.rotation.x = Math.PI / 2; p.position.set(px2, 0.14, 0.33); p.castShadow = true; grp.add(p);
+      });
+      grp.position.set(x, 0, z);
+      scene.add(grp);
+      const st = { needle: needleGrp, pos: 0, vel: 0, max };
+      st.set = v => { st.target = Math.min(1, Math.max(0, v / max)); };
+      st.target = st.pos;
+      return st;
+    }
+    const amm = makeMeter("A", 6, 1, 0, 1.9);
+    const volt = makeMeter("V", 12, 2, 0, -2.6);
+
+    /* resistor with real4-band colour code */
+    const res = new THREE.Group();
+    const resBodyG = geo(new THREE.CylinderGeometry(0.26, 0.26, 1.5, 22)); resBodyG.rotateZ(Math.PI / 2);
+    const resBody = new THREE.Mesh(resBodyG, std({ color: 0xcbb88f, roughness: 0.9 }));
+    resBody.castShadow = true; res.add(resBody);
+    const leadG = geo(new THREE.CylinderGeometry(0.035, 0.035, 0.6, 10)); leadG.rotateZ(Math.PI / 2);
+    const leadM = std({ color: 0xa8b0b7, metalness: 0.85, roughness: 0.35 });
+    const l1 = new THREE.Mesh(leadG, leadM); l1.position.x = 1.05; l1.castShadow = true; res.add(l1);
+    const l2 = new THREE.Mesh(leadG, leadM); l2.position.x = -1.05; res.add(l2);
+    const bandG = geo(new THREE.CylinderGeometry(0.27, 0.27, 0.1, 22)); bandG.rotateZ(Math.PI / 2);
+    const bandX = [-0.55, -0.35, -0.15, 0.5];
+    const bandM = bandX.map(() => std({ color: 0x111111, roughness: 0.55 }));
+    bandM.forEach((m, i) => {
+      const b = new THREE.Mesh(bandG, m);
+      b.position.x = bandX[i]; res.add(b);
+    });
+    res.position.set(0, 0.32, -1.8); scene.add(res);
+    function setBands(r) {
+      const d1 = r < 10 ? r : Math.floor(r / 10), d2 = r < 10 ? 0 : r % 10;
+      bandM[0].color.set(BAND[d1]); bandM[1].color.set(BAND[d2]);
+      bandM[2].color.set(BAND[0]); bandM[3].color.set(GOLD);
+    }
+
+    /* copper wiring: series loop + the voltmeter's parallel pair */
+    function wire(pts, color, radius) {
+      const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2])));
+      const m = new THREE.Mesh(
+        geo(new THREE.TubeGeometry(curve, 48, radius || 0.045, 7, false)),
+        std({ color, roughness: 0.55 })
+      );
+      m.castShadow = true; scene.add(m); return m;
+    }
+    wire([[-3.2, 0.5, 1.1], [-3.2, 0.28, 1.95], [-0.5, 0.14, 2.30]], 0xb5342f);
+    wire([[0.5, 0.14, 2.30], [3.25, 0.3, 1.95], [3.25, 0.3, -1.95], [1.05, 0.32, -1.8]], 0xb5342f);
+    wire([[-1.05, 0.32, -1.8], [-3.25, 0.3, -1.95], [-3.2, 0.5, -1.1]], 0x1b1b1f);
+    wire([[1.05, 0.32, -1.8], [0.7, 0.28, -2.05], [0.5, 0.14, -2.20]], 0xb5342f, 0.035);
+    wire([[-1.05, 0.32, -1.8], [-0.7, 0.28, -2.05], [-0.5, 0.14, -2.20]], 0x1b1b1f, 0.035);
+
+    /* charges travel the whole series loop (through the cell, inside the can) */
+    const loop = new THREE.CatmullRomCurve3([
+      [-3.2, 0.5, 1.1], [-3.2, 0.28, 1.95], [-0.5, 0.14, 2.30], [0.5, 0.14, 2.30],
+      [3.25, 0.3, 1.95], [3.25, 0.3, -1.95], [1.05, 0.32, -1.8], [-1.05, 0.32, -1.8],
+      [-3.25, 0.3, -1.95], [-3.2, 0.5, -1.1], [-3.2, 0.5, 0]
+    ].map(p => new THREE.Vector3(p[0], p[1], p[2])), true, "catmullrom", 0.1);
+    const chargeG = geo(new THREE.SphereGeometry(0.07, 10, 8));
+    const chargeM = mat(new THREE.MeshBasicMaterial({ color: 0xffc14d }));
+    const charges = [];
+    for (let i = 0; i < 10; i++) {
+      const s = new THREE.Mesh(chargeG, chargeM);
+      scene.add(s); charges.push(s);
+    }
+    let travel = 0;
+
+    /* drag to orbit, wheel to dolly — bounded so the bench stays framed */
+    let drag = null;
+    const onDown = e => { drag = { x: e.clientX, y: e.clientY }; try { canvas.setPointerCapture(e.pointerId); } catch (err) {} };
+    const onMove = e => {
+      if (!drag) return;
+      yaw = Math.max(-1.25, Math.min(1.25, yaw - (e.clientX - drag.x) * 0.006));
+      polar = Math.max(0.5, Math.min(1.4, polar - (e.clientY - drag.y) * 0.005));
+      drag = { x: e.clientX, y: e.clientY };
+      placeCam();
+    };
+    const onUp = () => { drag = null; };
+    const onWheel = e => {
+      e.preventDefault();
+      dist = Math.max(6.5, Math.min(14, dist + e.deltaY * 0.012));
+      placeCam();
+    };
+    canvas.addEventListener("pointerdown", onDown);
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerup", onUp);
+    canvas.addEventListener("pointercancel", onUp);
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+
+    function resize() {
+      const w = host.clientWidth, h = host.clientHeight;
+      if (w < 2 || h < 2) return;
+      renderer.setSize(w, h, false);
+      cam.aspect = w / h; cam.updateProjectionMatrix();
+      renderer.render(scene, cam);
+    }
+    resize();
+
+    return {
+      resize,
+      set(v, r, i) {
+        amm.set(i); volt.set(v); setBands(r);
+      },
+      tick(dt, i) {
+        /* sprung needles: a real meter overshoots a touch, then settles */
+        [amm, volt].forEach(m => {
+          m.vel += ((m.target - m.pos) * 90 - m.vel * 9) * dt;
+          m.pos += m.vel * dt;
+          m.needle.rotation.z = (-58 + m.pos * 116) * Math.PI / 180;
+        });
+        travel = (travel + dt * (0.05 + i * 0.055)) % 1;
+        for (let k = 0; k < charges.length; k++) {
+          const p = loop.getPointAt((travel + k / charges.length) % 1);
+          charges[k].position.copy(p);
+        }
+        renderer.render(scene, cam);
+      },
+      dispose() {
+        canvas.removeEventListener("pointerdown", onDown);
+        canvas.removeEventListener("pointermove", onMove);
+        canvas.removeEventListener("pointerup", onUp);
+        canvas.removeEventListener("pointercancel", onUp);
+        canvas.removeEventListener("wheel", onWheel);
+        disposables.forEach(d => { try { d.dispose(); } catch (e) {} });
+        try { renderer.dispose(); } catch (e) {}
+        if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      }
+    };
   }
 
   return {
