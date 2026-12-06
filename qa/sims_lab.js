@@ -577,4 +577,47 @@ assert.strictEqual(ov.querySelector('[data-po="cross"]').getAttribute("aria-pres
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "bio labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ----------------- earth/diversity labs (batch 11) -------------------- */
+const EARTHS = ["c9_diversity_12_7", "c9_earth_13_2", "c9_earth_13_5"];
+EARTHS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "earth lab missing: " + id));
+/* taxonomy: rank → human example */
+EVSIMS.open("c9_diversity_12_7");
+ov = document.querySelector(".simmodal");
+let txReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(txReads[0].textContent, "Kingdom", "default rank Kingdom");
+assert.strictEqual(txReads[1].textContent, "Animalia", "human kingdom");
+let txR = ov.querySelector('input[type="range"]');
+txR.value = "6"; txR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(txReads[0].textContent, "Species", "rank6 Species");
+assert.strictEqual(txReads[1].textContent, "Homo sapiens", "binomial name");
+txR.value = "5"; txR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(txReads[1].textContent, "Homo", "genus");
+ov.querySelector(".simmodal-close").click();
+/* EM spectrum: slider → band + wavelength */
+EVSIMS.open("c9_earth_13_2");
+ov = document.querySelector(".simmodal");
+let emReads = ov.querySelectorAll(".sim-read b");
+let emR = ov.querySelector('input[type="range"]');
+emR.value = "0"; emR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(emReads[1].textContent, "Gamma", "s0 → gamma");
+assert.strictEqual(emReads[0].textContent, "1.0 pm", "s0 →1 pm");
+emR.value = "38"; emR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(emReads[1].textContent, "Visible", "s38 → visible");
+emR.value = "100"; emR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(emReads[1].textContent, "Radio", "s100 → radio");
+assert(emReads[0].textContent.includes("km"), "radio λ in km: " + emReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* water cycle: sun drives evaporation + rainfall */
+EVSIMS.open("c9_earth_13_5");
+ov = document.querySelector(".simmodal");
+let wtReads = ov.querySelectorAll(".sim-read b");
+let wtR = ov.querySelector('input[type="range"]');
+wtR.value = "0"; wtR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(wtReads[0].textContent, "0.0 mm/day", "no sun → no evaporation");
+wtR.value = "100"; wtR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(wtReads[0].textContent, "50.0 mm/day", "full sun →50 evap");
+assert.strictEqual(wtReads[1].textContent, "40.0 mm/day", "full sun →40 rain");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "earth labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

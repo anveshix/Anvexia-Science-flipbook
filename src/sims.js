@@ -51,7 +51,10 @@ const EVSIMS = (() => {
     c9_sound_10_7_1: { label: () => BI("Echo & Distance", "प्रतिध्वनि व दूरी"), mount: b => soundLab("echo", b) },
     c9_cell_2_9: { label: () => BI("Mitosis vs Meiosis", "माइटोसिस बनाम माइओसिस"), mount: b => bioLab("division", b) },
     c9_reproduction9_11_2_1: { label: () => BI("Meiosis & Variation", "माइओसिस व भिन्नता"), mount: b => bioLab("variation", b) },
-    c9_reproduction9_11_2_3: { label: () => BI("Self vs Cross Pollination", "स्व-बनाम आलोक परागण"), mount: b => bioLab("pollination", b) }
+    c9_reproduction9_11_2_3: { label: () => BI("Self vs Cross Pollination", "स्व-बनाम आलोक परागण"), mount: b => bioLab("pollination", b) },
+    c9_diversity_12_7: { label: () => BI("Taxonomic Hierarchy", "वर्गीकरण पदानुक्रम"), mount: b => earthLab("taxonomy", b) },
+    c9_earth_13_2: { label: () => BI("EM Spectrum", "विद्युत-चुम्बकीय वर्णक्रम"), mount: b => earthLab("em", b) },
+    c9_earth_13_5: { label: () => BI("Water Cycle", "जल चक्र"), mount: b => earthLab("water", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -787,6 +790,259 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Earth & diversity labs — batch 11: taxonomic hierarchy stepper,
+     EM spectrum wavelength slider, water-cycle animation.
+     ============================================================ */
+  function earthLab(mode, body) {
+    const RANKS = ["Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species"];
+    const RANKS_HI = ["जगत", "संघ", "वर्ग", "गण", "कुल", "वंश", "प्रजाति"];
+    const HUMAN = ["Animalia", "Chordata", "Mammalia", "Primates", "Hominidae", "Homo", "Homo sapiens"];
+    const hint = {
+      taxonomy: BI("Zoom in — each step narrows the group to one species.",
+                   "ज़ूम इन — हर चरण एक प्रजाति तक सँकुचित।"),
+      em: BI("Slide the wavelength — gamma to radio, one family.",
+             "तरंगदैर्ध्य सरकाएँ — गामा से रेडियो, एक ही परिवार।"),
+      water: BI("Turn up the sun — evaporation feeds the clouds and rain.",
+                "सूर्य बढ़ाएँ — वाष्पीकरण बादल और वर्षा भरता है।")
+    }[mode];
+    const ctl = {
+      taxonomy: '<label class="sim-ctl"><span>' + BI("Rank (zoom in)", "स्तर (ज़ूम इन)") + '</span>' +
+        '<input type="range" min="0" max="6" step="1" value="0"><output>Kingdom</output></label>',
+      em: '<label class="sim-ctl"><span>' + BI("Wavelength position", "तरंगदैर्ध्य स्थान") + '</span>' +
+        '<input type="range" min="0" max="100" step="1" value="38"><output>38</output></label>',
+      water: '<label class="sim-ctl"><span>' + BI("Sun heating", "सूर्य ताप") + '</span>' +
+        '<input type="range" min="0" max="100" step="1" value="40"><output>40</output></label>'
+    }[mode];
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Earth science demo · पृथ्वी विज्ञान"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + ctl +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT geography & diversity · भूगोल व विविधता", "भूगोल व विविधता") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+
+    function fmtLen(m2) {
+      if (m2 >= 1000) return (m2 / 1000).toFixed(1) + " km";
+      if (m2 >= 1) return m2.toFixed(1) + " m";
+      if (m2 >= 1e-3) return (m2 * 1e3).toFixed(1) + " mm";
+      if (m2 >= 1e-6) return (m2 * 1e6).toFixed(1) + " µm";
+      if (m2 >= 1e-9) return (m2 * 1e9).toFixed(1) + " nm";
+      if (m2 >= 1e-12) return (m2 * 1e12).toFixed(1) + " pm";
+      return m2.toExponential(1) + " m";
+    }
+    function fmtHz(f2) {
+      if (f2 >= 1e12) return (f2 / 1e12).toFixed(1) + " THz";
+      if (f2 >= 1e9) return (f2 / 1e9).toFixed(1) + " GHz";
+      if (f2 >= 1e6) return (f2 / 1e6).toFixed(1) + " MHz";
+      if (f2 >= 1e3) return (f2 / 1e3).toFixed(1) + " kHz";
+      return f2.toFixed(1) + " Hz";
+    }
+    function bandOf(l2) {
+      if (l2 < 1e-11) return ["Gamma", "गामा"];
+      if (l2 < 1e-8) return ["X-ray", "एक्स-रे"];
+      if (l2 < 4e-7) return ["Ultraviolet", "पराबैंगनी"];
+      if (l2 < 7e-7) return ["Visible", "दृश्य"];
+      if (l2 < 1e-3) return ["Infrared", "अवरक्त"];
+      if (l2 < 1) return ["Microwave", "सूक्ष्मतरंग"];
+      return ["Radio", "रेडियो"];
+    }
+    function update() {
+      if (mode === "taxonomy") {
+        const r2 = +ranges[0].value;
+        outs[0].textContent = BI(RANKS[r2], RANKS_HI[r2]);
+        reads[0].textContent = BI(RANKS[r2], RANKS_HI[r2]);
+        reads[1].textContent = HUMAN[r2];
+        labA.textContent = BI("Rank", "स्तर");
+        labB.textContent = BI("Human example", "मानव उदाहरण");
+        eq.textContent = BI(RANKS.join(" → "), RANKS_HI.join(" → "));
+        chip.textContent = r2 === 6 ? BI("binomial name — one species only", "द्विपद नाम — केवल एक प्रजाति")
+          : BI("each step includes the one below", "हर चरण नीचे वाले को समाहित करता");
+      } else if (mode === "em") {
+        const s = +ranges[0].value;
+        outs[0].textContent = s;
+        const lam = Math.pow(10, -12 + s * 0.15);
+        const f2 = 3e8 / lam;
+        reads[0].textContent = fmtLen(lam);
+        reads[1].textContent = bandOf(lam)[0];
+        labA.textContent = BI("Wavelength λ", "तरंगदैर्ध्य λ");
+        labB.textContent = BI("Band", "पट्टी");
+        eq.textContent = BI("c = λ f → f = " + fmtHz(f2), "c = λ f → f = " + fmtHz(f2));
+        chip.textContent = BI(bandOf(lam)[0] + " waves — " + fmtLen(lam),
+                              bandOf(lam)[1] + " तरंगें — " + fmtLen(lam));
+      } else {
+        const sun = +ranges[0].value;
+        outs[0].textContent = sun;
+        const evap = sun * 0.5, rain = sun * 0.4;
+        reads[0].textContent = evap.toFixed(1) + " mm/day";
+        reads[1].textContent = rain.toFixed(1) + " mm/day";
+        labA.textContent = BI("Evaporation", "वाष्पीकरण");
+        labB.textContent = BI("Rainfall", "वर्षा");
+        eq.textContent = BI("sun → evaporation → clouds → rain → collection",
+                            "सूर्य → वाष्पीकरण → बादल → वर्षा → संचय");
+        chip.textContent = sun === 0 ? BI("no sun — cycle paused", "सूर्य नहीं — चक्र रुका")
+          : sun >= 80 ? BI("strong heating — heavy cycle", "तेज़ ताप — तीव्र चक्र")
+                      : BI("steady flow of water", "जल की स्थिर धारा");
+      }
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "taxonomy") {
+        const r2 = +ranges[0].value;
+        /* nested rectangles: rank0 outermost … rank6 innermost */
+        for (let i = 0; i < 7; i++) {
+          const w2 = 560 - i * 72, h2 = 320 - i * 40;
+          const x2 = 320 - w2 / 2, y2 = 210 - h2 / 2;
+          const active = i === r2;
+          c.strokeStyle = active ? "#ffd166" : "#2c4a63";
+          c.lineWidth = active ? 4 : 2;
+          if (active) { c.fillStyle = "rgba(255,209,102,.12)"; c.fillRect(x2, y2, w2, h2); }
+          c.strokeRect(x2, y2, w2, h2);
+          if (i <= r2 + 1 && i < 7) {
+            c.fillStyle = active ? "#ffd166" : "#5b7893";
+            c.font = active ? "700 13px Arial,sans-serif" : "600 11px Arial,sans-serif";
+            c.textAlign = "left";
+            c.fillText(BI(RANKS[i], RANKS_HI[i]), x2 + 8, y2 + 16);
+          }
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(HUMAN[r2], 320, 216);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("kingdom → species:7 ranks of classification", "जगत → प्रजाति: वर्गीकरण के7 स्तर"), 320, 385);
+      } else if (mode === "em") {
+        const s = +ranges[0].value;
+        const lam = Math.pow(10, -12 + s * 0.15);
+        /* spectrum bar with7 band colours */
+        const bands = [["#6a1b9a", 0, 14], ["#1565c0", 14, 30], ["#7cb342", 30, 40],
+                       ["#ffd166", 40, 52], ["#ef6c00", 52, 66], ["#26a69a", 66, 82], ["#c62828", 82, 100]];
+        bands.forEach(b2 => {
+          c.fillStyle = b2[0];
+          c.fillRect(50 + b2[1] * 5.4, 250, (b2[2] - b2[1]) * 5.4, 44);
+        });
+        c.strokeStyle = "#eaf6ff"; c.lineWidth = 2;
+        c.strokeRect(50, 250, 540, 44);
+        /* marker */
+        const mx2 = 50 + s * 5.4;
+        c.strokeStyle = "#ffffff"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(mx2, 240); c.lineTo(mx2, 304); c.stroke();
+        c.fillStyle = "#ffffff"; c.beginPath(); c.arc(mx2, 232, 7, 0, Math.PI * 2); c.fill();
+        /* live wave above: cycles grow to the right (short λ left) */
+        const cycles = 3 + s * 0.55;
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+        c.beginPath();
+        for (let x2 = 50; x2 <= 590; x2 += 3) {
+          const t2 = (x2 - 50) / 540;
+          const y2 = 150 - Math.sin(t2 * cycles * Math.PI * 2 + pulse * 5) * (50 - t2 * 20);
+          if (x2 === 50) c.moveTo(x2, y2); else c.lineTo(x2, y2);
+        }
+        c.stroke();
+        /* band labels */
+        c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("γ", 75, 320); c.fillText("X", 140, 320); c.fillText("UV", 205, 320);
+        c.fillText("VIS", 268, 320); c.fillText("IR", 345, 320); c.fillText("µW", 430, 320); c.fillText("RADIO", 545, 320);
+        const f2 = 3e8 / lam;
+        c.fillStyle = "#ffd166"; c.font = "700 15px Arial,sans-serif";
+        c.fillText(fmtLen(lam) + " · " + fmtHz(f2), 320, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("same wave, different scales — one spectrum", "वही तरंग, अलग पैमाने — एक वर्णक्रम"), 320, 385);
+      } else {
+        const sun = +ranges[0].value;
+        /* sun */
+        c.fillStyle = "#ffd166"; c.globalAlpha = 0.35 + sun / 200;
+        c.beginPath(); c.arc(90, 80, 44, 0, Math.PI * 2); c.fill();
+        c.globalAlpha = 1;
+        c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+        for (let i = 0; i < 8; i++) {
+          const a2 = (i / 8) * Math.PI * 2 + pulse * 0.2;
+          c.beginPath();
+          c.moveTo(90 + Math.cos(a2) * 52, 80 + Math.sin(a2) * 52);
+          c.lineTo(90 + Math.cos(a2) * 64, 80 + Math.sin(a2) * 64);
+          c.stroke();
+        }
+        /* ocean */
+        c.fillStyle = "rgba(21,101,192,.55)";
+        c.fillRect(40, 300, 560, 80);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
+        c.fillText(BI("ocean / ground water", "महासागर / भूजल"), 56, 360);
+        /* evaporating droplets rising ∝ sun */
+        const evapN = Math.round(sun / 8);
+        c.fillStyle = "rgba(127,208,239,.9)";
+        for (let i = 0; i < evapN; i++) {
+          const t2 = ((pulse * (0.25 + sun / 260) + i * 0.13) % 1);
+          const ex2 = 90 + ((i * 71) % 460);
+          const ey2 = 300 - t2 * 200;
+          c.beginPath(); c.arc(ex2, ey2, 4, 0, Math.PI * 2); c.fill();
+        }
+        /* cloud grows with sun */
+        const cw = 60 + sun * 0.9;
+        c.fillStyle = "rgba(200,214,226," + (0.4 + sun / 160) + ")";
+        c.beginPath();
+        c.arc(330, 130, cw * 0.35, 0, Math.PI * 2);
+        c.arc(330 - cw * 0.3, 142, cw * 0.28, 0, Math.PI * 2);
+        c.arc(330 + cw * 0.3, 142, cw * 0.3, 0, Math.PI * 2);
+        c.fill();
+        /* rain when sun >40 */
+        if (sun > 40) {
+          c.strokeStyle = "rgba(127,208,239,.85)"; c.lineWidth = 2;
+          const drops = Math.round((sun - 40) / 6) + 1;
+          for (let i = 0; i < drops; i++) {
+            const t2 = ((pulse * 1.4 + i * 0.21) % 1);
+            const rx2 = 330 - cw * 0.4 + ((i * 37) % Math.round(cw * 0.8));
+            const ry2 = 175 + t2 * 120;
+            c.beginPath(); c.moveTo(rx2, ry2); c.lineTo(rx2 - 3, ry2 + 12); c.stroke();
+          }
+        }
+        /* cycle arrows */
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(560, 280); c.quadraticCurveTo(600, 180, 540, 120); c.stroke();
+        c.beginPath(); c.moveTo(160, 120); c.quadraticCurveTo(120, 200, 150, 290); c.stroke();
+        c.fillStyle = "#4fd1a5"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("evaporation", "वाष्पीकरण"), 575, 210);
+        c.fillText(BI("precipitation", "वर्षा"), 130, 210);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("collection → heating → clouds → rain", "संचय → ताप → बादल → वर्षा"), 330, 385);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 
