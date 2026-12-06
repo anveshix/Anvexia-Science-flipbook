@@ -173,4 +173,51 @@ assert.strictEqual(ov.querySelectorAll(".sim-card").length, 3, "three state card
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "matter labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 labs — registry, math, drawing, close paths PASS");
+/* ------------------- cell labs (batch 2: c9_cell) ----------------------- */
+const CELLS = [
+  "cell_the_cell_is_the_basic_unit",
+  "osmosis_osmosis_across_the_membran",
+  "photosynthesis_chloroplasts_capture_light"
+];
+CELLS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "cell lab missing: " + id));
+/* osmosis: default flows in; hypertonic flips the flow; cell-type toggle */
+EVSIMS.open("osmosis_osmosis_across_the_membran");
+ov = document.querySelector(".simmodal");
+let fRead = ov.querySelectorAll(".sim-read b");
+assert(fRead[0].textContent.includes("into cell"), "default hypotonic flow in: " + fRead[0].textContent);
+assert(fRead[1].textContent.endsWith("%"), "volume readout: " + fRead[1].textContent);
+let oT = ov.querySelector('input[type="range"]');
+oT.value = "20"; oT.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(fRead[0].textContent.includes("out of cell"), "hypertonic flow out: " + fRead[0].textContent);
+let plantBtn = ov.querySelector('[data-cell="p"]');
+plantBtn.click();
+assert.strictEqual(plantBtn.getAttribute("aria-pressed"), "true", "plant toggle pressed");
+ov.querySelector(".simmodal-close").click();
+/* photosynthesis: light drives rate to zero / max */
+EVSIMS.open("photosynthesis_chloroplasts_capture_light");
+ov = document.querySelector(".simmodal");
+let pReads = ov.querySelectorAll(".sim-read b");
+assert(pReads[0].textContent.endsWith("%"), "rate readout: " + pReads[0].textContent);
+let pRanges = ov.querySelectorAll('input[type="range"]');
+pRanges[0].value = "0"; pRanges[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(pReads[0].textContent, "0%", "no light → 0%");
+pRanges[0].value = "100"; pRanges[1].value = "100"; pRanges[2].value = "100";
+pRanges.forEach(r => r.dispatchEvent(new window.Event("input", { bubbles: true })));
+assert.strictEqual(pReads[0].textContent, "100%", "all inputs max → 100%");
+assert(pReads[1].textContent.includes("mg"), "glucose readout");
+ov.querySelector(".simmodal-close").click();
+/* cell explorer: default nucleus, plant adds wall + chloroplast */
+EVSIMS.open("cell_the_cell_is_the_basic_unit");
+ov = document.querySelector(".simmodal");
+let cReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(cReads[0].textContent, "Nucleus", "default organelle: " + cReads[0].textContent);
+assert(!ov.querySelector('[data-org="wall"]'), "animal cell has no wall button");
+ov.querySelector('[data-cell="p"]').click();
+assert(ov.querySelector('[data-org="wall"]'), "plant cell has wall button");
+assert(ov.querySelector('[data-org="chloroplast"]'), "plant cell has chloroplast button");
+ov.querySelector('[data-org="mitochondria"]').click();
+assert.strictEqual(cReads[0].textContent, "Mitochondria", "selection updates: " + cReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "cell labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 labs — registry, math, drawing, close paths PASS");

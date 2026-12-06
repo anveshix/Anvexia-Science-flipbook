@@ -16,7 +16,10 @@ const EVSIMS = (() => {
     particles_matter_is_made_of_particle: { label: () => BI("Particle Model", "कण मॉडल"), mount: b => matterLab("states", b) },
     diffusion_diffusion_and_interminglin: { label: () => BI("Diffusion Lab", "प्रसार प्रयोग"), mount: b => matterLab("diffusion", b) },
     plot_evaporation_and_cooling: { label: () => BI("Evaporation & Cooling", "वाष्पोत्सर्जन व शीतलन"), mount: b => matterLab("evaporation", b) },
-    race_states_of_matter_compared: { label: () => BI("States Compared", "अवस्थाएँ तुलना"), mount: b => matterLab("compare", b) }
+    race_states_of_matter_compared: { label: () => BI("States Compared", "अवस्थाएँ तुलना"), mount: b => matterLab("compare", b) },
+    cell_the_cell_is_the_basic_unit: { label: () => BI("Cell Explorer", "कोशिका अन्वेषक"), mount: b => cellLab("cell", b) },
+    osmosis_osmosis_across_the_membran: { label: () => BI("Osmosis Lab", "परासरण प्रयोग"), mount: b => cellLab("osmosis", b) },
+    photosynthesis_chloroplasts_capture_light: { label: () => BI("Photosynthesis Lab", "प्रकाश संश्लेषण प्रयोग"), mount: b => cellLab("photosynthesis", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -748,6 +751,339 @@ const EVSIMS = (() => {
     if (act) act.addEventListener("click", () => { seed(); update(); });
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     seed(); fit(); update();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Cell labs — batch 2 (c9_cell): osmosis · photosynthesis ·
+     organelle explorer. One shared cellLab(mode, body).
+     ============================================================ */
+  function cellLab(mode, body) {
+    const hint = {
+      osmosis: BI("Solute outside decides which way water crosses the membrane.",
+                  "बाहरी घनत्व तय करता है कि पानी झिल्ली से किस ओर जाएगा।"),
+      photosynthesis: BI("Light, carbon dioxide and water — turn them up and watch the rate.",
+                         "प्रकाश, कार्बन डाइऑक्साइड और जल — बढ़ाएँ और दर देखें।"),
+      cell: BI("Pick an organelle — see where it lives and what it does.",
+               "अंगक चुनें — कहाँ है और क्या करता है, देखें।")
+    }[mode];
+    let controls = "";
+    if (mode === "osmosis") controls =
+      '<label class="sim-ctl"><span>' + BI("Solute outside", "बाहरी द्रव्य") + '</span>' +
+      '<input type="range" min="0" max="20" step="1" value="10"><output>10 %</output></label>' +
+      '<div class="sim-seg" role="group" aria-label="Cell type · कोशिका प्रकार">' +
+      '<button type="button" data-cell="a" aria-pressed="true">' + BI("Animal cell", "जीव कोशिका") + '</button>' +
+      '<button type="button" data-cell="p" aria-pressed="false">' + BI("Plant cell", "पादप कोशिका") + '</button></div>';
+    if (mode === "photosynthesis") controls =
+      '<label class="sim-ctl"><span>' + BI("Light intensity", "प्रकाती") + '</span>' +
+      '<input type="range" min="0" max="100" step="1" value="50"><output>50</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Carbon dioxide", "कार्बन डाइऑक्साइड") + '</span>' +
+      '<input type="range" min="0" max="100" step="1" value="50"><output>50</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Water", "जल") + '</span>' +
+      '<input type="range" min="0" max="100" step="1" value="50"><output>50</output></label>';
+    /* organelle buttons for the explorer */
+    const ORG = [
+      { id: "nucleus", en: "Nucleus", hi: "केंद्रक", a: 1, p: 1, x: 300, y: 150,
+        fEn: "Control centre — holds the DNA", fHi: "नियंत्रण केंद्र — DNA यहीं रहता है" },
+      { id: "membrane", en: "Cell membrane", hi: "कोशिका झिल्ली", a: 1, p: 1, x: 150, y: 250,
+        fEn: "Gatekeeper — controls what enters and leaves", fHi: "द्वारपाल — आने-जाने पर नियंत्रण" },
+      { id: "cytoplasm", en: "Cytoplasm", hi: "कोशिकाद्रव्य", a: 1, p: 1, x: 430, y: 300,
+        fEn: "Jelly where most reactions happen", fHi: "जेली जहाँ अधिकांश अभिक्रियाएँ होती हैं" },
+      { id: "mitochondria", en: "Mitochondria", hi: "सूत्रक", a: 1, p: 1, x: 200, y: 330,
+        fEn: "Powerhouse — releases energy from food", fHi: "ऊर्जा गृह — भोजन से ऊर्जा मुक्त करता है" },
+      { id: "ribosome", en: "Ribosomes", hi: "राइबोसोम", a: 1, p: 1, x: 390, y: 200,
+        fEn: "Protein factories", fHi: "प्रोटीन कारखाने" },
+      { id: "vacuole", en: "Vacuole", hi: "रिक्तिका", a: 1, p: 1, x: 350, y: 260,
+        fEn: "Storage sac for water and food", fHi: "जल-भोजन की भंडार थैली" },
+      { id: "golgi", en: "Golgi body", hi: "गॉल्जीकाय", a: 1, p: 1, x: 250, y: 220,
+        fEn: "Packs and ships proteins", fHi: "प्रोटीन पैक कर भेजता है" },
+      { id: "wall", en: "Cell wall", hi: "कोशिका भित्ति", a: 0, p: 1, x: 480, y: 130,
+        fEn: "Rigid outer support — plants only", fHi: "कठोर बाहरी सहारा — केवल पादप" },
+      { id: "chloroplast", en: "Chloroplast", hi: "हरितलवक", a: 0, p: 1, x: 170, y: 160,
+        fEn: "Traps light energy for photosynthesis", fHi: "प्रकाश ऊर्जा पकड़कर प्रकाश संश्लेषण करता है" }
+    ];
+    if (mode === "cell") controls =
+      '<div class="sim-seg" role="group" aria-label="Cell type · कोशिका प्रकार">' +
+      '<button type="button" data-cell="a" aria-pressed="true">' + BI("Animal", "जीव") + '</button>' +
+      '<button type="button" data-cell="p" aria-pressed="false">' + BI("Plant", "पादप") + '</button></div>' +
+      '<div class="sim-seg sim-orgs" role="group" aria-label="Organelles · अंगक"></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Cell simulation · कोशिका अनुकरण"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("Semi-permeable membrane · अर्ध-पारगम्य झिल्ली", "अर्ध-पारगम्य झिल्ली") + '</p>' +
+      '</div>';
+
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const orgBox = body.querySelector(".sim-orgs");
+    const segs = [...body.querySelectorAll("[data-cell]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now();
+    let ext = 10, cellType = "a", sel = ORG[0];
+    let vol = 1, L = 50, C = 50, W = 50, glucose = 0, bubbles = 0, bT = 0, pulse = 0;
+    let flowDir = 0; /* -1 out, 0 balanced, +1 in */
+
+    function stateOf(v, type) {
+      if (type === "p") return v > 1.02 ? "Turgid" : v < 0.9 ? "Plasmolysed" : "Flaccid";
+      return v > 1.3 ? "Swollen" : v < 0.85 ? "Shrivelled" : "Normal";
+    }
+    function rate() {
+      if (L <= 0 || C <= 0 || W <= 0) return 0;
+      return Math.round(100 * Math.pow(L / 100, 0.6) * Math.pow(C / 100, 0.5) * Math.pow(W / 100, 0.5));
+    }
+    function buildOrgs() {
+      if (!orgBox) return;
+      orgBox.innerHTML = "";
+      ORG.filter(o => (cellType === "a" ? o.a : o.p)).forEach(o => {
+        const b = document.createElement("button");
+        b.type = "button"; b.dataset.org = o.id;
+        b.setAttribute("aria-pressed", String(o === sel));
+        b.textContent = BI(o.en, o.hi);
+        b.addEventListener("click", () => {
+          sel = o;
+          [...orgBox.children].forEach(c2 => c2.setAttribute("aria-pressed", String(c2 === b)));
+          update();
+        });
+        orgBox.appendChild(b);
+      });
+      if (!ORG.some(o => o === sel && (cellType === "a" ? o.a : o.p))) {
+        sel = ORG.find(o => (cellType === "a" ? o.a : o.p));
+        if (orgBox.firstElementChild) orgBox.firstElementChild.setAttribute("aria-pressed", "true");
+      }
+    }
+    function update() {
+      if (mode === "osmosis") {
+        ext = +ranges[0].value;
+        outs[0].textContent = ext + " %";
+        const target = Math.max(0.55, Math.min(1.6, 1 + (12 - ext) * 0.05));
+        vol += (target - vol) * 0.12;
+        flowDir = ext < 12 ? 1 : ext > 12 ? -1 : 0;
+        reads[0].textContent = flowDir > 0 ? BI("→ into cell", "→ कोशिका में")
+          : flowDir < 0 ? BI("← out of cell", "← बाहर") : BI("balanced", "संतुलित");
+        reads[1].textContent = Math.round(vol * 100) + "%";
+        labA.textContent = BI("Water flow", "जल प्रवाह");
+        labB.textContent = BI("Cell volume", "कोशिका आयतन");
+        eq.textContent = BI("water → higher solute side", "जल → अधिक द्रव्य वाली ओर");
+        const st = stateOf(vol, cellType);
+        chip.textContent = BI(st, { Turgid: "तन्वित", Plasmolysed: "अपक्षयित", Flaccid: "शिथिल",
+          Swollen: "सूजी", Shrivelled: "सिकुड़ी", Normal: "सामान्य" }[st] || st);
+      } else if (mode === "photosynthesis") {
+        L = +ranges[0].value; C = +ranges[1].value; W = +ranges[2].value;
+        outs[0].textContent = L; outs[1].textContent = C; outs[2].textContent = W;
+        const r = rate();
+        glucose += r * 0.004;
+        reads[0].textContent = r + "%";
+        reads[1].textContent = glucose.toFixed(1) + " mg";
+        labA.textContent = BI("Rate", "दर");
+        labB.textContent = BI("Glucose", "ग्लूकोज़");
+        eq.textContent = BI("CO₂ + H₂O →(light) glucose + O₂", "CO₂ + H₂O →(प्रकाश) ग्लूकोज़ + O₂");
+        chip.textContent = r === 0 ? BI("no light, CO₂ or water — no photosynthesis",
+                                       "प्रकाश/CO₂/जल नहीं — प्रकाश संश्लेषण नहीं")
+                                   : BI("chloroplast traps light → energy stored",
+                                       "हरितलवक प्रकाश पकड़ता है → ऊर्जा संचित");
+      } else {
+        reads[0].textContent = BI(sel.en, sel.hi);
+        reads[1].textContent = cellType === "p" ? BI("Plant cell", "पादप कोशिका") : BI("Animal cell", "जीव कोशिका");
+        labA.textContent = BI("Organelle", "अंगक");
+        labB.textContent = BI("Cell type", "कोशिका प्रकार");
+        eq.textContent = BI(sel.fEn, sel.fHi);
+        chip.textContent = (cellType === "p" ? (sel.p ? BI("present in plant cell", "पादप कोशिका में")
+                                                       : BI("absent", "अनुपस्थित"))
+                                             : (sel.a ? BI("present in animal cell", "जीव कोशिका में")
+                                                      : BI("absent", "अनुपस्थित")));
+      }
+    }
+    function drawCell(cx2, cy2, w, h, plant, v) {
+      const c = ctx;
+      if (plant) {
+        c.strokeStyle = "#8fb7a0"; c.lineWidth = 6;
+        c.strokeRect(cx2 - w / 2, cy2 - h / 2, w, h);
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 2.5;
+        c.strokeRect(cx2 - w / 2 + 5, cy2 - h / 2 + 5, w - 10, h - 10);
+      } else {
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+        c.beginPath(); c.ellipse(cx2, cy2, (w / 2) * Math.min(1.15, v), (h / 2) * Math.min(1.15, v), 0, 0, Math.PI * 2); c.stroke();
+      }
+      /* vacuole grows with volume */
+      c.fillStyle = "rgba(120,190,255,.18)";
+      c.beginPath();
+      if (plant) c.ellipse(cx2, cy2, w * 0.3 * v, h * 0.32 * v, 0, 0, Math.PI * 2);
+      else c.ellipse(cx2 + 20, cy2 + 15, w * 0.16 * v, h * 0.14 * v, 0, 0, Math.PI * 2);
+      c.fill();
+      /* nucleus */
+      c.fillStyle = "#1c3f5e"; c.strokeStyle = "#ffd166"; c.lineWidth = 2;
+      c.beginPath(); c.arc(cx2 - 30, cy2 - 40, 26, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#ffd166"; c.beginPath(); c.arc(cx2 - 30, cy2 - 40, 9, 0, Math.PI * 2); c.fill();
+      /* mitochondria */
+      c.strokeStyle = "#ff8a5c"; c.lineWidth = 3;
+      [[-60, 55], [55, -60]].forEach(m2 => {
+        c.beginPath(); c.ellipse(cx2 + m2[0], cy2 + m2[1], 22, 10, 0.5, 0, Math.PI * 2); c.stroke();
+      });
+      if (plant) {
+        c.fillStyle = "#4fd1a5";
+        [[-70, -55], [70, 45], [60, -50], [-75, 40]].forEach(ch2 => {
+          c.beginPath(); c.ellipse(cx2 + ch2[0], cy2 + ch2[1], 13, 7, 0.6, 0, Math.PI * 2); c.fill();
+        });
+      }
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "osmosis") {
+        /* beaker */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(90, 60); c.lineTo(90, 350); c.lineTo(400, 350); c.lineTo(400, 60); c.stroke();
+        /* solution tint by concentration */
+        c.fillStyle = "rgba(255,209,102," + (0.05 + ext * 0.02) + ")";
+        c.fillRect(91, 120, 308, 229);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
+        c.fillText(ext + "% " + BI("solute outside", "द्रव्य बाहर"), 96, 108);
+        /* the cell, scaled by volume */
+        const plant = cellType === "p";
+        drawCell(245, 235, plant ? 200 : 175, plant ? 170 : 150, plant, vol);
+        /* water arrows */
+        c.strokeStyle = "#7fd0ef"; c.fillStyle = "#7fd0ef"; c.lineWidth = 2.5;
+        const dir = ext < 12 ? 1 : ext > 12 ? -1 : 0;
+        for (let i = -1; i <= 1; i++) {
+          const y2 = 200 + i * 55, x2 = dir >= 0 ? 120 : 430;
+          const dx = dir >= 0 ? 26 : -26;
+          c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 + dx, y2); c.stroke();
+          c.beginPath(); c.moveTo(x2 + dx, y2); c.lineTo(x2 + dx - (dir >= 0 ? 7 : -7), y2 - 5);
+          c.lineTo(x2 + dx - (dir >= 0 ? 7 : -7), y2 + 5); c.closePath(); c.fill();
+        }
+        if (dir === 0) { c.textAlign = "center"; c.fillText(BI("equilibrium", "संतुलन"), 245, 375); }
+        c.textAlign = "left"; c.fillStyle = "#9fc3dd";
+        c.fillText(BI("internal ≈12% solute", "आंतरिक ≈12% द्रव्य"), 420, 90);
+      } else if (mode === "photosynthesis") {
+        /* sun with rays ∝ L */
+        c.fillStyle = "#ffd166";
+        c.globalAlpha = 0.25 + (L / 100) * 0.75;
+        c.beginPath(); c.arc(80, 70, 34, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+        for (let i = 0; i < 8; i++) {
+          const a2 = (i / 8) * Math.PI * 2;
+          c.beginPath(); c.moveTo(80 + Math.cos(a2) * 42, 70 + Math.sin(a2) * 42);
+          c.lineTo(80 + Math.cos(a2) * (48 + 14 * L / 100), 70 + Math.sin(a2) * (48 + 14 * L / 100)); c.stroke();
+        }
+        c.globalAlpha = 1;
+        /* leaf + chloroplast */
+        c.fillStyle = "#1f5138"; c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+        c.beginPath(); c.ellipse(330, 230, 150, 95, -0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = "#4fd1a5";
+        [[-60, -20], [10, 25], [70, -35], [-20, -55]].forEach(g2 => {
+          c.beginPath(); c.ellipse(330 + g2[0], 230 + g2[1], 17, 9, 0.5, 0, Math.PI * 2); c.fill();
+        });
+        /* CO2 in from left ∝ C */
+        c.fillStyle = "rgba(159,195,221,.9)"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
+        for (let i = 0; i < Math.round(C / 12); i++) {
+          const t2 = ((pulse * 0.4 + i * 0.37) % 1);
+          c.fillText("CO₂", 60 + t2 * 180, 330 - ((i * 47) % 90));
+        }
+        /* O2 bubbles out ∝ rate */
+        const r = rate();
+        c.fillStyle = "rgba(127,208,239,.9)";
+        for (let i = 0; i < Math.round(r / 10); i++) {
+          const t2 = ((pulse * 0.5 + i * 0.29) % 1);
+          c.beginPath(); c.arc(470 + ((i * 31) % 70), 340 - t2 * 240, 5, 0, Math.PI * 2); c.fill();
+        }
+        c.textAlign = "left"; c.fillStyle = "#9fc3dd";
+        c.fillText("O₂ " + BI("out", "बाहर"), 470, 372);
+        c.fillText("H₂O ↑", 40, 372);
+        c.fillStyle = "#ffd166";
+        c.fillText(glucose.toFixed(1) + " mg " + BI("glucose", "ग्लूकोज़"), 250, 372);
+      } else {
+        /* organelle explorer: draw selected cell, highlight selection */
+        const plant = cellType === "p";
+        if (plant) {
+          c.strokeStyle = "#8fb7a0"; c.lineWidth = 8; c.strokeRect(60, 50, 520, 300);
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 3; c.strokeRect(70, 60, 500, 280);
+          c.fillStyle = "rgba(120,190,255,.14)";
+          c.fillRect(200, 120, 260, 170);
+        } else {
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3.5;
+          c.beginPath(); c.ellipse(320, 200, 250, 155, 0, 0, Math.PI * 2); c.stroke();
+          c.fillStyle = "rgba(120,190,255,.10)";
+          c.beginPath(); c.ellipse(360, 250, 90, 60, 0, 0, Math.PI * 2); c.fill();
+        }
+        /* nucleus */
+        c.fillStyle = "#1c3f5e"; c.strokeStyle = "#ffd166"; c.lineWidth = 2.5;
+        c.beginPath(); c.arc(300, 150, 46, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = "#ffd166"; c.beginPath(); c.arc(300, 150, 15, 0, Math.PI * 2); c.fill();
+        /* mitochondria */
+        c.strokeStyle = "#ff8a5c"; c.lineWidth = 3.5;
+        [[200, 330], [390, 200]].forEach(m2 => {
+          c.beginPath(); c.ellipse(m2[0], m2[1], 34, 15, 0.5, 0, Math.PI * 2); c.stroke();
+        });
+        /* golgi stacks */
+        c.strokeStyle = "#c792ea"; c.lineWidth = 3;
+        for (let i = 0; i < 4; i++) {
+          c.beginPath(); c.arc(250, 220, 26 + i * 7, 0.4, 2.2); c.stroke();
+        }
+        /* ribosome dots */
+        c.fillStyle = "#ffd166";
+        [[390, 200], [410, 225], [370, 235], [430, 190], [220, 260], [450, 300], [160, 220]].forEach(r2 => {
+          c.beginPath(); c.arc(r2[0], r2[1], 5, 0, Math.PI * 2); c.fill();
+        });
+        if (plant) {
+          c.fillStyle = "#4fd1a5";
+          [[170, 160], [470, 300], [450, 130], [150, 300]].forEach(ch2 => {
+            c.beginPath(); c.ellipse(ch2[0], ch2[1], 20, 11, 0.6, 0, Math.PI * 2); c.fill();
+          });
+        }
+        /* selection ring on the chosen organelle */
+        const ox = sel.x, oy = sel.y;
+        c.strokeStyle = "#ffffff"; c.lineWidth = 2.5;
+        c.setLineDash([6, 5]);
+        c.beginPath(); c.arc(ox, oy, 40 + Math.sin(pulse * 4) * 4, 0, Math.PI * 2); c.stroke();
+        c.setLineDash([]);
+        c.fillStyle = "#ffffff"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI(sel.en, sel.hi), ox, oy - 52);
+        c.textAlign = "left"; c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("click a name in the panel", "पैनल में नाम पर क्लिक करें"), 16, 385);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      if (mode === "osmosis") update();
+      if (mode === "photosynthesis") update();
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r => r.addEventListener("input", update));
+    segs.forEach(s2 => s2.addEventListener("click", () => {
+      cellType = s2.dataset.cell;
+      segs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      buildOrgs(); update();
+    }));
+    buildOrgs();
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
