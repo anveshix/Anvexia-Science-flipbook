@@ -620,4 +620,40 @@ assert.strictEqual(wtReads[1].textContent, "40.0 mm/day", "full sun →40 rain")
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "earth labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- showcase labs (batch 12: c9_pure, c9_atoms) ------------ */
+const SHOWS = ["showcase_separating_the_components_", "showcase_the_law_of_conservation_of"];
+SHOWS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "showcase lab missing: " + id));
+/* separation steps */
+EVSIMS.open("showcase_separating_the_components_");
+ov = document.querySelector(".simmodal");
+let sepReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(sepReads[0].textContent, "Mixture", "step0 Mixture");
+assert.strictEqual(sepReads[1].textContent, "—", "nothing removed yet");
+let sepR = ov.querySelector('input[type="range"]');
+sepR.value = "1"; sepR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(sepReads[0].textContent, "Filtration", "step1");
+assert.strictEqual(sepReads[1].textContent, "Sand", "filtration removes sand");
+sepR.value = "2"; sepR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(sepReads[1].textContent, "Salt", "evaporation removes salt");
+sepR.value = "3"; sepR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(sepReads[0].textContent, "Condensation", "step3");
+assert.strictEqual(sepReads[1].textContent, "Water", "condensation recovers water");
+ov.querySelector(".simmodal-close").click();
+/* conservation of mass: balance stays level, totals match */
+EVSIMS.open("showcase_the_law_of_conservation_of");
+ov = document.querySelector(".simmodal");
+let cmReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(cmReads[0].textContent, "8.0 g", "start: all reactants");
+assert.strictEqual(cmReads[1].textContent, "0.0 g", "start: no product");
+let cmR = ov.querySelector('input[type="range"]');
+cmR.value = "50"; cmR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(cmReads[0].textContent, "4.0 g", "half:4 g left");
+assert.strictEqual(cmReads[1].textContent, "4.0 g", "half:4 g made");
+cmR.value = "100"; cmR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(cmReads[0].textContent, "0.0 g", "end: reactants gone");
+assert.strictEqual(cmReads[1].textContent, "8.0 g", "end:8 g product (total conserved)");
+assert(ov.querySelector(".sim-nature").textContent.includes("conserved"), "conservation chip");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "showcase labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 + showcase×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

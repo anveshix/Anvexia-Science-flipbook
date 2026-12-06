@@ -54,7 +54,11 @@ const EVSIMS = (() => {
     c9_reproduction9_11_2_3: { label: () => BI("Self vs Cross Pollination", "स्व-बनाम आलोक परागण"), mount: b => bioLab("pollination", b) },
     c9_diversity_12_7: { label: () => BI("Taxonomic Hierarchy", "वर्गीकरण पदानुक्रम"), mount: b => earthLab("taxonomy", b) },
     c9_earth_13_2: { label: () => BI("EM Spectrum", "विद्युत-चुम्बकीय वर्णक्रम"), mount: b => earthLab("em", b) },
-    c9_earth_13_5: { label: () => BI("Water Cycle", "जल चक्र"), mount: b => earthLab("water", b) }
+    c9_earth_13_5: { label: () => BI("Water Cycle", "जल चक्र"), mount: b => earthLab("water", b) },
+    /* compileChapter worlds (c9_pure / c9_atoms) — ids derive from the
+       catalogue title via S(type, title…), stable while titles are fixed */
+    showcase_separating_the_components_: { label: () => BI("Separating Mixtures", "मिश्रण पृथक्करण"), mount: b => pureLab("separating", b) },
+    showcase_the_law_of_conservation_of: { label: () => BI("Conservation of Mass", "द्रव्यमान संरक्षण"), mount: b => pureLab("balance", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -790,6 +794,221 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Pure/atoms showcase labs — batch 12: separation steps +
+     conservation-of-mass balance (compileChapter worlds).
+     ============================================================ */
+  function pureLab(mode, body) {
+    const hint = {
+      separating: BI("Step by step — each method lifts one component out.",
+                     "चरण-दर-चरण — हर विधि एक घटक अलग करती है।"),
+      balance: BI("Pour the reaction — the scale never tips.",
+                  "अभिक्रिया डालें — तराजू कभी झुकता नहीं।")
+    }[mode];
+    const ctl = {
+      separating: '<label class="sim-ctl"><span>' + BI("Step", "चरण") + '</span>' +
+        '<input type="range" min="0" max="3" step="1" value="0"><output>Mixture</output></label>',
+      balance: '<label class="sim-ctl"><span>' + BI("Reaction progress", "अभिक्रिया प्रगति") + '</span>' +
+        '<input type="range" min="0" max="100" step="1" value="0"><output>0%</output></label>'
+    }[mode];
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Separation & mass · पृथक्करण व द्रव्यमान"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + ctl +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT separation & mass law · पृथक्करण व द्रव्यमान", "पृथक्करण व द्रव्यमान") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    const STEP_NAMES = ["Mixture", "Filtration", "Evaporation", "Condensation"];
+    const STEP_NAMES_HI = ["मिश्रण", "निस्यंदन", "वाष्पीकरण", "संघनन"];
+    const REMOVED = ["—", "Sand", "Salt", "Water"];
+    const REMOVED_HI = ["—", "रेत", "नमक", "जल"];
+
+    function update() {
+      if (mode === "separating") {
+        const s = +ranges[0].value;
+        outs[0].textContent = BI(STEP_NAMES[s], STEP_NAMES_HI[s]);
+        reads[0].textContent = BI(STEP_NAMES[s], STEP_NAMES_HI[s]);
+        reads[1].textContent = BI(REMOVED[s], REMOVED_HI[s]);
+        labA.textContent = BI("Method", "विधि");
+        labB.textContent = BI("Component out", "निकला घटक");
+        eq.textContent = BI("sand+salt+water → filter → evaporate → condense",
+                            "रेत+नमक+जल → निस्यंद → वाष्प → संघनन");
+        chip.textContent = s === 0 ? BI("one mixture, three components", "एक मिश्रण, तीन घटक")
+          : s === 3 ? BI("water recovered — all three separated", "जल वापस — तीनों अलग")
+                    : BI(STEP_NAMES[s] + " removes " + REMOVED[s], STEP_NAMES_HI[s] + " " + REMOVED_HI[s] + " अलग करती");
+      } else {
+        const p = +ranges[0].value;
+        outs[0].textContent = p + "%";
+        const left = 8 * (1 - p / 100), right = 8 * (p / 100);
+        reads[0].textContent = left.toFixed(1) + " g";
+        reads[1].textContent = right.toFixed(1) + " g";
+        labA.textContent = BI("Reactants left", "शेष अभिकारक");
+        labB.textContent = BI("Product formed", "बना उत्पाद");
+        eq.textContent = BI("4 g Fe +4 g S →8 g FeS (total8.0 g)",
+                            "4 g Fe +4 g S →8 g FeS (कुल8.0 g)");
+        chip.textContent = BI("before total = after total — mass conserved",
+                              "पहले कुल = बाद में कुल — द्रव्यमान संरक्षित");
+      }
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "separating") {
+        const s = +ranges[0].value;
+        /* source beaker with mixture */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(70, 130); c.lineTo(70, 320); c.lineTo(170, 320); c.lineTo(170, 130); c.stroke();
+        c.fillStyle = "rgba(159,195,221,.35)";
+        c.fillRect(71, 180, 98, 139);
+        /* undissolved sand dots */
+        c.fillStyle = "#c8a35a";
+        for (let i = 0; i < 8; i++) c.fillRect(80 + ((i * 37) % 80), 290 - ((i * 13) % 24), 5, 5);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("mixture", "मिश्रण"), 120, 118);
+        /* apparatus per step */
+        if (s === 1) {
+          /* funnel + filter paper */
+          c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(300, 120); c.lineTo(430, 120); c.lineTo(372, 220);
+          c.lineTo(372, 260); c.lineTo(358, 260); c.lineTo(358, 220); c.closePath(); c.stroke();
+          c.fillStyle = "#f2ead6";
+          c.beginPath(); c.moveTo(306, 126); c.lineTo(424, 126); c.lineTo(370, 214);
+          c.lineTo(360, 214); c.closePath(); c.fill();
+          c.fillStyle = "#c8a35a"; /* trapped sand */
+          c.beginPath(); c.moveTo(340, 180); c.lineTo(390, 180); c.lineTo(370, 210); c.closePath(); c.fill();
+          /* clear filtrate beaker */
+          c.strokeStyle = "#41607c";
+          c.beginPath(); c.moveTo(330, 280); c.lineTo(330, 350); c.lineTo(410, 350); c.lineTo(410, 280); c.stroke();
+          c.fillStyle = "rgba(127,208,239,.4)";
+          c.fillRect(331, 300, 78, 49);
+          c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("sand stays on paper", "रेत कागज़ पर"), 365, 100);
+        } else if (s === 2) {
+          /* burner + flask evaporating */
+          c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+          c.beginPath(); c.arc(365, 230, 60, 0.6, Math.PI - 0.6, true); c.stroke();
+          c.beginPath(); c.moveTo(305, 230); c.lineTo(305, 160); c.stroke();
+          c.beginPath(); c.moveTo(425, 230); c.lineTo(425, 160); c.stroke();
+          c.fillStyle = "rgba(255,138,90,.4)";
+          c.beginPath(); c.arc(365, 245, 52, 0, Math.PI); c.fill();
+          /* flame */
+          c.fillStyle = "#ff8a5c";
+          const fl = 18 + Math.sin(pulse * 8) * 5;
+          c.beginPath();
+          c.moveTo(365, 350); c.quadraticCurveTo(345, 320, 365, 350 - fl);
+          c.quadraticCurveTo(385, 320, 365, 350); c.fill();
+          /* steam */
+          c.fillStyle = "rgba(200,214,226,.7)";
+          for (let i = 0; i < 5; i++) {
+            const t2 = ((pulse * 0.6 + i * 0.2) % 1);
+            c.beginPath(); c.arc(365 + Math.sin(t2 * 6 + i) * 14, 150 - t2 * 70, 6, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("salt stays behind", "नमक पीछे रहता"), 365, 100);
+        } else if (s === 3) {
+          /* condensation collector */
+          c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(280, 140); c.lineTo(380, 140); c.lineTo(470, 240); c.stroke();
+          c.beginPath(); c.moveTo(300, 160); c.lineTo(380, 160); c.lineTo(455, 240); c.stroke();
+          /* cooling droplets */
+          c.fillStyle = "rgba(127,208,239,.9)";
+          for (let i = 0; i < 7; i++) {
+            const t2 = ((pulse * 0.5 + i * 0.14) % 1);
+            c.beginPath(); c.arc(310 + i * 20, 165 + t2 * 10, 4, 0, Math.PI * 2); c.fill();
+          }
+          /* collected water */
+          c.strokeStyle = "#41607c";
+          c.beginPath(); c.moveTo(430, 260); c.lineTo(430, 350); c.lineTo(520, 350); c.lineTo(520, 260); c.stroke();
+          c.fillStyle = "rgba(127,208,239,.45)";
+          c.fillRect(431, 290, 88, 59);
+          c.fillStyle = "#7fd0ef"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("pure water", "शुद्ध जल"), 475, 246);
+        } else {
+          c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+          c.fillText(BI("sand + salt + water in one beaker", "एक बेकर में रेत + नमक + जल"), 360, 220);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("each step removes one component", "हर चरण एक घटक हटाता"), 330, 385);
+      } else {
+        const p = +ranges[0].value;
+        const left = 8 * (1 - p / 100), right = 8 * (p / 100);
+        /* beam stays level — mass conserved */
+        const cx2 = 320, pivotY = 210;
+        c.fillStyle = "#8fb7a0";
+        c.beginPath(); c.moveTo(cx2, pivotY); c.lineTo(cx2 - 30, pivotY + 70); c.lineTo(cx2 + 30, pivotY + 70);
+        c.closePath(); c.fill();
+        c.strokeStyle = "#eaf6ff"; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(140, pivotY); c.lineTo(500, pivotY); c.stroke();
+        /* pans */
+        function pan(px2, grams, col) {
+          c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(px2, pivotY); c.lineTo(px2, pivotY + 60); c.stroke();
+          c.beginPath(); c.moveTo(px2 - 70, pivotY + 60); c.lineTo(px2 + 70, pivotY + 60); c.stroke();
+          const h2 = Math.max(2, (grams / 8) * 54);
+          c.fillStyle = col;
+          c.beginPath();
+          c.moveTo(px2 - 58, pivotY + 60);
+          c.lineTo(px2 + 58, pivotY + 60);
+          c.lineTo(px2 + 40, pivotY + 60 - h2);
+          c.lineTo(px2 - 40, pivotY + 60 - h2);
+          c.closePath(); c.fill();
+          c.fillStyle = "#eaf6ff"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(grams.toFixed(1) + " g", px2, pivotY + 100);
+        }
+        pan(140, left, "#90a4ae"); /* reactants grey-ish */
+        pan(500, right, "#ffd166"); /* FeS gold */
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("reactants", "अभिकारक"), 140, 140);
+        c.fillText(BI("FeS product", "FeS उत्पाद"), 500, 140);
+        /* reaction arrow */
+        c.strokeStyle = "#4fd1a5"; c.fillStyle = "#4fd1a5"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(240, 330); c.lineTo(400, 330); c.stroke();
+        c.beginPath(); c.moveTo(400, 330); c.lineTo(388, 323); c.lineTo(388, 337); c.closePath(); c.fill();
+        c.font = "700 13px Arial,sans-serif";
+        c.fillText("Fe + S", 320, 318);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("beam level — total mass never changes", "तराजू समतल — कुल द्रव्यमान नहीं बदलता"), 320, 385);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 
