@@ -48,7 +48,10 @@ const EVSIMS = (() => {
     c9_atomic_foundations_9_4_2: { label: () => BI("Ionic Transfer", "आयनिक हस्तांतरण"), mount: b => atomLab("ionic", b) },
     c9_sound_10_6: { label: () => BI("Wave Characteristics", "तरंग विशेषताएँ"), mount: b => soundLab("wave", b) },
     c9_sound_10_6_3: { label: () => BI("Speed of Sound", "ध्वनि की चाल"), mount: b => soundLab("speed", b) },
-    c9_sound_10_7_1: { label: () => BI("Echo & Distance", "प्रतिध्वनि व दूरी"), mount: b => soundLab("echo", b) }
+    c9_sound_10_7_1: { label: () => BI("Echo & Distance", "प्रतिध्वनि व दूरी"), mount: b => soundLab("echo", b) },
+    c9_cell_2_9: { label: () => BI("Mitosis vs Meiosis", "माइटोसिस बनाम माइओसिस"), mount: b => bioLab("division", b) },
+    c9_reproduction9_11_2_1: { label: () => BI("Meiosis & Variation", "माइओसिस व भिन्नता"), mount: b => bioLab("variation", b) },
+    c9_reproduction9_11_2_3: { label: () => BI("Self vs Cross Pollination", "स्व-बनाम आलोक परागण"), mount: b => bioLab("pollination", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -784,6 +787,286 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Reproduction labs — batch 10: mitosis vs meiosis stages,
+     crossing-over variation, self/cross pollination.
+     ============================================================ */
+  function bioLab(mode, body) {
+    const STAGES = ["Interphase", "Prophase", "Metaphase", "Anaphase", "Telophase"];
+    const STAGES_HI = ["अंतर्याम", "प्रोफेज़", "मेटाफेज़", "अनाफेज़", "टेलोफेज़"];
+    const hint = {
+      division: BI("One division or two — watch the chromosomes line up and split.",
+                   "एक विभाजन या दो — गुणसूत्रों की कतार और विभाजन देखें।"),
+      variation: BI("Crossing over shuffles genes — more crossovers, more variety.",
+                    "आनुवंशिक पुनर्व्यवस्था — अधिक क्रॉसओवर, अधिक विविधता।"),
+      pollination: BI("Same flower or another plant — pollen decides the offspring.",
+                      "वही फूल या दूसरा पौधा — पराग ही संतान तय करता।")
+    }[mode];
+    let controls = "";
+    if (mode === "division") controls =
+      '<div class="sim-seg" role="group" aria-label="Division type · विभाजन प्रकार">' +
+      '<button type="button" data-dv="mitosis" aria-pressed="true">' + BI("Mitosis", "माइटोसिस") + '</button>' +
+      '<button type="button" data-dv="meiosis" aria-pressed="false">' + BI("Meiosis", "माइओसिस") + '</button></div>' +
+      '<label class="sim-ctl"><span>' + BI("Stage", "चरण") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="1"><output>Prophase</output></label>';
+    if (mode === "variation") controls =
+      '<label class="sim-ctl"><span>' + BI("Crossing-over events", "क्रॉसओवर घटनाएँ") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>0</output></label>';
+    if (mode === "pollination") controls =
+      '<div class="sim-seg" role="group" aria-label="Pollination type · परागण प्रकार">' +
+      '<button type="button" data-po="self" aria-pressed="true">' + BI("Self", "स्व-परागण") + '</button>' +
+      '<button type="button" data-po="cross" aria-pressed="false">' + BI("Cross", "आलोक-परागण") + '</button></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Reproduction demo · प्रजनन प्रदर्शन"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT reproduction · प्रजनन", "प्रजनन") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const dvSegs = [...body.querySelectorAll("[data-dv]")];
+    const poSegs = [...body.querySelectorAll("[data-po]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let divKind = "mitosis", poKind = "self";
+
+    function update() {
+      if (mode === "division") {
+        const st = +ranges[0].value;
+        outs[0].textContent = BI(STAGES[st], STAGES_HI[st]);
+        const mei = divKind === "meiosis";
+        reads[0].textContent = BI(STAGES[st], STAGES_HI[st]);
+        reads[1].textContent = mei ? BI("4 cells · n", "4 कोशिकाएँ · n")
+                                   : BI("2 cells · 2n", "2 कोशिकाएँ · 2n");
+        labA.textContent = BI("Stage", "चरण");
+        labB.textContent = BI("Outcome", "परिणाम");
+        eq.textContent = mei ? BI("2 divisions → haploid gametes", "2 विभाजन → युग्मज अल्पपद")
+                             : BI("1 division → diploid clones", "1 विभाजन → द्विपद क्लोन");
+        chip.textContent = mei ? BI("crossing over → variation", "क्रॉसओवर → भिन्नता")
+                               : BI("growth and repair — identical cells", "वृद्धि व मरम्मत — समान कोशिकाएँ");
+      } else if (mode === "variation") {
+        const ev = +ranges[0].value;
+        outs[0].textContent = ev;
+        const pct = ev * 12.5;
+        reads[0].textContent = pct.toFixed(1) + " %";
+        reads[1].textContent = String(ev * 4);
+        labA.textContent = BI("Recombinant gametes", "पुनर्संयोजक युग्मज");
+        labB.textContent = BI("New combinations", "नए संयोजन");
+        eq.textContent = BI("each crossover → more allele mixes", "हर क्रॉसओवर → अधिक अलील मिश्रण");
+        chip.textContent = ev === 0 ? BI("parental types only — no variation", "केवल मातृ-पैतृक प्रकार — कोई भिन्नता नहीं")
+          : ev >= 3 ? BI("high variation — new trait combinations", "उच्च भिन्नता — नए लक्षण संयोजन")
+                    : BI("some variation appears", "कुछ भिन्नता दिखती");
+      } else {
+        const cross = poKind === "cross";
+        reads[0].textContent = cross ? BI("Another plant", "दूसरा पौधा") : BI("Same flower", "वही फूल");
+        reads[1].textContent = cross ? BI("High", "उच्च") : BI("Low", "निम्न");
+        labA.textContent = BI("Pollen source", "पराग स्रोत");
+        labB.textContent = BI("Offspring variation", "संतान भिन्नता");
+        eq.textContent = cross ? BI("genetically different parents → varied seed",
+                                    "आनुवंशिक रूप से भिन्न माता-पिता → विविध बीज")
+                               : BI("same flower → similar offspring", "वही फूल → समान संतान");
+        chip.textContent = cross ? BI("cross-pollination increases diversity",
+                                      "आलोक-परागण विविधता बढ़ाता")
+                                 : BI("self-pollination keeps traits stable",
+                                      "स्व-परागण लक्षण स्थिर रखता");
+      }
+    }
+    function drawChromosome(x2, y2, ang, col, split) {
+      const c = ctx;
+      c.save(); c.translate(x2, y2); c.rotate(ang);
+      c.strokeStyle = col; c.lineWidth = 7; c.lineCap = "round";
+      if (split) {
+        c.beginPath(); c.moveTo(-14, -10); c.lineTo(-14, 10); c.stroke();
+        c.beginPath(); c.moveTo(14, -10); c.lineTo(14, 10); c.stroke();
+      } else {
+        c.beginPath(); c.moveTo(-14, -12); c.lineTo(0, 0); c.lineTo(-14, 12); c.stroke();
+        c.beginPath(); c.moveTo(14, -12); c.lineTo(0, 0); c.lineTo(14, 12); c.stroke();
+      }
+      c.restore();
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "division") {
+        const st = +ranges[0].value, mei = divKind === "meiosis";
+        /* cell outline(s) */
+        const twoCells = st >= 4;
+        const fourCells = mei && st >= 4;
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+        if (fourCells) {
+          [[190, 150], [450, 150], [190, 300], [450, 300]].forEach(p2 => {
+            c.beginPath(); c.arc(p2[0], p2[1], 58, 0, Math.PI * 2); c.stroke();
+          });
+        } else if (twoCells) {
+          [[230, 210], [430, 210]].forEach(p2 => {
+            c.beginPath(); c.arc(p2[0], p2[1], 84, 0, Math.PI * 2); c.stroke();
+          });
+        } else {
+          c.beginPath(); c.ellipse(320, 210, 170, 120, 0, 0, Math.PI * 2); c.stroke();
+        }
+        /* chromosomes per stage */
+        const cols = ["#ff8a5c", "#7fd0ef", "#ffd166", "#4fd1a5"];
+        const spots = fourCells
+          ? [[190, 150], [450, 150], [190, 300], [450, 300]]
+          : twoCells ? [[230, 210], [430, 210]] : [[320, 210]];
+        spots.forEach((sp, si) => {
+          const n = fourCells ? 2 : 4;
+          for (let i = 0; i < n; i++) {
+            const a2 = (i / n) * Math.PI * 2 + pulse * 0.3;
+            let ox2 = sp[0] + Math.cos(a2) * (st === 0 ? 40 : 34);
+            let oy2 = sp[1] + Math.sin(a2) * (st === 0 ? 30 : 26);
+            if (!twoCells && !fourCells && st === 2) {
+              /* aligned at equator */
+              ox2 = 320 + (i - 1.5) * 36; oy2 = 210;
+            } else if (!twoCells && !fourCells && st === 3) {
+              ox2 = 320 + (i < 2 ? -70 : 70) + (i % 2) * 14; oy2 = 210 + (i % 2) * 26 - 13;
+            } else if (twoCells && st === 4) {
+              ox2 = sp[0] + (i % 2 ? 16 : -16); oy2 = sp[1] + (i < 2 ? -14 : 14);
+            }
+            if (st === 0) { c.globalAlpha = 0.4; }
+            drawChromosome(ox2, oy2, a2, cols[i % 4], st >= 3 && !fourCells);
+            c.globalAlpha = 1;
+          }
+        });
+        /* spindle fibres at metaphase/anaphase */
+        if (st === 2 || st === 3) {
+          c.strokeStyle = "rgba(255,255,255,.3)"; c.lineWidth = 1.5;
+          for (let i = 0; i < 4; i++) {
+            c.beginPath(); c.moveTo(160, 150 + i * 40); c.lineTo(320 + (i - 1.5) * 36, 210); c.stroke();
+            c.beginPath(); c.moveTo(480, 150 + i * 40); c.lineTo(320 + (i - 1.5) * 36, 210); c.stroke();
+          }
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(mei ? BI("meiosis I & II →4 haploid cells", "माइओसिस I व II →4 अल्पपद कोशिकाएँ")
+                       : BI("one clean division →2 identical cells", "एक स्वच्छ विभाजन →2 समान कोशिकाएँ"),
+                   320, 380);
+      } else if (mode === "variation") {
+        const ev = +ranges[0].value;
+        /* homologous pair */
+        c.strokeStyle = "#ff8a5c"; c.lineWidth = 14; c.lineCap = "round";
+        c.beginPath(); c.moveTo(250, 120); c.lineTo(250, 300); c.stroke();
+        c.strokeStyle = "#7fd0ef";
+        c.beginPath(); c.moveTo(330, 120); c.lineTo(330, 300); c.stroke();
+        /* crossover segments: swap colour bands at event points */
+        for (let i = 0; i < ev; i++) {
+          const y2 = 150 + i * 36;
+          c.strokeStyle = "#7fd0ef";
+          c.beginPath(); c.moveTo(250, y2); c.lineTo(250, y2 + 24); c.stroke();
+          c.strokeStyle = "#ff8a5c";
+          c.beginPath(); c.moveTo(330, y2); c.lineTo(330, y2 + 24); c.stroke();
+          /* chiasmata cross */
+          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(250, y2 + 12); c.lineTo(330, y2 + 12); c.stroke();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("maternal", "मातृ"), 250, 330);
+        c.fillText(BI("paternal", "पैतृक"), 330, 330);
+        /* gamete fan on the right */
+        const pct = ev * 12.5;
+        for (let g = 0; g < 4; g++) {
+          const gx2 = 470 + (g % 2) * 70, gy2 = 140 + Math.floor(g / 2) * 90;
+          const recombinant = g < Math.round(ev / 4 * 4) && ev > 0;
+          c.fillStyle = ev > 0 && g < ev * 4 % 5 ? "#4fd1a5" : "#ffd166";
+          c.fillStyle = g < Math.ceil(ev * 4 / 4) && ev > 0 ? "#4fd1a5" : "#ffd166";
+          c.beginPath(); c.arc(gx2, gy2, 26, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(g % 2 ? "AB" : "ab", gx2, gy2 + 5);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+        c.fillText(BI("green = recombinant gametes", "हरा = पुनर्संयोजक युग्मज"), 505, 330);
+        c.fillStyle = "#ffd166"; c.font = "700 15px Arial,sans-serif";
+        c.fillText(pct.toFixed(1) + "% " + BI("recombinant", "पुनर्संयोजक"), 320, 70);
+      } else {
+        const cross = poKind === "cross";
+        /* two plants */
+        function plant(px2, col) {
+          c.strokeStyle = "#8fb7a0"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(px2, 340); c.lineTo(px2, 180); c.stroke();
+          c.fillStyle = col;
+          c.beginPath(); c.arc(px2, 150, 34, 0, Math.PI * 2); c.fill(); /* flower */
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(px2, 150, 12, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#8fb7a0"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(px2, 340); c.lineTo(px2 - 40, 300); c.stroke();
+          c.beginPath(); c.moveTo(px2, 340); c.lineTo(px2 + 40, 306); c.stroke();
+        }
+        plant(160, "#c792ea");
+        plant(480, "#7fd0ef");
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(40, 345); c.lineTo(600, 345); c.stroke();
+        /* pollen path */
+        c.strokeStyle = "#ffd166"; c.setLineDash([6, 6]); c.lineWidth = 2.5;
+        if (cross) {
+          const t2 = (pulse * 0.5) % 1;
+          c.beginPath(); c.moveTo(160, 150);
+          c.quadraticCurveTo(320, 60, 480, 150); c.stroke();
+          c.fillStyle = "#ffd166";
+          const px2 = 160 + (480 - 160) * t2;
+          const py2 = 150 - 4 * 90 * t2 * (1 - t2) * 0.55;
+          c.beginPath(); c.arc(px2, py2, 9, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 10px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("e", px2, py2 + 3);
+        } else {
+          c.beginPath(); c.arc(160, 150, 70, -2.4, -0.6); c.stroke();
+          const a2 = -2.4 + ((pulse * 0.8) % 1) * 1.8;
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(160 + Math.cos(a2) * 70, 150 + Math.sin(a2) * 70, 9, 0, Math.PI * 2); c.fill();
+        }
+        c.setLineDash([]);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("plant A", "पौधा A"), 160, 380);
+        c.fillText(BI("plant B", "पौधा B"), 480, 380);
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+        c.fillText(cross ? BI("pollen travels to another flower", "पराग दूसरे फूल तक जाता")
+                         : BI("pollen lands on the same flower", "पराग उसी फूल पर पड़ता"), 320, 70);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    dvSegs.forEach(s2 => s2.addEventListener("click", () => {
+      divKind = s2.dataset.dv;
+      dvSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    poSegs.forEach(s2 => s2.addEventListener("click", () => {
+      poKind = s2.dataset.po;
+      poSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 

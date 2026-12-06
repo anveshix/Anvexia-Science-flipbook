@@ -11,7 +11,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | Chapter | Spread decisions |
 |---|---|
 | c9_exploration (6) | — all (methodology/reading chapter) |
-| c9_cell (11) | ✅2_2 plant-vs-animal (D, explorer) · ✅2_4 membrane/osmosis (P) · ✅2_7 chloroplast → photosynthesis (P, alias) · ⬜2_9 mitosis-vs-meiosis (D) — NEXT · rest — (slug-world ids dead: chapters_generated overwrites WORLDS.c9_cell with numbered ids) |
+| c9_cell (11) | ✅2_2 plant-vs-animal (D, explorer) · ✅2_4 membrane/osmosis (P) · ✅2_7 chloroplast → photosynthesis (P, alias) · ✅2_9 mitosis-vs-meiosis (D) · rest — (slug-world ids dead: chapters_generated overwrites WORLDS.c9_cell with numbered ids) |
 | c9_tissues (11) | ✅3_5 xylem/phloem transport flow (P) · rest — (structure reading) |
 | c9_motion (9) | ✅4_2 walker (G) · ✅4_6 d–t graph (G) · ✅4_7 v–t graph (G) · ✅4_9 circular v/r (G) · ⬜4_3/4_4/4_5 covered by graph labs · ⬜4_1/4_8 — |
 | c9_mixtures (10) | ✅5_4 Tyndall beam (P) · ✅5_5 mass% mixing (C) · ✅5_7 filtration flow (D) · rest — |
@@ -20,7 +20,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_atom (12) | ✅8_2_2 gold-foil (D) · ✅8_7 shells filling (C) · ✅8_8 valency (C) · rest — |
 | c9_atomic_foundations (12) | ✅9_4_1 covalent sharing (D) · ✅9_4_2 ionic transfer (D) · rest — |
 | c9_sound (17) | ✅10_6 wave λ/f/amp (G) · ✅10_6_3 speed of sound (C) · ✅10_7_1 echo distance-time (D) · rest — |
-| c9_reproduction9 (21) | ⬜11_2_1 meiosis & variation (D) · ⬜11_2_3 self-vs-cross pollination (D) · rest — (reading; human-repro kept text-only) |
+| c9_reproduction9 (21) | ✅11_2_1 meiosis & variation (D) · ✅11_2_3 self-vs-cross pollination (D) · rest — (reading; human-repro kept text-only) |
 | c9_diversity (8) | ⬜12_7 taxonomic hierarchy stepper (D) · rest — |
 | c9_earth (9) | ⬜13_2 EM spectrum wavelength slider (G) · ⬜13_5 water cycle animation (D) · rest — |
 | c9_matter (4) | ✅ **all4 shipped this batch**: particles (states), diffusion, evaporation+cooling, states compared |
