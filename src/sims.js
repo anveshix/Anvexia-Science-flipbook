@@ -102,7 +102,9 @@ const EVSIMS = (() => {
     /* Class X — batch22: env10% law, metals extraction, vegetative propagation */
     c10_env_13_3: { label: () => BI("Ten Percent Law", "दशमांश नियम"), mount: b => envLab("tenpc", b) },
     c10_metals_3_5: { label: () => BI("Extraction of Metals", "धातु निष्कर्षण"), mount: b => chemLab("extract", b) },
-    c10_repro_7_3: { label: () => BI("Vegetative Propagation", "कायिक प्रचार"), mount: b => bioLab("veg", b) }
+    c10_repro_7_3: { label: () => BI("Vegetative Propagation", "कायिक प्रचार"), mount: b => bioLab("veg", b) },
+    /* Class X — batch23: periodic table trends (final plan row) */
+    c10_periodic_P_5: { label: () => BI("Periodic Trends", "आवर्ती रुझान"), mount: b => periodLab("trends", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1473,6 +1475,146 @@ const EVSIMS = (() => {
       alSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Periodic lab — batch 23: modern-table trends (final plan row).
+     ============================================================ */
+  function periodLab(mode, body) {
+    const hint = BI("Slide across period3 — watch each trend flip.",
+                   "तीसरे आवर्त में सरकें — हर रुझान बदलते देखें।");
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Periodic trends · आवर्ती रुझान"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' +
+      '<div class="sim-seg" role="group" aria-label="Trend · रुझान">' +
+      '<button type="button" data-pt="radius" aria-pressed="true">' + BI("Atomic radius", "परमात्वीय त्रिज्या") + '</button>' +
+      '<button type="button" data-pt="en" aria-pressed="false">' + BI("Electronegativity", "विद्युत ऋणात्मकता") + '</button>' +
+      '<button type="button" data-pt="metal" aria-pressed="false">' + BI("Metallic char.", "धातुत्व") + '</button></div>' +
+      '<label class="sim-ctl"><span>' + BI("Element (period3)", "तत्व (आवर्त3)") + '</span>' +
+      '<input type="range" min="0" max="7" step="1" value="0"><output>Na</output></label>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!c) return;
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const ptSegs = [...body.querySelectorAll("[data-pt]")];
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r2 => r2.nextElementSibling);
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let ptKind = "radius";
+    const SYM = ["Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar"];
+    const RADIUS = [186, 160, 143, 118, 110, 104, 99, 98];      /* pm */
+    const EN = [0.9, 1.2, 1.5, 1.8, 2.1, 2.5, 3.0, 0];          /* Pauling */
+    const METAL = [100, 85, 65, 45, 30, 18, 5, 0];              /* % metallic character */
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      const idx = +ranges[0].value;
+      outs[0].textContent = SYM[idx];
+      if (ptKind === "radius") {
+        reads[0].textContent = SYM[idx] + " · " + RADIUS[idx] + " pm";
+        reads[1].textContent = BI("Decreases →", "घटता →");
+        labA.textContent = BI("Atomic radius", "परमात्वीय त्रिज्या");
+        labB.textContent = BI("Trend across period", "आवर्त में रुझान");
+        eq.textContent = "Na186 → Ar98 pm · more protons pull shells in";
+        chip.textContent = BI("left→right: radius shrinks", "बाएँ→दाएँ: त्रिज्या घटती");
+      } else if (ptKind === "en") {
+        reads[0].textContent = SYM[idx] + " · " + EN[idx].toFixed(1);
+        reads[1].textContent = BI("Increases →", "बढ़ता →");
+        labA.textContent = BI("Electronegativity", "विद्युत ऋणात्मकता");
+        labB.textContent = BI("Trend across period", "आवर्त में रुझान");
+        eq.textContent = "Na0.9 → Cl3.0 (Pauling) · Ar has no bonding use";
+        chip.textContent = idx === 7 ? BI("noble gas — no electronegativity needed",
+                                          "उदासीन गैस — ऋणात्मकता आवश्यक नहीं")
+                                     : BI("right→smaller atom holds electrons tighter",
+                                          "दाएँ→छोटा परमाणु इलेक्ट्रॉन कसकर रखता");
+      } else {
+        reads[0].textContent = SYM[idx] + " · " + METAL[idx] + "%";
+        reads[1].textContent = METAL[idx] >= 60 ? BI("Metallic", "धातुज")
+          : METAL[idx] >= 30 ? BI("Metalloid", "उपधातु") : BI("Non-metal", "अधातु");
+        labA.textContent = BI("Metallic character", "धातुत्व");
+        labB.textContent = BI("Classification", "वर्गीकरण");
+        eq.textContent = "Na100% → Ar0% · loses electrons more easily left";
+        chip.textContent = BI("left side loses electrons readily", "बायाँ ओर इलेक्ट्रॉन छोड़ना आसान");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      const idx = +ranges[0].value;
+      const vals = ptKind === "radius" ? RADIUS : ptKind === "en" ? EN : METAL;
+      const maxV = Math.max(...vals);
+      /* bar chart across period3 */
+      const bw2 = 56, gap = 14, x0 = 70;
+      for (let i2 = 0; i2 < 8; i2++) {
+        const h = (vals[i2] / maxV) * 220;
+        const x2 = x0 + i2 * (bw2 + gap);
+        const active = i2 === idx;
+        c.fillStyle = active ? "#ffd166" : (ptKind === "radius" ? "#7fd0ef"
+          : ptKind === "en" ? "#4fd1a5" : "#ef5350");
+        c.globalAlpha = active ? 1 : 0.45;
+        c.fillRect(x2, 320 - h, bw2, h);
+        c.globalAlpha = 1;
+        if (active) {
+          c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+          c.strokeRect(x2, 320 - h, bw2, h);
+          c.fillStyle = "#eaf6ff"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(String(vals[i2]), x2 + bw2 / 2, 320 - h - 12);
+        }
+        c.fillStyle = active ? "#ffd166" : "#9fc3dd";
+        c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(SYM[i2], x2 + bw2 / 2, 348);
+      }
+      /* baseline */
+      c.strokeStyle = "#41607c"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(60, 320); c.lineTo(600, 320); c.stroke();
+      /* trend arrow */
+      c.strokeStyle = "#5b7893"; c.lineWidth = 3;
+      const down = ptKind === "radius" || ptKind === "metal";
+      c.beginPath();
+      if (down) { c.moveTo(90, 70); c.lineTo(560, 110); }
+      else { c.moveTo(90, 110); c.lineTo(560, 70); }
+      c.stroke();
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+      c.fillText(ptKind === "radius" ? BI("radius ↓", "त्रिज्या ↓")
+        : ptKind === "en" ? BI("electronegativity ↑", "ऋणात्मकता ↑")
+                          : BI("metallicity ↓", "धातुत्व ↓"), 320, 50);
+      c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+      c.fillText("period3: " + SYM.join(" · "), 320, 385);
+    }
+    ptSegs.forEach(s2 => s2.addEventListener("click", () => {
+      ptKind = s2.dataset.pt;
+      ptSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    ranges.forEach(r2 => r2.addEventListener("input", update));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);

@@ -69,7 +69,7 @@ const code = m[0].replace(/^<script>\s*/, "").replace(/<\/script>$/, "");
     })();`, ctx);
   const runtimeIds = ctx.__RUNTIME_IDS;
   assert(runtimeIds && runtimeIds.size > 100, "runtime world id dump failed");
-  const regKeys = [...code.matchAll(/(?:^|[,{])([a-z][a-z0-9_]*):\{label:/g)].map(x => x[1]);
+  const regKeys = [...code.matchAll(/(?:^|[,{])([A-Za-z][A-Za-z0-9_]*):\{label:/g)].map(x => x[1]);
   assert(regKeys.length >= 50, "registry key parse failed: " + regKeys.length);
   const orphans = regKeys.filter(k => !runtimeIds.has(k));
   assert.strictEqual(orphans.length, 0,
@@ -1128,4 +1128,21 @@ assert(vgReads[1].textContent.includes("Mango"), "grafting example");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch22 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch23: periodic trends (final plan row) ------------ */
+assert.strictEqual(EVSIMS.has("c10_periodic_P_5"), true, "batch23 lab missing");
+EVSIMS.open("c10_periodic_P_5");
+ov = document.querySelector(".simmodal");
+let ptReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ptReads[0].textContent, "Na · 186 pm", "Na radius");
+ov.querySelector('[data-pt="en"]').click();
+assert.strictEqual(ptReads[0].textContent, "Na · 0.9", "Na electronegativity");
+let ptR = ov.querySelector('input[type="range"]');
+ptR.value = "6"; ptR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ptReads[0].textContent, "Cl · 3.0", "Cl electronegativity");
+ov.querySelector('[data-pt="metal"]').click();
+assert.strictEqual(ptReads[0].textContent, "Cl · 5%", "Cl metallic char");
+assert.strictEqual(ptReads[1].textContent, "Non-metal", "Cl non-metal");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch23 lab closes cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
