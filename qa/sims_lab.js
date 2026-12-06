@@ -756,4 +756,54 @@ assert(alReads[0].textContent.includes("C60"), "fullerene C60");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch14 labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 + showcase×2 + chem×7 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch15: homologous, micelle, photosynthesis, transpiration ------------ */
+const B15 = ["homologous_the_ch_ladder", "micelle_how_soap_lifts_oily_dirt",
+             "showcase_c10_life_spread_2", "showcase_c10_life_spread_3"];
+B15.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "batch15 lab missing: " + id));
+/* homologous: C2H630u → C8H18114u */
+EVSIMS.open("homologous_the_ch_ladder");
+ov = document.querySelector(".simmodal");
+let hoReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(hoReads[0].textContent, "C₂H₆", "ethane formula");
+assert.strictEqual(hoReads[1].textContent, "30 u", "ethane mass");
+let hoR = ov.querySelector('input[type="range"]');
+hoR.value = "8"; hoR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(hoReads[0].textContent, "C₈H₁₈", "octane formula");
+assert.strictEqual(hoReads[1].textContent, "114 u", "octane mass");
+ov.querySelector(".simmodal-close").click();
+/* micelle:0 soap → no; high → yes + lifted */
+EVSIMS.open("micelle_how_soap_lifts_oily_dirt");
+ov = document.querySelector(".simmodal");
+let miReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(miReads[0].textContent, "No", "no micelle at0");
+let miR = ov.querySelector('input[type="range"]');
+miR.value = "100"; miR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(miReads[0].textContent, "Yes", "micelle at100");
+assert.strictEqual(miReads[1].textContent, "Lifted away", "oil lifted");
+ov.querySelector(".simmodal-close").click();
+/* photosynthesis: dark →0; bright+high CO2 →10.0; low CO2 →4.0 */
+EVSIMS.open("showcase_c10_life_spread_2");
+ov = document.querySelector(".simmodal");
+let foReads = ov.querySelectorAll(".sim-read b");
+let foR = ov.querySelector('input[type="range"]');
+foR.value = "0"; foR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(foReads[0].textContent, "0.0", "dark rate0");
+foR.value = "100"; foR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(foReads[0].textContent, "10.0", "full light high CO2");
+ov.querySelector('[data-co2="low"]').click();
+assert.strictEqual(foReads[0].textContent, "4.0", "low CO2 limits");
+ov.querySelector(".simmodal-close").click();
+/* transpiration: dry fast100%, humid slow30%, windy140% */
+EVSIMS.open("showcase_c10_life_spread_3");
+ov = document.querySelector(".simmodal");
+let trReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(trReads[0].textContent, "100%", "dry rate");
+assert.strictEqual(trReads[1].textContent, "Fast", "dry fast");
+ov.querySelector('[data-wc="humid"]').click();
+assert.strictEqual(trReads[0].textContent, "30%", "humid rate");
+ov.querySelector('[data-wc="windy"]').click();
+assert.strictEqual(trReads[0].textContent, "140%", "windy rate");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "batch15 labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 + earth×3 + showcase×2 + chem×7 + carbon×2 + life×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

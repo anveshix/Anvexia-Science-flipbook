@@ -67,7 +67,12 @@ const EVSIMS = (() => {
     /* Class X — batch14: titration, metals reactivity, carbon allotropes */
     showcase_c10_acids_spread_2: { label: () => BI("Acid–Base Titration", "अम्ल-क्षार उपचयन"), mount: b => chemLab("titration", b) },
     showcase_metals_and_non_metals_: { label: () => BI("Reactivity Series", "क्रियाशीलता श्रृंखला"), mount: b => chemLab("reactivity", b) },
-    allotrope_one_element_three_structur: { label: () => BI("Allotropes of Carbon", "कार्बन के रूपांतर"), mount: b => chemLab("allotrope", b) }
+    allotrope_one_element_three_structur: { label: () => BI("Allotropes of Carbon", "कार्बन के रूपांतर"), mount: b => chemLab("allotrope", b) },
+    /* Class X — batch15: carbon chain/micelle + life (photo/transpiration) */
+    homologous_the_ch_ladder: { label: () => BI("Homologous CH₂ Ladder", "समसूत्री CH₂ सीढ़ी"), mount: b => carbonLab("homologous", b) },
+    micelle_how_soap_lifts_oily_dirt: { label: () => BI("Micelle & Soap", "माइसेल व साबुन"), mount: b => carbonLab("micelle", b) },
+    showcase_c10_life_spread_2: { label: () => BI("Photosynthesis", "प्रकाश संश्लेषण"), mount: b => lifeLab("photo", b) },
+    showcase_c10_life_spread_3: { label: () => BI("Transpiration", "वाष्पोत्सर्जन"), mount: b => lifeLab("transpire", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1384,6 +1389,328 @@ const EVSIMS = (() => {
       alSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Carbon labs — batch 15: homologous CH₂ ladder + micelle.
+     ============================================================ */
+  function carbonLab(mode, body) {
+    const cHint = mode === "homologous"
+      ? BI("Slide n — the chain grows by one CH₂ every step.",
+           "n सरकाएँ — हर चरण में श्रृंखला एक CH₂ से बढ़ती।")
+      : BI("Add soap — above CMC the micelle forms and lifts grease.",
+           "साबुन डालें — CMC से ऊपर माइसेल बनकर चिकन उठाता।");
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Carbon lab · कार्बन प्रयोग"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + cHint + '</p><div class="sim-controls"></div>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const labA = body.querySelector(".sim-lab-a");
+    const labB = body.querySelector(".sim-lab-b");
+    const reads = body.querySelectorAll(".sim-read b");
+    const eq = body.querySelector(".sim-eq");
+    const chip = body.querySelector(".sim-nature");
+    const controls = body.querySelector(".sim-controls");
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!labA || !labB || !eq || !chip || !controls || !c) return;
+    let ranges = [], outs = [];
+    if (mode === "homologous") {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Carbon atoms (n)", "कार्बन परमाणु (n)") +
+        '</span><input type="range" min="1" max="8" step="1" value="2"><output>2</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
+    } else {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Soap molecules", "साबुन अणु") +
+        '</span><input type="range" min="0" max="100" step="1" value="0"><output>0</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
+    }
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      if (mode === "homologous") {
+        const n = +ranges[0].value;
+        outs[0].textContent = n;
+        const sub = n >= 3 ? "₃" : n === 2 ? "₂" : "";
+        const hN = 2 * n + 2;
+        const hSub = hN === 4 ? "₄" : hN === 6 ? "₆" : hN === 8 ? "₈" : hN === 10 ? "₁₀" : hN === 12 ? "₁₂" : hN === 14 ? "₁₄" : hN === 16 ? "₁₆" : hN === 18 ? "₁₈" : "";
+        const formula = "C" + (n === 1 ? "" : n === 2 ? "₂" : n === 3 ? "₃" : n === 4 ? "₄" : n === 5 ? "₅" : n === 6 ? "₆" : n === 7 ? "₇" : "₈") + "H" + hSub;
+        const mass = 12 * n + hN;
+        reads[0].textContent = formula;
+        reads[1].textContent = mass + " u";
+        labA.textContent = BI("Formula", "सूत्र");
+        labB.textContent = BI("Molar mass", "मोलर द्रव्यमान");
+        eq.textContent = BI("CₙH₂ₙ₊₂ — each step adds CH₂ (14 u)", "CₙH₂ₙ₊₂ — हर चरण CH₂ (14 u) जोड़ता");
+        chip.textContent = n === 1 ? BI("methane — first member", "मीथेन — पहला सदस्य")
+          : BI("same functional group — " + formula, "समान क्रियात्मक समूह — " + formula);
+      } else {
+        const soap = +ranges[0].value;
+        outs[0].textContent = soap;
+        const micelle = soap >= 40;
+        reads[0].textContent = micelle ? BI("Yes", "हाँ") : BI("No", "नहीं");
+        reads[1].textContent = micelle ? BI("Lifted away", "उठा लिया") : BI("Grease sticks", "चिकन चिपका");
+        labA.textContent = BI("Micelle formed?", "माइसेल बना?");
+        labB.textContent = BI("Oil removed?", "तेल हटा?");
+        eq.textContent = BI("soap molecules cluster tail-in around grease", "साबुन अणु पूँछ-भीतर चिकन के चारों ओर");
+        chip.textContent = micelle ? BI("micelle traps grease — washes away", "माइसेल चिकन फँसाता — धुल जाता")
+                                   : BI("below CMC — no micelles", "CMC से नीचे — कोई माइसेल नहीं");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "homologous") {
+        const n = +ranges[0].value;
+        /* zigzag carbon chain */
+        const seg = 60, x0 = 320 - ((n - 1) * seg) / 2;
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 4; c.fillStyle = "#4fd1a5";
+        const pts = [];
+        for (let i = 0; i < n; i++) pts.push([x0 + i * seg, 200 + (i % 2 ? -34 : 34)]);
+        for (let i = 1; i < pts.length; i++) {
+          c.beginPath(); c.moveTo(pts[i - 1][0], pts[i - 1][1]);
+          c.lineTo(pts[i][0], pts[i][1]); c.stroke();
+        }
+        pts.forEach((p2, i) => {
+          c.beginPath(); c.arc(p2[0], p2[1], 16, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("C", p2[0], p2[1] + 5);
+          c.fillStyle = "#4fd1a5";
+          /* H labels */
+          c.fillStyle = "#9fc3dd"; c.font = "700 11px Arial,sans-serif";
+          c.fillText("H", p2[0], p2[1] - 24);
+          c.fillStyle = "#4fd1a5";
+        });
+        c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("CH₂ repeat unit — +14 u per step", "CH₂ इकाई — हर चरण +14 u"), 320, 320);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("n = " + n, 320, 385);
+      } else {
+        const soap = +ranges[0].value;
+        const micelle = soap >= 40;
+        /* grease blob */
+        c.fillStyle = "#c9a227";
+        c.beginPath();
+        const gx2 = 300, gy2 = 210;
+        for (let a2 = 0; a2 < Math.PI * 2; a2 += 0.25) {
+          const r2 = 60 + Math.sin(a2 * 3 + pulse) * 6;
+          const px2 = gx2 + Math.cos(a2) * r2, py2 = gy2 + Math.sin(a2) * r2 * 0.8;
+          if (a2 === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
+        }
+        c.closePath(); c.fill();
+        /* surfactant molecules: head outward, tail toward grease */
+        const heads = micelle ? 14 : Math.round((soap / 100) * 14);
+        for (let i = 0; i < heads; i++) {
+          const a2 = (i / 14) * Math.PI * 2 + pulse * 0.4;
+          const hx2 = gx2 + Math.cos(a2) * 78, hy2 = gy2 + Math.sin(a2) * 64;
+          c.strokeStyle = "#9fc3dd"; c.lineWidth = 2;
+          c.beginPath();
+          c.moveTo(gx2 + Math.cos(a2) * 62, gy2 + Math.sin(a2) * 50);
+          c.lineTo(hx2, hy2); c.stroke();
+          c.fillStyle = "#ef5350";
+          c.beginPath(); c.arc(hx2, hy2, 7, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(micelle
+          ? BI("micelle: tails in, heads out — grease lifts", "माइसेल: पूँछ भीतर, सिरे बाहर — चिकन उठता")
+          : BI("few soap molecules — grease stays", "थोड़े साबुन अणु — चिकन रहता"), 320, 330);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("soap " + soap + "%", 320, 385);
+      }
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Life-process labs — batch 15: photosynthesis + transpiration.
+     ============================================================ */
+  function lifeLab(mode, body) {
+    const lHint = mode === "photo"
+      ? BI("Light + CO₂ set the rate — move the sliders.",
+           "प्रकाश + CO₂ दर तय करते — स्लाइडर चलाएँ।")
+      : BI("Dry air and wind pull more vapour out.",
+           "शुष्क व हवादार हवा अधिक वाष्प निकालती है।");
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Life process · जीवन क्रिया"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + lHint + '</p><div class="sim-controls"></div>' +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
+    const labA = body.querySelector(".sim-lab-a");
+    const labB = body.querySelector(".sim-lab-b");
+    const reads = body.querySelectorAll(".sim-read b");
+    const eq = body.querySelector(".sim-eq");
+    const chip = body.querySelector(".sim-nature");
+    const controls = body.querySelector(".sim-controls");
+    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
+    if (!labA || !labB || !eq || !chip || !controls || !c) return;
+    let ranges = [], outs = [], segs = [];
+    if (mode === "photo") {
+      controls.innerHTML =
+        '<label class="sim-ctl"><span>' + BI("Light intensity", "प्रकाश तीव्रता") + '</span>' +
+        '<input type="range" min="0" max="100" step="1" value="80"><output>80</output></label>' +
+        '<div class="sim-seg" role="group" aria-label="CO₂ · CO₂">' +
+        '<button type="button" data-co2="low" aria-pressed="false">' + BI("Low CO₂", "कम CO₂") + '</button>' +
+        '<button type="button" data-co2="high" aria-pressed="true">' + BI("High CO₂", "अधिक CO₂") + '</button></div>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
+      segs = [...controls.querySelectorAll("[data-co2]")];
+    } else {
+      controls.innerHTML = '<div class="sim-seg" role="group" aria-label="Condition · परिस्थिति">' +
+        '<button type="button" data-wc="dry" aria-pressed="true">' + BI("Dry", "शुष्क") + '</button>' +
+        '<button type="button" data-wc="humid" aria-pressed="false">' + BI("Humid", "आर्द्र") + '</button>' +
+        '<button type="button" data-wc="windy" aria-pressed="false">' + BI("Windy", "हवादार") + '</button></div>';
+      segs = [...controls.querySelectorAll("[data-wc]")];
+    }
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let co2Kind = "high", wcKind = "dry";
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.width = Math.round(LW * scale * dpr);
+        cv.height = Math.round(LH * scale * dpr);
+        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+      }
+    }
+    function frame(t) {
+      const dt = Math.min(50, t - last); last = t;
+      pulse += dt / 1000;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function update() {
+      if (mode === "photo") {
+        const light = +ranges[0].value;
+        outs[0].textContent = light;
+        const rate = (light / 100) * (co2Kind === "high" ? 10 : 4);
+        reads[0].textContent = rate.toFixed(1);
+        reads[1].textContent = rate > 0 ? BI("Produced", "उत्पादित") : BI("None", "शून्य");
+        labA.textContent = BI("Glucose rate (mg/min)", "ग्लूकोज़ दर (mg/min)");
+        labB.textContent = BI("Oxygen", "ऑक्सीजन");
+        eq.textContent = BI("6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (light)", "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (प्रकाश)");
+        chip.textContent = light === 0 ? BI("dark — no photosynthesis", "अँधेरा — कोई प्रकाश संश्लेषण नहीं")
+          : co2Kind === "low" ? BI("CO₂ is the limiting factor", "CO₂ सीमक कारक है")
+                              : BI("light + CO₂ drive the rate", "प्रकाश + CO₂ दर चलाते");
+      } else {
+        const W = { dry: ["100", BI("Fast", "तेज़"), "stomata open — dry air pulls vapour"],
+                    humid: ["30", BI("Slow", "धीमा"), "humid air — little gradient"],
+                    windy: ["140", BI("Fastest", "सबसे तेज़"), "wind sweeps vapour away"] }[wcKind];
+        reads[0].textContent = W[0] + "%";
+        reads[1].textContent = W[1];
+        labA.textContent = BI("Relative rate", "सापेक्ष दर");
+        labB.textContent = BI("Speed", "गति");
+        eq.textContent = BI("water lost as vapour through stomata", "पत्तियों के रंध्रों से वाष्प रूप में जल हानि");
+        chip.textContent = BI(W[2],
+          wcKind === "dry" ? "रंध्र खुले — शुष्क हवा वाष्प खींचती"
+          : wcKind === "humid" ? "आर्द्र हवा — कम अंतर" : "हवा वाष्प बहा ले जाती");
+      }
+    }
+    function draw() {
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "photo") {
+        const light = +ranges[0].value;
+        /* sun rays scaled by intensity */
+        const sunX = 120, sunY = 90;
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.arc(sunX, sunY, 34, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "rgba(255,209,102," + (0.2 + (light / 100) * 0.8) + ")";
+        c.lineWidth = 3;
+        const rays = Math.round(4 + (light / 100) * 8);
+        for (let i = 0; i < rays; i++) {
+          const a2 = (i / rays) * Math.PI * 2 + pulse * 0.2;
+          c.beginPath();
+          c.moveTo(sunX + Math.cos(a2) * 44, sunY + Math.sin(a2) * 44);
+          c.lineTo(sunX + Math.cos(a2) * (58 + (light / 100) * 30), sunY + Math.sin(a2) * (58 + (light / 100) * 30));
+          c.stroke();
+        }
+        /* leaf */
+        c.fillStyle = "#43a047";
+        c.beginPath();
+        c.moveTo(260, 260);
+        c.quadraticCurveTo(340, 140, 470, 210);
+        c.quadraticCurveTo(380, 330, 260, 260);
+        c.fill();
+        c.strokeStyle = "#2e7d32"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(270, 258); c.quadraticCurveTo(370, 230, 460, 212); c.stroke();
+        /* CO2 in arrows, O2 out scaled by rate */
+        const rate = (light / 100) * (co2Kind === "high" ? 10 : 4);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        for (let i = 0; i < 3; i++) {
+          const t2 = (pulse * 0.5 + i * 0.33) % 1;
+          c.globalAlpha = 0.4 + (rate / 10) * 0.6;
+          c.fillText("CO₂", 520 - t2 * 60, 300 + i * 24 - t2 * 40);
+          c.fillText("O₂", 160 + t2 * 60, 300 + i * 24 - t2 * 40);
+          c.globalAlpha = 1;
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("light " + light + "% · " + co2Kind + " CO₂", 320, 385);
+      } else {
+        /* tree with vapour puffs scaled by condition */
+        const rate = wcKind === "dry" ? 1 : wcKind === "humid" ? 0.3 : 1.4;
+        c.fillStyle = "#6d4c41"; c.fillRect(300, 220, 34, 140);
+        c.fillStyle = "#2e7d32";
+        c.beginPath(); c.arc(317, 180, 80, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(260, 210, 55, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(375, 210, 55, 0, Math.PI * 2); c.fill();
+        /* vapour puffs */
+        const puffs = Math.round(3 + rate * 6);
+        c.fillStyle = "rgba(179,227,255,.85)";
+        for (let i = 0; i < puffs; i++) {
+          const t2 = (pulse * (0.4 + rate * 0.4) + i / puffs) % 1;
+          const px2 = 317 + Math.sin(i * 2.4) * (60 + t2 * 90);
+          const py2 = 170 - t2 * 120 - (i % 3) * 18;
+          c.globalAlpha = Math.max(0, 0.9 - t2 * 0.9);
+          c.beginPath(); c.arc(px2, py2, 8 + t2 * 8, 0, Math.PI * 2); c.fill();
+        }
+        c.globalAlpha = 1;
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("vapour lost through stomata", "रंध्रों से वाष्प हानि"), 320, 385);
+      }
+    }
+    segs.forEach(s2 => s2.addEventListener("click", () => {
+      if (mode === "photo") co2Kind = s2.dataset.co2; else wcKind = s2.dataset.wc;
+      segs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    ranges.forEach(r2 => r2.addEventListener("input", update));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
