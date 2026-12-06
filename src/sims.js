@@ -124,7 +124,18 @@ const EVSIMS = (() => {
     c10_env_13_4: { label: () => BI("Biological Magnification", "जैविक वर्धन"), mount: b => envLab("magnify", b) },
     c9_sound_10_2_1: { label: () => BI("Needs a Medium", "माध्यम आवश्यक"), mount: b => soundLab("speed", b) },
     c9_sound_10_8_1: { label: () => BI("Echolocation", "प्रतिध्वनि स्थानन"), mount: b => soundLab("echo", b) },
-    c9_atomic_foundations_9_5_1: { label: () => BI("Covalent Formulae", "सहसंयोजित सूत्र"), mount: b => chemLab("formula", b) }
+    c9_atomic_foundations_9_5_1: { label: () => BI("Covalent Formulae", "सहसंयोजित सूत्र"), mount: b => chemLab("formula", b) },
+    /* Batch28 — thin-chapter fills: bond order + hypermetropia +8 reuses */
+    bondorder_single_double_and_triple_b: { label: () => BI("Single, Double, Triple", "एक, दो, तिगुना बंधन"), mount: b => carbonLab("bondorder", b) },
+    c10_eye_10_4: { label: () => BI("Hypermetropia", "निकटदृष्टि दोष"), mount: b => eyeLab("hyper", b) },
+    covalent_carbon_shares_it_does_not_: { label: () => BI("Carbon Shares Electrons", "कार्बन इलेक्ट्रॉन साझा"), mount: b => atomLab("covalent", b) },
+    c9_tissues_3_7: { label: () => BI("Epithelial Tissue", "उपकला ऊतक"), mount: b => tissueLab("types", b, "epi") },
+    c9_tissues_3_8: { label: () => BI("Connective Tissue", "संयोजी ऊतक"), mount: b => tissueLab("types", b, "con") },
+    c9_tissues_3_9: { label: () => BI("Muscular & Nervous", "पेशी व स्नायु"), mount: b => tissueLab("types", b, "mus") },
+    c9_diversity_12_6: { label: () => BI("Binomial Nomenclature", "द्विपदीय नामकरण"), mount: b => earthLab("taxonomy", b) },
+    c9_diversity_12_8: { label: () => BI("Viruses", "विषाणु"), mount: b => healthLab("pathogen", b) },
+    c10_eye_10_6: { label: () => BI("Dispersion & Spectrum", "वर्ण-विक्षेपण व वर्णक्रम"), mount: b => eyeLab("prism", b) },
+    c10_eye_10_7: { label: () => BI("Tyndall & Scattering", "टिंडल व प्रकीर्णन"), mount: b => mixLab("tyndall", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1512,7 +1523,7 @@ const EVSIMS = (() => {
   /* ============================================================
      Tissue lab — batch 26: five tissue types explorer.
      ============================================================ */
-  function tissueLab(mode, body) {
+  function tissueLab(mode, body, init) {
     const hint = BI("Pick a tissue — where it lives and what it does.",
                    "ऊतक चुनें — कहाँ रहता व क्या करता।");
     body.innerHTML =
@@ -1537,7 +1548,7 @@ const EVSIMS = (() => {
     const ttSegs = [...body.querySelectorAll("[data-tt]")];
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
-    let ttKind = "meri";
+    let ttKind = init || "meri";
     const T = {
       meri: [BI("Growing tips — root & shoot", "वृद्धि सिरे — जड़ व कली"),
              BI("Divides continuously", "निरंतर विभाजित"), "small cells, thin walls, no vacuoles"],
@@ -1680,6 +1691,7 @@ const EVSIMS = (() => {
       ttSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    ttSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2.dataset.tt === ttKind)));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
@@ -2573,12 +2585,18 @@ const EVSIMS = (() => {
     const hint = mode === "myopia"
       ? BI("Set the far point — the concave lens power follows.",
            "दूर बिंदु सेट करें — अवतल लेंस क्षमता अनुसरण करती।")
+      : mode === "hyper"
+      ? BI("Set the near point — the convex lens power follows.",
+           "निकट बिंदु सेट करें — उत्तल लेंस क्षमता अनुसरण करती।")
       : BI("Wider prism angle — bigger deviation, wider spectrum.",
            "चौड़ा प्रिज़्म कोण — अधिक विचलन, चौड़ा वर्णक्रम।");
     let controls = "";
     if (mode === "myopia") controls =
       '<label class="sim-ctl"><span>' + BI("Far point (m)", "दूर बिंदु (m)") + '</span>' +
       '<input type="range" min="1" max="5" step="1" value="2"><output>2</output></label>';
+    if (mode === "hyper") controls =
+      '<label class="sim-ctl"><span>' + BI("Near point (cm)", "निकट बिंदु (सेमी)") + '</span>' +
+      '<input type="range" min="40" max="100" step="5" value="50"><output>50</output></label>';
     if (mode === "prism") controls =
       '<label class="sim-ctl"><span>' + BI("Prism angle A", "प्रिज़्म कोण A") + '</span>' +
       '<input type="range" min="10" max="60" step="5" value="30"><output>30°</output></label>';
@@ -2626,6 +2644,17 @@ const EVSIMS = (() => {
         labB.textContent = BI("Lens type", "लेंस प्रकार");
         eq.textContent = "P = −1/f = −1/" + fp + " m";
         chip.textContent = BI("image pulled back onto the retina", "चित्र रेटिना पर वापस खिंचता");
+      } else if (mode === "hyper") {
+        const np = +ranges[0].value;
+        outs[0].textContent = np;
+        const fcm = (np * 25) / (np - 25);
+        const P = 100 / fcm;
+        reads[0].textContent = "+" + P.toFixed(2) + " D";
+        reads[1].textContent = BI("Convex lens", "उत्तल लेंस");
+        labA.textContent = BI("Correcting power", "सुधार क्षमता");
+        labB.textContent = BI("Lens type", "लेंस प्रकार");
+        eq.textContent = "f = (NP×25)/(NP−25) = " + fcm.toFixed(1) + " cm → P = +" + P.toFixed(2) + " D";
+        chip.textContent = BI("image pushed forward onto the retina", "चित्र रेटिना की ओर धकेला जाता");
       } else {
         const A = +ranges[0].value;
         outs[0].textContent = A + "°";
@@ -2677,6 +2706,42 @@ const EVSIMS = (() => {
         c.fillText(BI("concave", "अवतल"), 240, 320);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText("far point = " + fp + " m · P = " + (-1 / fp).toFixed(2) + " D", 320, 385);
+      } else if (mode === "hyper") {
+        const np = +ranges[0].value;
+        const fcm = (np * 25) / (np - 25);
+        const P = 100 / fcm;
+        /* eye outline */
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
+        c.beginPath(); c.ellipse(430, 200, 130, 100, 0, 0, Math.PI * 2); c.stroke();
+        /* retina */
+        c.strokeStyle = "#ef5350"; c.lineWidth = 6;
+        c.beginPath(); c.arc(430, 200, 95, -1.1, 1.1); c.stroke();
+        /* eye lens */
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
+        c.beginPath(); c.ellipse(330, 200, 14, 55, 0, 0, Math.PI * 2); c.stroke();
+        /* convex correction lens (biconvex silhouette) */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+        c.beginPath(); c.ellipse(240, 200, 12, 55, 0, 0, Math.PI * 2); c.stroke();
+        /* near object */
+        c.fillStyle = "#43a047"; c.fillRect(50, 150, 46, 34);
+        c.fillStyle = "#9fc3dd"; c.font = "700 11px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("near", "निकट"), 73, 210);
+        /* rays: from near object → convex converges onto retina */
+        c.strokeStyle = "rgba(255,209,102,.85)"; c.lineWidth = 2.5;
+        for (let k = -1; k <= 1; k++) {
+          c.beginPath();
+          c.moveTo(96, 167 + k * 10);
+          c.lineTo(240, 200 + k * 44);
+          c.lineTo(330, 200 + k * 30);
+          c.lineTo(520, 200 + k * 4);
+          c.stroke();
+        }
+        c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("convex", "उत्तल"), 240, 320);
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("near point", "निकट बिंदु"), 430, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("near point = " + np + " cm · P = +" + P.toFixed(2) + " D", 320, 385);
       } else {
         const A = +ranges[0].value;
         /* prism triangle grows with angle */
@@ -4077,7 +4142,10 @@ const EVSIMS = (() => {
   }
 
   function carbonLab(mode, body) {
-    const cHint = mode === "homologous"
+    const cHint = mode === "bondorder"
+      ? BI("One, two or three shared pairs — shorter and stronger.",
+           "एक, दो या तीन युग्म — छोटा व मज़बूत।")
+      : mode === "homologous"
       ? BI("Slide n — the chain grows by one CH₂ every step.",
            "n सरकाएँ — हर चरण में श्रृंखला एक CH₂ से बढ़ती।")
       : BI("Add soap — above CMC the micelle forms and lifts grease.",
@@ -4099,7 +4167,12 @@ const EVSIMS = (() => {
     const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
     if (!labA || !labB || !eq || !chip || !controls || !c) return;
     let ranges = [], outs = [];
-    if (mode === "homologous") {
+    if (mode === "bondorder") {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Bond order", "बंधन क्रम") +
+        '</span><input type="range" min="1" max="3" step="1" value="1"><output>1</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
+    } else if (mode === "homologous") {
       controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Carbon atoms (n)", "कार्बन परमाणु (n)") +
         '</span><input type="range" min="1" max="8" step="1" value="2"><output>2</output></label>';
       ranges = [...controls.querySelectorAll("input")];
@@ -4129,6 +4202,20 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "bondorder") {
+        const ord = +ranges[0].value;
+        outs[0].textContent = ord;
+        const LEN = { 1: 154, 2: 134, 3: 120 };
+        const EN = { 1: 347, 2: 614, 3: 839 };
+        const NAME = { 1: BI("single (C–C)", "एकल (C–C)"), 2: BI("double (C=C)", "दोहरा (C=C)"), 3: BI("triple (C≡C)", "तिगुना (C≡C)") };
+        reads[0].textContent = LEN[ord] + " pm";
+        reads[1].textContent = EN[ord] + " kJ/mol";
+        labA.textContent = BI("Bond length", "बंधन लंबाई");
+        labB.textContent = BI("Bond energy", "बंधन ऊर्जा");
+        eq.textContent = NAME[ord] + " · " + (ord === 1 ? "1 σ bond" : ord === 2 ? "1 σ + 1 π" : "1 σ + 2 π");
+        chip.textContent = BI("more shared pairs → shorter & stronger", "अधिक युग्म → छोटा व मज़बूत");
+        return;
+      }
       if (mode === "homologous") {
         const n = +ranges[0].value;
         outs[0].textContent = n;
@@ -4160,7 +4247,42 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
-      if (mode === "homologous") {
+      if (mode === "bondorder") {
+        const ord = +ranges[0].value;
+        const LEN = { 1: 154, 2: 134, 3: 120 };
+        /* two carbon nuclei */
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        const ax2 = 220, bx2 = 420, cy2 = 190;
+        c.beginPath(); c.arc(ax2, cy2, 34, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(bx2, cy2, 34, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826";
+        c.fillText("C", ax2, cy2 + 6); c.fillText("C", bx2, cy2 + 6);
+        /* bonds:1/2/3 parallel shared pairs */
+        const offs = ord === 1 ? [0] : ord === 2 ? [-16, 16] : [-24, 0, 24];
+        offs.forEach((off, idx) => {
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 9; c.lineCap = "round";
+          c.beginPath(); c.moveTo(ax2 + 36, cy2 + off); c.lineTo(bx2 - 36, cy2 + off); c.stroke();
+          /* pulsing electron pair */
+          const t2 = (pulse * 1.4 + idx * 0.3) % 1;
+          const px2 = ax2 + 36 + t2 * (bx2 - 72 - ax2 - 36 + 36);
+          c.fillStyle = "rgba(255,209,102,.9)";
+          c.beginPath(); c.arc(ax2 + 40 + t2 * (bx2 - 80 - ax2 - 40), cy2 + off, 5, 0, Math.PI * 2); c.fill();
+        });
+        /* length ruler */
+        c.strokeStyle = "#41607c"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(ax2, cy2 + 70); c.lineTo(bx2, cy2 + 70);
+        c.moveTo(ax2, cy2 + 62); c.lineTo(ax2, cy2 + 78);
+        c.moveTo(bx2, cy2 + 62); c.lineTo(bx2, cy2 + 78); c.stroke();
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(LEN[ord] + " pm", (ax2 + bx2) / 2, cy2 + 96);
+        /* sigma/pi labels */
+        c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(ord === 1 ? "σ only" : ord === 2 ? "σ + π" : "σ + 2π", 320, 80);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(ord === 1 ? BI("single — longest, weakest", "एकल — सबसे लंबा, कमज़ोर")
+          : ord === 2 ? BI("double — shorter, stronger", "दोहरा — छोटा, मज़बूत")
+                      : BI("triple — shortest, strongest", "तिगुना — सबसे छोटा, मज़बूत"), 320, 385);
+      } else if (mode === "homologous") {
         const n = +ranges[0].value;
         /* zigzag carbon chain */
         const seg = 60, x0 = 320 - ((n - 1) * seg) / 2;
