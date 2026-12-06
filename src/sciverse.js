@@ -534,6 +534,7 @@ const SCIVERSE = (function () {
           `}
           <div class="svf-figstudy" data-svf-study="${i}" hidden></div>
           ${figNote}
+          ${typeof EVSIMS !== "undefined" && EVSIMS.has(sp.id) ? `<button type="button" class="svf-sim svf-interactive" data-svf-sim="${esc(sp.id)}">▶ ${esc(BI("Try it", "प्रयोग करें"))} · ${esc(EVSIMS.label(sp.id))}</button>` : ""}
           <div class="svf-pnum">${spreadPage(i) + 1}</div>
         </div>
       </div>`;
@@ -694,6 +695,10 @@ const SCIVERSE = (function () {
           window.open(img.src, "_blank", "noopener");
         }
       };
+    });
+
+    book.querySelectorAll("[data-svf-sim]").forEach(btn => {
+      btn.onclick = e => { e.stopPropagation(); if (typeof EVSIMS !== "undefined") EVSIMS.open(btn.dataset.svfSim); };
     });
 
     const qBtn = $("svfStartQuiz");

@@ -1,0 +1,105 @@
+/* Try-It lab QA — the Ohm's law pilot (c10_electricity_11_3).
+   Always runs static checks against the built index.html; runs the full
+   functional test (slider math, drawing, close paths) when jsdom is
+   installed, and skips that part otherwise — same pattern as playwright
+   in label_geometry.js. */
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+
+const ROOT = path.resolve(__dirname, "..");
+const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+
+/* ----------------------------- static checks ----------------------------- */
+assert(html.includes("const EVSIMS="), "EVSIMS bundle missing from index.html");
+assert(html.includes("c10_electricity_11_3"), "Ohm's law lab not registered");
+assert(html.includes("data-svf-sim"), "spread template has no Try-It launcher");
+assert(/\.simmodal\{position:fixed/.test(html), "lab modal CSS missing");
+assert(/\.svf-sim\{/.test(html), "Try-It button CSS missing");
+assert(html.includes("Ohm's Law Lab"), "lab title missing");
+console.log("static: EVSIMS bundle, §11.3 registry, launcher template, modal CSS PASS");
+
+/* --------------------------- functional (jsdom) -------------------------- */
+let JSDOM = null;
+try { ({ JSDOM } = require("jsdom")); } catch (_) {}
+if (!JSDOM) {
+  console.log("SKIP functional sim test: jsdom not installed");
+  return;
+}
+
+const m = html.match(/<script>\s*const EVSIMS=[\s\S]*?<\/script>/);
+assert(m, "EVSIMS script block not extractable");
+const code = m[0].replace(/^<script>\s*/, "").replace(/<\/script>$/, "");
+
+const dom = new JSDOM("<!doctype html><html><body></body></html>", { pretendToBeVisual: true });
+const { window } = dom;
+const { document } = window;
+
+const drawn = [];
+const ctxStub = new Proxy({}, {
+  get(t, k) {
+    if (k === "fillText") return s => { drawn.push(String(s)); };
+    if (k === "measureText") return s => ({ width: String(s || "").length * 8 });
+    if (k === "canvas") return { width: 0, height: 0 };
+    return t[k] !== undefined ? t[k] : () => {};
+  },
+  set() { return true; }
+});
+window.HTMLCanvasElement.prototype.getContext = function () { return ctxStub; };
+
+const sandbox = {
+  document, window, console,
+  BI: en => en,
+  performance: { now: () => Date.now() },
+  requestAnimationFrame: () => 1,
+  cancelAnimationFrame: () => {},
+  ResizeObserver: class { observe() {} disconnect() {} },
+  devicePixelRatio: 1
+};
+require("vm").createContext(sandbox);
+require("vm").runInContext(code, sandbox);
+const EVSIMS = require("vm").runInContext("EVSIMS", sandbox);
+
+assert.strictEqual(EVSIMS.has("c10_electricity_11_3"), true, "registry misses §11.3");
+assert.strictEqual(EVSIMS.has("no_such_spread"), false, "registry accepts unknown ids");
+assert.strictEqual(EVSIMS.label("c10_electricity_11_3"), "Ohm's Law Lab");
+
+EVSIMS.open("c10_electricity_11_3");
+let ov = document.querySelector(".simmodal");
+assert(ov, "overlay not mounted");
+assert(ov.querySelector('[role="dialog"][aria-modal="true"]'), "dialog semantics missing");
+const sV = ov.querySelectorAll('input[type="range"]')[0];
+const sR = ov.querySelectorAll('input[type="range"]')[1];
+assert(sV && sR, "sliders missing");
+const reads = ov.querySelectorAll(".sim-read b");
+const outs = ov.querySelectorAll(".sim-ctl output");
+const eq = ov.querySelector(".sim-eq");
+assert.strictEqual(reads[0].textContent, "1.00 A", "initial I");
+assert.strictEqual(reads[1].textContent, "6.0 W", "initial P");
+assert.strictEqual(outs[0].textContent, "6 V", "initial V out");
+assert.strictEqual(outs[1].textContent, "6 Ω", "initial R out");
+assert.strictEqual(eq.textContent, "V = IR → 6 V = 1.00 A × 6 Ω", "initial equation");
+
+sV.value = "12"; sR.value = "3";
+sV.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(reads[0].textContent, "4.00 A", "I after V=12 R=3");
+assert.strictEqual(reads[1].textContent, "48.0 W", "P after V=12 R=3");
+assert.strictEqual(eq.textContent, "V = IR → 12 V = 4.00 A × 3 Ω", "equation after");
+assert.strictEqual(outs[0].textContent, "12 V", "V out after");
+assert(drawn.includes("V = IR"), "circuit law watermark not drawn");
+assert(drawn.includes("I (A)"), "graph axis label not drawn");
+assert(drawn.includes("A") && drawn.includes("V"), "gauge letters not drawn");
+
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "close button failed");
+
+EVSIMS.open("c10_electricity_11_3");
+document.querySelector(".simmodal").dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+assert(!document.querySelector(".simmodal"), "Escape failed");
+
+EVSIMS.open("c10_electricity_11_3");
+ov = document.querySelector(".simmodal");
+ov.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+assert(!document.querySelector(".simmodal"), "scrim click failed");
+
+console.log("functional: registry, mount, slider math, drawing, close paths PASS");
