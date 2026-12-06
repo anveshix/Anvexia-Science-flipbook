@@ -19,8 +19,8 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_work_energy (9) | ✅7_1 W = Fs cosθ (C) · ✅7_7 pendulum conservation (P) · ✅7_9 lever/pulley MA (D) · ⬜7_2–7_6/7_8 — (covered by W/energy labs) |
 | c9_atom (12) | ✅8_2_2 gold-foil (D) · ✅8_7 shells filling (C) · ✅8_8 valency (C) · rest — |
 | c9_atomic_foundations (12) | ✅9_4_1 covalent (batch10) · ✅9_4_2 ionic (batch10) · ✅ covalent formulae reuse (batch27 `9_5_1`) · rest — |
-| c9_sound (17) | ✅10_6 wave (batch10) · ✅10_6_3 speed (batch10) · ✅10_7_1 echo (batch10) · ✅ needs-medium speed reuse (batch27 `10_2_1`) · ✅ echolocation echo reuse (batch27 `10_8_1`) · rest — |
-| c9_reproduction9 (21) | ✅11_2_1 meiosis (batch10) · ✅11_2_3 pollination (batch10) · ✅ asexual + vegetative reuses (batch26 `11_1`, `11_1_1`) · rest — (reading; human-repro kept text-only) |
+| c9_sound (17) | ✅ **17/17 full sweep** — wave×7 + speed×2 + echo×3 + hearing×2 (batch10 + batch27 + batch29 `10_1`,`10_1_1`,`10_2`,`10_3`,`10_4`,`10_5`,`10_6_1`,`10_6_2`,`10_6_4`,`10_7`,`10_7_2`,`10_8`) |
+| c9_reproduction9 (21) | ✅11_2_1 meiosis (batch10) · ✅11_2_3 pollination (batch10) · ✅ asexual + vegetative (batch26) · ✅ plant sexual + variation reuses (batch29 `11_2_2`,`11_4`) · rest — (reading; human-repro kept text-only) |
 | c9_diversity (8) | ✅12_7 taxonomy (batch10) · ✅ five kingdoms (batch26 `12_2`) · ✅ binomial reuse (batch28 `12_6`) · ✅ viruses reuse (batch28 `12_8`) · rest — |
 | c9_earth (9) | ✅13_2 EM spectrum (G) · ✅13_5 water cycle (D) · rest — |
 | c9_matter (4) | ✅ **all4 shipped this batch**: particles (states), diffusion, evaporation+cooling, states compared |
@@ -34,8 +34,8 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 |---|---|
 | c10_reactions (9) | ✅balancing equations (C) · ✅displacement reactivity (D) · rest — |
 | c10_acids (9) | ✅pH scale slider (C, on neutralisation spread) · ✅titration (C, batch14 `c10_acids_2_4`) · ✅indicators (D, on acids salts spread) · rest — |
-| c10_metals (8) | ✅3_3 reactivity series (D, batch14 `c10_metals_3_3`) · ✅3_5 extraction steps (D, batch22 `c10_metals_3_5`) · rest — |
-| c10_carbon (16) | ✅ allotrope (batch14) · ✅ homologous (batch15) · ✅ micelle (batch15) · ✅ single/double/triple bond order (batch28 `bondorder_...`) · rest — |
+| c10_metals (8) | ✅3_3 reactivity (batch14) · ✅3_5 extraction (batch22) · ✅3_4 ionic reuse (batch29) · ✅3_6 refining reuse (batch29) · rest — |
+| c10_carbon (16) | ✅ allotrope (batch14) · ✅ homologous (batch15) · ✅ micelle (batch15) · ✅ bond order (batch28) · ✅ combustion blue/sooty (batch29) · ✅ catenation reuse (batch29) · rest — |
 | c10_life (9) | ✅ photosynthesis inputs/outputs (D, batch15 `c10_life_5_2`) · ✅ transpiration (batch15 `c10_life_5_7`) · ✅ digestion flow (D, batch18 `c10_life_5_4`) · ✅ respiration (batch18 `c10_life_5_5`) · rest — |
 | c10_control (8) | ✅ reflex arc animation (D, batch16 `c10_control_6_4`) · ✅ neuron structure (batch16 `c10_control_6_3`) · ✅6_1 tropic movements (D, batch18 `c10_control_6_1`) · ✅6_2 plant hormones/auxin (batch18 `c10_control_6_2`) · rest — |
 | c10_repro (9) | ✅ fission/budding animation (P, batch16 `c10_repro_7_2`) · ✅ pollination in plants (D, batch16 `c10_repro_7_4` reuses bioLab) · ✅7_3 vegetative propagation (batch22 `c10_repro_7_3`) · rest — |
