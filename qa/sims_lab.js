@@ -1317,4 +1317,39 @@ assert(ov.querySelector(".sim-read b").textContent.length > 2, "carbon covalent 
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "batch28 reuses close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch29: hearing + combustion + sound/metals/repro reuses ------------ */
+assert.strictEqual(EVSIMS.has("c9_sound_10_6_4"), true, "batch29 hearing missing");
+EVSIMS.open("c9_sound_10_6_4");
+ov = document.querySelector(".simmodal");
+let hrReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(hrReads[0].textContent, "Audible", "10^3 audible default");
+assert.strictEqual(hrReads[1].textContent, "Humans, birds", "audible heard by");
+let hrR = ov.querySelector('input[type="range"]');
+hrR.value = "5"; hrR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(hrReads[0].textContent, "Ultrasonic", "10^5 ultrasonic");
+hrR.value = "0"; hrR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(hrReads[0].textContent, "Infrasonic", "10^0 infrasonic");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "hearing closes cleanly");
+EVSIMS.open("combustion_clean_blue_flame_or_sooty_");
+ov = document.querySelector(".simmodal");
+let cbReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(cbReads[0].textContent, "Clean blue", "methane clean blue");
+let cbR = ov.querySelector('input[type="range"]');
+cbR.value = "1"; cbR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(cbReads[0].textContent, "Sooty yellow", "ethyne sooty yellow");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "combustion closes cleanly");
+const b29Reuse = ["c9_sound_10_1", "c9_sound_10_8", "catenation_why_carbon_makes_millions_",
+  "c10_metals_3_4", "c10_metals_3_6", "c9_reproduction9_11_4", "c9_reproduction9_11_2_2"];
+for (const rid of b29Reuse) {
+  assert.strictEqual(EVSIMS.has(rid), true, "b29 reuse missing " + rid);
+  EVSIMS.open(rid);
+  ov = document.querySelector(".simmodal");
+  assert(ov.querySelectorAll(".sim-read b").length === 2, rid + " reads present");
+  assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " reads populated");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+}
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

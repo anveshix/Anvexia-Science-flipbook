@@ -135,7 +135,26 @@ const EVSIMS = (() => {
     c9_diversity_12_6: { label: () => BI("Binomial Nomenclature", "द्विपदीय नामकरण"), mount: b => earthLab("taxonomy", b) },
     c9_diversity_12_8: { label: () => BI("Viruses", "विषाणु"), mount: b => healthLab("pathogen", b) },
     c10_eye_10_6: { label: () => BI("Dispersion & Spectrum", "वर्ण-विक्षेपण व वर्णक्रम"), mount: b => eyeLab("prism", b) },
-    c10_eye_10_7: { label: () => BI("Tyndall & Scattering", "टिंडल व प्रकीर्णन"), mount: b => mixLab("tyndall", b) }
+    c10_eye_10_7: { label: () => BI("Tyndall & Scattering", "टिंडल व प्रकीर्णन"), mount: b => mixLab("tyndall", b) },
+    /* Batch29 — sound full sweep + combustion + metals/repro reuses */
+    c9_sound_10_1: { label: () => BI("Production of Sound", "ध्वनि उत्पादन"), mount: b => soundLab("wave", b) },
+    c9_sound_10_1_1: { label: () => BI("Tuning Fork", "स्वर-यंत्र"), mount: b => soundLab("wave", b) },
+    c9_sound_10_2: { label: () => BI("Propagation of Sound", "ध्वनि प्रसार"), mount: b => soundLab("speed", b) },
+    c9_sound_10_3: { label: () => BI("Sound Waves", "ध्वनि तरंगें"), mount: b => soundLab("wave", b) },
+    c9_sound_10_4: { label: () => BI("Energy of Sound Waves", "ध्वनि तरंग ऊर्जा"), mount: b => soundLab("wave", b) },
+    c9_sound_10_5: { label: () => BI("Graphical Sound Wave", "आलेखित ध्वनि तरंग"), mount: b => soundLab("wave", b) },
+    c9_sound_10_6_1: { label: () => BI("Wavelength, Frequency, Period", "\u0932\u0902\u092c\u093e\u0908, \u0906\u0935\u0943\u0924\u094d\u0924\u093f, \u0915\u093e\u0932"), mount: b => soundLab("wave", b) },
+    c9_sound_10_6_2: { label: () => BI("Amplitude & Intensity", "\u0906\u092f\u093e\u092e \u0935 \u0924\u0940\u0935\u094d\u0930"), mount: b => soundLab("wave", b) },
+    c9_sound_10_6_4: { label: () => BI("Human Perception of Sound", "\u0927\u094d\u0935\u0928\u093f \u0905\u0928\u0941\u092d\u0935"), mount: b => soundLab("hearing", b) },
+    c9_sound_10_7: { label: () => BI("Reflection of Sound", "\u0927\u094d\u0935\u0928\u093f \u092a\u094d\u0930\u0924\u093f\u092b\u0932\u0928"), mount: b => soundLab("echo", b) },
+    c9_sound_10_7_2: { label: () => BI("Reverberation", "\u092a\u094d\u0930\u0924\u093f\u0927\u094d\u0935\u0928\u093f"), mount: b => soundLab("echo", b) },
+    c9_sound_10_8: { label: () => BI("Ultra & Infrasonic Waves", "\u0905\u0927\u0935\u0924\u0930 \u0935 \u0905\u0927\u0935\u091a\u093e\u0930"), mount: b => soundLab("hearing", b) },
+    combustion_clean_blue_flame_or_sooty_: { label: () => BI("Clean Blue or Sooty?", "\u0938\u094d\u0935\u091a\u094d\u092b \u0928\u0940\u0932\u0940 \u092f\u093e \u0927\u0941\u0901\u093e\u0908\u0902?"), mount: b => carbonLab("combustion", b) },
+    catenation_why_carbon_makes_millions_: { label: () => BI("Catenation", "\u0936\u0943\u0902\u0916\u0932\u0928"), mount: b => carbonLab("homologous", b) },
+    c10_metals_3_4: { label: () => BI("Ionic Compound Properties", "\u0906\u092f\u0928\u093f\u0915 \u092f\u094c\u0917\u093f\u0915"), mount: b => atomLab("ionic", b) },
+    c10_metals_3_6: { label: () => BI("Refining & Electrolysis", "\u0936\u0941\u0926\u094d\u0927\u093f \u0935 \u0935\u0948\u0926\u094d\u092f\u0941\u0924\u093f-\u0905\u092a\u091a\u092f\u0928"), mount: b => chemLab("extract", b) },
+    c9_reproduction9_11_4: { label: () => BI("Variation in Strategies", "\u0930\u0923\u0928\u094b\u0902 \u092e\u0947\u0902 \u092d\u093f\u0928\u094d\u0928\u0924\u093e"), mount: b => bioLab("variation", b) },
+    c9_reproduction9_11_2_2: { label: () => BI("Sexual Reproduction in Plants", "\u092a\u094c\u0927\u094b\u0902 \u092e\u0947\u0902 \u0932\u0948\u0902\u0917\u093f\u0915 \u091c\u0928\u0928"), mount: b => bioLab("pollination", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -4142,7 +4161,10 @@ const EVSIMS = (() => {
   }
 
   function carbonLab(mode, body) {
-    const cHint = mode === "bondorder"
+    const cHint = mode === "combustion"
+      ? BI("Saturated burns clean blue — unsaturated soots up yellow.",
+           "संतृप्त नीली जलती — असंतृप्त पीली धुआँ।")
+      : mode === "bondorder"
       ? BI("One, two or three shared pairs — shorter and stronger.",
            "एक, दो या तीन युग्म — छोटा व मज़बूत।")
       : mode === "homologous"
@@ -4175,6 +4197,11 @@ const EVSIMS = (() => {
     } else if (mode === "homologous") {
       controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Carbon atoms (n)", "कार्बन परमाणु (n)") +
         '</span><input type="range" min="1" max="8" step="1" value="2"><output>2</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
+    } else if (mode === "combustion") {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Fuel", "इंधन") + '</span>' +
+        '<input type="range" min="0" max="1" step="1" value="0"><output>CH\u2084</output></label>';
       ranges = [...controls.querySelectorAll("input")];
       outs = [...controls.querySelectorAll("output")];
     } else {
@@ -4214,6 +4241,19 @@ const EVSIMS = (() => {
         labB.textContent = BI("Bond energy", "बंधन ऊर्जा");
         eq.textContent = NAME[ord] + " · " + (ord === 1 ? "1 σ bond" : ord === 2 ? "1 σ + 1 π" : "1 σ + 2 π");
         chip.textContent = BI("more shared pairs → shorter & stronger", "अधिक युग्म → छोटा व मज़बूत");
+        return;
+      }
+      if (mode === "combustion") {
+        const unsat = +ranges[0].value === 1;
+        outs[0].textContent = unsat ? "C\u2082H\u2082" : "CH\u2084";
+        reads[0].textContent = unsat ? BI("Sooty yellow", "धुँआँ पीली") : BI("Clean blue", "स्वच्छ नीली");
+        reads[1].textContent = unsat ? BI("Unsaturated (triple bond)", "असंतृप्त (तिगुना बंधन)") : BI("Saturated (single bonds)", "संतृप्त (एकल बंधन)");
+        labA.textContent = BI("Flame", "ज्वाला");
+        labB.textContent = BI("Fuel type", "इंधन प्रकार");
+        eq.textContent = unsat ? "2 C\u2082H\u2082 + 5 O\u2082 \u2192 4 CO\u2082 + 2 H\u2082O"
+                               : "CH\u2084 + 2 O\u2082 \u2192 CO\u2082 + 2 H\u2082O";
+        chip.textContent = unsat ? BI("incomplete mixing → glowing carbon particles (soot)", "\u0905\u092a\u0942\u0930\u094d\u0923 \u092e\u093f\u0936\u094d\u0930\u0923 \u2014 \u091a\u093f\u0915\u0928\u093e \u0915\u0923\u093e (\u0927\u0941\u0901\u093e)")
+                                : BI("complete combustion — blue flame, no soot", "\u0938\u0902\u092a\u0942\u0930\u094d\u0923 \u0926\u0939\u0928 \u2014 \u0928\u0940\u0932\u0940 \u091c\u094d\u0935\u093e\u0932\u093e, \u0915\u094b\u0908 \u0927\u0941\u0901\u093e \u0928\u0939\u0940\u0902");
         return;
       }
       if (mode === "homologous") {
@@ -4282,6 +4322,67 @@ const EVSIMS = (() => {
         c.fillText(ord === 1 ? BI("single — longest, weakest", "एकल — सबसे लंबा, कमज़ोर")
           : ord === 2 ? BI("double — shorter, stronger", "दोहरा — छोटा, मज़बूत")
                       : BI("triple — shortest, strongest", "तिगुना — सबसे छोटा, मज़बूत"), 320, 385);
+      } else if (mode === "combustion") {
+        const unsat = +ranges[0].value === 1;
+        /* burner + flame */
+        c.fillStyle = "#78909c"; c.fillRect(300, 330, 40, 46);
+        c.fillStyle = "#546e7a"; c.fillRect(280, 376, 80, 14);
+        const fl = (pulse * 3) % 1;
+        if (unsat) {
+          /* sooty yellow flame + black particles */
+          c.fillStyle = "rgba(255,213,79,.9)";
+          c.beginPath();
+          c.moveTo(320, 330);
+          c.quadraticCurveTo(356, 280, 320, 220 - fl * 14);
+          c.quadraticCurveTo(284, 280, 320, 330);
+          c.fill();
+          c.fillStyle = "rgba(255,241,118,.95)";
+          c.beginPath();
+          c.moveTo(320, 330);
+          c.quadraticCurveTo(342, 296, 320, 262);
+          c.quadraticCurveTo(298, 296, 320, 330);
+          c.fill();
+          c.fillStyle = "#263238";
+          for (let k = 0; k < 8; k++) {
+            const t2 = ((pulse * 0.7 + k * 0.125) % 1);
+            const px2 = 320 + Math.sin(k * 2.4) * (14 + t2 * 40);
+            const py2 = 250 - t2 * 150;
+            c.beginPath(); c.arc(px2, py2, 4 + t2 * 4, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = "#5b7893"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("sooty yellow — carbon particles glow", "धुँआँ पीली — कार्बन कण चमकते"), 320, 70);
+        } else {
+          /* clean blue flame */
+          c.fillStyle = "rgba(66,165,245,.9)";
+          c.beginPath();
+          c.moveTo(320, 330);
+          c.quadraticCurveTo(352, 276, 320, 216 - fl * 10);
+          c.quadraticCurveTo(288, 276, 320, 330);
+          c.fill();
+          c.fillStyle = "rgba(100,181,246,.95)";
+          c.beginPath();
+          c.moveTo(320, 330);
+          c.quadraticCurveTo(340, 292, 320, 258);
+          c.quadraticCurveTo(300, 292, 320, 330);
+          c.fill();
+          c.fillStyle = "#90caf9";
+          c.beginPath();
+          c.moveTo(320, 330);
+          c.quadraticCurveTo(330, 308, 320, 292);
+          c.quadraticCurveTo(310, 308, 320, 330);
+          c.fill();
+          c.fillStyle = "#5b7893"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("clean blue — complete combustion", "स्वच्छ नीली — संपूर्ण दहन"), 320, 70);
+        }
+        /* equation plate */
+        c.fillStyle = "#0a1826"; c.fillRect(120, 96, 400, 54);
+        c.strokeStyle = "#41607c"; c.lineWidth = 2; c.strokeRect(120, 96, 400, 54);
+        c.fillStyle = "#eaf6ff"; c.font = "700 16px Georgia,serif"; c.textAlign = "center";
+        c.fillText(unsat ? "2 C\u2082H\u2082 + 5 O\u2082 \u2192 4 CO\u2082 + 2 H\u2082O"
+                         : "CH\u2084 + 2 O\u2082 \u2192 CO\u2082 + 2 H\u2082O", 320, 130);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(unsat ? BI("triple bond \u2014 needs more O\u2082, mixes poorly", "\u0924\u093f\u0917\u0941\u0928\u093e \u092c\u0902\u0927\u0928 \u2014 \u0905\u0927\u093f\u0915 O\u2082, \u092e\u093f\u0936\u094d\u0930\u0923 \u0916\u0930\u093e\u093c")
+                        : BI("single bonds \u2014 mixes fully with O\u2082", "\u090f\u0915\u0932 \u092c\u0902\u0927\u0928 \u2014 O\u2082 \u0938\u0947 \u092a\u0942\u0930\u094d\u0923 \u092e\u093f\u0936\u094d\u0930\u0923"), 320, 392);
       } else if (mode === "homologous") {
         const n = +ranges[0].value;
         /* zigzag carbon chain */
@@ -5527,7 +5628,9 @@ const EVSIMS = (() => {
       speed: BI("Warmer air — faster sound.",
                 "गर्म हवा — तेज़ ध्वनि।"),
       echo: BI("Double the distance — double the wait for the echo.",
-               "दूरी दुगुनी — प्रतिध्वनि में दुगुनी देरी।")
+               "दूरी दुगुनी — प्रतिध्वनि में दुगुनी देरी।"),
+      hearing: BI("Slide the exponent — where does this frequency fall?",
+                  "घातक चलाएँ — यह आवृत्ति कहाँ पड़ती है?")
     }[mode];
     const ctl = {
       wave: '<label class="sim-ctl"><span>' + BI("Frequency f", "आवृत्ति f") + '</span>' +
@@ -5537,7 +5640,9 @@ const EVSIMS = (() => {
       speed: '<label class="sim-ctl"><span>' + BI("Air temperature", "वायु ताप") + '</span>' +
         '<input type="range" min="0" max="50" step="1" value="20"><output>20 °C</output></label>',
       echo: '<label class="sim-ctl"><span>' + BI("Distance to wall", "भित्ति तक दूरी") + '</span>' +
-        '<input type="range" min="10" max="500" step="10" value="170"><output>170 m</output></label>'
+        '<input type="range" min="10" max="500" step="10" value="170"><output>170 m</output></label>',
+      hearing: '<label class="sim-ctl"><span>' + BI("Frequency (10ⁿ Hz)", "आवृत्ति (10ⁿ Hz)") + '</span>' +
+        '<input type="range" min="0" max="5" step="1" value="3"><output>10³ Hz</output></label>'
     }[mode];
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Sound wave · ध्वनि तरंग"></canvas></div>' +
@@ -5585,7 +5690,7 @@ const EVSIMS = (() => {
         chip.textContent = T >= 35 ? BI("hot air — faster molecules, faster sound", "गर्म हवा — तेज़ अणु, तेज़ ध्वनि")
           : T <= 10 ? BI("cold air — slower sound", "ठंडी हवा — धीमी ध्वनि")
                     : BI("sound needs a medium — it travels in air", "ध्वनि को माध्यम चाहिए — हवा में चलती");
-      } else {
+      } else if (mode === "echo") {
         const d = +ranges[0].value;
         outs[0].textContent = d + " m";
         const t = 2 * d / 340;
@@ -5596,6 +5701,21 @@ const EVSIMS = (() => {
         eq.textContent = BI("time = 2d / v → 2×" + d + " /340 = " + t.toFixed(2) + " s",
                             "समय =2d / v →2×" + d + " /340 = " + t.toFixed(2) + " s");
         chip.textContent = BI("sound goes there and back —2d", "ध्वनि जाती और लौटती —2d");
+      } else {
+        const n = +ranges[0].value;
+        const freq = Math.pow(10, n);
+        outs[0].textContent = "10" + ["\u2070","\u00b9","\u00b2","\u00b3","\u2074","\u2075"][n] + " Hz";
+        const band = freq < 20 ? "infrasonic" : freq > 20000 ? "ultrasonic" : "audible";
+        reads[0].textContent = band.charAt(0).toUpperCase() + band.slice(1);
+        reads[1].textContent = band === "infrasonic" ? BI("Elephants, whales", "\u0939\u093e\u0925\u0940, \u0935\u094d\u0939\u0947\u0932")
+          : band === "ultrasonic" ? BI("Bats, dolphins, scans", "\u091a\u092e\u0917\u093e\u0926\u0921\u093c, \u0921\u0949\u0932\u094d\u092b\u093c\u093f\u0928, \u0938\u094d\u0915\u0948\u0928")
+          : BI("Humans, birds", "\u092e\u0928\u0941\u0937\u094d\u092f, \u092a\u0915\u094d\u0937\u0940");
+        labA.textContent = BI("Range", "\u0936\u094d\u0930\u0947\u0923\u0940");
+        labB.textContent = BI("Heard by", "\u0938\u0941\u0928\u0928\u0947 \u0935\u093e\u0932\u0947");
+        eq.textContent = "human window:20 \u201320,000 Hz \u00b7 f = " + freq.toLocaleString("en") + " Hz";
+        chip.textContent = band === "infrasonic" ? BI("below hearing \u2014 herds rumble across km", "\u0936\u094d\u0930\u0935\u0923 \u0938\u0947 \u0928\u0940\u091a\u0947 \u2014 \u091d\u0941\u0902\u0921 \u0915\u093f\u092e\u0940 \u0924\u0915 \u0917\u0941\u0928\u0917\u0941\u0928\u093e\u0939\u091f")
+          : band === "ultrasonic" ? BI("bats echolocate \u00b7 hospital ultrasound", "\u092c\u0932\u0942\u0928 \u0907\u0915\u094b\u0932\u094b\u0915\u0947\u0936\u0928 \u00b7 \u0905\u0938\u094d\u092a\u0924\u093e\u0932 \u0905\u0932\u094d\u091f\u094d\u0930\u093e\u0938\u093e\u0909\u0902\u0921")
+                                  : BI("the window of human hearing", "\u092e\u093e\u0928\u0935 \u0936\u094d\u0930\u0935\u0923 \u0915\u0940 \u0916\u093f\u0921\u0915\u0940");
       }
     }
     function draw() {
@@ -5652,7 +5772,7 @@ const EVSIMS = (() => {
         c.fillStyle = "#5b7893";
         c.fillText(BI("warmer → faster molecules → faster compression waves",
                       "गर्म → तेज़ अणु → तेज़ संपीड़न तरंगें"), 320, 375);
-      } else {
+      } else if (mode === "echo") {
         const d = +ranges[0].value;
         /* person + wall */
         c.fillStyle = "#eaf6ff";
@@ -5687,6 +5807,32 @@ const EVSIMS = (() => {
         c.fillText(BI("echo after ", "प्रतिध्वनि ") + t.toFixed(2) + " s", 330, 120);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText("v =340 m/s", 330, 146);
+      } else {
+        const n = +ranges[0].value;
+        const freq = Math.pow(10, n);
+        const x0 = 60, x1 = 580, yb = 240;
+        const bandX = f2 => x0 + (Math.log10(Math.max(1, f2)) / 5) * (x1 - x0);
+        c.fillStyle = "#455a64"; c.fillRect(x0, yb - 26, bandX(20) - x0, 52);
+        c.fillStyle = "#43a047"; c.fillRect(bandX(20), yb - 26, bandX(20000) - bandX(20), 52);
+        c.fillStyle = "#ffd166"; c.fillRect(bandX(20000), yb - 26, x1 - bandX(20000), 52);
+        c.strokeStyle = "#0a1826"; c.lineWidth = 2; c.strokeRect(x0, yb - 26, x1 - x0, 52);
+        c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("infrasonic", "\u0905\u0927\u0935\u091a\u093e\u0930\u0938\u094d\u0928\u093e"), (x0 + bandX(20)) / 2, yb + 46);
+        c.fillText(BI("audible20\u201320k", "\u0936\u094d\u0930\u0935\u094d\u092f20\u201320k"), (bandX(20) + bandX(20000)) / 2, yb + 46);
+        c.fillText(BI("ultrasonic", "\u0905\u0927\u0935\u091a\u093e\u0930"), (bandX(20000) + x1) / 2, yb + 46);
+        const mx2 = Math.min(x1, Math.max(x0, bandX(freq)));
+        c.fillStyle = "#eaf6ff";
+        c.beginPath(); c.moveTo(mx2, yb - 40); c.lineTo(mx2 - 10, yb - 58); c.lineTo(mx2 + 10, yb - 58); c.closePath(); c.fill();
+        c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(mx2, yb - 40); c.lineTo(mx2, yb + 26); c.stroke();
+        c.fillStyle = "#ffd166"; c.font = "700 14px Arial,sans-serif";
+        c.fillText((freq >= 1000 ? (freq / 1000) + " kHz" : freq + " Hz"), mx2, yb - 66);
+        c.fillStyle = "#5b7893"; c.font = "600 11px Arial,sans-serif";
+        c.fillText(BI("whales", "\u0935\u094d\u0939\u0947\u0932"), (x0 + bandX(20)) / 2, yb - 80);
+        c.fillText(BI("you + birds", "\u0906\u092a + \u092a\u0915\u094d\u0937\u0940"), (bandX(20) + bandX(20000)) / 2, yb - 80);
+        c.fillText(BI("bats + scans", "\u091a\u092e\u0917\u093e\u0926\u0921\u093c + \u0938\u094d\u0915\u0948\u0928"), (bandX(20000) + x1) / 2, yb - 80);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("hearing range \u2014 log scale", "\u0936\u094d\u0930\u0935\u0923 \u0915\u094d\u0937\u0947\u0924\u094d\u0930 \u2014 \u0932\u0949\u0917 \u092e\u093e\u092a\u0915"), 320, 60);
       }
     }
     function fit() {
