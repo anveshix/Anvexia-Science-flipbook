@@ -34,7 +34,12 @@ const EVSIMS = (() => {
     c9_forces_6_9: { label: () => BI("Conservation of Momentum", "संवेग संरक्षण"), mount: b => forceLab("momentum", b) },
     c9_work_energy_7_1: { label: () => BI("Work = F·s·cosθ", "कार्य = F·s·cosθ"), mount: b => workLab("work", b) },
     c9_work_energy_7_7: { label: () => BI("Energy Conservation", "ऊर्जा संरक्षण"), mount: b => workLab("pendulum", b) },
-    c9_work_energy_7_9: { label: () => BI("Levers & Pulleys", "पाटा व खिंचाई"), mount: b => workLab("machine", b) }
+    c9_work_energy_7_9: { label: () => BI("Levers & Pulleys", "पाटा व खिंचाई"), mount: b => workLab("machine", b) },
+    c9_atom_8_2_2: { label: () => BI("Gold-Foil Experiment", "स्वर्ण-पत्र प्रयोग"), mount: b => atomLab("foil", b) },
+    c9_atom_8_7: { label: () => BI("Electron Shells", "इलेक्ट्रॉन कक्षाएँ"), mount: b => atomLab("shells", b) },
+    c9_atom_8_8: { label: () => BI("Valency & Electron Dots", "संयोजकता व बिंदु"), mount: b => atomLab("valency", b) },
+    c9_atomic_foundations_9_4_1: { label: () => BI("Covalent Sharing", "सहसंयोजक साझा"), mount: b => atomLab("covalent", b) },
+    c9_atomic_foundations_9_4_2: { label: () => BI("Ionic Transfer", "आयनिक हस्तांतरण"), mount: b => atomLab("ionic", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -770,6 +775,318 @@ const EVSIMS = (() => {
     return () => {
       cancelAnimationFrame(raf); ro.disconnect();
       ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Atom labs — batch 8 (c9_atom + c9_atomic_foundations):
+     gold-foil, shell filling, valency dots, covalent sharing,
+     ionic transfer.
+     ============================================================ */
+  function atomLab(mode, body) {
+    const shellsOf = Z => {
+      const caps = [2, 8, 8, 2], sh = [];
+      let z = Z;
+      for (const cap of caps) { if (z <= 0) break; sh.push(Math.min(cap, z)); z -= Math.min(cap, z); }
+      return sh;
+    };
+    const isNoble = Z => Z === 2 || Z === 10 || Z === 18;
+    const SYMBOLS = ["", "H", "He", "Li", "Be", "B", "C", "N", "O", "F", "Ne",
+                     "Na", "Mg", "Al", "Si", "P", "S", "Cl", "Ar", "K", "Ca"];
+    const hint = {
+      foil: BI("Most α pass through — the atom is mostly empty space.",
+               "अधिकांश α गुज़रते हैं — परमाणु ज़्यादातर खाली है।"),
+      shells: BI("Fill the shells —2,8,8,2 — watch them orbit.",
+                 "कक्षाएँ भरें —2,8,8,2 — परिक्रमा देखें।"),
+      valency: BI("Outermost electrons decide how atoms bond.",
+                  "बाह्यतम इलेक्ट्रॉन बंधन तय करते हैं।"),
+      covalent: BI("Sharing pairs — single, double, triple.",
+                   "साझा युग्म — एकल, दोहरी, तिहरी।"),
+      ionic: BI("Metal hands its electron over — ions attract.",
+                 "धातु अपना इलेक्ट्रॉन देती है — आयन आकर्षित।")
+    }[mode];
+    let controls = "";
+    if (mode === "foil") controls =
+      '<label class="sim-ctl"><span>' + BI("Foil thickness", "पत्र की मोटाई") + '</span>' +
+      '<input type="range" min="0" max="5" step="1" value="0"><output>0</output></label>';
+    if (mode === "shells" || mode === "valency") controls =
+      '<label class="sim-ctl"><span>' + BI("Atomic number Z", "परमाणु क्रमांक Z") + '</span>' +
+      '<input type="range" min="1" max="20" step="1" value="8"><output>Z = 8</output></label>';
+    if (mode === "covalent") controls =
+      '<label class="sim-ctl"><span>' + BI("Shared pairs", "साझा युग्म") + '</span>' +
+      '<input type="range" min="1" max="3" step="1" value="1"><output>1</output></label>';
+    if (mode === "ionic") controls =
+      '<div class="sim-seg" role="group" aria-label="Compound · यौगिक">' +
+      '<button type="button" data-ion="nacl" aria-pressed="true">NaCl</button>' +
+      '<button type="button" data-ion="mgo" aria-pressed="false">MgO</button></div>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Atomic model · परमाणु मॉडल"></canvas></div>' +
+      '<div class="sim-panel">' +
+      '<p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + BI("NCERT atomic structure · परमाणु संरचना", "परमाणु संरचना") + '</p>' +
+      '</div>';
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const ionSegs = [...body.querySelectorAll("[data-ion]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let ionKind = "nacl";
+    const foilParts = [];
+    for (let i = 0; i < 40; i++) foilParts.push({ y: 60 + (i * 37) % 280, t: (i * 0.17) % 1, kind: i % 7 });
+
+    function update() {
+      if (mode === "foil") {
+        const n = +ranges[0].value;
+        outs[0].textContent = n;
+        const passed = Math.round(100 * Math.pow(0.8, n));
+        reads[0].textContent = passed + "%";
+        reads[1].textContent = (100 - passed) + "%";
+        labA.textContent = BI("Passed straight through", "सीधे गुज़रे");
+        labB.textContent = BI("Deflected", "प्रवीण");
+        eq.textContent = BI("α + gold foil → most pass, few deflect",
+                            "α + स्वर्ण पत्र → अधिकांश गुज़रें, कुछ विक्षेपित");
+        chip.textContent = n === 0 ? BI("empty space — nothing to hit", "खाली स्थान — टक्कर नहीं")
+          : n >= 4 ? BI("rare large-angle bounce → dense nucleus", "दुर्लभ बड़ा कोण → घना नाभिक")
+                   : BI("small deflections — positive nucleus", "लघु विक्षेपण → धनात्मक नाभिक");
+      } else if (mode === "shells") {
+        const Z = +ranges[0].value;
+        outs[0].textContent = "Z = " + Z;
+        const sh = shellsOf(Z);
+        reads[0].textContent = sh.join(",");
+        reads[1].textContent = String(sh[sh.length - 1]);
+        labA.textContent = BI("Configuration", "विन्यास");
+        labB.textContent = BI("Outermost shell", "बाह्यतम कक्षा");
+        eq.textContent = BI(SYMBOLS[Z] + " → shells " + sh.join(" + "), SYMBOLS[Z] + " → कक्षाएँ " + sh.join(" + "));
+        chip.textContent = isNoble(Z) ? BI("noble gas — full outer shell", "उत्कृष्ट गैस — पूर्ण बाह्य कक्षा")
+          : sh[sh.length - 1] === 1 ? BI("reactive — gives away one electron", "अभिक्रियाशील — एक इलेक्ट्रॉन देता")
+                                    : BI("wants to complete its shell", "कक्षा पूर्ण करना चाहता");
+      } else if (mode === "valency") {
+        const Z = +ranges[0].value;
+        outs[0].textContent = "Z = " + Z;
+        const sh = shellsOf(Z);
+        const val = isNoble(Z) ? 0 : sh[sh.length - 1];
+        const withH = val > 4 ? 8 - val : val;
+        reads[0].textContent = String(val);
+        reads[1].textContent = withH + " H";
+        labA.textContent = BI("Valency", "संयोजकता");
+        labB.textContent = BI("Bonds with H", "H से बंधन");
+        eq.textContent = BI(SYMBOLS[Z] + " · dots = " + val + " · octet need = " + (val > 4 ? 8 - val : val),
+                            SYMBOLS[Z] + " · बिंदु = " + val + " · ऑक्टेट आवश्यक = " + (val > 4 ? 8 - val : val));
+        chip.textContent = val === 0 ? BI("noble gas — valency zero", "उत्कृष्ट गैस — संयोजकता शून्य")
+          : Z <= 3 || Z === 11 || Z === 12 || Z === 13 || Z === 19 || Z === 20
+            ? BI("metal — loses electrons", "धातु — इलेक्ट्रॉन त्यागती")
+            : BI("non-metal — shares or gains", "अधातु — साझा या ग्रहण");
+      } else if (mode === "covalent") {
+        const pairs = +ranges[0].value;
+        outs[0].textContent = pairs;
+        const bond = ["", "single", "double", "triple"][pairs];
+        reads[0].textContent = bond;
+        reads[1].textContent = pairs + " pair" + (pairs > 1 ? "s" : "");
+        labA.textContent = BI("Bond", "बंधन");
+        labB.textContent = BI("Shared pairs", "साझा युग्म");
+        eq.textContent = BI("A" + ["", "–", "=", "≡"][pairs] + "B · " + pairs + " shared electron pair" + (pairs > 1 ? "s" : ""),
+                            "A" + ["", "–", "=", "≡"][pairs] + "B · " + pairs + " साझा इलेक्ट्रॉन युग्म");
+        chip.textContent = BI("non-metals share to complete octets", "अधातु ऑक्टेट हेतु साझा करते");
+      } else {
+        const mgo = ionKind === "mgo";
+        reads[0].textContent = mgo ? "2 electrons" : "1 electron";
+        reads[1].textContent = mgo ? "Mg²⁺ O²⁻" : "Na⁺ Cl⁻";
+        labA.textContent = BI("Transferred", "हस्तांतरित");
+        labB.textContent = BI("Ions formed", "बने आयन");
+        eq.textContent = mgo ? "Mg → Mg²⁺ + 2e⁻ · O + 2e⁻ → O²⁻"
+                             : "Na → Na⁺ + e⁻ · Cl + e⁻ → Cl⁻";
+        chip.textContent = BI("opposite charges attract — ionic bond", "विपरीत आवेश आकर्षित — आयनिक बंधन");
+      }
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH);
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "foil") {
+        const n = +ranges[0].value;
+        /* gun */
+        c.fillStyle = "#8a6d3b"; c.fillRect(40, 170, 70, 60);
+        c.fillStyle = "#eaf6ff"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("α source", 75, 248);
+        /* foil */
+        c.fillStyle = "rgba(255,209,102," + (0.25 + n * 0.14) + ")";
+        c.fillRect(330, 40, 10 + n * 3, 320);
+        c.fillStyle = "#ffd166"; c.fillText("Au foil", 345, 30);
+        /* particles */
+        foilParts.forEach(p2 => {
+          const t2 = (p2.t + pulse * 0.45) % 1;
+          const x2 = 110 + t2 * 480;
+          let y2 = p2.y, deflected = false;
+          if (x2 > 335 && p2.kind < n + 1 && p2.kind % 3 !== 2) {
+            deflected = true;
+            const push = (x2 - 335) * (0.25 + (p2.kind % 3) * 0.3);
+            y2 = p2.y + (p2.y % 2 ? 1 : -1) * push;
+          } else if (x2 > 335 && p2.kind % 7 === 3 && n >= 4) {
+            deflected = true;
+            y2 = p2.y + Math.sin(x2 * 0.1) * 40;
+          }
+          c.fillStyle = deflected ? "#ff8a5c" : "#7fd0ef";
+          c.beginPath(); c.arc(x2, y2, 5, 0, Math.PI * 2); c.fill();
+        });
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+        c.fillText(n === 0 ? BI("every particle passes", "हर कण गुज़रता")
+                           : BI("orange = deflected α", "नारंगी = विक्षेपित α"), 470, 370);
+      } else if (mode === "shells") {
+        const Z = +ranges[0].value;
+        const sh = shellsOf(Z), cx2 = 320, cy2 = 210;
+        /* nucleus */
+        c.fillStyle = "#ff8a5c";
+        c.beginPath(); c.arc(cx2, cy2, 22 + Z * 0.5, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(SYMBOLS[Z], cx2, cy2 + 5);
+        /* shells + electrons */
+        const cols = ["#7fd0ef", "#4fd1a5", "#ffd166", "#c792ea"];
+        sh.forEach((cnt, si) => {
+          const R = 60 + si * 48;
+          c.strokeStyle = cols[si % 4]; c.lineWidth = 2;
+          c.globalAlpha = 0.7;
+          c.beginPath(); c.arc(cx2, cy2, R, 0, Math.PI * 2); c.stroke();
+          c.globalAlpha = 1;
+          for (let e = 0; e < cnt; e++) {
+            const ang = pulse * (1.4 - si * 0.25) + (e / cnt) * Math.PI * 2;
+            const ex2 = cx2 + Math.cos(ang) * R, ey2 = cy2 + Math.sin(ang) * R;
+            c.fillStyle = cols[si % 4];
+            c.beginPath(); c.arc(ex2, ey2, 7, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = cols[si % 4]; c.font = "700 12px Arial,sans-serif";
+          c.fillText(["K", "L", "M", "N"][si] + " = " + cnt, cx2 + R * 0.7, cy2 - R * 0.7);
+        });
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif";
+        c.fillText(sh.join(" , "), 320, 380);
+      } else if (mode === "valency") {
+        const Z = +ranges[0].value;
+        const sh = shellsOf(Z);
+        const val = isNoble(Z) ? 0 : sh[sh.length - 1];
+        const cx2 = 320, cy2 = 210;
+        /* element symbol */
+        c.fillStyle = "#eaf6ff"; c.font = "700 64px Georgia,serif"; c.textAlign = "center";
+        c.fillText(SYMBOLS[Z], cx2, cy2 + 22);
+        /* dots around */
+        c.fillStyle = "#ffd166";
+        for (let d = 0; d < val; d++) {
+          const ang = -Math.PI / 2 + (d / Math.max(1, val)) * Math.PI * 2;
+          const dx2 = cx2 + Math.cos(ang) * 78, dy2 = cy2 + Math.sin(ang) * 78;
+          c.beginPath(); c.arc(dx2, dy2, 9, 0, Math.PI * 2); c.fill();
+          if (val % 2 === 1 || d % 2 === 0) {
+            /* pair styling: draw second dot of each pair slightly out */
+          }
+        }
+        c.strokeStyle = "#2c4a63"; c.setLineDash([4, 5]); c.lineWidth = 2;
+        c.beginPath(); c.arc(cx2, cy2, 100, 0, Math.PI * 2); c.stroke();
+        c.setLineDash([]);
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+        c.fillText(val + " " + BI("valence electron" + (val === 1 ? "" : "s"), "संयोजक इलेक्ट्रॉन"), cx2, 360);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(isNoble(Z) ? BI("stable — full shell", "स्थिर — पूर्ण कक्षा")
+                              : BI("outermost shell: " + sh[sh.length - 1], "बाह्यतम कक्षा: " + sh[sh.length - 1]), cx2, 60);
+      } else if (mode === "covalent") {
+        const pairs = +ranges[0].value;
+        const cxA = 240, cxB = 400, cy2 = 210;
+        /* nuclei */
+        c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(cxA, cy2, 40, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ff8a5c"; c.beginPath(); c.arc(cxB, cy2, 40, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826"; c.font = "700 26px Georgia,serif"; c.textAlign = "center";
+        c.fillText("A", cxA, cy2 + 9); c.fillText("B", cxB, cy2 + 9);
+        /* shared pairs between */
+        for (let p2 = 0; p2 < pairs; p2++) {
+          const off = (p2 - (pairs - 1) / 2) * 26;
+          const bob = Math.sin(pulse * 3 + p2) * 3;
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(320 - 9, cy2 + off + bob, 8, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#eaf6ff";
+          c.beginPath(); c.arc(320 + 9, cy2 + off + bob, 8, 0, Math.PI * 2); c.fill();
+        }
+        /* bond line style */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+        for (let p2 = 0; p2 < pairs; p2++) {
+          const off = (p2 - (pairs - 1) / 2) * 26;
+          c.beginPath(); c.moveTo(cxA + 42, cy2 + off); c.lineTo(cxB - 42, cy2 + off); c.stroke();
+        }
+        /* lone pairs */
+        c.fillStyle = "#9fc3dd";
+        [[cxA - 56, cy2 - 30], [cxA - 56, cy2 + 30], [cxB + 56, cy2 - 30], [cxB + 56, cy2 + 30]].forEach(l2 => {
+          c.beginPath(); c.arc(l2[0], l2[1], 6, 0, Math.PI * 2); c.fill();
+        });
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif";
+        c.fillText(["", "A–B single", "A=B double", "A≡B triple"][pairs], 320, 90);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("yellow = shared, blue = lone pairs", "पीला = साझा, नीला = एकाकी युग्म"), 320, 360);
+      } else {
+        const mgo = ionKind === "mgo";
+        const cxA = 230, cxB = 430, cy2 = 210;
+        /* ions */
+        c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(cxA, cy2, 46, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ff8a5c"; c.beginPath(); c.arc(cxB, cy2, 46, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826"; c.font = "700 22px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(mgo ? "Mg" : "Na", cxA, cy2 + 8);
+        c.fillText(mgo ? "O" : "Cl", cxB, cy2 + 8);
+        /* charge labels */
+        c.fillStyle = "#0d47a1"; c.font = "700 16px Arial,sans-serif";
+        c.fillText(mgo ? "2+" : "+", cxA + 34, cy2 - 34);
+        c.fillStyle = "#b71c1c";
+        c.fillText(mgo ? "2−" : "−", cxB + 34, cy2 - 34);
+        /* transferring electron(s) — hop animation */
+        const hops = mgo ? 2 : 1;
+        for (let e = 0; e < hops; e++) {
+          const t2 = ((pulse * 0.7 + e * 0.5) % 1);
+          const ex2 = cxA + (cxB - cxA) * t2, ey2 = cy2 - 60 - Math.sin(t2 * Math.PI) * 40;
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(ex2, ey2, 8, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 10px Arial,sans-serif";
+          c.fillText("e⁻", ex2, ey2 + 3);
+        }
+        /* attraction line */
+        c.strokeStyle = "rgba(255,255,255,.45)"; c.setLineDash([6, 6]); c.lineWidth = 2;
+        c.beginPath(); c.moveTo(cxA + 50, cy2); c.lineTo(cxB - 50, cy2); c.stroke();
+        c.setLineDash([]);
+        c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("electrostatic attraction", "विद्युत आकर्षण"), 330, 140);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("metal gives · non-metal takes", "धातु देती · अधातु लेता"), 330, 360);
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      pulse += dt;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r2 => r2.addEventListener("input", update));
+    ionSegs.forEach(s2 => s2.addEventListener("click", () => {
+      ionKind = s2.dataset.ion;
+      ionSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit();
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r2 => r2.removeEventListener("input", update));
     };
   }
 
