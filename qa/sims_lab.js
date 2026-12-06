@@ -17,6 +17,7 @@ assert(html.includes("data-svf-sim"), "spread template has no Try-It launcher");
 assert(/\.simmodal\{position:fixed/.test(html), "lab modal CSS missing");
 assert(/\.svf-sim\{/.test(html), "Try-It button CSS missing");
 assert(html.includes("Ohm's Law Lab"), "lab title missing");
+assert(html.includes("Ray Diagram Lab"), "mirror ray lab missing");
 assert(/\.sim-stage\{/.test(html), "WebGL bench stage CSS missing");
 assert(html.includes("sim-stage"), "WebGL bench stage missing");
 console.log("static: EVSIMS bundle, §11.3 registry, launcher template, modal CSS, WebGL stage PASS");
@@ -104,4 +105,31 @@ ov = document.querySelector(".simmodal");
 ov.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
 assert(!document.querySelector(".simmodal"), "scrim click failed");
 
-console.log("functional: registry, mount, slider math, drawing, close paths PASS");
+/* ------------------------- mirror ray diagram lab ------------------------ */
+assert.strictEqual(EVSIMS.has("mirrorformula_mirror_formula_magnificati"), true, "mirror lab not registered");
+EVSIMS.open("mirrorformula_mirror_formula_magnificati");
+ov = document.querySelector(".simmodal");
+assert(ov, "mirror lab overlay not mounted");
+const mReads = ov.querySelectorAll(".sim-read b");
+const mNature = ov.querySelector(".sim-nature");
+/* default: concave, F = 10, u = −30 → v = −15.0, m = −0.50, real */
+assert.strictEqual(mReads[0].textContent, "−15.0", "mirror default v: " + mReads[0].textContent);
+assert.strictEqual(mReads[1].textContent, "−0.50", "mirror default m: " + mReads[1].textContent);
+assert(mNature.textContent.includes("Real"), "mirror default nature: " + mNature.textContent);
+assert(ov.querySelector(".sim-eq").textContent.includes("1/(−10)"), "mirror eq substitution");
+/* object at the focus → image at infinity */
+const sU2 = ov.querySelectorAll('input[type="range"]')[0];
+sU2.value = "10"; sU2.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(mReads[0].textContent, "∞", "u = f should be infinity");
+assert(mNature.textContent.includes("infinity"), "infinity nature");
+/* convex, F = 10, u = −10 → v = +5.0, m = +0.50, virtual & erect */
+ov.querySelector('[data-m="v"]').click();
+assert.strictEqual(mReads[0].textContent, "+5.0", "convex v: " + mReads[0].textContent);
+assert.strictEqual(mReads[1].textContent, "+0.50", "convex m: " + mReads[1].textContent);
+assert(mNature.textContent.includes("Virtual"), "convex nature: " + mNature.textContent);
+assert(ov.querySelector('[data-m="v"]').getAttribute("aria-pressed") === "true", "toggle state");
+assert(drawn.includes("u = −10"), "canvas dimension label drawn");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "mirror lab close failed");
+
+console.log("functional: Ohm's law + mirror ray labs — registry, math, drawing, close paths PASS");
