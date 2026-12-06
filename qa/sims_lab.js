@@ -519,4 +519,23 @@ assert.strictEqual(ecReads[0].textContent, "0.59 s", "d100 →0.59 s (200/340)")
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "sound labs close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 labs — registry, math, drawing, close paths PASS");
+/* -------- runtime id integration: numbered c9_cell aliases must match
+     the world ids chapters_generated ships in index.html -------------- */
+["c9_cell_2_2", "c9_cell_2_4", "c9_cell_2_7"].forEach(id => {
+  assert.strictEqual(EVSIMS.has(id), true, "numbered cell alias missing: " + id);
+});
+const idxHtml = require("fs").readFileSync("index.html", "utf8");
+["c9_cell_2_2", "c9_cell_2_4", "c9_cell_2_7"].forEach(id => {
+  assert(idxHtml.includes('"' + id + '"'), "runtime world id not in index.html: " + id);
+});
+EVSIMS.open("c9_cell_2_2");
+ov = document.querySelector(".simmodal");
+assert.strictEqual(ov.querySelectorAll(".sim-read b")[0].textContent, "Nucleus", "numbered explorer opens");
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_cell_2_4");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("into cell"), "numbered osmosis opens");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "aliases close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

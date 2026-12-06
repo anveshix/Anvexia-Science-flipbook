@@ -20,6 +20,12 @@ const EVSIMS = (() => {
     cell_the_cell_is_the_basic_unit: { label: () => BI("Cell Explorer", "कोशिका अन्वेषक"), mount: b => cellLab("cell", b) },
     osmosis_osmosis_across_the_membran: { label: () => BI("Osmosis Lab", "परासरण प्रयोग"), mount: b => cellLab("osmosis", b) },
     photosynthesis_chloroplasts_capture_light: { label: () => BI("Photosynthesis Lab", "प्रकाश संश्लेषण प्रयोग"), mount: b => cellLab("photosynthesis", b) },
+    /* runtime aliases: chapters_generated overwrites WORLDS.c9_cell with the
+       numbered spread ids, so the launcher matches on those (slug keys above
+       stay for the spec-world variant) */
+    c9_cell_2_2: { label: () => BI("Cell Explorer", "कोशिका अन्वेषक"), mount: b => cellLab("cell", b) },
+    c9_cell_2_4: { label: () => BI("Osmosis Lab", "परासरण प्रयोग"), mount: b => cellLab("osmosis", b) },
+    c9_cell_2_7: { label: () => BI("Photosynthesis Lab", "प्रकाश संश्लेषण प्रयोग"), mount: b => cellLab("photosynthesis", b) },
     c9_tissues_3_5: { label: () => BI("Xylem & Phloem Transport", "जाइलम-फ्लोएम परिवहन"), mount: transportLab },
     c9_motion_4_2: { label: () => BI("Distance & Displacement", "दूरी व विस्थापन"), mount: b => motionLab("walker", b) },
     c9_motion_4_6: { label: () => BI("Distance–Time Graph", "दूरी–समय आलेख"), mount: b => motionLab("dt", b) },
