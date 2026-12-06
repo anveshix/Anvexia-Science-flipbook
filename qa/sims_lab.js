@@ -538,4 +538,43 @@ assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("into cell"), 
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "aliases close cleanly");
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ----------------- reproduction labs (batch 10) ------------------------ */
+const BIOS = ["c9_cell_2_9", "c9_reproduction9_11_2_1", "c9_reproduction9_11_2_3"];
+BIOS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "bio lab missing: " + id));
+/* mitosis vs meiosis: stages + outcome */
+EVSIMS.open("c9_cell_2_9");
+ov = document.querySelector(".simmodal");
+let dvReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(dvReads[0].textContent, "Prophase", "default stage Prophase");
+assert(dvReads[1].textContent.includes("2 cells"), "mitosis →2 cells: " + dvReads[1].textContent);
+let dvR = ov.querySelector('input[type="range"]');
+dvR.value = "4"; dvR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(dvReads[0].textContent, "Telophase", "stage slider → Telophase");
+ov.querySelector('[data-dv="meiosis"]').click();
+assert(dvReads[1].textContent.includes("4 cells"), "meiosis →4 cells: " + dvReads[1].textContent);
+assert.strictEqual(ov.querySelector('[data-dv="meiosis"]').getAttribute("aria-pressed"), "true", "meiosis pressed");
+ov.querySelector(".simmodal-close").click();
+/* crossing over: recombinant % */
+EVSIMS.open("c9_reproduction9_11_2_1");
+ov = document.querySelector(".simmodal");
+let vrReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(vrReads[0].textContent, "0.0 %", "no crossover →0%");
+assert.strictEqual(vrReads[1].textContent, "0", "no new combos");
+let vrR = ov.querySelector('input[type="range"]');
+vrR.value = "4"; vrR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(vrReads[0].textContent, "50.0 %", "4 crossovers →50%");
+assert.strictEqual(vrReads[1].textContent, "16", "16 new combos");
+ov.querySelector(".simmodal-close").click();
+/* self vs cross pollination */
+EVSIMS.open("c9_reproduction9_11_2_3");
+ov = document.querySelector(".simmodal");
+let poReads = ov.querySelectorAll(".sim-read b");
+assert(poReads[0].textContent.includes("Same"), "default self: " + poReads[0].textContent);
+ov.querySelector('[data-po="cross"]').click();
+assert(poReads[0].textContent.includes("Another"), "cross → another plant");
+assert.strictEqual(poReads[1].textContent, "High", "cross → high variation");
+assert.strictEqual(ov.querySelector('[data-po="cross"]').getAttribute("aria-pressed"), "true", "cross pressed");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "bio labs close cleanly");
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×3 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
