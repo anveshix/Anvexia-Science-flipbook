@@ -18,8 +18,8 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_forces (9) | ✅6_4 balanced-vs-unbalanced (P) · ✅6_5 friction (P) · ✅6_7 F = ma (C) · ✅6_9 momentum (P) · ⬜6_1/6_2/6_3/6_6/6_8 — |
 | c9_work_energy (9) | ✅7_1 W = Fs cosθ (C) · ✅7_7 pendulum conservation (P) · ✅7_9 lever/pulley MA (D) · ⬜7_2–7_6/7_8 — (covered by W/energy labs) |
 | c9_atom (12) | ✅8_2_2 gold-foil (D) · ✅8_7 shells filling (C) · ✅8_8 valency (C) · rest — |
-| c9_atomic_foundations (12) | ✅9_4_1 covalent sharing (D) · ✅9_4_2 ionic transfer (D) · rest — |
-| c9_sound (17) | ✅10_6 wave λ/f/amp (G) · ✅10_6_3 speed of sound (C) · ✅10_7_1 echo distance-time (D) · rest — |
+| c9_atomic_foundations (12) | ✅9_4_1 covalent (batch10) · ✅9_4_2 ionic (batch10) · ✅ covalent formulae reuse (batch27 `9_5_1`) · rest — |
+| c9_sound (17) | ✅10_6 wave (batch10) · ✅10_6_3 speed (batch10) · ✅10_7_1 echo (batch10) · ✅ needs-medium speed reuse (batch27 `10_2_1`) · ✅ echolocation echo reuse (batch27 `10_8_1`) · rest — |
 | c9_reproduction9 (21) | ✅11_2_1 meiosis (batch10) · ✅11_2_3 pollination (batch10) · ✅ asexual + vegetative reuses (batch26 `11_1`, `11_1_1`) · rest — (reading; human-repro kept text-only) |
 | c9_diversity (8) | ✅12_7 taxonomic hierarchy stepper (batch10) · ✅ five kingdoms (batch26 `12_2`) · rest — |
 | c9_earth (9) | ✅13_2 EM spectrum (G) · ✅13_5 water cycle (D) · rest — |
@@ -44,7 +44,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c10_eye (8) | ✅10_3 myopia correction (D, batch21 `c10_eye_10_3`) · ✅10_5 prism dispersion (D, batch21 `c10_eye_10_5`, covers10_6) · rest — |
 | c10_electricity (9) | ✅ Ohm's law (spread2) · ✅11_4 resistivity ρ (C, batch19 `c10_electricity_11_4`) · ✅11_5 series (C, batch19) · ✅11_6 parallel (C, batch19) · ✅11_7 Joule heating (C, batch19) · rest — |
 | c10_magnetism (9) | ✅12_2 straight-conductor field lines (P) (batch21 `c10_magnetism_12_2`)· ✅12_4 loop/solenoid field (P) (batch21 `c10_magnetism_12_4`)· rest — |
-| c10_env (7) | ✅13_3 (batch22 `c10_env_13_3`) ten-percent law energy pyramid (G) · rest — |
+| c10_env (7) | ✅13_3 ten-percent law (batch22) · ✅ biological magnification (batch27 `13_4`) · rest — |
 | c10_periodic (5) | ✅P_5 modern-table trends (G, batch23 `c10_periodic_P_5`) · rest — |
 | c10_sources (4) | ✅ conventional vs non-conventional (batch24 `c10_sources_S_1`) · S_2/3/4 — (covered by classifier) |
 | c10_sustainable (4) | ✅ coal/petroleum &3Rs (batch24 `c10_sustainable_M_4`) · rest — |
