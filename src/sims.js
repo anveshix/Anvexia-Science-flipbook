@@ -170,7 +170,23 @@ const EVSIMS = (() => {
     c9_diversity_12_5: { label: () => BI("Major Animal Divisions", "\u091c\u0902\u0935\u0930\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "animalia") },
     c9_tissues_3_3: { label: () => BI("Meristematic Tissue", "\u092e\u0930\u093f\u0938\u094d\u091f\u0947\u092e \u090a\u0924\u0915"), mount: b => tissueLab("types", b, "meri") },
     c9_tissues_3_6: { label: () => BI("Phloem \u00b7 Food Transport", "\u092b\u0932\u094b\u090f\u092e \u00b7 \u0916\u093e\u0926\u0928 \u092a\u0930\u093f\u0935\u0939\u0928"), mount: transportLab },
-    c9_tissues_3_10: { label: () => BI("Musculoskeletal Care", "\u0915\u0902\u0915\u093e\u0932-\u092a\u0947\u0936\u0940 \u0938\u0902\u092d\u093e\u0932"), mount: b => tissueLab("types", b, "mus") }
+    c9_tissues_3_10: { label: () => BI("Musculoskeletal Care", "\u0915\u0902\u0915\u093e\u0932-\u092a\u0947\u0936\u0940 \u0938\u0902\u092d\u093e\u0932"), mount: b => tissueLab("types", b, "mus") },
+    /* Batch31 — formula/corrosion/structure/plant + atomic/metals/eye fills */
+    c9_atomic_foundations_9_1: { label: () => BI("Conservation of Mass", "\u0926\u094d\u0930\u0935\u094d\u092f\u092e\u093e\u0928 \u0938\u0902\u0930\u0915\u094d\u0937\u0923"), mount: b => pureLab("balance", b) },
+    c9_atomic_foundations_9_2: { label: () => BI("Constant Proportions", "\u0938\u094d\u0925\u093f\u0930 \u0905\u0902\u0939\u093e\u0928 \u0905\u0928\u0941\u092a\u093e\u0924"), mount: b => chemLab("formula", b) },
+    c9_atomic_foundations_9_4: { label: () => BI("How Atoms Combine", "\u092a\u0930\u092e\u093e\u0923\u0941 \u0915\u0948\u0938\u0947 \u091c\u0941\u0921\u0924\u0947 \u0939\u0948\u0902"), mount: b => atomLab("covalent", b) },
+    c9_atomic_foundations_9_5: { label: () => BI("Writing Formulae", "\u0938\u0942\u0924\u094d\u0930 \u0932\u093f\u0916\u0928\u093e"), mount: b => chemLab("formula", b) },
+    c9_atomic_foundations_9_5_2: { label: () => BI("Ionic Formulae", "\u0906\u092f\u0928\u093f\u0915 \u0938\u0942\u0924\u094d\u0930"), mount: b => chemLab("formula", b) },
+    c9_atomic_foundations_9_6: { label: () => BI("Ionic vs Covalent Properties", "\u0906\u092f\u0928\u093f\u0915 \u092c\u0928\u093e\u092e \u0938\u0939\u0938\u0902\u092f\u094b\u091c\u093f\u0915 \u0917\u0941\u0923"), mount: b => atomLab("ionic", b) },
+    c9_atomic_foundations_9_7: { label: () => BI("Molecular Mass", "\u090a\u0923\u0941 \u092d\u093e\u0930"), mount: b => chemLab("formula", b) },
+    c9_atomic_foundations_9_8: { label: () => BI("Formula Unit Mass", "\u0938\u0942\u0924\u094d\u0930 \u0907\u0908\u0908 \u092d\u093e\u0930"), mount: b => chemLab("formula", b) },
+    c9_tissues_3_4: { label: () => BI("Simple Permanent Plant Tissues", "\u0938\u093e\u0927\u093e\u0930\u0928 \u0938\u094d\u0925\u093e\u092f\u0940 \u092a\u093e\u0926\u092a \u090a\u0924\u0915"), mount: b => tissueLab("types", b, "plant") },
+    c10_metals_3_2: { label: () => BI("Chemical Properties", "\u0930\u093e\u0938\u093e\u092f\u0928\u093f\u0915 \u0917\u0941\u0923"), mount: b => chemLab("reactivity", b) },
+    c10_metals_3_7: { label: () => BI("Corrosion & Prevention", "\u091c\u0902\u0917 \u0935 \u0930\u094b\u0915\u0902"), mount: b => chemLab("corrosion", b) },
+    c10_metals_3_8: { label: () => BI("Alloys & Their Uses", "\u092e\u093f\u0936\u094d\u0930\u0927 \u0935 \u0909\u092a\u092f\u094b\u0917"), mount: b => mixLab("masspct", b) },
+    c10_eye_10_1: { label: () => BI("Structure of the Eye", "\u0928\u0947\u0924\u094d\u0930 \u0915\u0940 \u0938\u0902\u0930\u091a\u0928\u093e"), mount: b => eyeLab("structure", b) },
+    c10_eye_10_2: { label: () => BI("Accommodation & Near Point", "\u0905\u0928\u0941\u0915\u0942\u0932\u0928 \u0935 \u0928\u093f\u0915\u091f \u092c\u093f\u0902\u0926\u0941"), mount: b => eyeLab("hyper", b) },
+    c10_eye_10_8: { label: () => BI("Twinkling & Atmospheric Refraction", "\u091f\u093c\u093c\u0932\u0928\u093e \u0935 \u0935\u093e\u092f\u0941\u092e\u0921\u093c\u093f\u0915 \u0905\u092a\u0935\u0930\u094d\u0924\u0928"), mount: b => eyeLab("prism", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -923,7 +939,19 @@ const EVSIMS = (() => {
       ph: BI("Slide the scale —7 is neutral, below acid, above base.",
              "मापांक सरकाएँ —7 तटस्थ, नीचे अम्ल, ऊपर क्षार।"),
       indicator: BI("One indicator, three tubes — colours tell the story.",
-                    "एक सूचक, तीन नलियाँ — रंग कहानी कहते।")
+                    "एक सूचक, तीन नलियाँ — रंग कहानी कहते।"),
+      titration: BI("Add NaOH until the pink just holds — that is the endpoint.",
+                    "गुलाबी रंग टिकने तक NaOH मिलाएँ — यही बिंदु।"),
+      reactivity: BI("Higher metal displaces lower from its salt.",
+                     "ऊपर की धातु नीचे की को लवण से हटाती।"),
+      extract: BI("Concentrate → roast → reduce → refine.",
+                  "सांद्रता → उष्णन → अपचयन → शोधन।"),
+      allotrope: BI("Same carbon — three very different structures.",
+                    "वही कार्बन — तीन भिन्न संरचनाएँ।"),
+      formula: BI("Add the atomic masses — the formula tells you the total.",
+                  "परमाणु भार जोड़ें — सूत्र कुल बताता।"),
+      corrosion: BI("Iron + oxygen + water → rust. Slow it down!",
+                    "लोहा + ऑक्सीजन + पानी → जंग। धीरे करें!")
     }[mode];
     let controls = "";
     if (mode === "balance") controls =
@@ -962,6 +990,12 @@ const EVSIMS = (() => {
     if (mode === "extract") controls =
       '<label class="sim-ctl"><span>' + BI("Extraction stage", "निष्कर्षण चरण") + '</span>' +
       '<input type="range" min="0" max="3" step="1" value="0"><output>Concentration</output></label>';
+    if (mode === "formula") controls =
+      '<label class="sim-ctl"><span>' + BI("Compound", "यौगिक") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>H\u2082O</output></label>';
+    if (mode === "corrosion") controls =
+      '<label class="sim-ctl"><span>' + BI("Days of exposure", "उजागर दिन") + '</span>' +
+      '<input type="range" min="0" max="60" step="1" value="0"><output>0</output></label>';
     if (mode === "allotrope") controls =
       '<div class="sim-seg" role="group" aria-label="Allotrope · रूपांतर">' +
       '<button type="button" data-al="diamond" aria-pressed="true">' + BI("Diamond", "हीरा") + '</button>' +
@@ -1039,6 +1073,40 @@ const EVSIMS = (() => {
       return ["Strong base", "प्रबल क्षार"];
     }
     function update() {
+      if (mode === "formula") {
+        const CMP = ["H\u2082O", "CO\u2082", "C\u2086H\u2081\u2082O\u2086", "NaCl", "CaCO\u2083"];
+        const MASS = [18, 44, 180, 58.5, 100];
+        const IONIC = [false, false, false, true, true];
+        const BRK = ["2\u00d71 + 16 = 18 u", "12 + 2\u00d716 = 44 u",
+          "6\u00d712 + 12\u00d71 + 6\u00d716 = 180 u", "23 + 35.5 = 58.5 u", "40 + 12 + 3\u00d716 = 100 u"];
+        const ci = +ranges[0].value;
+        outs[0].textContent = CMP[ci];
+        reads[0].textContent = MASS[ci] + " u";
+        reads[1].textContent = IONIC[ci] ? BI("Formula unit mass", "\u0938\u0942\u0924\u094d\u0930 \u0907\u0908\u0908 \u092d\u093e\u0930") : BI("Molecular mass", "\u090a\u0923\u0941 \u092d\u093e\u0930");
+        labA.textContent = BI("Mass", "\u092d\u093e\u0930");
+        labB.textContent = BI("Kind", "\u092a\u094d\u0930\u0915\u093e\u0930");
+        eq.textContent = CMP[ci] + " \u00b7 " + BRK[ci];
+        chip.textContent = IONIC[ci]
+          ? BI("ionic \u2014 simplest whole-number ratio", "\u0906\u092f\u0928\u093f\u0915 \u2014 \u0938\u092c\u0938\u0947 \u092a\u0942\u0930\u094d\u0923 \u0938\u0902\u0916\u094d\u092f \u0905\u0928\u0941\u092a\u093e\u0924")
+          : BI("covalent \u2014 mass of one molecule", "\u0938\u0939\u0938\u0902\u092f\u094b\u091c\u093f\u0915 \u2014 \u090f\u0915 \u090a\u0923\u0941 \u0915\u093e \u092d\u093e\u0930");
+        return;
+      }
+      if (mode === "corrosion") {
+        const days = +ranges[0].value;
+        outs[0].textContent = days;
+        const rust = Math.min(100, Math.round(days * 1.7));
+        reads[0].textContent = rust + "%";
+        reads[1].textContent = days === 0 ? BI("Shiny iron", "\u091a\u093f\u0915\u0928\u093e \u0932\u094b\u0939\u093e")
+          : rust < 40 ? BI("Spot rust", "\u0927\u092c\u094d\u092c\u093e \u091c\u0902\u0917")
+          : rust < 80 ? BI("Spreading rust", "\u092b\u0948\u0932\u0924\u093e \u091c\u0902\u0917")
+                      : BI("Heavily corroded", "\u092d\u093e\u0930\u0940 \u091c\u0902\u0917");
+        labA.textContent = BI("Rust layer", "\u091c\u0902\u0917 \u092a\u0930\u0924");
+        labB.textContent = BI("State", "\u0905\u0935\u0938\u094d\u0925\u093e");
+        eq.textContent = "4 Fe + 3 O\u2082 + x H\u2082O \u2192 2 Fe\u2082O\u2083\u00b7x H\u2082O";
+        chip.textContent = BI("prevent: paint \u00b7 galvanise \u00b7 oil \u00b7 stainless alloy",
+                              "\u0930\u094b\u0915\u0902: \u092a\u0947\u0909\u0902\u091f \u00b7 \u091c\u093f\u0902\u0915 \u092a\u0930\u0924 \u00b7 \u0924\u0947\u0932 \u00b7 \u0938\u094d\u091f\u0947\u0928\u0932\u0947\u0938");
+        return;
+      }
       if (mode === "balance") {
         const o2 = +ranges[0].value, h2o = +ranges[1].value;
         outs[0].textContent = o2; outs[1].textContent = h2o;
@@ -1168,6 +1236,69 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "formula") {
+        const CMP = ["H\u2082O", "CO\u2082", "C\u2086H\u2081\u2082O\u2086", "NaCl", "CaCO\u2083"];
+        const MASS = [18, 44, 180, 58.5, 100];
+        const IONIC = [false, false, false, true, true];
+        const ci = +ranges[0].value;
+        /* big formula */
+        c.fillStyle = "#eaf6ff"; c.font = "700 54px Georgia,serif"; c.textAlign = "center";
+        c.fillText(CMP[ci], 320, 130);
+        /* mass badge */
+        const grow = 1 + Math.sin(pulse * 2.2) * 0.04;
+        c.save();
+        c.translate(320, 250);
+        c.scale(grow, grow);
+        c.fillStyle = IONIC[ci] ? "rgba(255,167,38,.9)" : "rgba(79,209,165,.9)";
+        c.beginPath(); c.ellipse(0, 0, 130, 62, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826"; c.font = "700 30px Arial,sans-serif";
+        c.fillText(MASS[ci] + " u", 0, 11);
+        c.restore();
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+        c.fillText(IONIC[ci] ? BI("formula unit — simplest ratio", "\u0938\u0942\u0924\u094d\u0930 \u0907\u0908\u0908 \u2014 \u0938\u092c\u0938\u0947 \u0905\u0928\u0941\u092a\u093e\u0924")
+                             : BI("molecular mass — one molecule", "\u090a\u0923\u0941 \u092d\u093e\u0930 \u2014 \u090f\u0915 \u090a\u0923\u0941"), 320, 350);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(IONIC[ci] ? "NaCl, CaCO\u2083 are ionic" : "H\u2082O, CO\u2082, C\u2086H\u2081\u2082O\u2086 are covalent", 320, 385);
+        return;
+      }
+      if (mode === "corrosion") {
+        const days = +ranges[0].value;
+        const frac = days / 60;
+        /* nail body */
+        c.fillStyle = "#b0bec5"; c.fillRect(80, 175, 440, 50);
+        c.beginPath(); c.moveTo(520, 175); c.lineTo(580, 200); c.lineTo(520, 225); c.closePath(); c.fill();
+        c.beginPath(); c.arc(80, 200, 34, 0, Math.PI * 2); c.fill();
+        /* rust creeping from head */
+        const rustW = 440 * frac;
+        if (rustW > 0) {
+          c.fillStyle = "#bf360c";
+          c.fillRect(80, 175, rustW, 50);
+          c.fillStyle = "#e64a19";
+          for (let k = 0; k < Math.floor(rustW / 24); k++) {
+            c.beginPath();
+            c.arc(92 + k * 24, 185 + (k % 3) * 14, 6, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+        /* water + O2 droplets falling on exposed part */
+        c.fillStyle = "rgba(127,208,239,.85)";
+        for (let k = 0; k < 5; k++) {
+          const dx2 = 560 - k * 30;
+          const t2 = ((pulse * 0.8 + k * 0.2) % 1);
+          c.beginPath(); c.arc(dx2, 90 + t2 * 70, 5, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("O\u2082 + H\u2082O", 520, 76);
+        /* prevention strip */
+        c.fillStyle = "#1d3b52"; c.fillRect(80, 290, 440, 64);
+        c.strokeStyle = "#41607c"; c.lineWidth = 2; c.strokeRect(80, 290, 440, 64);
+        c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("prevent: paint \u00b7 galvanise (Zn) \u00b7 oil \u00b7 stainless (Cr+Ni)",
+                      "\u0930\u094b\u0915\u0902: \u092a\u0947\u0909\u0902\u091f \u00b7 \u091c\u093f\u0902\u0915 \u00b7 \u0924\u0947\u0932 \u00b7 \u0938\u094d\u091f\u0947\u0928\u0932\u0947\u0938"), 300, 317);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("rust = hydrated iron(III) oxide", "\u091c\u0902\u0917 = \u091c\u0932 \u0932\u094b\u0939\u093e(III) \u0911\u0915\u094d\u0938\u093e\u0907\u0921"), 320, 385);
+        return;
+      }
       if (mode === "balance") {
         const o2 = +ranges[0].value, h2o = +ranges[1].value;
         const hL = 4, hR = 2 * h2o, oL = 2 * o2, oR = 2 + h2o;
@@ -1570,7 +1701,8 @@ const EVSIMS = (() => {
       '<button type="button" data-tt="epi" aria-pressed="false">' + BI("Epithelial", "उपकला") + '</button>' +
       '<button type="button" data-tt="con" aria-pressed="false">' + BI("Connective", "संयोजी") + '</button>' +
       '<button type="button" data-tt="mus" aria-pressed="false">' + BI("Muscular", "पेशी") + '</button>' +
-      '<button type="button" data-tt="nerv" aria-pressed="false">' + BI("Nervous", "स्नायु") + '</button></div>' +
+      '<button type="button" data-tt="nerv" aria-pressed="false">' + BI("Nervous", "स्नायु") + '</button>' +
+      '<button type="button" data-tt="plant" aria-pressed="false">' + BI("Plant simple", "पादप साधारण") + '</button></div>' +
       '<div class="sim-reads">' +
       '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
       '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
@@ -1594,7 +1726,10 @@ const EVSIMS = (() => {
       mus: [BI("Skeletal, cardiac, smooth", "कंकाल, हृदय, चिकनी"),
             BI("Contraction & movement", "संकुचन व गति"), "elongated fibres that shorten"],
       nerv: [BI("Brain, spinal cord, nerves", "मस्तिष्क, मेरुरज्जु, तंत्रिकाएँ"),
-             BI("Fast signalling", "तेज़ संकेत"), "neuron: dendrite → axon → synapse"]
+             BI("Fast signalling", "तेज़ संकेत"), "neuron: dendrite → axon → synapse"],
+      plant: [BI("Parenchyma · Collenchyma · Sclerenchyma", "पैरेन्काइमा · कोलेन्काइमा · स्क्लेरेन्काइमा"),
+              BI("storage · flexibility · support", "भंडारण · लचक · सहारा"),
+              "thin walls / thick corners / lignified walls"]
     };
     function fit() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -1622,7 +1757,8 @@ const EVSIMS = (() => {
         : ttKind === "epi" ? BI("covers every surface in sheets", "हर सतह को परत में ढकता")
         : ttKind === "con" ? BI("matrix does the heavy lifting", "मैट्रिक्स मुख्य काम करती")
         : ttKind === "mus" ? BI("three kinds — one purpose: shorten", "तीन प्रकार — एक उद्देश्य: संकुचन")
-                            : BI("fastest network in the body", "शरीर का सबसे तेज़ जाल");
+                            : ttKind === "plant" ? BI("three permanent plant tissues in one", "एक में तीन स्थायी पादप ऊतक")
+        : BI("fastest network in the body", "शरीर का सबसे तेज़ जाल");
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
@@ -1695,6 +1831,28 @@ const EVSIMS = (() => {
         }
         c.fillStyle = "#9fc3dd";
         c.fillText(BI("striated fibres · contraction wave", "पट्टिबद्ध रेशे · संकुचन तरंग"), 320, 370);
+      } else if (ttKind === "plant") {
+        /* three plant tissue columns by wall thickness */
+        const cols = [
+          [BI("Parenchyma", "पैरेन्काइमा"), 3, "rgba(67,160,71,.35)"],
+          [BI("Collenchyma", "कोलेन्काइमा"), 7, "rgba(139,195,74,.35)"],
+          [BI("Sclerenchyma", "स्क्लेरेन्काइमा"), 12, "rgba(141,110,99,.4)"]
+        ];
+        cols.forEach((cl, i2) => {
+          const x2 = 130 + i2 * 170;
+          c.fillStyle = cl[2];
+          c.fillRect(x2, 130, 130, 150);
+          c.strokeStyle = "#43a047";
+          c.lineWidth = cl[1];
+          c.strokeRect(x2, 130, 130, 150);
+          /* nucleus */
+          c.fillStyle = "#0a1826";
+          c.beginPath(); c.arc(x2 + 65, 205, 14, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(cl[0], x2 + 65, 310);
+        });
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("wall thickness ↑ support ↑", "भित्ति मोटाई ↑ सहारा ↑"), 320, 370);
       } else {
         /* neuron */
         c.strokeStyle = "#ab47bc"; c.lineWidth = 4;
@@ -2618,7 +2776,10 @@ const EVSIMS = (() => {
      Eye labs — batch 21: myopia correction + prism dispersion.
      ============================================================ */
   function eyeLab(mode, body) {
-    const hint = mode === "myopia"
+    const hint = mode === "structure"
+      ? BI("Slide through the eye — every part has one job.",
+           "नेत्र में चलें — हर अंग का एक काम।")
+      : mode === "myopia"
       ? BI("Set the far point — the concave lens power follows.",
            "दूर बिंदु सेट करें — अवतल लेंस क्षमता अनुसरण करती।")
       : mode === "hyper"
@@ -2630,6 +2791,9 @@ const EVSIMS = (() => {
     if (mode === "myopia") controls =
       '<label class="sim-ctl"><span>' + BI("Far point (m)", "दूर बिंदु (m)") + '</span>' +
       '<input type="range" min="1" max="5" step="1" value="2"><output>2</output></label>';
+    if (mode === "structure") controls =
+      '<label class="sim-ctl"><span>' + BI("Part", "अंग") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>Cornea</output></label>';
     if (mode === "hyper") controls =
       '<label class="sim-ctl"><span>' + BI("Near point (cm)", "निकट बिंदु (सेमी)") + '</span>' +
       '<input type="range" min="40" max="100" step="5" value="50"><output>50</output></label>';
@@ -2691,6 +2855,23 @@ const EVSIMS = (() => {
         labB.textContent = BI("Lens type", "लेंस प्रकार");
         eq.textContent = "f = (NP×25)/(NP−25) = " + fcm.toFixed(1) + " cm → P = +" + P.toFixed(2) + " D";
         chip.textContent = BI("image pushed forward onto the retina", "चित्र रेटिना की ओर धकेला जाता");
+      } else if (mode === "structure") {
+        const PARTS = [
+          [BI("Cornea", "कॉर्निया"), BI("bends light the most at entry", "प्रवेश पर सबसे अधिक मोड़ता")],
+          [BI("Iris", "परितारिका"), BI("adjusts the pupil size", "पुतलिका का आकार बदलती")],
+          [BI("Lens", "लेंस"), BI("fine focus by changing shape", "आकार बदलकर सूक्ष्म फ़ोकस")],
+          [BI("Retina", "रेटिना"), BI("screen — rods and cones", "पर्दी — रॉड व कोन")],
+          [BI("Ciliary muscle", "ब्रक्ष पेशी"), BI("pulls the lens for near vision", "निकट दृष्टि के लिए लेंस खींचती")]
+        ];
+        const pi = +ranges[0].value;
+        outs[0].textContent = PARTS[pi][0];
+        reads[0].textContent = PARTS[pi][0];
+        reads[1].textContent = PARTS[pi][1];
+        labA.textContent = BI("Part", "अंग");
+        labB.textContent = BI("Job", "काम");
+        eq.textContent = "cornea → iris → lens → retina · part " + (pi + 1) + "/5";
+        chip.textContent = BI("light path: cornea → pupil → lens → retina",
+                              "प्रकाश पथ: कॉर्निया → पुतलिका → लेंस → रेटिना");
       } else {
         const A = +ranges[0].value;
         outs[0].textContent = A + "°";
@@ -2778,6 +2959,43 @@ const EVSIMS = (() => {
         c.fillText(BI("near point", "निकट बिंदु"), 430, 70);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText("near point = " + np + " cm · P = +" + P.toFixed(2) + " D", 320, 385);
+      } else if (mode === "structure") {
+        const pi = +ranges[0].value;
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
+        c.beginPath(); c.ellipse(340, 200, 170, 120, 0, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = pi === 0 ? "#ffd166" : "#7fd0ef";
+        c.lineWidth = pi === 0 ? 8 : 5;
+        c.beginPath(); c.ellipse(170, 200, 26, 70, 0, -1.2, 1.2); c.stroke();
+        c.strokeStyle = pi === 1 ? "#ffd166" : "#43a047";
+        c.lineWidth = pi === 1 ? 8 : 5;
+        c.beginPath(); c.moveTo(196, 150); c.lineTo(214, 168); c.stroke();
+        c.beginPath(); c.moveTo(196, 250); c.lineTo(214, 232); c.stroke();
+        c.fillStyle = pi === 1 ? "#ffd166" : "#0a1826";
+        c.beginPath(); c.arc(206, 200, 10, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = pi === 2 ? "#ffd166" : "#7fd0ef";
+        c.lineWidth = pi === 2 ? 8 : 5;
+        c.beginPath(); c.ellipse(240, 200, 16, 58, 0, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = pi === 3 ? "#ffd166" : "#ef5350";
+        c.lineWidth = pi === 3 ? 10 : 6;
+        c.beginPath(); c.arc(340, 200, 150, -1.05, 1.05); c.stroke();
+        c.strokeStyle = pi === 4 ? "#ffd166" : "#ab47bc";
+        c.lineWidth = pi === 4 ? 8 : 5;
+        c.beginPath(); c.moveTo(232, 140); c.quadraticCurveTo(210, 120, 196, 132); c.stroke();
+        c.beginPath(); c.moveTo(232, 260); c.quadraticCurveTo(210, 280, 196, 268); c.stroke();
+        c.strokeStyle = "rgba(255,209,102,.7)"; c.lineWidth = 2;
+        for (let k = -1; k <= 1; k++) {
+          c.beginPath();
+          c.moveTo(40, 200 + k * 40);
+          c.lineTo(190, 200 + k * 30);
+          c.lineTo(240, 200 + k * 22);
+          c.lineTo(470, 200 + k * 6);
+          c.stroke();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        const NAMES = ["Cornea", "Iris", "Lens", "Retina", "Ciliary muscle"];
+        c.fillText(NAMES[pi] + " \u00b7 " + (pi + 1) + "/5", 340, 60);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("highlighted in yellow", "\u092a\u0940\u0932\u093e \u0939\u093e\u0908\u0932\u093e\u0901\u091f"), 340, 385);
       } else {
         const A = +ranges[0].value;
         /* prism triangle grows with angle */

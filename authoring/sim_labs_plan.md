@@ -12,13 +12,13 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 |---|---|
 | c9_exploration (6) | ✅ variables & evidence (batch25 `c9_exploration_1_4`) · rest — (methodology reading) |
 | c9_cell (11) | ✅2_2 plant-vs-animal (D, explorer) · ✅2_4 membrane/osmosis (P) · ✅2_7 chloroplast → photosynthesis (P, alias) · ✅2_9 mitosis-vs-meiosis (D) · rest — (slug-world ids dead: chapters_generated overwrites WORLDS.c9_cell with numbered ids) |
-| c9_tissues (11) | ✅3_5 xylem/phloem (b3) · ✅ tissue types explorer (b26 `3_1`) · ✅ epi/con/mus opens (b28 `3_7`,`3_8`,`3_9`) · ✅ meristematic + phloem + musculoskeletal opens (b30 `3_3`,`3_6`,`3_10`) ·8/11 · rest — (structure reading) |
+| c9_tissues (11) | ✅3_5 xylem/phloem (b3) · ✅ tissue types explorer (b26) · ✅ epi/con/mus (b28) · ✅ meri/phloem/musculoskeletal (b30) · ✅ simple permanent plant (b31 `3_4` new plant kind) ·9/11 · rest:3_2 levels +3_11 care (reading) |
 | c9_motion (9) | ✅4_2 walker (G) · ✅4_6 d–t graph (G) · ✅4_7 v–t graph (G) · ✅4_9 circular v/r (G) · ⬜4_3/4_4/4_5 covered by graph labs · ⬜4_1/4_8 — |
 | c9_mixtures (10) | ✅5_4 Tyndall beam (P) · ✅5_5 mass% mixing (C) · ✅5_7 filtration flow (D) · rest — |
 | c9_forces (9) | ✅6_4 balanced-vs-unbalanced (P) · ✅6_5 friction (P) · ✅6_7 F = ma (C) · ✅6_9 momentum (P) · ⬜6_1/6_2/6_3/6_6/6_8 — |
 | c9_work_energy (9) | ✅7_1 W = Fs cosθ (C) · ✅7_7 pendulum conservation (P) · ✅7_9 lever/pulley MA (D) · ⬜7_2–7_6/7_8 — (covered by W/energy labs) |
 | c9_atom (12) | ✅8_2_2 gold-foil (D) · ✅8_7 shells filling (C) · ✅8_8 valency (C) · rest — |
-| c9_atomic_foundations (12) | ✅9_4_1 covalent (batch10) · ✅9_4_2 ionic (batch10) · ✅ covalent formulae reuse (batch27 `9_5_1`) · rest — |
+| c9_atomic_foundations (12) | ✅9_4_1/9_4_2 bonding (b10) · ✅ formula mode REAL (b31 — fixes b28 broken chemLab("formula") fallthrough) covering `9_5`,`9_5_1`,`9_5_2`,`9_7`,`9_8` + constant proportions `9_2` · ✅ conservation `9_1` balance · ✅ how-combine `9_4` · ✅ ionic props `9_6` ·11/12 · rest:9_3 Dalton (reading) |
 | c9_sound (17) | ✅ **17/17 full sweep** — wave×7 + speed×2 + echo×3 + hearing×2 (batch10 + batch27 + batch29 `10_1`,`10_1_1`,`10_2`,`10_3`,`10_4`,`10_5`,`10_6_1`,`10_6_2`,`10_6_4`,`10_7`,`10_7_2`,`10_8`) |
 | c9_reproduction9 (21) | ✅11_2_1 meiosis (batch10) · ✅11_2_3 pollination (batch10) · ✅ asexual + vegetative (batch26) · ✅ plant sexual + variation reuses (batch29 `11_2_2`,`11_4`) · rest — (reading; human-repro kept text-only) |
 | c9_diversity (8) | ✅ **8/8 FULL** — taxonomy (b10) · five kingdoms (b26) · binomial + viruses (b28) · why-classify + monera/plantae/animalia inits (b30 `12_1`,`12_3`,`12_4`,`12_5`) |
@@ -34,14 +34,14 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 |---|---|
 | c10_reactions (9) | ✅balancing equations (C) · ✅displacement reactivity (D) · rest — |
 | c10_acids (9) | ✅pH scale slider (C, on neutralisation spread) · ✅titration (C, batch14 `c10_acids_2_4`) · ✅indicators (D, on acids salts spread) · rest — |
-| c10_metals (8) | ✅3_3 reactivity (batch14) · ✅3_5 extraction (batch22) · ✅3_4 ionic reuse (batch29) · ✅3_6 refining reuse (batch29) · rest — |
+| c10_metals (8) | ✅3_3 reactivity (b14) · ✅3_5 extraction (b22) · ✅3_4/3_6 (b29) · ✅ corrosion NEW (b31 `3_7`) · ✅ chemical props (b31 `3_2` reactivity) · ✅ alloys (b31 `3_8` masspct) ·7/8 · rest:3_1 physical (reading) |
 | c10_carbon (16) | ✅ allotrope/homologous/micelle (b14–15) · ✅ covalent (b28) · ✅ bond order (b28) · ✅ combustion + catenation (b29) · ✅ **functional groups** alcohol/acid/ester + ethanol/ethanoic/ester/oxidation opens + hydrogenation/substitution/isomer reuses (b30) ·15/16 · rest: nomenclature (reading) |
 | c10_life (9) | ✅ photosynthesis inputs/outputs (D, batch15 `c10_life_5_2`) · ✅ transpiration (batch15 `c10_life_5_7`) · ✅ digestion flow (D, batch18 `c10_life_5_4`) · ✅ respiration (batch18 `c10_life_5_5`) · rest — |
 | c10_control (8) | ✅ reflex arc animation (D, batch16 `c10_control_6_4`) · ✅ neuron structure (batch16 `c10_control_6_3`) · ✅6_1 tropic movements (D, batch18 `c10_control_6_1`) · ✅6_2 plant hormones/auxin (batch18 `c10_control_6_2`) · rest — |
 | c10_repro (9) | ✅ fission/budding animation (P, batch16 `c10_repro_7_2`) · ✅ pollination in plants (D, batch16 `c10_repro_7_4` reuses bioLab) · ✅7_3 vegetative propagation (batch22 `c10_repro_7_3`) · rest — |
 | c10_heredity (7) | ✅8_3 monohybrid Punnett (C, batch17 `c10_heredity_8_3`) · ✅8_4 dihybrid Punnett (C, batch17 `c10_heredity_8_4`) · ✅8_6 sex determination XY (D, batch17 `c10_heredity_8_6`) · rest — |
 | c10_light (10) | ✅ mirror formula lab (spread 4) · ✅0 laws of reflection angle (D, batch20 `reflection_light_travels_in_rays_laws`) · ✅5 Snell's law (D, batch20 `slab_refraction_refractive_inde`) · ✅8 lens formula (C, batch20 `lensformula_lens_formula_magnification`) · ✅9 lens power (C, batch20 `lenspower_power_of_a_lens_dioptre_co`) · ⬜1/2/3/6/7 covered or — |
-| c10_eye (8) | ✅10_3 myopia (batch21) · ✅10_5 prism (batch21) · ✅10_4 hypermetropia (batch28) · ✅10_6 dispersion reuse (batch28) · ✅10_7 Tyndall reuse (batch28) · rest — |
+| c10_eye (8) | ✅ **8/8 FULL** — myopia+prism (b21) · hyper+dispersion+Tyndall (b28) · structure NEW (b31 `10_1`5-part tour) · accommodation (b31 `10_2` hyper) · twinkling (b31 `10_8` prism) |
 | c10_electricity (9) | ✅ Ohm's law (spread2) · ✅11_4 resistivity ρ (C, batch19 `c10_electricity_11_4`) · ✅11_5 series (C, batch19) · ✅11_6 parallel (C, batch19) · ✅11_7 Joule heating (C, batch19) · rest — |
 | c10_magnetism (9) | ✅12_2 straight-conductor field lines (P) (batch21 `c10_magnetism_12_2`)· ✅12_4 loop/solenoid field (P) (batch21 `c10_magnetism_12_4`)· rest — |
 | c10_env (7) | ✅13_3 ten-percent law (batch22) · ✅ biological magnification (batch27 `13_4`) · rest — |
