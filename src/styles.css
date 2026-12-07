@@ -1534,44 +1534,64 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
 .svf-sim:hover{background:#EAF6FF}
 .svf-sim:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
 /* Lab modal — STANDING RULE: near-fullscreen (tiny edge margin) and all
-   descriptive text sits in panels OUTSIDE the interactive circuit. */
-.simmodal{position:fixed;inset:0;z-index:25000;background:rgba(2,9,17,.94);display:flex;align-items:center;justify-content:center;padding:4px}
-.simmodal-dialog{width:calc(100vw - 8px);height:calc(100vh - 8px);display:flex;flex-direction:column;gap:6px;border:1px solid #73cceb;border-radius:10px;background:#0b1a2b;color:#fff;padding:6px;box-sizing:border-box}
-.simmodal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;min-width:0}
-.simmodal-head h2{font-size:16px;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.simmodal-close{width:40px;height:40px;border:1px solid #a8cfe5;border-radius:8px;background:#14324d;color:#fff;font-size:28px;line-height:1;cursor:pointer;flex:none}
+   descriptive text sits in panels OUTSIDE the interactive circuit.
+   Premium shell: cinematic glass, glowing controls, student-scale targets. */
+@keyframes simIn{from{opacity:0;transform:scale(.972) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes simPulse{0%,100%{box-shadow:0 0 0 0 rgba(79,209,165,.45)}50%{box-shadow:0 0 0 7px rgba(79,209,165,0)}}
+.simmodal{position:fixed;inset:0;z-index:25000;background:radial-gradient(120% 90% at 50% 0%,rgba(16,44,72,.96),rgba(2,7,13,.97));display:flex;align-items:center;justify-content:center;padding:4px;backdrop-filter:blur(6px)}
+.simmodal-dialog{width:calc(100vw - 8px);height:calc(100vh - 8px);display:flex;flex-direction:column;gap:8px;border:1px solid rgba(115,204,235,.55);border-radius:14px;background:linear-gradient(180deg,#0c1e330%,#0a1826100%);color:#fff;padding:8px;box-sizing:border-box;box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04) inset,0 0 42px rgba(47,159,208,.16);animation:simIn .28s cubic-bezier(.2,.9,.25,1)}
+.simmodal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;min-width:0;padding:2px 4px}
+.simmodal-head h2{font:800 16.5px/1.25 Arial,'Noto Sans Devanagari Embedded',sans-serif;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:9px}
+.simmodal-head h2::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(#7fd0ef,#4fd1a5);box-shadow:0 0 10px rgba(79,209,165,.7);flex:none}
+.simmodal-close{width:42px;height:42px;border:1px solid rgba(168,207,229,.6);border-radius:11px;background:linear-gradient(180deg,#173854,#102a41);color:#fff;font-size:26px;line-height:1;cursor:pointer;flex:none;transition:transform .12s,background .12s,box-shadow .12s}
+.simmodal-close:hover{background:linear-gradient(180deg,#1e4668,#14324d);box-shadow:0 0 14px rgba(127,195,255,.35);transform:translateY(-1px)}
+.simmodal-close:active{transform:scale(.94)}
 .simmodal-close:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
 .simmodal-body{flex:11 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,340px);gap:8px}
-.sim-circuit{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#0a1826;border:1px solid #1d3b52;border-radius:8px;overflow:hidden}
+.sim-circuit{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 30%,#0e2338,#081421);border:1px solid #24455f;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 46px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.05)}
 .sim-stage{display:block;width:100%;height:100%;cursor:grab}
 .sim-stage:active{cursor:grabbing}
 
-.sim-panel{min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:4px 6px;border:1px solid #1d3b52;border-radius:8px;background:#0d2135;box-sizing:border-box}
-.sim-hint{margin:0;font:600 13px/1.4 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#b8f2ff}
-.sim-ctl{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;font:700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#d9edfa}
-.sim-ctl span{grid-column:1/3}
-.sim-ctl input[type="range"]{width:100%;accent-color:#4fd1a5}
-.sim-ctl output{min-width:56px;text-align:right;font-weight:800;color:#ffd166}
+.sim-panel{min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:8px 9px;border:1px solid #24455f;border-radius:12px;background:linear-gradient(180deg,#0f2740,#0c1e33);box-sizing:border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.sim-panel::-webkit-scrollbar{width:8px}
+.sim-panel::-webkit-scrollbar-thumb{background:#2c5577;border-radius:4px}
+.sim-hint{margin:0;font:700 13.5px/1.45 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#c9f3ff;background:linear-gradient(90deg,rgba(47,159,208,.16),rgba(47,159,208,.04));border:1px solid rgba(47,159,208,.4);border-left:3px solid #7fd0ef;border-radius:9px;padding:8px 10px}
+.sim-ctl{display:grid;grid-template-columns:1fr auto;gap:5px 8px;align-items:center;font:700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#d9edfa;background:rgba(9,24,40,.55);border:1px solid #1f405c;border-radius:10px;padding:8px 10px}
+.sim-ctl span{grid-column:1/3;font:800 11px/1.2 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7fa8c7}
+.sim-ctl input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+.sim-ctl input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:5px;background:linear-gradient(90deg,#2f9fd0,#4fd1a5);box-shadow:0 0 8px rgba(79,209,165,.35)}
+.sim-ctl input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffffff,#bfe9ff 40%,#57b7e6);border:2px solid #0c1e33;box-shadow:0 0 0 2px rgba(127,208,239,.6),0 0 12px rgba(127,208,239,.8)}
+.sim-ctl input[type="range"]::-moz-range-track{height:8px;border-radius:5px;background:linear-gradient(90deg,#2f9fd0,#4fd1a5)}
+.sim-ctl input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#ffffff,#bfe9ff 40%,#57b7e6);border:2px solid #0c1e33;box-shadow:0 0 10px rgba(127,208,239,.8)}
+.sim-ctl input[type="range"]:focus-visible{outline:3px solid #ffda70;outline-offset:3px;border-radius:6px}
+.sim-ctl output{min-width:64px;text-align:right;font:800 14px Arial,sans-serif;color:#ffd166;text-shadow:0 0 12px rgba(255,209,102,.45)}
 .sim-reads{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sim-read{background:#12293f;border:1px solid #274b68;border-radius:8px;padding:7px 9px;text-align:center}
-.sim-read b{display:block;font-size:20px;color:#4fd1a5}
-.sim-read span{display:block;margin-top:2px;font:600 11.5px Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#9fc3dd}
-.sim-eq{background:#12293f;border:1px dashed #2f9fd0;border-radius:8px;padding:7px 9px;text-align:center;font:700 15px Georgia,serif;color:#eaf6ff}
-.sim-seg{display:flex;gap:6px}
-.sim-seg button{flex:1;min-height:34px;border:1px solid #2f6db0;border-radius:7px;background:#12293f;color:#d9edfa;font:700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer}
-.sim-seg button[aria-pressed="true"]{background:#1F5FBF;border-color:#7fc3ff;color:#fff}
+.sim-read{background:linear-gradient(180deg,#14304b,#10263c);border:1px solid #2b557a;border-top:2px solid #4fd1a5;border-radius:10px;padding:8px 9px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.sim-read b{display:block;font:800 21px/1.2 Arial,sans-serif;color:#5fe3b6;text-shadow:0 0 16px rgba(79,209,165,.45);word-break:break-word}
+.sim-read span{display:block;margin-top:3px;font:700 11.5px/1.3 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#9fc3dd;letter-spacing:.03em}
+.sim-eq{background:linear-gradient(90deg,rgba(47,159,208,.14),rgba(47,159,208,.05));border:1px solid rgba(47,159,208,.55);border-radius:10px;padding:8px 9px;text-align:center;font:700 15.5px Georgia,serif;color:#eaf6ff;box-shadow:0 0 18px rgba(47,159,208,.14) inset}
+.sim-seg{display:flex;gap:6px;flex-wrap:wrap}
+.sim-seg button{flex:1;min-width:74px;min-height:38px;border:1px solid #2f6db0;border-radius:9px;background:linear-gradient(180deg,#15314c,#10263c);color:#d9edfa;font:700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer;transition:transform .1s,box-shadow .12s,background .12s}
+.sim-seg button:hover{box-shadow:0 0 12px rgba(127,195,255,.28);transform:translateY(-1px)}
+.sim-seg button:active{transform:scale(.97)}
+.sim-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#2a6fd4,#1F5FBF);border-color:#7fc3ff;color:#fff;box-shadow:0 0 16px rgba(64,140,210,.55)}
 .sim-seg button:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
-.sim-nature{background:#12293f;border:1px solid #274b68;border-radius:8px;padding:7px 9px;text-align:center;font:700 13.5px Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#4fd1a5}
+.sim-nature{background:linear-gradient(90deg,rgba(79,209,165,.15),rgba(79,209,165,.05));border:1px solid rgba(79,209,165,.5);border-radius:10px;padding:8px 9px;text-align:center;font:700 13.5px Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#5fe3b6;text-shadow:0 0 14px rgba(79,209,165,.35)}
 .sim-orgs{flex-wrap:wrap;gap:5px}
-.sim-orgs button{font-size:11.5px;padding:4px 8px}
+.sim-orgs button{font-size:11.5px;padding:5px 9px;min-height:32px}
 .sim-cards{display:flex;flex-direction:column;gap:6px}
-.sim-card{background:#12293f;border:1px solid #274b68;border-radius:8px;padding:7px 9px;font:600 12.5px/1.35 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#d9edfa}
+.sim-card{background:linear-gradient(180deg,#14304b,#10263c);border:1px solid #2b557a;border-radius:10px;padding:8px 9px;font:600 12.5px/1.4 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#d9edfa}
 .sim-card b{color:#ffd166}
 .sim-graph{display:block;align-self:center}
-.sim-cap{margin:0;font:600 12px/1.4 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#9fc3dd;text-align:center}
+.sim-cap{margin:0;font:700 12px/1.4 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#9fc3dd;text-align:center;background:rgba(9,24,40,.5);border:1px dashed #2b557a;border-radius:8px;padding:6px 8px}
 @media (max-width:840px){
   .simmodal-body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
-  .sim-read b{font-size:17px}
+  .sim-read b{font-size:18px}
+  .simmodal-head h2{font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .simmodal-dialog{animation:none}
+  .sim-seg button,.simmodal-close{transition:none}
 }
 /* the plate itself is NOT capped here: a max-height on the full-width wrap
    made the box wider than the image, so object-fit:contain letterboxed it —

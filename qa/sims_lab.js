@@ -87,6 +87,8 @@ const ctxStub = new Proxy({}, {
     if (k === "fillText") return s => { drawn.push(String(s)); };
     if (k === "measureText") return s => ({ width: String(s || "").length * 8 });
     if (k === "canvas") return { width: 0, height: 0 };
+    if (k === "createLinearGradient" || k === "createRadialGradient" || k === "createConicGradient")
+      return () => ({ addColorStop() {} });
     return t[k] !== undefined ? t[k] : () => {};
   },
   set() { return true; }

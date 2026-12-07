@@ -10,6 +10,100 @@
    margin, and every piece of descriptive text lives in a panel OUTSIDE the
    interactive area — never over it. Keep this for all future changes. */
 const EVSIMS = (() => {
+  /* ---------- cinematic scene kit (shared by every lab) ----------
+     Quality bar = the app's realistic plates: depth, key light,
+     soft vignette, material-shaded orbs and neon-glow strokes. */
+  function sceneBG(c, w, h) {
+    if (!c || typeof c.createLinearGradient !== "function") {
+      if (c) { c.fillStyle = "#0a1826"; c.fillRect(0, 0, w, h); }
+      return;
+    }
+    try {
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#0d2138");
+    g.addColorStop(0.55, "#0a1826");
+    g.addColorStop(1, "#060f1a");
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+    /* key light from upper centre — the plate look */
+    const key = c.createRadialGradient(w * 0.5, h * 0.34, 10, w * 0.5, h * 0.4, w * 0.62);
+    key.addColorStop(0, "rgba(64,140,210,0.20)");
+    key.addColorStop(0.55, "rgba(64,140,210,0.07)");
+    key.addColorStop(1, "rgba(64,140,210,0)");
+    c.fillStyle = key;
+    c.fillRect(0, 0, w, h);
+    /* floor bounce light */
+    const flo = c.createRadialGradient(w * 0.5, h + h * 0.22, 20, w * 0.5, h + h * 0.22, h * 0.85);
+    flo.addColorStop(0, "rgba(79,209,165,0.12)");
+    flo.addColorStop(1, "rgba(79,209,165,0)");
+    c.fillStyle = flo;
+    c.fillRect(0, 0, w, h);
+    /* vignette */
+    const vg = c.createRadialGradient(w * 0.5, h * 0.5, h * 0.32, w * 0.5, h * 0.5, h * 0.95);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(2,6,12,0.55)");
+    c.fillStyle = vg;
+    c.fillRect(0, 0, w, h);
+    } catch (e) {
+      c.fillStyle = "#0a1826"; c.fillRect(0, 0, w, h);
+    }
+  }
+  function shade(hex, amt) {
+    const n = parseInt(String(hex).replace("#", ""), 16);
+    let r = (n >> 16) & 255, g2 = (n >> 8) & 255, b = n & 255;
+    if (amt >= 0) { r = r + (255 - r) * amt; g2 = g2 + (255 - g2) * amt; b = b + (255 - b) * amt; }
+    else { r *= 1 + amt; g2 *= 1 + amt; b *= 1 + amt; }
+    return "rgb(" + Math.round(r) + "," + Math.round(g2) + "," + Math.round(b) + ")";
+  }
+  /* material-shaded sphere: specular, midtone, core shadow + contact glow */
+  function orb(c, x, y, r, hex, glow) {
+    if (!c || typeof c.createRadialGradient !== "function") {
+      if (c) { c.fillStyle = hex; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
+      return;
+    }
+    try {
+    if (glow !== false) {
+      const gg = c.createRadialGradient(x, y, r * 0.6, x, y, r * 2.1);
+      gg.addColorStop(0, "rgba(255,255,255,0.10)");
+      gg.addColorStop(1, "rgba(255,255,255,0)");
+      c.fillStyle = gg;
+      c.beginPath(); c.arc(x, y, r * 2.1, 0, Math.PI * 2); c.fill();
+    }
+    const g = c.createRadialGradient(x - r * 0.38, y - r * 0.44, r * 0.08, x, y, r * 1.04);
+    g.addColorStop(0, shade(hex, 0.62));
+    g.addColorStop(0.42, hex);
+    g.addColorStop(1, shade(hex, -0.55));
+    c.fillStyle = g;
+    c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    /* rim light */
+    c.strokeStyle = "rgba(255,255,255,0.30)";
+    c.lineWidth = Math.max(1, r * 0.07);
+    c.beginPath(); c.arc(x, y, r * 0.97, -2.4, -0.6); c.stroke();
+    } catch (e) {
+      c.fillStyle = hex; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+    }
+  }
+  /* neon stroke: two passes — wide soft glow + crisp core */
+  function neon(c, path, hex, w) {
+    if (!c || typeof c.save !== "function") return;
+    try {
+    c.save();
+    c.strokeStyle = hex;
+    c.shadowColor = hex;
+    c.shadowBlur = (w || 3) * 3.2;
+    c.lineWidth = (w || 3) * 1.7;
+    c.lineCap = "round"; c.lineJoin = "round";
+    c.beginPath(); path(); c.stroke();
+    c.shadowBlur = 0;
+    c.lineWidth = w || 3;
+    c.strokeStyle = shade(hex, 0.35);
+    c.beginPath(); path(); c.stroke();
+    c.restore();
+    } catch (e) {
+      try { c.shadowBlur = 0; c.strokeStyle = hex; c.lineWidth = w || 3;
+            c.beginPath(); path(); c.stroke(); } catch (e2) {}
+    }
+  }
   const LABS = Object.assign(Object.create(null), {
     c10_electricity_11_3: { label: () => BI("Ohm's Law Lab", "ओम का नियम प्रयोग"), mount: ohmsLaw },
     mirrorformula_mirror_formula_magnificati: { label: () => BI("Ray Diagram Lab", "दर्पण आरेख प्रयोग"), mount: mirrorLab },
@@ -444,8 +538,27 @@ const EVSIMS = (() => {
       return [80, 80];
     }
     function gauge(x, y, r, val, max, letter, unit, unitBelow) {
-      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = "#0d2135"; ctx.fill(); ctx.strokeStyle = "#eaf6ff"; ctx.lineWidth = 2.5; ctx.stroke();
+      /* glass meter: metal bezel, shaded face, specular sweep */
+      ctx.save();
+      try {
+        ctx.beginPath(); ctx.arc(x, y, r + 3, 0, Math.PI * 2);
+        ctx.fillStyle = "#22384c"; ctx.fill();
+        const face = ctx.createRadialGradient(x - r * 0.4, y - r * 0.5, 2, x, y, r);
+        face.addColorStop(0, "#1d405f"); face.addColorStop(0.6, "#122c44"); face.addColorStop(1, "#0b1d30");
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = face; ctx.fill();
+        const spec = ctx.createLinearGradient(x - r, y - r, x + r, y + r * 0.4);
+        spec.addColorStop(0, "rgba(255,255,255,.28)");
+        spec.addColorStop(0.45, "rgba(255,255,255,.05)");
+        spec.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.beginPath(); ctx.arc(x, y, r - 1, 0, Math.PI * 2);
+        ctx.fillStyle = spec; ctx.fill();
+      } catch (e) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fillStyle = "#0d2135"; ctx.fill();
+      }
+      ctx.strokeStyle = "#eaf6ff"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.restore();
       const a = (-120 + Math.min(1, Math.max(0, val / max)) * 240) * Math.PI / 180;
       ctx.beginPath(); ctx.moveTo(x, y);
       ctx.lineTo(x + Math.sin(a) * (r - 7), y - Math.cos(a) * (r - 7));
@@ -458,27 +571,31 @@ const EVSIMS = (() => {
     }
     function drawCircuit() {
       ctx.clearRect(0, 0, LW, LH);
-      ctx.fillStyle = "#0a1826"; ctx.fillRect(0, 0, LW, LH);
-      ctx.beginPath(); ctx.rect(80, 80, 480, 240);
-      ctx.strokeStyle = "#7fd0ef"; ctx.lineWidth = 3; ctx.stroke();
+      sceneBG(ctx, LW, LH);
+      neon(ctx, () => ctx.rect(80, 80, 480, 240), "#7fd0ef", 3);
       ctx.fillStyle = "#ffd166"; ctx.shadowColor = "#ffd166"; ctx.shadowBlur = 6;
       for (let i = 0; i < 12; i++) {
         const [x, y] = ptAt(dash + i * (PERIM / 12));
         ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
       }
       ctx.shadowBlur = 0;
+      /* battery: crisp cell with glow rim */
       ctx.fillStyle = "#0a1826"; ctx.fillRect(72, 186, 16, 30);
       ctx.strokeStyle = "#eaf6ff"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(60, 194); ctx.lineTo(100, 194); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(71, 210); ctx.lineTo(89, 210); ctx.stroke();
+      ctx.save(); ctx.shadowColor = "#9be7ff"; ctx.shadowBlur = 8;
+      ctx.strokeStyle = "rgba(234,246,255,.9)"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(72.5, 186.5, 15, 29); ctx.restore();
       ctx.font = "700 13px Arial,sans-serif"; ctx.textAlign = "left"; ctx.fillStyle = "#9be7ff";
       ctx.fillText(V + " V", 104, 174);
       gauge(320, 80, 26, I, 6, "A", I.toFixed(2) + " A");
       ctx.fillStyle = "#0a1826"; ctx.fillRect(549, 152, 22, 96);
-      ctx.beginPath(); ctx.moveTo(560, 155);
-      [[570, 165], [550, 175], [570, 185], [550, 195], [570, 205], [550, 215], [570, 225], [550, 235], [560, 245]]
-        .forEach(p => ctx.lineTo(p[0], p[1]));
-      ctx.strokeStyle = "#eaf6ff"; ctx.lineWidth = 2.5; ctx.stroke();
+      neon(ctx, () => {
+        ctx.moveTo(560, 155);
+        [[570, 165], [550, 175], [570, 185], [550, 195], [570, 205], [550, 215], [570, 225], [550, 235], [560, 245]]
+          .forEach(p => ctx.lineTo(p[0], p[1]));
+      }, "#eaf6ff", 2.5);
       ctx.textAlign = "right"; ctx.fillStyle = "#9be7ff";
       ctx.fillText("R = " + R + " Ω", 634, 142);
       ctx.beginPath();
@@ -493,7 +610,7 @@ const EVSIMS = (() => {
     /* -------------------------------- V–I graph ---------------------------- */
     function drawGraph() {
       gctx.clearRect(0, 0, GW, GH);
-      gctx.fillStyle = "#0d2135"; gctx.fillRect(0, 0, GW, GH);
+      sceneBG(gctx, GW, GH);
       const x0 = 40, y0 = 148, pw = 246, ph = 132;
       const px = i => x0 + (i / 6) * pw, py = v => y0 - (v / 12) * ph;
       gctx.strokeStyle = "#1d3b52"; gctx.lineWidth = 1;
@@ -614,7 +731,7 @@ const EVSIMS = (() => {
 
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
 
       /* principal axis + pole / focus / centre ticks */
       c.strokeStyle = "#41607c"; c.lineWidth = 1.5;
@@ -939,7 +1056,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       c.strokeStyle = "#41607c"; c.lineWidth = 2;
       if (mode === "compare") {
         for (let ch = 0; ch < 3; ch++) {
@@ -1527,7 +1644,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "metals") {
         const k = +ranges[0].value;
         c.strokeStyle = "#41607c"; c.lineWidth = 3;
@@ -2320,7 +2437,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "levels") {
         const rg = body.querySelector('.sim-controls input');
         const k = rg ? +rg.value : 0;
@@ -2595,7 +2712,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       const cx2 = 320, cy2 = 195;
       c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
       if (kgKind === "monera") {
@@ -2793,7 +2910,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "method") {
         const k = +ranges[0].value;
         const STEP = ["Observe", "Question", "Word", "Model", "Measure"];
@@ -3010,7 +3127,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "spread") {
         const rg = body.querySelector('.sim-controls input');
         const k = rg ? +rg.value : 0;
@@ -3279,7 +3396,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "renewable") {
         const ri = +ranges[0].value;
         if (ri === 0) {
@@ -3584,7 +3701,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (newlands) {
         const SYM = ["Li", "Be", "B", "C", "N", "O", "F", "Na"];
         const k = +ranges[0].value;
@@ -3887,7 +4004,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "forests") {
         const k = +ranges[0].value;
         const trees = Math.max(1, 6 - k);
@@ -4182,7 +4299,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "myopia") {
         const fp = +ranges[0].value;
         /* eye outline */
@@ -4458,7 +4575,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "thumb") {
         const out = +ranges[0].value === 1;
         /* wire cross-section */
@@ -4878,7 +4995,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "mirror") {
         const pos = +ranges[0].value;
         const ax = 260; /* pole x */
@@ -5451,7 +5568,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "power") {
         const V = +ranges[0].value, I = +ranges[1].value, t = +ranges[2].value;
         const P = V * I;
@@ -5782,7 +5899,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "mono") {
         const self = gpKind === "self";
         const rows = self ? ["T", "t"] : ["T", "t"];
@@ -6020,7 +6137,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "actions") {
         const rgA = body.querySelector('.sim-ctl input[type="range"]');
         const k = rgA ? +rgA.value : 0;
@@ -6296,7 +6413,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "fertilisation") {
         const rgF = body.querySelector('.sim-ctl input[type="range"]');
         const k = rgF ? +rgF.value : 0;
@@ -6666,7 +6783,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "nomenclature") {
         const CN = [1, 2, 3, 4, 2, 2, 2, 2][+ranges[0].value];
         const NAMES = ["Methane", "Ethane", "Propane", "Butane",
@@ -7119,7 +7236,7 @@ const EVSIMS = (() => {
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "heart") {
         const k = +ranges[0].value;
         /* heart body */
@@ -7414,7 +7531,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "separating") {
         const s = +ranges[0].value;
         /* source beaker with mixture */
@@ -7717,7 +7834,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "wind") {
         const b = +ranges[0].value;
         /* sun + earth cross-section */
@@ -8261,7 +8378,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "human") {
         const k = +ranges[0].value;
         c.textAlign = "center";
@@ -9010,7 +9127,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "wave") {
         const f = +ranges[0].value, A = +ranges[1].value;
         const mid = 210, amp = 12 + A * 14;
@@ -9339,7 +9456,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "models") {
         const m = +ranges[0].value;
         const cx2 = 320, cy2 = 220;
@@ -9759,7 +9876,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "power") {
         const W = +ranges[0].value, t = +ranges[1].value;
         const P = W / t;
@@ -10123,7 +10240,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "inertia") {
         const F = +ranges[0].value, fr = +ranges[1].value;
         c.strokeStyle = "#41607c"; c.lineWidth = 3;
@@ -10430,7 +10547,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "typeof") {
         const ki = +ranges[0].value;
         c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
@@ -10766,7 +10883,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "accel") {
         const u = +ranges[0].value, v = +ranges[1].value, t = +ranges[2].value;
         const x0 = 90, y0 = 330, w2 = 470, h2 = 240;
@@ -11050,7 +11167,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       /* stem */
       c.fillStyle = "#15324b"; c.strokeStyle = "#41607c"; c.lineWidth = 3;
       c.fillRect(270, 40, 100, 330); c.strokeRect(270, 40, 100, 330);
@@ -11457,7 +11574,7 @@ const EVSIMS = (() => {
     function draw() {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
-      c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      sceneBG(c, LW, LH);
       if (mode === "discovery") {
         const WHO = ["Hooke", "Leeuwenhoek", "Brown", "Schleiden", "Virchow"];
         const YEARS = ["1665", "1674", "1831", "1838", "1858"];
@@ -11785,39 +11902,42 @@ const EVSIMS = (() => {
         /* organelle explorer: draw selected cell, highlight selection */
         const plant = cellType === "p";
         if (plant) {
-          c.strokeStyle = "#8fb7a0"; c.lineWidth = 8; c.strokeRect(60, 50, 520, 300);
-          c.strokeStyle = "#4fd1a5"; c.lineWidth = 3; c.strokeRect(70, 60, 500, 280);
+          c.save(); c.strokeStyle = "rgba(143,183,160,.6)"; c.lineWidth = 8;
+          c.shadowColor = "#4fd1a5"; c.shadowBlur = 10;
+          c.strokeRect(60, 50, 520, 300); c.shadowBlur = 0;
+          neon(c, () => c.rect(70, 60, 500, 280), "#4fd1a5", 3);
+          c.restore();
           c.fillStyle = "rgba(120,190,255,.14)";
           c.fillRect(200, 120, 260, 170);
         } else {
-          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3.5;
-          c.beginPath(); c.ellipse(320, 200, 250, 155, 0, 0, Math.PI * 2); c.stroke();
+          neon(c, () => c.ellipse(320, 200, 250, 155, 0, 0, Math.PI * 2), "#7fd0ef", 3.5);
           c.fillStyle = "rgba(120,190,255,.10)";
           c.beginPath(); c.ellipse(360, 250, 90, 60, 0, 0, Math.PI * 2); c.fill();
         }
-        /* nucleus */
-        c.fillStyle = "#1c3f5e"; c.strokeStyle = "#ffd166"; c.lineWidth = 2.5;
-        c.beginPath(); c.arc(300, 150, 46, 0, Math.PI * 2); c.fill(); c.stroke();
-        c.fillStyle = "#ffd166"; c.beginPath(); c.arc(300, 150, 15, 0, Math.PI * 2); c.fill();
-        /* mitochondria */
-        c.strokeStyle = "#ff8a5c"; c.lineWidth = 3.5;
-        [[200, 330], [390, 200]].forEach(m2 => {
-          c.beginPath(); c.ellipse(m2[0], m2[1], 34, 15, 0.5, 0, Math.PI * 2); c.stroke();
-        });
-        /* golgi stacks */
-        c.strokeStyle = "#c792ea"; c.lineWidth = 3;
+        /* nucleus — shaded sphere + glowing nucleolus */
+        orb(c, 300, 150, 46, "#1c3f5e");
+        c.strokeStyle = "#ffd166"; c.lineWidth = 2.5;
+        c.beginPath(); c.arc(300, 150, 46, 0, Math.PI * 2); c.stroke();
+        orb(c, 300, 150, 15, "#ffd166");
+        /* mitochondria — neon capsules */
+        neon(c, () => { [[200, 330], [390, 200]].forEach(m2 => {
+          c.moveTo(m2[0] + 34, m2[1]);
+          c.ellipse(m2[0], m2[1], 34, 15, 0.5, 0, Math.PI * 2);
+        }); }, "#ff8a5c", 3.5);
+        /* golgi stacks — neon purple arcs */
         for (let i = 0; i < 4; i++) {
-          c.beginPath(); c.arc(250, 220, 26 + i * 7, 0.4, 2.2); c.stroke();
+          const gi = i;
+          neon(c, () => c.arc(250, 220, 26 + gi * 7, 0.4, 2.2), "#c792ea", 3);
         }
-        /* ribosome dots */
-        c.fillStyle = "#ffd166";
+        /* ribosome dots — glowing granules */
         [[390, 200], [410, 225], [370, 235], [430, 190], [220, 260], [450, 300], [160, 220]].forEach(r2 => {
-          c.beginPath(); c.arc(r2[0], r2[1], 5, 0, Math.PI * 2); c.fill();
+          orb(c, r2[0], r2[1], 5, "#ffd166");
         });
         if (plant) {
-          c.fillStyle = "#4fd1a5";
           [[170, 160], [470, 300], [450, 130], [150, 300]].forEach(ch2 => {
-            c.beginPath(); c.ellipse(ch2[0], ch2[1], 20, 11, 0.6, 0, Math.PI * 2); c.fill();
+            orb(c, ch2[0], ch2[1], 12, "#4fd1a5");
+            c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1.5;
+            c.beginPath(); c.ellipse(ch2[0], ch2[1], 20, 11, 0.6, 0, Math.PI * 2); c.stroke();
           });
         }
         /* selection ring on the chosen organelle */

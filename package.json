@@ -25,6 +25,7 @@
   },
   "devDependencies": {
     "@napi-rs/canvas": "^0.1.96",
-    "esbuild": "^0.28.2"
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1"
   }
 }
