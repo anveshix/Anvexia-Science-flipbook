@@ -4984,12 +4984,10 @@ const EVSIMS = (() => {
       if (mode === "mirror") {
         const pos = +ranges[0].value;
         const ax = 260; /* pole x */
-        /* concave mirror arc */
-        c.strokeStyle = "#9fc3dd"; c.lineWidth = 5;
-        c.beginPath(); c.arc(ax + 320, 240, 320, Math.PI * 0.68, Math.PI * 1.32); c.stroke();
+        /* concave mirror arc — neon */
+        neon(c, () => c.arc(ax + 320, 240, 320, Math.PI * 0.68, Math.PI * 1.32), "#9fc3dd", 5);
         /* principal axis */
-        c.strokeStyle = "#41607c"; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(40, 240); c.lineTo(600, 240); c.stroke();
+        neon(c, () => { c.moveTo(40, 240); c.lineTo(600, 240); }, "#5b87a8", 2);
         /* marks P, F, C=2F (f=60px) */
         const Fx = ax - 60, Cx = ax - 120;
         c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
@@ -5003,12 +5001,11 @@ const EVSIMS = (() => {
         /* object arrow at u positions (px):30→180,20→120,15→90,10→60,5→30 px from P */
         const ux = ax - [180, 120, 90, 60, 30][pos];
         const hgt = 60;
-        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(ux, 240); c.lineTo(ux, 240 - hgt); c.stroke();
-        c.beginPath();
-        c.moveTo(ux, 240 - hgt); c.lineTo(ux - 7, 240 - hgt + 12);
-        c.moveTo(ux, 240 - hgt); c.lineTo(ux + 7, 240 - hgt + 12);
-        c.stroke();
+        neon(c, () => { c.moveTo(ux, 240); c.lineTo(ux, 240 - hgt); }, "#ffd166", 4);
+        neon(c, () => {
+          c.moveTo(ux, 240 - hgt); c.lineTo(ux - 7, 240 - hgt + 12);
+          c.moveTo(ux, 240 - hgt); c.lineTo(ux + 7, 240 - hgt + 12);
+        }, "#ffd166", 3);
         c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif";
         c.fillText("object", ux, 240 - hgt - 10);
         /* image arrow: real → inverted between F and C-ish; virtual → upright bigger behind */
@@ -5016,22 +5013,20 @@ const EVSIMS = (() => {
           /* real inverted images at approx table positions */
           const imgX = [Fx + 30, Cx, Cx - 60][pos];
           const imgH = [34, 60, 96][pos];
-          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
-          c.beginPath(); c.moveTo(imgX, 240); c.lineTo(imgX, 240 + imgH); c.stroke();
-          c.beginPath();
-          c.moveTo(imgX, 240 + imgH); c.lineTo(imgX - 7, 240 + imgH - 12);
-          c.moveTo(imgX, 240 + imgH); c.lineTo(imgX + 7, 240 + imgH - 12);
-          c.stroke();
+          neon(c, () => { c.moveTo(imgX, 240); c.lineTo(imgX, 240 + imgH); }, "#7fd0ef", 4);
+          neon(c, () => {
+            c.moveTo(imgX, 240 + imgH); c.lineTo(imgX - 7, 240 + imgH - 12);
+            c.moveTo(imgX, 240 + imgH); c.lineTo(imgX + 7, 240 + imgH - 12);
+          }, "#7fd0ef", 3);
           c.fillStyle = "#7fd0ef"; c.fillText("image", imgX, 240 + imgH + 18);
         } else if (pos === 4) {
           /* virtual erect enlarged behind mirror */
           const imgX = ax + 70;
-          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
-          c.beginPath(); c.moveTo(imgX, 240); c.lineTo(imgX, 240 - 100); c.stroke();
-          c.beginPath();
-          c.moveTo(imgX, 240 - 100); c.lineTo(imgX - 7, 240 - 88);
-          c.moveTo(imgX, 240 - 100); c.lineTo(imgX + 7, 240 - 88);
-          c.stroke();
+          neon(c, () => { c.moveTo(imgX, 240); c.lineTo(imgX, 240 - 100); }, "#7fd0ef", 4);
+          neon(c, () => {
+            c.moveTo(imgX, 240 - 100); c.lineTo(imgX - 7, 240 - 88);
+            c.moveTo(imgX, 240 - 100); c.lineTo(imgX + 7, 240 - 88);
+          }, "#7fd0ef", 3);
           c.setLineDash([5, 4]);
           c.strokeStyle = "rgba(127,208,239,.5)"; c.lineWidth = 2;
           c.beginPath(); c.moveTo(ax, 140); c.lineTo(imgX, 140); c.lineTo(imgX, 240); c.stroke();
@@ -5047,12 +5042,10 @@ const EVSIMS = (() => {
       }
       if (mode === "convexmirror") {
         const d = +ranges[0].value;
-        /* convex mirror bulging right */
-        c.strokeStyle = "#9fc3dd"; c.lineWidth = 5;
-        c.beginPath(); c.arc(140, 240, 200, -Math.PI * 0.42, Math.PI * 0.42); c.stroke();
+        /* convex mirror bulging right — neon */
+        neon(c, () => c.arc(140, 240, 200, -Math.PI * 0.42, Math.PI * 0.42), "#9fc3dd", 5);
         /* axis */
-        c.strokeStyle = "#41607c"; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(40, 240); c.lineTo(600, 240); c.stroke();
+        neon(c, () => { c.moveTo(40, 240); c.lineTo(600, 240); }, "#5b87a8", 2);
         /* F and C behind (left of pole... pole at x=140+? pole ≈ x=196? place F,C left) */
         c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
         c.fillText("F", 110, 262); c.fillText("C", 60, 262);
@@ -5099,21 +5092,18 @@ const EVSIMS = (() => {
         const px1 = sx, py1 = sy + 60;
         const a1 = (90 - i) * Math.PI / 180; /* from vertical */
         const L = 150;
-        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
         const ix = px1 - Math.sin(i * Math.PI / 180) * L;
         const iy = py1 - Math.cos(i * Math.PI / 180) * L;
-        c.beginPath(); c.moveTo(ix, iy); c.lineTo(px1, py1); c.stroke();
+        neon(c, () => { c.moveTo(ix, iy); c.lineTo(px1, py1); }, "#ffd166", 4);
         /* refracted inside */
         const L2 = 150;
         const rx = px1 + Math.sin(r * Math.PI / 180) * L2;
         const ry = py1 + Math.cos(r * Math.PI / 180) * L2;
-        c.strokeStyle = "#7fd0ef";
-        c.beginPath(); c.moveTo(px1, py1); c.lineTo(rx, ry); c.stroke();
+        neon(c, () => { c.moveTo(px1, py1); c.lineTo(rx, ry); }, "#7fd0ef", 4);
         /* emergent parallel to incident */
         const ex = rx + Math.sin(i * Math.PI / 180) * 120;
         const ey = ry + Math.cos(i * Math.PI / 180) * 120;
-        c.strokeStyle = "#ffd166";
-        c.beginPath(); c.moveTo(rx, ry); c.lineTo(ex, ey); c.stroke();
+        neon(c, () => { c.moveTo(rx, ry); c.lineTo(ex, ey); }, "#ffd166", 4);
         /* lateral shift bracket */
         c.strokeStyle = "#e53935"; c.lineWidth = 3;
         c.setLineDash([3, 3]);
@@ -5138,8 +5128,7 @@ const EVSIMS = (() => {
         const kind = +ranges[0].value, u = +ranges[1].value;
         const cx2 = 400; /* lens centre */
         /* axis */
-        c.strokeStyle = "#41607c"; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(40, 220); c.lineTo(600, 220); c.stroke();
+        neon(c, () => { c.moveTo(40, 220); c.lineTo(600, 220); }, "#5b87a8", 2);
         /* F marks (f=80px) */
         const Fx1 = cx2 - 80, Fx2 = cx2 + 80;
         c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
@@ -5168,12 +5157,11 @@ const EVSIMS = (() => {
         c.fill(); c.stroke();
         /* object arrow at u (px = u*4, capped) */
         const ux = cx2 - Math.min(240, u * 4);
-        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(ux, 220); c.lineTo(ux, 150); c.stroke();
-        c.beginPath();
-        c.moveTo(ux, 150); c.lineTo(ux - 7, 162);
-        c.moveTo(ux, 150); c.lineTo(ux + 7, 162);
-        c.stroke();
+        neon(c, () => { c.moveTo(ux, 220); c.lineTo(ux, 150); }, "#ffd166", 4);
+        neon(c, () => {
+          c.moveTo(ux, 150); c.lineTo(ux - 7, 162);
+          c.moveTo(ux, 150); c.lineTo(ux + 7, 162);
+        }, "#ffd166", 3);
         c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif";
         c.fillText("object", ux, 140);
         /* rays: parallel→F, through centre straight */
@@ -5207,17 +5195,14 @@ const EVSIMS = (() => {
         const L2 = 200;
         const ix2 = cx2 - Math.sin(rad) * L2, iy2 = my - Math.cos(rad) * L2;
         const rx2 = cx2 + Math.sin(rad) * L2, ry2 = my - Math.cos(rad) * L2;
-        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(ix2, iy2); c.lineTo(cx2, my); c.stroke();
-        c.strokeStyle = "#4fd1a5";
-        c.beginPath(); c.moveTo(cx2, my); c.lineTo(rx2, ry2); c.stroke();
+        neon(c, () => { c.moveTo(ix2, iy2); c.lineTo(cx2, my); }, "#ffd166", 4);
+        neon(c, () => { c.moveTo(cx2, my); c.lineTo(rx2, ry2); }, "#4fd1a5", 4);
         /* traveling pulse along incident then reflected */
         const t2 = (pulse * 0.8) % 1;
         let px2, py2;
         if (t2 < 0.5) { const u2 = t2 / 0.5; px2 = ix2 + (cx2 - ix2) * u2; py2 = iy2 + (my - iy2) * u2; }
         else { const u2 = (t2 - 0.5) / 0.5; px2 = cx2 + (rx2 - cx2) * u2; py2 = my + (ry2 - my) * u2; }
-        c.fillStyle = t2 < 0.5 ? "#ffd166" : "#4fd1a5";
-        c.beginPath(); c.arc(px2, py2, 9, 0, Math.PI * 2); c.fill();
+        orb(c, px2, py2, 9, t2 < 0.5 ? "#ffd166" : "#4fd1a5");
         /* angle arcs */
         c.strokeStyle = "#ffd166"; c.lineWidth = 2;
         c.beginPath(); c.arc(cx2, my, 60, -Math.PI / 2 - rad, -Math.PI / 2); c.stroke();
@@ -5251,17 +5236,14 @@ const EVSIMS = (() => {
         const L2 = 180;
         const ix2 = cx2 - Math.sin(radI) * L2, iy2 = my - Math.cos(radI) * L2;
         const rx2 = cx2 + Math.sin(radR) * L2, ry2 = my + Math.cos(radR) * L2;
-        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(ix2, iy2); c.lineTo(cx2, my); c.stroke();
-        c.strokeStyle = "#4fd1a5";
-        c.beginPath(); c.moveTo(cx2, my); c.lineTo(rx2, ry2); c.stroke();
+        neon(c, () => { c.moveTo(ix2, iy2); c.lineTo(cx2, my); }, "#ffd166", 4);
+        neon(c, () => { c.moveTo(cx2, my); c.lineTo(rx2, ry2); }, "#4fd1a5", 4);
         /* pulse */
         const t2 = (pulse * 0.8) % 1;
         let px2, py2;
         if (t2 < 0.5) { const u2 = t2 / 0.5; px2 = ix2 + (cx2 - ix2) * u2; py2 = iy2 + (my - iy2) * u2; }
         else { const u2 = (t2 - 0.5) / 0.5; px2 = cx2 + (rx2 - cx2) * u2; py2 = my + (ry2 - my) * u2; }
-        c.fillStyle = t2 < 0.5 ? "#ffd166" : "#4fd1a5";
-        c.beginPath(); c.arc(px2, py2, 9, 0, Math.PI * 2); c.fill();
+        orb(c, px2, py2, 9, t2 < 0.5 ? "#ffd166" : "#4fd1a5");
         c.fillStyle = "#eaf6ff"; c.font = "700 13px Arial,sans-serif";
         c.fillText("i = " + i + "°", cx2 - 80, my - 30);
         c.fillText("r = " + r.toFixed(1) + "°", cx2 + 80, my + 55);
@@ -5275,31 +5257,23 @@ const EVSIMS = (() => {
         /* principal axis */
         c.strokeStyle = "#41607c"; c.lineWidth = 2;
         c.beginPath(); c.moveTo(40, ax); c.lineTo(600, ax); c.stroke();
-        /* converging lens */
-        c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
-        c.beginPath();
-        c.ellipse(ax, ax, 18, 90, 0, -Math.PI / 2, Math.PI / 2);
-        c.stroke();
-        c.beginPath();
-        c.ellipse(ax, ax, 18, 90, 0, Math.PI / 2, (3 * Math.PI) / 2);
-        c.stroke();
+        /* converging lens — neon */
+        neon(c, () => c.ellipse(ax, ax, 18, 90, 0, -Math.PI / 2, Math.PI / 2), "#7fd0ef", 5);
+        neon(c, () => c.ellipse(ax, ax, 18, 90, 0, Math.PI / 2, (3 * Math.PI) / 2), "#7fd0ef", 5);
         /* foci */
         const px = 14; /* px per cm */
         const fx2 = f * px;
-        c.fillStyle = "#ffd166";
-        [ax - fx2, ax + fx2].forEach(x2 => {
-          c.beginPath(); c.arc(x2, ax, 6, 0, Math.PI * 2); c.fill();
-        });
+        [ax - fx2, ax + fx2].forEach(x2 => orb(c, x2, ax, 6, "#ffd166", false));
         c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
         c.fillText("F", ax + fx2, ax + 24);
         c.fillText("F′", ax - fx2, ax + 24);
         /* object arrow at u left */
         const ox2 = ax - u * px;
-        c.strokeStyle = "#4fd1a5"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(ox2, ax); c.lineTo(ox2, ax - 60); c.stroke();
-        c.fillStyle = "#4fd1a5";
+        neon(c, () => { c.moveTo(ox2, ax); c.lineTo(ox2, ax - 60); }, "#4fd1a5", 4);
+        c.fillStyle = "#4fd1a5"; c.shadowColor = "#4fd1a5"; c.shadowBlur = 9;
         c.beginPath(); c.moveTo(ox2, ax - 68); c.lineTo(ox2 - 8, ax - 50); c.lineTo(ox2 + 8, ax - 50);
         c.closePath(); c.fill();
+        c.shadowBlur = 0;
         c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif";
         c.fillText("O", ox2, ax + 24);
         /* image */
@@ -5309,12 +5283,12 @@ const EVSIMS = (() => {
           /* real image: right side (v>0 with our1/v=1/f-1/u convention when u>f) */
           const imgX = virtual ? ax + Math.abs(v) * px : ax + Math.abs(v) * px;
           const h = 60 * (Math.abs(v) / u);
-          c.strokeStyle = virtual ? "#ff8a5c" : "#ef5350";
-          c.lineWidth = 4;
-          c.beginPath(); c.moveTo(imgX, ax); c.lineTo(imgX, ax + (virtual ? h : h)); c.stroke();
-          c.fillStyle = virtual ? "#ff8a5c" : "#ef5350";
+          const icol = virtual ? "#ff8a5c" : "#ef5350";
+          neon(c, () => { c.moveTo(imgX, ax); c.lineTo(imgX, ax + h); }, icol, 4);
+          c.fillStyle = icol; c.shadowColor = icol; c.shadowBlur = 9;
           c.beginPath(); c.moveTo(imgX, ax + h + 8); c.lineTo(imgX - 8, ax + h - 10); c.lineTo(imgX + 8, ax + h - 10);
           c.closePath(); c.fill();
+          c.shadowBlur = 0;
           c.font = "700 13px Arial,sans-serif";
           c.fillText(virtual ? "I (virtual)" : "I", imgX, ax + h + 34);
         }
@@ -5330,9 +5304,8 @@ const EVSIMS = (() => {
         const f = +ranges[0].value;
         /* lens pair if contact */
         const drawLens = (x2, col) => {
-          c.strokeStyle = col; c.lineWidth = 5;
-          c.beginPath(); c.ellipse(x2, 200, 16, 80, 0, -Math.PI / 2, Math.PI / 2); c.stroke();
-          c.beginPath(); c.ellipse(x2, 200, 16, 80, 0, Math.PI / 2, (3 * Math.PI) / 2); c.stroke();
+          neon(c, () => c.ellipse(x2, 200, 16, 80, 0, -Math.PI / 2, Math.PI / 2), col, 5);
+          neon(c, () => c.ellipse(x2, 200, 16, 80, 0, Math.PI / 2, (3 * Math.PI) / 2), col, 5);
         };
         c.strokeStyle = "#41607c"; c.lineWidth = 2;
         c.beginPath(); c.moveTo(40, 200); c.lineTo(600, 200); c.stroke();
@@ -5350,8 +5323,7 @@ const EVSIMS = (() => {
           c.lineTo(310 + focusPx, 200);
           c.stroke();
         }
-        c.fillStyle = "#ffd166";
-        c.beginPath(); c.arc(310 + focusPx, 200, 8, 0, Math.PI * 2); c.fill();
+        orb(c, 310 + focusPx, 200, 8, "#ffd166");
         c.fillStyle = "#eaf6ff"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
         c.fillText("P = " + P.toFixed(2) + " D", 320, 60);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
@@ -9852,14 +9824,13 @@ const EVSIMS = (() => {
         c.fillStyle = "#0a1826";
         c.fillText("t = " + t + " s", 120, 263);
         /* device comparison scale */
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(110, 330); c.lineTo(530, 330); c.stroke();
+        neon(c, () => { c.moveTo(110, 330); c.lineTo(530, 330); }, "#5b87a8", 3);
         const marks = [[60, "bulb"], [75, "climb"], [750, "heater"]];
         marks.forEach((mk, i2) => {
           const x2 = 110 + Math.min(1, mk[0] / 800) * 420;
           c.fillStyle = "#9fc3dd"; c.font = "600 11px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(mk[1], x2, 352);
-          c.beginPath(); c.arc(x2, 330, 5, 0, Math.PI * 2); c.fill();
+          orb(c, x2, 330, 5, "#9fc3dd", false);
         });
         const px2 = 110 + Math.min(1, P / 800) * 420;
         c.fillStyle = "#ffd166";
@@ -9871,27 +9842,28 @@ const EVSIMS = (() => {
       if (mode === "work") {
         const F = +ranges[0].value, s = +ranges[1].value, th = +ranges[2].value;
         const rad = th * Math.PI / 180;
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(40, 310); c.lineTo(600, 310); c.stroke();
+        neon(c, () => { c.moveTo(40, 310); c.lineTo(600, 310); }, "#5b87a8", 3);
         const bx2 = 140 + s * 12;
         c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
         c.fillRect(bx2, 250, 90, 60); c.strokeRect(bx2, 250, 90, 60);
         /* displacement arrow */
-        c.strokeStyle = "#7fd0ef"; c.fillStyle = "#7fd0ef"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(120, 345); c.lineTo(120 + s * 12, 345); c.stroke();
+        neon(c, () => { c.moveTo(120, 345); c.lineTo(120 + s * 12, 345); }, "#7fd0ef", 3);
+        c.fillStyle = "#7fd0ef"; c.shadowColor = "#7fd0ef"; c.shadowBlur = 8;
         c.beginPath(); c.moveTo(120 + s * 12, 345);
         c.lineTo(120 + s * 12 - 12, 338); c.lineTo(120 + s * 12 - 12, 352); c.closePath(); c.fill();
+        c.shadowBlur = 0;
         c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
         c.fillText("s = " + s + " m", 120 + s * 6, 372);
         /* force arrow at angle θ from box */
         const ox = bx2 + 45, oy = 250, len = Math.max(20, F * 3.4);
         const dx = Math.cos(rad) * len, dy = -Math.sin(rad) * len;
-        c.strokeStyle = "#ff8a5c"; c.fillStyle = "#ff8a5c"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(ox, oy); c.lineTo(ox + dx, oy + dy); c.stroke();
+        neon(c, () => { c.moveTo(ox, oy); c.lineTo(ox + dx, oy + dy); }, "#ff8a5c", 4);
+        c.fillStyle = "#ff8a5c"; c.shadowColor = "#ff8a5c"; c.shadowBlur = 9;
         c.beginPath(); c.moveTo(ox + dx, oy + dy);
         c.lineTo(ox + dx - Math.cos(rad - 0.4) * 14, oy + dy + Math.sin(rad - 0.4) * 14);
         c.lineTo(ox + dx - Math.cos(rad + 0.4) * 14, oy + dy + Math.sin(rad + 0.4) * 14);
         c.closePath(); c.fill();
+        c.shadowBlur = 0;
         c.fillText("F = " + F + " N", ox + dx + 10, oy + dy - 10);
         /* angle arc */
         if (th > 0) {
@@ -9913,9 +9885,8 @@ const EVSIMS = (() => {
         const phiMax = Math.min(1.05, Math.acos(Math.max(-1, 1 - h / L)));
         const phi = phiMax * Math.sin(pulse * Math.sqrt(g / L) * 1.6);
         const px2 = 320 + Math.sin(phi) * L * 130, py2 = 90 + Math.cos(phi) * L * 130;
-        /* pivot + string */
-        c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
-        c.beginPath(); c.moveTo(320, 80); c.lineTo(px2, py2); c.stroke();
+        /* pivot + string — neon */
+        neon(c, () => { c.moveTo(320, 80); c.lineTo(px2, py2); }, "#eaf6ff", 2.5);
         c.fillStyle = "#eaf6ff";
         c.fillRect(300, 64, 40, 16);
         /* swing arc */
@@ -9923,8 +9894,7 @@ const EVSIMS = (() => {
         c.beginPath(); c.arc(320, 90, L * 130, Math.PI / 2 - phiMax, Math.PI / 2 + phiMax); c.stroke();
         c.setLineDash([]);
         /* bob */
-        c.fillStyle = "#ffd166";
-        c.beginPath(); c.arc(px2, py2, 18, 0, Math.PI * 2); c.fill();
+        orb(c, px2, py2, 18, "#ffd166");
         /* live heights + energy bars */
         const hNow = L * (1 - Math.cos(phi));
         const E = m * g * h, PE = m * g * hNow, KE = E - PE;
@@ -9952,17 +9922,17 @@ const EVSIMS = (() => {
           /* beam tilted slightly (effort down) */
           const tilt = -0.12;
           const bx1 = fx2 - ea * 5, bx2 = fx2 + la * 5;
-          c.strokeStyle = "#eaf6ff"; c.lineWidth = 7;
-          c.beginPath();
-          c.moveTo(bx1, fy2 + Math.tan(tilt) * (bx1 - fx2));
-          c.lineTo(bx2, fy2 + Math.tan(tilt) * (bx2 - fx2));
-          c.stroke();
+          neon(c, () => {
+            c.moveTo(bx1, fy2 + Math.tan(tilt) * (bx1 - fx2));
+            c.lineTo(bx2, fy2 + Math.tan(tilt) * (bx2 - fx2));
+          }, "#eaf6ff", 7);
           /* effort arrow (down at effort arm end) */
           const ex2 = bx1, ey2 = fy2 + Math.tan(tilt) * (bx1 - fx2);
-          c.strokeStyle = "#ffd166"; c.fillStyle = "#ffd166"; c.lineWidth = 4;
-          c.beginPath(); c.moveTo(ex2, ey2 - 70); c.lineTo(ex2, ey2 - 12); c.stroke();
+          neon(c, () => { c.moveTo(ex2, ey2 - 70); c.lineTo(ex2, ey2 - 12); }, "#ffd166", 4);
+          c.fillStyle = "#ffd166"; c.shadowColor = "#ffd166"; c.shadowBlur = 9;
           c.beginPath(); c.moveTo(ex2, ey2); c.lineTo(ex2 - 8, ey2 - 16); c.lineTo(ex2 + 8, ey2 - 16);
           c.closePath(); c.fill();
+          c.shadowBlur = 0;
           c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(BI("effort", "प्रयास"), ex2, ey2 - 82);
           /* load block */
@@ -9977,24 +9947,20 @@ const EVSIMS = (() => {
           c.fillText(la + " cm", (fx2 + lx2) / 2, fy2 + 34);
         } else {
           const n = +ranges[0].value;
-          /* wheel */
-          c.strokeStyle = "#eaf6ff"; c.lineWidth = 4;
-          c.beginPath(); c.arc(320, 120, 54, 0, Math.PI * 2); c.stroke();
-          c.fillStyle = "#8a6d3b";
-          c.beginPath(); c.arc(320, 120, 8, 0, Math.PI * 2); c.fill();
-          /* rope over wheel */
-          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
-          c.beginPath(); c.moveTo(250, 130); c.lineTo(250, 300); c.stroke();
-          c.beginPath(); c.moveTo(390, 130); c.lineTo(390, 300); c.stroke();
+          /* wheel — neon */
+          neon(c, () => c.arc(320, 120, 54, 0, Math.PI * 2), "#eaf6ff", 4);
+          orb(c, 320, 120, 8, "#8a6d3b", false);
+          /* rope over wheel — neon */
+          neon(c, () => { c.moveTo(250, 130); c.lineTo(250, 300); }, "#ffd166", 3);
+          neon(c, () => { c.moveTo(390, 130); c.lineTo(390, 300); }, "#ffd166", 3);
           /* load block + strands */
           c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
           c.fillRect(270, 290, 100, 54); c.strokeRect(270, 290, 100, 54);
           c.fillStyle = "#eaf6ff"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
           c.fillText("50 N", 320, 322);
-          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
           for (let i = 0; i < n; i++) {
             const sx2 = 280 + (i + 0.5) * (80 / n);
-            c.beginPath(); c.moveTo(sx2, 140); c.lineTo(sx2, 290); c.stroke();
+            neon(c, () => { c.moveTo(sx2, 140); c.lineTo(sx2, 290); }, "#7fd0ef", 3);
           }
           c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
           c.fillText(n + " " + BI("strands lift the load", "तंतु भार उठाते"), 320, 70);
@@ -10187,12 +10153,14 @@ const EVSIMS = (() => {
     }
     function arrow(x2, y2, dx, color, label) {
       const c = ctx;
-      c.strokeStyle = color; c.fillStyle = color; c.lineWidth = 5;
-      c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 + dx, y2); c.stroke();
+      neon(c, () => { c.moveTo(x2, y2); c.lineTo(x2 + dx, y2); }, color, 5);
       const s2 = Math.sign(dx) || 1;
+      c.fillStyle = color;
+      c.shadowColor = color; c.shadowBlur = 10;
       c.beginPath(); c.moveTo(x2 + dx, y2);
       c.lineTo(x2 + dx - s2 * 14, y2 - 9); c.lineTo(x2 + dx - s2 * 14, y2 + 9);
       c.closePath(); c.fill();
+      c.shadowBlur = 0;
       c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
       c.fillText(label, x2 + dx / 2, y2 - 16);
     }
@@ -10202,8 +10170,7 @@ const EVSIMS = (() => {
       sceneBG(c, LW, LH);
       if (mode === "inertia") {
         const F = +ranges[0].value, fr = +ranges[1].value;
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(60, 300); c.lineTo(580, 300); c.stroke();
+        neon(c, () => { c.moveTo(60, 300); c.lineTo(580, 300); }, "#5b87a8", 3);
         c.fillStyle = "#8d6e63"; c.fillRect(270, 240, 100, 60);
         c.strokeStyle = "#5b7893"; c.lineWidth = 2; c.strokeRect(270, 240, 100, 60);
         if (F !== 0) {
@@ -10211,12 +10178,12 @@ const EVSIMS = (() => {
           const len = Math.abs(F) * 3.2;
           const x0 = F > 0 ? 260 : 380;
           const x1 = x0 + dir * len;
-          c.strokeStyle = "#ffd166"; c.lineWidth = 6;
-          c.beginPath(); c.moveTo(x0, 270); c.lineTo(x1, 270); c.stroke();
+          neon(c, () => { c.moveTo(x0, 270); c.lineTo(x1, 270); }, "#ffd166", 6);
+          c.fillStyle = "#ffd166"; c.shadowColor = "#ffd166"; c.shadowBlur = 10;
           c.beginPath();
           c.moveTo(x1, 270); c.lineTo(x1 - dir * 14, 262);
-          c.moveTo(x1, 270); c.lineTo(x1 - dir * 14, 278);
-          c.stroke();
+          c.lineTo(x1 - dir * 14, 278); c.closePath(); c.fill();
+          c.shadowBlur = 0;
           c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(Math.abs(F) + " N " + (F > 0 ? BI("push", "धक्का") : BI("pull", "खिंचाव")), x0 + dir * len / 2, 246);
         }
@@ -10224,12 +10191,12 @@ const EVSIMS = (() => {
           const dir = F >= 0 ? -1 : 1;
           const x0 = F >= 0 ? 380 : 260;
           const x1 = x0 + dir * fr * 3.2;
-          c.strokeStyle = "#e53935"; c.lineWidth = 5;
-          c.beginPath(); c.moveTo(x0, 316); c.lineTo(x1, 316); c.stroke();
+          neon(c, () => { c.moveTo(x0, 316); c.lineTo(x1, 316); }, "#e53935", 5);
+          c.fillStyle = "#e53935"; c.shadowColor = "#e53935"; c.shadowBlur = 8;
           c.beginPath();
           c.moveTo(x1, 316); c.lineTo(x1 - dir * 12, 309);
-          c.moveTo(x1, 316); c.lineTo(x1 - dir * 12, 323);
-          c.stroke();
+          c.lineTo(x1 - dir * 12, 323); c.closePath(); c.fill();
+          c.shadowBlur = 0;
           c.fillStyle = "#e53935"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(fr + " N " + BI("friction", "घर्षण"), (x0 + x1) / 2, 340);
         }
@@ -10251,17 +10218,16 @@ const EVSIMS = (() => {
         c.fillStyle = "#4fd1a5"; c.fillRect(370, 200, 90, 70);
         c.fillStyle = "#0a1826"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
         c.fillText("A", 225, 242); c.fillText("B", 415, 242);
-        c.strokeStyle = "#ffd166"; c.lineWidth = 6;
-        c.beginPath(); c.moveTo(270, 170); c.lineTo(270 + len, 170); c.stroke();
-        c.beginPath();
-        c.moveTo(270 + len, 170); c.lineTo(270 + len - 14, 162);
-        c.moveTo(270 + len, 170); c.lineTo(270 + len - 14, 178);
-        c.stroke();
-        c.beginPath(); c.moveTo(370, 170); c.lineTo(370 - len, 170); c.stroke();
-        c.beginPath();
-        c.moveTo(370 - len, 170); c.lineTo(370 - len + 14, 162);
-        c.moveTo(370 - len, 170); c.lineTo(370 - len + 14, 178);
-        c.stroke();
+        neon(c, () => { c.moveTo(270, 170); c.lineTo(270 + len, 170); }, "#ffd166", 6);
+        neon(c, () => {
+          c.moveTo(270 + len, 170); c.lineTo(270 + len - 14, 162);
+          c.moveTo(270 + len, 170); c.lineTo(270 + len - 14, 178);
+        }, "#ffd166", 5);
+        neon(c, () => { c.moveTo(370, 170); c.lineTo(370 - len, 170); }, "#ffd166", 6);
+        neon(c, () => {
+          c.moveTo(370 - len, 170); c.lineTo(370 - len + 14, 162);
+          c.moveTo(370 - len, 170); c.lineTo(370 - len + 14, 178);
+        }, "#ffd166", 5);
         c.fillStyle = "#ffd166"; c.font = "700 14px Arial,sans-serif";
         c.fillText(F + " N", 270 + len / 2, 152);
         c.fillText(F + " N", 370 - len / 2, 152);
@@ -10276,8 +10242,7 @@ const EVSIMS = (() => {
       if (mode === "forces") {
         const fl = +ranges[0].value, fr = +ranges[1].value;
         /* ground */
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(40, 300); c.lineTo(600, 300); c.stroke();
+        neon(c, () => { c.moveTo(40, 300); c.lineTo(600, 300); }, "#5b87a8", 3);
         /* box drifts with net force */
         const net = fl - fr;
         boxX += net * 0.15;
@@ -10295,8 +10260,7 @@ const EVSIMS = (() => {
         const F = +ranges[0].value, mu = +ranges[1].value;
         const fMax = mu * 100, sliding = F > fMax;
         const f = sliding ? fMax : F;
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(40, 300); c.lineTo(600, 300); c.stroke();
+        neon(c, () => { c.moveTo(40, 300); c.lineTo(600, 300); }, "#5b87a8", 3);
         const bx2 = sliding ? 160 + ((pulse * 60) % 340) : 320;
         c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
         c.fillRect(bx2 - 50, 240, 100, 60); c.strokeRect(bx2 - 50, 240, 100, 60);
@@ -10310,14 +10274,12 @@ const EVSIMS = (() => {
         const F = +ranges[0].value, m = +ranges[1].value;
         const a = F / m;
         /* trolley on wheels */
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(40, 310); c.lineTo(600, 310); c.stroke();
+        neon(c, () => { c.moveTo(40, 310); c.lineTo(600, 310); }, "#5b87a8", 3);
         const tx2 = 90 + Math.min(430, a * 45);
         c.fillStyle = "#8a6d3b"; c.strokeStyle = "#eaf6ff"; c.lineWidth = 2.5;
         c.fillRect(tx2, 240, 120, 60); c.strokeRect(tx2, 240, 120, 60);
-        c.fillStyle = "#eaf6ff";
-        c.beginPath(); c.arc(tx2 + 30, 312, 12, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(tx2 + 90, 312, 12, 0, Math.PI * 2); c.fill();
+        orb(c, tx2 + 30, 312, 12, "#eaf6ff", false);
+        orb(c, tx2 + 90, 312, 12, "#eaf6ff", false);
         arrow(tx2 + 130, 270, Math.max(8, F * 3), "#ff8a5c", "F = " + F + " N");
         /* mass blocks visual: bigger square for bigger m */
         const side = 24 + m * 3;
@@ -10346,10 +10308,9 @@ const EVSIMS = (() => {
           const jx = 340 + (colT - 1) * vx2 * 40;
           x1 = jx; x2 = jx + r1 + r2;
         }
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(30, 320); c.lineTo(610, 320); c.stroke();
-        c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(x1, 260, r1, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "#ff8a5c"; c.beginPath(); c.arc(x2, 260, r2, 0, Math.PI * 2); c.fill();
+        neon(c, () => { c.moveTo(30, 320); c.lineTo(610, 320); }, "#5b87a8", 3);
+        orb(c, x1, 260, r1, "#7fd0ef");
+        orb(c, x2, 260, r2, "#ff8a5c");
         c.fillStyle = "#0a1826"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
         c.fillText("m₁", x1, 265); c.fillText("m₂", x2, 265);
         if (!joined && u1 > 0) arrow(x1 - r1 - 10, 200, -Math.max(20, u1 * 6), "#7fd0ef", "u₁ = " + u1);
@@ -10858,11 +10819,9 @@ const EVSIMS = (() => {
         c.beginPath();
         c.moveTo(px(0), py(0)); c.lineTo(px(0), py(u));
         c.lineTo(px(t), py(v)); c.lineTo(px(t), py(0)); c.closePath(); c.fill();
-        c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
-        c.beginPath(); c.moveTo(px(0), py(u)); c.lineTo(px(t), py(v)); c.stroke();
-        c.fillStyle = "#ffd166";
-        c.beginPath(); c.arc(px(0), py(u), 7, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(px(t), py(v), 7, 0, Math.PI * 2); c.fill();
+        neon(c, () => { c.moveTo(px(0), py(u)); c.lineTo(px(t), py(v)); }, "#4fd1a5", 5);
+        orb(c, px(0), py(u), 7, "#ffd166");
+        orb(c, px(t), py(v), 7, "#ffd166");
         c.font = "700 13px Arial,sans-serif"; c.textAlign = "right";
         c.fillText("u=" + u, px(0) - 10, py(u) + 4);
         c.textAlign = "left";
@@ -10882,8 +10841,7 @@ const EVSIMS = (() => {
       }
       if (mode === "frame") {
         const vt = +ranges[0].value, vw = +ranges[1].value;
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(40, 320); c.lineTo(600, 320); c.stroke();
+        neon(c, () => { c.moveTo(40, 320); c.lineTo(600, 320); }, "#5b87a8", 3);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "left";
         c.fillText(BI("platform (observer P)", "प्लेटफ़ॉर्म (पर्यवेक्षक P)"), 40, 344);
         const shift = (pulse * vt * 6) % 480;
@@ -10892,25 +10850,22 @@ const EVSIMS = (() => {
         c.strokeStyle = "#9fc3dd"; c.lineWidth = 3; c.strokeRect(tx, 220, 170, 70);
         c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(BI("train", "ट्रेन"), tx + 85, 244);
-        c.fillStyle = "#ffd166";
-        c.beginPath(); c.arc(tx + 50, 268, 9, 0, Math.PI * 2); c.fill();
+        orb(c, tx + 50, 268, 9, "#ffd166");
         if (vw > 0) {
-          c.strokeStyle = "#ffd166"; c.lineWidth = 4;
           const wl = vw * 12;
-          c.beginPath(); c.moveTo(tx + 62, 268); c.lineTo(tx + 62 + wl, 268); c.stroke();
-          c.beginPath();
-          c.moveTo(tx + 62 + wl, 268); c.lineTo(tx + 62 + wl - 10, 262);
-          c.moveTo(tx + 62 + wl, 268); c.lineTo(tx + 62 + wl - 10, 274);
-          c.stroke();
+          neon(c, () => { c.moveTo(tx + 62, 268); c.lineTo(tx + 62 + wl, 268); }, "#ffd166", 4);
+          neon(c, () => {
+            c.moveTo(tx + 62 + wl, 268); c.lineTo(tx + 62 + wl - 10, 262);
+            c.moveTo(tx + 62 + wl, 268); c.lineTo(tx + 62 + wl - 10, 274);
+          }, "#ffd166", 3);
         }
         if (vt > 0) {
-          c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
           const tl = 30 + vt * 3;
-          c.beginPath(); c.moveTo(tx + 85, 200); c.lineTo(tx + 85 + tl, 200); c.stroke();
-          c.beginPath();
-          c.moveTo(tx + 85 + tl, 200); c.lineTo(tx + 85 + tl - 12, 193);
-          c.moveTo(tx + 85 + tl, 200); c.lineTo(tx + 85 + tl - 12, 207);
-          c.stroke();
+          neon(c, () => { c.moveTo(tx + 85, 200); c.lineTo(tx + 85 + tl, 200); }, "#7fd0ef", 5);
+          neon(c, () => {
+            c.moveTo(tx + 85 + tl, 200); c.lineTo(tx + 85 + tl - 12, 193);
+            c.moveTo(tx + 85 + tl, 200); c.lineTo(tx + 85 + tl - 12, 207);
+          }, "#7fd0ef", 4);
           c.fillStyle = "#7fd0ef"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "left";
           c.fillText(vt + " m/s", tx + 90, 188);
         }
@@ -10927,25 +10882,28 @@ const EVSIMS = (() => {
         c.beginPath(); c.moveTo(PATH[0][0], PATH[0][1]);
         PATH.slice(1).forEach(p2 => c.lineTo(p2[0], p2[1]));
         c.stroke();
-        /* walked portion */
-        c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(PATH[0][0], PATH[0][1]);
+        /* walked portion — neon */
         let d = dW;
+        const walked = [];
+        walked.push([PATH[0][0], PATH[0][1]]);
         for (let i = 0; i < LEGS.length && d > 0; i++) {
           const seg = Math.min(d, LEGS[i]);
           const t2 = seg / LEGS[i];
-          c.lineTo(PATH[i][0] + (PATH[i + 1][0] - PATH[i][0]) * t2,
-                   PATH[i][1] + (PATH[i + 1][1] - PATH[i][1]) * t2);
+          walked.push([PATH[i][0] + (PATH[i + 1][0] - PATH[i][0]) * t2,
+                       PATH[i][1] + (PATH[i + 1][1] - PATH[i][1]) * t2]);
           d -= seg;
         }
-        c.stroke();
+        neon(c, () => {
+          c.moveTo(walked[0][0], walked[0][1]);
+          for (let wi = 1; wi < walked.length; wi++) c.lineTo(walked[wi][0], walked[wi][1]);
+        }, "#7fd0ef", 4);
         const [px2, py2] = walkerPos(dW);
         /* displacement arrow */
         c.strokeStyle = "#ffd166"; c.fillStyle = "#ffd166"; c.lineWidth = 2.5;
         c.setLineDash([7, 6]);
         c.beginPath(); c.moveTo(80, 320); c.lineTo(px2, py2); c.stroke();
         c.setLineDash([]);
-        c.beginPath(); c.arc(px2, py2, 8, 0, Math.PI * 2); c.fill();
+        orb(c, px2, py2, 8, "#ffd166");
         c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
         c.fillStyle = "#7fd0ef"; c.fillText("A", 80, 348);
         c.fillStyle = "#ffd166"; c.fillText(BI("displacement", "विस्थापन"), (80 + px2) / 2, (320 + py2) / 2 - 10);
@@ -10971,9 +10929,8 @@ const EVSIMS = (() => {
         c.fillText("100", x0 - 26, y0 - h2 + 10);
         /* the d–t line: d = v·t (t to10 s, d scale100 m) */
         const dEnd = v * 10;
-        c.strokeStyle = "#4fd1a5"; c.lineWidth = 3.5;
-        c.beginPath(); c.moveTo(x0, y0);
-        c.lineTo(x0 + w2, y0 - (dEnd / 100) * h2); c.stroke();
+        neon(c, () => { c.moveTo(x0, y0);
+          c.lineTo(x0 + w2, y0 - (dEnd / 100) * h2); }, "#4fd1a5", 3.5);
         /* slope triangle */
         if (v > 0) {
           c.strokeStyle = "#ffd166"; c.setLineDash([6, 5]); c.lineWidth = 2;
@@ -11001,8 +10958,7 @@ const EVSIMS = (() => {
         /* v = u + at over0..5 s, v axis −15..25 → h2 px for25 above zero */
         const vy = v2 => y0 - (v2 / 25) * h2;
         const v5 = u + a * 5;
-        c.strokeStyle = "#4fd1a5"; c.lineWidth = 3.5;
-        c.beginPath(); c.moveTo(x0, vy(u)); c.lineTo(x0 + w2, vy(v5)); c.stroke();
+        neon(c, () => { c.moveTo(x0, vy(u)); c.lineTo(x0 + w2, vy(v5)); }, "#4fd1a5", 3.5);
         /* area shading (trapezoid, clipped at zero line visually simple) */
         c.fillStyle = "rgba(255,209,102,.18)";
         c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, vy(u));
@@ -11012,9 +10968,8 @@ const EVSIMS = (() => {
       } else {
         const r2 = +ranges[0].value, v = +ranges[1].value;
         const cx2 = 320, cy2 = 210, R = 24 + r2 * 13;
-        /* circle path */
-        c.strokeStyle = "#2c4a63"; c.lineWidth = 4;
-        c.beginPath(); c.arc(cx2, cy2, R, 0, Math.PI * 2); c.stroke();
+        /* circle path — neon */
+        neon(c, () => c.arc(cx2, cy2, R, 0, Math.PI * 2), "#456a8a", 4);
         const ang = pulse * (v / r2);
         const bx2 = cx2 + Math.cos(ang) * R, by2 = cy2 + Math.sin(ang) * R;
         /* radius */
@@ -11024,10 +10979,10 @@ const EVSIMS = (() => {
         c.fillText("r = " + r2.toFixed(1) + " m", (cx2 + bx2) / 2, (cy2 + by2) / 2 - 8);
         /* velocity tangent (perpendicular) */
         const tx2 = -Math.sin(ang), ty2 = Math.cos(ang);
-        c.strokeStyle = "#ffd166"; c.fillStyle = "#ffd166"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(bx2, by2); c.lineTo(bx2 + tx2 * 56, by2 + ty2 * 56); c.stroke();
-        c.beginPath();
         const ex2 = bx2 + tx2 * 56, ey2 = by2 + ty2 * 56;
+        neon(c, () => { c.moveTo(bx2, by2); c.lineTo(ex2, ey2); }, "#ffd166", 3);
+        c.fillStyle = "#ffd166";
+        c.beginPath();
         c.moveTo(ex2, ey2);
         c.lineTo(ex2 - tx2 * 12 - Math.cos(ang) * 6, ey2 - ty2 * 12 - Math.sin(ang) * 6);
         c.lineTo(ex2 - tx2 * 12 + Math.cos(ang) * 6, ey2 - ty2 * 12 + Math.sin(ang) * 6);
@@ -11035,10 +10990,8 @@ const EVSIMS = (() => {
         c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif";
         c.fillText("v = " + v.toFixed(1) + " m/s", ex2 + 18, ey2);
         /* ball + centre */
-        c.fillStyle = "#4fd1a5";
-        c.beginPath(); c.arc(bx2, by2, 10, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "#eaf6ff";
-        c.beginPath(); c.arc(cx2, cy2, 5, 0, Math.PI * 2); c.fill();
+        orb(c, bx2, by2, 10, "#4fd1a5");
+        orb(c, cx2, cy2, 5, "#eaf6ff", false);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "left";
         c.fillText(BI("v always tangent to the circle", "v सदैव वृत्त की स्पर्शरेखा"), 150, 375);
       }
