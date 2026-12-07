@@ -491,6 +491,32 @@ ov.querySelector(".simmodal-close").click();
 });
 console.log("batch41 oracle:17 ids +3 modes OK — coverage complete");
 
+/* --------------------- batch42: final2 — infectious spread/treatment →288/288 ------------- */
+assert.strictEqual(EVSIMS.has("flow_means_of_spread_of_infecti"), true, "b42 flow missing");
+assert.strictEqual(EVSIMS.has("stack_treatment_prevention_immun"), true, "b42 stack missing");
+EVSIMS.open("flow_means_of_spread_of_infecti");
+ov = document.querySelector(".simmodal");
+const sprReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Droplet & airborne", "spread default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(sprReads[0].textContent.includes("droplets"), "spread droplet: " + sprReads[0].textContent);
+const sprR = ov.querySelector('input[type="range"]');
+assert.strictEqual(sprR.max, "4", "spread max: " + sprR.max);
+sprR.value = "1"; sprR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Water & food", "spread water: " + ov.querySelector(".sim-ctl output").textContent);
+sprR.value = "4"; sprR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Prevention & immunisation", "spread immunise: " + ov.querySelector(".sim-ctl output").textContent);
+assert(sprReads[1].textContent.includes("vaccine"), "spread stop: " + sprReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("stack_treatment_prevention_immun");
+ov = document.querySelector(".simmodal");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Droplet & airborne", "stack opens: " + ov.querySelector(".sim-ctl output").textContent);
+const stkR = ov.querySelector('input[type="range"]');
+stkR.value = "3"; stkR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Treatment", "stack treatment: " + ov.querySelector(".sim-ctl output").textContent);
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("course"), "stack course: " + ov.querySelectorAll(".sim-read b")[0].textContent);
+ov.querySelector(".simmodal-close").click();
+console.log("batch42 oracle: final2 OK —288/288 spreads covered");
+
 /* --------------------- matter labs (batch1: c9_matter) ------------------ */
 const MATTER = [
   "particles_matter_is_made_of_particle",

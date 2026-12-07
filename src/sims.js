@@ -330,7 +330,10 @@ const EVSIMS = (() => {
     c10_repro_7_7: { label: () => BI("Fertilisation, Embryo & Menstrual Cycle", "निषेचन, भ्रूण व मासिक चक्र"), mount: b => bioLab("human", b) },
     c10_repro_7_8: { label: () => BI("Reproductive Health & Contraception", "प्रजनन स्वास्थ्य व गर्भनिरोधन"), mount: b => bioLab("health", b) },
     c10_repro_7_9: { label: () => BI("HIV, AIDS & Women's Health", "HIV, AIDS व महिला स्वास्थ्य"), mount: b => bioLab("health", b) },
-    c10_heredity_8_7: { label: () => BI("Evolution: Evidence & Formative", "विकास: प्रमाण व रचनात्मक"), mount: b => bioLab("evolution", b) }
+    c10_heredity_8_7: { label: () => BI("Evolution: Evidence & Formative", "विकास: प्रमाण व रचनात्मक"), mount: b => bioLab("evolution", b) },
+    /* Batch42 — final2: infectious spread + treatment/prevention →288/288 */
+    flow_means_of_spread_of_infecti: { label: () => BI("Means of Spread of Infection", "संक्रमण फैलने के मार्ग"), mount: b => healthLab("spread", b) },
+    stack_treatment_prevention_immun: { label: () => BI("Treatment, Prevention & Immunisation", "उपचार, रोकथाम व टीकाकरण"), mount: b => healthLab("spread", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -2887,12 +2890,16 @@ const EVSIMS = (() => {
      Health lab — batch 24: infectious agents (zero-lab chapter).
      ============================================================ */
   function healthLab(mode, body) {
-    const hint = BI("Pick a pathogen — see what it causes and how to stop it.",
+    const hint = mode === "spread"
+      ? BI("How it travels, how it stops — spread, treatment, immunisation.",
+           "कैसे फैलता, कैसे रुकता — प्रसार, उपचार, टीकाकरण।")
+      : BI("Pick a pathogen — see what it causes and how to stop it.",
                    "रोगाणु चुनें — क्या करता है व कैसे रोकें देखें।");
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Pathogen lab · रोगाणु प्रयोग"></canvas></div>' +
       '<div class="sim-panel">' +
       '<p class="sim-hint">' + hint + '</p>' +
+      '<div class="sim-controls"></div>' +
       '<div class="sim-seg" role="group" aria-label="Pathogen · रोगाणु">' +
       '<button type="button" data-pa="virus" aria-pressed="true">' + BI("Virus", "विषाणु") + '</button>' +
       '<button type="button" data-pa="bacteria" aria-pressed="false">' + BI("Bacteria", "जीवाणु") + '</button>' +
@@ -2904,6 +2911,12 @@ const EVSIMS = (() => {
     const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
     if (!c) return;
     const reads = body.querySelectorAll(".sim-read b");
+    const ctlHost = body.querySelector(".sim-controls");
+    if (mode === "spread") {
+      ctlHost.innerHTML = '<label class="sim-ctl"><span>' + BI("Route / step", "मार्ग / चरण") + '</span>' +
+        '<input type="range" min="0" max="4" step="1" value="0"><output>Droplet & air</output></label>';
+      const sg = body.querySelector(".sim-seg"); if (sg) sg.style.display = "none";
+    }
     const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
     const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
     const paSegs = [...body.querySelectorAll("[data-pa]")];
@@ -2935,6 +2948,51 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "spread") {
+        const rg = body.querySelector('.sim-controls input');
+        const k = rg ? +rg.value : 0;
+        const rd = body.querySelectorAll(".sim-read b");
+        const la = body.querySelector(".sim-lab-a"), lb = body.querySelector(".sim-lab-b");
+        const eq2 = body.querySelector(".sim-eq"), na = body.querySelector(".sim-nature");
+        const out2 = body.querySelector(".sim-controls output");
+        const ROUTE = ["Droplet & airborne", "Water & food", "Vectors & contact",
+                       "Treatment", "Prevention & immunisation"];
+        const ROUTE_HI = ["छींक-हवाई", "जल-आहार", "वाहक-स्पर्श",
+                          "उपचार", "रोकथाम व टीकाकरण"];
+        const HOW = ["sneezes and coughs throw droplets — hang in the air",
+                     "faeces or flies seed water and food with germs",
+                     "mosquito bites, dirty hands, open wounds carry them in",
+                     "finish the full medicine course — stopping early breeds resistance",
+                     "vaccines train immunity · nets · washing · clean drains"];
+        const HOW_HI = ["छींक-खाँसी की बूंदें — हवा में टिकतीं",
+                        "मल या मक्खी जल-आहार में रोगाणु छोड़ती",
+                        "मच्छर काटना, गंदे हाथ, खुले घाव भीतर लाते",
+                        "दवा का पूरा कोर्स — जल्द छोड़ा तो प्रतिरोध बढ़ता",
+                        "टीके प्रतिरक्षा सिखाते · जाल · धुलाई · साफ़ नाली"];
+        const STOP = ["mask · distance · ventilate the room",
+                      "boil water · wash hands · cook well",
+                      "nets · repellents · wash wounds fast",
+                      "rest, fluids, prescribed doses only",
+                      "immunity via vaccine — herd protection"];
+        const STOP_HI = ["मास्क · दूरी · कमरा हवादार",
+                         "उबालते जल · हाथ धोएँ · अच्छा पकाएँ",
+                         "जाल · रिपेलेंट · घाव जल्द धोएँ",
+                         "आराम, तरल, निर्धारित खुराक ही",
+                         "टीके से झुंड प्रतिरक्षा"];
+        if (out2) out2.textContent = BI(ROUTE[k], ROUTE_HI[k]);
+        rd[0].textContent = BI(HOW[k], HOW_HI[k]);
+        rd[1].textContent = BI(STOP[k], STOP_HI[k]);
+        if (la) la.textContent = BI("How it works", "कैसे");
+        if (lb) lb.textContent = BI("How to stop it", "कैसे रोकें");
+        if (eq2) eq2.textContent = ROUTE[k] + " · " + BI("chain of infection", "संक्रमण श्रृंखला");
+        if (na) na.textContent = k <= 2 ? BI("break any link — the chain fails",
+                                             "कड़ी तोड़ें — श्रृंखला टूटती")
+          : k === 4 ? BI("immunisation saved millions — smallpox gone",
+                         "टीकाकरण ने करोड़ों बचाए — चेचक समाप्त")
+                    : BI("complete treatment protects the community",
+                         "पूर्ण उपचार समुदाय बचाता");
+        return;
+      }
       reads[0].textContent = P[paKind][0];
       reads[1].textContent = P[paKind][1];
       labA.textContent = BI("Causes", "रोग");
@@ -2953,6 +3011,75 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "spread") {
+        const rg = body.querySelector('.sim-controls input');
+        const k = rg ? +rg.value : 0;
+        c.textAlign = "center";
+        if (k <= 2) {
+          /* chain-of-infection ring: source → route → host, break at stop */
+          const NODES = ["source", "route", "host", "stop"];
+          for (let n = 0; n < 4; n++) {
+            const a2 = -Math.PI / 2 + (n * Math.PI * 2) / 4;
+            const x2 = 320 + Math.cos(a2) * 120, y2 = 220 + Math.sin(a2) * 120;
+            c.strokeStyle = n === 3 ? "#4fd1a5" : (n <= k ? "#ef5350" : "#41607c");
+            c.lineWidth = 4;
+            c.beginPath(); c.arc(x2, y2, 34, 0, Math.PI * 2); c.stroke();
+            c.fillStyle = n === 3 ? "#4fd1a5" : (n <= k ? "#ef5350" : "#5b7893");
+            c.font = "700 11px Arial,sans-serif";
+            c.fillText(BI(NODES[n], ["स्रोत", "मार्ग", "शिकार", "रोक"][n]), x2, y2 + 4);
+            if (n < 3) {
+              const a3 = -Math.PI / 2 + ((n + 1) * Math.PI * 2) / 4;
+              const x3 = 320 + Math.cos(a3) * 120, y3 = 220 + Math.sin(a3) * 120;
+              c.strokeStyle = "#41607c"; c.lineWidth = 3;
+              c.beginPath(); c.moveTo((x2 + x3) / 2, (y2 + y3) / 2); c.lineTo(x3 * 0.92 + 320 * 0.08, y3 * 0.92 + 220 * 0.08); c.stroke();
+            }
+          }
+          /* red cross on the active link */
+          c.strokeStyle = "#ef5350"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(300, 96); c.lineTo(340, 136); c.stroke();
+          c.beginPath(); c.moveTo(340, 96); c.lineTo(300, 136); c.stroke();
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("break the chain", "श्रृंखला तोड़ें"), 320, 375);
+        } else if (k === 3) {
+          /* treatment: pill + course timeline */
+          c.fillStyle = "#7fd0ef";
+          c.beginPath(); c.ellipse(320, 170, 55, 26, -0.5, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif";
+          c.fillText("Rx", 320, 175);
+          c.strokeStyle = "#41607c"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(140, 270); c.lineTo(500, 270); c.stroke();
+          for (let n = 0; n < 5; n++) {
+            c.fillStyle = "#4fd1a5";
+            c.beginPath(); c.arc(160 + n * 80, 270, 10, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("full course — no early stop", "पूरा कोर्स — जल्दी न छोड़ें"), 320, 330);
+        } else {
+          /* immunisation: shield + herd dots */
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
+          c.beginPath();
+          c.moveTo(320, 90);
+          c.quadraticCurveTo(395, 115, 395, 180);
+          c.quadraticCurveTo(395, 250, 320, 295);
+          c.quadraticCurveTo(245, 250, 245, 180);
+          c.quadraticCurveTo(245, 115, 320, 90);
+          c.stroke();
+          c.fillStyle = "#4fd1a5"; c.font = "700 34px Arial,sans-serif";
+          c.fillText("✓", 320, 200);
+          /* herd: vaccinated ring protects inner */
+          [[180, 330], [250, 345], [320, 350], [390, 345], [460, 330]].forEach((d, di) => {
+            c.fillStyle = di % 2 === 0 ? "#4fd1a5" : "#5b7893";
+            c.beginPath(); c.arc(d[0], d[1], 9, 0, Math.PI * 2); c.fill();
+          });
+          c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif";
+          c.fillText(BI("herd immunity protects those who can't vaccinate",
+                        "झुंड प्रतिरक्षा जो टीका नहीं ले सकते उन्हें बचाती"), 320, 385);
+        }
+        const ROUTE = ["Droplet", "Water & food", "Vectors", "Treatment", "Immunisation"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif";
+        c.fillText(ROUTE[k], 320, 70);
+        return;
+      }
       const cx2 = 320, cy2 = 200;
       if (paKind === "virus") {
         /* spike-protein ball */
@@ -3023,6 +3150,8 @@ const EVSIMS = (() => {
       paSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const rgS = ctlHost.querySelector('input[type="range"]');
+    if (rgS) rgS.addEventListener("input", update);
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
