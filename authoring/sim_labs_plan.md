@@ -17,7 +17,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_mixtures (10) | ✅5_4 Tyndall beam (P) · ✅5_5 mass% mixing (C) · ✅5_7 filtration flow (D) · rest — |
 | c9_forces (9) | ✅6_4 balanced-vs-unbalanced (P) · ✅6_5 friction (P) · ✅6_7 F = ma (C) · ✅6_9 momentum (P) · ⬜6_1/6_2/6_3/6_6/6_8 — |
 | c9_work_energy (9) | ✅7_1 W = Fs cosθ (C) · ✅7_7 pendulum conservation (P) · ✅7_9 lever/pulley MA (D) · ⬜7_2–7_6/7_8 — (covered by W/energy labs) |
-| c9_atom (12) | ✅8_2_2 gold-foil (D) · ✅8_7 shells filling (C) · ✅8_8 valency (C) · rest — |
+| c9_atom (12) | ✅8_2_2 foil · ✅8_7 shells · ✅8_8 valency · ✅8_2_3 Bohr orbits (b32) · ✅ NEW atomic-numbers mode covering8_3,8_4,8_5,8_6,8_9 (b32) ·8/12 · rest: history (reading) |
 | c9_atomic_foundations (12) | ✅9_4_1/9_4_2 bonding (b10) · ✅ formula mode REAL (b31 — fixes b28 broken chemLab("formula") fallthrough) covering `9_5`,`9_5_1`,`9_5_2`,`9_7`,`9_8` + constant proportions `9_2` · ✅ conservation `9_1` balance · ✅ how-combine `9_4` · ✅ ionic props `9_6` ·11/12 · rest:9_3 Dalton (reading) |
 | c9_sound (17) | ✅ **17/17 full sweep** — wave×7 + speed×2 + echo×3 + hearing×2 (batch10 + batch27 + batch29 `10_1`,`10_1_1`,`10_2`,`10_3`,`10_4`,`10_5`,`10_6_1`,`10_6_2`,`10_6_4`,`10_7`,`10_7_2`,`10_8`) |
 | c9_reproduction9 (21) | ✅11_2_1 meiosis (batch10) · ✅11_2_3 pollination (batch10) · ✅ asexual + vegetative (batch26) · ✅ plant sexual + variation reuses (batch29 `11_2_2`,`11_4`) · rest — (reading; human-repro kept text-only) |
@@ -32,7 +32,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 
 | Chapter | Spread decisions |
 |---|---|
-| c10_reactions (9) | ✅balancing equations (C) · ✅displacement reactivity (D) · rest — |
+| c10_reactions (9) | ✅balancing (b10) · ✅displacement (b10) · ✅redox via displacement (b32 `1_7`) · ✅corrosion/rancidity (b32 `1_9`) ·4/9 · rest: types/precipitation/exo-endothermic (reading) |
 | c10_acids (9) | ✅pH scale slider (C, on neutralisation spread) · ✅titration (C, batch14 `c10_acids_2_4`) · ✅indicators (D, on acids salts spread) · rest — |
 | c10_metals (8) | ✅3_3 reactivity (b14) · ✅3_5 extraction (b22) · ✅3_4/3_6 (b29) · ✅ corrosion NEW (b31 `3_7`) · ✅ chemical props (b31 `3_2` reactivity) · ✅ alloys (b31 `3_8` masspct) ·7/8 · rest:3_1 physical (reading) |
 | c10_carbon (16) | ✅ allotrope/homologous/micelle (b14–15) · ✅ covalent (b28) · ✅ bond order (b28) · ✅ combustion + catenation (b29) · ✅ **functional groups** alcohol/acid/ester + ethanol/ethanoic/ester/oxidation opens + hydrogenation/substitution/isomer reuses (b30) ·15/16 · rest: nomenclature (reading) |
@@ -45,9 +45,9 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c10_electricity (9) | ✅ Ohm's law (spread2) · ✅11_4 resistivity ρ (C, batch19 `c10_electricity_11_4`) · ✅11_5 series (C, batch19) · ✅11_6 parallel (C, batch19) · ✅11_7 Joule heating (C, batch19) · rest — |
 | c10_magnetism (9) | ✅12_2 straight-conductor field lines (P) (batch21 `c10_magnetism_12_2`)· ✅12_4 loop/solenoid field (P) (batch21 `c10_magnetism_12_4`)· rest — |
 | c10_env (7) | ✅13_3 ten-percent law (batch22) · ✅ biological magnification (batch27 `13_4`) · rest — |
-| c10_periodic (5) | ✅P_5 modern-table trends (G, batch23 `c10_periodic_P_5`) · rest — |
-| c10_sources (4) | ✅ conventional vs non-conventional (batch24 `c10_sources_S_1`) · S_2/3/4 — (covered by classifier) |
-| c10_sustainable (4) | ✅ coal/petroleum &3Rs (batch24 `c10_sustainable_M_4`) · rest — |
+| c10_periodic (5) | ✅P_5 trends (b23) · ✅P_1 D\u00f6bereiner triads NEW (b32) · ✅P_3 Mendeleev + P_4 modern law trends (b32) ·4/5 · rest: P_2 Newlands (reading) |
+| c10_sources (4) | ✅ **4/4 FULL** — conventional (b24) · solar + wind/hydro NEW renewable mode (b32 `S_2`,`S_3`) · biomass/biogas/nuclear (b32 `S_4` threeR) |
+| c10_sustainable (4) | ✅3Rs (b24 `M_4`) · ✅ manage-sustainably (b32 `M_1` threeR) · ✅ water harvesting (b32 `M_3` water cycle) ·3/4 · rest: M_2 forests (reading) |
 
 ## Progress
 - Shipped: c9_matter ×4 (batch1), c10_electricity Ohm's, c10_light mirror ray = **6 labs**
