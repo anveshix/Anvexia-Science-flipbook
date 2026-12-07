@@ -2440,11 +2440,10 @@ const EVSIMS = (() => {
         for (let n = 0; n < 5; n++) {
           const x2 = startX + n * spacing;
           if (n < 4) {
-            c.strokeStyle = n < k ? "#4fd1a5" : "#41607c"; c.lineWidth = 4;
-            c.beginPath(); c.moveTo(x2 + 30, 200); c.lineTo(x2 + spacing - 30, 200); c.stroke();
+            const lc = n < k ? "#4fd1a5" : "#41607c";
+            neon(c, () => { c.moveTo(x2 + 30, 200); c.lineTo(x2 + spacing - 30, 200); }, lc, 4);
           }
-          c.fillStyle = n === k ? "#ffd166" : (n < k ? "#4fd1a5" : "#5b7893");
-          c.beginPath(); c.arc(x2, 200, n === k ? 26 : 20, 0, Math.PI * 2); c.fill();
+          orb(c, x2, 200, n === k ? 26 : 20, n === k ? "#ffd166" : (n < k ? "#4fd1a5" : "#5b7893"), n !== k);
           c.fillStyle = "#0a1826"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(String(n + 1), x2, 205);
           c.fillStyle = n === k ? "#ffd166" : "#9fc3dd";
@@ -2458,8 +2457,7 @@ const EVSIMS = (() => {
       if (mode === "care") {
         const rg = body.querySelector('.sim-controls input');
         const k = rg ? +rg.value : 0;
-        c.strokeStyle = "#7fd0ef"; c.lineWidth = 6;
-        c.beginPath(); c.arc(320, 110, 30, 0, Math.PI * 2); c.stroke();
+        neon(c, () => c.arc(320, 110, 30, 0, Math.PI * 2), "#7fd0ef", 6);
         c.beginPath();
         if (k === 0) {
           c.moveTo(320, 142); c.lineTo(320, 270);
@@ -2493,9 +2491,8 @@ const EVSIMS = (() => {
         }
         c.stroke();
         if (k === 3) {
-          c.strokeStyle = "#ffd166"; c.lineWidth = 7;
-          c.beginPath(); c.moveTo(262, 215); c.lineTo(292, 250); c.stroke();
-          c.beginPath(); c.moveTo(268, 250); c.lineTo(296, 214); c.stroke();
+          neon(c, () => { c.moveTo(262, 215); c.lineTo(292, 250); }, "#ffd166", 7);
+          neon(c, () => { c.moveTo(268, 250); c.lineTo(296, 214); }, "#ffd166", 7);
         }
         const TIPS = ["upright spine", "balanced diet", "daily stretch", "rest · ice · support"];
         const TIPS_HI = ["सीधी रीढ़", "संतुलन भोजन", "रोज़ खिंचाव", "आराम · बर्फ़ · सहारा"];
@@ -2558,8 +2555,9 @@ const EVSIMS = (() => {
         /* striped muscle fibres */
         for (let f2 = 0; f2 < 4; f2++) {
           const y2 = 130 + f2 * 55;
+          c.save(); c.shadowColor = "rgba(239,83,80,.75)"; c.shadowBlur = 14;
           c.strokeStyle = "#ef5350"; c.lineWidth = 18;
-          c.beginPath(); c.moveTo(120, y2); c.lineTo(520, y2); c.stroke();
+          c.beginPath(); c.moveTo(120, y2); c.lineTo(520, y2); c.stroke(); c.restore();
           c.strokeStyle = "#0a1826"; c.lineWidth = 3;
           for (let x2 = 130; x2 < 520; x2 += 26) {
             c.beginPath(); c.moveTo(x2, y2 - 9); c.lineTo(x2, y2 + 9); c.stroke();
@@ -3130,55 +3128,53 @@ const EVSIMS = (() => {
           for (let n = 0; n < 4; n++) {
             const a2 = -Math.PI / 2 + (n * Math.PI * 2) / 4;
             const x2 = 320 + Math.cos(a2) * 120, y2 = 220 + Math.sin(a2) * 120;
-            c.strokeStyle = n === 3 ? "#4fd1a5" : (n <= k ? "#ef5350" : "#41607c");
-            c.lineWidth = 4;
-            c.beginPath(); c.arc(x2, y2, 34, 0, Math.PI * 2); c.stroke();
+            neon(c, () => c.arc(x2, y2, 34, 0, Math.PI * 2),
+                 n === 3 ? "#4fd1a5" : (n <= k ? "#ef5350" : "#41607c"), 4);
             c.fillStyle = n === 3 ? "#4fd1a5" : (n <= k ? "#ef5350" : "#5b7893");
             c.font = "700 11px Arial,sans-serif";
             c.fillText(BI(NODES[n], ["स्रोत", "मार्ग", "शिकार", "रोक"][n]), x2, y2 + 4);
             if (n < 3) {
               const a3 = -Math.PI / 2 + ((n + 1) * Math.PI * 2) / 4;
               const x3 = 320 + Math.cos(a3) * 120, y3 = 220 + Math.sin(a3) * 120;
-              c.strokeStyle = "#41607c"; c.lineWidth = 3;
-              c.beginPath(); c.moveTo((x2 + x3) / 2, (y2 + y3) / 2); c.lineTo(x3 * 0.92 + 320 * 0.08, y3 * 0.92 + 220 * 0.08); c.stroke();
+              neon(c, () => {
+                c.moveTo((x2 + x3) / 2, (y2 + y3) / 2);
+                c.lineTo(x3 * 0.92 + 320 * 0.08, y3 * 0.92 + 220 * 0.08);
+              }, "#5b87a8", 3);
             }
           }
           /* red cross on the active link */
-          c.strokeStyle = "#ef5350"; c.lineWidth = 5;
-          c.beginPath(); c.moveTo(300, 96); c.lineTo(340, 136); c.stroke();
-          c.beginPath(); c.moveTo(340, 96); c.lineTo(300, 136); c.stroke();
+          neon(c, () => { c.moveTo(300, 96); c.lineTo(340, 136); }, "#ef5350", 5);
+          neon(c, () => { c.moveTo(340, 96); c.lineTo(300, 136); }, "#ef5350", 5);
           c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
           c.fillText(BI("break the chain", "श्रृंखला तोड़ें"), 320, 375);
         } else if (k === 3) {
           /* treatment: pill + course timeline */
           c.fillStyle = "#7fd0ef";
+          c.shadowColor = "rgba(127,208,239,.85)"; c.shadowBlur = 16;
           c.beginPath(); c.ellipse(320, 170, 55, 26, -0.5, 0, Math.PI * 2); c.fill();
+          c.shadowBlur = 0;
           c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif";
           c.fillText("Rx", 320, 175);
-          c.strokeStyle = "#41607c"; c.lineWidth = 4;
-          c.beginPath(); c.moveTo(140, 270); c.lineTo(500, 270); c.stroke();
+          neon(c, () => { c.moveTo(140, 270); c.lineTo(500, 270); }, "#5b87a8", 4);
           for (let n = 0; n < 5; n++) {
-            c.fillStyle = "#4fd1a5";
-            c.beginPath(); c.arc(160 + n * 80, 270, 10, 0, Math.PI * 2); c.fill();
+            orb(c, 160 + n * 80, 270, 10, "#4fd1a5", false);
           }
           c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
           c.fillText(BI("full course — no early stop", "पूरा कोर्स — जल्दी न छोड़ें"), 320, 330);
         } else {
           /* immunisation: shield + herd dots */
-          c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
-          c.beginPath();
-          c.moveTo(320, 90);
-          c.quadraticCurveTo(395, 115, 395, 180);
-          c.quadraticCurveTo(395, 250, 320, 295);
-          c.quadraticCurveTo(245, 250, 245, 180);
-          c.quadraticCurveTo(245, 115, 320, 90);
-          c.stroke();
+          neon(c, () => {
+            c.moveTo(320, 90);
+            c.quadraticCurveTo(395, 115, 395, 180);
+            c.quadraticCurveTo(395, 250, 320, 295);
+            c.quadraticCurveTo(245, 250, 245, 180);
+            c.quadraticCurveTo(245, 115, 320, 90);
+          }, "#4fd1a5", 5);
           c.fillStyle = "#4fd1a5"; c.font = "700 34px Arial,sans-serif";
           c.fillText("✓", 320, 200);
           /* herd: vaccinated ring protects inner */
           [[180, 330], [250, 345], [320, 350], [390, 345], [460, 330]].forEach((d, di) => {
-            c.fillStyle = di % 2 === 0 ? "#4fd1a5" : "#5b7893";
-            c.beginPath(); c.arc(d[0], d[1], 9, 0, Math.PI * 2); c.fill();
+            orb(c, d[0], d[1], 9, di % 2 === 0 ? "#4fd1a5" : "#5b7893", false);
           });
           c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif";
           c.fillText(BI("herd immunity protects those who can't vaccinate",
@@ -3193,18 +3189,17 @@ const EVSIMS = (() => {
       if (paKind === "virus") {
         /* spike-protein ball */
         c.fillStyle = "rgba(239,83,80,.7)";
+        c.shadowColor = "rgba(239,83,80,.8)"; c.shadowBlur = 18;
         c.beginPath(); c.arc(cx2, cy2, 70, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "#ef5350"; c.lineWidth = 4;
+        c.shadowBlur = 0;
         for (let i2 = 0; i2 < 14; i2++) {
           const a2 = (i2 / 14) * Math.PI * 2 + pulse * 0.2;
           const x2 = cx2 + Math.cos(a2) * 70, y2 = cy2 + Math.sin(a2) * 70;
-          c.beginPath(); c.moveTo(x2, y2);
-          c.lineTo(cx2 + Math.cos(a2) * 96, cy2 + Math.sin(a2) * 96);
-          c.stroke();
-          c.fillStyle = "#ffd166";
-          c.beginPath(); c.arc(cx2 + Math.cos(a2) * 100, cy2 + Math.sin(a2) * 100, 7, 0, Math.PI * 2);
-          c.fill();
-          c.fillStyle = "rgba(239,83,80,.7)";
+          neon(c, () => {
+            c.moveTo(x2, y2);
+            c.lineTo(cx2 + Math.cos(a2) * 96, cy2 + Math.sin(a2) * 96);
+          }, "#ef5350", 4);
+          orb(c, cx2 + Math.cos(a2) * 100, cy2 + Math.sin(a2) * 100, 7, "#ffd166", false);
         }
         c.fillStyle = "#0a1826"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
         c.fillText("RNA", cx2, cy2 + 5);
@@ -3214,8 +3209,7 @@ const EVSIMS = (() => {
         /* rod-shaped bacteria with flagella */
         c.fillStyle = "rgba(127,208,239,.7)";
         c.beginPath(); c.ellipse(cx2, cy2, 110, 55, -0.2, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
-        c.stroke();
+        neon(c, () => c.ellipse(cx2, cy2, 110, 55, -0.2, 0, Math.PI * 2), "#7fd0ef", 3);
         /* nucleus region */
         c.fillStyle = "rgba(10,24,38,.6)";
         c.beginPath(); c.ellipse(cx2 - 20, cy2, 50, 28, -0.2, 0, Math.PI * 2); c.fill();
@@ -4000,15 +3994,16 @@ const EVSIMS = (() => {
       if (mode === "forests") {
         const k = +ranges[0].value;
         const trees = Math.max(1, 6 - k);
-        c.strokeStyle = "#41607c"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(60, 320); c.lineTo(580, 320); c.stroke();
+        neon(c, () => { c.moveTo(60, 320); c.lineTo(580, 320); }, "#5b87a8", 4);
         for (let n = 0; n < 6; n++) {
           const x2 = 110 + n * 84;
           if (n < trees) {
             c.fillStyle = "#4fd1a5";
+            c.shadowColor = "rgba(79,209,165,.7)"; c.shadowBlur = 14;
             c.beginPath();
             c.moveTo(x2, 170); c.lineTo(x2 - 34, 320); c.lineTo(x2 + 34, 320);
             c.closePath(); c.fill();
+            c.shadowBlur = 0;
             c.strokeStyle = "#8d6e63"; c.lineWidth = 6;
             c.beginPath(); c.moveTo(x2, 320); c.lineTo(x2, 348); c.stroke();
           } else {
@@ -4040,21 +4035,22 @@ const EVSIMS = (() => {
         for (let k = 0; k < 6; k++) {
           const x2 = 70 + k * 100;
           const y2 = 220;
-          c.fillStyle = cols[k];
           c.globalAlpha = k === step ? 1 : 0.35;
-          c.beginPath(); c.arc(x2, y2, k === step ? 34 : 26, 0, Math.PI * 2); c.fill();
-          if (k === step) { c.strokeStyle = "#eaf6ff"; c.lineWidth = 3; c.stroke(); }
+          orb(c, x2, y2, k === step ? 34 : 26, cols[k], k !== step);
+          if (k === step) {
+            c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
+            c.beginPath(); c.arc(x2, y2, 34, 0, Math.PI * 2); c.stroke();
+          }
           c.globalAlpha = 1;
           c.fillStyle = "#9fc3dd"; c.font = (k === step ? "700 " : "600 ") + "11px Arial,sans-serif";
           c.textAlign = "center";
           c.fillText(CHAIN[k], x2, y2 + 52);
           if (k < 5) {
-            c.strokeStyle = "#41607c"; c.lineWidth = 3;
-            c.beginPath(); c.moveTo(x2 + 36, y2); c.lineTo(x2 + 64, y2); c.stroke();
-            c.beginPath();
-            c.moveTo(x2 + 64, y2); c.lineTo(x2 + 56, y2 - 6);
-            c.moveTo(x2 + 64, y2); c.lineTo(x2 + 56, y2 + 6);
-            c.stroke();
+            neon(c, () => {
+              c.moveTo(x2 + 36, y2); c.lineTo(x2 + 64, y2);
+              c.moveTo(x2 + 64, y2); c.lineTo(x2 + 56, y2 - 6);
+              c.moveTo(x2 + 64, y2); c.lineTo(x2 + 56, y2 + 6);
+            }, "#5b87a8", 3);
           }
         }
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
@@ -4070,8 +4066,7 @@ const EVSIMS = (() => {
         /* earth */
         c.fillStyle = "#1565c0";
         c.beginPath(); c.arc(320, 520, 240, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "#9fc3dd"; c.lineWidth = 3;
-        c.beginPath(); c.arc(320, 520, 240, 0, Math.PI * 2); c.stroke();
+        neon(c, () => c.arc(320, 520, 240, 0, Math.PI * 2), "#9fc3dd", 3);
         /* ozone band thickness ∝ shield */
         const band = 14 + (shield / 100) * 46;
         c.strokeStyle = shield > 60 ? "#4fd1a5" : shield > 30 ? "#ffd166" : "#ef5350";
@@ -4104,9 +4099,11 @@ const EVSIMS = (() => {
         const it = +ranges[0].value;
         /* two bins */
         c.fillStyle = "#2e5e3a"; c.fillRect(110, 180, 170, 170);
-        c.strokeStyle = "#43a047"; c.lineWidth = 4; c.strokeRect(110, 180, 170, 170);
+        c.save(); c.shadowColor = "rgba(67,160,71,.8)"; c.shadowBlur = 12;
+        c.strokeStyle = "#43a047"; c.lineWidth = 4; c.strokeRect(110, 180, 170, 170); c.restore();
         c.fillStyle = "#5e3a2e"; c.fillRect(360, 180, 170, 170);
-        c.strokeStyle = "#e53935"; c.lineWidth = 4; c.strokeRect(360, 180, 170, 170);
+        c.save(); c.shadowColor = "rgba(229,57,53,.8)"; c.shadowBlur = 12;
+        c.strokeStyle = "#e53935"; c.lineWidth = 4; c.strokeRect(360, 180, 170, 170); c.restore();
         c.fillStyle = "#81c784"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(BI("BIODEGRADABLE", "जैव-अपघटनीय"), 195, 165);
         c.fillStyle = "#ef9a9a";
@@ -4114,8 +4111,7 @@ const EVSIMS = (() => {
         /* item flies to its bin */
         const targetX = BIODEG[it] ? 195 : 445;
         const bob = Math.sin(pulse * 3) * 8;
-        c.fillStyle = "#ffd166";
-        c.beginPath(); c.arc(targetX, 240 + bob, 22, 0, Math.PI * 2); c.fill();
+        orb(c, targetX, 240 + bob, 22, "#ffd166");
         c.fillStyle = "#0a1826"; c.font = "700 10px Arial,sans-serif";
         c.fillText(String(it + 1), targetX, 244 + bob);
         c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
@@ -4295,19 +4291,16 @@ const EVSIMS = (() => {
       if (mode === "myopia") {
         const fp = +ranges[0].value;
         /* eye outline */
-        c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
-        c.beginPath(); c.ellipse(430, 200, 130, 100, 0, 0, Math.PI * 2); c.stroke();
+        neon(c, () => c.ellipse(430, 200, 130, 100, 0, 0, Math.PI * 2), "#9fc3dd", 4);
         /* retina arc (back) */
-        c.strokeStyle = "#ef5350"; c.lineWidth = 6;
-        c.beginPath(); c.arc(430, 200, 95, -1.1, 1.1); c.stroke();
+        neon(c, () => c.arc(430, 200, 95, -1.1, 1.1), "#ef5350", 6);
         /* lens */
-        c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
-        c.beginPath(); c.ellipse(330, 200, 14, 55, 0, 0, Math.PI * 2); c.stroke();
+        neon(c, () => c.ellipse(330, 200, 14, 55, 0, 0, Math.PI * 2), "#7fd0ef", 5);
         /* concave correction lens in front */
-        c.strokeStyle = "#ffd166"; c.lineWidth = 5;
-        c.beginPath(); c.ellipse(240, 200, 10, 55, 0, -Math.PI / 2, Math.PI / 2); c.stroke();
-        c.beginPath(); c.ellipse(240, 200, 10, 55, 0, Math.PI / 2, (3 * Math.PI) / 2); c.stroke();
+        neon(c, () => c.ellipse(240, 200, 10, 55, 0, -Math.PI / 2, Math.PI / 2), "#ffd166", 5);
+        neon(c, () => c.ellipse(240, 200, 10, 55, 0, Math.PI / 2, (3 * Math.PI) / 2), "#ffd166", 5);
         /* rays: enter parallel → diverge slightly → focus on retina */
+        c.shadowColor = "rgba(255,209,102,.7)"; c.shadowBlur = 8;
         c.strokeStyle = "rgba(255,209,102,.85)"; c.lineWidth = 2.5;
         for (let k = -1; k <= 1; k++) {
           c.beginPath();
@@ -4317,10 +4310,10 @@ const EVSIMS = (() => {
           c.lineTo(520, 200 + k * 4);           /* converge to retina */
           c.stroke();
         }
+        c.shadowBlur = 0;
         /* focal point marker */
         const fx2 = 430 + (fp - 3) * 18;
-        c.fillStyle = "#4fd1a5";
-        c.beginPath(); c.arc(Math.min(545, Math.max(430, fx2)), 200, 7, 0, Math.PI * 2); c.fill();
+        orb(c, Math.min(545, Math.max(430, fx2)), 200, 7, "#4fd1a5");
         c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(BI("far point", "दूर बिंदु"), 430, 70);
         c.fillStyle = "#ffd166";
@@ -4332,22 +4325,19 @@ const EVSIMS = (() => {
         const fcm = (np * 25) / (np - 25);
         const P = 100 / fcm;
         /* eye outline */
-        c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
-        c.beginPath(); c.ellipse(430, 200, 130, 100, 0, 0, Math.PI * 2); c.stroke();
+        neon(c, () => c.ellipse(430, 200, 130, 100, 0, 0, Math.PI * 2), "#9fc3dd", 4);
         /* retina */
-        c.strokeStyle = "#ef5350"; c.lineWidth = 6;
-        c.beginPath(); c.arc(430, 200, 95, -1.1, 1.1); c.stroke();
+        neon(c, () => c.arc(430, 200, 95, -1.1, 1.1), "#ef5350", 6);
         /* eye lens */
-        c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
-        c.beginPath(); c.ellipse(330, 200, 14, 55, 0, 0, Math.PI * 2); c.stroke();
+        neon(c, () => c.ellipse(330, 200, 14, 55, 0, 0, Math.PI * 2), "#7fd0ef", 5);
         /* convex correction lens (biconvex silhouette) */
-        c.strokeStyle = "#ffd166"; c.lineWidth = 5;
-        c.beginPath(); c.ellipse(240, 200, 12, 55, 0, 0, Math.PI * 2); c.stroke();
+        neon(c, () => c.ellipse(240, 200, 12, 55, 0, 0, Math.PI * 2), "#ffd166", 5);
         /* near object */
         c.fillStyle = "#43a047"; c.fillRect(50, 150, 46, 34);
         c.fillStyle = "#9fc3dd"; c.font = "700 11px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(BI("near", "निकट"), 73, 210);
         /* rays: from near object → convex converges onto retina */
+        c.shadowColor = "rgba(255,209,102,.7)"; c.shadowBlur = 8;
         c.strokeStyle = "rgba(255,209,102,.85)"; c.lineWidth = 2.5;
         for (let k = -1; k <= 1; k++) {
           c.beginPath();
@@ -4357,6 +4347,7 @@ const EVSIMS = (() => {
           c.lineTo(520, 200 + k * 4);
           c.stroke();
         }
+        c.shadowBlur = 0;
         c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
         c.fillText(BI("convex", "उत्तल"), 240, 320);
         c.fillStyle = "#9fc3dd";
@@ -4365,11 +4356,8 @@ const EVSIMS = (() => {
         c.fillText("near point = " + np + " cm · P = +" + P.toFixed(2) + " D", 320, 385);
       } else if (mode === "structure") {
         const pi = +ranges[0].value;
-        c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
-        c.beginPath(); c.ellipse(340, 200, 170, 120, 0, 0, Math.PI * 2); c.stroke();
-        c.strokeStyle = pi === 0 ? "#ffd166" : "#7fd0ef";
-        c.lineWidth = pi === 0 ? 8 : 5;
-        c.beginPath(); c.ellipse(170, 200, 26, 70, 0, -1.2, 1.2); c.stroke();
+        neon(c, () => c.ellipse(340, 200, 170, 120, 0, 0, Math.PI * 2), "#9fc3dd", 4);
+        neon(c, () => c.ellipse(170, 200, 26, 70, 0, -1.2, 1.2), pi === 0 ? "#ffd166" : "#7fd0ef", pi === 0 ? 8 : 5);
         c.strokeStyle = pi === 1 ? "#ffd166" : "#43a047";
         c.lineWidth = pi === 1 ? 8 : 5;
         c.beginPath(); c.moveTo(196, 150); c.lineTo(214, 168); c.stroke();
@@ -5525,23 +5513,22 @@ const EVSIMS = (() => {
         const glow = Math.min(1, P / 2400);
         c.fillStyle = "rgba(255,209,102," + (0.15 + glow * 0.6) + ")";
         c.beginPath(); c.arc(240, 200, 70 + glow * 20, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "#ffd166"; c.lineWidth = 5;
-        c.beginPath(); c.arc(240, 200, 55, 0, Math.PI * 2); c.stroke();
+        neon(c, () => c.arc(240, 200, 55, 0, Math.PI * 2), "#ffd166", 5);
         /* filament */
-        c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
-        c.beginPath();
-        c.moveTo(240, 255); c.lineTo(240, 230);
-        for (let fx = 0; fx < 4; fx++) {
-          c.lineTo(226 + (fx % 2) * 28, 222 - fx * 0);
-        }
-        c.moveTo(240, 175); c.lineTo(240, 145);
-        c.stroke();
+        neon(c, () => {
+          c.moveTo(240, 255); c.lineTo(240, 230);
+          for (let fx = 0; fx < 4; fx++) {
+            c.lineTo(226 + (fx % 2) * 28, 222 - fx * 0);
+          }
+          c.moveTo(240, 175); c.lineTo(240, 145);
+        }, "#eaf6ff", 3);
         /* big P */
         c.fillStyle = "#ffd166"; c.font = "700 44px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(P >= 1000 ? Number((P / 1000).toPrecision(3)) + " kW" : P + " W", 450, 170);
         /* energy meter */
-        c.strokeStyle = "#41607c"; c.lineWidth = 4;
-        c.strokeRect(390, 220, 180, 110);
+        c.save(); c.shadowColor = "rgba(91,135,168,.8)"; c.shadowBlur = 12;
+        c.strokeStyle = "#5b87a8"; c.lineWidth = 4;
+        c.strokeRect(390, 220, 180, 110); c.restore();
         c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif";
         c.fillText(Number((P * t / 1000).toPrecision(3)) + " kWh", 480, 275);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
@@ -5553,6 +5540,7 @@ const EVSIMS = (() => {
         const k = +ranges[0].value;
         const cx2 = 320, cy2 = 210;
         c.strokeStyle = "#9fc3dd"; c.lineWidth = 5;
+        c.shadowColor = "rgba(159,195,221,.85)"; c.shadowBlur = 10;
         c.fillStyle = "#9fc3dd";
         c.textAlign = "center"; c.font = "700 16px Arial,sans-serif";
         if (k === 0) {
@@ -5607,6 +5595,7 @@ const EVSIMS = (() => {
           c.beginPath(); c.moveTo(cx2 - 20, cy2 + 20); c.lineTo(cx2 + 20, cy2 + 20); c.stroke();
           c.beginPath(); c.moveTo(cx2, cy2 - 80); c.lineTo(cx2, cy2 - 40); c.stroke();
         }
+        c.shadowBlur = 0;
         const LABELS = ["cell", "switch", "bulb", "resistor", "ammeter", "fuse", "earth"];
         c.fillStyle = "#ffd166"; c.font = "700 20px Arial,sans-serif";
         c.fillText(LABELS[k], cx2, 330);
@@ -5617,29 +5606,25 @@ const EVSIMS = (() => {
         return;
       }
       /* battery */
-      c.strokeStyle = "#eaf6ff"; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(100, 300); c.lineTo(100, 200); c.stroke();
-      c.lineWidth = 5;
-      c.beginPath(); c.moveTo(85, 240); c.lineTo(115, 240); c.stroke();
-      c.lineWidth = 2;
-      c.beginPath(); c.moveTo(92, 255); c.lineTo(108, 255); c.stroke();
+      neon(c, () => { c.moveTo(100, 300); c.lineTo(100, 200); }, "#eaf6ff", 3);
+      neon(c, () => { c.moveTo(85, 240); c.lineTo(115, 240); }, "#eaf6ff", 5);
+      neon(c, () => { c.moveTo(92, 255); c.lineTo(108, 255); }, "#eaf6ff", 2);
       c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
       c.fillText("6 V", 100, 285);
       if (mode === "series") {
         const r1 = +ranges[0].value, r2 = +ranges[1].value;
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath();
-        c.moveTo(100, 200); c.lineTo(200, 200);
-        c.lineTo(200, 150); c.lineTo(440, 150);
-        c.lineTo(440, 200); c.lineTo(540, 200); c.lineTo(540, 300); c.lineTo(100, 300);
-        c.stroke();
+        neon(c, () => {
+          c.moveTo(100, 200); c.lineTo(200, 200);
+          c.lineTo(200, 150); c.lineTo(440, 150);
+          c.lineTo(440, 200); c.lineTo(540, 200); c.lineTo(540, 300); c.lineTo(100, 300);
+        }, "#5b87a8", 3);
         /* zigzag resistors in one row */
         const drawZig = (x0, val, lab) => {
-          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
-          c.beginPath(); c.moveTo(x0, 150);
-          for (let k = 0; k < 6; k++) c.lineTo(x0 + 15 + k * 20, k % 2 ? 132 : 168);
-          c.lineTo(x0 + 150, 150);
-          c.stroke();
+          neon(c, () => {
+            c.moveTo(x0, 150);
+            for (let k = 0; k < 6; k++) c.lineTo(x0 + 15 + k * 20, k % 2 ? 132 : 168);
+            c.lineTo(x0 + 150, 150);
+          }, "#ffd166", 3);
           c.fillStyle = "#eaf6ff"; c.font = "700 14px Arial,sans-serif";
           c.fillText(lab + " = " + val + " Ω", x0 + 75, 115);
         };
@@ -5652,38 +5637,35 @@ const EVSIMS = (() => {
         for (let d = 0; d < 4; d++) {
           const u2 = (t2 + d / 4) % 1;
           const x2 = 100 + u2 * 440;
-          c.fillStyle = "#4fd1a5";
-          c.beginPath(); c.arc(Math.min(540, x2), 200, 6, 0, Math.PI * 2); c.fill();
+          orb(c, Math.min(540, x2), 200, 6, "#4fd1a5", false);
         }
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText(BI("single loop — one current", "एक लूप — एक धारा"), 320, 385);
       } else if (mode === "parallel") {
         const r1 = +ranges[0].value, r2 = +ranges[1].value;
-        c.strokeStyle = "#41607c"; c.lineWidth = 3;
-        c.beginPath();
-        c.moveTo(100, 200); c.lineTo(240, 200);
-        c.moveTo(240, 140); c.lineTo(520, 140);
-        c.moveTo(240, 260); c.lineTo(520, 260);
-        c.moveTo(240, 140); c.lineTo(240, 260);
-        c.moveTo(520, 140); c.lineTo(520, 260);
-        c.moveTo(520, 200); c.lineTo(540, 200); c.lineTo(540, 300); c.lineTo(100, 300);
-        c.stroke();
+        neon(c, () => {
+          c.moveTo(100, 200); c.lineTo(240, 200);
+          c.moveTo(240, 140); c.lineTo(520, 140);
+          c.moveTo(240, 260); c.lineTo(520, 260);
+          c.moveTo(240, 140); c.lineTo(240, 260);
+          c.moveTo(520, 140); c.lineTo(520, 260);
+          c.moveTo(520, 200); c.lineTo(540, 200); c.lineTo(540, 300); c.lineTo(100, 300);
+        }, "#5b87a8", 3);
         const branch = (y2, val, lab) => {
-          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
-          c.beginPath(); c.moveTo(300, y2);
-          for (let k = 0; k < 5; k++) c.lineTo(315 + k * 20, y2 + (k % 2 ? -14 : 14));
-          c.lineTo(420, y2);
-          c.stroke();
+          neon(c, () => {
+            c.moveTo(300, y2);
+            for (let k = 0; k < 5; k++) c.lineTo(315 + k * 20, y2 + (k % 2 ? -14 : 14));
+            c.lineTo(420, y2);
+          }, "#ffd166", 3);
           c.fillStyle = "#eaf6ff"; c.font = "700 13px Arial,sans-serif";
           c.fillText(lab + " = " + val + " Ω", 360, y2 + (y2 < 200 ? -24 : 38));
         };
         branch(140, r1, "R₁");
         branch(260, r2, "R₂");
         /* current splits */
-        c.fillStyle = "#4fd1a5";
         const t2 = (pulse * 0.7) % 1;
-        c.beginPath(); c.arc(240 + t2 * 280, 140, 6, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(240 + t2 * 280, 260, 6, 0, Math.PI * 2); c.fill();
+        orb(c, 240 + t2 * 280, 140, 6, "#4fd1a5", false);
+        orb(c, 240 + t2 * 280, 260, 6, "#4fd1a5", false);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText(BI("two paths — current shares", "दो मार्ग — धारा बँटती"), 320, 385);
       } else if (mode === "resistivity") {
@@ -6370,11 +6352,9 @@ const EVSIMS = (() => {
       if (mode === "fertilisation") {
         const rgF = body.querySelector('.sim-ctl input[type="range"]');
         const k = rgF ? +rgF.value : 0;
-        c.strokeStyle = "#4fd1a5"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(320, 350); c.lineTo(320, 240); c.stroke();
-        c.strokeStyle = "#ab47bc"; c.lineWidth = 4;
+        neon(c, () => { c.moveTo(320, 350); c.lineTo(320, 240); }, "#4fd1a5", 4);
         [[270, 200], [370, 200], [300, 160], [340, 160]].forEach(pt => {
-          c.beginPath(); c.ellipse(pt[0], pt[1], 34, 18, pt[0] < 320 ? -0.5 : 0.5, 0, Math.PI * 2); c.stroke();
+          neon(c, () => c.ellipse(pt[0], pt[1], 34, 18, pt[0] < 320 ? -0.5 : 0.5, 0, Math.PI * 2), "#ab47bc", 4);
         });
         c.strokeStyle = "#9fc3dd"; c.lineWidth = 5;
         c.beginPath(); c.moveTo(320, 240); c.lineTo(320, 175); c.stroke();
@@ -6385,13 +6365,12 @@ const EVSIMS = (() => {
         if (k === 0) {
           c.fillStyle = "#ffd166";
           [[300, 150], [345, 145], [322, 138]].forEach(pt => {
-            c.beginPath(); c.arc(pt[0], pt[1], 7, 0, Math.PI * 2); c.fill();
+            orb(c, pt[0], pt[1], 7, "#ffd166", false);
           });
           c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText("pollen", 390, 140);
         } else if (k === 1) {
-          c.strokeStyle = "#ffd166"; c.lineWidth = 5;
-          c.beginPath(); c.moveTo(320, 175); c.quadraticCurveTo(338, 215, 322, 244); c.stroke();
+          neon(c, () => { c.moveTo(320, 175); c.quadraticCurveTo(338, 215, 322, 244); }, "#ffd166", 5);
           c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText("tube", 380, 210);
         } else if (k === 2) {
@@ -6432,30 +6411,27 @@ const EVSIMS = (() => {
         const bend = trKind === "light" ? -0.5 : trKind === "touch" ? 0.7 : 0;
         const rootBend = trKind === "gravity" ? 0.4 : 0;
         /* shoot */
-        c.strokeStyle = "#43a047"; c.lineWidth = 10; c.lineCap = "round";
-        c.beginPath();
-        c.moveTo(320, 330);
-        c.quadraticCurveTo(320 + Math.sin(pulse) * 3, 240, 320 + bend * 130, 130);
-        c.stroke();
+        neon(c, () => {
+          c.moveTo(320, 330);
+          c.quadraticCurveTo(320 + Math.sin(pulse) * 3, 240, 320 + bend * 130, 130);
+        }, "#43a047", 10);
         /* leaves */
         c.fillStyle = "#66bb6a";
         const tipX = 320 + bend * 130;
         c.beginPath(); c.ellipse(tipX - 25, 140, 30, 14, -0.6, 0, Math.PI * 2); c.fill();
         c.beginPath(); c.ellipse(tipX + 25, 140, 30, 14, 0.6, 0, Math.PI * 2); c.fill();
         /* roots for gravity */
-        c.strokeStyle = "#a1887f"; c.lineWidth = 5;
-        c.beginPath();
-        c.moveTo(320, 340);
-        c.quadraticCurveTo(300, 370, 270 + rootBend * 60, 395);
-        c.stroke();
-        c.beginPath();
-        c.moveTo(320, 340);
-        c.quadraticCurveTo(345, 370, 375 + rootBend * 60, 395);
-        c.stroke();
+        neon(c, () => {
+          c.moveTo(320, 340);
+          c.quadraticCurveTo(300, 370, 270 + rootBend * 60, 395);
+        }, "#a1887f", 5);
+        neon(c, () => {
+          c.moveTo(320, 340);
+          c.quadraticCurveTo(345, 370, 375 + rootBend * 60, 395);
+        }, "#a1887f", 5);
         /* stimulus icon */
         if (trKind === "light") {
-          c.fillStyle = "#ffd166";
-          c.beginPath(); c.arc(90, 90, 30, 0, Math.PI * 2); c.fill();
+          orb(c, 90, 90, 30, "#ffd166");
           c.strokeStyle = "rgba(255,209,102,.7)"; c.lineWidth = 3;
           for (let i2 = 0; i2 < 6; i2++) {
             const a2 = (i2 / 6) * Math.PI * 2 + pulse * 0.3;
