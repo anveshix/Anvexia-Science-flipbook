@@ -1871,4 +1871,107 @@ for (const rid of b32Reuse) {
 }
 
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 + inertia×1 + n3×1 + accel×1 + frame×1 + reuse10×10 + ecosystem×1 + ozone×1 + waste×1 + rxntype×1 + reuse11×7 + mirror×1 + convex×1 + slab×1 + lenses×1 + reuse12×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* Batch37 — organelles/prokaryote/wall/power/symbols + reuse (cell,
+   electricity) */
+{
+  const R = ov => [...ov.querySelectorAll(".sim-read b")].map(x => x.textContent);
+  const OUT = ov => [...ov.querySelectorAll(".sim-ctl output")].map(x => x.textContent);
+
+  /* cellLab organelles (c9_cell_2_6): nucleus → lysosome tour */
+  EVSIMS.open("c9_cell_2_6");
+  let ov = document.querySelector(".simmodal");
+  let orgReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Nucleus", "organelles default");
+  assert(orgReads[0].includes("control centre"), "organelles nucleus job");
+  assert.strictEqual(orgReads[1], "centre of cell", "organelles nucleus where");
+  const orgS = ov.querySelector(".sim-ctl input");
+  orgS.value = "4"; orgS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  orgReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Lysosome", "organelles lysosome");
+  assert(orgReads[0].includes("digests"), "organelles lysosome job");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "organelles closes cleanly");
+  console.log("b37 organelles: tour PASS");
+
+  /* cellLab prokaryote (c9_cell_2_3) */
+  EVSIMS.open("c9_cell_2_3");
+  ov = document.querySelector(".simmodal");
+  let proReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Prokaryote", "prokaryote default");
+  assert(proReads[0].includes("no membrane-bound nucleus"), "prokaryote nucleus note");
+  assert(proReads[1].includes("bacteria"), "prokaryote who");
+  const proS = ov.querySelector(".sim-ctl input");
+  proS.value = "1"; proS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  proReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Eukaryote", "prokaryote toggle");
+  assert(proReads[0].includes("true nucleus"), "eukaryote nucleus note");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "prokaryote closes cleanly");
+  console.log("b37 prokaryote: split of life PASS");
+
+  /* cellLab wall (c9_cell_2_5) */
+  EVSIMS.open("c9_cell_2_5");
+  ov = document.querySelector(".simmodal");
+  let walReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Plant", "wall default plant");
+  assert(walReads[0].includes("cellulose wall"), "wall plant note");
+  assert(walReads[1].includes("large central vacuole"), "wall plant vacuole");
+  const walS = ov.querySelector(".sim-ctl input");
+  walS.value = "1"; walS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  walReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Animal", "wall toggle animal");
+  assert(walReads[0].includes("no wall"), "wall animal note");
+  assert(walReads[1].includes("small"), "wall animal vacuole");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "wall closes cleanly");
+  console.log("b37 wall: plant vs animal PASS");
+
+  /* circuitLab power (c10_electricity_11_8): P = VI, E = Pt */
+  EVSIMS.open("c10_electricity_11_8");
+  ov = document.querySelector(".simmodal");
+  let ePReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "230 V", "power default V");
+  assert.strictEqual(OUT(ov)[1], "5 A", "power default I");
+  assert.strictEqual(OUT(ov)[2], "5 h", "power default t");
+  assert.strictEqual(ePReads[0], "1.15 kW", "power P = VI");
+  assert.strictEqual(ePReads[1], "5.75 kWh", "power E = Pt");
+  assert(ov.querySelector(".sim-eq").textContent.includes("P = VI"), "power equation");
+  const ePS = ov.querySelectorAll(".sim-ctl input");
+  ePS[0].value = "240"; ePS[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+  ePReads = R(ov);
+  assert.strictEqual(ePReads[0], "1.2 kW", "power at240V");
+  assert.strictEqual(ePReads[1], "6 kWh", "energy at240V");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "power closes cleanly");
+  console.log("b37 power: VI & units PASS");
+
+  /* circuitLab symbols (c10_electricity_11_2): symbol stepper */
+  EVSIMS.open("c10_electricity_11_2");
+  ov = document.querySelector(".simmodal");
+  let symReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Cell", "symbols default");
+  assert(symReads[0].includes("source"), "symbols cell use");
+  const symS = ov.querySelector(".sim-ctl input");
+  symS.value = "6"; symS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  symReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Earth", "symbols earth");
+  assert(symReads[0].includes("ground"), "symbols earth use");
+  assert(symReads[1].includes("three-pin"), "symbols domestic note");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "symbols closes cleanly");
+  console.log("b37 symbols: components & safety PASS");
+
+  /* reuse loop */
+  const b37Reuse = ["c9_cell_2_8", "c10_electricity_11_9"];
+  for (const rid of b37Reuse) {
+    assert.strictEqual(EVSIMS.has(rid), true, "b37 reuse missing " + rid);
+    EVSIMS.open(rid);
+    ov = document.querySelector(".simmodal");
+    assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " populated");
+    ov.querySelector(".simmodal-close").click();
+    assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+  }
+}
+
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 + inertia×1 + n3×1 + accel×1 + frame×1 + reuse10×10 + ecosystem×1 + ozone×1 + waste×1 + rxntype×1 + reuse11×7 + mirror×1 + convex×1 + slab×1 + lenses×1 + reuse12×2 + organelles×1 + prokaryote×1 + wall×1 + power×1 + symbols×1 + reuse13×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
