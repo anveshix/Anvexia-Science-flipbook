@@ -154,7 +154,23 @@ const EVSIMS = (() => {
     c10_metals_3_4: { label: () => BI("Ionic Compound Properties", "\u0906\u092f\u0928\u093f\u0915 \u092f\u094c\u0917\u093f\u0915"), mount: b => atomLab("ionic", b) },
     c10_metals_3_6: { label: () => BI("Refining & Electrolysis", "\u0936\u0941\u0926\u094d\u0927\u093f \u0935 \u0935\u0948\u0926\u094d\u092f\u0941\u0924\u093f-\u0905\u092a\u091a\u092f\u0928"), mount: b => chemLab("extract", b) },
     c9_reproduction9_11_4: { label: () => BI("Variation in Strategies", "\u0930\u0923\u0928\u094b\u0902 \u092e\u0947\u0902 \u092d\u093f\u0928\u094d\u0928\u0924\u093e"), mount: b => bioLab("variation", b) },
-    c9_reproduction9_11_2_2: { label: () => BI("Sexual Reproduction in Plants", "\u092a\u094c\u0927\u094b\u0902 \u092e\u0947\u0902 \u0932\u0948\u0902\u0917\u093f\u0915 \u091c\u0928\u0928"), mount: b => bioLab("pollination", b) }
+    c9_reproduction9_11_2_2: { label: () => BI("Sexual Reproduction in Plants", "\u092a\u094c\u0927\u094b\u0902 \u092e\u0947\u0902 \u0932\u0948\u0902\u0917\u093f\u0915 \u091c\u0928\u0928"), mount: b => bioLab("pollination", b) },
+    /* Batch30 — functional groups + kingdom/tissue inits + carbon reuses */
+    functional_a_functional_group_changes: { label: () => BI("Functional Groups", "\u0915\u094d\u0930\u093f\u092f\u093e\u0924\u094d\u092e\u0915 \u0938\u092e\u0942\u0939"), mount: b => carbonLab("functional", b) },
+    ethanol_ethanol_two_reactions_to_k: { label: () => BI("Ethanol \u00b7 Alcohol Group", "\u090f\u0925\u0928\u0949\u0932 \u00b7 \u0905\u0932\u094d\u0915\u094b\u0939\u0932"), mount: b => carbonLab("functional", b, "alcohol") },
+    ethanoic_weak_acid_four_tests: { label: () => BI("Ethanoic Acid \u00b7 \u2013COOH", "\u090f\u0925\u0928\u0949\u0938\u093f\u0915 \u0905\u092e\u094d\u0932 \u00b7 \u2013COOH"), mount: b => carbonLab("functional", b, "acid") },
+    ester_sweet_smelling_esters_and_: { label: () => BI("Esters \u00b7 Sweet Smell", "\u090f\u0938\u094d\u091f\u0930 \u00b7 \u092e\u0940\u0925\u0940 \u0938\u0941\u0917\u0902\u0927"), mount: b => carbonLab("functional", b, "ester") },
+    oxidation_ethanol_becomes_ethanoic_a: { label: () => BI("Oxidation \u2192 Ethanoic", "\u091c\u093e\u0930\u094d\u0915\u0940\u0915\u0930\u0923 \u2192 \u090f\u0925\u0928\u0949\u0938\u093f\u0915"), mount: b => carbonLab("functional", b, "acid") },
+    hydrogenation_addition_across_the_double: { label: () => BI("Hydrogenation", "\u0939\u093e\u0907\u0921\u094d\u0930\u094b\u091c\u0947\u0928\u0947\u0936\u0928"), mount: b => carbonLab("bondorder", b) },
+    substitution_chlorine_replaces_hydrogen: { label: () => BI("Substitution Reaction", "\u092a\u094d\u0930\u0924ि\u0938\u094d\u0925\u093e\u092a\u0928 \u0905\u092d\u093f\u0915\u094d\u0930\u093f\u092f\u093e"), mount: b => atomLab("covalent", b) },
+    isomer_chains_branches_and_rings: { label: () => BI("Isomers \u00b7 Chains & Rings", "\u0938\u092e\u092f\u094b\u091c\u093c\u093e\u0924\u094d\u092e\u0915 \u00b7 \u0936\u0943\u0902\u0916\u0932\u093e\u0901"), mount: b => carbonLab("homologous", b) },
+    c9_diversity_12_1: { label: () => BI("Why Classify?", "\u0935\u0930\u094d\u0917\u0940\u0915\u0930\u0923 \u0915\u094d\u092f\u094b\u0902?"), mount: b => earthLab("taxonomy", b) },
+    c9_diversity_12_3: { label: () => BI("Monera, Protista, Fungi", "\u092e\u094b\u0928\u0947\u0930\u093e, \u092a\u094d\u0930\u094b\u091f\u093f\u0938\u094d\u0924\u093e, \u092b\u0902\u091c\u093e\u0907"), mount: b => kingdomLab("five", b, "monera") },
+    c9_diversity_12_4: { label: () => BI("Major Plant Divisions", "\u092a\u094c\u0927\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "plantae") },
+    c9_diversity_12_5: { label: () => BI("Major Animal Divisions", "\u091c\u0902\u0935\u0930\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "animalia") },
+    c9_tissues_3_3: { label: () => BI("Meristematic Tissue", "\u092e\u0930\u093f\u0938\u094d\u091f\u0947\u092e \u090a\u0924\u0915"), mount: b => tissueLab("types", b, "meri") },
+    c9_tissues_3_6: { label: () => BI("Phloem \u00b7 Food Transport", "\u092b\u0932\u094b\u090f\u092e \u00b7 \u0916\u093e\u0926\u0928 \u092a\u0930\u093f\u0935\u0939\u0928"), mount: transportLab },
+    c9_tissues_3_10: { label: () => BI("Musculoskeletal Care", "\u0915\u0902\u0915\u093e\u0932-\u092a\u0947\u0936\u0940 \u0938\u0902\u092d\u093e\u0932"), mount: b => tissueLab("types", b, "mus") }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1720,7 +1736,7 @@ const EVSIMS = (() => {
   /* ============================================================
      Diversity lab — batch 26: five kingdoms.
      ============================================================ */
-  function kingdomLab(mode, body) {
+  function kingdomLab(mode, body, init) {
     const hint = BI("Five kingdoms — cell type, nutrition, example.",
                    "पाँच राज्य — कोशिका, पोषण, उदाहरण।");
     body.innerHTML =
@@ -1745,7 +1761,7 @@ const EVSIMS = (() => {
     const kgSegs = [...body.querySelectorAll("[data-kg]")];
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
-    let kgKind = "monera";
+    let kgKind = init || "monera";
     const K = {
       monera: [BI("Prokaryotic · no nucleus", "प्रोकैरियोटिक · केंद्रक नहीं"),
                BI("Bacteria — E. coli, cyanobacteria", "जीवाणु — E. coli, नीलहरित"), "no membrane-bound organelles"],
@@ -1876,6 +1892,7 @@ const EVSIMS = (() => {
       kgSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    kgSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2.dataset.kg === kgKind)));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
@@ -4160,8 +4177,11 @@ const EVSIMS = (() => {
     };
   }
 
-  function carbonLab(mode, body) {
-    const cHint = mode === "combustion"
+  function carbonLab(mode, body, init) {
+    const cHint = mode === "functional"
+      ? BI("Swap the group — alcohol, acid or ester?",
+           "समूह बदलें — अल्कोहल, अम्ल या एस्टर?")
+      : mode === "combustion"
       ? BI("Saturated burns clean blue — unsaturated soots up yellow.",
            "संतृप्त नीली जलती — असंतृप्त पीली धुआँ।")
       : mode === "bondorder"
@@ -4202,6 +4222,13 @@ const EVSIMS = (() => {
     } else if (mode === "combustion") {
       controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Fuel", "इंधन") + '</span>' +
         '<input type="range" min="0" max="1" step="1" value="0"><output>CH\u2084</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
+    } else if (mode === "functional") {
+      const fi = ["alcohol", "acid", "ester"].indexOf(init || "alcohol");
+      const fg0 = ["\u2013OH", "\u2013COOH", "\u2013COO\u2013"][fi < 0 ? 0 : fi];
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Functional group", "क्रियात्मक समूह") + '</span>' +
+        '<input type="range" min="0" max="2" step="1" value="' + (fi < 0 ? 0 : fi) + '"><output>' + fg0 + '</output></label>';
       ranges = [...controls.querySelectorAll("input")];
       outs = [...controls.querySelectorAll("output")];
     } else {
@@ -4254,6 +4281,26 @@ const EVSIMS = (() => {
                                : "CH\u2084 + 2 O\u2082 \u2192 CO\u2082 + 2 H\u2082O";
         chip.textContent = unsat ? BI("incomplete mixing → glowing carbon particles (soot)", "\u0905\u092a\u0942\u0930\u094d\u0923 \u092e\u093f\u0936\u094d\u0930\u0923 \u2014 \u091a\u093f\u0915\u0928\u093e \u0915\u0923\u093e (\u0927\u0941\u0901\u093e)")
                                 : BI("complete combustion — blue flame, no soot", "\u0938\u0902\u092a\u0942\u0930\u094d\u0923 \u0926\u0939\u0928 \u2014 \u0928\u0940\u0932\u0940 \u091c\u094d\u0935\u093e\u0932\u093e, \u0915\u094b\u0908 \u0927\u0941\u0901\u093e \u0928\u0939\u0940\u0902");
+        return;
+      }
+      if (mode === "functional") {
+        const kinds = ["alcohol", "acid", "ester"];
+        const kind = kinds[+ranges[0].value];
+        const GRP = { alcohol: "\u2013OH", acid: "\u2013COOH", ester: "\u2013COO\u2013" };
+        const FML = { alcohol: "C\u2082H\u2085OH", acid: "CH\u2083COOH", ester: "CH\u2083COOC\u2082H\u2085" };
+        const PROP = {
+          alcohol: BI("reacts with Na \u2192 H\u2082", "Na से अभिक्रिया \u2192 H\u2082"),
+          acid: BI("turns litmus red \u2192 sour", "लिटमस लाल \u2192 खट्टा"),
+          ester: BI("sweet smell \u2192 perfumes, soap", "मीखी सुगंध \u2192 इत्र, साबुन")
+        };
+        const NAME = { alcohol: "ethanol", acid: "ethanoic acid", ester: "ethyl ethanoate" };
+        outs[0].textContent = GRP[kind];
+        reads[0].textContent = GRP[kind] + " \u00b7 " + FML[kind];
+        reads[1].textContent = PROP[kind];
+        labA.textContent = BI("Group + formula", "समूह + सूत्र");
+        labB.textContent = BI("Signature property", "विशेष गुण");
+        eq.textContent = NAME[kind] + " \u00b7 " + FML[kind];
+        chip.textContent = BI("one group change \u2192 a whole new personality", "एक समूह बदलें \u2192 नई पहचान");
         return;
       }
       if (mode === "homologous") {
@@ -4383,6 +4430,55 @@ const EVSIMS = (() => {
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText(unsat ? BI("triple bond \u2014 needs more O\u2082, mixes poorly", "\u0924\u093f\u0917\u0941\u0928\u093e \u092c\u0902\u0927\u0928 \u2014 \u0905\u0927\u093f\u0915 O\u2082, \u092e\u093f\u0936\u094d\u0930\u0923 \u0916\u0930\u093e\u093c")
                         : BI("single bonds \u2014 mixes fully with O\u2082", "\u090f\u0915\u0932 \u092c\u0902\u0927\u0928 \u2014 O\u2082 \u0938\u0947 \u092a\u0942\u0930\u094d\u0923 \u092e\u093f\u0936\u094d\u0930\u0923"), 320, 392);
+      } else if (mode === "functional") {
+        const kinds = ["alcohol", "acid", "ester"];
+        const kind = kinds[+ranges[0].value];
+        const GRP = { alcohol: "\u2013OH", acid: "\u2013COOH", ester: "\u2013COO\u2013" };
+        const CHAIN = { alcohol: "CH\u2083\u2013CH\u2082\u2013OH", acid: "CH\u2083\u2013COOH", ester: "CH\u2083\u2013COO\u2013CH\u2082CH\u2083" };
+        /* carbon chain plate */
+        c.fillStyle = "#1d3b52"; c.fillRect(90, 90, 460, 70);
+        c.strokeStyle = "#41607c"; c.lineWidth = 2; c.strokeRect(90, 90, 460, 70);
+        c.fillStyle = "#eaf6ff"; c.font = "700 18px Georgia,serif"; c.textAlign = "center";
+        c.fillText(CHAIN[kind], 320, 133);
+        /* big group badge */
+        const pulseS = 1 + Math.sin(pulse * 2.4) * 0.05;
+        c.save();
+        c.translate(320, 250);
+        c.scale(pulseS, pulseS);
+        c.fillStyle = kind === "alcohol" ? "rgba(67,160,71,.85)" : kind === "acid" ? "rgba(239,83,80,.85)" : "rgba(255,167,38,.9)";
+        c.beginPath();
+        if (kind === "ester") {
+          c.rect(-90, -44, 180, 88);
+        } else {
+          c.ellipse(0, 0, 96, 48, 0, 0, Math.PI * 2);
+        }
+        c.fill();
+        c.fillStyle = "#0a1826"; c.font = "700 30px Georgia,serif";
+        c.fillText(GRP[kind], 0, 11);
+        c.restore();
+        /* property icon row */
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        if (kind === "alcohol") {
+          c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(160, 340, 20, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif"; c.fillText("Na", 160, 345);
+          c.fillStyle = "#9fc3dd"; c.fillText(BI("+ Na \u2192 H\u2082 bubbles", "+ Na \u2192 H\u2082 बुद्बुद"), 340, 345);
+        } else if (kind === "acid") {
+          c.fillStyle = "#ef5350";
+          for (let k = 0; k < 3; k++) {
+            c.beginPath(); c.arc(140 + k * 26, 340, 7 - k, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = "#9fc3dd"; c.fillText(BI("litmus red \u00b7 sour taste", "लिटमस लाल \u00b7 खट्टा स्वाद"), 340, 345);
+        } else {
+          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+          for (let k = 0; k < 3; k++) {
+            c.beginPath(); c.arc(150, 340, 10 + k * 10, -0.7, 0.7); c.stroke();
+          }
+          c.fillStyle = "#9fc3dd"; c.fillText(BI("sweet smell \u2192 perfumes", "मीठी सुगंध \u2192 इत्र"), 340, 345);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(kind === "alcohol" ? "ethanol \u00b7 C\u2082H\u2085OH"
+          : kind === "acid" ? "ethanoic acid \u00b7 CH\u2083COOH"
+                            : "ethyl ethanoate \u00b7 sweet ester", 320, 392);
       } else if (mode === "homologous") {
         const n = +ranges[0].value;
         /* zigzag carbon chain */

@@ -12,7 +12,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 |---|---|
 | c9_exploration (6) | ✅ variables & evidence (batch25 `c9_exploration_1_4`) · rest — (methodology reading) |
 | c9_cell (11) | ✅2_2 plant-vs-animal (D, explorer) · ✅2_4 membrane/osmosis (P) · ✅2_7 chloroplast → photosynthesis (P, alias) · ✅2_9 mitosis-vs-meiosis (D) · rest — (slug-world ids dead: chapters_generated overwrites WORLDS.c9_cell with numbered ids) |
-| c9_tissues (11) | ✅3_5 xylem/phloem (batch3) · ✅ tissue types explorer (batch26 `3_1`) · ✅ epithelial/connective/muscular-nervous opens (batch28 `3_7`,`3_8`,`3_9`) · rest — (structure reading) |
+| c9_tissues (11) | ✅3_5 xylem/phloem (b3) · ✅ tissue types explorer (b26 `3_1`) · ✅ epi/con/mus opens (b28 `3_7`,`3_8`,`3_9`) · ✅ meristematic + phloem + musculoskeletal opens (b30 `3_3`,`3_6`,`3_10`) ·8/11 · rest — (structure reading) |
 | c9_motion (9) | ✅4_2 walker (G) · ✅4_6 d–t graph (G) · ✅4_7 v–t graph (G) · ✅4_9 circular v/r (G) · ⬜4_3/4_4/4_5 covered by graph labs · ⬜4_1/4_8 — |
 | c9_mixtures (10) | ✅5_4 Tyndall beam (P) · ✅5_5 mass% mixing (C) · ✅5_7 filtration flow (D) · rest — |
 | c9_forces (9) | ✅6_4 balanced-vs-unbalanced (P) · ✅6_5 friction (P) · ✅6_7 F = ma (C) · ✅6_9 momentum (P) · ⬜6_1/6_2/6_3/6_6/6_8 — |
@@ -21,7 +21,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_atomic_foundations (12) | ✅9_4_1 covalent (batch10) · ✅9_4_2 ionic (batch10) · ✅ covalent formulae reuse (batch27 `9_5_1`) · rest — |
 | c9_sound (17) | ✅ **17/17 full sweep** — wave×7 + speed×2 + echo×3 + hearing×2 (batch10 + batch27 + batch29 `10_1`,`10_1_1`,`10_2`,`10_3`,`10_4`,`10_5`,`10_6_1`,`10_6_2`,`10_6_4`,`10_7`,`10_7_2`,`10_8`) |
 | c9_reproduction9 (21) | ✅11_2_1 meiosis (batch10) · ✅11_2_3 pollination (batch10) · ✅ asexual + vegetative (batch26) · ✅ plant sexual + variation reuses (batch29 `11_2_2`,`11_4`) · rest — (reading; human-repro kept text-only) |
-| c9_diversity (8) | ✅12_7 taxonomy (batch10) · ✅ five kingdoms (batch26 `12_2`) · ✅ binomial reuse (batch28 `12_6`) · ✅ viruses reuse (batch28 `12_8`) · rest — |
+| c9_diversity (8) | ✅ **8/8 FULL** — taxonomy (b10) · five kingdoms (b26) · binomial + viruses (b28) · why-classify + monera/plantae/animalia inits (b30 `12_1`,`12_3`,`12_4`,`12_5`) |
 | c9_earth (9) | ✅13_2 EM spectrum (G) · ✅13_5 water cycle (D) · rest — |
 | c9_matter (4) | ✅ **all4 shipped this batch**: particles (states), diffusion, evaporation+cooling, states compared |
 | c9_pure (3) | ✅ showcase_separating_the_components_ (D steps) · rest — |
@@ -35,7 +35,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c10_reactions (9) | ✅balancing equations (C) · ✅displacement reactivity (D) · rest — |
 | c10_acids (9) | ✅pH scale slider (C, on neutralisation spread) · ✅titration (C, batch14 `c10_acids_2_4`) · ✅indicators (D, on acids salts spread) · rest — |
 | c10_metals (8) | ✅3_3 reactivity (batch14) · ✅3_5 extraction (batch22) · ✅3_4 ionic reuse (batch29) · ✅3_6 refining reuse (batch29) · rest — |
-| c10_carbon (16) | ✅ allotrope (batch14) · ✅ homologous (batch15) · ✅ micelle (batch15) · ✅ bond order (batch28) · ✅ combustion blue/sooty (batch29) · ✅ catenation reuse (batch29) · rest — |
+| c10_carbon (16) | ✅ allotrope/homologous/micelle (b14–15) · ✅ covalent (b28) · ✅ bond order (b28) · ✅ combustion + catenation (b29) · ✅ **functional groups** alcohol/acid/ester + ethanol/ethanoic/ester/oxidation opens + hydrogenation/substitution/isomer reuses (b30) ·15/16 · rest: nomenclature (reading) |
 | c10_life (9) | ✅ photosynthesis inputs/outputs (D, batch15 `c10_life_5_2`) · ✅ transpiration (batch15 `c10_life_5_7`) · ✅ digestion flow (D, batch18 `c10_life_5_4`) · ✅ respiration (batch18 `c10_life_5_5`) · rest — |
 | c10_control (8) | ✅ reflex arc animation (D, batch16 `c10_control_6_4`) · ✅ neuron structure (batch16 `c10_control_6_3`) · ✅6_1 tropic movements (D, batch18 `c10_control_6_1`) · ✅6_2 plant hormones/auxin (batch18 `c10_control_6_2`) · rest — |
 | c10_repro (9) | ✅ fission/budding animation (P, batch16 `c10_repro_7_2`) · ✅ pollination in plants (D, batch16 `c10_repro_7_4` reuses bioLab) · ✅7_3 vegetative propagation (batch22 `c10_repro_7_3`) · rest — |

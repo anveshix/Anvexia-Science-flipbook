@@ -1352,4 +1352,55 @@ for (const rid of b29Reuse) {
   assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
 }
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch30: functional groups + kingdom/tissue inits + carbon reuses ------------ */
+assert.strictEqual(EVSIMS.has("functional_a_functional_group_changes"), true, "batch30 functional missing");
+EVSIMS.open("functional_a_functional_group_changes");
+ov = document.querySelector(".simmodal");
+let fgReads = ov.querySelectorAll(".sim-read b");
+assert(fgReads[0].textContent.includes("\u2013OH"), "alcohol default: " + fgReads[0].textContent);
+let fgR = ov.querySelector('input[type="range"]');
+fgR.value = "1"; fgR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(fgReads[0].textContent.includes("COOH"), "acid group");
+fgR.value = "2"; fgR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(fgReads[0].textContent.includes("COO"), "ester group");
+assert(fgReads[1].textContent.includes("sweet"), "ester sweet smell");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "functional closes cleanly");
+EVSIMS.open("ethanol_ethanol_two_reactions_to_k");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("OH"), "ethanol opens alcohol");
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("ester_sweet_smelling_esters_and_");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[1].textContent.includes("sweet"), "ester opens ester");
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_diversity_12_4");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("cellulose"), "plantae init");
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_diversity_12_3");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Prokaryotic"), "monera init");
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_tissues_3_3");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Growing tips"), "meri init");
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_tissues_3_10");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Skeletal"), "mus init");
+ov.querySelector(".simmodal-close").click();
+const b30Reuse = ["c9_diversity_12_1", "c9_diversity_12_5", "c9_tissues_3_6",
+  "ethanoic_weak_acid_four_tests", "oxidation_ethanol_becomes_ethanoic_a",
+  "hydrogenation_addition_across_the_double", "substitution_chlorine_replaces_hydrogen",
+  "isomer_chains_branches_and_rings"];
+for (const rid of b30Reuse) {
+  assert.strictEqual(EVSIMS.has(rid), true, "b30 reuse missing " + rid);
+  EVSIMS.open(rid);
+  ov = document.querySelector(".simmodal");
+  assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " populated");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+}
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
