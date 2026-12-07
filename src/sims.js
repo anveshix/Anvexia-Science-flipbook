@@ -293,7 +293,15 @@ const EVSIMS = (() => {
     c9_atom_8_1: { label: () => BI("Rediscovering Atomic Roots", "परमाणु जड़ों की खोज"), mount: b => atomLab("models", b) },
     c9_atom_8_2: { label: () => BI("Journey Through Atomic Models", "परमाणु मॉडल यात्रा"), mount: b => atomLab("models", b) },
     c9_atom_8_2_1: { label: () => BI("Thomson's Model of an Atom", "थॉमसन का परमाणु मॉडल"), mount: b => atomLab("models", b) },
-    c9_atomic_foundations_9_3: { label: () => BI("Dalton's Atomic Theory", "डाल्टन का परमाणु सिद्धांत"), mount: b => atomLab("models", b) }
+    c9_atomic_foundations_9_3: { label: () => BI("Dalton's Atomic Theory", "डाल्टन का परमाणु सिद्धांत"), mount: b => atomLab("models", b) },
+    /* Batch39 — discovery/biomolecules/levels/care/newlands/forests/metals + FULL fills */
+    c9_cell_2_1: { label: () => BI("Discovery of the Cell", "कोशिका की खोज"), mount: b => cellLab("discovery", b) },
+    c9_cell_2_10: { label: () => BI("Biomolecules & Cell Functions", "जैव-अणु व कोशिका कार्य"), mount: b => cellLab("biomolecules", b) },
+    c9_tissues_3_2: { label: () => BI("Levels of Organisation", "संगठन के स्तर"), mount: b => tissueLab("levels", b) },
+    c9_tissues_3_11: { label: () => BI("Injury, Posture & Exercise", "चोट, मुद्रा व व्यायाम"), mount: b => tissueLab("care", b) },
+    c10_periodic_P_2: { label: () => BI("Newlands' Law of Octaves", "न्यूलैंड्स का आवर्ती आठक नियम"), mount: b => periodLab("newlands", b) },
+    c10_sustainable_M_2: { label: () => BI("Forest & Wildlife Conservation", "वन व वन्यजीव संरक्षण"), mount: b => envLab("forests", b) },
+    c10_metals_3_1: { label: () => BI("Physical Properties: Metals & Non-metals", "भौतिक गुण: धातु व अधातु"), mount: b => chemLab("metals", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1064,9 +1072,14 @@ const EVSIMS = (() => {
       ions: BI("Acid donates H⁺, base donates OH⁻ — water keeps the tally.",
                "अम्ल H⁺ देता, क्षार OH⁻ — जल हिसाब रखता।"),
       compounds: BI("One salt, many sisters — each with its own recipe.",
-                    "एक लवण, अनेक बहनें — हर एक की अपनी विधि।")
+                    "एक लवण, अनेक बहनें — हर एक की अपनी विधि।"),
+      metals: BI("Shiny, bendable, wire-pulling — metals vs the rest.",
+                 "चमकदार, मुड़ने योग्य, तार खिंचने योग्य — धातु व शेष।")
     }[mode];
     let controls = "";
+    if (mode === "metals") controls =
+      '<label class="sim-ctl"><span>' + BI("Property", "गुण") + '</span>' +
+      '<input type="range" min="0" max="5" step="1" value="0"><output>Lustre</output></label>';
     if (mode === "balance") controls =
       '<label class="sim-ctl"><span>O₂ coefficient</span>' +
       '<input type="range" min="0" max="6" step="1" value="2"><output>2</output></label>' +
@@ -1195,6 +1208,42 @@ const EVSIMS = (() => {
       return ["Strong base", "प्रबल क्षार"];
     }
     function update() {
+      if (mode === "metals") {
+        const PROP = ["Lustre", "Malleability", "Ductility", "Electrical conduction",
+                      "Heat conduction", "Sonority"];
+        const PROP_HI = ["चमक", "मुड़ने की क्षमता", "तार खिंचने की क्षमता",
+                         "विद्युत चालकता", "ऊष्मा चालकता", "ध्वनि उत्सर्जन"];
+        const MET = ["polished shine — e⁻ sea reflects light",
+                     "beaten into sheets — foils, utensils",
+                     "drawn into wires — copper cabling",
+                     "free electrons carry current",
+                     "spreads fast — pans, radiators",
+                     "rings when struck — bells, gongs"];
+        const MET_HI = ["पॉलिश चमक — e⁻ सागर प्रकाव लौटाता",
+                        "चादरों में मुड़ती — विलोक, बर्तन",
+                        "तारों में खिंचती — ताम्र तार",
+                        "मुक्त इलेक्ट्रॉन धारा ले जाते",
+                        "तेज़ फैलती — कढ़ाई, रेडिएटर",
+                        "बजने पर गूँज — घंटी, ढोल"];
+        const NON = ["dull (except iodine, graphite)", "brittle — powders on hammering",
+                     "breaks instead of stretching", "glass/wood — insulators",
+                     "poor — wooden handles stay cool", "most are soft, dull thud"];
+        const NON_HI = ["फीकी (आयोडीन, ग्रेफ़ाइट छोड़कर)", "भंगुर — हथौड़े पर चूरा",
+                        "खिंचने के बजाय टूटती", "काँच/लकड़ी — विद्युत रोधी",
+                        "कम — लकड़ी के हैंडल ठंडे", "अधिकांश नरम, धीमी टंकार"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(PROP[k], PROP_HI[k]);
+        reads[0].textContent = BI(MET[k], MET_HI[k]);
+        reads[1].textContent = BI(NON[k], NON_HI[k]);
+        labA.textContent = BI("Metal", "धातु");
+        labB.textContent = BI("Non-metal", "अधातु");
+        eq.textContent = PROP[k] + " · " + BI("metal vs non-metal", "धातु बनाम अधातु");
+        chip.textContent = k === 3 ? BI("graphite conducts — an exception among non-metals",
+                                       "ग्रेफ़ाइट चालक — अधातुओं में अपवाद")
+          : BI("physical property test — no reaction needed",
+               "भौतिक गुण परीक्षण — अभिक्रिया नहीं");
+        return;
+      }
       if (mode === "ions") {
         const KINDS = ["Acid", "Neutral", "Base"];
         const KINDS_HI = ["अम्ल", "तटस्थ", "क्षार"];
@@ -1447,6 +1496,83 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "metals") {
+        const k = +ranges[0].value;
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(320, 60); c.lineTo(320, 360); c.stroke();
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("METAL", "धातु"), 170, 84);
+        c.fillText(BI("NON-METAL", "अधातु"), 470, 84);
+        const VIS = [
+          () => {
+            c.fillStyle = "#ffd166"; c.fillRect(90, 160, 160, 60);
+            c.fillStyle = "#fff"; c.fillRect(100, 170, 40, 12);
+            c.fillStyle = "#6d4c41";
+            c.beginPath(); c.arc(470, 190, 46, 0, Math.PI * 2); c.fill();
+            c.fillStyle = "#4e342e";
+            c.beginPath(); c.arc(452, 176, 12, 0, Math.PI * 2); c.fill();
+          },
+          () => {
+            c.fillStyle = "#ffd166"; c.fillRect(90, 170, 160, 26);
+            c.fillStyle = "#ffd166"; c.fillRect(90, 210, 160, 14);
+            c.fillStyle = "#6d4c41";
+            [[440,180],[470,200],[500,175],[455,225],[495,225],[475,250]].forEach(pt => {
+              c.beginPath(); c.arc(pt[0], pt[1], 10, 0, Math.PI * 2); c.fill();
+            });
+          },
+          () => {
+            c.strokeStyle = "#ffd166"; c.lineWidth = 8;
+            c.beginPath(); c.moveTo(90, 200);
+            c.bezierCurveTo(150, 120, 210, 280, 250, 200); c.stroke();
+            c.fillStyle = "#6d4c41"; c.fillRect(430, 175, 70, 50);
+            c.strokeStyle = "#0a1826"; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(455, 175); c.lineTo(470, 225); c.stroke();
+          },
+          () => {
+            c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
+            c.beginPath(); c.moveTo(90, 200); c.lineTo(250, 200); c.stroke();
+            c.fillStyle = "#4fd1a5";
+            c.beginPath(); c.moveTo(250, 200); c.lineTo(232, 190); c.lineTo(232, 210);
+            c.closePath(); c.fill();
+            c.strokeStyle = "#ef5350"; c.lineWidth = 5;
+            c.beginPath(); c.moveTo(410, 200); c.lineTo(460, 200); c.stroke();
+            c.beginPath(); c.moveTo(530, 200); c.lineTo(500, 200); c.stroke();
+            c.strokeStyle = "#ef5350"; c.lineWidth = 6;
+            c.beginPath(); c.moveTo(478, 175); c.lineTo(498, 225); c.stroke();
+            c.beginPath(); c.moveTo(498, 175); c.lineTo(478, 225); c.stroke();
+          },
+          () => {
+            c.strokeStyle = "#ff9f43"; c.lineWidth = 4;
+            for (let n = 0; n < 3; n++) {
+              c.beginPath();
+              c.moveTo(100 + n * 40, 240);
+              c.quadraticCurveTo(120 + n * 40, 200, 100 + n * 40, 160);
+              c.stroke();
+            }
+            c.strokeStyle = "#5b7893"; c.lineWidth = 6;
+            c.beginPath(); c.moveTo(440, 150); c.lineTo(500, 250); c.stroke();
+            c.beginPath(); c.moveTo(500, 150); c.lineTo(440, 250); c.stroke();
+          },
+          () => {
+            c.strokeStyle = "#ffd166"; c.lineWidth = 6;
+            c.beginPath(); c.arc(170, 220, 50, Math.PI, 0); c.stroke();
+            c.fillStyle = "#ffd166"; c.fillRect(160, 220, 20, 26);
+            c.fillStyle = "#9fc3dd"; c.font = "700 26px Arial,sans-serif";
+            c.fillText("♪ ♪", 250, 150);
+            c.fillStyle = "#6d4c41";
+            c.fillRect(430, 200, 80, 50);
+            c.fillStyle = "#5b7893"; c.font = "700 22px Arial,sans-serif";
+            c.fillText("thud", 470, 170);
+          }
+        ];
+        VIS[k]();
+        const PROP = ["Lustre", "Malleability", "Ductility", "Conduction", "Heat", "Sonority"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(PROP[k], 320, 330);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("physical properties", "भौतिक गुण"), 320, 385);
+        return;
+      }
       if (mode === "ions") {
         const k = +ranges[0].value;
         /* beaker */
@@ -2026,12 +2152,19 @@ const EVSIMS = (() => {
      Tissue lab — batch 26: five tissue types explorer.
      ============================================================ */
   function tissueLab(mode, body, init) {
-    const hint = BI("Pick a tissue — where it lives and what it does.",
+    const hint = mode === "levels"
+      ? BI("Cell → tissue → organ → system → organism — zoom out.",
+           "कोशिका → ऊतक → अंग → तंत्र → जीव — दृश्य बड़ा करें।")
+      : mode === "care"
+      ? BI("Posture, nutrition, exercise — tissue health is daily habits.",
+           "मुद्रा, पोषण, व्यायाम — ऊतक स्वास्थ्य दैनिक आदतें।")
+      : BI("Pick a tissue — where it lives and what it does.",
                    "ऊतक चुनें — कहाँ रहता व क्या करता।");
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Tissue lab · ऊतक प्रयोग"></canvas></div>' +
       '<div class="sim-panel">' +
       '<p class="sim-hint">' + hint + '</p>' +
+      '<div class="sim-controls"></div>' +
       '<div class="sim-seg" role="group" aria-label="Tissue · ऊतक">' +
       '<button type="button" data-tt="meri" aria-pressed="true">' + BI("Meristematic", "मरिस्टेम") + '</button>' +
       '<button type="button" data-tt="epi" aria-pressed="false">' + BI("Epithelial", "उपकला") + '</button>' +
@@ -2046,6 +2179,17 @@ const EVSIMS = (() => {
     const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
     if (!c) return;
     const reads = body.querySelectorAll(".sim-read b");
+    const ctlHost = body.querySelector(".sim-controls");
+    if (mode === "levels") {
+      ctlHost.innerHTML = '<label class="sim-ctl"><span>' + BI("Level", "स्तर") + '</span>' +
+        '<input type="range" min="0" max="4" step="1" value="0"><output>Cell</output></label>';
+      const sg = body.querySelector(".sim-seg"); if (sg) sg.style.display = "none";
+    }
+    if (mode === "care") {
+      ctlHost.innerHTML = '<label class="sim-ctl"><span>' + BI("Habit", "आदत") + '</span>' +
+        '<input type="range" min="0" max="3" step="1" value="0"><output>Posture</output></label>';
+      const sg = body.querySelector(".sim-seg"); if (sg) sg.style.display = "none";
+    }
     const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
     const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
     const ttSegs = [...body.querySelectorAll("[data-tt]")];
@@ -2084,6 +2228,52 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "levels" || mode === "care") {
+        const rg = body.querySelector('.sim-controls input');
+        const k = rg ? +rg.value : 0;
+        const rd = body.querySelectorAll(".sim-read b");
+        const la = body.querySelector(".sim-lab-a"), lb = body.querySelector(".sim-lab-b");
+        const eq2 = body.querySelector(".sim-eq"), na = body.querySelector(".sim-nature");
+        const out2 = body.querySelector(".sim-controls output");
+        if (mode === "levels") {
+          const LVL = ["Cell", "Tissue", "Organ", "Organ system", "Organism"];
+          const LVL_HI = ["कोशिका", "ऊतक", "अंग", "अंग तंत्र", "जीव"];
+          const EX = ["basic structural unit", "group of similar cells",
+                      "team of tissues works together", "organs cooperate (heart + vessels)",
+                      "the whole living being"];
+          const EX_HI = ["मूल संरचनात्मक इकाई", "समान कोशिकाओं का समूह",
+                         "ऊतकों की टीम एक साथ", "अंग सहयोग (हृदय + वाहिनियाँ)",
+                         "सम्पूर्ण जीवित प्राणी"];
+          if (out2) out2.textContent = BI(LVL[k], LVL_HI[k]);
+          rd[0].textContent = BI(LVL[k], LVL_HI[k]);
+          rd[1].textContent = BI(EX[k], EX_HI[k]);
+          if (la) la.textContent = BI("Level", "स्तर");
+          if (lb) lb.textContent = BI("Example", "उदाहरण");
+          if (eq2) eq2.textContent = " → " + BI(LVL[Math.max(0, k - 1)], LVL_HI[Math.max(0, k - 1)]) + " → " + BI(LVL[k], LVL_HI[k]);
+          if (na) na.textContent = BI("each level adds organisation",
+                                      "हर स्तर संगठन जोड़ता");
+        } else {
+          const HAB = ["Posture", "Nutrition", "Exercise", "Injury care"];
+          const HAB_HI = ["मुद्रा", "पोषण", "व्यायाम", "चोट देखभाल"];
+          const TIP = ["straight spine, screen at eye level — discs stay even",
+                       "protein + vitamin C — collagen heals tissue",
+                       "stretch daily — blood carries oxygen to tissues",
+                       "rest, ice, support — repair before load"];
+          const TIP_HI = ["सीधी रीढ़, स्क्रीन आँखों की ऊँचाई — डिस्क संतुलित",
+                          "प्रोटीन + विटामिन C — कोलेजन ऊतक भरता",
+                          "रोज़ खिंचाव — रक्त ऊतकों में ऑक्सीजन पहुँचाए",
+                          "आराम, बर्फ़, सहारा — भार से पहले मरम्मत"];
+          if (out2) out2.textContent = BI(HAB[k], HAB_HI[k]);
+          rd[0].textContent = BI(HAB[k], HAB_HI[k]);
+          rd[1].textContent = BI(TIP[k], TIP_HI[k]);
+          if (la) la.textContent = BI("Habit", "आदत");
+          if (lb) lb.textContent = BI("Tissue effect", "ऊतक प्रभाव");
+          if (eq2) eq2.textContent = HAB[k] + " → " + BI("healthy tissue", "स्वस्थ ऊतक");
+          if (na) na.textContent = BI("prevention beats treatment",
+                                      "रोकथाम उपचार से बेहतर");
+        }
+        return;
+      }
       reads[0].textContent = T[ttKind][0];
       reads[1].textContent = T[ttKind][1];
       labA.textContent = BI("Location", "स्थान");
@@ -2099,6 +2289,79 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "levels") {
+        const rg = body.querySelector('.sim-controls input');
+        const k = rg ? +rg.value : 0;
+        const LVL = ["Cell", "Tissue", "Organ", "System", "Organism"];
+        const LVL_HI = ["कोशिका", "ऊतक", "अंग", "तंत्र", "जीव"];
+        const spacing = 110;
+        const startX = 320 - ((5 - 1) * spacing) / 2;
+        for (let n = 0; n < 5; n++) {
+          const x2 = startX + n * spacing;
+          if (n < 4) {
+            c.strokeStyle = n < k ? "#4fd1a5" : "#41607c"; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(x2 + 30, 200); c.lineTo(x2 + spacing - 30, 200); c.stroke();
+          }
+          c.fillStyle = n === k ? "#ffd166" : (n < k ? "#4fd1a5" : "#5b7893");
+          c.beginPath(); c.arc(x2, 200, n === k ? 26 : 20, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(String(n + 1), x2, 205);
+          c.fillStyle = n === k ? "#ffd166" : "#9fc3dd";
+          c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI(LVL[n], LVL_HI[n]), x2, 250);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("levels of organisation", "संगठन के स्तर"), 320, 330);
+        return;
+      }
+      if (mode === "care") {
+        const rg = body.querySelector('.sim-controls input');
+        const k = rg ? +rg.value : 0;
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 6;
+        c.beginPath(); c.arc(320, 110, 30, 0, Math.PI * 2); c.stroke();
+        c.beginPath();
+        if (k === 0) {
+          c.moveTo(320, 142); c.lineTo(320, 270);
+          c.moveTo(320, 170); c.lineTo(270, 220);
+          c.moveTo(320, 170); c.lineTo(370, 220);
+          c.moveTo(320, 270); c.lineTo(285, 340);
+          c.moveTo(320, 270); c.lineTo(355, 340);
+        } else if (k === 1) {
+          c.stroke();
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
+          c.beginPath(); c.arc(320, 230, 80, 0, Math.PI * 2); c.stroke();
+          c.beginPath(); c.moveTo(320, 150); c.lineTo(320, 310); c.stroke();
+          c.beginPath(); c.moveTo(240, 230); c.lineTo(400, 230); c.stroke();
+          c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("protein · vitamins · energy", "प्रोटीन · विटामिन · ऊर्जा"), 320, 360);
+          c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+          c.fillText(BI("balanced plate", "संतुलन थाली"), 320, 385);
+          return;
+        } else if (k === 2) {
+          c.moveTo(320, 142); c.lineTo(320, 260);
+          c.moveTo(320, 165); c.lineTo(255, 130);
+          c.moveTo(320, 165); c.lineTo(390, 190);
+          c.moveTo(320, 260); c.lineTo(265, 345);
+          c.moveTo(320, 260); c.lineTo(380, 330);
+        } else {
+          c.moveTo(320, 142); c.lineTo(320, 260);
+          c.moveTo(320, 170); c.lineTo(275, 235);
+          c.moveTo(320, 170); c.lineTo(370, 225);
+          c.moveTo(320, 260); c.lineTo(290, 345);
+          c.moveTo(320, 260); c.lineTo(352, 345);
+        }
+        c.stroke();
+        if (k === 3) {
+          c.strokeStyle = "#ffd166"; c.lineWidth = 7;
+          c.beginPath(); c.moveTo(262, 215); c.lineTo(292, 250); c.stroke();
+          c.beginPath(); c.moveTo(268, 250); c.lineTo(296, 214); c.stroke();
+        }
+        const TIPS = ["upright spine", "balanced diet", "daily stretch", "rest · ice · support"];
+        const TIPS_HI = ["सीधी रीढ़", "संतुलन भोजन", "रोज़ खिंचाव", "आराम · बर्फ़ · सहारा"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI(TIPS[k], TIPS_HI[k]), 320, 385);
+        return;
+      }
       const cx2 = 320, cy2 = 200;
       c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
       if (ttKind === "meri") {
@@ -2215,6 +2478,8 @@ const EVSIMS = (() => {
       c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
       c.fillText(ttKind, 320, 392);
     }
+    const rgCtl = ctlHost.querySelector('input[type="range"]');
+    if (rgCtl) rgCtl.addEventListener("input", update);
     ttSegs.forEach(s2 => s2.addEventListener("click", () => {
       ttKind = s2.dataset.tt;
       ttSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
@@ -2935,12 +3200,26 @@ const EVSIMS = (() => {
      ============================================================ */
   function periodLab(mode, body) {
     const triad = mode === "triad";
-    const hint = triad
+    const newlands = mode === "newlands";
+    const hint = newlands
+      ? BI("Alphabetical mass order — every8th element repeats the first.",
+           "वर्णानुक्रम भार क्रम — हर8वां तत्व पहले जैसा दोहराता।")
+      : triad
       ? BI("Döbereiner: the middle element's mass ≈ the mean of its neighbours.",
            "डोबेराइनर: बीच का भार पड़ोसियों के औसत के बराबर।")
       : BI("Slide across period3 — watch each trend flip.",
                    "तीसरे आवर्त में सरकें — हर रुझान बदलते देखें।");
-    body.innerHTML = triad
+    body.innerHTML = newlands
+      ? '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Newlands octaves · आवर्ती आठक"></canvas></div>' +
+        '<div class="sim-panel">' +
+        '<p class="sim-hint">' + hint + '</p>' +
+        '<label class="sim-ctl"><span>' + BI("Octave position", "आठक स्थान") + '</span>' +
+        '<input type="range" min="0" max="7" step="1" value="0"><output>Li</output></label>' +
+        '<div class="sim-reads">' +
+        '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+        '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+        '<div class="sim-eq"></div><div class="sim-nature"></div></div>'
+      : triad
       ? '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Dobereiner triads · त्रिक तत्व"></canvas></div>' +
         '<div class="sim-panel">' +
         '<p class="sim-hint">' + hint + '</p>' +
@@ -2996,6 +3275,30 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (newlands) {
+        const SYM = ["Li", "Be", "B", "C", "N", "O", "F", "Na"];
+        const NAME = ["Lithium", "Beryllium", "Boron", "Carbon",
+                      "Nitrogen", "Oxygen", "Fluorine", "Sodium"];
+        const NAME_HI = ["लिथियम", "बेरिलियम", "बोरॉन", "कार्बन",
+                         "नाइट्रोजन", "ऑक्सीजन", "फ्लोरीन", "सोडियम"];
+        const MASS = [7, 9, 11, 12, 14, 16, 19, 23];
+        const k = +ranges[0].value;
+        outs[0].textContent = SYM[k];
+        reads[0].textContent = NAME[k] + " · " + MASS[k] + " u";
+        reads[1].textContent = k === 7
+          ? BI("1st of next octave — like lithium", "अगली आठक का पहला — लिथियम जैसा")
+          : (k % 7 === 0 ? BI("starts an octave", "आठक शुरू")
+                         : BI("position " + (k + 1) + " in the octave", "आठक में स्थान " + (k + 1)));
+        labA.textContent = BI("Element & mass", "तत्व व भार");
+        labB.textContent = BI("Octave slot", "�ठक स्थान");
+        eq.textContent = SYM[k] + " (" + MASS[k] + ") · " + BI("octave of8", "आठक");
+        chip.textContent = k === 7
+          ? BI("Na sits under Li — properties repeat",
+               "Na, Li के नीचे — गुण दोहराते")
+          : BI("Newlands — law of octaves,1866",
+               "न्यूलैंड्स — आवर्ती आठक नियम,1866");
+        return;
+      }
       if (triad) {
         const TRIADS = [
           ["Li", "Na", "K", 7, 23, 39],
@@ -3047,6 +3350,30 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (newlands) {
+        const SYM = ["Li", "Be", "B", "C", "N", "O", "F", "Na"];
+        const k = +ranges[0].value;
+        for (let n = 0; n < 8; n++) {
+          const col2 = n % 4, row2 = Math.floor(n / 4);
+          const x2 = 160 + col2 * 107, y2 = 140 + row2 * 130;
+          c.fillStyle = (n === k || n === 7 && k === 0 || n === 0 && k === 7)
+            ? "#ffd166" : "#41607c";
+          c.beginPath();
+          c.roundRect ? c.roundRect(x2 - 34, y2 - 34, 68, 68, 10)
+                      : c.rect(x2 - 34, y2 - 34, 68, 68);
+          c.fill();
+          c.fillStyle = n === k ? "#0a1826" : "#9fc3dd";
+          c.font = "700 22px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(SYM[n], x2, y2 + 8);
+        }
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(160, 96); c.lineTo(480, 96); c.stroke();
+        c.fillStyle = "#4fd1a5"; c.font = "700 12px Arial,sans-serif";
+        c.fillText(BI("every8th repeats", "हर8वां दोहराव"), 320, 84);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("Newlands' law of octaves", "न्यूलैंड्स का आवर्ती आठक नियम"), 320, 385);
+        return;
+      }
       if (triad) {
         const TRIADS = [
           ["Li", "Na", "K", 7, 23, 39],
@@ -3151,6 +3478,9 @@ const EVSIMS = (() => {
       : mode === "waste"
       ? BI("Peel or paper rots — plastic and glass do not.",
            "छिलका या कागज सड़ता — प्लास्टिक व काँच नहीं।")
+      : mode === "forests"
+      ? BI("Forests hold soil, water and wildlife — lose them, lose everything.",
+           "वन मिट्टी, जल, वन्यजीव रखते — खोए तो सब खोएँ।")
       : mag
       ? BI("Pesticide builds ×10 up the chain — the top carries most.",
            "कीटनाशक श्रृंखला में ×10 बढ़ता है — शीर्ष पर सबसे अधिक।")
@@ -3169,6 +3499,9 @@ const EVSIMS = (() => {
         : mode === "waste"
         ? '<label class="sim-ctl"><span>' + BI("Item", "वस्तु") + '</span>' +
           '<input type="range" min="0" max="4" step="1" value="0"><output>Vegetable peel</output></label>'
+        : mode === "forests"
+        ? '<label class="sim-ctl"><span>' + BI("Pressure", "दबाव") + '</span>' +
+          '<input type="range" min="0" max="4" step="1" value="0"><output>Deforestation</output></label>'
         : '<label class="sim-ctl"><span>' + BI("Trophic level", "खाद्य स्तर") + '</span>' +
           '<input type="range" min="0" max="4" step="1" value="0"><output>Producers</output></label>') +
       '<div class="sim-reads">' +
@@ -3206,6 +3539,34 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "forests") {
+        const PRE = ["Deforestation", "Overgrazing", "Poisoning", "Hunting", "Forest fires"];
+        const PRE_HI = ["वनों की कटाई", "अति चराई", "विषाक्तीकरण", "शिकार", "वन आगजनी"];
+        const EFF = ["soil erodes, floods follow", "grass cover dies, desert creeps",
+                     "food chain poisoned — vultures vanish", "species slide toward extinction",
+                     "habitat and carbon store burn"];
+        const EFF_HI = ["मिट्टी बहती, बाढ़ आती", "घास मरती, मरुस्थल बढ़ता",
+                        "खाद्य श्रृंखला विषाक्त — गिद्ध लुप्त", "प्रजातियाँ विलुप्ति की ओर",
+                        "आवास व कार्बन भंडार जलते"];
+        const FIX = ["afforestation + sustainably manage",
+                     "regulated grazing + fodder",
+                     "ban poisons (DDT lesson)",
+                     "sanctuaries + strict protection",
+                     "fire breaks + quick response"];
+        const FIX_HI = ["वृक्षारोपण + सतत प्रबंधन", "नियमित चराई + चारा",
+                        "विष निषेध (DDT पाठ)", "अभयारण्य + कड़ी सुरक्षा",
+                        "अग्नि अवरोध + त्वरित प्रतिक्रिया"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(PRE[k], PRE_HI[k]);
+        reads[0].textContent = BI(EFF[k], EFF_HI[k]);
+        reads[1].textContent = BI(FIX[k], FIX_HI[k]);
+        labA.textContent = BI("Damage", "क्षति");
+        labB.textContent = BI("Conservation", "संरक्षण");
+        eq.textContent = PRE[k] + " → " + EFF[k];
+        chip.textContent = BI("biosphere reserves · national parks · sanctuaries",
+                             "जैवमंडल रिज़र्व · राष्ट्रीय उद्यान · अभयारण्य");
+        return;
+      }
       if (mode === "ecosystem") {
         const CHAIN = ["Sun", "Grass", "Grasshopper", "Frog", "Snake", "Hawk"];
         const CHAIN_HI = ["सूर्य", "घास", "टिड्डी", "मेंढक", "साँप", "बाज़"];
@@ -3292,6 +3653,42 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "forests") {
+        const k = +ranges[0].value;
+        const trees = Math.max(1, 6 - k);
+        c.strokeStyle = "#41607c"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(60, 320); c.lineTo(580, 320); c.stroke();
+        for (let n = 0; n < 6; n++) {
+          const x2 = 110 + n * 84;
+          if (n < trees) {
+            c.fillStyle = "#4fd1a5";
+            c.beginPath();
+            c.moveTo(x2, 170); c.lineTo(x2 - 34, 320); c.lineTo(x2 + 34, 320);
+            c.closePath(); c.fill();
+            c.strokeStyle = "#8d6e63"; c.lineWidth = 6;
+            c.beginPath(); c.moveTo(x2, 320); c.lineTo(x2, 348); c.stroke();
+          } else {
+            c.fillStyle = "#8d6e63";
+            c.fillRect(x2 - 16, 300, 32, 22);
+            c.fillStyle = "#5b7893"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+            c.fillText("✕", x2, 270);
+          }
+        }
+        if (k <= 1) {
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(540, 280, 14, 0, Math.PI * 2); c.fill();
+          c.fillRect(548, 286, 26, 14);
+          c.fillStyle = "#0a1826";
+          c.beginPath(); c.arc(570, 282, 3, 0, Math.PI * 2); c.fill();
+        }
+        const PRE = ["Deforestation", "Overgrazing", "Poisoning", "Hunting", "Fires"];
+        c.fillStyle = k >= 2 ? "#ef5350" : "#9fc3dd";
+        c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(PRE[k], 320, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("forest under pressure", "दबाव में वन"), 320, 385);
+        return;
+      }
       if (mode === "ecosystem") {
         const CHAIN = ["Sun", "Grass", "Grasshopper", "Frog", "Snake", "Hawk"];
         const step = +ranges[0].value;
@@ -9629,9 +10026,19 @@ const EVSIMS = (() => {
       prokaryote: BI("No true nucleus within — that splits life in two.",
                      "भीतर असली केंद्रक नहीं — यही जीवन को दो करता।"),
       wall: BI("Wall holds the shape; the vacuole holds the water.",
-               "भित्ति आकार रखती; रंध्रक जल रखता।")
+               "भित्ति आकार रखती; रंध्रक जल रखता।"),
+      discovery: BI("One cork cell under Hooke's lens — then the floodgates.",
+                    "हुक के लेंस में एक कोर्क कोशिका — फिर खुला द्वार।"),
+      biomolecules: BI("Carbs fuel, proteins build, lipids store, nucleic acids code.",
+                       "कार्ब ऊर्जा, प्रोटीन निर्माण, लिपिड भंडार, न्यूक्लिक अनुक्रम।")
     }[mode];
     let controls = "";
+    if (mode === "discovery") controls =
+      '<label class="sim-ctl"><span>' + BI("Year", "वर्ष") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>Hooke1665</output></label>';
+    if (mode === "biomolecules") controls =
+      '<label class="sim-ctl"><span>' + BI("Molecule class", "अणु वर्ग") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="0"><output>Carbohydrates</output></label>';
     if (mode === "organelles") controls =
       '<label class="sim-ctl"><span>' + BI("Organelle", "अंगक") + '</span>' +
       '<input type="range" min="0" max="4" step="1" value="0"><output>Nucleus</output></label>';
@@ -9734,6 +10141,53 @@ const EVSIMS = (() => {
       }
     }
     function update() {
+      if (mode === "discovery") {
+        const WHO = ["Robert Hooke", "Antonie van Leeuwenhoek", "Robert Brown",
+                     "Matthias Schleiden", "Rudolf Virchow"];
+        const WHO_HI = ["रॉबर्ट हुक", "एंटोनी वैन ल्यूवेनहोक", "रॉबर्ट ब्राउन",
+                        "मैथियास श्लीडन", "रुडोल्फ़ विर्चो"];
+        const FOUND = ["cork cells — first cell seen", "free-swimming cells in pond water",
+                       "nucleus named in plant cells", "all plants are made of cells",
+                       "all cells come from cells"];
+        const FOUND_HI = ["कोर्क कोशिकाएँ — पहली कोशिका दृश्य", "तालाब के जल में तैरती कोशिकाएँ",
+                          "पादप कोशिका में केंद्रक नामित", "सभी पादप कोशिकाओं से बने",
+                          "सभी कोशिकाएँ कोशिका से"];
+        const YEARS = ["1665", "1674", "1831", "1838", "1858"];
+        const k = +ranges[0].value;
+        outs[0].textContent = YEARS[k];
+        reads[0].textContent = BI(WHO[k], WHO_HI[k]);
+        reads[1].textContent = BI(FOUND[k], FOUND_HI[k]);
+        labA.textContent = BI("Scientist", "वैज्ञानिक");
+        labB.textContent = BI("Contribution", "योगदान");
+        eq.textContent = YEARS[k] + " · " + WHO[k];
+        chip.textContent = k === 4 ? BI("cell theory complete — the central principle of biology",
+                                        "कोशिका सिद्धांत पूर्ण — जीव विज्ञान का मूल सिद्धांत")
+          : BI("observation → question → evidence",
+               "अवलोकन → प्रश्न → प्रमाण");
+        return;
+      }
+      if (mode === "biomolecules") {
+        const CLS = ["Carbohydrates", "Proteins", "Lipids", "Nucleic acids"];
+        const CLS_HI = ["कार्बोहाइड्रेट", "प्रोटीन", "लिपिड", "न्यूक्लिक अम्ल"];
+        const MONO = ["monosaccharides (glucose)", "amino acids", "fatty acids + glycerol",
+                      "nucleotides (A,T,G,C)"];
+        const MONO_HI = ["मोनोसैकेराइड (ग्लूकोज़)", "अमीनो अम्ल", "वसा अम्ल + ग्लिसरॉल",
+                         "न्यूक्लियोटाइड (A,T,G,C)"];
+        const USE = ["instant energy — ATP fuel", "growth & repair — enzymes",
+                     "long-term storage — membranes", "heredity — the code of life"];
+        const USE_HI = ["तत्काल ऊर्जा — ATP ईंधन", "वृद्धि व मरम्मत — एंज़ाइम",
+                        "दीर्घ भंडारण — झिल्लियाँ", "आनुवंशिकता — जीवन का कोड"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(CLS[k], CLS_HI[k]);
+        reads[0].textContent = BI(MONO[k], MONO_HI[k]);
+        reads[1].textContent = BI(USE[k], USE_HI[k]);
+        labA.textContent = BI("Building block", "निर्माण खंड");
+        labB.textContent = BI("Cell job", "कोशिका कार्य");
+        eq.textContent = CLS[k] + " → " + MONO[k];
+        chip.textContent = BI("4 classes run the whole cell",
+                             "4 वर्ग पूरी कोशिका चलाते");
+        return;
+      }
       if (mode === "organelles") {
         const NAMES = ["Nucleus", "Chromosomes", "Endoplasmic reticulum", "Golgi apparatus", "Lysosome"];
         const NAMES_HI = ["केंद्रक", "क्रोमोसोम", "एंडोप्लाज़्मिक रेटिकुलम", "गॉल्जी यंत्र", "लाइसोसोम"];
@@ -9881,6 +10335,96 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "discovery") {
+        const WHO = ["Hooke", "Leeuwenhoek", "Brown", "Schleiden", "Virchow"];
+        const YEARS = ["1665", "1674", "1831", "1838", "1858"];
+        const k = +ranges[0].value;
+        c.strokeStyle = "#41607c"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(70, 210); c.lineTo(570, 210); c.stroke();
+        for (let n = 0; n < 5; n++) {
+          const x2 = 70 + n * 125;
+          c.fillStyle = n === k ? "#ffd166" : "#5b7893";
+          c.beginPath(); c.arc(x2, 210, n === k ? 14 : 9, 0, Math.PI * 2); c.fill();
+          c.fillStyle = n === k ? "#ffd166" : "#9fc3dd";
+          c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(YEARS[n], x2, 180);
+          c.fillStyle = "#5b7893"; c.font = "600 11px Arial,sans-serif";
+          c.fillText(WHO[n], x2, 250);
+        }
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(300, 120); c.lineTo(340, 60); c.stroke();
+        c.beginPath(); c.arc(300, 130, 26, Math.PI, 0); c.stroke();
+        c.fillStyle = "#4fd1a5";
+        c.beginPath(); c.arc(300, 165, 8, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("cell theory timeline", "कोशिका सिद्धांत समयरेखा"), 320, 330);
+        return;
+      }
+      if (mode === "biomolecules") {
+        const CLS = ["Carbs", "Proteins", "Lipids", "Nucleic acids"];
+        const SHAPES = ["hexagon chain", "folded chain", "bilayer tail", "double helix"];
+        const k = +ranges[0].value;
+        c.textAlign = "center";
+        if (k === 0) {
+          for (let n = 0; n < 3; n++) {
+            const x2 = 210 + n * 110;
+            c.strokeStyle = "#ffd166"; c.lineWidth = 4;
+            c.beginPath();
+            for (let a = 0; a < 6; a++) {
+              const a1 = (Math.PI / 3) * a - Math.PI / 6;
+              const px = x2 + Math.cos(a1) * 34, py = 210 + Math.sin(a1) * 34;
+              a ? c.lineTo(px, py) : c.moveTo(px, py);
+            }
+            c.closePath(); c.stroke();
+            if (n < 2) {
+              c.strokeStyle = "#9fc3dd";
+              c.beginPath(); c.moveTo(x2 + 36, 210); c.lineTo(x2 + 74, 210); c.stroke();
+            }
+          }
+        } else if (k === 1) {
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 6;
+          c.beginPath();
+          for (let t = 0; t <= 60; t++) {
+            const a2 = t / 60 * Math.PI * 4;
+            const r2 = 40 + 30 * Math.sin(a2 * 3);
+            const px = 320 + Math.cos(a2) * r2, py = 210 + Math.sin(a2) * r2 * 0.7;
+            t ? c.lineTo(px, py) : c.moveTo(px, py);
+          }
+          c.stroke();
+        } else if (k === 2) {
+          for (let n = 0; n < 8; n++) {
+            const x2 = 130 + n * 54;
+            c.fillStyle = "#ffd166";
+            c.beginPath(); c.arc(x2, 175, 9, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(x2, 245, 9, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = "#9fc3dd"; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(x2, 184); c.lineTo(x2, 210); c.stroke();
+            c.beginPath(); c.moveTo(x2, 236); c.lineTo(x2, 210); c.stroke();
+          }
+        } else {
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
+          c.beginPath();
+          for (let t = 0; t <= 80; t++) {
+            const y2 = 100 + t * 2.8;
+            const px = 320 + Math.sin(t / 80 * Math.PI * 4) * 60;
+            t ? c.lineTo(px, y2) : c.moveTo(px, y2);
+          }
+          c.stroke();
+          c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+          c.beginPath();
+          for (let t = 0; t <= 80; t++) {
+            const y2 = 100 + t * 2.8;
+            const px = 320 - Math.sin(t / 80 * Math.PI * 4) * 60;
+            t ? c.lineTo(px, y2) : c.moveTo(px, y2);
+          }
+          c.stroke();
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 18px Arial,sans-serif";
+        c.fillText(CLS[k], 320, 330);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(SHAPES[k], 320, 356);
+        return;
+      }
       if (mode === "organelles") {
         const k = +ranges[0].value;
         /* cell outline */
