@@ -5869,16 +5869,19 @@ const EVSIMS = (() => {
         cols.forEach((cl, j) => c.fillText(cl, gx0 + cs * j + cs / 2, gy0 - 20));
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
         c.fillText(BI("gametes", "गुणक"), gx0 - 40, gy0 - 20);
+        c.shadowColor = "rgba(127,208,239,.55)";
+        c.shadowBlur = 7;
         for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
           const x2 = gx0 + j * cs, y2 = gy0 + i * cs;
           const g = cells[i][j];
           const dominant = g.includes("T") && (g === "TT" || g === "Tt");
           c.fillStyle = g === "TT" ? "rgba(79,209,165,.35)" : g === "Tt" ? "rgba(127,208,239,.3)" : "rgba(239,83,80,.3)";
           c.fillRect(x2 + 3, y2 + 3, cs - 6, cs - 6);
-          c.strokeStyle = "#41607c"; c.strokeRect(x2 + 3, y2 + 3, cs - 6, cs - 6);
+          c.strokeStyle = "#5b87a8"; c.strokeRect(x2 + 3, y2 + 3, cs - 6, cs - 6);
           c.fillStyle = "#eaf6ff"; c.font = "700 22px Arial,sans-serif";
           c.fillText(g, x2 + cs / 2, y2 + cs / 2 + 8);
         }
+        c.shadowBlur = 0;
         c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif";
         c.fillText(self ? BI("F2 from F1 selfing", "F1 स्व-संकरण से F2") : BI("pure lines cross", "शुद्ध लाइन संकरण"), 320, 310);
         c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
@@ -5907,9 +5910,12 @@ const EVSIMS = (() => {
           c.fillStyle = (g[0] === "R" ? (g[1] === "Y" ? "rgba(79,209,165,.32)" : "rgba(127,208,239,.28)")
                                       : (g[1] === "Y" ? "rgba(255,209,102,.28)" : "rgba(239,83,80,.28)"));
           c.fillRect(x2 + 2, y2 + 2, cs - 4, cs - 4);
-          c.strokeStyle = (i * n + j) === hot ? "#ffd166" : "#41607c";
-          c.lineWidth = (i * n + j) === hot ? 4 : 2;
+          const isHot = (i * n + j) === hot;
+          if (isHot) { c.shadowColor = "#ffd166"; c.shadowBlur = 14; }
+          c.strokeStyle = isHot ? "#ffd166" : "#5b87a8";
+          c.lineWidth = isHot ? 4 : 2;
           c.strokeRect(x2 + 2, y2 + 2, cs - 4, cs - 4);
+          c.shadowBlur = 0;
           c.fillStyle = "#eaf6ff"; c.font = "700 " + (di ? 15 : 19) + "px Arial,sans-serif";
           c.fillText(g, x2 + cs / 2, y2 + cs / 2 + 5);
         }
@@ -5933,7 +5939,7 @@ const EVSIMS = (() => {
           const bx2 = 230 + i * 180, by2 = 300;
           c.fillStyle = o2[1] === "#ef5350" ? "rgba(239,83,80,.3)" : "rgba(66,165,245,.3)";
           c.fillRect(bx2, by2, 120, 60);
-          c.strokeStyle = o2[1]; c.lineWidth = 3; c.strokeRect(bx2, by2, 120, 60);
+          neon(c, () => c.rect(bx2, by2, 120, 60), o2[1], 3);
           c.fillStyle = "#eaf6ff"; c.font = "700 22px Arial,sans-serif";
           c.fillText(o2[0], bx2 + 60, by2 + 38);
           /* branch lines with pulse */
@@ -6750,18 +6756,16 @@ const EVSIMS = (() => {
         for (let n = 0; n < CN; n++) {
           const x2 = startX + n * spacing;
           if (n < CN - 1) {
-            c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
-            c.beginPath(); c.moveTo(x2 + 16, 200); c.lineTo(x2 + spacing - 16, 200); c.stroke();
+            neon(c, () => { c.moveTo(x2 + 16, 200); c.lineTo(x2 + spacing - 16, 200); }, "#9fc3dd", 4);
             if (k === 4 && n === 0) {
-              c.beginPath(); c.moveTo(x2 + 16, 192); c.lineTo(x2 + spacing - 16, 192); c.stroke();
+              neon(c, () => { c.moveTo(x2 + 16, 192); c.lineTo(x2 + spacing - 16, 192); }, "#9fc3dd", 3);
             }
             if (k === 5 && n === 0) {
-              c.beginPath(); c.moveTo(x2 + 16, 192); c.lineTo(x2 + spacing - 16, 192); c.stroke();
-              c.beginPath(); c.moveTo(x2 + 16, 208); c.lineTo(x2 + spacing - 16, 208); c.stroke();
+              neon(c, () => { c.moveTo(x2 + 16, 192); c.lineTo(x2 + spacing - 16, 192); }, "#9fc3dd", 3);
+              neon(c, () => { c.moveTo(x2 + 16, 208); c.lineTo(x2 + spacing - 16, 208); }, "#9fc3dd", 3);
             }
           }
-          c.fillStyle = "#ffd166";
-          c.beginPath(); c.arc(x2, 200, 18, 0, Math.PI * 2); c.fill();
+          orb(c, x2, 200, 18, "#ffd166");
           c.fillStyle = "#0a1826"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
           c.fillText("C", x2, 206);
         }
@@ -6783,20 +6787,17 @@ const EVSIMS = (() => {
         /* two carbon nuclei */
         c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
         const ax2 = 220, bx2 = 420, cy2 = 190;
-        c.beginPath(); c.arc(ax2, cy2, 34, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(bx2, cy2, 34, 0, Math.PI * 2); c.fill();
+        orb(c, ax2, cy2, 34, "#9fc3dd");
+        orb(c, bx2, cy2, 34, "#9fc3dd");
         c.fillStyle = "#0a1826";
         c.fillText("C", ax2, cy2 + 6); c.fillText("C", bx2, cy2 + 6);
         /* bonds:1/2/3 parallel shared pairs */
         const offs = ord === 1 ? [0] : ord === 2 ? [-16, 16] : [-24, 0, 24];
         offs.forEach((off, idx) => {
-          c.strokeStyle = "#4fd1a5"; c.lineWidth = 9; c.lineCap = "round";
-          c.beginPath(); c.moveTo(ax2 + 36, cy2 + off); c.lineTo(bx2 - 36, cy2 + off); c.stroke();
+          neon(c, () => { c.moveTo(ax2 + 36, cy2 + off); c.lineTo(bx2 - 36, cy2 + off); }, "#4fd1a5", 8);
           /* pulsing electron pair */
           const t2 = (pulse * 1.4 + idx * 0.3) % 1;
-          const px2 = ax2 + 36 + t2 * (bx2 - 72 - ax2 - 36 + 36);
-          c.fillStyle = "rgba(255,209,102,.9)";
-          c.beginPath(); c.arc(ax2 + 40 + t2 * (bx2 - 80 - ax2 - 40), cy2 + off, 5, 0, Math.PI * 2); c.fill();
+          orb(c, ax2 + 40 + t2 * (bx2 - 80 - ax2 - 40), cy2 + off, 5, "#ffd166", false);
         });
         /* length ruler */
         c.strokeStyle = "#41607c"; c.lineWidth = 2;
@@ -6818,6 +6819,9 @@ const EVSIMS = (() => {
         c.fillStyle = "#78909c"; c.fillRect(300, 330, 40, 46);
         c.fillStyle = "#546e7a"; c.fillRect(280, 376, 80, 14);
         const fl = (pulse * 3) % 1;
+        c.save();
+        c.shadowColor = unsat ? "rgba(255,213,79,.85)" : "rgba(66,165,245,.85)";
+        c.shadowBlur = 26;
         if (unsat) {
           /* sooty yellow flame + black particles */
           c.fillStyle = "rgba(255,213,79,.9)";
@@ -6864,6 +6868,7 @@ const EVSIMS = (() => {
           c.fillStyle = "#5b7893"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(BI("clean blue — complete combustion", "स्वच्छ नीली — संपूर्ण दहन"), 320, 70);
         }
+        c.restore();
         /* equation plate */
         c.fillStyle = "#0a1826"; c.fillRect(120, 96, 400, 54);
         c.strokeStyle = "#41607c"; c.lineWidth = 2; c.strokeRect(120, 96, 400, 54);
@@ -6889,6 +6894,8 @@ const EVSIMS = (() => {
         c.translate(320, 250);
         c.scale(pulseS, pulseS);
         c.fillStyle = kind === "alcohol" ? "rgba(67,160,71,.85)" : kind === "acid" ? "rgba(239,83,80,.85)" : "rgba(255,167,38,.9)";
+        c.shadowColor = c.fillStyle;
+        c.shadowBlur = 18;
         c.beginPath();
         if (kind === "ester") {
           c.rect(-90, -44, 180, 88);
@@ -6896,6 +6903,7 @@ const EVSIMS = (() => {
           c.ellipse(0, 0, 96, 48, 0, 0, Math.PI * 2);
         }
         c.fill();
+        c.shadowBlur = 0;
         c.fillStyle = "#0a1826"; c.font = "700 30px Georgia,serif";
         c.fillText(GRP[kind], 0, 11);
         c.restore();
@@ -6929,12 +6937,14 @@ const EVSIMS = (() => {
         c.strokeStyle = "#4fd1a5"; c.lineWidth = 4; c.fillStyle = "#4fd1a5";
         const pts = [];
         for (let i = 0; i < n; i++) pts.push([x0 + i * seg, 200 + (i % 2 ? -34 : 34)]);
-        for (let i = 1; i < pts.length; i++) {
-          c.beginPath(); c.moveTo(pts[i - 1][0], pts[i - 1][1]);
-          c.lineTo(pts[i][0], pts[i][1]); c.stroke();
-        }
+        neon(c, () => {
+          for (let i = 1; i < pts.length; i++) {
+            c.moveTo(pts[i - 1][0], pts[i - 1][1]);
+            c.lineTo(pts[i][0], pts[i][1]);
+          }
+        }, "#4fd1a5", 4);
         pts.forEach((p2, i) => {
-          c.beginPath(); c.arc(p2[0], p2[1], 16, 0, Math.PI * 2); c.fill();
+          orb(c, p2[0], p2[1], 16, "#4fd1a5");
           c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText("C", p2[0], p2[1] + 5);
           c.fillStyle = "#4fd1a5";
@@ -6969,8 +6979,7 @@ const EVSIMS = (() => {
           c.beginPath();
           c.moveTo(gx2 + Math.cos(a2) * 62, gy2 + Math.sin(a2) * 50);
           c.lineTo(hx2, hy2); c.stroke();
-          c.fillStyle = "#ef5350";
-          c.beginPath(); c.arc(hx2, hy2, 7, 0, Math.PI * 2); c.fill();
+          orb(c, hx2, hy2, 7, "#ef5350", false);
         }
         c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(micelle
@@ -7194,25 +7203,22 @@ const EVSIMS = (() => {
       sceneBG(c, LW, LH);
       if (mode === "heart") {
         const k = +ranges[0].value;
-        /* heart body */
-        c.strokeStyle = "#ef5350"; c.lineWidth = 5;
-        c.beginPath();
-        c.moveTo(320, 300);
-        c.bezierCurveTo(210, 230, 230, 120, 320, 170);
-        c.bezierCurveTo(410, 120, 430, 230, 320, 300);
-        c.stroke();
+        /* heart body — neon */
+        neon(c, () => {
+          c.moveTo(320, 300);
+          c.bezierCurveTo(210, 230, 230, 120, 320, 170);
+          c.bezierCurveTo(410, 120, 430, 230, 320, 300);
+        }, "#ef5350", 5);
         /* septum */
-        c.beginPath(); c.moveTo(320, 170); c.lineTo(320, 300); c.stroke();
-        /* flow arrow by stage */
-        c.strokeStyle = k <= 1 ? "#7fd0ef" : "#4fd1a5";
-        c.lineWidth = 6;
-        c.beginPath();
-        if (k === 0) { c.moveTo(150, 90); c.lineTo(270, 160); }
-        else if (k === 1) { c.moveTo(320, 90); c.lineTo(320, 50); }
-        else if (k === 2) { c.moveTo(370, 160); c.lineTo(500, 90); }
-        else if (k === 3) { c.moveTo(500, 240); c.lineTo(560, 300); }
-        else { c.moveTo(560, 330); c.lineTo(430, 330); c.lineTo(390, 300); }
-        c.stroke();
+        neon(c, () => { c.moveTo(320, 170); c.lineTo(320, 300); }, "#ef5350", 3);
+        /* flow arrow by stage — neon */
+        neon(c, () => {
+          if (k === 0) { c.moveTo(150, 90); c.lineTo(270, 160); }
+          else if (k === 1) { c.moveTo(320, 90); c.lineTo(320, 50); }
+          else if (k === 2) { c.moveTo(370, 160); c.lineTo(500, 90); }
+          else if (k === 3) { c.moveTo(500, 240); c.lineTo(560, 300); }
+          else { c.moveTo(560, 330); c.lineTo(430, 330); c.lineTo(390, 300); }
+        }, k <= 1 ? "#7fd0ef" : "#4fd1a5", 6);
         const STG = ["right side → lungs", "lungs gas exchange",
                      "left side → body", "capillary trade", "veins return"];
         c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
@@ -7227,24 +7233,22 @@ const EVSIMS = (() => {
         const ROUTE_HI = ["वृक्क", "फेफड़े व त्वचा", "रंध्र", "छाल व पत्ते"];
         if (k === 0) {
           /* nephron-ish bean */
-          c.strokeStyle = "#7fd0ef"; c.lineWidth = 6;
-          c.beginPath(); c.arc(280, 210, 70, -Math.PI * 0.4, Math.PI * 0.9); c.stroke();
-          c.beginPath(); c.arc(360, 210, 70, Math.PI * 0.1, Math.PI * 1.4); c.stroke();
-          c.strokeStyle = "#ffd166"; c.lineWidth = 4;
-          c.beginPath(); c.moveTo(300, 150);
-          for (let t = 0; t <= 40; t++) c.lineTo(300 + Math.sin(t) * 24, 160 + t * 4);
-          c.stroke();
+          neon(c, () => c.arc(280, 210, 70, -Math.PI * 0.4, Math.PI * 0.9), "#7fd0ef", 6);
+          neon(c, () => c.arc(360, 210, 70, Math.PI * 0.1, Math.PI * 1.4), "#7fd0ef", 6);
+          neon(c, () => {
+            c.moveTo(300, 150);
+            for (let t = 0; t <= 40; t++) c.lineTo(300 + Math.sin(t) * 24, 160 + t * 4);
+          }, "#ffd166", 4);
           c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(BI("filter → tubule → urine", "छानना → नलिका → मूत्र"), 320, 330);
         } else if (k === 1) {
           /* lungs + skin */
-          c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
-          c.beginPath(); c.moveTo(320, 120); c.lineTo(320, 260); c.stroke();
+          neon(c, () => { c.moveTo(320, 120); c.lineTo(320, 260); }, "#7fd0ef", 5);
           [250, 390].forEach(x2 => {
-            c.beginPath();
-            c.moveTo(320, 150);
-            c.bezierCurveTo(x2, 140, x2, 260, 320, 250);
-            c.stroke();
+            neon(c, () => {
+              c.moveTo(320, 150);
+              c.bezierCurveTo(x2, 140, x2, 260, 320, 250);
+            }, "#7fd0ef", 4);
           });
           c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(BI("CO₂ + vapour out", "CO₂ + वाष्प बाहर"), 320, 330);
@@ -7259,8 +7263,10 @@ const EVSIMS = (() => {
           c.strokeStyle = "#0a1826"; c.lineWidth = 3;
           c.beginPath(); c.moveTo(320, 130); c.lineTo(320, 290); c.stroke();
           c.fillStyle = "#ffd166";
+          c.shadowColor = "#ffd166"; c.shadowBlur = 12;
           c.beginPath(); c.ellipse(300, 250, 14, 8, 0, 0, Math.PI * 2); c.fill();
           c.beginPath(); c.ellipse(345, 230, 14, 8, 0, 0, Math.PI * 2); c.fill();
+          c.shadowBlur = 0;
           c.fillStyle = "#0a1826"; c.font = "700 10px Arial,sans-serif"; c.textAlign = "center";
           c.fillText("CO₂↑ O₂↓", 320, 340);
         } else {
@@ -7270,9 +7276,8 @@ const EVSIMS = (() => {
           for (let n = 0; n < 6; n++) {
             c.beginPath(); c.moveTo(275, 120 + n * 38); c.lineTo(365, 130 + n * 38); c.stroke();
           }
-          c.fillStyle = "#ff9f43";
-          c.beginPath(); c.arc(378, 170, 10, 0, Math.PI * 2); c.fill();
-          c.beginPath(); c.arc(380, 230, 13, 0, Math.PI * 2); c.fill();
+          orb(c, 378, 170, 10, "#ff9f43");
+          orb(c, 380, 230, 13, "#ff9f43");
           c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(BI("gums & resins carry waste", "राल अपशिष्ट ले जाती"), 320, 370);
         }
@@ -7284,10 +7289,11 @@ const EVSIMS = (() => {
         const light = +ranges[0].value;
         /* sun rays scaled by intensity */
         const sunX = 120, sunY = 90;
-        c.fillStyle = "#ffd166";
-        c.beginPath(); c.arc(sunX, sunY, 34, 0, Math.PI * 2); c.fill();
+        orb(c, sunX, sunY, 34, "#ffd166");
         c.strokeStyle = "rgba(255,209,102," + (0.2 + (light / 100) * 0.8) + ")";
         c.lineWidth = 3;
+        c.shadowColor = "rgba(255,209,102,.9)";
+        c.shadowBlur = 10;
         const rays = Math.round(4 + (light / 100) * 8);
         for (let i = 0; i < rays; i++) {
           const a2 = (i / rays) * Math.PI * 2 + pulse * 0.2;
@@ -7296,6 +7302,7 @@ const EVSIMS = (() => {
           c.lineTo(sunX + Math.cos(a2) * (58 + (light / 100) * 30), sunY + Math.sin(a2) * (58 + (light / 100) * 30));
           c.stroke();
         }
+        c.shadowBlur = 0;
         /* leaf */
         c.fillStyle = "#43a047";
         c.beginPath();
@@ -7321,10 +7328,9 @@ const EVSIMS = (() => {
         /* tree with vapour puffs scaled by condition */
         const rate = wcKind === "dry" ? 1 : wcKind === "humid" ? 0.3 : 1.4;
         c.fillStyle = "#6d4c41"; c.fillRect(300, 220, 34, 140);
-        c.fillStyle = "#2e7d32";
-        c.beginPath(); c.arc(317, 180, 80, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(260, 210, 55, 0, Math.PI * 2); c.fill();
-        c.beginPath(); c.arc(375, 210, 55, 0, Math.PI * 2); c.fill();
+        orb(c, 317, 180, 80, "#2e7d32", false);
+        orb(c, 260, 210, 55, "#2e7d32", false);
+        orb(c, 375, 210, 55, "#2e7d32", false);
         /* vapour puffs */
         const puffs = Math.round(3 + rate * 6);
         c.fillStyle = "rgba(179,227,255,.85)";
@@ -7342,28 +7348,23 @@ const EVSIMS = (() => {
         /* alimentary tract with highlighted stage */
         const st = +ranges[0].value;
         const segCol = i2 => (i2 === st ? "#ffd166" : "#546e7a");
-        /* tract: mouth → oesophagus → stomach → small intestine → large intestine */
-        c.strokeStyle = segCol(0); c.lineWidth = st === 0 ? 8 : 5;
-        c.beginPath(); c.arc(160, 90, 26, 0, Math.PI * 2); c.stroke();      /* mouth */
-        c.strokeStyle = segCol(1); c.lineWidth = st === 1 ? 8 : 5;
-        c.beginPath(); c.moveTo(160, 116); c.lineTo(160, 170); c.stroke();  /* oesophagus→stomach */
-        c.beginPath(); c.ellipse(180, 210, 55, 42, -0.3, 0, Math.PI * 2); c.stroke(); /* stomach */
-        c.strokeStyle = segCol(2); c.lineWidth = st === 2 ? 8 : 5;
-        c.beginPath();                                                     /* small intestine coils */
-        c.moveTo(160, 250);
-        for (let i2 = 0; i2 < 5; i2++) {
-          c.quadraticCurveTo(120 + (i2 % 2) * 130, 270 + i2 * 22, 190 + (i2 % 2) * 40, 285 + i2 * 20);
-        }
-        c.stroke();
-        c.strokeStyle = segCol(3); c.lineWidth = st === 3 ? 8 : 5;
-        c.beginPath();                                                     /* large intestine frame */
-        c.moveTo(120, 330); c.lineTo(120, 300); c.lineTo(430, 300); c.lineTo(430, 345); c.lineTo(300, 345);
-        c.stroke();
+        /* tract: mouth → oesophagus → stomach → small intestine → large intestine — neon */
+        neon(c, () => c.arc(160, 90, 26, 0, Math.PI * 2), segCol(0), st === 0 ? 8 : 5);
+        neon(c, () => { c.moveTo(160, 116); c.lineTo(160, 170); }, segCol(1), st === 1 ? 8 : 5);
+        neon(c, () => c.ellipse(180, 210, 55, 42, -0.3, 0, Math.PI * 2), segCol(1), st === 1 ? 8 : 5);
+        neon(c, () => {                                                     /* small intestine coils */
+          c.moveTo(160, 250);
+          for (let i2 = 0; i2 < 5; i2++) {
+            c.quadraticCurveTo(120 + (i2 % 2) * 130, 270 + i2 * 22, 190 + (i2 % 2) * 40, 285 + i2 * 20);
+          }
+        }, segCol(2), st === 2 ? 8 : 5);
+        neon(c, () => {                                                     /* large intestine frame */
+          c.moveTo(120, 330); c.lineTo(120, 300); c.lineTo(430, 300); c.lineTo(430, 345); c.lineTo(300, 345);
+        }, segCol(3), st === 3 ? 8 : 5);
         /* food bolus moving through highlighted region */
         const t2 = (pulse * 0.5) % 1;
         const bolus = [[160, 90], [180, 210], [300, 300], [430, 340]][st];
-        c.fillStyle = "#8d6e63";
-        c.beginPath(); c.arc(bolus[0] + Math.sin(t2 * 6) * 8, bolus[1] + Math.cos(t2 * 6) * 6, 9, 0, Math.PI * 2); c.fill();
+        orb(c, bolus[0] + Math.sin(t2 * 6) * 8, bolus[1] + Math.cos(t2 * 6) * 6, 9, "#8d6e63");
         c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
         c.fillText(BI("one-way tube — digestion is sequential", "एक-दिशीय नली — पाचन क्रमिक"), 300, 385);
       } else {
@@ -7371,17 +7372,18 @@ const EVSIMS = (() => {
         const rate = +ranges[0].value;
         const amp = 0.4 + (rate / 30) * 0.6;
         const breath = (Math.sin(pulse * (rate / 9)) + 1) / 2;
-        /* trachea */
-        c.strokeStyle = "#90a4ae"; c.lineWidth = 8;
-        c.beginPath(); c.moveTo(320, 60); c.lineTo(320, 150); c.stroke();
+        /* trachea — neon */
+        neon(c, () => { c.moveTo(320, 60); c.lineTo(320, 150); }, "#90a4ae", 8);
         /* lungs inflate with breath */
         const inflate = 1 + breath * 0.15 * amp;
         c.fillStyle = "rgba(239,83,80,.55)";
+        c.shadowColor = "rgba(239,83,80,.8)";
+        c.shadowBlur = 16;
         c.beginPath(); c.ellipse(240, 240, 70 * inflate, 110 * inflate, 0.2, 0, Math.PI * 2); c.fill();
         c.beginPath(); c.ellipse(400, 240, 70 * inflate, 110 * inflate, -0.2, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "#ef5350"; c.lineWidth = 3;
-        c.beginPath(); c.moveTo(320, 150); c.quadraticCurveTo(280, 170, 250, 190); c.stroke();
-        c.beginPath(); c.moveTo(320, 150); c.quadraticCurveTo(360, 170, 390, 190); c.stroke();
+        c.shadowBlur = 0;
+        neon(c, () => { c.moveTo(320, 150); c.quadraticCurveTo(280, 170, 250, 190); }, "#ef5350", 3);
+        neon(c, () => { c.moveTo(320, 150); c.quadraticCurveTo(360, 170, 390, 190); }, "#ef5350", 3);
         /* gas labels moving with breath */
         c.fillStyle = "#4fd1a5"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
         const inT = breath > 0.5;
@@ -7389,11 +7391,8 @@ const EVSIMS = (() => {
         c.fillStyle = "#ff8a5c";
         c.fillText(inT ? "← CO₂" : "CO₂ →", 470, 120);
         /* alveoli dots */
-        c.fillStyle = "rgba(255,255,255,.7)";
         for (let i2 = 0; i2 < 8; i2++) {
-          c.beginPath();
-          c.arc(220 + (i2 % 4) * 16, 220 + Math.floor(i2 / 4) * 40 + breath * 6, 6, 0, Math.PI * 2);
-          c.fill();
+          orb(c, 220 + (i2 % 4) * 16, 220 + Math.floor(i2 / 4) * 40 + breath * 6, 6, "#eaf6ff", false);
         }
         c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
         c.fillText(BI("alveoli: O₂ in, CO₂ out", "अल्वियोलि: O₂ अंदर, CO₂ बाहर"), 320, 385);
