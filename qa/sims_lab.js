@@ -1403,4 +1403,57 @@ for (const rid of b30Reuse) {
   assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
 }
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch31: formula, corrosion, eye structure, plant tissue + fills ------------ */
+assert.strictEqual(EVSIMS.has("c9_atomic_foundations_9_7"), true, "batch31 formula key missing");
+EVSIMS.open("c9_atomic_foundations_9_7");
+ov = document.querySelector(".simmodal");
+let f31Reads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(f31Reads[0].textContent, "18 u", "H2O molecular mass18");
+assert.strictEqual(f31Reads[1].textContent, "Molecular mass", "covalent kind");
+let f31R = ov.querySelector('input[type="range"]');
+f31R.value = "3"; f31R.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(f31Reads[0].textContent, "58.5 u", "NaCl formula unit58.5");
+assert.strictEqual(f31Reads[1].textContent, "Formula unit mass", "ionic kind");
+f31R.value = "4"; f31R.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(f31Reads[0].textContent, "100 u", "CaCO3 =100 u");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "formula closes cleanly");
+EVSIMS.open("c10_metals_3_7");
+ov = document.querySelector(".simmodal");
+let c31Reads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(c31Reads[0].textContent, "0%", "no rust at day0");
+assert.strictEqual(c31Reads[1].textContent, "Shiny iron", "shiny at day0");
+let c31R = ov.querySelector('input[type="range"]');
+c31R.value = "60"; c31R.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(c31Reads[0].textContent, "100%", "full rust at day60");
+assert.strictEqual(c31Reads[1].textContent, "Heavily corroded", "heavily corroded");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "corrosion closes cleanly");
+EVSIMS.open("c10_eye_10_1");
+ov = document.querySelector(".simmodal");
+let s31Reads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(s31Reads[0].textContent, "Cornea", "cornea default");
+let s31R = ov.querySelector('input[type="range"]');
+s31R.value = "3"; s31R.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(s31Reads[0].textContent, "Retina", "retina part3");
+assert(s31Reads[1].textContent.includes("rods"), "retina job");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "structure closes cleanly");
+EVSIMS.open("c9_tissues_3_4");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Parenchyma"), "plant tissue init");
+ov.querySelector(".simmodal-close").click();
+const b31Reuse = ["c9_atomic_foundations_9_1", "c9_atomic_foundations_9_2",
+  "c9_atomic_foundations_9_4", "c9_atomic_foundations_9_5", "c9_atomic_foundations_9_5_2",
+  "c9_atomic_foundations_9_6", "c9_atomic_foundations_9_8",
+  "c10_metals_3_2", "c10_metals_3_8", "c10_eye_10_2", "c10_eye_10_8"];
+for (const rid of b31Reuse) {
+  assert.strictEqual(EVSIMS.has(rid), true, "b31 reuse missing " + rid);
+  EVSIMS.open(rid);
+  ov = document.querySelector(".simmodal");
+  assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " populated");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+}
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
