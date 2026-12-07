@@ -1456,4 +1456,53 @@ for (const rid of b31Reuse) {
   assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
 }
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* ------------- batch32: triad, renewable, atomic numbers + fills ------------ */
+assert.strictEqual(EVSIMS.has("c10_periodic_P_1"), true, "batch32 triad missing");
+EVSIMS.open("c10_periodic_P_1");
+ov = document.querySelector(".simmodal");
+let tdReads = ov.querySelectorAll(".sim-read b");
+assert(tdReads[0].textContent.includes("Na"), "LiNaK middle Na: " + tdReads[0].textContent);
+assert(tdReads[1].textContent.includes("23 u"), "mean23 u: " + tdReads[1].textContent);
+let tdR = ov.querySelector('input[type="range"]');
+tdR.value = "1"; tdR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(tdReads[0].textContent.includes("Br"), "ClBrI middle Br");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "triad closes cleanly");
+EVSIMS.open("c10_sources_S_2");
+ov = document.querySelector(".simmodal");
+let rnReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(rnReads[0].textContent, "Daylight only", "solar init");
+let rnR = ov.querySelector('input[type="range"]');
+rnR.value = "2"; rnR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(rnReads[0].textContent, "Needs flowing water", "hydro condition");
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c10_sources_S_3");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("wind"), "wind init: " + ov.querySelectorAll(".sim-read b")[0].textContent);
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_atom_8_5");
+ov = document.querySelector(".simmodal");
+let nuReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(nuReads[0].textContent, "C \u00b7 Z = 6", "carbon Z6: " + nuReads[0].textContent);
+assert.strictEqual(nuReads[1].textContent, "A = 12 (6p + 6n)", "A12: " + nuReads[1].textContent);
+let nuR = ov.querySelectorAll('input[type="range"]');
+nuR[0].value = "8"; nuR[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+nuR[1].value = "8"; nuR[1].dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(nuReads[0].textContent.startsWith("O"), "oxygen Z8");
+assert(nuReads[1].textContent === "A = 16 (8p + 8n)", "O16: " + nuReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "numbers closes cleanly");
+const b32Reuse = ["c10_periodic_P_3", "c10_periodic_P_4", "c10_sources_S_4",
+  "c10_sustainable_M_1", "c10_sustainable_M_3", "c9_atom_8_2_3",
+  "c9_atom_8_3", "c9_atom_8_4", "c9_atom_8_6", "c9_atom_8_9",
+  "c10_reactions_1_7", "c10_reactions_1_9"];
+for (const rid of b32Reuse) {
+  assert.strictEqual(EVSIMS.has(rid), true, "b32 reuse missing " + rid);
+  EVSIMS.open(rid);
+  ov = document.querySelector(".simmodal");
+  assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " populated");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+}
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

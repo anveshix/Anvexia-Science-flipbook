@@ -186,7 +186,24 @@ const EVSIMS = (() => {
     c10_metals_3_8: { label: () => BI("Alloys & Their Uses", "\u092e\u093f\u0936\u094d\u0930\u0927 \u0935 \u0909\u092a\u092f\u094b\u0917"), mount: b => mixLab("masspct", b) },
     c10_eye_10_1: { label: () => BI("Structure of the Eye", "\u0928\u0947\u0924\u094d\u0930 \u0915\u0940 \u0938\u0902\u0930\u091a\u0928\u093e"), mount: b => eyeLab("structure", b) },
     c10_eye_10_2: { label: () => BI("Accommodation & Near Point", "\u0905\u0928\u0941\u0915\u0942\u0932\u0928 \u0935 \u0928\u093f\u0915\u091f \u092c\u093f\u0902\u0926\u0941"), mount: b => eyeLab("hyper", b) },
-    c10_eye_10_8: { label: () => BI("Twinkling & Atmospheric Refraction", "\u091f\u093c\u093c\u0932\u0928\u093e \u0935 \u0935\u093e\u092f\u0941\u092e\u0921\u093c\u093f\u0915 \u0905\u092a\u0935\u0930\u094d\u0924\u0928"), mount: b => eyeLab("prism", b) }
+    c10_eye_10_8: { label: () => BI("Twinkling & Atmospheric Refraction", "\u091f\u093c\u093c\u0932\u0928\u093e \u0935 \u0935\u093e\u092f\u0941\u092e\u0921\u093c\u093f\u0915 \u0905\u092a\u0935\u0930\u094d\u0924\u0928"), mount: b => eyeLab("prism", b) },
+    /* Batch32 — triad/renewable/numbers + periodic/sources/atom/reactions fills */
+    c10_periodic_P_1: { label: () => BI("D\u00f6bereiner's Triads", "\u0921\u094b\u092c\u0947\u0930\u093e\u0907\u0928\u0930 \u0915\u093e \u0924\u094d\u0930\u093f\u0915"), mount: b => periodLab("triad", b) },
+    c10_periodic_P_3: { label: () => BI("Mendeleev's Table", "\u092e\u0947\u0902\u0921\u0947\u0932\u0940\u0935 \u0938\u093e\u0930\u0923\u0940"), mount: b => periodLab("trends", b) },
+    c10_periodic_P_4: { label: () => BI("Modern Periodic Law", "\u0906\u0927\u0941\u0928\u093f\u0915 \u0906\u0935\u0930\u094d\u0924\u0940 \u0928\u093f\u092f\u092e"), mount: b => periodLab("trends", b) },
+    c10_sources_S_2: { label: () => BI("Solar Energy", "\u0938\u094c\u0930\u094d\u092f \u090a\u0930\u094d\u091c\u093e"), mount: b => srcLab("renewable", b, "solar") },
+    c10_sources_S_3: { label: () => BI("Wind & Hydro", "\u092a\u0935\u0928 \u0935 \u091c\u0932"), mount: b => srcLab("renewable", b, "wind") },
+    c10_sources_S_4: { label: () => BI("Biomass, Biogas & Nuclear", "\u091c\u0948\u0935\u093f\u0915 \u092a\u0926\u093e\u0930\u094d\u0925 \u0935 \u092a\u093e\u0930\u092e\u093e\u0923\u0941"), mount: b => srcLab("threeR", b) },
+    c10_sustainable_M_1: { label: () => BI("Manage Sustainably", "\u0938\u0938\u094d\u0924\u093e\u0928\u0941\u092f\u0924\u093e \u092a\u094d\u0930\u092c\u0902\u0927\u0928"), mount: b => srcLab("threeR", b) },
+    c10_sustainable_M_3: { label: () => BI("Water Harvesting", "\u091c\u0932 \u0938\u0902\u091a\u092f\u0928"), mount: b => earthLab("water", b) },
+    c9_atom_8_2_3: { label: () => BI("Bohr's Orbits", "\u092c\u094b\u0930 \u0915\u0940\u092a\u0930\u093f\u092f\u093e\u0901"), mount: b => atomLab("shells", b) },
+    c9_atom_8_3: { label: () => BI("What Contributes Mass", "\u092d\u093e\u0930 \u0915\u093f\u0938 \u092c\u0928\u093e\u0924\u093e \u0939\u0948"), mount: b => atomLab("numbers", b) },
+    c9_atom_8_4: { label: () => BI("Symbols of Elements", "\u0924\u0924\u094d\u0935\u094b\u0902 \u0915\u0947 \u091a\u093f\u0939\u094d\u0928"), mount: b => atomLab("numbers", b) },
+    c9_atom_8_5: { label: () => BI("Atomic Number", "\u092a\u0930\u092e\u093e\u0923\u0941 \u0905\u0902\u0915 \u0938\u0902\u0916\u094d\u092f"), mount: b => atomLab("numbers", b) },
+    c9_atom_8_6: { label: () => BI("Mass Number", "\u0926\u094d\u0930\u0935\u094d\u092f\u092e\u093e\u0928 \u0938\u0902\u0916\u094d\u092f"), mount: b => atomLab("numbers", b) },
+    c9_atom_8_9: { label: () => BI("Isotopes & Isobars", "\u0938\u092e\u093e\u0928\u0941\u092a\u093e\u0924 \u0935 \u0938\u092e\u092d\u093e\u0930\u0940\u092a\u0924"), mount: b => atomLab("numbers", b) },
+    c10_reactions_1_7: { label: () => BI("Oxidation & Reduction", "\u091c\u093e\u0930\u094d\u0915\u0940\u0915\u0930\u0923 \u0935 \u0905\u092a\u091a\u092f\u0928"), mount: b => chemLab("displace", b) },
+    c10_reactions_1_9: { label: () => BI("Corrosion & Rancidity", "\u091c\u0902\u0917 \u0935 \u0935\u093f\u0915\u0943\u0924\u0924\u093e"), mount: b => chemLab("corrosion", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -2326,8 +2343,11 @@ const EVSIMS = (() => {
      Sources/sustainability lab — batch 24: conventional vs
      non-conventional + the3Rs.
      ============================================================ */
-  function srcLab(mode, body) {
-    const hint = mode === "conv"
+  function srcLab(mode, body, init) {
+    const hint = mode === "renewable"
+      ? BI("Sun, wind, water — infinite, but each has a condition.",
+           "सूर्य, पवन, जल — अनंत, पर हर की शर्त।")
+      : mode === "conv"
       ? BI("Slide through the sources — conventional or not, finite or not.",
            "स्रोतों से गुज़रें — पारंपरिक या नहीं, सीमित या नहीं।")
       : BI("Reduce, reuse, recycle — the waste ladder.",
@@ -2336,6 +2356,12 @@ const EVSIMS = (() => {
     if (mode === "conv") controls =
       '<label class="sim-ctl"><span>' + BI("Energy source", "ऊर्जा स्रोत") + '</span>' +
       '<input type="range" min="0" max="5" step="1" value="0"><output>Coal</output></label>';
+    if (mode === "renewable") {
+      const ri = ["solar", "wind", "hydro"].indexOf(init || "solar");
+      controls = '<label class="sim-ctl"><span>' + BI("Source", "स्रोत") + '</span>' +
+        '<input type="range" min="0" max="2" step="1" value="' + (ri < 0 ? 0 : ri) + '"><output>' +
+        ["Solar", "Wind", "Hydro"][ri < 0 ? 0 : ri] + '</output></label>';
+    }
     if (mode === "threeR") controls =
       '<div class="sim-seg" role="group" aria-label="R · R">' +
       '<button type="button" data-rr="reduce" aria-pressed="true">' + BI("Reduce", "कम करें") + '</button>' +
@@ -2393,6 +2419,22 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "renewable") {
+        const REN = [
+          [BI("Daylight only", "केवल दिन-उजाला"), BI("Panels → electricity · cookers", "पैनल → बिजली · चूल्हे"), "photovoltaic: sunlight \u2192 e\u207b flow", "clean \u00b7 free \u00b7 storage needed"],
+          [BI("Needs steady wind", "स्थिर पवन चाहिए"), BI("Turbines → grid", "टर्बाइन → ग्रिड"), "kinetic \u2192 electrical energy", "clean \u00b7 site-dependent"],
+          [BI("Needs flowing water", "बहता जल चाहिए"), BI("Dams → peak power", "बांध → चरम शक्ति"), "potential \u2192 kinetic \u2192 electrical", "renewable \u00b7 peak-shaving"]
+        ];
+        const ri = +ranges[0].value;
+        outs[0].textContent = ["Solar", "Wind", "Hydro"][ri];
+        reads[0].textContent = REN[ri][0];
+        reads[1].textContent = REN[ri][1];
+        labA.textContent = BI("Condition", "\u0936\u0930\u094d\u0924");
+        labB.textContent = BI("Use", "\u0909\u092a\u092f\u094b\u0917");
+        eq.textContent = REN[ri][2];
+        chip.textContent = REN[ri][3];
+        return;
+      }
       if (mode === "conv") {
         const idx = +ranges[0].value;
         outs[0].textContent = SRC[idx][0];
@@ -2419,6 +2461,75 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "renewable") {
+        const ri = +ranges[0].value;
+        if (ri === 0) {
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(180, 130, 52, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "rgba(255,209,102,.8)"; c.lineWidth = 4;
+          for (let k = 0; k < 8; k++) {
+            const a2 = (k / 8) * Math.PI * 2 + pulse * 0.4;
+            c.beginPath();
+            c.moveTo(180 + Math.cos(a2) * 64, 130 + Math.sin(a2) * 64);
+            c.lineTo(180 + Math.cos(a2) * 84, 130 + Math.sin(a2) * 84);
+            c.stroke();
+          }
+          c.fillStyle = "#1d3b52";
+          c.beginPath(); c.moveTo(330, 240); c.lineTo(540, 240); c.lineTo(510, 330); c.lineTo(360, 330); c.closePath(); c.fill();
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+          for (let k = 1; k < 4; k++) {
+            c.beginPath(); c.moveTo(330 + k * 52, 240); c.lineTo(360 + k * 38, 330); c.stroke();
+          }
+          c.beginPath(); c.moveTo(345, 285); c.lineTo(525, 285); c.stroke();
+          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+          for (let k = 0; k < 3; k++) {
+            const t2 = (pulse * 0.9 + k * 0.33) % 1;
+            c.beginPath();
+            c.moveTo(200 + k * 40 + t2 * 100, 160 + t2 * 60);
+            c.lineTo(210 + k * 40 + t2 * 100, 172 + t2 * 60);
+            c.stroke();
+          }
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("sunlight \u2192 electricity (PV)", "\u0938\u0942\u0930\u094d\u092f \u2192 \u092c\u093f\u091c\u0932\u0940 (PV)"), 360, 80);
+        } else if (ri === 1) {
+          c.strokeStyle = "#9fc3dd"; c.lineWidth = 8;
+          c.beginPath(); c.moveTo(320, 350); c.lineTo(320, 160); c.stroke();
+          c.fillStyle = "#9fc3dd"; c.beginPath(); c.arc(320, 160, 14, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 7; c.lineCap = "round";
+          for (let k = 0; k < 3; k++) {
+            const a2 = pulse * 2 + (k / 3) * Math.PI * 2;
+            c.beginPath();
+            c.moveTo(320, 160);
+            c.lineTo(320 + Math.cos(a2) * 110, 160 + Math.sin(a2) * 110);
+            c.stroke();
+          }
+          c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("wind \u2192 blades \u2192 generator", "\u092a\u0935\u0928 \u2192 \u092a\u0922\u093c\u0932 \u2192 \u091c\u0947\u0928\u0947\u0930\u0947\u091f\u0930"), 320, 392);
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(BI("kinetic \u2192 electrical", "\u0917\u0924\u093f\u091c \u2192 \u0935\u0948\u0926\u094d\u092f\u0941\u0924\u093f\u0915"), 320, 70);
+        } else {
+          c.fillStyle = "#546e7a";
+          c.beginPath(); c.moveTo(240, 120); c.lineTo(300, 120); c.lineTo(330, 350); c.lineTo(210, 350); c.closePath(); c.fill();
+          c.fillStyle = "rgba(30,136,229,.55)";
+          c.fillRect(330, 150, 250, 200);
+          c.fillStyle = "rgba(30,136,229,.85)";
+          for (let k = 0; k < 4; k++) {
+            const t2 = (pulse * 0.7 + k * 0.25) % 1;
+            c.beginPath(); c.arc(350 + t2 * 210, 180 + k * 44, 6, 0, Math.PI * 2); c.fill();
+          }
+          c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(300, 300); c.lineTo(430, 330); c.stroke();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(450, 335, 18, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("G", 450, 340);
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(BI("stored water \u2192 turbine \u2192 grid", "\u0938\u0902\u0918\u093e\u091c\u0932 \u2192 \u091f\u0930\u094d\u092c\u093e\u0907\u0928 \u2192 \u0917\u094d\u0930\u093f\u0921"), 430, 70);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(["Solar \u00b7 panels & cookers", "Wind \u00b7 hydro-friendly breeze", "Hydro \u00b7 dams & watersheds"][ri], 320, 392);
+        return;
+      }
       if (mode === "conv") {
         const idx = +ranges[0].value;
         const renewable = SRC[idx][2].includes("Renewable");
@@ -2504,9 +2615,23 @@ const EVSIMS = (() => {
      Periodic lab — batch 23: modern-table trends (final plan row).
      ============================================================ */
   function periodLab(mode, body) {
-    const hint = BI("Slide across period3 — watch each trend flip.",
+    const triad = mode === "triad";
+    const hint = triad
+      ? BI("Döbereiner: the middle element's mass ≈ the mean of its neighbours.",
+           "डोबेराइनर: बीच का भार पड़ोसियों के औसत के बराबर।")
+      : BI("Slide across period3 — watch each trend flip.",
                    "तीसरे आवर्त में सरकें — हर रुझान बदलते देखें।");
-    body.innerHTML =
+    body.innerHTML = triad
+      ? '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Dobereiner triads · त्रिक तत्व"></canvas></div>' +
+        '<div class="sim-panel">' +
+        '<p class="sim-hint">' + hint + '</p>' +
+        '<label class="sim-ctl"><span>' + BI("Triad", "त्रिक") + '</span>' +
+        '<input type="range" min="0" max="2" step="1" value="0"><output>Li–Na–K</output></label>' +
+        '<div class="sim-reads">' +
+        '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+        '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+        '<div class="sim-eq"></div><div class="sim-nature"></div></div>'
+      :
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Periodic trends · आवर्ती रुझान"></canvas></div>' +
       '<div class="sim-panel">' +
       '<p class="sim-hint">' + hint + '</p>' +
@@ -2552,6 +2677,25 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (triad) {
+        const TRIADS = [
+          ["Li", "Na", "K", 7, 23, 39],
+          ["Cl", "Br", "I", 35.5, 80, 127],
+          ["Ca", "Sr", "Ba", 40, 88, 137]
+        ];
+        const OUT = ["Li\u2013Na\u2013K", "Cl\u2013Br\u2013I", "Ca\u2013Sr\u2013Ba"];
+        const t = TRIADS[+ranges[0].value];
+        outs[0].textContent = OUT[+ranges[0].value];
+        const avg = (t[3] + t[5]) / 2;
+        reads[0].textContent = t[1] + " \u00b7 " + t[4] + " u";
+        reads[1].textContent = "avg (" + t[3] + " + " + t[5] + ")/2 = " + avg + " u";
+        labA.textContent = BI("Middle element", "\u092e\u0927\u094d\u092f \u0924\u0924\u094d\u0935");
+        labB.textContent = BI("Neighbour mean", "\u092a\u0921\u093c\u094b\u0938\u0940 \u0909\u0938\u0924");
+        eq.textContent = t[1] + " \u2248 (" + t[3] + " + " + t[5] + ")/2 \u00b7 " + Math.abs(t[4] - avg) + " u off";
+        chip.textContent = BI("triads hinted at then-missing elements (Sc, Ga, Se)",
+                              "\u0924\u094d\u0930\u093f\u0915 \u0928\u0947 \u0905\u0928\u0941\u092a\u093e\u0924 \u0924\u0924\u094d\u0935 \u0915\u093e \u0938\u0902\u0915\u0947\u0924");
+        return;
+      }
       const idx = +ranges[0].value;
       outs[0].textContent = SYM[idx];
       if (ptKind === "radius") {
@@ -2584,6 +2728,40 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (triad) {
+        const TRIADS = [
+          ["Li", "Na", "K", 7, 23, 39],
+          ["Cl", "Br", "I", 35.5, 80, 127],
+          ["Ca", "Sr", "Ba", 40, 88, 137]
+        ];
+        const t = TRIADS[+ranges[0].value];
+        const avg = (t[3] + t[5]) / 2;
+        /* three element cards */
+        const xs = [130, 320, 510];
+        for (let k = 0; k < 3; k++) {
+          const mid = k === 1;
+          c.fillStyle = mid ? "rgba(255,209,102,.9)" : "rgba(79,209,165,.75)";
+          c.beginPath(); c.ellipse(xs[k], 170, 66, 66, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 34px Georgia,serif"; c.textAlign = "center";
+          c.fillText(t[k], xs[k], 182);
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(t[3 + k] + " u", xs[k], 262);
+          if (k < 2) {
+            c.strokeStyle = "#41607c"; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(xs[k] + 74, 170); c.lineTo(xs[k + 1] - 74, 170); c.stroke();
+          }
+        }
+        /* mean bracket under middle */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(xs[0], 300); c.lineTo(xs[2], 300);
+        c.moveTo(xs[0], 292); c.lineTo(xs[0], 308);
+        c.moveTo(xs[2], 292); c.lineTo(xs[2], 308); c.stroke();
+        c.fillStyle = "#ffd166"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("mean = " + avg + " u \u2248 " + t[4] + " u", 320, 336);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("D\u00f6bereiner's triads (1829)", "\u0921\u094b\u092c\u0947\u0930\u093e\u0907\u0928\u0930 \u0915\u093e \u0924\u094d\u0930\u093f\u0915"), 320, 385);
+        return;
+      }
       const idx = +ranges[0].value;
       const vals = ptKind === "radius" ? RADIUS : ptKind === "en" ? EN : METAL;
       const maxV = Math.max(...vals);
@@ -6201,12 +6379,19 @@ const EVSIMS = (() => {
       covalent: BI("Sharing pairs — single, double, triple.",
                    "साझा युग्म — एकल, दोहरी, तिहरी।"),
       ionic: BI("Metal hands its electron over — ions attract.",
-                 "धातु अपना इलेक्ट्रॉन देती है — आयन आकर्षित।")
+                 "धातु अपना इलेक्ट्रॉन देती है — आयन आकर्षित।"),
+      numbers: BI("Protons set Z, protons + neutrons set A.",
+                   "प्रोटॉन Z तय, प्रोटॉन + न्यूट्रॉन A तय।")
     }[mode];
     let controls = "";
     if (mode === "foil") controls =
       '<label class="sim-ctl"><span>' + BI("Foil thickness", "पत्र की मोटाई") + '</span>' +
       '<input type="range" min="0" max="5" step="1" value="0"><output>0</output></label>';
+    if (mode === "numbers") controls =
+      '<label class="sim-ctl"><span>' + BI("Protons (Z)", "प्रोटॉन (Z)") + '</span>' +
+      '<input type="range" min="1" max="18" step="1" value="6"><output>6</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Neutrons", "न्यूट्रॉन") + '</span>' +
+      '<input type="range" min="0" max="22" step="1" value="6"><output>6</output></label>';
     if (mode === "shells" || mode === "valency") controls =
       '<label class="sim-ctl"><span>' + BI("Atomic number Z", "परमाणु क्रमांक Z") + '</span>' +
       '<input type="range" min="1" max="20" step="1" value="8"><output>Z = 8</output></label>';
@@ -6241,6 +6426,20 @@ const EVSIMS = (() => {
     for (let i = 0; i < 40; i++) foilParts.push({ y: 60 + (i * 37) % 280, t: (i * 0.17) % 1, kind: i % 7 });
 
     function update() {
+      if (mode === "numbers") {
+        const EL = [["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminium"],["Si","Silicon"],["P","Phosphorus"],["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"]];
+        const z = +ranges[0].value, n = +ranges[1].value;
+        outs[0].textContent = z; outs[1].textContent = n;
+        const a = z + n;
+        reads[0].textContent = EL[z - 1][0] + " \u00b7 Z = " + z;
+        reads[1].textContent = "A = " + a + " (" + z + "p + " + n + "n)";
+        labA.textContent = BI("Element \u00b7 atomic number", "\u0924\u0924\u094d\u0935 \u00b7 \u092a\u0930\u092e\u093e\u0923\u0941 \u0905\u0902\u0915 \u0938\u0902\u0916\u094d\u092f");
+        labB.textContent = BI("Mass number", "\u0926\u094d\u0930\u0935\u094d\u092f\u092e\u093e\u0928 \u0938\u0902\u0916\u094d\u092f");
+        eq.textContent = EL[z - 1][1] + " \u00b7 " + EL[z - 1][0] + " \u00b7 Z=" + z + ", A=" + a;
+        chip.textContent = BI("isotopes: same Z, different A \u00b7 isobars: same A, different Z",
+                              "\u0938\u092e\u093e\u0928\u0941\u092a\u093e\u0924: \u0938\u092e\u093e\u0928 Z, \u092d\u093f\u0928\u094d\u0928 A \u00b7 \u0938\u092e\u092d\u093e\u0930\u0940\u092a\u0924: \u0938\u092e\u093e\u0928 A");
+        return;
+      }
       if (mode === "foil") {
         const n = +ranges[0].value;
         outs[0].textContent = n;
@@ -6308,6 +6507,44 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "numbers") {
+        const EL = [["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminium"],["Si","Silicon"],["P","Phosphorus"],["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"]];
+        const z = +ranges[0].value, n = +ranges[1].value, a = z + n;
+        c.fillStyle = "#ef5350";
+        c.beginPath(); c.arc(320, 210, 34, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd";
+        for (let k = 0; k < n; k++) {
+          const ang = (k / Math.max(1, n)) * Math.PI * 2;
+          c.beginPath(); c.arc(320 + Math.cos(ang) * 34, 210 + Math.sin(ang) * 34, 10, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#ffd166";
+        for (let k = 0; k < z; k++) {
+          const ang = (k / Math.max(1, z)) * Math.PI * 2 + 0.4;
+          c.beginPath(); c.arc(320 + Math.cos(ang) * 16, 210 + Math.sin(ang) * 16, 7, 0, Math.PI * 2); c.fill();
+        }
+        c.strokeStyle = "#41607c"; c.lineWidth = 2;
+        const SH = [2, 8, 8, 2];
+        let left = z, r = 70;
+        for (let sh = 0; sh < 4 && left > 0; sh++) {
+          c.beginPath(); c.arc(320, 210, r, 0, Math.PI * 2); c.stroke();
+          const put = Math.min(left, SH[sh]);
+          for (let k = 0; k < put; k++) {
+            const ang = (k / SH[sh]) * Math.PI * 2 + sh;
+            c.fillStyle = "#4fd1a5";
+            c.beginPath(); c.arc(320 + Math.cos(ang) * r, 210 + Math.sin(ang) * r, 8, 0, Math.PI * 2); c.fill();
+          }
+          left -= put; r += 42;
+        }
+        c.fillStyle = "#eaf6ff"; c.font = "700 46px Georgia,serif"; c.textAlign = "center";
+        c.fillText(EL[z - 1][0], 110, 150);
+        c.fillStyle = "#9fc3dd"; c.font = "700 16px Arial,sans-serif";
+        c.fillText("Z = " + z + " \u00b7 A = " + a, 110, 186);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(EL[z - 1][1] + " \u00b7 " + z + "p + " + n + "n", 110, 214);
+        c.fillText(BI("yellow = protons \u00b7 blue = neutrons \u00b7 green = electrons",
+                      "\u092a\u0940\u0932\u093e = \u092a\u094d\u0930\u094b\u091f\u0928 \u00b7 \u0928\u0940\u0932\u093e = \u0928\u094d\u092f\u0942\u091f\u094d\u0930\u0928 \u00b7 \u0939\u0930\u093e = \u0907\u0932\u0947\u0915\u094d\u091f\u094d\u0930\u093e\u0928"), 320, 385);
+        return;
+      }
       if (mode === "foil") {
         const n = +ranges[0].value;
         /* gun */
