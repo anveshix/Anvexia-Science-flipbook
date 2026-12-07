@@ -251,7 +251,19 @@ const EVSIMS = (() => {
     c9_cell_2_11: { label: () => BI("Cell Division & Cancer", "कोशिका विभाजन व कैंसर"), mount: b => bioLab("division", b) },
     c10_acids_2_6: { label: () => BI("pH in Everyday Life", "दैनिक जीवन में pH"), mount: b => chemLab("ph", b) },
     c10_electricity_11_1: { label: () => BI("Current & Potential Difference", "धारा व विभव अंतर"), mount: ohmsLaw },
-    c10_env_13_7: { label: () => BI("Reduce, Reuse, Recycle", "कम करें, पुनः उपयोग, पुनर्चक्रित"), mount: b => srcLab("threeR", b) }
+    c10_env_13_7: { label: () => BI("Reduce, Reuse, Recycle", "कम करें, पुनः उपयोग, पुनर्चक्रित"), mount: b => srcLab("threeR", b) },
+    /* Batch35 — ecosystem/ozone/waste/rxntype + env/reactions FULL + fills */
+    c10_env_13_1: { label: () => BI("Ecosystem & Its Components", "पारिस्थितिकी तंत्र व घटक"), mount: b => envLab("ecosystem", b) },
+    c10_env_13_2: { label: () => BI("Food Chains, Webs & Trophic Levels", "खाद्य श्रृंखला, जाल व स्तर"), mount: b => envLab("ecosystem", b) },
+    c10_env_13_5: { label: () => BI("Ozone Layer & Its Depletion", "ओज़ोन परत व उसका क्षरण"), mount: b => envLab("ozone", b) },
+    c10_env_13_6: { label: () => BI("Biodegradable & Non-biodegradable Waste", "जैव-अपघटनीय व अजैव कचरा"), mount: b => envLab("waste", b) },
+    c10_reactions_1_1: { label: () => BI("Chemical Changes & Evidence", "रासायनिक परिवर्तन व प्रमाण"), mount: b => chemLab("rxntype", b) },
+    c10_reactions_1_3: { label: () => BI("Combination Reactions", "संयोजन अभिक्रियाएँ"), mount: b => chemLab("rxntype", b) },
+    c10_reactions_1_4: { label: () => BI("Decomposition Reactions", "अपघटन अभिक्रियाएँ"), mount: b => chemLab("rxntype", b) },
+    c10_reactions_1_6: { label: () => BI("Precipitation Reactions", "वर्षण अभिक्रियाएँ"), mount: b => chemLab("rxntype", b) },
+    c10_reactions_1_8: { label: () => BI("Exothermic & Endothermic", "उष्माक्षेपी व एंडोथर्मिक"), mount: b => chemLab("rxntype", b) },
+    c9_reproduction9_11_2: { label: () => BI("Sexual Reproduction in Plants", "पादपों में लैंगिक जनन"), mount: b => bioLab("pollination", b) },
+    c9_reproduction9_11_2_4: { label: () => BI("Pollination Strategies & Success", "परागण रणनीतियाँ व सफलता"), mount: b => bioLab("pollination", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1016,7 +1028,9 @@ const EVSIMS = (() => {
       formula: BI("Add the atomic masses — the formula tells you the total.",
                   "परमाणु भार जोड़ें — सूत्र कुल बताता।"),
       corrosion: BI("Iron + oxygen + water → rust. Slow it down!",
-                    "लोहा + ऑक्सीजन + पानी → जंग। धीरे करें!")
+                    "लोहा + ऑक्सीजन + पानी → जंग। धीरे करें!"),
+      rxntype: BI("Join, split, swap partners — watch for gas, colour, heat.",
+                  "जोड़ें, तोड़ें, साझेदार बदलें — गैस, रंग, ऊष्मा देखें।")
     }[mode];
     let controls = "";
     if (mode === "balance") controls =
@@ -1061,6 +1075,9 @@ const EVSIMS = (() => {
     if (mode === "corrosion") controls =
       '<label class="sim-ctl"><span>' + BI("Days of exposure", "उजागर दिन") + '</span>' +
       '<input type="range" min="0" max="60" step="1" value="0"><output>0</output></label>';
+    if (mode === "rxntype") controls =
+      '<label class="sim-ctl"><span>' + BI("Reaction type", "अभिक्रिया प्रकार") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="0"><output>Combination</output></label>';
     if (mode === "allotrope") controls =
       '<div class="sim-seg" role="group" aria-label="Allotrope · रूपांतर">' +
       '<button type="button" data-al="diamond" aria-pressed="true">' + BI("Diamond", "हीरा") + '</button>' +
@@ -1138,6 +1155,34 @@ const EVSIMS = (() => {
       return ["Strong base", "प्रबल क्षार"];
     }
     function update() {
+      if (mode === "rxntype") {
+        const NAMES = ["Combination", "Decomposition", "Precipitation", "Exothermic"];
+        const NAMES_HI = ["संयोजन", "अपघटन", "वर्षण", "उष्माक्षेपी"];
+        const EQS = ["2Mg + O₂ → 2MgO", "CaCO₃ → CaO + CO₂",
+                     "AgNO₃ + NaCl → AgCl↓ + NaNO₃", "CH₄ + 2O₂ → CO₂ + 2H₂O"];
+        const OBS = ["bright white light", "needs continuous heat", "white precipitate forms",
+                     "heat and light released"];
+        const OBS_HI = ["तीव्र श्वेत प्रकाश", "निरंतर ऊष्मा चाहिए", "श्वेत अवक्षेप बनता",
+                        "ऊष्मा व प्रकाश निकलता"];
+        const t = +ranges[0].value;
+        outs[0].textContent = BI(NAMES[t], NAMES_HI[t]);
+        reads[0].textContent = BI(OBS[t], OBS_HI[t]);
+        reads[1].textContent = t === 3 ? BI("endo: heat absorbed",
+                                            "एंडो: ऊष्मा अवशोषित")
+                                       : BI("new substance formed", "नया पदार्थ बनता");
+        labA.textContent = BI("Evidence (observation)", "प्रमाण (अवलोकन)");
+        labB.textContent = BI("Change type", "परिवर्तन प्रकार");
+        eq.textContent = EQS[t];
+        chip.textContent = t === 0 ? BI("A + B → AB — one product",
+                                        "A + B → AB — एक उत्पाद")
+          : t === 1 ? BI("AB → A + B — needs energy input",
+                         "AB → A + B — ऊर्जा चाहिए")
+          : t === 2 ? BI("ions swap partners — insoluble solid drops out",
+                         "आयन साझेदार बदलते — अविलेय ठोस गिरता")
+                    : BI("ΔH < 0 — releases heat · opposite is endothermic",
+                         "ΔH < 0 — ऊष्मा छोड़ता · विपरीत एंडोथर्मिक");
+        return;
+      }
       if (mode === "formula") {
         const CMP = ["H\u2082O", "CO\u2082", "C\u2086H\u2081\u2082O\u2086", "NaCl", "CaCO\u2083"];
         const MASS = [18, 44, 180, 58.5, 100];
@@ -1301,6 +1346,69 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "rxntype") {
+        const t = +ranges[0].value;
+        const EQS = ["2Mg + O₂ → 2MgO", "CaCO₃ → CaO + CO₂",
+                     "AgNO₃ + NaCl → AgCl↓ + NaNO₃", "CH₄ + 2O₂ → CO₂ + 2H₂O"];
+        /* equation banner */
+        c.fillStyle = "#ffd166"; c.font = "700 22px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(EQS[t], 320, 90);
+        /* schematic per type */
+        c.lineWidth = 5;
+        if (t === 0) {
+          /* combination: two circles merge */
+          c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(230, 230, 40, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#4fd1a5"; c.beginPath(); c.arc(330, 230, 40, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#ffd166";
+          c.beginPath(); c.moveTo(375, 230); c.lineTo(455, 230); c.stroke();
+          c.beginPath(); c.moveTo(455, 230); c.lineTo(443, 222); c.moveTo(455, 230); c.lineTo(443, 238); c.stroke();
+          c.fillStyle = "#ef5350"; c.beginPath(); c.arc(510, 230, 52, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif";
+          c.fillText("AB", 510, 235);
+          c.fillStyle = "#9fc3dd"; c.font = "600 13px Arial,sans-serif";
+          c.fillText("A + B", 280, 310);
+        } else if (t === 1) {
+          /* decomposition: one splits */
+          c.fillStyle = "#ef5350"; c.beginPath(); c.arc(180, 230, 52, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif"; c.fillText("AB", 180, 235);
+          c.strokeStyle = "#ffd166";
+          c.beginPath(); c.moveTo(250, 230); c.lineTo(330, 230); c.stroke();
+          c.beginPath(); c.moveTo(330, 230); c.lineTo(318, 222); c.moveTo(330, 230); c.lineTo(318, 238); c.stroke();
+          c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(400, 190, 36, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#4fd1a5"; c.beginPath(); c.arc(400, 285, 36, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#ffd166"; c.font = "700 14px Arial,sans-serif";
+          c.fillText("heat Δ", 180, 330);
+        } else if (t === 2) {
+          /* precipitation: mix → solid settles */
+          c.strokeStyle = "#7fd0ef";
+          c.beginPath(); c.moveTo(220, 160); c.lineTo(220, 300); c.lineTo(420, 300); c.lineTo(420, 160); c.stroke();
+          c.fillStyle = "rgba(127,208,239,.3)"; c.fillRect(224, 200, 192, 96);
+          c.fillStyle = "#eceff1";
+          for (let k = 0; k < 14; k++) {
+            const x2 = 235 + (k * 13) % 175;
+            const y2 = 270 - ((k * 7) % 22);
+            c.beginPath(); c.arc(x2, y2, 4, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("↓ AgCl solid", 320, 330);
+        } else {
+          /* exothermic: system radiates heat out */
+          c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(320, 240, 60, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 13px Arial,sans-serif"; c.fillText("system", 320, 245);
+          c.strokeStyle = "#ff8a5c"; c.lineWidth = 4;
+          for (let k = 0; k < 8; k++) {
+            const a2 = (k / 8) * Math.PI * 2 + pulse * 0.6;
+            const x1 = 320 + Math.cos(a2) * 74, y1 = 240 + Math.sin(a2) * 74;
+            const x2 = 320 + Math.cos(a2) * 110, y2 = 240 + Math.sin(a2) * 110;
+            c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+          }
+          c.fillStyle = "#ff8a5c"; c.font = "700 15px Arial,sans-serif";
+          c.fillText("heat OUT (exo)", 320, 380);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("chemical reactions — types & evidence", "रासायनिक अभिक्रियाएँ — प्रकार व प्रमाण"), 320, 55);
+        return;
+      }
       if (mode === "formula") {
         const CMP = ["H\u2082O", "CO\u2082", "C\u2086H\u2081\u2082O\u2086", "NaCl", "CaCO\u2083"];
         const MASS = [18, 44, 180, 58.5, 100];
@@ -2871,7 +2979,16 @@ const EVSIMS = (() => {
      ============================================================ */
   function envLab(mode, body) {
     const mag = mode === "magnify";
-    const hint = mag
+    const hint = mode === "ecosystem"
+      ? BI("Sun → producer → consumer → decomposer — one chain in a web.",
+           "सूर्य → उत्पादक → उपभोक्ता → अपघटक — जाल में एक श्रृंखला।")
+      : mode === "ozone"
+      ? BI("CFCs eat the ozone shield — less shield, more UV.",
+           "CFC ओज़ोन कवच खाते — कवच कम, UV अधिक।")
+      : mode === "waste"
+      ? BI("Peel or paper rots — plastic and glass do not.",
+           "छिलका या कागज सड़ता — प्लास्टिक व काँच नहीं।")
+      : mag
       ? BI("Pesticide builds ×10 up the chain — the top carries most.",
            "कीटनाशक श्रृंखला में ×10 बढ़ता है — शीर्ष पर सबसे अधिक।")
       : BI("Climb the trophic ladder — only10% of energy moves up.",
@@ -2880,8 +2997,17 @@ const EVSIMS = (() => {
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Energy pyramid · ऊर्जा पिरामिड"></canvas></div>' +
       '<div class="sim-panel">' +
       '<p class="sim-hint">' + hint + '</p>' +
-      '<label class="sim-ctl"><span>' + BI("Trophic level", "खाद्य स्तर") + '</span>' +
-      '<input type="range" min="0" max="4" step="1" value="0"><output>Producers</output></label>' +
+      (mode === "ecosystem"
+        ? '<label class="sim-ctl"><span>' + BI("Chain step", "श्रृंखला चरण") + '</span>' +
+          '<input type="range" min="0" max="5" step="1" value="1"><output>Grass</output></label>'
+        : mode === "ozone"
+        ? '<label class="sim-ctl"><span>' + BI("CFC use (index)", "CFC उपयोग (सूचकांक)") + '</span>' +
+          '<input type="range" min="0" max="100" step="5" value="20"><output>20</output></label>'
+        : mode === "waste"
+        ? '<label class="sim-ctl"><span>' + BI("Item", "वस्तु") + '</span>' +
+          '<input type="range" min="0" max="4" step="1" value="0"><output>Vegetable peel</output></label>'
+        : '<label class="sim-ctl"><span>' + BI("Trophic level", "खाद्य स्तर") + '</span>' +
+          '<input type="range" min="0" max="4" step="1" value="0"><output>Producers</output></label>') +
       '<div class="sim-reads">' +
       '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
       '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
@@ -2917,6 +3043,63 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "ecosystem") {
+        const CHAIN = ["Sun", "Grass", "Grasshopper", "Frog", "Snake", "Hawk"];
+        const CHAIN_HI = ["सूर्य", "घास", "टिड्डी", "मेंढक", "साँप", "बाज़"];
+        const ROLE = ["abiotic energy source", "producer", "primary consumer",
+                      "secondary consumer", "tertiary consumer", "top predator"];
+        const ROLE_HI = ["अजैव ऊर्जा स्रोत", "उत्पादक", "प्राथमिक उपभोक्ता",
+                         "द्वितीयक उपभोक्ता", "तृतीयक उपभोक्ता", "शीर्ष शिकारी"];
+        const step = +ranges[0].value;
+        outs[0].textContent = BI(CHAIN[step], CHAIN_HI[step]);
+        const energy = step === 0 ? 1000 : Number((1000 * Math.pow(0.1, step)).toPrecision(12));
+        reads[0].textContent = (energy >= 1 ? energy : energy.toFixed(2)) + " J";
+        reads[1].textContent = BI(ROLE[step], ROLE_HI[step]);
+        labA.textContent = BI("Energy here", "यहाँ ऊर्जा");
+        labB.textContent = BI("Role", "भूमिका");
+        eq.textContent = CHAIN.slice(0, step + 1).join(" → ");
+        chip.textContent = BI("a web = many chains crossed — decomposers close the loop",
+                              "जाल = कई श्रृंखलाएँ — अपघटक चक्र बंद करते");
+        if (ctlLbl) ctlLbl.textContent = BI("Chain step", "श्रृंखला चरण");
+        return;
+      }
+      if (mode === "ozone") {
+        const cfc = +ranges[0].value;
+        outs[0].textContent = String(cfc);
+        const shield = Math.max(5, 100 - cfc);
+        reads[0].textContent = shield + "%";
+        reads[1].textContent = cfc < 30 ? BI("healthy layer", "स्वस्थ परत")
+          : cfc < 70 ? BI("thinning", "पतली हो रही")
+                     : BI("ozone hole risk", "ओज़ोन छेद का खतरा");
+        labA.textContent = BI("Ozone shield", "ओज़ोन कवच");
+        labB.textContent = BI("State", "अवस्था");
+        eq.textContent = "CFC + UV → Cl· · Cl + O₃ → ClO + O₂ (catalytic loss)";
+        chip.textContent = BI("Montreal Protocol — CFCs phased out",
+                              "मॉंट्रियल प्रोटोकॉल — CFC बंद");
+        if (ctlLbl) ctlLbl.textContent = BI("CFC use (index)", "CFC उपयोग (सूचकांक)");
+        return;
+      }
+      if (mode === "waste") {
+        const ITEMS = ["Vegetable peel", "Paper", "Plastic bag", "Metal can", "Glass bottle"];
+        const ITEMS_HI = ["सब्ज़ी का छिलका", "कागज", "प्लास्टिक थैली", "धातु का डिब्बा", "काँच की बोतल"];
+        const BIODEG = [true, true, false, false, false];
+        const ROUTE = ["compost", "recycle paper", "landfill — centuries", "scrap recycle", "glass recycle"];
+        const ROUTE_HI = ["खाद", "कागज पुनर्चक्र", "कचरा स्थल — शताब्दियाँ", "कबाड़ पुनर्चक्र", "काँच पुनर्चक्र"];
+        const it = +ranges[0].value;
+        outs[0].textContent = BI(ITEMS[it], ITEMS_HI[it]);
+        reads[0].textContent = BIODEG[it] ? BI("biodegradable", "जैव-अपघटनीय")
+                                          : BI("non-biodegradable", "अजैव-अपघटनीय");
+        reads[1].textContent = BI(ROUTE[it], ROUTE_HI[it]);
+        labA.textContent = BI("Kind", "प्रकार");
+        labB.textContent = BI("Route", "मार्ग");
+        eq.textContent = BIODEG[it] ? "organic → decomposers → humus (weeks)"
+                                    : "no decomposition → reduce · reuse · recycle";
+        chip.textContent = BIODEG[it] ? BI("green bin — goes back to soil", "हरी टोकरी — मिट्टी में वापस")
+                                     : BI("segregate at source — keep it out of soil",
+                                          "स्रोत पर अलग करें — मिट्टी से दूर रखें");
+        if (ctlLbl) ctlLbl.textContent = BI("Item", "वस्तु");
+        return;
+      }
       const lvl = +ranges[0].value;
       if (mag) {
         outs[0].textContent = BI(MAGS[lvl], MAGS_HI[lvl]);
@@ -2946,6 +3129,97 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "ecosystem") {
+        const CHAIN = ["Sun", "Grass", "Grasshopper", "Frog", "Snake", "Hawk"];
+        const step = +ranges[0].value;
+        const cols = ["#ffd166", "#43a047", "#8bc34a", "#7fd0ef", "#ff8a5c", "#ef5350"];
+        for (let k = 0; k < 6; k++) {
+          const x2 = 70 + k * 100;
+          const y2 = 220;
+          c.fillStyle = cols[k];
+          c.globalAlpha = k === step ? 1 : 0.35;
+          c.beginPath(); c.arc(x2, y2, k === step ? 34 : 26, 0, Math.PI * 2); c.fill();
+          if (k === step) { c.strokeStyle = "#eaf6ff"; c.lineWidth = 3; c.stroke(); }
+          c.globalAlpha = 1;
+          c.fillStyle = "#9fc3dd"; c.font = (k === step ? "700 " : "600 ") + "11px Arial,sans-serif";
+          c.textAlign = "center";
+          c.fillText(CHAIN[k], x2, y2 + 52);
+          if (k < 5) {
+            c.strokeStyle = "#41607c"; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(x2 + 36, y2); c.lineTo(x2 + 64, y2); c.stroke();
+            c.beginPath();
+            c.moveTo(x2 + 64, y2); c.lineTo(x2 + 56, y2 - 6);
+            c.moveTo(x2 + 64, y2); c.lineTo(x2 + 56, y2 + 6);
+            c.stroke();
+          }
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("ecosystem: biotic + abiotic linked by energy",
+                      "पारिस्थितिकी तंत्र: जैव + अजैव ऊर्जा से जुड़े"), 320, 60);
+        c.fillText(BI("each step keeps ~10% — the rest is heat",
+                      "हर चरण ~10% रखता — बाकी ऊष्मा"), 320, 340);
+        return;
+      }
+      if (mode === "ozone") {
+        const cfc = +ranges[0].value;
+        const shield = Math.max(5, 100 - cfc);
+        /* earth */
+        c.fillStyle = "#1565c0";
+        c.beginPath(); c.arc(320, 520, 240, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 3;
+        c.beginPath(); c.arc(320, 520, 240, 0, Math.PI * 2); c.stroke();
+        /* ozone band thickness ∝ shield */
+        const band = 14 + (shield / 100) * 46;
+        c.strokeStyle = shield > 60 ? "#4fd1a5" : shield > 30 ? "#ffd166" : "#ef5350";
+        c.lineWidth = band;
+        c.beginPath(); c.arc(320, 520, 250 + band / 2, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+        /* UV arrows through the band */
+        const nUV = 3 + Math.round((100 - shield) / 20);
+        c.strokeStyle = "#ef5350"; c.lineWidth = 3;
+        for (let k = 0; k < nUV; k++) {
+          const x2 = 170 + k * (300 / Math.max(1, nUV - 1));
+          c.beginPath(); c.moveTo(x2, 40); c.lineTo(x2 + (k - nUV / 2) * 8, 300 - (100 - shield)); c.stroke();
+          c.beginPath();
+          c.moveTo(x2 + (k - nUV / 2) * 8, 300 - (100 - shield));
+          c.lineTo(x2 + (k - nUV / 2) * 8 - 6, 288 - (100 - shield));
+          c.moveTo(x2 + (k - nUV / 2) * 8, 300 - (100 - shield));
+          c.lineTo(x2 + (k - nUV / 2) * 8 + 6, 288 - (100 - shield));
+          c.stroke();
+        }
+        c.fillStyle = "#ef5350"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("UV →", 540, 70);
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+        c.fillText("ozone shield " + shield + "%", 320, 150);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("ozone depletion & protection", "ओज़ोन क्षरण व संरक्षण"), 320, 385);
+        return;
+      }
+      if (mode === "waste") {
+        const ITEMS = ["Vegetable peel", "Paper", "Plastic bag", "Metal can", "Glass bottle"];
+        const BIODEG = [true, true, false, false, false];
+        const it = +ranges[0].value;
+        /* two bins */
+        c.fillStyle = "#2e5e3a"; c.fillRect(110, 180, 170, 170);
+        c.strokeStyle = "#43a047"; c.lineWidth = 4; c.strokeRect(110, 180, 170, 170);
+        c.fillStyle = "#5e3a2e"; c.fillRect(360, 180, 170, 170);
+        c.strokeStyle = "#e53935"; c.lineWidth = 4; c.strokeRect(360, 180, 170, 170);
+        c.fillStyle = "#81c784"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("BIODEGRADABLE", "जैव-अपघटनीय"), 195, 165);
+        c.fillStyle = "#ef9a9a";
+        c.fillText(BI("NON-BIODEGRADABLE", "अजैव-अपघटनीय"), 445, 165);
+        /* item flies to its bin */
+        const targetX = BIODEG[it] ? 195 : 445;
+        const bob = Math.sin(pulse * 3) * 8;
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.arc(targetX, 240 + bob, 22, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#0a1826"; c.font = "700 10px Arial,sans-serif";
+        c.fillText(String(it + 1), targetX, 244 + bob);
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+        c.fillText(ITEMS[it], 320, 90);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("segregate at source", "स्रोत पर अलग करें"), 320, 385);
+        return;
+      }
       const lvl = +ranges[0].value;
       /* pyramid bands: producers widest at bottom */
       const cols = ["#43a047", "#8bc34a", "#ffd166", "#ff8a5c", "#ef5350"];
