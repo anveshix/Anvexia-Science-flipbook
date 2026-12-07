@@ -351,6 +351,88 @@ assert(metReads[0].textContent.includes("bells"), "metals bell: " + metReads[0].
 ov.querySelector(".simmodal-close").click();
 console.log("batch39 oracle:7 ids + modes OK");
 
+/* --------------------- batch40: heart/excrete/actions/method/fertilisation/animals ---------- */
+const B40 = [
+  "c10_life_5_8", "c10_life_5_9", "c10_control_6_6",
+  "c9_exploration_1_1", "c9_exploration_1_2", "c9_exploration_1_3",
+  "c9_exploration_1_5", "c9_exploration_1_6",
+  "c9_reproduction9_11_2_5", "c9_reproduction9_11_3"
+];
+B40.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "b40 missing: " + id));
+/* heart: To lungs → Veins return */
+EVSIMS.open("c10_life_5_8");
+ov = document.querySelector(".simmodal");
+const hrtReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "To lungs (right side)", "heart default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(hrtReads[0].textContent.includes("right atrium"), "heart atrium: " + hrtReads[0].textContent);
+const hrtR = ov.querySelector('input[type="range"]');
+assert.strictEqual(hrtR.max, "4", "heart max: " + hrtR.max);
+hrtR.value = "4"; hrtR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Veins return", "heart return: " + ov.querySelector(".sim-ctl output").textContent);
+assert(hrtReads[0].textContent.includes("low-pressure"), "heart veins: " + hrtReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* excrete: Kidney → Bark */
+EVSIMS.open("c10_life_5_9");
+ov = document.querySelector(".simmodal");
+const exrReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Kidney (urine)", "excrete default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(exrReads[0].textContent.includes("urea"), "excrete urea: " + exrReads[0].textContent);
+const exrR = ov.querySelector('input[type="range"]');
+exrR.value = "3"; exrR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Bark & old leaves (plants)", "excrete bark: " + ov.querySelector(".sim-ctl output").textContent);
+assert(exrReads[1].textContent.includes("no kidneys"), "excrete plant: " + exrReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+/* actions: Voluntary → Autonomic */
+EVSIMS.open("c10_control_6_6");
+ov = document.querySelector(".simmodal");
+const actReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Voluntary", "actions default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(actReads[0].textContent.includes("cerebrum"), "actions cerebrum: " + actReads[0].textContent);
+const actR = ov.querySelector('input[type="range"]');
+actR.value = "3"; actR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Autonomic", "actions autonomic: " + ov.querySelector(".sim-ctl output").textContent);
+assert(actReads[1].textContent.includes("autonomic nerves"), "actions part: " + actReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+/* method: Observation → Maths & society (shared mode ×5 ids) */
+EVSIMS.open("c9_exploration_1_1");
+ov = document.querySelector(".simmodal");
+const mthReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Observation", "method default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(mthReads[0].textContent.includes("describe"), "method observe: " + mthReads[0].textContent);
+const mthR = ov.querySelector('input[type="range"]');
+mthR.value = "4"; mthR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Maths & society", "method maths: " + ov.querySelector(".sim-ctl output").textContent);
+assert(mthReads[0].textContent.includes("society decides"), "method society: " + mthReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+["c9_exploration_1_2", "c9_exploration_1_3", "c9_exploration_1_5", "c9_exploration_1_6"].forEach(id => {
+  EVSIMS.open(id);
+  assert(document.querySelector(".simmodal"), "method alias open: " + id);
+  document.querySelector(".simmodal-close").click();
+});
+/* fertilisation: Pollination → Seed & fruit */
+EVSIMS.open("c9_reproduction9_11_2_5");
+ov = document.querySelector(".simmodal");
+const ferReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Pollination", "fer default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(ferReads[0].textContent.includes("stigma"), "fer stigma: " + ferReads[0].textContent);
+const ferR = ov.querySelector('input[type="range"]');
+ferR.value = "4"; ferR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Seed & fruit", "fer seed: " + ov.querySelector(".sim-ctl output").textContent);
+assert(ferReads[0].textContent.includes("ovule"), "fer ovule: " + ferReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* animals: Fertilisation → Adult */
+EVSIMS.open("c9_reproduction9_11_3");
+ov = document.querySelector(".simmodal");
+const anmReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Fertilisation", "animals default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(anmReads[0].textContent.includes("frog spawns"), "animals frog: " + anmReads[0].textContent);
+const anmR = ov.querySelector('input[type="range"]');
+anmR.value = "4"; anmR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Adult", "animals adult: " + ov.querySelector(".sim-ctl output").textContent);
+assert(anmReads[0].textContent.includes("carnivore"), "animals adult read: " + anmReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+console.log("batch40 oracle:10 ids + modes OK");
+
 /* --------------------- matter labs (batch1: c9_matter) ------------------ */
 const MATTER = [
   "particles_matter_is_made_of_particle",

@@ -301,7 +301,18 @@ const EVSIMS = (() => {
     c9_tissues_3_11: { label: () => BI("Injury, Posture & Exercise", "चोट, मुद्रा व व्यायाम"), mount: b => tissueLab("care", b) },
     c10_periodic_P_2: { label: () => BI("Newlands' Law of Octaves", "न्यूलैंड्स का आवर्ती आठक नियम"), mount: b => periodLab("newlands", b) },
     c10_sustainable_M_2: { label: () => BI("Forest & Wildlife Conservation", "वन व वन्यजीव संरक्षण"), mount: b => envLab("forests", b) },
-    c10_metals_3_1: { label: () => BI("Physical Properties: Metals & Non-metals", "भौतिक गुण: धातु व अधातु"), mount: b => chemLab("metals", b) }
+    c10_metals_3_1: { label: () => BI("Physical Properties: Metals & Non-metals", "भौतिक गुण: धातु व अधातु"), mount: b => chemLab("metals", b) },
+    /* Batch40 — heart/excrete/actions/method/fertilisation/animals + FULL fills */
+    c10_life_5_8: { label: () => BI("Human Circulatory System", "मानव परिसंचरण तंत्र"), mount: b => lifeLab("heart", b) },
+    c10_life_5_9: { label: () => BI("Excretion in Plants & Humans", "पादप व मानव में उत्सर्जन"), mount: b => lifeLab("excrete", b) },
+    c10_control_6_6: { label: () => BI("Voluntary, Involuntary & Autonomic Actions", "इच्छाकृत, अनैच्छिक व स्वायत्त क्रियाएँ"), mount: b => nerveLab("actions", b) },
+    c9_exploration_1_1: { label: () => BI("Science Begins with Observation", "विज्ञान अवलोकन से शुरू"), mount: b => explLab("method", b) },
+    c9_exploration_1_2: { label: () => BI("Focused Questions Guide Investigation", "केंद्रित प्रश्न जाँच चलाते"), mount: b => explLab("method", b) },
+    c9_exploration_1_3: { label: () => BI("Precise Scientific Language", "सटीक वैज्ञानिक भाषा"), mount: b => explLab("method", b) },
+    c9_exploration_1_5: { label: () => BI("Models Connect Unseen to Seen", "मॉडल अदृश्य को दृश्य जोड़ते"), mount: b => explLab("method", b) },
+    c9_exploration_1_6: { label: () => BI("Science Links Maths, Tech & Society", "विज्ञान गणित, प्रौद्योगिकी व समाज जोड़ता"), mount: b => explLab("method", b) },
+    c9_reproduction9_11_2_5: { label: () => BI("Fertilisation & Seed Formation", "निषेचन व बीज निर्माण"), mount: b => plantLab("fertilisation", b) },
+    c9_reproduction9_11_3: { label: () => BI("Sexual Reproduction in Animals", "जंतुओं में लैंगिक प्रजनन"), mount: b => bioLab("animals", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -2663,9 +2674,22 @@ const EVSIMS = (() => {
      zero-lab chapter — methodology made tangible).
      ============================================================ */
   function explLab(mode, body) {
-    const hint = BI("Move the one thing you change — the rest stays fixed.",
+    const hint = mode === "method"
+      ? BI("Observe, question, word it precisely, model it, measure it — science's loop.",
+           "अवलोकन, प्रश्न, सटीक भाषा, मॉडल, मापन — विज्ञान का चक्र।")
+      : BI("Move the one thing you change — the rest stays fixed.",
                    "जो एक चीज़ बदलते हैं उसे चलाएँ — बाकी सब स्थिर।");
-    body.innerHTML =
+    body.innerHTML = mode === "method"
+      ? '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Method lab · विधि प्रयोग"></canvas></div>' +
+        '<div class="sim-panel">' +
+        '<p class="sim-hint">' + hint + '</p>' +
+        '<label class="sim-ctl"><span>' + BI("Inquiry step", "जाँच चरण") + '</span>' +
+        '<input type="range" min="0" max="4" step="1" value="0"><output>Observation</output></label>' +
+        '<div class="sim-reads">' +
+        '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+        '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+        '<div class="sim-eq"></div><div class="sim-nature"></div></div>'
+      :
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Variables lab · चर प्रयोग"></canvas></div>' +
       '<div class="sim-panel">' +
       '<p class="sim-hint">' + hint + '</p>' +
@@ -2701,6 +2725,40 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "method") {
+        const STEP = ["Observation", "Focused question", "Precise language",
+                      "Models", "Maths & society"];
+        const STEP_HI = ["अवलोकन", "केंद्रित प्रश्न", "सटीक भाषा",
+                         "मॉडल", "गणित व समाज"];
+        const DO = ["notice what actually happens — describe, don't judge",
+                    "one answerable question beats five vague ones",
+                    "define terms so two readers mean the same thing",
+                    "picture the unseen — atom, cell, orbit",
+                    "numbers check it; society decides use"];
+        const DO_HI = ["वास्तव में जो हो रहा वह देखें — वर्णन, न्याय नहीं",
+                       "एक उत्तरयोग्य प्रश्न पाँच अस्पष्ट से बेहतर",
+                       "शब्द परिभाषित — दो पाठक एक ही अर्थ लें",
+                       "अदृश्य का चित्र — परमाणु, कोशिका, कक्षा",
+                       "संख्या जाँचती; समाज उपयोग तय करता"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(STEP[k], STEP_HI[k]);
+        reads[0].textContent = BI(DO[k], DO_HI[k]);
+        reads[1].textContent = k === 0 ? BI("curiosity with evidence",
+                                            "प्रमाण के साथ जिज्ञासा")
+          : k === 1 ? BI("testable beats unfalsifiable", "परीक्षणीय अप्रतिवर्ती से बेहतर")
+          : k === 2 ? BI("shared vocabulary = shared science",
+                         "साझा शब्दावली = साझा विज्ञान")
+          : k === 3 ? BI("every model simplifies — know its limits",
+                         "हर मॉडल सरल करता — सीमा जानें")
+          : BI("science × technology × society",
+               "विज्ञान × प्रौद्योगिकी × समाज");
+        labA.textContent = BI("Do this", "यह करें");
+        labB.textContent = BI("Why", "क्यों");
+        eq.textContent = STEP[k] + " · " + BI("the loop continues", "चक्र जारी");
+        chip.textContent = BI("science is a method, not a pile of facts",
+                              "विज्ञान विधि है, तथ्यों का ढेर नहीं");
+        return;
+      }
       const x = +ranges[0].value;
       outs[0].textContent = x;
       const h = Math.min(30, x * 5);
@@ -2715,6 +2773,36 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "method") {
+        const k = +ranges[0].value;
+        const STEP = ["Observe", "Question", "Word", "Model", "Measure"];
+        /*5-node loop circle */
+        for (let n = 0; n < 5; n++) {
+          const a2 = -Math.PI / 2 + (n * Math.PI * 2) / 5;
+          const x2 = 320 + Math.cos(a2) * 130, y2 = 220 + Math.sin(a2) * 130;
+          if (n < 4) {
+            const a3 = -Math.PI / 2 + ((n + 1) * Math.PI * 2) / 5;
+            const x3 = 320 + Math.cos(a3) * 130, y3 = 220 + Math.sin(a3) * 130;
+            c.strokeStyle = n < k ? "#4fd1a5" : "#41607c"; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(x2, y2); c.lineTo(x3, y3); c.stroke();
+          } else {
+            const a0 = -Math.PI / 2;
+            const x3 = 320 + Math.cos(a0) * 130, y3 = 220 + Math.sin(a0) * 130;
+            c.strokeStyle = n < k ? "#4fd1a5" : "#41607c"; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(x2, y2); c.lineTo(x3, y3); c.stroke();
+          }
+          c.fillStyle = n === k ? "#ffd166" : (n < k ? "#4fd1a5" : "#41607c");
+          c.beginPath(); c.arc(x2, y2, n === k ? 30 : 24, 0, Math.PI * 2); c.fill();
+          c.fillStyle = n === k ? "#0a1826" : "#9fc3dd";
+          c.font = "700 11px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(STEP[n], x2, y2 + 4);
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("inquiry loop", "जाँच चक्र"), 320, 224);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("the method repeats", "विधि दोहराती"), 320, 385);
+        return;
+      }
       const x = +ranges[0].value;
       const hCm = Math.min(30, x * 5);
       /* sun scales with light */
@@ -5666,12 +5754,18 @@ const EVSIMS = (() => {
      Nerve labs — batch 16: reflex arc + neuron structure.
      ============================================================ */
   function nerveLab(mode, body) {
-    const hint = mode === "reflex"
+    const hint = mode === "actions"
+      ? BI("Who decides — you, the cord, or the automatic brain?",
+           "कौन तय करे — आप, रीढ़ या स्वतः मस्तिष्क?")
+      : mode === "reflex"
       ? BI("A stimulus fires — signal races to the cord and back.",
           "उत्तेजना — संकेत तंत्रिका-तंतु से तंत्रिका-तंत्र तक दौड़ता।")
       : BI("Pick a part — dendrite receives, axon sends.",
           "अंग चुनें — दंतिका ग्रहण करती, अक्षीय अंत भेजती है।");
     let controls = "";
+    if (mode === "actions") controls =
+      '<label class="sim-ctl"><span>' + BI("Action type", "क्रिया प्रकार") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="0"><output>Voluntary</output></label>';
     if (mode === "reflex") controls =
       '<div class="sim-seg" role="group" aria-label="Stimulus · उत्तेजना">' +
       '<button type="button" data-nx="pinch" aria-pressed="true">' + BI("Pinch", "चुभन") + '</button>' +
@@ -5717,6 +5811,40 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "actions") {
+        const KIND = ["Voluntary", "Involuntary", "Reflex", "Autonomic"];
+        const KIND_HI = ["इच्छाकृत", "अनैच्छिक", "प्रतिवर्ती", "स्वायत्त"];
+        const EX = ["walking, speaking, writing — cerebrum decides",
+                    "heartbeat, breathing — medulla keeps time",
+                    "knee-jerk, withdraw from heat — cord replies fast",
+                    "digestion, glands, pulse — sympathetic & parasympathetic"];
+        const EX_HI = ["चलना, बोलना, लिखना — मस्तिष्कक निर्णय",
+                       "हृदयगति, श्वास — मेडुला समय रखती",
+                       "घुटना-प्रतिवर्त, गर्मी से हाथ — रीढ़ तेज़ उत्तर",
+                       "पाचन, ग्रंथियाँ, नाड़ी — सहानुभूति व परसहानुभूति"];
+        const PART = ["cerebrum — motor cortex",
+                      "brainstem (medulla)",
+                      "spinal cord — short arc",
+                      "hypothalamus + autonomic nerves"];
+        const PART_HI = ["मस्तिष्कक — गति प्रांतस्थ",
+                         "मस्तिष्ककाण्ड (मेडुला)",
+                         "मेरुरज्जु — लघु प्रवाह",
+                         "परिहाइपोथैलेमस + स्वायत्त तंत्रिकाएँ"];
+        const rgA = body.querySelector('.sim-ctl input[type="range"]');
+        const k = rgA ? +rgA.value : 0;
+        const oA = body.querySelector('.sim-ctl output');
+        if (oA) oA.textContent = BI(KIND[k], KIND_HI[k]);
+        reads[0].textContent = BI(EX[k], EX_HI[k]);
+        reads[1].textContent = BI(PART[k], PART_HI[k]);
+        labA.textContent = BI("Examples", "उदाहरण");
+        labB.textContent = BI("Controlled by", "नियंत्रक");
+        eq.textContent = KIND[k] + " · " + PART[k];
+        chip.textContent = k === 2 ? BI("fastest path — no brain round-trip",
+                                        "सबसे तेज़ मार्ग — मस्तिष्क यात्रा नहीं")
+          : BI("voluntary · involuntary · reflex · autonomic",
+               "इच्छाकृत · अनैच्छिक · प्रतिवर्ती · स्वायत्त");
+        return;
+      }
       if (mode === "reflex") {
         const rec = nxKind === "pinch" ? BI("Pain receptor", "पीड़ा ग्राही")
                                        : BI("Heat receptor", "ताप ग्राही");
@@ -5746,6 +5874,58 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "actions") {
+        const rgA = body.querySelector('.sim-ctl input[type="range"]');
+        const k = rgA ? +rgA.value : 0;
+        /* brain + cord schematic with highlighted route */
+        c.strokeStyle = "#41607c"; c.lineWidth = 4;
+        c.beginPath(); c.arc(320, 90, 50, 0, Math.PI * 2); c.stroke();
+        c.beginPath(); c.moveTo(320, 140); c.lineTo(320, 330); c.stroke();
+        const ROUTES = [
+          /* voluntary: cortex → cord → limb */
+          () => {
+            c.strokeStyle = "#4fd1a5"; c.lineWidth = 6;
+            c.beginPath(); c.moveTo(300, 70); c.lineTo(320, 140); c.lineTo(320, 300);
+            c.lineTo(460, 300); c.stroke();
+            c.fillStyle = "#4fd1a5";
+            c.beginPath(); c.arc(460, 300, 12, 0, Math.PI * 2); c.fill();
+          },
+          /* involuntary: medulla node pulsing */
+          () => {
+            c.fillStyle = "#ffd166";
+            c.beginPath(); c.arc(320, 130, 14, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+            c.beginPath(); c.arc(320, 130, 26 + (pulse % 1) * 14, 0, Math.PI * 2); c.stroke();
+            c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
+            c.beginPath(); c.moveTo(320, 144); c.lineTo(320, 300); c.stroke();
+          },
+          /* reflex: short arc limb → cord → back */
+          () => {
+            c.strokeStyle = "#ef5350"; c.lineWidth = 6;
+            c.beginPath(); c.moveTo(470, 240); c.lineTo(330, 260); c.stroke();
+            c.beginPath(); c.moveTo(310, 260); c.lineTo(470, 300); c.stroke();
+            c.fillStyle = "#ef5350"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+            c.fillText("in → cord → out", 470, 210);
+          },
+          /* autonomic: two-branch split */
+          () => {
+            c.strokeStyle = "#ab47bc"; c.lineWidth = 5;
+            c.beginPath(); c.moveTo(320, 140); c.lineTo(320, 220); c.stroke();
+            c.beginPath(); c.moveTo(320, 220); c.lineTo(200, 320); c.stroke();
+            c.beginPath(); c.moveTo(320, 220); c.lineTo(440, 320); c.stroke();
+            c.fillStyle = "#ab47bc"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+            c.fillText("sympathetic", 180, 350);
+            c.fillText("parasympathetic", 455, 350);
+          }
+        ];
+        ROUTES[k]();
+        const KIND = ["Voluntary", "Involuntary", "Reflex", "Autonomic"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(KIND[k], 320, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("who controls the action", "क्रिया का नियंत्रक"), 320, 385);
+        return;
+      }
       if (mode === "reflex") {
         /* body outline + arc path with traveling signal */
         c.strokeStyle = "#41607c"; c.lineWidth = 3;
@@ -5835,6 +6015,8 @@ const EVSIMS = (() => {
       npSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const rgA2 = body.querySelector('.sim-ctl input[type="range"]');
+    if (rgA2) rgA2.addEventListener("input", update);
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
@@ -5850,12 +6032,18 @@ const EVSIMS = (() => {
      Plant labs — batch 18: tropic movements + auxin hormones.
      ============================================================ */
   function plantLab(mode, body) {
-    const hint = mode === "tropic"
+    const hint = mode === "fertilisation"
+      ? BI("Pollen tube down, gametes fuse — seed and fruit follow.",
+           "पराग नली नीचे, युग्मक मिलें — बीज व फल बनते।")
+      : mode === "tropic"
       ? BI("Pick a stimulus — the shoot answers directionally.",
           "उत्तेजना चुनें — कली दिशात्मक उत्तर देती है।")
       : BI("Light side vs shaded side — auxin redistributes.",
           "प्रकाश वाली छाया वाली ओर — ऑक्सिन पुनर्वितरित।");
     let controls = "";
+    if (mode === "fertilisation") controls =
+      '<label class="sim-ctl"><span>' + BI("Step", "चरण") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>Pollination</output></label>';
     if (mode === "tropic") controls =
       '<div class="sim-seg" role="group" aria-label="Stimulus · उत्तेजना">' +
       '<button type="button" data-tr="light" aria-pressed="true">' + BI("Light", "प्रकाश") + '</button>' +
@@ -5900,6 +6088,41 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "fertilisation") {
+        const STG = ["Pollination", "Pollen tube", "Gametes fuse",
+                     "Zygote → embryo", "Seed & fruit"];
+        const STG_HI = ["परागण", "पराग नली", "युग्मक मिलन",
+                        "युग्मज → भ्रूण", "बीज व फल"];
+        const DO = ["pollen lands on stigma — wind, insects or self",
+                    "tube grows down the style to the ovule",
+                    "male nucleus + female nucleus fuse — 2n",
+                    "zygote divides; endosperm feeds it",
+                    "ovule → seed; ovary → fruit protects it"];
+        const DO_HI = ["पराग शिशुमुख पर — हवा, कीट या स्वयं",
+                       "नली शिशुमुख-मार्ग से बीजांड तक बढ़ती",
+                       "नर केंद्रक + मादा केंद्रक → 2n",
+                       "युग्मज विभाजित; भ्रूण-पोषक भोजन देता",
+                       "बीजांड → बीज; अंडकोश → फल सुरक्षा"];
+        const rgF = body.querySelector('.sim-ctl input[type="range"]');
+        const k = rgF ? +rgF.value : 0;
+        const oF = body.querySelector('.sim-ctl output');
+        if (oF) oF.textContent = BI(STG[k], STG_HI[k]);
+        reads[0].textContent = BI(DO[k], DO_HI[k]);
+        reads[1].textContent = k === 0 ? BI("transfer is the bottleneck",
+                                            "स्थानांतरण अवरोध है")
+          : k === 2 ? BI("double fertilisation — unique to angiosperms",
+                         "द्वितीयक निषेचन — अंकुरबीज विशेष")
+          : k === 4 ? BI("seed = next generation packed",
+                         "बीज = अगली पीढ़ी संगठित")
+          : BI("sexual reproduction in flowering plants",
+               "पुष्पी पादपों में लैंगिक प्रजनन");
+        labA.textContent = BI("What happens", "क्या होता");
+        labB.textContent = BI("Note", "टिप्पणी");
+        eq.textContent = STG[k] + " · " + BI("pollen → seed", "पराग → बीज");
+        chip.textContent = BI("double fertilisation → embryo + endosperm",
+                              "द्वितीयक निषेचन → भ्रूण + भ्रूण-पोषक");
+        return;
+      }
       if (mode === "tropic") {
         const T = {
           light: [BI("Phototropism", "प्रकात्रोपिज़्म"), BI("Shoot bends toward light", "कली प्रकाश की ओर झुकती")],
@@ -5927,6 +6150,62 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "fertilisation") {
+        const rgF = body.querySelector('.sim-ctl input[type="range"]');
+        const k = rgF ? +rgF.value : 0;
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(320, 350); c.lineTo(320, 240); c.stroke();
+        c.strokeStyle = "#ab47bc"; c.lineWidth = 4;
+        [[270, 200], [370, 200], [300, 160], [340, 160]].forEach(pt => {
+          c.beginPath(); c.ellipse(pt[0], pt[1], 34, 18, pt[0] < 320 ? -0.5 : 0.5, 0, Math.PI * 2); c.stroke();
+        });
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(320, 240); c.lineTo(320, 175); c.stroke();
+        c.fillStyle = "#9fc3dd";
+        c.beginPath(); c.arc(320, 172, 10, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#4fd1a5";
+        c.beginPath(); c.ellipse(320, 250, 22, 16, 0, 0, Math.PI * 2); c.fill();
+        if (k === 0) {
+          c.fillStyle = "#ffd166";
+          [[300, 150], [345, 145], [322, 138]].forEach(pt => {
+            c.beginPath(); c.arc(pt[0], pt[1], 7, 0, Math.PI * 2); c.fill();
+          });
+          c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("pollen", 390, 140);
+        } else if (k === 1) {
+          c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(320, 175); c.quadraticCurveTo(338, 215, 322, 244); c.stroke();
+          c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("tube", 380, 210);
+        } else if (k === 2) {
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(314, 250, 8, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#7fd0ef";
+          c.beginPath(); c.arc(327, 250, 8, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#fff"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("+", 320, 288);
+        } else if (k === 3) {
+          c.fillStyle = "#4fd1a5";
+          c.beginPath(); c.arc(312, 250, 9, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(330, 250, 9, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(321, 236, 7, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("2n →4 →8…", 390, 255);
+        } else {
+          c.fillStyle = "#8d6e63";
+          c.beginPath(); c.ellipse(320, 250, 34, 24, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.ellipse(320, 250, 14, 10, 0, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#ef5350"; c.lineWidth = 5;
+          c.beginPath(); c.arc(320, 250, 52, 0, Math.PI * 2); c.stroke();
+        }
+        const STG = ["Pollination", "Pollen tube", "Fusion", "Zygote", "Seed & fruit"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(STG[k], 320, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("pistil pathway", "वृन्तपथ"), 320, 385);
+        return;
+      }
       /* pot */
       c.fillStyle = "#8d6e63";
       c.beginPath();
@@ -6038,6 +6317,8 @@ const EVSIMS = (() => {
       hlSegs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       update();
     }));
+    const rgF2 = body.querySelector('.sim-ctl input[type="range"]');
+    if (rgF2) rgF2.addEventListener("input", update);
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
@@ -6497,6 +6778,12 @@ const EVSIMS = (() => {
     const lHint = mode === "photo"
       ? BI("Light + CO₂ set the rate — move the sliders.",
            "प्रकाश + CO₂ दर तय करते — स्लाइडर चलाएँ।")
+      : mode === "heart"
+      ? BI("Blood routes in one loop — deoxygenated out, oxygenated back.",
+           "रक्त एक लूप में — ऑक्सीजनरहित बाहर, ऑक्सीजनयुक्त वापस।")
+      : mode === "excrete"
+      ? BI("Two kingdoms, same job — toss the wastes out.",
+           "दो जगत, एक कार — अपशिष्ट बाहर फेंकना।")
       : BI("Dry air and wind pull more vapour out.",
            "शुष्क व हवादार हवा अधिक वाष्प निकालती है।");
     body.innerHTML =
@@ -6536,6 +6823,16 @@ const EVSIMS = (() => {
         '</span><input type="range" min="12" max="30" step="1" value="12"><output>12</output></label>';
       ranges = [...controls.querySelectorAll("input")];
       outs = [...controls.querySelectorAll("output")];
+    } else if (mode === "heart") {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Circulation stage", "परिसंचरण चरण") +
+        '</span><input type="range" min="0" max="4" step="1" value="0"><output>To lungs</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
+    } else if (mode === "excrete") {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Route", "मार्ग") +
+        '</span><input type="range" min="0" max="3" step="1" value="0"><output>Kidney</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
     } else {
       controls.innerHTML = '<div class="sim-seg" role="group" aria-label="Condition · परिस्थिति">' +
         '<button type="button" data-wc="dry" aria-pressed="true">' + BI("Dry", "शुष्क") + '</button>' +
@@ -6563,6 +6860,63 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "heart") {
+        const STG = ["To lungs (right side)", "Gas exchange in lungs",
+                     "To body (left side)", "Capillary exchange", "Veins return"];
+        const STG_HI = ["फेफड़ों की ओर (दायाँ)", "फेफड़ों में गैस विनिमय",
+                        "शरीर की ओर (बायाँ)", "कोशिकाओं में विनिमय",
+                        "शिराएँ वापस लाती"];
+        const WHAT = ["deoxygenated blood enters right atrium",
+                      "CO₂ out, O₂ in across thin walls",
+                      "left ventricle pumps hard — thick wall",
+                      "O₂ and food out, CO₂ in",
+                      "low-pressure flow back to right side"];
+        const WHAT_HI = ["ऑक्सीजनरहित रक्त दायें अलिंद में",
+                         "बाहर CO₂, भीतर O₂ — पतली दीवारें",
+                         "बायाँ निलय ज़ोर से — मोटी दीवार",
+                         "कोशिकाओं में O₂ व भोजन, CO₂ बाहर",
+                         "कम दबाव से दायें हिस्से तक वापसी"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(STG[k], STG_HI[k]);
+        reads[0].textContent = BI(WHAT[k], WHAT_HI[k]);
+        reads[1].textContent = k === 3 ? BI("single capillary bed does the trade",
+                                            "एक कोशिकाजाल विनिमय करता")
+          : k === 4 ? BI("valves keep one-way flow", "वाल्व एक-दिशा प्रवाह रखते")
+          : BI("double circulation — two loops", "द्वितीयक परिसंचरण — दो लूप");
+        labA.textContent = BI("Stage", "चरण");
+        labB.textContent = BI("What happens", "क्या होता");
+        eq.textContent = STG[k] + " · " + BI("heart as pump", "हृदयंप");
+        chip.textContent = BI("heart4 chambers · double circulation",
+                              "हृदय4 कक्ष · द्वितीयक परिसंचरण");
+        return;
+      }
+      if (mode === "excrete") {
+        const ROUTE = ["Kidney (urine)", "Lungs & skin (CO₂, sweat)",
+                       "Stomata (plants — gases)", "Bark & old leaves (plants)"];
+        const ROUTE_HI = ["वृक्क (मूत्र)", "फेफड़े व त्वचा (CO₂, पसीना)",
+                          "रंध्र (पादप — गैसें", "छाल व पुराने पत्ते (पादप)"];
+        const WASTE = ["urea + excess salts filtered from blood",
+                       "carbon dioxide and water vapour leave",
+                       "CO₂ out, O₂ in — gas exchange",
+                       "gums, resins and abscised leaves carry wastes out"];
+        const WASTE_HI = ["रक्त से यूरिया + अतिरिक्त लवण छनते",
+                          "कार्बन डाइऑक्साइड व जलवाष्प निकलते",
+                          "CO₂ बाहर, O₂ अंदर — गैस विनिमय",
+                          "राल, गंधक व झड़ते पत्ते अपशिष्ट ले जाते"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(ROUTE[k], ROUTE_HI[k]);
+        reads[0].textContent = BI(WASTE[k], WASTE_HI[k]);
+        reads[1].textContent = k <= 1 ? BI("human route — kidneys are the main filter",
+                                           "मानव मार्ग — वृक्क मुख्य छानक")
+          : BI("plants have no kidneys — surfaces do the job",
+               "पादप में वृक्क नहीं — सतहें करतीं");
+        labA.textContent = BI("Route", "मार्ग");
+        labB.textContent = BI("Waste out", "अपशिष्ट बाहर");
+        eq.textContent = ROUTE[k] + " → " + BI("out", "बाहर");
+        chip.textContent = BI("excretion = waste removal at every level",
+                              "उत्सर्जन = हर स्तर पर अपशिष्ट निष्कासन");
+        return;
+      }
       if (mode === "photo") {
         const light = +ranges[0].value;
         outs[0].textContent = light;
@@ -6619,6 +6973,94 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "heart") {
+        const k = +ranges[0].value;
+        /* heart body */
+        c.strokeStyle = "#ef5350"; c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(320, 300);
+        c.bezierCurveTo(210, 230, 230, 120, 320, 170);
+        c.bezierCurveTo(410, 120, 430, 230, 320, 300);
+        c.stroke();
+        /* septum */
+        c.beginPath(); c.moveTo(320, 170); c.lineTo(320, 300); c.stroke();
+        /* flow arrow by stage */
+        c.strokeStyle = k <= 1 ? "#7fd0ef" : "#4fd1a5";
+        c.lineWidth = 6;
+        c.beginPath();
+        if (k === 0) { c.moveTo(150, 90); c.lineTo(270, 160); }
+        else if (k === 1) { c.moveTo(320, 90); c.lineTo(320, 50); }
+        else if (k === 2) { c.moveTo(370, 160); c.lineTo(500, 90); }
+        else if (k === 3) { c.moveTo(500, 240); c.lineTo(560, 300); }
+        else { c.moveTo(560, 330); c.lineTo(430, 330); c.lineTo(390, 300); }
+        c.stroke();
+        const STG = ["right side → lungs", "lungs gas exchange",
+                     "left side → body", "capillary trade", "veins return"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(STG[k], 320, 350);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("double circulation", "द्वितीयक परिसंचरण"), 320, 385);
+        return;
+      }
+      if (mode === "excrete") {
+        const k = +ranges[0].value;
+        const ROUTE = ["Kidney", "Lungs & skin", "Stomata", "Bark & leaves"];
+        const ROUTE_HI = ["वृक्क", "फेफड़े व त्वचा", "रंध्र", "छाल व पत्ते"];
+        if (k === 0) {
+          /* nephron-ish bean */
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 6;
+          c.beginPath(); c.arc(280, 210, 70, -Math.PI * 0.4, Math.PI * 0.9); c.stroke();
+          c.beginPath(); c.arc(360, 210, 70, Math.PI * 0.1, Math.PI * 1.4); c.stroke();
+          c.strokeStyle = "#ffd166"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(300, 150);
+          for (let t = 0; t <= 40; t++) c.lineTo(300 + Math.sin(t) * 24, 160 + t * 4);
+          c.stroke();
+          c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("filter → tubule → urine", "छानना → नलिका → मूत्र"), 320, 330);
+        } else if (k === 1) {
+          /* lungs + skin */
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(320, 120); c.lineTo(320, 260); c.stroke();
+          [250, 390].forEach(x2 => {
+            c.beginPath();
+            c.moveTo(320, 150);
+            c.bezierCurveTo(x2, 140, x2, 260, 320, 250);
+            c.stroke();
+          });
+          c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("CO₂ + vapour out", "CO₂ + वाष्प बाहर"), 320, 330);
+        } else if (k === 2) {
+          /* leaf with stomata */
+          c.fillStyle = "#4fd1a5";
+          c.beginPath();
+          c.moveTo(320, 120);
+          c.bezierCurveTo(430, 170, 430, 280, 320, 300);
+          c.bezierCurveTo(210, 280, 210, 170, 320, 120);
+          c.fill();
+          c.strokeStyle = "#0a1826"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(320, 130); c.lineTo(320, 290); c.stroke();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.ellipse(300, 250, 14, 8, 0, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.ellipse(345, 230, 14, 8, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 10px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("CO₂↑ O₂↓", 320, 340);
+        } else {
+          /* bark with resin drops */
+          c.fillStyle = "#6d4c41"; c.fillRect(270, 100, 100, 240);
+          c.strokeStyle = "#4e342e"; c.lineWidth = 3;
+          for (let n = 0; n < 6; n++) {
+            c.beginPath(); c.moveTo(275, 120 + n * 38); c.lineTo(365, 130 + n * 38); c.stroke();
+          }
+          c.fillStyle = "#ff9f43";
+          c.beginPath(); c.arc(378, 170, 10, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(380, 230, 13, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("gums & resins carry waste", "राल अपशिष्ट ले जाती"), 320, 370);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI(ROUTE[k], ROUTE_HI[k]), 320, 70);
+        return;
+      }
       if (mode === "photo") {
         const light = +ranges[0].value;
         /* sun rays scaled by intensity */
@@ -7367,9 +7809,14 @@ const EVSIMS = (() => {
       fission: BI("One parent splits — or a bud grows and drops off.",
                   "एक माता-पिता बँटता — या कली बनकर अलग होती।"),
       veg: BI("A piece of the parent grows into a new plant.",
-              "माता-पिता का टुकड़ा नया पौधा बनता।")
+              "माता-पिता का टुकड़ा नया पौधा बनता।"),
+      animals: BI("Frog to tadpole to frog — or fertilisation held inside.",
+                  "मेंढक → टैडपोल → मेंढक — या भीतर निषेचन।")
     }[mode];
     let controls = "";
+    if (mode === "animals") controls =
+      '<label class="sim-ctl"><span>' + BI("Life stage", "जीवन चरण") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>Fertilisation</output></label>';
     if (mode === "division") controls =
       '<div class="sim-seg" role="group" aria-label="Division type · विभाजन प्रकार">' +
       '<button type="button" data-dv="mitosis" aria-pressed="true">' + BI("Mitosis", "माइटोसिस") + '</button>' +
@@ -7417,6 +7864,43 @@ const EVSIMS = (() => {
     let divKind = "mitosis", poKind = "self", fiKind = "binary", vgKind = "cutting";
 
     function update() {
+      if (mode === "animals") {
+        const STG = ["Fertilisation", "Zygote", "Larva (tadpole)",
+                     "Metamorphosis", "Adult"];
+        const STG_HI = ["निषेचन", "युग्मज", "लार्वा (टैडपोल)",
+                        "रूपांतरण", "वयस्क"];
+        const DO = ["frog spawns release eggs + sperm in water — external",
+                    "diploid cell forms; cleavage begins",
+                    "gills, tail, herbivore — lives in pond",
+                    "tail reabsorbs, lungs grow, legs form",
+                    "carnivore on land — the cycle repeats"];
+        const DO_HI = ["मेंढक अंडे + शुक्राणु जल में — बाह्य",
+                       "द्विगुणन कोशिका; विभाजन शुरू",
+                       "गलफड़े, पूँछ, शाकाहारी — तालाब में",
+                       "पूँछ घटती, फेफड़े-पैर बनते",
+                       "स्थलभोजी वयस्क — चक्र दोहराता"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(STG[k], STG_HI[k]);
+        reads[0].textContent = BI(DO[k], DO_HI[k]);
+        reads[1].textContent = k === 0 ? BI("external in amphibians, internal in mammals",
+                                            "उभयचर में बाह्य, स्तनधारी में आंतरिक")
+          : k === 2 ? BI("larva ≠ small adult — different body plan",
+                         "लार्वा = छोटा वयस्क नहीं — भिन्न शारीरिक योजना")
+          : k === 3 ? BI("hormones steer the rewrite — thyroid lead",
+                         "हार्मोन पुनर्लेखन चलाते — थायरॉइड अग्रणी")
+          : BI("sexual reproduction keeps species varied",
+               "लैंगिक प्रजनन प्रजाति में विविधता रखता");
+        labA.textContent = BI("What happens", "क्या होता");
+        labB.textContent = BI("Note", "टिप्पणी");
+        eq.textContent = STG[k] + " · " + BI("frog cycle", "मेंढक चक्र");
+        chip.textContent = k <= 1 ? BI("sexual reproduction — two parents",
+                                       "लैंगिक प्रजनन — दो जनक")
+          : k === 4 ? BI("adults spawn — the loop closes",
+                         "वयस्क अंडे देते — चक्र बंद")
+                    : BI("metamorphosis = programmed redesign",
+                         "रूपांतरण = नियोजित पुनर्निर्माण");
+        return;
+      }
       if (mode === "division") {
         const st = +ranges[0].value;
         outs[0].textContent = BI(STAGES[st], STAGES_HI[st]);
@@ -7501,6 +7985,89 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "animals") {
+        const k = +ranges[0].value;
+        c.textAlign = "center";
+        if (k === 0) {
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+          for (let n = 0; n < 3; n++) {
+            c.beginPath(); c.arc(320, 210, 60 + n * 34, 0, Math.PI * 2); c.stroke();
+          }
+          c.fillStyle = "#4fd1a5";
+          [[290, 190], [340, 220], [315, 245], [350, 175]].forEach(pt => {
+            c.beginPath(); c.arc(pt[0], pt[1], 12, 0, Math.PI * 2); c.fill();
+          });
+          c.strokeStyle = "#ffd166"; c.lineWidth = 3;
+          [[240, 150, 285, 185], [400, 160, 355, 195], [420, 260, 360, 235]].forEach(spn => {
+            c.beginPath(); c.moveTo(spn[0], spn[1]); c.lineTo(spn[2], spn[3]); c.stroke();
+            c.fillStyle = "#ffd166";
+            c.beginPath(); c.arc(spn[2], spn[3], 5, 0, Math.PI * 2); c.fill();
+          });
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(BI("eggs + sperm in water", "जल में अंडे + शुक्राणु"), 320, 340);
+        } else if (k === 1) {
+          const cells = [1, 2, 4, 8];
+          const n2 = cells[Math.min(3, Math.floor(pulse * 4) % 4)];
+          c.fillStyle = "#4fd1a5";
+          for (let n = 0; n < n2; n++) {
+            const a2 = (n / n2) * Math.PI * 2;
+            c.beginPath(); c.arc(320 + Math.cos(a2) * 26, 210 + Math.sin(a2) * 26, 16, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(BI("cleavage:1 →2 →4 →8", "विभाजन:1 →2 →4 →8"), 320, 340);
+        } else if (k === 2) {
+          c.fillStyle = "#4fd1a5";
+          c.beginPath(); c.ellipse(300, 210, 55, 30, 0, 0, Math.PI * 2); c.fill();
+          c.beginPath();
+          c.moveTo(350, 210);
+          c.quadraticCurveTo(420, 170, 470, 205);
+          c.quadraticCurveTo(420, 250, 350, 214);
+          c.fill();
+          c.fillStyle = "#0a1826";
+          c.beginPath(); c.arc(280, 202, 6, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(320, 240); c.quadraticCurveTo(335, 262, 318, 278); c.stroke();
+          c.beginPath(); c.moveTo(340, 238); c.quadraticCurveTo(356, 260, 340, 276); c.stroke();
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(BI("tadpole — gills & tail", "टैडपोल — गलफड़े व पूँछ"), 320, 340);
+        } else if (k === 3) {
+          c.fillStyle = "#5b7893";
+          c.beginPath(); c.ellipse(270, 220, 40, 22, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#4fd1a5";
+          c.beginPath(); c.ellipse(400, 210, 52, 30, 0, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.ellipse(438, 190, 22, 18, 0, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(385, 235); c.lineTo(370, 275); c.stroke();
+          c.beginPath(); c.moveTo(415, 235); c.lineTo(432, 275); c.stroke();
+          c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(320, 210); c.lineTo(352, 210); c.stroke();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.moveTo(352, 210); c.lineTo(338, 202); c.lineTo(338, 218); c.closePath(); c.fill();
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(BI("tail reabsorbs · lungs grow", "पूँछ घटती · फेफड़े बढ़ते"), 320, 340);
+        } else {
+          c.fillStyle = "#4fd1a5";
+          c.beginPath(); c.ellipse(320, 230, 80, 46, 0, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.ellipse(320, 175, 44, 30, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#fff";
+          c.beginPath(); c.arc(302, 165, 10, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(338, 165, 10, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826";
+          c.beginPath(); c.arc(302, 165, 4, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(338, 165, 4, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 7;
+          c.beginPath(); c.moveTo(260, 255); c.lineTo(225, 300); c.stroke();
+          c.beginPath(); c.moveTo(380, 255); c.lineTo(415, 300); c.stroke();
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(BI("adult on land", "स्थल पर वयस्क"), 320, 345);
+        }
+        const STG = ["Fertilisation", "Zygote", "Larva", "Metamorphosis", "Adult"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif";
+        c.fillText(STG[k], 320, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("frog life cycle", "मेंढक जीवन चक्र"), 320, 385);
+        return;
+      }
       if (mode === "division") {
         const st = +ranges[0].value, mei = divKind === "meiosis";
         /* cell outline(s) */
