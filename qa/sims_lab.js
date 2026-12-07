@@ -1505,4 +1505,99 @@ for (const rid of b32Reuse) {
   assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
 }
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* Batch33 — typeof/power/thumb/acdc + reuse loop (mixtures, work-energy,
+   magnetism, repro, heredity, control, life, earth) */
+{
+  const R = ov => [...ov.querySelectorAll(".sim-read b")].map(x => x.textContent);
+  const OUT = ov => [...ov.querySelectorAll(".sim-ctl output")].map(x => x.textContent);
+
+  /* mixLab typeof (c9_mixtures_5_1): solution → colloid */
+  EVSIMS.open("c9_mixtures_5_1");
+  let ov = document.querySelector(".simmodal");
+  let typeofReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Solution", "typeof default kind");
+  assert.strictEqual(typeofReads[0], "Stable — never settles", "typeof solution stability");
+  assert(typeofReads[1].includes("1 nm"), "typeof solution size");
+  let sld = ov.querySelector(".sim-ctl input");
+  sld.value = "2"; sld.dispatchEvent(new window.Event("input", { bubbles: true }));
+  typeofReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Colloid", "typeof colloid kind");
+  assert(typeofReads[1].includes("1–100 nm"), "typeof colloid size");
+  sld.value = "1"; sld.dispatchEvent(new window.Event("input", { bubbles: true }));
+  typeofReads = R(ov);
+  assert(typeofReads[0].includes("Settles"), "typeof suspension settles");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "typeof closes cleanly");
+  console.log("b33 typeof: solution/suspension/colloid reads PASS");
+
+  /* workLab power (c9_work_energy_7_8): P = W/t */
+  EVSIMS.open("c9_work_energy_7_8");
+  ov = document.querySelector(".simmodal");
+  let pwReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "500 J", "power default W");
+  assert.strictEqual(OUT(ov)[1], "10 s", "power default t");
+  assert.strictEqual(pwReads[0], "50 W", "power default P");
+  const pwS = ov.querySelectorAll(".sim-ctl input");
+  pwS[0].value = "1000"; pwS[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+  pwS[1].value = "1"; pwS[1].dispatchEvent(new window.Event("input", { bubbles: true }));
+  pwReads = R(ov);
+  assert.strictEqual(pwReads[0], "1000 W", "power P = W/t");
+  assert(ov.querySelector(".sim-eq").textContent.includes("1000 J / 1 s"), "power equation");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "power closes cleanly");
+  console.log("b33 power: W/t → P PASS");
+
+  /* magLab thumb (c10_magnetism_12_3): out-of-page → anticlockwise */
+  EVSIMS.open("c10_magnetism_12_3");
+  ov = document.querySelector(".simmodal");
+  let thReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Out of page", "thumb default");
+  assert(thReads[0].includes("Anticlockwise"), "thumb curl default");
+  sld = ov.querySelector(".sim-ctl input");
+  sld.value = "0"; sld.dispatchEvent(new window.Event("input", { bubbles: true }));
+  thReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Into page", "thumb into page");
+  assert(thReads[0].includes("Clockwise"), "thumb curl into page");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "thumb closes cleanly");
+  console.log("b33 thumb: rule directions PASS");
+
+  /* magLab acdc (c10_magnetism_12_7): DC → AC50 Hz */
+  EVSIMS.open("c10_magnetism_12_7");
+  ov = document.querySelector(".simmodal");
+  let acReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "DC", "acdc default");
+  assert(acReads[0].includes("Steady"), "acdc DC steady");
+  sld = ov.querySelector(".sim-ctl input");
+  sld.value = "1"; sld.dispatchEvent(new window.Event("input", { bubbles: true }));
+  acReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "AC", "acdc to AC");
+  assert(acReads[0].includes("50 Hz"), "acdc AC frequency");
+  assert(ov.querySelector(".sim-eq").textContent.includes("sin"), "acdc AC equation");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "acdc closes cleanly");
+  console.log("b33 acdc: DC/AC PASS");
+
+  /* reuse loop — every remaining b33 registry key mounts and populates */
+  const b33Reuse = ["c9_mixtures_5_2", "c9_mixtures_5_3", "c9_mixtures_5_6",
+    "c9_mixtures_5_8", "c9_mixtures_5_9", "c9_mixtures_5_10",
+    "c9_work_energy_7_2", "c9_work_energy_7_3", "c9_work_energy_7_4",
+    "c9_work_energy_7_5", "c9_work_energy_7_6",
+    "c10_magnetism_12_1", "c10_magnetism_12_5", "c10_magnetism_12_6",
+    "c10_magnetism_12_8", "c10_magnetism_12_9",
+    "c10_repro_7_1", "c10_heredity_8_1", "c10_heredity_8_2", "c10_heredity_8_5",
+    "c10_control_6_5", "c10_control_6_7", "c10_control_6_8",
+    "c10_life_5_1", "c10_life_5_3", "c10_life_5_6",
+    "c9_earth_13_6", "c9_earth_13_8"];
+  for (const rid of b33Reuse) {
+    assert.strictEqual(EVSIMS.has(rid), true, "b33 reuse missing " + rid);
+    EVSIMS.open(rid);
+    ov = document.querySelector(".simmodal");
+    assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " populated");
+    ov.querySelector(".simmodal-close").click();
+    assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+  }
+}
+
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

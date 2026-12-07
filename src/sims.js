@@ -203,7 +203,40 @@ const EVSIMS = (() => {
     c9_atom_8_6: { label: () => BI("Mass Number", "\u0926\u094d\u0930\u0935\u094d\u092f\u092e\u093e\u0928 \u0938\u0902\u0916\u094d\u092f"), mount: b => atomLab("numbers", b) },
     c9_atom_8_9: { label: () => BI("Isotopes & Isobars", "\u0938\u092e\u093e\u0928\u0941\u092a\u093e\u0924 \u0935 \u0938\u092e\u092d\u093e\u0930\u0940\u092a\u0924"), mount: b => atomLab("numbers", b) },
     c10_reactions_1_7: { label: () => BI("Oxidation & Reduction", "\u091c\u093e\u0930\u094d\u0915\u0940\u0915\u0930\u0923 \u0935 \u0905\u092a\u091a\u092f\u0928"), mount: b => chemLab("displace", b) },
-    c10_reactions_1_9: { label: () => BI("Corrosion & Rancidity", "\u091c\u0902\u0917 \u0935 \u0935\u093f\u0915\u0943\u0924\u0924\u093e"), mount: b => chemLab("corrosion", b) }
+    c10_reactions_1_9: { label: () => BI("Corrosion & Rancidity", "\u091c\u0902\u0917 \u0935 \u0935\u093f\u0915\u0943\u0924\u0924\u093e"), mount: b => chemLab("corrosion", b) },
+    /* Batch33 — typeof/power/thumb/acdc + mixtures/work/magnetism + fills */
+    c9_mixtures_5_1: { label: () => BI("Solution vs Suspension vs Colloid", "विलयन, निलंबन व कोलॉइడ"), mount: b => mixLab("typeof", b) },
+    c9_mixtures_5_2: { label: () => BI("Types of Mixtures", "मिश्रण के प्रकार"), mount: b => mixLab("typeof", b) },
+    c9_mixtures_5_3: { label: () => BI("Stability & Particle Size", "स्थिरता व कण आकार"), mount: b => mixLab("typeof", b) },
+    c9_mixtures_5_6: { label: () => BI("Concentration by Mass", "द्रव्यमान सांद्रता"), mount: b => mixLab("masspct", b) },
+    c9_mixtures_5_8: { label: () => BI("Separating Mixtures — Steps", "मिश्रण पृथक्करण — चरण"), mount: b => pureLab("separating", b) },
+    c9_mixtures_5_9: { label: () => BI("Separation Techniques", "पृथक्करण विधियाँ"), mount: b => pureLab("separating", b) },
+    c9_mixtures_5_10: { label: () => BI("Tyndall Effect", "टिंडल प्रभाव"), mount: b => mixLab("tyndall", b) },
+    c9_work_energy_7_2: { label: () => BI("Work at an Angle — Sign", "कोण पर कार्य — चिह्न"), mount: b => workLab("work", b) },
+    c9_work_energy_7_3: { label: () => BI("Work Done by a Pendulum", "पेंडुलम द्वारा कार्य"), mount: b => workLab("pendulum", b) },
+    c9_work_energy_7_4: { label: () => BI("Energy in the Swing", "झूले में ऊर्जा"), mount: b => workLab("pendulum", b) },
+    c9_work_energy_7_5: { label: () => BI("Height & Speed Exchange", "ऊँचाई व गति आदान-प्रदान"), mount: b => workLab("pendulum", b) },
+    c9_work_energy_7_6: { label: () => BI("Conservation in Motion", "गति में संरक्षण"), mount: b => workLab("pendulum", b) },
+    c9_work_energy_7_8: { label: () => BI("Power = Work / Time", "शक्ति = कार्य / समय"), mount: b => workLab("power", b) },
+    c10_magnetism_12_1: { label: () => BI("Field Around a Wire", "तार के चारों ओर क्षेत्र"), mount: b => magLab("straight", b) },
+    c10_magnetism_12_3: { label: () => BI("Right-hand Thumb Rule", "दाएँ हाथ का अँगूठा नियम"), mount: b => magLab("thumb", b) },
+    c10_magnetism_12_5: { label: () => BI("Solenoid Field", "सोलेनॉइड क्षेत्र"), mount: b => magLab("straight", b) },
+    c10_magnetism_12_6: { label: () => BI("Field Direction by Grip", "पकड़ से क्षेत्र दिशा"), mount: b => magLab("thumb", b) },
+    c10_magnetism_12_7: { label: () => BI("DC vs AC Supply", "DC व AC आपूर्ति"), mount: b => magLab("acdc", b) },
+    c10_magnetism_12_8: { label: () => BI("Magnets in Circuits", "परिपथों में चुंबक"), mount: b => circuitLab("parallel", b) },
+    c10_magnetism_12_9: { label: () => BI("Mains Frequency", "मुख्य आपूर्ति आवृत्ति"), mount: b => magLab("acdc", b) },
+    c10_repro_7_1: { label: () => BI("Variations — the Raw Material", "विविधताएँ — कच्चा माल"), mount: b => bioLab("variation", b) },
+    c10_heredity_8_1: { label: () => BI("Monohybrid Cross", "एक-लक्षण संकरण"), mount: b => genLab("mono", b) },
+    c10_heredity_8_2: { label: () => BI("Punnett Square", "पनेट वर्ग"), mount: b => genLab("mono", b) },
+    c10_heredity_8_5: { label: () => BI("Test Cross", "परीक्षण संकरण"), mount: b => genLab("mono", b) },
+    c10_control_6_5: { label: () => BI("Neuron — the signalling cell", "तंत्रिका कोशिका — संकेतन"), mount: b => nerveLab("neuron", b) },
+    c10_control_6_7: { label: () => BI("Plant Hormones", "पादप हार्मोन"), mount: b => plantLab("hormone", b) },
+    c10_control_6_8: { label: () => BI("Reflex Arc", "प्रतिवर्ती चाप"), mount: b => nerveLab("reflex", b) },
+    c10_life_5_1: { label: () => BI("Photosynthesis Inputs", "प्रकाश संश्लेषण इनपुट"), mount: b => lifeLab("photo", b) },
+    c10_life_5_3: { label: () => BI("Digestion Journey", "पाचन यात्रा"), mount: b => lifeLab("digest", b) },
+    c10_life_5_6: { label: () => BI("Respiration & Gas Exchange", "श्वसन व गैस विनिमय"), mount: b => lifeLab("resp", b) },
+    c9_earth_13_6: { label: () => BI("Photosynthesis in Plants", "पादपों में प्रकाश संश्लेषण"), mount: b => lifeLab("photo", b) },
+    c9_earth_13_8: { label: () => BI("Energy Flow in Plants", "पादपों में ऊर्जा प्रवाह"), mount: b => lifeLab("photo", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -3222,7 +3255,13 @@ const EVSIMS = (() => {
      Magnetism labs — batch 21: straight wire + loop/solenoid.
      ============================================================ */
   function magLab(mode, body) {
-    const hint = mode === "straight"
+    const hint = mode === "thumb"
+      ? BI("Grip the wire — thumb along current, fingers curl with the field.",
+           "तार पकड़ें — अँगूठा धारा की ओर, उँगलियाँ क्षेत्र की ओर मुड़ें।")
+      : mode === "acdc"
+      ? BI("DC flows one way — AC flips direction every cycle.",
+           "DC एक ओर बहती — AC हर चक्र में दिशा बदलती।")
+      : mode === "straight"
       ? BI("More current — tighter, stronger concentric circles.",
            "अधिक धारा — घने व बलवत्तर वृत्त।")
       : BI("Loop or solenoid — the field inside adds up.",
@@ -3231,6 +3270,12 @@ const EVSIMS = (() => {
     if (mode === "straight") controls =
       '<label class="sim-ctl"><span>' + BI("Current (A)", "धारा (A)") + '</span>' +
       '<input type="range" min="1" max="10" step="1" value="5"><output>5</output></label>';
+    if (mode === "thumb") controls =
+      '<label class="sim-ctl"><span>' + BI("Current", "धारा") + '</span>' +
+      '<input type="range" min="0" max="1" step="1" value="1"><output>Out of page</output></label>';
+    if (mode === "acdc") controls =
+      '<label class="sim-ctl"><span>' + BI("Supply", "आपूर्ति") + '</span>' +
+      '<input type="range" min="0" max="1" step="1" value="0"><output>DC</output></label>';
     if (mode === "loop") controls =
       '<label class="sim-ctl"><span>' + BI("Current (A)", "धारा (A)") + '</span>' +
       '<input type="range" min="1" max="10" step="1" value="5"><output>5</output></label>' +
@@ -3273,6 +3318,30 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "thumb") {
+        const out = +ranges[0].value === 1;
+        outs[0].textContent = out ? "Out of page" : "Into page";
+        reads[0].textContent = out ? BI("Anticlockwise curl", "प्रतिघडी दिशा") : BI("Clockwise curl", "दक्षिणावर्त दिशा");
+        reads[1].textContent = BI("Field lines curl around", "क्षेत्र रेखाएँ चारों ओर घूमती");
+        labA.textContent = BI("Curl direction", "मुड़न की दिशा");
+        labB.textContent = BI("Field", "क्षेत्र");
+        eq.textContent = "right-hand thumb rule: thumb = I, fingers = B";
+        chip.textContent = BI("same rule for loops — fingers show B inside",
+                              "लूप के लिए भी वही — उँगलियाँ भीतर B दिखाती");
+        return;
+      }
+      if (mode === "acdc") {
+        const ac = +ranges[0].value === 1;
+        outs[0].textContent = ac ? "AC" : "DC";
+        reads[0].textContent = ac ? BI("Reverses every cycle (50 Hz)", "हर चक्र में उलटती (50 Hz)") : BI("Steady one direction", "स्थिर एक दिशा");
+        reads[1].textContent = ac ? BI("Transformers work on AC", "ट्रांसफ़ॉर्मर AC पर चलते") : BI("Cells & batteries give DC", "सेल व बैटरी DC देती");
+        labA.textContent = BI("Behaviour", "व्यवहार");
+        labB.textContent = BI("Used by", "उपयोग");
+        eq.textContent = ac ? "V(t) = V₀ sin(2π f t) · f =50 Hz" : "V(t) = V₀ (constant)";
+        chip.textContent = ac ? BI("household mains — steps voltage up/down", "घरेलू लाइन — वोल्टेज बढ़ाती/घटाती")
+                              : BI("electrochemical cells — steady EMF", "रासायनिक सेल — स्थिर EMF");
+        return;
+      }
       const I = +ranges[0].value;
       outs[0].textContent = I;
       if (mode === "straight") {
@@ -3306,6 +3375,93 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "thumb") {
+        const out = +ranges[0].value === 1;
+        /* wire cross-section */
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(320, 60); c.lineTo(320, 340); c.stroke();
+        c.fillStyle = "#0a1826"; c.beginPath(); c.arc(320, 200, 30, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+        c.beginPath(); c.arc(320, 200, 30, 0, Math.PI * 2); c.stroke();
+        if (out) {
+          /* dot = current out */
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(320, 200, 10, 0, Math.PI * 2); c.fill();
+          /* anticlockwise arrows */
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 4;
+          for (let k = 0; k < 4; k++) {
+            const a0 = (k / 4) * Math.PI * 2 + pulse * 0.8;
+            c.beginPath(); c.arc(320, 200, 90, a0, a0 + 1.1); c.stroke();
+            const ax2 = 320 + Math.cos(a0 + 1.1) * 90, ay2 = 200 + Math.sin(a0 + 1.1) * 90;
+            const ta = a0 + 1.1 + Math.PI / 2;
+            c.beginPath();
+            c.moveTo(ax2, ay2);
+            c.lineTo(ax2 - Math.cos(ta) * 14 + Math.sin(ta) * 8, ay2 - Math.sin(ta) * 14 - Math.cos(ta) * 8);
+            c.stroke();
+          }
+          c.fillStyle = "#4fd1a5"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("I out of page · anticlockwise B", "I बाहर · प्रतिघडी B"), 320, 350);
+        } else {
+          /* cross = into page */
+          c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(306, 186); c.lineTo(334, 214);
+          c.moveTo(334, 186); c.lineTo(306, 214); c.stroke();
+          /* clockwise arrows */
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+          for (let k = 0; k < 4; k++) {
+            const a0 = (k / 4) * Math.PI * 2 - pulse * 0.8;
+            c.beginPath(); c.arc(320, 200, 90, a0, a0 - 1.1); c.stroke();
+            const ax2 = 320 + Math.cos(a0 - 1.1) * 90, ay2 = 200 + Math.sin(a0 - 1.1) * 90;
+            const ta = a0 - 1.1 - Math.PI / 2;
+            c.beginPath();
+            c.moveTo(ax2, ay2);
+            c.lineTo(ax2 - Math.cos(ta) * 14 + Math.sin(ta) * 8, ay2 - Math.sin(ta) * 14 - Math.cos(ta) * 8);
+            c.stroke();
+          }
+          c.fillStyle = "#7fd0ef"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("I into page · clockwise B", "I भीतर · दक्षिणावर्त B"), 320, 350);
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("right-hand thumb rule", "दाएँ हाथ का अँगूठा नियम"), 320, 60);
+        return;
+      }
+      if (mode === "acdc") {
+        const ac = +ranges[0].value === 1;
+        /* axes */
+        c.strokeStyle = "#41607c"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(80, 200); c.lineTo(580, 200); c.stroke();
+        c.beginPath(); c.moveTo(100, 90); c.lineTo(100, 320); c.stroke();
+        c.fillStyle = "#9fc3dd"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "left";
+        c.fillText("V", 84, 84); c.fillText("t", 574, 216);
+        if (!ac) {
+          /* steady line */
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(100, 200); c.lineTo(580, 200); c.stroke();
+          c.fillStyle = "#4fd1a5"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("constant V", "स्थिर V"), 340, 160);
+        } else {
+          /* animated sine */
+          c.strokeStyle = "#ffd166"; c.lineWidth = 5;
+          c.beginPath();
+          for (let x2 = 0; x2 <= 480; x2 += 4) {
+            const y2 = 200 - Math.sin((x2 / 480) * Math.PI * 6 - pulse * 4) * 90;
+            if (x2 === 0) c.moveTo(100 + x2, y2); else c.lineTo(100 + x2, y2);
+          }
+          c.stroke();
+          c.fillStyle = "#ffd166"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("flips every cycle ·50 Hz", "हर चक्र में उलटती ·50 Hz"), 340, 84);
+          /* zero-cross markers */
+          for (let k = 1; k < 6; k++) {
+            const x2 = 100 + (k / 6) * 480;
+            c.fillStyle = "#5b7893";
+            c.beginPath(); c.arc(x2, 200, 5, 0, Math.PI * 2); c.fill();
+          }
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(ac ? BI("mains supply — transformers, motors", "घरेलू आपूर्ति — ट्रांसफ़ॉर्मर, मोटर")
+                      : BI("battery supply — electronics", "बैटरी आपूर्ति — इलेक्ट्रॉनिक्स"), 340, 385);
+        return;
+      }
       const I = +ranges[0].value;
       if (mode === "straight") {
         const cx2 = 320, cy2 = 200;
@@ -6736,7 +6892,9 @@ const EVSIMS = (() => {
       pendulum: BI("Same energy, changing form — height buys speed.",
                    "वही ऊर्जा, रूप बदलता — ऊँचाई चाल खरीदती है।"),
       machine: BI("A longer effort arm or more strands — less effort.",
-                  "लंबा प्रयास-भुजा या अधिक तंतु — कम प्रयास।")
+                  "लंबा प्रयास-भुजा या अधिक तंतु — कम प्रयास।"),
+      power: BI("Same work, less time — more power.",
+                "वही कार्य, कम समय — अधिक शक्ति।")
     }[mode];
     let controls = "";
     if (mode === "work") controls =
@@ -6749,6 +6907,11 @@ const EVSIMS = (() => {
     if (mode === "pendulum") controls =
       '<label class="sim-ctl"><span>' + BI("Release height", "छोड़ने की ऊँचाई") + '</span>' +
       '<input type="range" min="5" max="50" step="1" value="20"><output>20 cm</output></label>';
+    if (mode === "power") controls =
+      '<label class="sim-ctl"><span>' + BI("Work done", "किया कार्य") + '</span>' +
+      '<input type="range" min="10" max="1000" step="10" value="500"><output>500 J</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Time taken", "लिया समय") + '</span>' +
+      '<input type="range" min="1" max="50" step="1" value="10"><output>10 s</output></label>';
     if (mode === "machine") controls = '<div class="w-ctl"></div>';
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Work & energy · कार्य व ऊर्जा"></canvas></div>' +
@@ -6793,6 +6956,21 @@ const EVSIMS = (() => {
       update();
     }
     function update() {
+      if (mode === "power") {
+        const W = +ranges[0].value, t = +ranges[1].value;
+        outs[0] = ranges[0].nextElementSibling; outs[1] = ranges[1].nextElementSibling;
+        outs[0].textContent = W + " J"; outs[1].textContent = t + " s";
+        const P = W / t;
+        reads[0].textContent = Number(P.toPrecision(4)) + " W";
+        reads[1].textContent = P >= 75 ? BI("≥ a person climbing stairs", "एक व्यक्ति सीढ़ियाँ चढ़ने जितना")
+          : P >= 60 ? BI("≈ a LED bulb", "≈ एक LED बल्ब")
+                    : BI("gentle — a fan on low", "हल्का — धीमा पंखा");
+        labA.textContent = BI("Power", "शक्ति");
+        labB.textContent = BI("Compared to", "तुलना");
+        eq.textContent = "P = W / t = " + W + " J / " + t + " s = " + Number(P.toPrecision(4)) + " W";
+        chip.textContent = BI("1 watt = 1 joule every second", "1 वाट = हर सेकंड1 जूल");
+        return;
+      }
       if (mode === "work") {
         const F = +ranges[0].value, s = +ranges[1].value, th = +ranges[2].value;
         outs[0] = ranges[0].nextElementSibling; outs[1] = ranges[1].nextElementSibling; outs[2] = ranges[2].nextElementSibling;
@@ -6850,6 +7028,38 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "power") {
+        const W = +ranges[0].value, t = +ranges[1].value;
+        const P = W / t;
+        /* big P */
+        c.fillStyle = "#ffd166"; c.font = "700 64px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(Number(P.toPrecision(4)) + " W", 320, 130);
+        /* W and t bars */
+        c.fillStyle = "#4fd1a5";
+        c.fillRect(110, 180, (W / 1000) * 420, 34);
+        c.fillStyle = "#0a1826"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "left";
+        c.fillText("W = " + W + " J", 120, 203);
+        c.fillStyle = "#7fd0ef";
+        c.fillRect(110, 240, (t / 50) * 420, 34);
+        c.fillStyle = "#0a1826";
+        c.fillText("t = " + t + " s", 120, 263);
+        /* device comparison scale */
+        c.strokeStyle = "#41607c"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(110, 330); c.lineTo(530, 330); c.stroke();
+        const marks = [[60, "bulb"], [75, "climb"], [750, "heater"]];
+        marks.forEach((mk, i2) => {
+          const x2 = 110 + Math.min(1, mk[0] / 800) * 420;
+          c.fillStyle = "#9fc3dd"; c.font = "600 11px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(mk[1], x2, 352);
+          c.beginPath(); c.arc(x2, 330, 5, 0, Math.PI * 2); c.fill();
+        });
+        const px2 = 110 + Math.min(1, P / 800) * 420;
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.moveTo(px2, 310); c.lineTo(px2 - 8, 294); c.lineTo(px2 + 8, 294); c.closePath(); c.fill();
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("P = W / t — power meter", "P = W / t — शक्ति माप"), 320, 385);
+        return;
+      }
       if (mode === "work") {
         const F = +ranges[0].value, s = +ranges[1].value, th = +ranges[2].value;
         const rad = th * Math.PI / 180;
@@ -7270,7 +7480,9 @@ const EVSIMS = (() => {
       masspct: BI("Mass of solute over total mass, times a hundred.",
                   "द्रव्य का द्रव्यमान कुल द्रव्यमान पर, गुणा सौ।"),
       filter: BI("Sand stays on the paper — clear water runs through.",
-                 "रेत कागज़ पर रहती है — साफ़ जल नीचे चलता है।")
+                 "रेत कागज़ पर रहती है — साफ़ जल नीचे चलता है।"),
+      typeof: BI("Solution, suspension or colloid — watch the particles.",
+                 "विलयन, निलंबन या कोलॉइड — कण देखें।")
     }[mode];
     let controls = "";
     if (mode === "tyndall") controls =
@@ -7284,6 +7496,9 @@ const EVSIMS = (() => {
       '<input type="range" min="0" max="100" step="1" value="25"><output>25 g</output></label>' +
       '<label class="sim-ctl"><span>' + BI("Solvent mass", "विलायक द्रव्यमान") + '</span>' +
       '<input type="range" min="0" max="200" step="1" value="75"><output>75 g</output></label>';
+    if (mode === "typeof") controls =
+      '<label class="sim-ctl"><span>' + BI("Mixture type", "मिश्रण प्रकार") + '</span>' +
+      '<input type="range" min="0" max="2" step="1" value="0"><output>Solution</output></label>';
     if (mode === "filter") controls =
       '<label class="sim-ctl"><span>' + BI("Mixture poured", "डाला मिश्रण") + '</span>' +
       '<input type="range" min="0" max="100" step="1" value="50"><output>50 ml</output></label>';
@@ -7309,6 +7524,27 @@ const EVSIMS = (() => {
     let mixKind = "s"; /* tyndall: s = solution, c = colloid */
 
     function update() {
+      if (mode === "typeof") {
+        const KINDS = ["Solution", "Suspension", "Colloid"];
+        const ki = +ranges[0].value;
+        outs[0].textContent = KINDS[ki];
+        reads[0].textContent = ki === 0 ? BI("Stable — never settles", "स्थिर — कभी नहीं बैठता")
+          : ki === 1 ? BI("Settles on standing", "रखने पर बैठ जाता")
+                     : BI("Stable — no settling", "स्थिर — बैठता नहीं");
+        reads[1].textContent = ki === 0 ? BI("<1 nm · not filtered", "<1 nm · छान नहीं")
+          : ki === 1 ? BI(">100 nm · visible", ">100 nm · दिखते")
+                     : BI("1–100 nm · beam shows", "1–100 nm · किरण दिखती");
+        labA.textContent = BI("Stability", "स्थिरता");
+        labB.textContent = BI("Particle size", "कण आकार");
+        eq.textContent = ki === 0 ? "solute dissolved uniformly (homogeneous)"
+          : ki === 1 ? "large particles suspended (heterogeneous)"
+                     : "mid-size particles dispersed (heterogeneous)";
+        chip.textContent = ki === 2 ? BI("Tyndall effect: beam visible only here",
+                                         "टिंडल प्रभाव: केवल यहाँ किरण दिखती")
+          : ki === 1 ? BI("shake → cloudy, then settles", "हिलाएँ → दूधिया, फिर बैठता")
+                     : BI("one phase — cannot be separated by filtration", "एक चरण — छान से अलग नहीं");
+        return;
+      }
       if (mode === "tyndall") {
         const dens = +ranges[0].value;
         outs[0].textContent = dens;
@@ -7351,6 +7587,44 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "typeof") {
+        const ki = +ranges[0].value;
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
+        c.beginPath();
+        c.moveTo(200, 90); c.lineTo(200, 330); c.lineTo(440, 330); c.lineTo(440, 90);
+        c.stroke();
+        c.fillStyle = ki === 0 ? "rgba(30,136,229,.45)" : ki === 1 ? "rgba(120,140,160,.35)" : "rgba(79,209,165,.3)";
+        c.fillRect(204, 110, 232, 216);
+        if (ki === 0) {
+          c.fillStyle = "rgba(255,255,255,.25)"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("uniform — ions/molecules", "समान — आयन/अणु"), 320, 220);
+        } else if (ki === 1) {
+          c.fillStyle = "#8d6e63";
+          for (let k = 0; k < 26; k++) {
+            const x2 = 214 + (k * 37) % 212;
+            const t2 = ((pulse * 0.25 + k * 0.13) % 1);
+            const y2 = 120 + t2 * 190;
+            c.beginPath(); c.arc(x2, y2, 5, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = "#6d4c41"; c.fillRect(206, 314, 228, 14);
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText(BI("settling → sediment", "नीचे बैठता → तलछट"), 320, 76);
+        } else {
+          c.fillStyle = "#4fd1a5";
+          for (let k = 0; k < 18; k++) {
+            const x2 = 216 + (k * 53) % 208;
+            const y2 = 130 + ((k * 71) % 180) + Math.sin(pulse * 1.2 + k) * 6;
+            c.beginPath(); c.arc(x2, y2, 3.5, 0, Math.PI * 2); c.fill();
+          }
+          c.strokeStyle = "rgba(255,209,102,.85)"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(60, 200); c.lineTo(430, 200); c.stroke();
+          c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
+          c.fillText(BI("beam path visible", "किरण मार्ग दिखता"), 60, 184);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(["solution (homogeneous)", "suspension (settles)", "colloid (Tyndall)"][ki], 320, 385);
+        return;
+      }
       if (mode === "tyndall") {
         const dens = +ranges[0].value;
         const colloid = mixKind === "c";
