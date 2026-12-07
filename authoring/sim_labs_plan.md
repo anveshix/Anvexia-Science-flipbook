@@ -11,11 +11,11 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | Chapter | Spread decisions |
 |---|---|
 | c9_exploration (6) | ✅ variables & evidence (batch25 `c9_exploration_1_4`) · rest — (methodology reading) |
-| c9_cell (11) | ✅2_2 plant-vs-animal (D, explorer) · ✅2_4 membrane/osmosis (P) · ✅2_7 chloroplast → photosynthesis (P, alias) · ✅2_9 mitosis-vs-meiosis (D) · rest — (slug-world ids dead: chapters_generated overwrites WORLDS.c9_cell with numbered ids) |
+| c9_cell (11) | ✅2_2 plant-vs-animal (D, explorer) · ✅2_4 membrane/osmosis (P) · ✅2_7 chloroplast → photosynthesis (P, alias) · ✅2_9 mitosis-vs-meiosis (D) · ✅2_11 cell division & cancer (b34 reuse bioLab division) · rest (2_1/2_3/2_5/2_6/2_8/2_10 reading) |
 | c9_tissues (11) | ✅3_5 xylem/phloem (b3) · ✅ tissue types explorer (b26) · ✅ epi/con/mus (b28) · ✅ meri/phloem/musculoskeletal (b30) · ✅ simple permanent plant (b31 `3_4` new plant kind) ·9/11 · rest:3_2 levels +3_11 care (reading) |
-| c9_motion (9) | ✅4_2 walker (G) · ✅4_6 d–t graph (G) · ✅4_7 v–t graph (G) · ✅4_9 circular v/r (G) · ⬜4_3/4_4/4_5 covered by graph labs · ⬜4_1/4_8 — |
+| c9_motion (9) | ✅ **9/9 FULL** — walker (b2) · d–t (b2) · v–t (b2) · circular (b2) · frame of reference NEW mode (b34 `4_1`) · speed/velocity/acceleration NEW accel mode (b34 `4_3`,`4_4`,`4_5`) · kinematic equations graphical (b34 `4_8` accel area) |
 | c9_mixtures (10) | ✅ **10/10 FULL** — Tyndall beam (b3) · mass% (b3) · filtration (b3) · solution/suspension/colloid NEW typeof mode (b33 `5_1`,`5_2`,`5_3`) · mass% practice (b33 `5_6`) · separating steps (b33 `5_8`,`5_9` pureLab) · Tyndall (b33 `5_10`) |
-| c9_forces (9) | ✅6_4 balanced-vs-unbalanced (P) · ✅6_5 friction (P) · ✅6_7 F = ma (C) · ✅6_9 momentum (P) · ⬜6_1/6_2/6_3/6_6/6_8 — |
+| c9_forces (9) | ✅ **9/9 FULL** — balanced-vs-unbalanced (b4) · friction (b4) · F = ma (b4) · momentum (b4) · push/pull + effects + N1 inertia NEW mode (b34 `6_1`,`6_2`,`6_6`) · balanced reuse (b34 `6_3`) · N3 action–reaction NEW mode (b34 `6_8`) |
 | c9_work_energy (9) | ✅ **9/9 FULL** — W = Fs cosθ (b4) · pendulum conservation (b4) · lever/pulley MA (b4) · sign of work θ (b33 `7_2`) · pendulum energy chain (b33 `7_3`–`7_6`) · power = W/t NEW mode (b33 `7_8`) |
 | c9_atom (12) | ✅8_2_2 foil · ✅8_7 shells · ✅8_8 valency · ✅8_2_3 Bohr orbits (b32) · ✅ NEW atomic-numbers mode covering8_3,8_4,8_5,8_6,8_9 (b32) ·8/12 · rest: history (reading) |
 | c9_atomic_foundations (12) | ✅9_4_1/9_4_2 bonding (b10) · ✅ formula mode REAL (b31 — fixes b28 broken chemLab("formula") fallthrough) covering `9_5`,`9_5_1`,`9_5_2`,`9_7`,`9_8` + constant proportions `9_2` · ✅ conservation `9_1` balance · ✅ how-combine `9_4` · ✅ ionic props `9_6` ·11/12 · rest:9_3 Dalton (reading) |
@@ -33,7 +33,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | Chapter | Spread decisions |
 |---|---|
 | c10_reactions (9) | ✅balancing (b10) · ✅displacement (b10) · ✅redox via displacement (b32 `1_7`) · ✅corrosion/rancidity (b32 `1_9`) ·4/9 · rest: types/precipitation/exo-endothermic (reading) |
-| c10_acids (9) | ✅pH scale slider (C, on neutralisation spread) · ✅titration (C, batch14 `c10_acids_2_4`) · ✅indicators (D, on acids salts spread) · rest — |
+| c10_acids (9) | ✅pH scale slider (C, on neutralisation spread) · ✅titration (C, batch14 `c10_acids_2_4`) · ✅indicators (D, on acids salts spread) · ✅2_6 pH in everyday life (b34 reuse chemLab ph) · rest (2_1/2_2/2_7/2_8/2_9 — properties & compounds reading) |
 | c10_metals (8) | ✅3_3 reactivity (b14) · ✅3_5 extraction (b22) · ✅3_4/3_6 (b29) · ✅ corrosion NEW (b31 `3_7`) · ✅ chemical props (b31 `3_2` reactivity) · ✅ alloys (b31 `3_8` masspct) ·7/8 · rest:3_1 physical (reading) |
 | c10_carbon (16) | ✅ allotrope/homologous/micelle (b14–15) · ✅ covalent (b28) · ✅ bond order (b28) · ✅ combustion + catenation (b29) · ✅ **functional groups** alcohol/acid/ester + ethanol/ethanoic/ester/oxidation opens + hydrogenation/substitution/isomer reuses (b30) ·15/16 · rest: nomenclature (reading) |
 | c10_life (9) | ✅ photosynthesis inputs/outputs (D, batch15 `c10_life_5_2`) · ✅ transpiration (batch15 `c10_life_5_7`) · ✅ digestion flow (D, batch18 `c10_life_5_4`) · ✅ respiration (batch18 `c10_life_5_5`) · ✅5_1 photo inputs /5_3 digest /5_6 resp fills (b33 reuse) · rest (5_8/5_9) — |
@@ -42,9 +42,9 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c10_heredity (7) | ✅8_3 monohybrid Punnett (C, batch17 `c10_heredity_8_3`) · ✅8_4 dihybrid Punnett (C, batch17 `c10_heredity_8_4`) · ✅8_6 sex determination XY (D, batch17 `c10_heredity_8_6`) · ✅8_1/8_2/8_5 mono+Punnett+test cross fills (b33 reuse genLab mono) · rest (8_7 reading) — |
 | c10_light (10) | ✅ mirror formula lab (spread 4) · ✅0 laws of reflection angle (D, batch20 `reflection_light_travels_in_rays_laws`) · ✅5 Snell's law (D, batch20 `slab_refraction_refractive_inde`) · ✅8 lens formula (C, batch20 `lensformula_lens_formula_magnification`) · ✅9 lens power (C, batch20 `lenspower_power_of_a_lens_dioptre_co`) · ⬜1/2/3/6/7 covered or — |
 | c10_eye (8) | ✅ **8/8 FULL** — myopia+prism (b21) · hyper+dispersion+Tyndall (b28) · structure NEW (b31 `10_1`5-part tour) · accommodation (b31 `10_2` hyper) · twinkling (b31 `10_8` prism) |
-| c10_electricity (9) | ✅ Ohm's law (spread2) · ✅11_4 resistivity ρ (C, batch19 `c10_electricity_11_4`) · ✅11_5 series (C, batch19) · ✅11_6 parallel (C, batch19) · ✅11_7 Joule heating (C, batch19) · rest — |
+| c10_electricity (9) | ✅ Ohm's law (spread2) · ✅11_4 resistivity ρ (C, batch19 `c10_electricity_11_4`) · ✅11_5 series (C, batch19) · ✅11_6 parallel (C, batch19) · ✅11_7 Joule heating (C, batch19) · ✅11_1 current & potential difference (b34 reuse Ohm bench) · rest (11_2/11_8/11_9 — symbols/power/domestic) |
 | c10_magnetism (9) | ✅ **9/9 FULL** — straight-conductor (b21) · loop/solenoid (b21) · wire+solenoid fills (b33 `12_1`,`12_5`) · right-hand thumb NEW mode (b33 `12_3`,`12_6`) · DC vs AC NEW mode (b33 `12_7`,`12_9`) · magnets-in-circuits parallel reuse (b33 `12_8`) |
-| c10_env (7) | ✅13_3 ten-percent law (batch22) · ✅ biological magnification (batch27 `13_4`) · rest — |
+| c10_env (7) | ✅13_3 ten-percent law (batch22) · ✅ biological magnification (batch27 `13_4`) · ✅13_7 reduce/reuse/recycle (b34 reuse threeR) · rest (13_1/13_2/13_5/13_6 — ecosystem/ozone/waste) |
 | c10_periodic (5) | ✅P_5 trends (b23) · ✅P_1 D\u00f6bereiner triads NEW (b32) · ✅P_3 Mendeleev + P_4 modern law trends (b32) ·4/5 · rest: P_2 Newlands (reading) |
 | c10_sources (4) | ✅ **4/4 FULL** — conventional (b24) · solar + wind/hydro NEW renewable mode (b32 `S_2`,`S_3`) · biomass/biogas/nuclear (b32 `S_4` threeR) |
 | c10_sustainable (4) | ✅3Rs (b24 `M_4`) · ✅ manage-sustainably (b32 `M_1` threeR) · ✅ water harvesting (b32 `M_3` water cycle) ·3/4 · rest: M_2 forests (reading) |
