@@ -1692,4 +1692,98 @@ for (const rid of b32Reuse) {
 }
 
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 + inertia×1 + n3×1 + accel×1 + frame×1 + reuse10×10 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* Batch35 — ecosystem/ozone/waste/rxntype + reuse loop (env, reactions,
+   reproduction) */
+{
+  const R = ov => [...ov.querySelectorAll(".sim-read b")].map(x => x.textContent);
+  const OUT = ov => [...ov.querySelectorAll(".sim-ctl output")].map(x => x.textContent);
+
+  /* envLab ecosystem (c10_env_13_1): chain step → energy & role */
+  EVSIMS.open("c10_env_13_1");
+  let ov = document.querySelector(".simmodal");
+  let ecoReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Grass", "ecosystem default step");
+  assert.strictEqual(ecoReads[0], "100 J", "ecosystem producer energy");
+  assert.strictEqual(ecoReads[1], "producer", "ecosystem producer role");
+  assert(ov.querySelector(".sim-eq").textContent.includes("Sun → Grass"), "ecosystem chain eq");
+  const ecoS = ov.querySelector(".sim-ctl input");
+  ecoS.value = "5"; ecoS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  ecoReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Hawk", "ecosystem top step");
+  assert.strictEqual(ecoReads[0], "0.01 J", "ecosystem top energy");
+  assert.strictEqual(ecoReads[1], "top predator", "ecosystem top role");
+  assert(ov.querySelector(".sim-eq").textContent.includes("Snake → Hawk"), "ecosystem full chain");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "ecosystem closes cleanly");
+  console.log("b35 ecosystem: chain energy & roles PASS");
+
+  /* envLab ozone (c10_env_13_5): CFC → shield % */
+  EVSIMS.open("c10_env_13_5");
+  ov = document.querySelector(".simmodal");
+  let ozReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "20", "ozone default CFC");
+  assert.strictEqual(ozReads[0], "80%", "ozone default shield");
+  assert(ozReads[1].includes("healthy"), "ozone default state");
+  const ozS = ov.querySelector(".sim-ctl input");
+  ozS.value = "100"; ozS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  ozReads = R(ov);
+  assert.strictEqual(ozReads[0], "5%", "ozone min shield");
+  assert(ozReads[1].includes("hole"), "ozone hole state");
+  assert(ov.querySelector(".sim-eq").textContent.includes("Cl"), "ozone CFC equation");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "ozone closes cleanly");
+  console.log("b35 ozone: shield & CFC PASS");
+
+  /* envLab waste (c10_env_13_6): item → kind & route */
+  EVSIMS.open("c10_env_13_6");
+  ov = document.querySelector(".simmodal");
+  let wstReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Vegetable peel", "waste default item");
+  assert(wstReads[0].includes("biodegradable"), "waste peel kind");
+  assert.strictEqual(wstReads[1], "compost", "waste peel route");
+  const wstS = ov.querySelector(".sim-ctl input");
+  wstS.value = "4"; wstS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  wstReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Glass bottle", "waste glass item");
+  assert(wstReads[0].includes("non-biodegradable"), "waste glass kind");
+  assert(wstReads[1].includes("recycle"), "waste glass route");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "waste closes cleanly");
+  console.log("b35 waste: segregation PASS");
+
+  /* chemLab rxntype (c10_reactions_1_3): types & evidence */
+  EVSIMS.open("c10_reactions_1_3");
+  ov = document.querySelector(".simmodal");
+  let rxtReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Combination", "rxntype default");
+  assert(rxtReads[0].includes("white light"), "rxntype combination evidence");
+  assert(ov.querySelector(".sim-eq").textContent.includes("Mg"), "rxntype combination eq");
+  const rxtS = ov.querySelector(".sim-ctl input");
+  rxtS.value = "3"; rxtS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  rxtReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Exothermic", "rxntype exothermic");
+  assert(rxtReads[0].includes("heat"), "rxntype exothermic evidence");
+  assert(rxtReads[1].includes("endo"), "rxntype endo note");
+  rxtS.value = "2"; rxtS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  rxtReads = R(ov);
+  assert(rxtReads[0].includes("precipitate"), "rxntype precipitation evidence");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "rxntype closes cleanly");
+  console.log("b35 rxntype: types & evidence PASS");
+
+  /* reuse loop — remaining b35 registry keys */
+  const b35Reuse = ["c10_env_13_2", "c10_reactions_1_1", "c10_reactions_1_4",
+    "c10_reactions_1_6", "c10_reactions_1_8",
+    "c9_reproduction9_11_2", "c9_reproduction9_11_2_4"];
+  for (const rid of b35Reuse) {
+    assert.strictEqual(EVSIMS.has(rid), true, "b35 reuse missing " + rid);
+    EVSIMS.open(rid);
+    ov = document.querySelector(".simmodal");
+    assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " populated");
+    ov.querySelector(".simmodal-close").click();
+    assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+  }
+}
+
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 + inertia×1 + n3×1 + accel×1 + frame×1 + reuse10×10 + ecosystem×1 + ozone×1 + waste×1 + rxntype×1 + reuse11×7 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
