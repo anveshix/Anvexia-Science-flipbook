@@ -312,7 +312,25 @@ const EVSIMS = (() => {
     c9_exploration_1_5: { label: () => BI("Models Connect Unseen to Seen", "मॉडल अदृश्य को दृश्य जोड़ते"), mount: b => explLab("method", b) },
     c9_exploration_1_6: { label: () => BI("Science Links Maths, Tech & Society", "विज्ञान गणित, प्रौद्योगिकी व समाज जोड़ता"), mount: b => explLab("method", b) },
     c9_reproduction9_11_2_5: { label: () => BI("Fertilisation & Seed Formation", "निषेचन व बीज निर्माण"), mount: b => plantLab("fertilisation", b) },
-    c9_reproduction9_11_3: { label: () => BI("Sexual Reproduction in Animals", "जंतुओं में लैंगिक प्रजनन"), mount: b => bioLab("animals", b) }
+    c9_reproduction9_11_3: { label: () => BI("Sexual Reproduction in Animals", "जंतुओं में लैंगिक प्रजनन"), mount: b => bioLab("animals", b) },
+    /* Batch41 — human/health/evolution + final FULL fills (X-policy covered clinically) */
+    c9_reproduction9_11_5: { label: () => BI("Reproduction in Human Beings", "मानवों में प्रजनन"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_1: { label: () => BI("Reproductive Maturity (Puberty)", "प्रजनन परिपक्वता (किशोरावस्था)"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_2: { label: () => BI("Male Reproductive System", "नर प्रजनन तंत्र"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_3: { label: () => BI("Female Reproductive System", "मादा प्रजनन तंत्र"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_4: { label: () => BI("How Reproductive Cells Are Made", "प्रजनन कोशिकाएँ कैसे बनती"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_5: { label: () => BI("When a Sperm Meets an Egg", "शुक्राणु–अंडा मिलन"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_6: { label: () => BI("When an Egg Is Not Fertilised", "अनिषेचित अंडा — मासिक धर्म"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_7: { label: () => BI("Pregnancy and Childbirth", "गर्भावस्था व प्रसव"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_8: { label: () => BI("Mother's Health in Pregnancy", "गर्भ में माँ का स्वास्थ्य"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_9: { label: () => BI("What Sexual Maturity Means", "लैंगिक परिपक्वता का अर्थ"), mount: b => bioLab("human", b) },
+    c9_reproduction9_11_5_10: { label: () => BI("Preventing Pregnancy & Infection", "गर्भ व संक्रमण रोकथाम"), mount: b => bioLab("health", b) },
+    c10_repro_7_5: { label: () => BI("Human Male Reproductive System", "मानव नर प्रजनन तंत्र"), mount: b => bioLab("human", b) },
+    c10_repro_7_6: { label: () => BI("Human Female Reproductive System", "मानव मादा प्रजनन तंत्र"), mount: b => bioLab("human", b) },
+    c10_repro_7_7: { label: () => BI("Fertilisation, Embryo & Menstrual Cycle", "निषेचन, भ्रूण व मासिक चक्र"), mount: b => bioLab("human", b) },
+    c10_repro_7_8: { label: () => BI("Reproductive Health & Contraception", "प्रजनन स्वास्थ्य व गर्भनिरोधन"), mount: b => bioLab("health", b) },
+    c10_repro_7_9: { label: () => BI("HIV, AIDS & Women's Health", "HIV, AIDS व महिला स्वास्थ्य"), mount: b => bioLab("health", b) },
+    c10_heredity_8_7: { label: () => BI("Evolution: Evidence & Formative", "विकास: प्रमाण व रचनात्मक"), mount: b => bioLab("evolution", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -7811,12 +7829,27 @@ const EVSIMS = (() => {
       veg: BI("A piece of the parent grows into a new plant.",
               "माता-पिता का टुकड़ा नया पौधा बनता।"),
       animals: BI("Frog to tadpole to frog — or fertilisation held inside.",
-                  "मेंढक → टैडपोल → मेंढक — या भीतर निषेचन।")
+                  "मेंढक → टैडपोल → मेंढक — या भीतर निषेचन।"),
+      human: BI("Textbook schematic of human reproduction — systems, cells, sequence.",
+                "मानव प्रजनन की पाठ्यक्रम-आधारित रूपरेखा — तंत्र, कोशिकाएँ, क्रम।"),
+      health: BI("Protection is a method, not a myth — know the options.",
+                 "सुरक्षा विधि है, अफ़वाह नहीं — विकल्प जानें।"),
+      evolution: BI("Evidence stacks up — homologues, fossils, embryos, selection.",
+                    "प्रमाण जुटते — समरूप अंग, जीवाश्म, भ्रूण, चयन।")
     }[mode];
     let controls = "";
     if (mode === "animals") controls =
       '<label class="sim-ctl"><span>' + BI("Life stage", "जीवन चरण") + '</span>' +
       '<input type="range" min="0" max="4" step="1" value="0"><output>Fertilisation</output></label>';
+    if (mode === "human") controls =
+      '<label class="sim-ctl"><span>' + BI("Stage", "चरण") + '</span>' +
+      '<input type="range" min="0" max="7" step="1" value="0"><output>Puberty</output></label>';
+    if (mode === "health") controls =
+      '<label class="sim-ctl"><span>' + BI("Topic", "विषय") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="0"><output>Contraception</output></label>';
+    if (mode === "evolution") controls =
+      '<label class="sim-ctl"><span>' + BI("Evidence", "प्रमाण") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>Natural selection</output></label>';
     if (mode === "division") controls =
       '<div class="sim-seg" role="group" aria-label="Division type · विभाजन प्रकार">' +
       '<button type="button" data-dv="mitosis" aria-pressed="true">' + BI("Mitosis", "माइटोसिस") + '</button>' +
@@ -7864,6 +7897,121 @@ const EVSIMS = (() => {
     let divKind = "mitosis", poKind = "self", fiKind = "binary", vgKind = "cutting";
 
     function update() {
+      if (mode === "human") {
+        const STG = ["Puberty", "Male system", "Female system", "Gametes (meiosis)",
+                     "Fertilisation", "Menstruation", "Pregnancy", "Birth & lactation"];
+        const STG_HI = ["किशोरावस्था", "नर तंत्र", "मादा तंत्र", "युग्मक (मेयोसिस)",
+                        "निषेचन", "मासिक धर्म", "गर्भावस्था", "प्रसव व स्तनपान"];
+        const DO = ["hormones awaken the body — typically10–16 years",
+                    "testes make sperm + testosterone; ducts store and carry",
+                    "ovaries release eggs; uterus prepares a lining each cycle",
+                    "meiosis halves chromosome number — n =23 in each gamete",
+                    "sperm meets egg in the fallopian tube — zygote forms",
+                    "no implantation → lining sheds — the monthly cycle",
+                    "zygote implants; placenta feeds the growing foetus",
+                    "parturition ~40 weeks; lactation feeds the newborn"];
+        const DO_HI = ["हार्मोन शरीर जगाते — सामान्यतः10–16 वर्ष",
+                       "वृक्क शुक्राणु + टेस्टोस्टेरोन; नलिकाएँ भंडारण-वहन",
+                       "अंडाशय अंडे छोड़ते; गर्भाशय हर चक्र लाइनिंग तैयार",
+                       "मेयोसिस गुणसूत्र आधे — प्रत्येक युग्मक n =23",
+                       "नलिका में शुक्राणु + अंडा → युग्मज",
+                       "आरोपण नहीं → परत झड़ती — मासिक चक्र",
+                       "युग्मज आरोपित; प्लेसेंटा भ्रूण को पोषण",
+                       "प्रसव ~40 सप्ताह; स्तनपान नवजात को आहार"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(STG[k], STG_HI[k]);
+        reads[0].textContent = BI(DO[k], DO_HI[k]);
+        reads[1].textContent = k <= 2 ? BI("system diagram — NCERT labels",
+                                           "तंत्र आरेख — NCERT नाम")
+          : k === 3 ? BI("half the chromosomes — restores n at fertilisation",
+                         "आधे गुणसूत्र — निषेचन पर n बहाल")
+          : k === 5 ? BI("cycle ~28 days if not pregnant",
+                         "गर्भ न हो तो चक्र ~28 दिन")
+          : BI("viable pregnancy needs care & check-ups",
+               "सुरक्षित गर्भ के लिए देखभाल व जाँच");
+        labA.textContent = BI("What happens", "क्या होता");
+        labB.textContent = BI("Textbook note", "पाठ्यक्रम टिप्पणी");
+        eq.textContent = STG[k] + " · " + BI("human reproduction", "मानव प्रजनन");
+        chip.textContent = k === 0 ? BI("puberty — reproductive maturity begins",
+                                        "किशोरावस्था — प्रजनन परिपक्वता शुरू")
+          : k === 4 ? BI("fertilisation is internal in humans",
+                         "मानव में निषेचन आंतरिक")
+          : k === 7 ? BI("parturition + lactation complete the cycle",
+                         "प्रसव + स्तनपान चक्र पूर्ण")
+                    : BI("NCERT Class IX & X — reproduction",
+                         "NCERT कक्षा IX व X — प्रजनन");
+        return;
+      }
+      if (mode === "health") {
+        const TOP = ["Contraception", "Preventing infection", "HIV & AIDS", "Women's health"];
+        const TOP_HI = ["गर्भनिरोधक", "संक्रमण रोकथाम", "HIV व AIDS", "महिला स्वास्थ्य"];
+        const FACT = ["barrier · oral pills · IUD · surgical — choose with a doctor",
+                      "hygiene, safe practices, timely antibiotics clear most infections",
+                      "transmitted by blood, needles, unprotected sex, mother-to-child — not by touch",
+                      "anaemia, check-ups, equal nutrition — healthy mothers, healthy homes"];
+        const FACT_HI = ["बैरियर · गोली · IUD · शल्य — चिकित्सक से चुनें",
+                         "स्वच्छता, सुरक्षित अभ्यास, समय पर एंटीबायोटिक अधिकांश साफ़",
+                         "रक्त, सुई, असुरक्षित संभोग, माँ से बच्चे तक — स्पर्श से नहीं",
+                         "रक्तअल्पता, जाँच, बराबर पोषण — स्वस्थ माँ, स्वस्थ घर"];
+        const CARE = ["ask, decide, be regular — no method is100% alone",
+                      "treated early = cured; late = complicated",
+                      "prevention + testing + destigmatised support",
+                      "iron, rest, ANC visits — mother first"];
+        const CARE_HI = ["पूछें, तय करें, नियमित रहें — कोई एक विधि शत-प्रतिशत नहीं",
+                         "जल्द इलाज = ठीक; देर = जटिलता",
+                         "रोकथाम + जाँच + बिना लांछन सहायता",
+                         "आयरन, आराम, ANC भ्रमण — माँ पहले"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(TOP[k], TOP_HI[k]);
+        reads[0].textContent = BI(FACT[k], FACT_HI[k]);
+        reads[1].textContent = BI(CARE[k], CARE_HI[k]);
+        labA.textContent = BI("Fact", "तथ्य");
+        labB.textContent = BI("Action", "कार्य");
+        eq.textContent = TOP[k] + " · " + BI("reproductive health", "प्रजनन स्वास्थ्य");
+        chip.textContent = k === 2 ? BI("HIV attacks immunity — early ART holds it in check",
+                                        "HIV प्रतिरक्षा पर आक्रमण — समय पर ART नियंत्रण")
+          : BI("reproductive health = informed, unhurried choices",
+               "प्रजनन स्वास्थ्य = सूचित, अविचल विकल्प");
+        return;
+      }
+      if (mode === "evolution") {
+        const EVD = ["Natural selection", "Homologous organs", "Analogous organs",
+                     "Fossil record", "Embryology"];
+        const EVD_HI = ["प्राकृतिक चयन", "समरूप अंग", "समानांतर अंग",
+                        "जीवाश्म अभिलेख", "भ्रूण विज्ञान"];
+        const OBS = ["variation that helps survival breeds more — darwin's ladder",
+                     "same blueprint, different jobs — arm, flipper, wing",
+                     "same job, different build — insect wing vs bird wing",
+                     "older rocks hold simpler forms — the timeline of life",
+                     "vertebrate embryos look alike early — shared ancestry"];
+        const OBS_HI = ["जो बचाव में मदद करे वही आगे बढ़े — डार्विन की सीढ़ी",
+                        "एक ही डिज़ाइन, भिन्न कार्य — भुजा, पंख, फिन",
+                        "एक ही कार्य, भिन्न बनावट — कीट पंख बनाम पक्षी पंख",
+                        "पुरानी चट्टानें सरल रूप — जीवन की समयरेखा",
+                        "कशेरुकी भ्रूण शुरू में समान — साझा पूर्वज"];
+        const CONC = ["survival of the fittest — not the strongest",
+                      "common ancestor explains the pattern",
+                      "convergent evolution — physics of flight",
+                      "missing links still being found",
+                      "development repeats ancestry"];
+        const CONC_HI = ["सबसे अनुकूल का बचाव — सबसे बलवान का नहीं",
+                         "साझा पूर्वज पैटर्न समझाता",
+                         "अभिसरण विकास — उड़ान की भौतिकी",
+                         "लुप्त कड़ियाँ अब भी मिल रहीं",
+                         "विकास पूर्वजत्व दोहराता"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(EVD[k], EVD_HI[k]);
+        reads[0].textContent = BI(OBS[k], OBS_HI[k]);
+        reads[1].textContent = BI(CONC[k], CONC_HI[k]);
+        labA.textContent = BI("Observation", "अवलोकन");
+        labB.textContent = BI("Inference", "निष्कर्ष");
+        eq.textContent = EVD[k] + " · " + BI("evolution evidence", "विकास प्रमाण");
+        chip.textContent = k === 0 ? BI("darwin — origin of species,1859",
+                                        "डार्विन — प्रजातियों की उत्पत्ति,1859")
+          : BI("formative — evidence, not memorising dates",
+               "प्रश्नोत्तरी — प्रमाण, तिथि रटना नहीं");
+        return;
+      }
       if (mode === "animals") {
         const STG = ["Fertilisation", "Zygote", "Larva (tadpole)",
                      "Metamorphosis", "Adult"];
@@ -7985,6 +8133,285 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "human") {
+        const k = +ranges[0].value;
+        c.textAlign = "center";
+        if (k === 0) {
+          /* puberty timeline */
+          c.strokeStyle = "#41607c"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(80, 220); c.lineTo(560, 220); c.stroke();
+          [["10", 120], ["12", 230], ["14", 340], ["16", 450]].forEach((t, ti) => {
+            c.fillStyle = ti === 2 ? "#ffd166" : "#5b7893";
+            c.beginPath(); c.arc(+t[1], 220, 10, 0, Math.PI * 2); c.fill();
+            c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+            c.fillText(t[0], +t[1], 195);
+          });
+          c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("girls10–14 · boys12–16", "बालिका10–14 · बालक12–16"), 320, 270);
+          c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+          c.fillText(BI("hormones awaken the body", "हार्मोन शरीर जगाते"), 320, 330);
+        } else if (k === 1 || k === 2) {
+          /* schematic system diagram — labelled line art */
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+          if (k === 1) {
+            /* male pelvis schematic: testes + ducts */
+            c.strokeRect(260, 110, 120, 130);
+            c.fillStyle = "#4fd1a5";
+            c.beginPath(); c.arc(295, 285, 22, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(345, 285, 22, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = "#ffd166"; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(295, 263); c.quadraticCurveTo(300, 230, 320, 230); c.stroke();
+            c.beginPath(); c.moveTo(345, 263); c.quadraticCurveTo(340, 230, 320, 230); c.stroke();
+            c.beginPath(); c.moveTo(320, 230); c.lineTo(320, 160); c.stroke();
+            c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif";
+            c.fillText(BI("testes → vas deferens → urethra", "वृक्क → वाहिनी → मूत्रमार्ग"), 320, 355);
+            c.fillStyle = "#ffd166";
+            c.fillText(BI("sperm + testosterone", "शुक्राणु + टेस्टोस्टेरोन"), 470, 290);
+            c.strokeStyle = "#41607c"; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(445, 285); c.lineTo(370, 285); c.stroke();
+          } else {
+            /* female schematic: uterus + ovaries */
+            c.strokeStyle = "#ab47bc"; c.lineWidth = 5;
+            c.beginPath();
+            c.moveTo(290, 150); c.lineTo(290, 250);
+            c.quadraticCurveTo(290, 290, 320, 290);
+            c.quadraticCurveTo(350, 290, 350, 250);
+            c.lineTo(350, 150);
+            c.stroke();
+            c.strokeStyle = "#ab47bc"; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(290, 170); c.quadraticCurveTo(240, 175, 235, 225); c.stroke();
+            c.beginPath(); c.moveTo(350, 170); c.quadraticCurveTo(400, 175, 405, 225); c.stroke();
+            c.fillStyle = "#ffd166";
+            c.beginPath(); c.arc(232, 238, 14, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.arc(408, 238, 14, 0, Math.PI * 2); c.fill();
+            c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif";
+            c.fillText(BI("ovaries · tubes · uterus", "अंडाशय · नलिकाएँ · गर्भाशय"), 320, 355);
+            c.fillStyle = "#ffd166";
+            c.fillText(BI("egg released ~day14", "अंडा ~दिन14"), 480, 238);
+          }
+        } else if (k === 3) {
+          /* meiosis:2n → n */
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+          c.beginPath(); c.arc(150, 210, 55, 0, Math.PI * 2); c.stroke();
+          c.fillStyle = "#ef5350"; c.font = "700 15px Arial,sans-serif";
+          c.fillText("2n", 150, 216);
+          c.strokeStyle = "#4fd1a5";
+          c.beginPath(); c.moveTo(215, 210); c.lineTo(300, 210); c.stroke();
+          c.fillStyle = "#4fd1a5";
+          c.beginPath(); c.moveTo(300, 210); c.lineTo(284, 201); c.lineTo(284, 219); c.closePath(); c.fill();
+          [390, 500].forEach(x2 => {
+            c.strokeStyle = "#4fd1a5"; c.lineWidth = 4;
+            c.beginPath(); c.arc(x2, 210, 40, 0, Math.PI * 2); c.stroke();
+            c.fillStyle = "#4fd1a5"; c.font = "700 15px Arial,sans-serif";
+            c.fillText("n", x2, 216);
+          });
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("meiosis halves the chromosomes", "मेयोसिस गुणसूत्र आधे"), 320, 320);
+          c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+          c.fillText("n =23", 320, 355);
+        } else if (k === 4) {
+          /* fertilisation: sperm meets egg in tube */
+          c.strokeStyle = "#ab47bc"; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(90, 140); c.quadraticCurveTo(320, 200, 550, 140); c.stroke();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(430, 185, 40, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 14px Arial,sans-serif";
+          c.fillText("egg", 430, 191);
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+          [[330, 205, 385, 195], [320, 225, 380, 210], [340, 185, 388, 185]].forEach(sp => {
+            c.beginPath(); c.moveTo(sp[0], sp[1]); c.lineTo(sp[2], sp[3]); c.stroke();
+            c.fillStyle = "#7fd0ef";
+            c.beginPath(); c.arc(sp[2], sp[3], 5, 0, Math.PI * 2); c.fill();
+          });
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("in the fallopian tube — zygote forms", "फैलोपियन नली में — युग्मज बनता"), 320, 320);
+        } else if (k === 5) {
+          /* menstrual cycle: lining thick → sheds */
+          const phase = Math.floor((pulse * 2) % 3);
+          c.strokeStyle = "#ab47bc"; c.lineWidth = 4;
+          c.strokeRect(140, 140, 360, 140);
+          c.fillStyle = "#ef5350";
+          const hgt = phase === 0 ? 14 : phase === 1 ? 60 : 34;
+          c.fillRect(142, 278 - hgt, 356, hgt);
+          if (phase === 2) {
+            c.fillStyle = "#ef5350";
+            for (let n = 0; n < 8; n++) c.fillRect(160 + n * 42, 292, 14, 10);
+          }
+          const LAB = ["day1–5: lining sheds", "day6–14: lining rebuilds", "day15–28: waits for implantation"];
+          const LAB_HI = ["दिन1–5: परत झड़ती", "दिन6–14: परत बनती", "दिन15–28: आरोपण की प्रतीक्षा"];
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI(LAB[phase], LAB_HI[phase]), 320, 330);
+        } else if (k === 6) {
+          /* pregnancy: uterus + simple foetus silhouette */
+          c.strokeStyle = "#ab47bc"; c.lineWidth = 5;
+          c.beginPath();
+          c.moveTo(270, 120);
+          c.quadraticCurveTo(230, 230, 300, 300);
+          c.quadraticCurveTo(320, 315, 340, 300);
+          c.quadraticCurveTo(410, 230, 370, 120);
+          c.stroke();
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.ellipse(320, 225, 46, 62, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826";
+          c.beginPath(); c.arc(320, 185, 18, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#0a1826"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(320, 203); c.lineTo(320, 255); c.stroke();
+          c.beginPath(); c.moveTo(320, 220); c.lineTo(300, 245); c.stroke();
+          c.beginPath(); c.moveTo(320, 220); c.lineTo(340, 245); c.stroke();
+          c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif";
+          c.fillText(BI("placenta feeds the foetus", "प्लेसेंटा भ्रूण को पोषण"), 320, 355);
+        } else {
+          /* birth & lactation timeline */
+          c.strokeStyle = "#41607c"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(90, 210); c.lineTo(550, 210); c.stroke();
+          [["~40w", 160], ["birth", 320], ["lactation", 480]].forEach((t, ti) => {
+            c.fillStyle = ti === 1 ? "#ffd166" : "#4fd1a5";
+            c.beginPath(); c.arc(+t[1], 210, 12, 0, Math.PI * 2); c.fill();
+            c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+            c.fillText(t[0], +t[1], 180);
+          });
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("parturition → colostrum → milk", "प्रवेश → घोर → क्षीर"), 320, 270);
+          c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+          c.fillText(BI("mother & newborn both need care", "माँ व नवजात दोनों को देखभाल"), 320, 330);
+        }
+        const STG = ["Puberty", "Male", "Female", "Meiosis", "Fertilisation",
+                     "Menstruation", "Pregnancy", "Birth"];
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("human reproduction — schematic", "मानव प्रजनन — रूपरेखा"), 320, 385);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(STG[k], 320, 70);
+        return;
+      }
+      if (mode === "health") {
+        const k = +ranges[0].value;
+        c.textAlign = "center";
+        /* shield base */
+        c.strokeStyle = "#4fd1a5"; c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(320, 90);
+        c.quadraticCurveTo(410, 120, 410, 190);
+        c.quadraticCurveTo(410, 270, 320, 320);
+        c.quadraticCurveTo(230, 270, 230, 190);
+        c.quadraticCurveTo(230, 120, 320, 90);
+        c.stroke();
+        if (k === 0) {
+          /* contraception: method ticks */
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          ["barrier", "pills", "IUD", "surgical"].forEach((t, ti) => {
+            c.fillStyle = "#4fd1a5";
+            c.fillText("✓", 280, 155 + ti * 42);
+            c.fillStyle = "#9fc3dd";
+            c.fillText(t, 345, 155 + ti * 42);
+          });
+        } else if (k === 1) {
+          /* hygiene ticks */
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          ["wash", "safe practice", "timely medicine", "check-up"].forEach((t, ti) => {
+            c.fillStyle = "#4fd1a5";
+            c.fillText("✓", 275, 155 + ti * 42);
+            c.fillStyle = "#9fc3dd";
+            c.fillText(t, 350, 155 + ti * 42);
+          });
+        } else if (k === 2) {
+          /* HIV: transmission crosses, touch not */
+          c.fillStyle = "#ef5350"; c.font = "700 13px Arial,sans-serif";
+          ["blood", "needles", "unprotected", "mother→child"].forEach((t, ti) => {
+            c.fillText("✕ " + t, 320, 150 + ti * 40);
+          });
+          c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("✓ touch · food · air safe", "✓ स्पर्श · भोजन · हवा सुरक्षित"), 320, 330);
+        } else {
+          /* women's health: iron + checkup */
+          c.fillStyle = "#ffd166"; c.font = "700 30px Arial,sans-serif";
+          c.fillText("Fe", 320, 180);
+          c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(BI("iron · ANC · rest", "आयरन · ANC · आराम"), 320, 230);
+          c.fillStyle = "#4fd1a5";
+          c.fillText("✓", 320, 280);
+        }
+        const TOP = ["Contraception", "Infection", "HIV & AIDS", "Women's health"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif";
+        c.fillText(TOP[k], 320, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("reproductive health", "प्रजनन स्वास्थ्य"), 320, 385);
+        return;
+      }
+      if (mode === "evolution") {
+        const k = +ranges[0].value;
+        c.textAlign = "center";
+        if (k === 0) {
+          /* darwin finches beaks / selection ladder */
+          const BEAK = [30, 44, 58, 72];
+          BEAK.forEach((bw, bi) => {
+            c.strokeStyle = bi === k ? "#ffd166" : "#7fd0ef"; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(160 + bi * 100, 160); c.lineTo(160 + bi * 100 + bw, 210); c.stroke();
+            c.beginPath(); c.moveTo(160 + bi * 100, 160); c.lineTo(160 + bi * 100 - bw * 0.4, 205); c.stroke();
+            c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif";
+            c.fillText(["seed", "insect", "cactus", "nut"][bi], 160 + bi * 100, 250);
+          });
+          c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("beaks match the food source", "चोंच आहार के अनुकूल"), 320, 310);
+        } else if (k === 1 || k === 2) {
+          /* homologous vs analogous limb schematic */
+          const col = k === 1 ? "#7fd0ef" : "#ff9f43";
+          c.strokeStyle = col; c.lineWidth = 5;
+          if (k === 1) {
+            /* same bones different shape */
+            [[150, "human"], [320, "whale"], [490, "bat"]].forEach((limb, li) => {
+              const x2 = limb[0];
+              c.beginPath(); c.moveTo(x2, 130); c.lineTo(x2, 200); c.stroke();
+              c.beginPath(); c.moveTo(x2, 200); c.lineTo(x2 - 40, 260); c.stroke();
+              c.beginPath(); c.moveTo(x2, 200); c.lineTo(x2 + 40, 260); c.stroke();
+              c.fillStyle = col; c.font = "700 12px Arial,sans-serif";
+              c.fillText(limb[1], x2, 300);
+            });
+            c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+            c.fillText(BI("same bones — different jobs", "एक ही हड्डियाँ — भिन्न कार्य"), 320, 340);
+          } else {
+            /* wing membranes different build */
+            c.beginPath(); c.moveTo(150, 160); c.lineTo(230, 230); c.lineTo(150, 230); c.closePath(); c.stroke();
+            c.beginPath(); c.moveTo(320, 160); c.quadraticCurveTo(400, 140, 420, 230);
+            c.quadraticCurveTo(360, 210, 320, 230); c.closePath(); c.stroke();
+            c.fillStyle = col; c.font = "700 12px Arial,sans-serif";
+            c.fillText("insect", 190, 280);
+            c.fillText("bird", 370, 280);
+            c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+            c.fillText(BI("same job — different build", "एक ही कार्य — भिन्न बनावट"), 320, 330);
+          }
+        } else if (k === 3) {
+          /* fossil strata */
+          const LAYERS = [["recent", "#8d6e63", 40], ["older", "#6d4c41", 40], ["oldest", "#4e342e", 50]];
+          let y2 = 120;
+          LAYERS.forEach((L, li) => {
+            c.fillStyle = L[1];
+            c.fillRect(140, y2, 360, L[2]);
+            c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+            c.fillText(L[0] + (li === 2 ? " 🐚" : li === 1 ? " 🦴" : " "), 320, y2 + 26);
+            y2 += L[2];
+          });
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("deeper = older = simpler", "गहरा = पुराना = सरल"), 320, 330);
+        } else {
+          /* embryos side by side */
+          [[170, "fish"], [320, "frog"], [470, "human"]].forEach(em => {
+            c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+            c.beginPath();
+            c.ellipse(em[0], 200, 40, 58, 0.4, 0, Math.PI * 2);
+            c.stroke();
+            c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif";
+            c.fillText(em[1], em[0], 290);
+          });
+          c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("early embryos nearly match", "प्रारंभिक भ्रूण लगभग समान"), 320, 335);
+        }
+        const EVD = ["Natural selection", "Homologous", "Analogous", "Fossils", "Embryology"];
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif";
+        c.fillText(EVD[k], 320, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("evolution — evidence", "विकास — प्रमाण"), 320, 385);
+        return;
+      }
       if (mode === "animals") {
         const k = +ranges[0].value;
         c.textAlign = "center";

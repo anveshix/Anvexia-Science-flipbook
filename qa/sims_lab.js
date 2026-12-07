@@ -433,6 +433,64 @@ assert(anmReads[0].textContent.includes("carnivore"), "animals adult read: " + a
 ov.querySelector(".simmodal-close").click();
 console.log("batch40 oracle:10 ids + modes OK");
 
+/* --------------------- batch41: human/health/evolution — final17 (X-policy covered) -------- */
+const B41 = [
+  "c9_reproduction9_11_5", "c9_reproduction9_11_5_1", "c9_reproduction9_11_5_2",
+  "c9_reproduction9_11_5_3", "c9_reproduction9_11_5_4", "c9_reproduction9_11_5_5",
+  "c9_reproduction9_11_5_6", "c9_reproduction9_11_5_7", "c9_reproduction9_11_5_8",
+  "c9_reproduction9_11_5_9", "c9_reproduction9_11_5_10",
+  "c10_repro_7_5", "c10_repro_7_6", "c10_repro_7_7", "c10_repro_7_8", "c10_repro_7_9",
+  "c10_heredity_8_7"
+];
+B41.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "b41 missing: " + id));
+/* human: Puberty → Birth & lactation (full sweep sample) */
+EVSIMS.open("c9_reproduction9_11_5");
+ov = document.querySelector(".simmodal");
+const humReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Puberty", "human default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(humReads[0].textContent.includes("hormones"), "human puberty: " + humReads[0].textContent);
+const humR = ov.querySelector('input[type="range"]');
+assert.strictEqual(humR.max, "7", "human max: " + humR.max);
+humR.value = "4"; humR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Fertilisation", "human fert: " + ov.querySelector(".sim-ctl output").textContent);
+assert(humReads[0].textContent.includes("fallopian"), "human tube: " + humReads[0].textContent);
+humR.value = "7"; humR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Birth & lactation", "human birth: " + ov.querySelector(".sim-ctl output").textContent);
+ov.querySelector(".simmodal-close").click();
+/* health: Contraception → Women's health */
+EVSIMS.open("c10_repro_7_8");
+ov = document.querySelector(".simmodal");
+const heaReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Contraception", "health default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(heaReads[0].textContent.includes("barrier"), "health methods: " + heaReads[0].textContent);
+const heaR = ov.querySelector('input[type="range"]');
+assert.strictEqual(heaR.max, "3", "health max: " + heaR.max);
+heaR.value = "2"; heaR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "HIV & AIDS", "health hiv: " + ov.querySelector(".sim-ctl output").textContent);
+assert(heaReads[0].textContent.includes("not by touch"), "health hiv fact: " + heaReads[0].textContent);
+heaR.value = "3"; heaR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Women's health", "health women: " + ov.querySelector(".sim-ctl output").textContent);
+ov.querySelector(".simmodal-close").click();
+/* evolution: Natural selection → Embryology */
+EVSIMS.open("c10_heredity_8_7");
+ov = document.querySelector(".simmodal");
+const evoReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Natural selection", "evo default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(evoReads[0].textContent.includes("darwin") || evoReads[0].textContent.includes("variation"), "evo darwin: " + evoReads[0].textContent);
+const evoR = ov.querySelector('input[type="range"]');
+assert.strictEqual(evoR.max, "4", "evo max: " + evoR.max);
+evoR.value = "4"; evoR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Embryology", "evo embryo: " + ov.querySelector(".sim-ctl output").textContent);
+assert(evoReads[0].textContent.includes("embryo"), "evo embryo read: " + evoReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* remaining aliases open clean */
+["c9_reproduction9_11_5_7", "c9_reproduction9_11_5_10", "c10_repro_7_9"].forEach(id => {
+  EVSIMS.open(id);
+  assert(document.querySelector(".simmodal"), "b41 alias open: " + id);
+  document.querySelector(".simmodal-close").click();
+});
+console.log("batch41 oracle:17 ids +3 modes OK — coverage complete");
+
 /* --------------------- matter labs (batch1: c9_matter) ------------------ */
 const MATTER = [
   "particles_matter_is_made_of_particle",
