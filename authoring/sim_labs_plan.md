@@ -26,7 +26,7 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 | c9_matter (4) | ✅ **all4 shipped this batch**: particles (states), diffusion, evaporation+cooling, states compared |
 | c9_pure (3) | ✅ showcase_separating_the_components_ (D steps) · rest — |
 | c9_atoms (3) | ✅ showcase_the_law_of_conservation_of (C) · rest — |
-| c9_disease (3) | ✅ infectious agents (batch24 `cell_health_disease_infectious_`) · rest — (spread/prevention reading) |
+| c9_disease (3) | ✅ infectious agents (batch24 `cell_health_disease_infectious_`) · ✅ means-of-spread + treatment/prevention/immunisation (b42 healthLab spread ×2) · **✅3/3 FULL** |
 
 ## Class X
 
