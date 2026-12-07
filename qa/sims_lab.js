@@ -1786,4 +1786,89 @@ for (const rid of b32Reuse) {
 }
 
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 + inertia×1 + n3×1 + accel×1 + frame×1 + reuse10×10 + ecosystem×1 + ozone×1 + waste×1 + rxntype×1 + reuse11×7 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* Batch36 — mirror/convexmirror/slab/lenses + reuse (light, earth) */
+{
+  const R = ov => [...ov.querySelectorAll(".sim-read b")].map(x => x.textContent);
+  const OUT = ov => [...ov.querySelectorAll(".sim-ctl output")].map(x => x.textContent);
+
+  /* opticLab mirror (mirror_spherical_mirrors_pole_foc): concave cases */
+  EVSIMS.open("mirror_spherical_mirrors_pole_foc");
+  let ov = document.querySelector(".simmodal");
+  let mirReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Beyond C", "mirror default object");
+  assert.strictEqual(mirReads[0], "Between F and C", "mirror beyond C image");
+  assert(mirReads[1].includes("diminished"), "mirror beyond C nature");
+  assert(ov.querySelector(".sim-eq").textContent.includes("1/v + 1/u"), "mirror formula");
+  const mirS = ov.querySelector(".sim-ctl input");
+  mirS.value = "4"; mirS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  mirReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Inside F", "mirror inside F");
+  assert.strictEqual(mirReads[0], "Behind mirror", "mirror virtual position");
+  assert(mirReads[1].includes("virtual") && mirReads[1].includes("erect"), "mirror virtual nature");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "mirror closes cleanly");
+  console.log("b36 mirror: concave cases PASS");
+
+  /* opticLab convexmirror (mirror_convex_mirror_rear_view_an) */
+  EVSIMS.open("mirror_convex_mirror_rear_view_an");
+  ov = document.querySelector(".simmodal");
+  let cvxReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "20 m", "convex default distance");
+  assert(cvxReads[0].includes("virtual"), "convex always virtual");
+  assert(cvxReads[1].includes("wide field"), "convex wide field");
+  const cvxS = ov.querySelector(".sim-ctl input");
+  cvxS.value = "50"; cvxS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  assert.strictEqual(OUT(ov)[0], "50 m", "convex distance scaled");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "convex closes cleanly");
+  console.log("b36 convexmirror: rear view PASS");
+
+  /* opticLab slab (slab_rectangular_glass_slab_lat): lateral shift */
+  EVSIMS.open("slab_rectangular_glass_slab_lat");
+  ov = document.querySelector(".simmodal");
+  let slbReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "30°", "slab default i");
+  assert.strictEqual(slbReads[0], "19.5°", "slab r at i=30 n=1.5");
+  assert.strictEqual(slbReads[1], "3.88 mm", "slab lateral shift at i=30");
+  assert(ov.querySelector(".sim-eq").textContent.includes("sin i / sin r"), "slab snell eq");
+  const slbS = ov.querySelector(".sim-ctl input");
+  slbS.value = "80"; slbS.dispatchEvent(new window.Event("input", { bubbles: true }));
+  slbReads = R(ov);
+  assert.strictEqual(slbReads[0], "41°", "slab r at i=80");
+  assert.strictEqual(slbReads[1], "16.7 mm", "slab shift at i=80");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "slab closes cleanly");
+  console.log("b36 slab: lateral shift PASS");
+
+  /* opticLab lenses (lens_spherical_lenses_convergin): converging/diverging */
+  EVSIMS.open("lens_spherical_lenses_convergin");
+  ov = document.querySelector(".simmodal");
+  let lnsReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Converging", "lenses default kind");
+  assert.strictEqual(OUT(ov)[1], "30", "lenses default u");
+  assert.strictEqual(lnsReads[0], "between F and2F", "lenses u>2f image");
+  assert(lnsReads[1].includes("real"), "lenses u>2f nature");
+  const lnsS = ov.querySelectorAll(".sim-ctl input");
+  lnsS[0].value = "1"; lnsS[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+  lnsReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "Diverging", "lenses to diverging");
+  assert(lnsReads[0].includes("between F"), "lenses concave image pos");
+  assert(lnsReads[1].includes("virtual") && lnsReads[1].includes("diminished"), "lenses concave nature");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "lenses closes cleanly");
+  console.log("b36 lenses: converging/diverging PASS");
+
+  /* reuse loop */
+  const b36Reuse = ["mirror_concave_mirror_table_9_1_o", "c9_earth_13_1"];
+  for (const rid of b36Reuse) {
+    assert.strictEqual(EVSIMS.has(rid), true, "b36 reuse missing " + rid);
+    EVSIMS.open(rid);
+    ov = document.querySelector(".simmodal");
+    assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " populated");
+    ov.querySelector(".simmodal-close").click();
+    assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+  }
+}
+
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 + inertia×1 + n3×1 + accel×1 + frame×1 + reuse10×10 + ecosystem×1 + ozone×1 + waste×1 + rxntype×1 + reuse11×7 + mirror×1 + convex×1 + slab×1 + lenses×1 + reuse12×2 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");

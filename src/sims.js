@@ -263,7 +263,14 @@ const EVSIMS = (() => {
     c10_reactions_1_6: { label: () => BI("Precipitation Reactions", "वर्षण अभिक्रियाएँ"), mount: b => chemLab("rxntype", b) },
     c10_reactions_1_8: { label: () => BI("Exothermic & Endothermic", "उष्माक्षेपी व एंडोथर्मिक"), mount: b => chemLab("rxntype", b) },
     c9_reproduction9_11_2: { label: () => BI("Sexual Reproduction in Plants", "पादपों में लैंगिक जनन"), mount: b => bioLab("pollination", b) },
-    c9_reproduction9_11_2_4: { label: () => BI("Pollination Strategies & Success", "परागण रणनीतियाँ व सफलता"), mount: b => bioLab("pollination", b) }
+    c9_reproduction9_11_2_4: { label: () => BI("Pollination Strategies & Success", "परागण रणनीतियाँ व सफलता"), mount: b => bioLab("pollination", b) },
+    /* Batch36 — mirror/convexmirror/slab/lenses + light FULL + earth fill */
+    mirror_spherical_mirrors_pole_foc: { label: () => BI("Spherical Mirrors · Pole, Focus, R = 2f", "गोलीय दर्पण · ध्रुव, फोकस, R = 2f"), mount: b => opticLab("mirror", b) },
+    mirror_concave_mirror_table_9_1_o: { label: () => BI("Concave Mirror · Table 9.1 Images", "अवतल दर्पण · सारणी9.1 चित्र"), mount: b => opticLab("mirror", b) },
+    mirror_convex_mirror_rear_view_an: { label: () => BI("Convex Mirror · Rear View", "उभय दर्पण · पश्च-दृश्य"), mount: b => opticLab("convexmirror", b) },
+    slab_rectangular_glass_slab_lat: { label: () => BI("Glass Slab · Lateral Shift", "काँच की प्लेट · पार्श्व विस्थापन"), mount: b => opticLab("slab", b) },
+    lens_spherical_lenses_convergin: { label: () => BI("Spherical Lenses · Converging & Diverging", "गोलीय लेंस · अभिसारी व अपसारी"), mount: b => opticLab("lenses", b) },
+    c9_earth_13_1: { label: () => BI("Earth as an Interconnected System", "पृथ्वी — परस्पर जुड़ी प्रणाली"), mount: b => envLab("ecosystem", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -3857,7 +3864,19 @@ const EVSIMS = (() => {
      Optics labs — batch 20: reflection laws, Snell, lens f & P.
      ============================================================ */
   function opticLab(mode, body) {
-    const hint = mode === "reflect"
+    const hint = mode === "mirror"
+      ? BI("Object beyond, at, or inside focus — read the image off the axis.",
+           "वस्तु फोकस से दूर, पर या भीतर — अक्ष से चित्र पढ़ें।")
+      : mode === "convexmirror"
+      ? BI("Always virtual, always smaller — and a wider view.",
+           "हमेशा आभासी, हमेशा छोटा — और चौड़ा दृश्य।")
+      : mode === "slab"
+      ? BI("Bend in, bend out — the sideways gap is the lateral shift.",
+           "अंदर मुड़ें, बाहर मुड़ें — आड़ा अंतर है पार्श्व विस्थापन।")
+      : mode === "lenses"
+      ? BI("Converging gathers the rays; diverging spreads them.",
+           "अभिसारी किरणें जोड़ता; अपसारी फैलाता।")
+      : mode === "reflect"
       ? BI("Move the incidence angle — the reflection mirrors it.",
            "आपतन कोण चलाएँ — परावर्तन उसका अनुरूप दोहराता।")
       : mode === "snell"
@@ -3869,6 +3888,20 @@ const EVSIMS = (() => {
           : BI("Dioptres =100÷ f(cm) — shorter focus, stronger lens.",
                "डायोप्टर =100 ÷ f(cm) — छोटा फोकस, तीव्र लेंस।");
     let controls = "";
+    if (mode === "mirror") controls =
+      '<label class="sim-ctl"><span>' + BI("Object position", "वस्तु स्थिति") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>Beyond C</output></label>';
+    if (mode === "convexmirror") controls =
+      '<label class="sim-ctl"><span>' + BI("Object distance", "वस्तु दूरी") + '</span>' +
+      '<input type="range" min="5" max="50" step="1" value="20"><output>20 m</output></label>';
+    if (mode === "slab") controls =
+      '<label class="sim-ctl"><span>' + BI("Angle of incidence i", "आपतन कोण i") + '</span>' +
+      '<input type="range" min="0" max="80" step="1" value="30"><output>30°</output></label>';
+    if (mode === "lenses") controls =
+      '<label class="sim-ctl"><span>' + BI("Lens kind", "लेंस प्रकार") + '</span>' +
+      '<input type="range" min="0" max="1" step="1" value="0"><output>Converging</output></label>' +
+      '<label class="sim-ctl"><span>u (cm)</span>' +
+      '<input type="range" min="10" max="50" step="1" value="30"><output>30</output></label>';
     if (mode === "reflect") controls =
       '<label class="sim-ctl"><span>' + BI("Angle of incidence", "आपतन कोण") + '</span>' +
       '<input type="range" min="0" max="80" step="5" value="30"><output>30°</output></label>';
@@ -3926,6 +3959,82 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "mirror") {
+        const CASES = [
+          ["Between F and C", "real · inverted · diminished"],
+          ["At C", "real · inverted · same size"],
+          ["Beyond C", "real · inverted · enlarged"],
+          ["At infinity", "no image formed"],
+          ["Behind mirror", "virtual · erect · enlarged"]
+        ];
+        const ULAB = ["Beyond C", "At C", "Between C and F", "At F", "Inside F"];
+        const pos = +ranges[0].value;
+        outs[0].textContent = ULAB[pos];
+        reads[0].textContent = CASES[pos][0];
+        reads[1].textContent = CASES[pos][1];
+        labA.textContent = BI("Image forms", "चित्र बनता");
+        labB.textContent = BI("Nature & size", "प्रकार व आकार");
+        eq.textContent = "1/v + 1/u = 1/f · f = 10 cm · u = " +
+          [30, 20, 15, 10, 5][pos] + " cm";
+        chip.textContent = BI("Table 9.1 — concave mirror cases",
+                              "सारणी9.1 — अवतल दर्पण मामले");
+        return;
+      }
+      if (mode === "convexmirror") {
+        const d = +ranges[0].value;
+        outs[0].textContent = d + " m";
+        reads[0].textContent = BI("Behind mirror (virtual)", "दर्पण के पीछे (आभासी)");
+        reads[1].textContent = BI("erect · diminished · wide field",
+                                  "सीधा · क्षीण · चौड़ा क्षेत्र");
+        labA.textContent = BI("Image", "चित्र");
+        labB.textContent = BI("Nature & view", "प्रकार व दृश्य");
+        eq.textContent = "convex · f > 0 behind · v always positive (virtual)";
+        chip.textContent = BI("why rear-view mirrors bulge — more of the road",
+                              "पश्च-दृश्य दर्पण उभरे क्यों — सड़क का अधिक भाग");
+        return;
+      }
+      if (mode === "slab") {
+        const i = +ranges[0].value;
+        outs[0].textContent = i + "°";
+        const n = 1.5;
+        const r = Math.asin(Math.sin(i * Math.PI / 180) / n) * 180 / Math.PI;
+        const t = 2;
+        const d = t * Math.sin((i - r) * Math.PI / 180) / Math.cos(r * Math.PI / 180);
+        reads[0].textContent = Number(r.toPrecision(3)) + "°";
+        reads[1].textContent = Number((d * 10).toPrecision(3)) + " mm";
+        labA.textContent = BI("Refraction angle r", "अपवर्तन कोण r");
+        labB.textContent = BI("Lateral shift d", "पार्श्व विस्थापन d");
+        eq.textContent = "sin i / sin r =1.5 · d = t·sin(i−r)/cos r · t =2 cm";
+        chip.textContent = BI("emergent ray ∥ incident — only shifted sideways",
+                              "निर्गत किरण ∕ आपतित — केवल आड़ी सरकी");
+        return;
+      }
+      if (mode === "lenses") {
+        const kind = +ranges[0].value, u = +ranges[1].value;
+        outs[0].textContent = kind === 0 ? "Converging" : "Diverging";
+        outs[1].textContent = String(u);
+        const f = 10;
+        if (kind === 0) {
+          reads[0].textContent = u > 2 * f ? BI("between F and2F", "F व2F के बीच")
+            : u === 2 * f ? BI("at2F", "2F पर")
+            : u > f ? BI("beyond2F", "2F से आगे")
+                    : BI("same side · enlarged", "उसी ओर · विस्तृत");
+          reads[1].textContent = u > f ? BI("real · inverted", "वास्तव · उल्टा")
+                                       : BI("virtual · erect", "आभासी · सीधा");
+        } else {
+          reads[0].textContent = BI("between F and object", "F व वस्तु के बीच");
+          reads[1].textContent = BI("virtual · erect · diminished",
+                                    "आभासी · सीधा · क्षीण");
+        }
+        labA.textContent = BI("Image forms", "चित्र बनता");
+        labB.textContent = BI("Nature", "प्रकार");
+        eq.textContent = kind === 0
+          ? "1/v −1/u =1/f · f =10 cm · u = " + u + " cm"
+          : "diverging f = −10 cm · always virtual";
+        chip.textContent = kind === 0 ? BI("gathers parallel rays at F", "समांतर किरणें F पर जोड़ता")
+                                      : BI("spreads as if from F", "F से फैलती प्रतीत");
+        return;
+      }
       if (mode === "reflect") {
         const i = +ranges[0].value;
         outs[0].textContent = i + "°";
@@ -3982,6 +4091,213 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "mirror") {
+        const pos = +ranges[0].value;
+        const ax = 260; /* pole x */
+        /* concave mirror arc */
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 5;
+        c.beginPath(); c.arc(ax + 320, 240, 320, Math.PI * 0.68, Math.PI * 1.32); c.stroke();
+        /* principal axis */
+        c.strokeStyle = "#41607c"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(40, 240); c.lineTo(600, 240); c.stroke();
+        /* marks P, F, C=2F (f=60px) */
+        const Fx = ax - 60, Cx = ax - 120;
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("P", ax, 262);
+        c.fillStyle = "#4fd1a5"; c.fillText("F", Fx, 262);
+        c.fillStyle = "#ffd166"; c.fillText("C =2F", Cx, 262);
+        [ax, Fx, Cx].forEach(x2 => {
+          c.strokeStyle = "#5b7893"; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(x2, 234); c.lineTo(x2, 246); c.stroke();
+        });
+        /* object arrow at u positions (px):30→180,20→120,15→90,10→60,5→30 px from P */
+        const ux = ax - [180, 120, 90, 60, 30][pos];
+        const hgt = 60;
+        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(ux, 240); c.lineTo(ux, 240 - hgt); c.stroke();
+        c.beginPath();
+        c.moveTo(ux, 240 - hgt); c.lineTo(ux - 7, 240 - hgt + 12);
+        c.moveTo(ux, 240 - hgt); c.lineTo(ux + 7, 240 - hgt + 12);
+        c.stroke();
+        c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif";
+        c.fillText("object", ux, 240 - hgt - 10);
+        /* image arrow: real → inverted between F and C-ish; virtual → upright bigger behind */
+        if (pos <= 2) {
+          /* real inverted images at approx table positions */
+          const imgX = [Fx + 30, Cx, Cx - 60][pos];
+          const imgH = [34, 60, 96][pos];
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(imgX, 240); c.lineTo(imgX, 240 + imgH); c.stroke();
+          c.beginPath();
+          c.moveTo(imgX, 240 + imgH); c.lineTo(imgX - 7, 240 + imgH - 12);
+          c.moveTo(imgX, 240 + imgH); c.lineTo(imgX + 7, 240 + imgH - 12);
+          c.stroke();
+          c.fillStyle = "#7fd0ef"; c.fillText("image", imgX, 240 + imgH + 18);
+        } else if (pos === 4) {
+          /* virtual erect enlarged behind mirror */
+          const imgX = ax + 70;
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(imgX, 240); c.lineTo(imgX, 240 - 100); c.stroke();
+          c.beginPath();
+          c.moveTo(imgX, 240 - 100); c.lineTo(imgX - 7, 240 - 88);
+          c.moveTo(imgX, 240 - 100); c.lineTo(imgX + 7, 240 - 88);
+          c.stroke();
+          c.setLineDash([5, 4]);
+          c.strokeStyle = "rgba(127,208,239,.5)"; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(ax, 140); c.lineTo(imgX, 140); c.lineTo(imgX, 240); c.stroke();
+          c.setLineDash([]);
+          c.fillStyle = "#7fd0ef"; c.fillText("virtual image", imgX, 130);
+        } else {
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+          c.fillText("no image at F", Fx, 150);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("concave mirror · ray diagram", "अवतल दर्पण · किरण आरेख"), 320, 385);
+        return;
+      }
+      if (mode === "convexmirror") {
+        const d = +ranges[0].value;
+        /* convex mirror bulging right */
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 5;
+        c.beginPath(); c.arc(140, 240, 200, -Math.PI * 0.42, Math.PI * 0.42); c.stroke();
+        /* axis */
+        c.strokeStyle = "#41607c"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(40, 240); c.lineTo(600, 240); c.stroke();
+        /* F and C behind (left of pole... pole at x=140+? pole ≈ x=196? place F,C left) */
+        c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("F", 110, 262); c.fillText("C", 60, 262);
+        /* road + wide field cone */
+        c.strokeStyle = "#2c4a63"; c.lineWidth = 30;
+        c.beginPath(); c.moveTo(640, 330); c.lineTo(240, 260); c.stroke();
+        /* FOV cone */
+        c.fillStyle = "rgba(255,209,102,.14)";
+        c.beginPath();
+        c.moveTo(196, 240); c.lineTo(620, 90); c.lineTo(620, 380); c.closePath(); c.fill();
+        /* multiple cars visible */
+        const cars = [[520, 150, "#ef5350"], [470, 300, "#7fd0ef"], [400, 210, "#4fd1a5"]];
+        cars.forEach((car, k2) => {
+          c.fillStyle = car[2];
+          const sc = 1 - (car[0] - 380) / 500;
+          c.fillRect(car[0], car[1], 44 * sc + 14, 22 * sc + 8);
+        });
+        /* small virtual image inside mirror */
+        c.fillStyle = "rgba(127,208,239,.85)";
+        c.beginPath(); c.ellipse(170, 240, 14, 9, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
+        c.fillText("virtual · diminished", 170, 180);
+        c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+        c.fillText(BI("wide field: " + d + " m road visible",
+                      "चौड़ा दृश्य: " + d + " m सड़क दिखती"), 430, 70);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("convex mirror · rear view", "उभय दर्पण · पश्च-दृश्य"), 320, 385);
+        return;
+      }
+      if (mode === "slab") {
+        const i = +ranges[0].value;
+        const n = 1.5;
+        const r = Math.asin(Math.sin(i * Math.PI / 180) / n) * 180 / Math.PI;
+        /* slab */
+        const sx = 240, sy = 90, sw = 160, sh = 220;
+        c.fillStyle = "rgba(127,208,239,.14)"; c.fillRect(sx, sy, sw, sh);
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 3; c.strokeRect(sx, sy, sw, sh);
+        /* normals */
+        c.strokeStyle = "#5b7893"; c.lineWidth = 1; c.setLineDash([4, 4]);
+        c.beginPath(); c.moveTo(sx, sy - 30); c.lineTo(sx, sy + sh + 30); c.stroke();
+        c.beginPath(); c.moveTo(sx + sw, sy - 30); c.lineTo(sx + sw, sy + sh + 30); c.stroke();
+        c.setLineDash([]);
+        /* incident ray to top entry point */
+        const px1 = sx, py1 = sy + 60;
+        const a1 = (90 - i) * Math.PI / 180; /* from vertical */
+        const L = 150;
+        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
+        const ix = px1 - Math.sin(i * Math.PI / 180) * L;
+        const iy = py1 - Math.cos(i * Math.PI / 180) * L;
+        c.beginPath(); c.moveTo(ix, iy); c.lineTo(px1, py1); c.stroke();
+        /* refracted inside */
+        const L2 = 150;
+        const rx = px1 + Math.sin(r * Math.PI / 180) * L2;
+        const ry = py1 + Math.cos(r * Math.PI / 180) * L2;
+        c.strokeStyle = "#7fd0ef";
+        c.beginPath(); c.moveTo(px1, py1); c.lineTo(rx, ry); c.stroke();
+        /* emergent parallel to incident */
+        const ex = rx + Math.sin(i * Math.PI / 180) * 120;
+        const ey = ry + Math.cos(i * Math.PI / 180) * 120;
+        c.strokeStyle = "#ffd166";
+        c.beginPath(); c.moveTo(rx, ry); c.lineTo(ex, ey); c.stroke();
+        /* lateral shift bracket */
+        c.strokeStyle = "#e53935"; c.lineWidth = 3;
+        c.setLineDash([3, 3]);
+        c.beginPath(); c.moveTo(px1, py1); c.lineTo(rx + Math.sin(i * Math.PI / 180) * (ry - py1) / Math.cos(i * Math.PI / 180) * 0, py1); c.stroke();
+        c.setLineDash([]);
+        /* shift indicator: distance between incident line extended and emergent start */
+        const extX = rx - Math.sin(i * Math.PI / 180) * (ry - py1) / Math.cos(i * Math.PI / 180);
+        c.strokeStyle = "#e53935"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(rx, ry); c.lineTo(extX, ry); c.stroke();
+        c.fillStyle = "#e53935"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("d", (rx + extX) / 2, ry - 10);
+        /* labels */
+        c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif";
+        c.fillText("i = " + i + "°", ix + 10, iy + 20);
+        c.fillStyle = "#7fd0ef";
+        c.fillText("r = " + Number(r.toPrecision(3)) + "°", rx - 30, ry - 12);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("glass slab · lateral shift", "काँच की प्लेट · पार्श्व विस्थापन"), 320, 385);
+        return;
+      }
+      if (mode === "lenses") {
+        const kind = +ranges[0].value, u = +ranges[1].value;
+        const cx2 = 400; /* lens centre */
+        /* axis */
+        c.strokeStyle = "#41607c"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(40, 220); c.lineTo(600, 220); c.stroke();
+        /* F marks (f=80px) */
+        const Fx1 = cx2 - 80, Fx2 = cx2 + 80;
+        c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText("F", Fx1, 242); c.fillText("F′", Fx2, 242);
+        [Fx1, Fx2].forEach(x2 => {
+          c.strokeStyle = "#5b7893"; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(x2, 214); c.lineTo(x2, 226); c.stroke();
+        });
+        /* lens shape */
+        c.fillStyle = "rgba(127,208,239,.35)";
+        c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+        c.beginPath();
+        if (kind === 0) {
+          /* biconvex */
+          c.moveTo(cx2, 130);
+          c.quadraticCurveTo(cx2 + 34, 220, cx2, 310);
+          c.quadraticCurveTo(cx2 - 34, 220, cx2, 130);
+        } else {
+          /* biconcave */
+          c.moveTo(cx2 - 22, 130);
+          c.quadraticCurveTo(cx2, 220, cx2 - 22, 310);
+          c.lineTo(cx2 + 22, 310);
+          c.quadraticCurveTo(cx2, 220, cx2 + 22, 130);
+          c.closePath();
+        }
+        c.fill(); c.stroke();
+        /* object arrow at u (px = u*4, capped) */
+        const ux = cx2 - Math.min(240, u * 4);
+        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(ux, 220); c.lineTo(ux, 150); c.stroke();
+        c.beginPath();
+        c.moveTo(ux, 150); c.lineTo(ux - 7, 162);
+        c.moveTo(ux, 150); c.lineTo(ux + 7, 162);
+        c.stroke();
+        c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif";
+        c.fillText("object", ux, 140);
+        /* rays: parallel→F, through centre straight */
+        c.strokeStyle = "rgba(255,209,102,.7)"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(ux, 150); c.lineTo(cx2, 150); c.stroke();
+        c.beginPath(); c.moveTo(cx2, 150); c.lineTo(kind === 0 ? Fx2 - 60 : 600, kind === 0 ? 300 : 110); c.stroke();
+        c.beginPath(); c.moveTo(ux, 150); c.lineTo(cx2, 220); c.stroke();
+        c.beginPath(); c.moveTo(cx2, 220); c.lineTo(cx2 + (cx2 - ux), 220 + (220 - 150) * -1 * -1); c.stroke();
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(kind === 0
+          ? BI("converging (biconvex) lens", "अभिसारी (उभय-उत्तल) लेंस")
+          : BI("diverging (biconcave) lens", "अपसारी (उभय-अवतल) लेंस"), 320, 385);
+        return;
+      }
       if (mode === "reflect") {
         const i = +ranges[0].value;
         const cx2 = 320, my = 300;
