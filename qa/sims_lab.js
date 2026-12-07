@@ -1600,4 +1600,96 @@ for (const rid of b32Reuse) {
 }
 
 
-console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
+/* Batch34 — inertia/n3/accel/frame + reuse loop (forces, motion, cell,
+   acids, electricity, env) */
+{
+  const R = ov => [...ov.querySelectorAll(".sim-read b")].map(x => x.textContent);
+  const OUT = ov => [...ov.querySelectorAll(".sim-ctl output")].map(x => x.textContent);
+
+  /* forceLab inertia (c9_forces_6_1): net force → motion state */
+  EVSIMS.open("c9_forces_6_1");
+  let ov = document.querySelector(".simmodal");
+  let inReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "0 N", "inertia default push");
+  assert.strictEqual(OUT(ov)[1], "0 N", "inertia default friction");
+  assert.strictEqual(inReads[0], "0.0 N", "inertia default net");
+  assert(inReads[1].includes("inertia"), "inertia rest state");
+  const inS = ov.querySelectorAll(".sim-ctl input");
+  inS[0].value = "10"; inS[0].dispatchEvent(new window.Event("input", { bubbles: true }));
+  inReads = R(ov);
+  assert.strictEqual(inReads[0], "+10.0 N", "inertia net push");
+  assert(inReads[1].includes("speeding up"), "inertia accelerating");
+  inS[1].value = "10"; inS[1].dispatchEvent(new window.Event("input", { bubbles: true }));
+  inReads = R(ov);
+  assert.strictEqual(inReads[0], "0.0 N", "inertia balanced net");
+  assert(inReads[1].includes("balanced"), "inertia balanced state");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "inertia closes cleanly");
+  console.log("b34 inertia: net force states PASS");
+
+  /* forceLab n3 (c9_forces_6_8): equal opposite pair */
+  EVSIMS.open("c9_forces_6_8");
+  ov = document.querySelector(".simmodal");
+  let n3Reads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "20 N", "n3 default force");
+  assert.strictEqual(n3Reads[0], "20 N → B", "n3 force on B");
+  assert.strictEqual(n3Reads[1], "20 N ← A", "n3 force on A");
+  const n3S = ov.querySelector(".sim-ctl input");
+  n3S.value = "50"; n3S.dispatchEvent(new window.Event("input", { bubbles: true }));
+  n3Reads = R(ov);
+  assert.strictEqual(n3Reads[0], "50 N → B", "n3 force scaled");
+  assert(ov.querySelector(".sim-eq").textContent.includes("F_AB"), "n3 equation");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "n3 closes cleanly");
+  console.log("b34 n3: action–reaction PASS");
+
+  /* motionLab accel (c9_motion_4_3): a = (v−u)/t, area = s */
+  EVSIMS.open("c9_motion_4_3");
+  ov = document.querySelector(".simmodal");
+  let accReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "4 m/s", "accel default u");
+  assert.strictEqual(OUT(ov)[1], "12 m/s", "accel default v");
+  assert.strictEqual(OUT(ov)[2], "4 s", "accel default t");
+  assert.strictEqual(accReads[0], "2 m/s²", "accel default a");
+  assert.strictEqual(accReads[1], "32 m", "accel default s");
+  const accS = ov.querySelectorAll(".sim-ctl input");
+  accS[2].value = "10"; accS[2].dispatchEvent(new window.Event("input", { bubbles: true }));
+  accReads = R(ov);
+  assert.strictEqual(accReads[0], "0.8 m/s²", "accel a at t=10");
+  assert.strictEqual(accReads[1], "80 m", "accel s at t=10");
+  assert(ov.querySelector(".sim-eq").textContent.includes("(v − u)/t"), "accel equation");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "accel closes cleanly");
+  console.log("b34 accel: slope & area PASS");
+
+  /* motionLab frame (c9_motion_4_1): relative velocity */
+  EVSIMS.open("c9_motion_4_1");
+  ov = document.querySelector(".simmodal");
+  let frmReads = R(ov);
+  assert.strictEqual(OUT(ov)[0], "20 m/s", "frame train default");
+  assert.strictEqual(frmReads[0], "21 m/s", "frame platform sum");
+  const frmS = ov.querySelectorAll(".sim-ctl input");
+  frmS[1].value = "0"; frmS[1].dispatchEvent(new window.Event("input", { bubbles: true }));
+  frmReads = R(ov);
+  assert(frmReads[1].includes("at rest"), "frame rest vs train");
+  assert.strictEqual(frmReads[0], "20 m/s", "frame platform keeps train speed");
+  ov.querySelector(".simmodal-close").click();
+  assert(!document.querySelector(".simmodal"), "frame closes cleanly");
+  console.log("b34 frame: relative motion PASS");
+
+  /* reuse loop — remaining b34 registry keys */
+  const b34Reuse = ["c9_forces_6_2", "c9_forces_6_3", "c9_forces_6_6",
+    "c9_motion_4_4", "c9_motion_4_5", "c9_motion_4_8",
+    "c9_cell_2_11", "c10_acids_2_6", "c10_electricity_11_1", "c10_env_13_7"];
+  for (const rid of b34Reuse) {
+    assert.strictEqual(EVSIMS.has(rid), true, "b34 reuse missing " + rid);
+    EVSIMS.open(rid);
+    ov = document.querySelector(".simmodal");
+    assert([...ov.querySelectorAll(".sim-read b")].some(x => x.textContent.length > 1), rid + " populated");
+    ov.querySelector(".simmodal-close").click();
+    assert(!document.querySelector(".simmodal"), rid + " closes cleanly");
+  }
+}
+
+
+console.log("functional: Ohm + mirror + matter×4 + cell×3 + transport + motion×4 + mixture×3 + force×4 + work×3 + atom×5 + sound×3 + bio×6 + earth×3 + showcase×2 + chem×8 + carbon×2 + life×4 + nerve×2 + gen×3 + plant×2 + circuit×4 + optic×4 + eye×2 + mag×2 + env×1 + periodic×1 + health×1 + src×2 + reuse×4 + expl×1 + tissue×1 + kingdom×1 + reuse2×2 + magnify×1 + reuse3×3 + bondorder×1 + hyper×1 + reuse4×8 + hearing×1 + combustion×1 + reuse5×7 + functional×1 + reuse6×14 + formula×1 + corrosion×1 + structure×1 + reuse7×12 + triad×1 + renewable×1 + numbers×1 + reuse8×13 + typeof×1 + power×1 + thumb×1 + acdc×1 + reuse9×28 + inertia×1 + n3×1 + accel×1 + frame×1 + reuse10×10 labs (with runtime id aliases) — registry, math, drawing, close paths PASS");
