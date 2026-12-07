@@ -262,6 +262,95 @@ assert(mdlReads[0].textContent.includes("shell"), "mdl bohr idea: " + mdlReads[0
 ov.querySelector(".simmodal-close").click();
 console.log("batch38 oracle:14 ids + modes OK");
 
+/* --------------------- batch39: discovery/biomolecules/levels/care/newlands/forests/metals --- */
+const B39 = [
+  "c9_cell_2_1", "c9_cell_2_10", "c9_tissues_3_2", "c9_tissues_3_11",
+  "c10_periodic_P_2", "c10_sustainable_M_2", "c10_metals_3_1"
+];
+B39.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "b39 missing: " + id));
+/* cell discovery: Hooke1665 → Virchow1858 */
+EVSIMS.open("c9_cell_2_1");
+ov = document.querySelector(".simmodal");
+const clsReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "1665", "discovery default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(clsReads[0].textContent.includes("Hooke"), "discovery hooke: " + clsReads[0].textContent);
+const clsR = ov.querySelector('input[type="range"]');
+assert.strictEqual(clsR.max, "4", "discovery max: " + clsR.max);
+clsR.value = "4"; clsR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "1858", "discovery1858: " + ov.querySelector(".sim-ctl output").textContent);
+assert(clsReads[1].textContent.includes("cells come from cells"), "discovery virchow: " + clsReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+/* biomolecules: carbs → nucleic acids */
+EVSIMS.open("c9_cell_2_10");
+ov = document.querySelector(".simmodal");
+const bioReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Carbohydrates", "bio default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(bioReads[0].textContent.includes("glucose"), "bio glucose: " + bioReads[0].textContent);
+const bioR = ov.querySelector('input[type="range"]');
+bioR.value = "3"; bioR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Nucleic acids", "bio nucleic: " + ov.querySelector(".sim-ctl output").textContent);
+assert(bioReads[0].textContent.includes("nucleotides"), "bio nucleotides: " + bioReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* tissue levels: Cell → Organism */
+EVSIMS.open("c9_tissues_3_2");
+ov = document.querySelector(".simmodal");
+const tisReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Cell", "levels default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(tisReads[1].textContent.includes("structural unit"), "levels unit: " + tisReads[1].textContent);
+const tisR = ov.querySelector('input[type="range"]');
+assert.strictEqual(tisR.max, "4", "levels max: " + tisR.max);
+tisR.value = "4"; tisR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Organism", "levels organism: " + ov.querySelector(".sim-ctl output").textContent);
+assert(tisReads[1].textContent.includes("living being"), "levels being: " + tisReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+/* tissue care: Posture → Injury care */
+EVSIMS.open("c9_tissues_3_11");
+ov = document.querySelector(".simmodal");
+const carReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Posture", "care default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(carReads[1].textContent.includes("spine"), "care posture: " + carReads[1].textContent);
+const carR = ov.querySelector('input[type="range"]');
+carR.value = "3"; carR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Injury care", "care injury: " + ov.querySelector(".sim-ctl output").textContent);
+assert(carReads[1].textContent.includes("ice"), " care ice: " + carReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+/* Newlands: Li → Na */
+EVSIMS.open("c10_periodic_P_2");
+ov = document.querySelector(".simmodal");
+const nwReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Li", "newlands default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(nwReads[0].textContent.includes("Lithium · 7"), "newlands li: " + nwReads[0].textContent);
+const nwR = ov.querySelector('input[type="range"]');
+assert.strictEqual(nwR.max, "7", "newlands max: " + nwR.max);
+nwR.value = "7"; nwR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Na", "newlands na: " + ov.querySelector(".sim-ctl output").textContent);
+assert(nwReads[1].textContent.includes("lithium"), "newlands octave: " + nwReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+/* forests: deforestation → forest fires */
+EVSIMS.open("c10_sustainable_M_2");
+ov = document.querySelector(".simmodal");
+const fstReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Deforestation", "forest default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(fstReads[0].textContent.includes("soil erodes"), "forest soil: " + fstReads[0].textContent);
+const fstR = ov.querySelector('input[type="range"]');
+fstR.value = "4"; fstR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Forest fires", "forest fires: " + ov.querySelector(".sim-ctl output").textContent);
+assert(fstReads[1].textContent.includes("fire breaks"), "forest fix: " + fstReads[1].textContent);
+ov.querySelector(".simmodal-close").click();
+/* metals: lustre → sonority */
+EVSIMS.open("c10_metals_3_1");
+ov = document.querySelector(".simmodal");
+const metReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Lustre", "metals default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(metReads[0].textContent.includes("shine"), "metals shine: " + metReads[0].textContent);
+const metR = ov.querySelector('input[type="range"]');
+assert.strictEqual(metR.max, "5", "metals max: " + metR.max);
+metR.value = "5"; metR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Sonority", "metals sonority: " + ov.querySelector(".sim-ctl output").textContent);
+assert(metReads[0].textContent.includes("bells"), "metals bell: " + metReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+console.log("batch39 oracle:7 ids + modes OK");
+
 /* --------------------- matter labs (batch1: c9_matter) ------------------ */
 const MATTER = [
   "particles_matter_is_made_of_particle",
