@@ -278,7 +278,22 @@ const EVSIMS = (() => {
     c9_cell_2_8: { label: () => BI("ER, Golgi & Lysosomes", "ER, Golgi व लाइसोसोम"), mount: b => cellLab("organelles", b) },
     c10_electricity_11_2: { label: () => BI("Circuit Symbols & Diagrams", "परिपथ चिह्न व आरेख"), mount: b => circuitLab("symbols", b) },
     c10_electricity_11_8: { label: () => BI("Electric Power & Energy", "विद्युत शक्ति व ऊर्जा"), mount: b => circuitLab("power", b) },
-    c10_electricity_11_9: { label: () => BI("Domestic Circuits & Safety", "घरेलू परिपथ व सुरक्षा"), mount: b => circuitLab("symbols", b) }
+    c10_electricity_11_9: { label: () => BI("Domestic Circuits & Safety", "घरेलू परिपथ व सुरक्षा"), mount: b => circuitLab("symbols", b) },
+    /* Batch38 — ions/compounds/wind/cycles/nomenclature/models + FULL fills */
+    c10_acids_2_1: { label: () => BI("Acids & Bases: Properties", "अम्ल व क्षार: गुण"), mount: b => chemLab("ions", b) },
+    c10_acids_2_2: { label: () => BI("H⁺ and OH⁻ Ions in Water", "जल में H⁺ व OH⁻ आयन"), mount: b => chemLab("ions", b) },
+    c10_acids_2_7: { label: () => BI("Common Salt & Sodium Hydroxide", "साधारण लवण व सोडियम हाइड्रोक्साइड"), mount: b => chemLab("compounds", b) },
+    c10_acids_2_8: { label: () => BI("Bleaching Powder, Baking & Washing Soda", "ब्लीचिंग पाउडर, बेकिंग व वॉशिंग सोडा"), mount: b => chemLab("compounds", b) },
+    c10_acids_2_9: { label: () => BI("Plaster of Paris & Water of Crystallisation", "प्लास्टर ऑफ़ पेरिस व स्फटिक जल"), mount: b => chemLab("compounds", b) },
+    c9_earth_13_3: { label: () => BI("Differential Heating & Surface", "भिन्न तापन व सतह"), mount: b => earthLab("wind", b) },
+    c9_earth_13_4: { label: () => BI("Winds from Differential Warming", "ताप-अंतर से पवनें"), mount: b => earthLab("wind", b) },
+    c9_earth_13_7: { label: () => BI("The Nitrogen Cycle", "नाइट्रोजन चक्र"), mount: b => earthLab("cycles", b) },
+    c9_earth_13_9: { label: () => BI("Human Impact on Earth's System", "पृथ्वी प्रणाली पर मानव प्रभाव"), mount: b => envLab("ozone", b) },
+    nomenclature_naming_a_carbon_compound: { label: () => BI("Naming a Carbon Compound", "कार्बन यौगिक का नाम"), mount: b => carbonLab("nomenclature", b) },
+    c9_atom_8_1: { label: () => BI("Rediscovering Atomic Roots", "परमाणु जड़ों की खोज"), mount: b => atomLab("models", b) },
+    c9_atom_8_2: { label: () => BI("Journey Through Atomic Models", "परमाणु मॉडल यात्रा"), mount: b => atomLab("models", b) },
+    c9_atom_8_2_1: { label: () => BI("Thomson's Model of an Atom", "थॉमसन का परमाणु मॉडल"), mount: b => atomLab("models", b) },
+    c9_atomic_foundations_9_3: { label: () => BI("Dalton's Atomic Theory", "डाल्टन का परमाणु सिद्धांत"), mount: b => atomLab("models", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
 
@@ -1045,7 +1060,11 @@ const EVSIMS = (() => {
       corrosion: BI("Iron + oxygen + water → rust. Slow it down!",
                     "लोहा + ऑक्सीजन + पानी → जंग। धीरे करें!"),
       rxntype: BI("Join, split, swap partners — watch for gas, colour, heat.",
-                  "जोड़ें, तोड़ें, साझेदार बदलें — गैस, रंग, ऊष्मा देखें।")
+                  "जोड़ें, तोड़ें, साझेदार बदलें — गैस, रंग, ऊष्मा देखें।"),
+      ions: BI("Acid donates H⁺, base donates OH⁻ — water keeps the tally.",
+               "अम्ल H⁺ देता, क्षार OH⁻ — जल हिसाब रखता।"),
+      compounds: BI("One salt, many sisters — each with its own recipe.",
+                    "एक लवण, अनेक बहनें — हर एक की अपनी विधि।")
     }[mode];
     let controls = "";
     if (mode === "balance") controls =
@@ -1090,6 +1109,12 @@ const EVSIMS = (() => {
     if (mode === "corrosion") controls =
       '<label class="sim-ctl"><span>' + BI("Days of exposure", "उजागर दिन") + '</span>' +
       '<input type="range" min="0" max="60" step="1" value="0"><output>0</output></label>';
+    if (mode === "ions") controls =
+      '<label class="sim-ctl"><span>' + BI("Solution", "विलयन") + '</span>' +
+      '<input type="range" min="0" max="2" step="1" value="0"><output>Acid</output></label>';
+    if (mode === "compounds") controls =
+      '<label class="sim-ctl"><span>' + BI("Compound", "यौगिक") + '</span>' +
+      '<input type="range" min="0" max="5" step="1" value="0"><output>Common salt</output></label>';
     if (mode === "rxntype") controls =
       '<label class="sim-ctl"><span>' + BI("Reaction type", "अभिक्रिया प्रकार") + '</span>' +
       '<input type="range" min="0" max="3" step="1" value="0"><output>Combination</output></label>';
@@ -1170,6 +1195,67 @@ const EVSIMS = (() => {
       return ["Strong base", "प्रबल क्षार"];
     }
     function update() {
+      if (mode === "ions") {
+        const KINDS = ["Acid", "Neutral", "Base"];
+        const KINDS_HI = ["अम्ल", "तटस्थ", "क्षार"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(KINDS[k], KINDS_HI[k]);
+        reads[0].textContent = k === 0 ? BI("H⁺ excess", "H⁺ अधिक")
+          : k === 1 ? BI("H⁺ = OH⁻", "H⁺ = OH⁻") : BI("OH⁻ excess", "OH⁻ अधिक");
+        reads[1].textContent = k === 0 ? BI("sour · turns blue litmus red",
+                                            "खट्टा · नीला लिटमस लाल")
+          : k === 1 ? BI("pH7 · neither", "pH7 · कोई नहीं")
+                    : BI("bitter · slippery · red litmus blue",
+                         "कड़वा · चिकना · लाल लिटमस नीला");
+        labA.textContent = BI("Ion balance", "आयन संतुलन");
+        labB.textContent = BI("Properties", "गुण");
+        eq.textContent = k === 0 ? "HA + H₂O → H₃O⁺ + A⁻  (H⁺ donor)"
+          : k === 1 ? "H₂O autoionises · [H⁺] = [OH⁻] =10⁻⁷ M"
+                    : "BOH + H₂O → B⁺ + OH⁻  (OH⁻ donor)";
+        chip.textContent = k === 1 ? BI("neutral — distilled water sits here",
+                                        "तटस्थ — आसवित जल यहीं")
+          : k === 0 ? BI("stomach acid · lemon · vinegar", "पेट का अम्ल · नींबू · सिरका")
+                    : BI("soap solution · milk of magnesia", "साबुन घोल · मैग्नीशिया दूध");
+        return;
+      }
+      if (mode === "compounds") {
+        const NAMES = ["Common salt", "Sodium hydroxide", "Bleaching powder",
+                       "Baking soda", "Washing soda", "Plaster of Paris"];
+        const NAMES_HI = ["साधारण लवण", "सोडियम हाइड्रोक्साइड", "ब्लीचिंग पाउडर",
+                          "बेकिंग सोडा", "वॉशिंग सोडा", "प्लास्टर ऑफ़ पेरिस"];
+        const FORM = ["NaCl", "NaOH", "CaOCl₂", "NaHCO₃", "Na₂CO₃·10H₂O", "CaSO₄·½H₂O"];
+        const USE = ["seasoning · preserves · NaCl electrolysis",
+                     "soap · paper · oil refining",
+                     "bleach · disinfectant",
+                     "baking · antacid",
+                     "glass · soap · cleaning",
+                     "casts · molds · gypsum loss"];
+        const USE_HI = ["मसाला · संरक्षण · NaCl विद्युत अपघटन",
+                        "साबुन · कागज · तेल शोधन",
+                        "ब्लीच · कीटाणुनाशक",
+                        "भुनाई · अम्ल-नाशक",
+                        "काँच · साबुन · सफ़ाई",
+                        "पट्टियाँ · मूर्ति · जिप्सम क्षय"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(NAMES[k], NAMES_HI[k]);
+        reads[0].textContent = FORM[k];
+        reads[1].textContent = BI(USE[k], USE_HI[k]);
+        labA.textContent = BI("Formula", "सूत्र");
+        labB.textContent = BI("Made for", "उपयोग");
+        eq.textContent = k === 0 ? "NaCl → Na⁺ + Cl⁻ · from sea + CH₄ + Cl₂ → NaOH (chlor-alkali)"
+          : k === 2 ? "Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O"
+          : k === 3 ? "NaCl + NH₃ + CO₂ + H₂O → NaHCO₃ + NH₄Cl (Solvay)"
+          : k === 4 ? "Na₂CO₃·10H₂O — washing soda, efflorescent"
+          : k === 5 ? "CaSO₄·½H₂O +1½H₂O → CaSO₄·2H₂O (gypsum) · water of crystallisation"
+                    : "2Na + Cl₂ →2NaCl · electrolysis of brine → NaOH + Cl₂ + H₂";
+        chip.textContent = k === 5 ? BI("crystal water unlocks on heating",
+                                        "ताप पर स्फटिक जल खुलता")
+          : k === 1 ? BI("chlor-alkali products: Cl₂, H₂, NaOH",
+                         "क्लोर-आल्कली उत्पाद: Cl₂, H₂, NaOH")
+                    : BI("everyday chemistry — same family of salts",
+                         "दैनिक रसायन — लवणों का ही परिवार");
+        return;
+      }
       if (mode === "rxntype") {
         const NAMES = ["Combination", "Decomposition", "Precipitation", "Exothermic"];
         const NAMES_HI = ["संयोजन", "अपघटन", "वर्षण", "उष्माक्षेपी"];
@@ -1361,6 +1447,68 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "ions") {
+        const k = +ranges[0].value;
+        /* beaker */
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
+        c.beginPath();
+        c.moveTo(210, 90); c.lineTo(210, 330); c.lineTo(430, 330); c.lineTo(430, 90);
+        c.stroke();
+        c.fillStyle = k === 0 ? "rgba(229,57,53,.25)" : k === 1 ? "rgba(127,208,239,.2)" : "rgba(30,136,229,.25)";
+        c.fillRect(214, 110, 212, 216);
+        /* ion counts: acid6 H+ /1 OH-; neutral3/3; base1/6 */
+        const HN = [6, 3, 1][k], ON = [1, 3, 6][k];
+        for (let n = 0; n < HN; n++) {
+          const x2 = 235 + (n % 3) * 65, y2 = 145 + Math.floor(n / 3) * 70;
+          c.fillStyle = "#ffd166"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("H⁺", x2, y2);
+        }
+        for (let n = 0; n < ON; n++) {
+          const x2 = 255 + (n % 3) * 65, y2 = 185 + Math.floor(n / 3) * 70;
+          c.fillStyle = "#7fd0ef"; c.font = "700 15px Arial,sans-serif";
+          c.fillText("OH⁻", x2, y2);
+        }
+        /* litmus strip */
+        c.fillStyle = k === 0 ? "#e53935" : k === 1 ? "#9fa8da" : "#1e88e5";
+        c.fillRect(470, 160, 40, 130);
+        c.strokeStyle = "#eaf6ff"; c.lineWidth = 2; c.strokeRect(470, 160, 40, 130);
+        c.fillStyle = "#9fc3dd"; c.font = "600 12px Arial,sans-serif";
+        c.fillText("litmus", 490, 310);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(k === 0 ? "acid: H⁺ > OH⁻" : k === 1 ? "neutral: H⁺ = OH⁻" : "base: OH⁻ > H⁺", 320, 385);
+        return;
+      }
+      if (mode === "compounds") {
+        const NAMES = ["Common salt", "NaOH", "Bleaching powder", "Baking soda",
+                       "Washing soda", "Plaster of Paris"];
+        const FORM = ["NaCl", "NaOH", "CaOCl₂", "NaHCO₃", "Na₂CO₃·10H₂O", "CaSO₄·½H₂O"];
+        const k = +ranges[0].value;
+        /* formula card */
+        c.fillStyle = "#ffd166"; c.font = "700 40px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(FORM[k], 320, 160);
+        c.fillStyle = "#9fc3dd"; c.font = "700 20px Arial,sans-serif";
+        c.fillText(NAMES[k], 320, 210);
+        /* crystal-water highlight for washing soda / PoP */
+        if (k === 4 || k === 5) {
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 4;
+          c.setLineDash([7, 5]);
+          const w = k === 4 ? 250 : 230;
+          c.strokeRect(320 + (k === 4 ? -10 : -4) - w / 2 + 60, 120, w, 56);
+          c.setLineDash([]);
+          c.fillStyle = "#4fd1a5"; c.font = "700 13px Arial,sans-serif";
+          c.fillText(BI("water of crystallisation", "स्फटिक जल"), 320, 100);
+        }
+        /* ion split visual for NaCl */
+        if (k === 0) {
+          c.fillStyle = "#7fd0ef"; c.font = "700 18px Arial,sans-serif";
+          c.fillText("Na⁺", 230, 300); c.fillText("Cl⁻", 410, 300);
+          c.strokeStyle = "#41607c"; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(265, 295); c.lineTo(385, 295); c.stroke();
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("common compounds of daily life", "दैनिक जीवन के सामान्य यौगिक"), 320, 385);
+        return;
+      }
       if (mode === "rxntype") {
         const t = +ranges[0].value;
         const EQS = ["2Mg + O₂ → 2MgO", "CaCO₃ → CaO + CO₂",
@@ -5502,7 +5650,10 @@ const EVSIMS = (() => {
   }
 
   function carbonLab(mode, body, init) {
-    const cHint = mode === "functional"
+    const cHint = mode === "nomenclature"
+      ? BI("Count the carbons, read the suffix — the name writes itself.",
+           "कार्न गिनें, प्रत्यय पढ़ें — नाम अपने आप बनता।")
+      : mode === "functional"
       ? BI("Swap the group — alcohol, acid or ester?",
            "समूह बदलें — अल्कोहल, अम्ल या एस्टर?")
       : mode === "combustion"
@@ -5555,6 +5706,11 @@ const EVSIMS = (() => {
         '<input type="range" min="0" max="2" step="1" value="' + (fi < 0 ? 0 : fi) + '"><output>' + fg0 + '</output></label>';
       ranges = [...controls.querySelectorAll("input")];
       outs = [...controls.querySelectorAll("output")];
+    } else if (mode === "nomenclature") {
+      controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Compound", "यौगिक") +
+        '</span><input type="range" min="0" max="7" step="1" value="0"><output>Methane</output></label>';
+      ranges = [...controls.querySelectorAll("input")];
+      outs = [...controls.querySelectorAll("output")];
     } else {
       controls.innerHTML = '<label class="sim-ctl"><span>' + BI("Soap molecules", "साबुन अणु") +
         '</span><input type="range" min="0" max="100" step="1" value="0"><output>0</output></label>';
@@ -5580,6 +5736,34 @@ const EVSIMS = (() => {
       raf = requestAnimationFrame(frame);
     }
     function update() {
+      if (mode === "nomenclature") {
+        const NAMES = ["Methane", "Ethane", "Propane", "Butane",
+                       "Ethene", "Ethyne", "Ethanol", "Ethanoic acid"];
+        const NAMES_HI = ["मीथेन", "इथेन", "प्रोपेन", "ब्यूटेन",
+                          "इथीन", "इथाइन", "इथेनॉल", "इथेनोइक अम्ल"];
+        const FORM = ["CH₄", "C₂H₆", "C₃H₈", "C₄H₁₀",
+                      "C₂H₄", "C₂H₂", "C₂H₅OH", "CH₃COOH"];
+        const RULE = ["1 C · -ane", "2 C · -ane", "3 C · -ane", "4 C · -ane",
+                      "2 C · -ene (C=C)", "2 C · -yne (C≡C)", "2 C · -ol (-OH)",
+                      "2 C · -oic acid (-COOH)"];
+        const RULE_HI = ["1 C · ऐन", "2 C · ऐन", "3 C · ऐन", "4 C · ऐन",
+                         "2 C · ईन (C=C)", "2 C · आइन (C≡C)", "2 C · ऑल (-OH)",
+                         "2 C · ओइक अम्ल (-COOH)"];
+        const k = +ranges[0].value;
+        outs[0].textContent = BI(NAMES[k], NAMES_HI[k]);
+        reads[0].textContent = FORM[k];
+        reads[1].textContent = BI(RULE[k], RULE_HI[k]);
+        labA.textContent = BI("Formula", "सूत्र");
+        labB.textContent = BI("Count & suffix", "गणना व प्रत्यय");
+        eq.textContent = FORM[k] + " · " + BI(RULE[k], RULE_HI[k]);
+        chip.textContent = k <= 3 ? BI("alkanes — single bonds, -ane ending",
+                                       "एल्केन — एकल बंधन, -ane अंत")
+          : k === 4 ? BI("alkene — double bond, -ene", "एल्कीन — दोहरा बंधन, -ene")
+          : k === 5 ? BI("alkyne — triple bond, -yne", "एल्काइन — तिहरा बंधन, -yne")
+          : k === 6 ? BI("alcohol family — -ol suffix", "अल्कोहल परिवार — -ol प्रत्यय")
+                    : BI("carboxylic acid — -oic acid", "कार्बोक्सिलिक अम्ल — -oic acid");
+        return;
+      }
       if (mode === "bondorder") {
         const ord = +ranges[0].value;
         outs[0].textContent = ord;
@@ -5658,6 +5842,44 @@ const EVSIMS = (() => {
     function draw() {
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "nomenclature") {
+        const CN = [1, 2, 3, 4, 2, 2, 2, 2][+ranges[0].value];
+        const NAMES = ["Methane", "Ethane", "Propane", "Butane",
+                       "Ethene", "Ethyne", "Ethanol", "Ethanoic acid"];
+        const SUFF = ["-ane", "-ane", "-ane", "-ane", "-ene", "-yne", "-ol", "-oic acid"];
+        const k = +ranges[0].value;
+        const spacing = 90;
+        const startX = 320 - ((CN - 1) * spacing) / 2;
+        for (let n = 0; n < CN; n++) {
+          const x2 = startX + n * spacing;
+          if (n < CN - 1) {
+            c.strokeStyle = "#9fc3dd"; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(x2 + 16, 200); c.lineTo(x2 + spacing - 16, 200); c.stroke();
+            if (k === 4 && n === 0) {
+              c.beginPath(); c.moveTo(x2 + 16, 192); c.lineTo(x2 + spacing - 16, 192); c.stroke();
+            }
+            if (k === 5 && n === 0) {
+              c.beginPath(); c.moveTo(x2 + 16, 192); c.lineTo(x2 + spacing - 16, 192); c.stroke();
+              c.beginPath(); c.moveTo(x2 + 16, 208); c.lineTo(x2 + spacing - 16, 208); c.stroke();
+            }
+          }
+          c.fillStyle = "#ffd166";
+          c.beginPath(); c.arc(x2, 200, 18, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("C", x2, 206);
+        }
+        c.fillStyle = "#4fd1a5"; c.font = "700 34px Arial,sans-serif";
+        c.fillText(SUFF[k], 320, 130);
+        c.fillStyle = "#9fc3dd"; c.font = "700 18px Arial,sans-serif";
+        c.fillText(NAMES[k], 320, 290);
+        if (k >= 6) {
+          c.fillStyle = "#7fd0ef"; c.font = "700 14px Arial,sans-serif";
+          c.fillText(k === 6 ? "-OH on C" : "-COOH at chain end", 320, 330);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("IUPAC naming — count + suffix", "IUPAC नामकरण — गणना + प्रत्यय"), 320, 385);
+        return;
+      }
       if (mode === "bondorder") {
         const ord = +ranges[0].value;
         const LEN = { 1: 154, 2: 134, 3: 120 };
@@ -6365,7 +6587,11 @@ const EVSIMS = (() => {
       em: BI("Slide the wavelength — gamma to radio, one family.",
              "तरंगदैर्ध्य सरकाएँ — गामा से रेडियो, एक ही परिवार।"),
       water: BI("Turn up the sun — evaporation feeds the clouds and rain.",
-                "सूर्य बढ़ाएँ — वाष्पीकरण बादल और वर्षा भरता है।")
+                "सूर्य बढ़ाएँ — वाष्पीकरण बादल और वर्षा भरता है।"),
+      wind: BI("Warm air rises, cool air sinks — the belts start moving.",
+               "गर्म हवा ऊपर, ठंडी नीचे — पट्टियाँ चलने लगती।"),
+      cycles: BI("Bacteria fix it, plants take it, decay returns it.",
+                 "जीव इसे स्थिर करते, पादप लेते, सड़न लौटाती।")
     }[mode];
     const ctl = {
       taxonomy: '<label class="sim-ctl"><span>' + BI("Rank (zoom in)", "स्तर (ज़ूम इन)") + '</span>' +
@@ -6373,7 +6599,11 @@ const EVSIMS = (() => {
       em: '<label class="sim-ctl"><span>' + BI("Wavelength position", "तरंगदैर्ध्य स्थान") + '</span>' +
         '<input type="range" min="0" max="100" step="1" value="38"><output>38</output></label>',
       water: '<label class="sim-ctl"><span>' + BI("Sun heating", "सूर्य ताप") + '</span>' +
-        '<input type="range" min="0" max="100" step="1" value="40"><output>40</output></label>'
+        '<input type="range" min="0" max="100" step="1" value="40"><output>40</output></label>',
+      wind: '<label class="sim-ctl"><span>' + BI("Latitude belt", "अक्षांश पट्टी") + '</span>' +
+        '<input type="range" min="0" max="3" step="1" value="0"><output>Equator</output></label>',
+      cycles: '<label class="sim-ctl"><span>' + BI("Cycle stage", "चक्र चरण") + '</span>' +
+        '<input type="range" min="0" max="5" step="1" value="0"><output>N₂ in air</output></label>'
     }[mode];
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Earth science demo · पृथ्वी विज्ञान"></canvas></div>' +
@@ -6420,6 +6650,47 @@ const EVSIMS = (() => {
       return ["Radio", "रेडियो"];
     }
     function update() {
+      if (mode === "wind") {
+        const BELTS = ["Equator (0°)", "Subtropical (30°)", "Subpolar (60°)", "Pole (90°)"];
+        const PRESS = ["low — air rises", "high — air sinks", "low — air rises", "high — air sinks"];
+        const WINDS = ["doldrums · calm", "trade winds → equator",
+                       "westerlies → pole", "polar easterlies"];
+        const WINDS_HI = ["शांत द्रोणांतरिका", "व्यापारी पवन → भूमध्य",
+                          "पश्चिमोत्तरी → ध्रुव", "ध्रुवीय पूर्वी"];
+        const b = +ranges[0].value;
+        outs[0].textContent = BI(BELTS[b], BELTS[b]);
+        reads[0].textContent = BI(PRESS[b], PRESS[b]);
+        reads[1].textContent = BI(WINDS[b], WINDS_HI[b]);
+        labA.textContent = BI("Pressure", "दाब");
+        labB.textContent = BI("Wind belt", "पवन पट्टी");
+        eq.textContent = "warm ↑ = low P · cool ↓ = high P · wind blows high → low";
+        chip.textContent = BI("differential heating drives every wind",
+                              "भिन्न तापन हर पवन चलाता");
+        return;
+      }
+      if (mode === "cycles") {
+        const STAGE = ["N₂ in air", "Fixation", "Ammonification", "Nitrification",
+                       "Uptake", "Return"];
+        const STAGE_HI = ["वायु में N₂", "नाइट्रोजन स्थिरीकरण", "अमोनिफ़िकेशन",
+                          "नाइट्रिफ़िकेशन", "अवशोषण", "वापसी"];
+        const WHO = ["78% of atmosphere", "Rhizobium · lightning",
+                     "decomposers → NH₃", "nitrifying bacteria → NO₃⁻",
+                     "roots make proteins", "denitrifiers → N₂"];
+        const WHO_HI = ["वायुमंडल का78%", "राइज़ोबियम · विद्युत",
+                        "अपघटक → NH₃", "नाइट्रीकारक जीव → NO₃⁻",
+                        "जड़ें प्रोटीन बनाती", "नाइट्रीकारक → N₂"];
+        const st = +ranges[0].value;
+        outs[0].textContent = BI(STAGE[st], STAGE_HI[st]);
+        reads[0].textContent = BI(WHO[st], WHO_HI[st]);
+        reads[1].textContent = st === 5 ? BI("closes the loop", "चक्र बंद करता")
+                                        : BI("next → " + STAGE[st + 1], "आगे → " + STAGE_HI[st + 1]);
+        labA.textContent = BI("Actor", "कर्ता");
+        labB.textContent = BI("Next", "आगे");
+        eq.textContent = "N₂ → NH₃ → NO₃⁻ → proteins → N₂ (fixed, used, returned)";
+        chip.textContent = BI("no fertiliser, no life — bacteria do the heavy lifting",
+                              "खाद नहीं, जीवन नहीं — जीव भार उठाते");
+        return;
+      }
       if (mode === "taxonomy") {
         const r2 = +ranges[0].value;
         outs[0].textContent = BI(RANKS[r2], RANKS_HI[r2]);
@@ -6461,6 +6732,84 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "wind") {
+        const b = +ranges[0].value;
+        /* sun + earth cross-section */
+        c.fillStyle = "#ffd166";
+        c.beginPath(); c.arc(70, 90, 36, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#1565c0";
+        c.beginPath(); c.arc(360, 230, 150, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = "#9fc3dd"; c.lineWidth = 3;
+        c.beginPath(); c.arc(360, 230, 150, 0, Math.PI * 2); c.stroke();
+        /* latitude belts:0/30/60/90 → y offsets */
+        const yB = [230, 155, 95, 60][b];
+        const hot = b === 0 || b === 2;
+        c.strokeStyle = hot ? "#ff8a5c" : "#7fd0ef"; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(220, yB); c.lineTo(500, yB); c.stroke();
+        /* convection arrows at belt */
+        if (hot) {
+          c.strokeStyle = "#ff8a5c"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(360, yB + 30); c.lineTo(360, yB - 30); c.stroke();
+          c.beginPath(); c.moveTo(360, yB - 30); c.lineTo(352, yB - 18);
+          c.moveTo(360, yB - 30); c.lineTo(368, yB - 18); c.stroke();
+          c.fillStyle = "#ff8a5c"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("rises → LOW", 470, yB - 14);
+        } else {
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(360, yB - 30); c.lineTo(360, yB + 30); c.stroke();
+          c.beginPath(); c.moveTo(360, yB + 30); c.lineTo(352, yB + 18);
+          c.moveTo(360, yB + 30); c.lineTo(368, yB + 18); c.stroke();
+          c.fillStyle = "#7fd0ef"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("sinks → HIGH", 470, yB + 24);
+        }
+        /* surface wind arrow toward low */
+        c.strokeStyle = "#ffd166"; c.lineWidth = 4;
+        const wy = b === 3 ? 340 : yB + 60;
+        c.beginPath(); c.moveTo(260, wy); c.lineTo(440, wy); c.stroke();
+        c.beginPath(); c.moveTo(440, wy); c.lineTo(428, wy - 8);
+        c.moveTo(440, wy); c.lineTo(428, wy + 8); c.stroke();
+        c.fillStyle = "#ffd166"; c.font = "700 12px Arial,sans-serif";
+        c.fillText("surface wind", 350, wy - 12);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("pressure belts from differential heating", "भिन्न तापन से दाब पट्टियाँ"), 320, 385);
+        return;
+      }
+      if (mode === "cycles") {
+        const st = +ranges[0].value;
+        /* cycle ring */
+        const cx2 = 320, cy2 = 220, R2 = 130;
+        c.strokeStyle = "#41607c"; c.lineWidth = 4;
+        c.beginPath(); c.arc(cx2, cy2, R2, 0, Math.PI * 2); c.stroke();
+        const NODES = ["N₂", "NH₃", "NO₃⁻", "plants", "animals", "N₂"];
+        const NODES_HI = ["N₂", "NH₃", "NO₃⁻", "पादप", "जीव", "N₂"];
+        for (let n = 0; n < 6; n++) {
+          const a2 = -Math.PI / 2 + (n / 6) * Math.PI * 2;
+          const x2 = cx2 + Math.cos(a2) * R2;
+          const y2 = cy2 + Math.sin(a2) * R2;
+          const active = n === st || (st === 5 && n === 5);
+          c.fillStyle = active ? "#ffd166" : "#2c4a63";
+          c.beginPath(); c.arc(x2, y2, active ? 30 : 24, 0, Math.PI * 2); c.fill();
+          if (active) { c.strokeStyle = "#eaf6ff"; c.lineWidth = 3; c.stroke(); }
+          c.fillStyle = active ? "#0a1826" : "#9fc3dd";
+          c.font = (active ? "700 " : "600 ") + "12px Arial,sans-serif";
+          c.textAlign = "center";
+          c.fillText(BI(NODES[n], NODES_HI[n]), x2, y2 + 4);
+          /* direction arrow along ring */
+          const a3 = a2 + Math.PI / 6;
+          const ax2 = cx2 + Math.cos(a3) * R2;
+          const ay2 = cy2 + Math.sin(a3) * R2;
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+          c.beginPath(); c.arc(cx2, cy2, R2, a3 - 0.12, a3 + 0.12); c.stroke();
+        }
+        /* centre label */
+        c.fillStyle = "#4fd1a5"; c.font = "700 15px Arial,sans-serif"; c.textAlign = "center";
+        c.fillText(BI("nitrogen cycle", "नाइट्रोजन चक्र"), cx2, cy2 - 6);
+        c.fillStyle = "#9fc3dd"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(["air", "fix", "soil", "grow", "eat", "return"][st], cx2, cy2 + 18);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(BI("fixed → used → returned", "स्थिर → उपयोग → वापसी"), 320, 385);
+        return;
+      }
       if (mode === "taxonomy") {
         const r2 = +ranges[0].value;
         /* nested rectangles: rank0 outermost … rank6 innermost */
@@ -7309,9 +7658,14 @@ const EVSIMS = (() => {
       ionic: BI("Metal hands its electron over — ions attract.",
                  "धातु अपना इलेक्ट्रॉन देती है — आयन आकर्षित।"),
       numbers: BI("Protons set Z, protons + neutrons set A.",
-                   "प्रोटॉन Z तय, प्रोटॉन + न्यूट्रॉन A तय।")
+                   "प्रोटॉन Z तय, प्रोटॉन + न्यूट्रॉन A तय।"),
+      models: BI("Dalton's ball, Thomson's pudding, Rutherford's nucleus, Bohr's shells.",
+                 "डाल्टन की गेंद, थॉमसन की पुडिंग, रदरफ़ोर्ड का केंद्रक, बोर की कक्षाएँ।")
     }[mode];
     let controls = "";
+    if (mode === "models") controls =
+      '<label class="sim-ctl"><span>' + BI("Model year", "मॉडल वर्ष") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="0"><output>Dalton1808</output></label>';
     if (mode === "foil") controls =
       '<label class="sim-ctl"><span>' + BI("Foil thickness", "पत्र की मोटाई") + '</span>' +
       '<input type="range" min="0" max="5" step="1" value="0"><output>0</output></label>';
@@ -7354,6 +7708,37 @@ const EVSIMS = (() => {
     for (let i = 0; i < 40; i++) foilParts.push({ y: 60 + (i * 37) % 280, t: (i * 0.17) % 1, kind: i % 7 });
 
     function update() {
+      if (mode === "models") {
+        const NAMES = ["Dalton (1808)", "Thomson (1904)", "Rutherford (1911)", "Bohr (1913)"];
+        const NAMES_HI = ["डाल्टन (1808)", "थॉमसन (1904)", "रदरफ़ोर्ड (1911)", "बोर (1913)"];
+        const IDEA = ["solid indestructible sphere", "plum pudding — e⁻ in soup",
+                      "mostly empty · tiny nucleus", "electrons orbit in fixed shells"];
+        const IDEA_HI = ["ठोस अविनाशी गेंद", "प्लम पुडिंग — सूप में e⁻",
+                         "ज़्यादातर खाली · छोटा केंद्रक", "निश्चित कक्षाओं में e⁻ परिक्रमा"];
+        const EXP = ["each element one atom", "cathode rays", "gold foil scattering",
+                     "hydrogen spectrum lines"];
+        const EXP_HI = ["प्रत्येक तत्व एक परमाणु", "कैथोड किरणें", "स्वर्ण पत्र बिखराव",
+                        "हाइड्रोजन वर्णक्रम रेखाएँ"];
+        const m = +ranges[0].value;
+        outs[0].textContent = BI(NAMES[m], NAMES_HI[m]);
+        reads[0].textContent = BI(IDEA[m], IDEA_HI[m]);
+        reads[1].textContent = BI(EXP[m], EXP_HI[m]);
+        labA.textContent = BI("Idea", "विचार");
+        labB.textContent = BI("Evidence", "प्रमाण");
+        eq.textContent = [" Dalton's theory → solid spheres",
+                          " Thomson: e⁻ discovered, −1.6×10⁻¹⁹ C",
+                          " Rutherford: nucleus tiny in mostly-empty atom",
+                          " Bohr: quantised orbits, Eₙ = −13.6/n² eV"][m];
+        chip.textContent = m === 0 ? BI("atoms of each element identical & indivisible",
+                                        "एक तत्व के परमाणु समान व अविभाज्य")
+          : m === 1 ? BI("positive sphere with embedded electrons",
+                         "निहित इलेक्ट्रॉन वाला धनात्मक गोलार्ध")
+          : m === 2 ? BI("α mostly pass — few bounce back",
+                         "अधिकांश α गुज़रते — कुछ लौटते")
+                    : BI("quantised orbits — stable electrons",
+                         "आयतांकित कक्षाएँ — स्थिर इलेक्ट्रॉन");
+        return;
+      }
       if (mode === "numbers") {
         const EL = [["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminium"],["Si","Silicon"],["P","Phosphorus"],["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"]];
         const z = +ranges[0].value, n = +ranges[1].value;
@@ -7435,6 +7820,61 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       c.fillStyle = "#0a1826"; c.fillRect(0, 0, LW, LH);
+      if (mode === "models") {
+        const m = +ranges[0].value;
+        const cx2 = 320, cy2 = 220;
+        if (m === 0) {
+          c.fillStyle = "#7fd0ef";
+          c.beginPath(); c.arc(cx2, cy2, 90, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#0a1826"; c.font = "700 16px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("solid sphere", cx2, cy2 + 5);
+        } else if (m === 1) {
+          c.fillStyle = "rgba(127,208,239,.4)";
+          c.beginPath(); c.arc(cx2, cy2, 100, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+          c.beginPath(); c.arc(cx2, cy2, 100, 0, Math.PI * 2); c.stroke();
+          c.fillStyle = "#ffd166";
+          const pts = [[-50, -40], [40, -55], [60, 30], [-30, 55], [0, 0], [-65, 10], [20, 65]];
+          pts.forEach(pt => {
+            c.beginPath(); c.arc(cx2 + pt[0], cy2 + pt[1], 9, 0, Math.PI * 2); c.fill();
+          });
+          c.fillStyle = "#0a1826"; c.font = "700 14px Arial,sans-serif";
+          c.fillText("e⁻ in + soup", cx2, cy2 + 4);
+        } else if (m === 2) {
+          c.strokeStyle = "#41607c"; c.lineWidth = 2;
+          c.beginPath(); c.arc(cx2, cy2, 120, 0, Math.PI * 2); c.stroke();
+          c.fillStyle = "#ef5350";
+          c.beginPath(); c.arc(cx2, cy2, 16, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#ffd166"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("nucleus", cx2, cy2 - 30);
+          c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(40, 140); c.lineTo(600, 140); c.stroke();
+          c.beginPath(); c.moveTo(40, 300); c.lineTo(600, 300); c.stroke();
+          c.beginPath(); c.moveTo(40, 215); c.lineTo(250, 215); c.stroke();
+          c.beginPath(); c.moveTo(250, 215); c.lineTo(120, 90); c.stroke();
+          c.fillStyle = "#4fd1a5"; c.font = "700 12px Arial,sans-serif";
+          c.fillText("α mostly pass", 500, 130);
+          c.fillStyle = "#ffd166";
+          c.fillText("few bounce back", 140, 80);
+        } else {
+          [50, 85, 120, 150].forEach((r2, n2) => {
+            c.strokeStyle = n2 === 0 ? "#ffd166" : "#41607c"; c.lineWidth = 3;
+            c.beginPath(); c.arc(cx2, cy2, r2, 0, Math.PI * 2); c.stroke();
+            const a2 = pulse * (1.6 - n2 * 0.3) + n2;
+            const ex2 = cx2 + Math.cos(a2) * r2, ey2 = cy2 + Math.sin(a2) * r2;
+            c.fillStyle = "#7fd0ef";
+            c.beginPath(); c.arc(ex2, ey2, 7, 0, Math.PI * 2); c.fill();
+          });
+          c.fillStyle = "#ef5350";
+          c.beginPath(); c.arc(cx2, cy2, 14, 0, Math.PI * 2); c.fill();
+          c.fillStyle = "#9fc3dd"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
+          c.fillText("K L M N", cx2, cy2 + 175);
+        }
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillText(["Dalton", "Thomson", "Rutherford", "Bohr"][m] +
+          BI(" — evolution of the atomic model", " — परमाणु मॉडल का विकास"), 320, 385);
+        return;
+      }
       if (mode === "numbers") {
         const EL = [["H","Hydrogen"],["He","Helium"],["Li","Lithium"],["Be","Beryllium"],["B","Boron"],["C","Carbon"],["N","Nitrogen"],["O","Oxygen"],["F","Fluorine"],["Ne","Neon"],["Na","Sodium"],["Mg","Magnesium"],["Al","Aluminium"],["Si","Silicon"],["P","Phosphorus"],["S","Sulfur"],["Cl","Chlorine"],["Ar","Argon"]];
         const z = +ranges[0].value, n = +ranges[1].value, a = z + n;

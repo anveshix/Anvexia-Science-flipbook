@@ -175,6 +175,93 @@ assert(drawn.includes("u = −10"), "canvas dimension label drawn");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "mirror lab close failed");
 
+/* --------------------- batch38: ions/compounds/wind/cycles/nom/models + ozone reuse ---- */
+const B38 = [
+  "c10_acids_2_1", "c10_acids_2_2", "c10_acids_2_7", "c10_acids_2_8", "c10_acids_2_9",
+  "c9_earth_13_3", "c9_earth_13_4", "c9_earth_13_7", "c9_earth_13_9",
+  "nomenclature_naming_a_carbon_compound",
+  "c9_atom_8_1", "c9_atom_8_2", "c9_atom_8_2_1", "c9_atomic_foundations_9_3"
+];
+B38.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "b38 missing: " + id));
+/* ions: Acid ↔ Base */
+EVSIMS.open("c10_acids_2_1");
+ov = document.querySelector(".simmodal");
+const ionReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Acid", "ions default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(ionReads[0].textContent.includes("H⁺"), "ions H⁺: " + ionReads[0].textContent);
+const ionR = ov.querySelector('input[type="range"]');
+assert.strictEqual(ionR.max, "2", "ions max: " + ionR.max);
+ionR.value = "2"; ionR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Base", "ions base: " + ov.querySelector(".sim-ctl output").textContent);
+assert(ionReads[0].textContent.includes("OH⁻"), "ions OH⁻: " + ionReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* compounds: salt → PoP */
+EVSIMS.open("c10_acids_2_7");
+ov = document.querySelector(".simmodal");
+const cmpReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Common salt", "cmp default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(cmpReads[0].textContent.includes("NaCl"), "cmp NaCl: " + cmpReads[0].textContent);
+const cmpR = ov.querySelector('input[type="range"]');
+assert.strictEqual(cmpR.max, "5", "cmp max: " + cmpR.max);
+cmpR.value = "5"; cmpR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Plaster of Paris", "cmp pop: " + ov.querySelector(".sim-ctl output").textContent);
+assert(cmpReads[0].textContent.includes("CaSO₄"), "cmp CaSO₄: " + cmpReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* wind: latitude belt */
+EVSIMS.open("c9_earth_13_3");
+ov = document.querySelector(".simmodal");
+const wndReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Equator (0°)", "wind default: " + ov.querySelector(".sim-ctl output").textContent);
+const wndR = ov.querySelector('input[type="range"]');
+assert.strictEqual(wndR.max, "3", "wind max: " + wndR.max);
+wndR.value = "3"; wndR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Pole (90°)", "wind pole: " + ov.querySelector(".sim-ctl output").textContent);
+assert(wndReads.length > 0 && wndReads[0].textContent.length > 0, "wind reads");
+ov.querySelector(".simmodal-close").click();
+/* nitrogen cycle */
+EVSIMS.open("c9_earth_13_7");
+ov = document.querySelector(".simmodal");
+const cyReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "N₂ in air", "cycles default: " + ov.querySelector(".sim-ctl output").textContent);
+const cyR = ov.querySelector('input[type="range"]');
+assert.strictEqual(cyR.max, "5", "cycles max: " + cyR.max);
+cyR.value = "5"; cyR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Return", "cycles return: " + ov.querySelector(".sim-ctl output").textContent);
+assert(cyReads.length > 0 && cyReads[0].textContent.length > 0, "cycles reads");
+ov.querySelector(".simmodal-close").click();
+/* ozone reuse on earth impact */
+EVSIMS.open("c9_earth_13_9");
+ov = document.querySelector(".simmodal");
+const reuseR = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "20", "ozone default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(reuseR[0].textContent.includes("80%"), "ozone layer80: " + reuseR[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* nomenclature: methane → ethanoic acid */
+EVSIMS.open("nomenclature_naming_a_carbon_compound");
+ov = document.querySelector(".simmodal");
+const nomReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Methane", "nom default: " + ov.querySelector(".sim-ctl output").textContent);
+assert.strictEqual(nomReads[0].textContent, "CH₄", "nom CH₄: " + nomReads[0].textContent);
+const nomR = ov.querySelector('input[type="range"]');
+assert.strictEqual(nomR.max, "7", "nom max: " + nomR.max);
+nomR.value = "7"; nomR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Ethanoic acid", "nom acid: " + ov.querySelector(".sim-ctl output").textContent);
+assert(nomReads[0].textContent.includes("CH₃COOH"), "nom formula: " + nomReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+/* atomic models: Dalton → Bohr */
+EVSIMS.open("c9_atom_8_2_1");
+ov = document.querySelector(".simmodal");
+const mdlReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Dalton (1808)", "mdl default: " + ov.querySelector(".sim-ctl output").textContent);
+assert(mdlReads[0].textContent.includes("solid"), "mdl dalton: " + mdlReads[0].textContent);
+const mdlR = ov.querySelector('input[type="range"]');
+assert.strictEqual(mdlR.max, "3", "mdl max: " + mdlR.max);
+mdlR.value = "3"; mdlR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Bohr (1913)", "mdl bohr: " + ov.querySelector(".sim-ctl output").textContent);
+assert(mdlReads[0].textContent.includes("shell"), "mdl bohr idea: " + mdlReads[0].textContent);
+ov.querySelector(".simmodal-close").click();
+console.log("batch38 oracle:14 ids + modes OK");
+
 /* --------------------- matter labs (batch1: c9_matter) ------------------ */
 const MATTER = [
   "particles_matter_is_made_of_particle",
