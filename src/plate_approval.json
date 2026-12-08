@@ -1,10 +1,10 @@
 {
- "approvedAt": "2026-12-01",
+ "approvedAt": "2026-12-08",
  "approvedBy": "Anvexia repository owner",
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1727 labels, all with Devanagari Hindi",
+   "detail": "1731 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -1002,20 +1002,20 @@
    "width": 1376
   },
   {
-   "bytes": 134480,
-   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "bytes": 262026,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-08) · after NCERT Fig. 2.13, Functions of the Golgi apparatus",
    "file": "rx/c9_cell_2_8_er_golgi_lysosome.webp",
    "height": 768,
    "id": "c9_cell_2_8_er_golgi_lysosome",
-   "labels": 4,
+   "labels": 8,
    "sections": [
     {
      "chapter": "c9_cell",
      "section": "2.8"
     }
    ],
-   "sha256": "c1a84c114c3a66bcdb691503cf3354cb290ee9c1a112040f9b3b40a1d306611d",
-   "width": 1376
+   "sha256": "b9f9ae8cbbe8ec74d05bc6fb6662cdb78135b0f233591ede6ed73062f18dc809",
+   "width": 1408
   },
   {
    "bytes": 116882,
@@ -6617,15 +6617,15 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 23516640,
+  "bytes": 23644186,
   "chapters": 33,
   "creditsRecorded": 172,
   "dimensions": {
    "1258x698": 78,
-   "1376x768": 92,
-   "1408x768": 218
+   "1376x768": 91,
+   "1408x768": 219
   },
-  "labels": 1727,
+  "labels": 1731,
   "plates": 388,
   "sections": 288,
   "uniqueSha256": 388

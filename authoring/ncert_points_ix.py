@@ -79,8 +79,8 @@ P1 = {
  bh=["अंतर्द्रव्यी जालिका झिल्लियों का जाल है जो प्रोटीन और वसा बनाती तथा ढोती है।",
      "रूक्ष ER की सतह पर राइबोसोम होते हैं, जबकि चिकने ER पर नहीं।",
      "गॉल्जी यंत्र इन उत्पादों को थैलियों में पैक करता है और लाइसोसोम अपशिष्ट तथा घिसे कोशिकांगों को पचाते हैं।"],
- fe="Follow the path: rough ER → Golgi → vesicle → the cell membrane.",
- fh="क्रम देखें: रूक्ष ER → गॉल्जी → थैली → कोशिका झिल्ली।"),
+ fe="Follow the path: rough ER → transport vesicle → Golgi cisternae → lysosome or secretory vesicle → plasma membrane.",
+ fh="क्रम देखें: रूक्ष ER → परिवहन पुटिका → गॉल्जी सिस्टर्नी → लाइसोसोम या स्रावी पुटिका → प्लाज्मा झिल्ली।"),
 ("c9_cell","2.9"): dict(
  be=["Before a cell divides, its DNA is copied so that each daughter cell gets a full set.",
      "Mitosis gives two daughter cells with the same number of chromosomes as the parent.",
