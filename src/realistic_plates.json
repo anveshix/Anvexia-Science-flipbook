@@ -1152,7 +1152,7 @@
   "rx/c9_cell_2_5_cell_wall_vacuole.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_6_nucleus_chromosomes.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_7_mitochondria_chloroplast.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
-  "rx/c9_cell_2_8_er_golgi_lysosome.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_cell_2_8_er_golgi_lysosome.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-08) · after NCERT Fig. 2.13, Functions of the Golgi apparatus",
   "rx/c9_cell_2_9_cell_division.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_forces_6_1_push_and_pull.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_forces_6_2_effects_of_force.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
@@ -1528,10 +1528,10 @@
    "en": "Two organelles that convert energy sit side by side here, and the four pins mark how differently each one folds its inner membrane. In the mitochondrion, the cristae are folds of the inner membrane that multiply the surface where glucose is broken down; the outer membrane is smooth and simply holds the organelle together. In the chloroplast, the thylakoids are stacked membranes holding the pigment that catches light, which is the same trick applied to a different fuel. The two are mirror processes: the chloroplast builds sugar by pulling energy in, the mitochondrion releases it by breaking that sugar down, and neither is possible without surface area packed into a small space.",
    "hi": "ऊर्जा बदलने वाले दो अंगक यहाँ साथ बैठे हैं, और चार चिह्न बताते हैं कि दोनों अपनी भीतरी झिल्ली को कितने भिन्न ढंग से मोड़ते हैं। सूत्रकणिका में क्राइस्टी भीतरी झिल्ली की सलवटें हैं जो उस सतह को कई गुना करती हैं जहाँ ग्लूकोज टूटता है; बाहरी झिल्ली चिकनी है और केवल अंगक को थामे रखती है। हरितलवक में थाइलेकॉइड प्रकाश पकड़ने वाला वर्णक रखने वाली पर्तें हैं, यही तरकीब दूसरे ईंधन पर लगाई गई है। दोनों प्रक्रियाएँ एक-दूसरे का प्रतिबिंब हैं: हरितलवक ऊर्जा भीतर लेकर शर्करा बनाता है, सूत्रकणिका उसी शर्करा को तोड़कर ऊर्जा छोड़ती है, और दोनों बिना छोटी जगह में ठुँसी हुई सतह के संभव नहीं।"
   },
-  "rx/c9_cell_2_8_er_golgi_lysosome.webp": {
-   "en": "This plate shows a production line rather than four separate parts, and the pins are laid along the route. The rough ER carries ribosomes on its surface and that is where proteins are made; the smooth ER has none and builds lipids instead. From the ER, cargo is handed to the Golgi stack, which modifies and packs it, and the vesicle is the packet sent out to where it is needed or used at the surface. A cell that builds a lot of protein, such as a cell making digestive enzymes, shows a large rough ER and a large Golgi for exactly this reason: the size of the equipment follows the size of the job.",
-   "hi": "यह चित्र चार अलग भागों की नहीं, एक उत्पादन-पंक्ति की कहानी है, और चिह्न उसी मार्ग पर रखे हैं। खुरदरी अंतर्द्रव्यी जालिका अपनी सतह पर राइबोसोम रखती है और वहीं प्रोटीन बनते हैं; चिकनी जालिका पर वे नहीं होते और वह लिपिड बनाती है। जालिका से माल गॉल्जी की परतों को मिलता है, जो उसे बदलकर पैक करती है, और पुटिका वह पैकेट है जो जहाँ ज़रूरत हो वहाँ भेजा जाता है या सतह पर काम में लाया जाता है। जो कोशिका बहुत प्रोटीन बनाती है, जैसे पाचक एंजाइम बनाने वाली, उसमें खुरदरी जालिका और गॉल्जी बड़ी दिखती हैं, और कारण यही है: काम जितना बड़ा, उपकरण उतना ही बड़ा।"
-  },
+  "rx/c9_cell_2_8_er_golgi_lysosome.webp":  {
+  "en": "Read this plate from the bottom up, because that is the direction the cargo travels. The rough ER at the base, studded with ribosomes, builds the proteins, and transport vesicles carry them to the cis face — the receiving side of the Golgi stack. Each cisterna modifies the cargo a little more as it matures toward the trans face, where two products leave: on the left a lysosome full of digestive enzymes, on the right a secretory vesicle that meets the plasma membrane and releases its contents outside the cell. A cell that secretes a lot shows exactly this arrangement: a large rough ER and a large Golgi.",
+  "hi": "इस चित्र को नीचे से ऊपर पढ़ें, क्योंकि माल इसी दिशा में चलता है। नीचे राइबोसोम से जड़ी खुरदरी जालिका प्रोटीन बनाती है और परिवहन पुटिकाएँ उसे गॉल्जी स्टैक के सिस मुख तक पहुँचाती हैं, जो उसका ग्रहण करने वाला पार्श्व है। हर सिस्टर्ना माल को थोड़ा और बदलती है और वह ट्रांस मुख की ओर परिपक्व होती है, जहाँ से दो उत्पाद निकलते हैं: बाईं ओर पाचक एंजाइमों से भरा लाइसोसोम, दाईं ओर स्रावी पुटिका जो प्लाज्मा झिल्ली से मिलकर अपनी सामग्री कोशिका के बाहर छोड़ती है। जो कोशिका बहुत स्राव करती है उसमें यही रचना दिखती है: बड़ी खुरदरी जालिका और बड़ी गॉल्जी।"
+ },
   "rx/c9_cell_2_9_cell_division.webp": {
    "en": "One dividing cell, four pins, and the order they are numbered in is the order the event happens. The chromosomes have already doubled and are lined up before anything visible moves. The spindle is the apparatus that will pull them apart, and it must attach before it can pull. The furrow is the membrane pinching inward at the equator, which happens only after the two sets have separated. The daughter cell is the result: two cells, each with a full set, and neither one larger than the parent. The picture exists to correct the common assumption that a cell grows into two; it does not, it duplicates what it has and then divides, which is why the daughters start smaller.",
    "hi": "एक विभाजित होती कोशिका, चार चिह्न, और जिस क्रम में वे गिने गए हैं वही घटना का क्रम है। गुणसूत्र पहले ही दुगुने हो चुके हैं और कुछ भी दिखने से पहले पंक्ति में लग चुके हैं। तर्कु वह यंत्र है जो उन्हें अलग खींचेगा, और खींचने से पहले उसे जुड़ना पड़ता है। खाँच वह स्थान है जहाँ झिल्ली मध्य में भीतर की ओर दबती है, और यह दोनों समूह अलग होने के बाद ही होता है। पुत्री कोशिका परिणाम है: दो कोशिकाएँ, हर एक में पूरा समूह, और कोई भी जनक से बड़ी नहीं। यह चित्र इस सामान्य धारणा को सुधारने के लिए है कि कोशिका बढ़कर दो बन जाती है; वह ऐसा नहीं करती, वह जो है उसे दुगुना करके फिर बँटती है, इसीलिए संतानें छोटी शुरू होती हैं।"
@@ -6702,55 +6702,103 @@
     "y": 14
    }
   ],
-  "rx/c9_cell_2_8_er_golgi_lysosome.webp": [
-   {
-    "anchor_x": 256,
-    "anchor_y": 250,
-    "en": "Rough ER",
-    "h": 66,
-    "hi": "खुरदरी जालिका",
-    "info_en": "Rough ER: labelled part of the illustration “Endoplasmic Reticulum and Golgi Apparatus”. Illustrative, not to scale.",
-    "info_hi": "खुरदरी जालिका: “अंतर्द्रव्यी जालिका और गॉल्जी उपकरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 250,
-    "x": 14,
-    "y": 14
-   },
-   {
-    "anchor_x": 460,
-    "anchor_y": 470,
-    "en": "Smooth ER",
-    "h": 66,
-    "hi": "चिकनी जालिका",
-    "info_en": "Smooth ER: labelled part of the illustration “Endoplasmic Reticulum and Golgi Apparatus”. Illustrative, not to scale.",
-    "info_hi": "चिकनी जालिका: “अंतर्द्रव्यी जालिका और गॉल्जी उपकरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 250,
-    "x": 272,
-    "y": 14
-   },
-   {
-    "anchor_x": 818,
-    "anchor_y": 300,
-    "en": "Golgi stack",
-    "h": 66,
-    "hi": "गॉल्जी स्टैक",
-    "info_en": "Golgi stack: labelled part of the illustration “Endoplasmic Reticulum and Golgi Apparatus”. Illustrative, not to scale.",
-    "info_hi": "गॉल्जी स्टैक: “अंतर्द्रव्यी जालिका और गॉल्जी उपकरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 250,
-    "x": 530,
-    "y": 14
-   },
-   {
-    "anchor_x": 900,
-    "anchor_y": 490,
-    "en": "Vesicle",
-    "h": 66,
-    "hi": "थैली",
-    "info_en": "Vesicle: labelled part of the illustration “Endoplasmic Reticulum and Golgi Apparatus”. Illustrative, not to scale.",
-    "info_hi": "थैली: “अंतर्द्रव्यी जालिका और गॉल्जी उपकरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-    "w": 250,
-    "x": 788,
-    "y": 14
-   }
+  "rx/c9_cell_2_8_er_golgi_lysosome.webp":   [
+    {
+      "anchor_x": 280,
+      "anchor_y": 720,
+      "en": "Rough ER",
+      "hi": "खुरदरी जालिका",
+      "info_en": "Rough ER: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+      "info_hi": "खुरदरी जालिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+      "x": 14,
+      "y": 14,
+      "w": 250,
+      "h": 66
+    },
+    {
+      "anchor_x": 618,
+      "anchor_y": 600,
+      "en": "Transport vesicle",
+      "hi": "परिवहन पुटिका",
+      "info_en": "Transport vesicle: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+      "info_hi": "परिवहन पुटिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+      "x": 292,
+      "y": 14,
+      "w": 250,
+      "h": 66
+    },
+    {
+      "anchor_x": 760,
+      "anchor_y": 592,
+      "en": "Cis face",
+      "hi": "सिस मुख (निर्माण मुख)",
+      "info_en": "Cis face: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+      "info_hi": "सिस मुख (निर्माण मुख): “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+      "x": 570,
+      "y": 14,
+      "w": 250,
+      "h": 66
+    },
+    {
+      "anchor_x": 700,
+      "anchor_y": 470,
+      "en": "Golgi cisternae",
+      "hi": "गॉल्जी सिस्टर्नी",
+      "info_en": "Golgi cisternae: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+      "info_hi": "गॉल्जी सिस्टर्नी: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+      "x": 848,
+      "y": 14,
+      "w": 250,
+      "h": 66
+    },
+    {
+      "anchor_x": 700,
+      "anchor_y": 340,
+      "en": "Trans face",
+      "hi": "ट्रांस मुख (परिपक्व मुख)",
+      "info_en": "Trans face: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+      "info_hi": "ट्रांस मुख (परिपक्व मुख): “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+      "x": 1126,
+      "y": 14,
+      "w": 250,
+      "h": 66
+    },
+    {
+      "anchor_x": 383,
+      "anchor_y": 200,
+      "en": "Lysosome",
+      "hi": "लाइसोसोम",
+      "info_en": "Lysosome: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+      "info_hi": "लाइसोसोम: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+      "x": 14,
+      "y": 90,
+      "w": 250,
+      "h": 66
+    },
+    {
+      "anchor_x": 978,
+      "anchor_y": 197,
+      "en": "Secretory vesicle",
+      "hi": "स्रावी पुटिका",
+      "info_en": "Secretory vesicle: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+      "info_hi": "स्रावी पुटिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+      "x": 292,
+      "y": 90,
+      "w": 250,
+      "h": 66
+    },
+    {
+      "anchor_x": 450,
+      "anchor_y": 48,
+      "en": "Plasma membrane",
+      "hi": "प्लाज्मा झिल्ली",
+      "info_en": "Plasma membrane: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+      "info_hi": "प्लाज्मा झिल्ली: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+      "x": 570,
+      "y": 90,
+      "w": 250,
+      "h": 66
+    }
   ],
   "rx/c9_cell_2_9_cell_division.webp": [
    {
