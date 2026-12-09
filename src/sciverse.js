@@ -347,6 +347,8 @@ const SCIVERSE = (function () {
         EVLABEL.render(host, EVPLATE_KEY(w.id, file), { keyHost: host.parentElement, popInKey: true });
       }
     });
+    /* keep the caption's Labels toggle in step with the shared label state */
+    if (typeof EVLABEL !== "undefined") EVLABEL.syncToggles();
   }
 
   /* The figure study: the reading that goes under a plate's figure key. The
@@ -461,7 +463,7 @@ const SCIVERSE = (function () {
                 "Kept for reference — " + RETIRED[w.id].reason + ". Its plates and notes are still readable.",
                 "संदर्भ के लिए रखा गया — 2026-27 की NCERT पुस्तक का अध्याय नहीं। इसके चित्र और टिप्पणियाँ अब भी पढ़ी जा सकती हैं।"))}</p>`
             : ""}
-          <p class="svf-concept">${esc(BI("Each spread pairs one NCERT section (left) with its illustrated plate (right). Tap labels on the plate for bilingual notes, answer the question in the check strip, then turn the page.", "हर स्प्रेड में बाईं ओर NCERT खंड और दाईं ओर उसका चित्र है। द्विभाषी नोट्स के लिए लेबल दबाएँ, नीचे दिए प्रश्न का उत्तर दें, फिर पन्ना पलटें।"))}</p>
+          <p class="svf-concept">${esc(BI("Each spread pairs one NCERT section (left) with its illustrated plate (right). The plate opens clean — tap Labels for the numbered figure key, then a number for its bilingual note, answer the question in the check strip, then turn the page.", "हर स्प्रेड में बाईं ओर NCERT खंड और दाईं ओर उसका चित्र है। चित्र साफ़ खुलता है — क्रमांकित कुंजी के लिए लेबल दबाएँ, फिर किसी नंबर पर टैप कर द्विभाषी नोट पढ़ें, नीचे दिए प्रश्न का उत्तर दें, फिर पन्ना पलटें।"))}</p>
           <div class="svf-pnum">2</div>
         </div>
       </div>`;
@@ -524,7 +526,10 @@ const SCIVERSE = (function () {
               </div>
               <figcaption class="svf-caption">
                 <span class="svf-caption-text"><b>${fig}</b> ${EV.lang === "both" ? BX(sp.title, sp.titleHi) : esc(BI(sp.title, sp.titleHi))}</span>
-                <button type="button" class="svf-zoom svf-interactive" data-svf-zoom="${i}">${esc(BI("Enlarge", "बड़ा करें"))}</button>
+                <span class="svf-caption-actions" data-svf-actions="${i}">
+                  ${typeof EVLABEL !== "undefined" && typeof EVPLATE_KEY === "function" && EVLABEL.has(EVPLATE_KEY(w.id, curFile)) ? `<button type="button" class="svf-labels svf-interactive" data-ev-labels data-svf-labels="${i}" aria-pressed="false">${esc(BI("Labels", "लेबल"))}</button>` : ""}
+                  <button type="button" class="svf-zoom svf-interactive" data-svf-zoom="${i}">${esc(BI("Enlarge", "बड़ा करें"))}</button>
+                </span>
               </figcaption>
             </figure>
           ` : `
@@ -670,6 +675,19 @@ const SCIVERSE = (function () {
               if (typeof EVLABEL !== "undefined") EVLABEL.destroy(host);
               img.src = src;
               if (typeof EVLABEL !== "undefined") EVLABEL.render(host, EVPLATE_KEY(w.id, files[n]), { keyHost: host.parentElement, popInKey: true });
+              /* keep this spread's Labels toggle in step with the plate it now shows */
+              const hasLb = typeof EVLABEL !== "undefined" && EVLABEL.has(EVPLATE_KEY(w.id, files[n]));
+              let lb = book.querySelector(`[data-svf-labels="${sIdx}"]`);
+              const lbActions = book.querySelector(`[data-svf-actions="${sIdx}"]`);
+              if (!lb && hasLb && lbActions) {
+                lb = document.createElement("button");
+                lb.type = "button"; lb.className = "svf-labels svf-interactive";
+                lb.setAttribute("data-ev-labels", ""); lb.setAttribute("data-svf-labels", String(sIdx));
+                lb.setAttribute("aria-pressed", "false"); lb.textContent = BI("Labels", "लेबल");
+                lbActions.insertBefore(lb, lbActions.firstChild);
+              }
+              if (lb) lb.hidden = !hasLb;
+              if (typeof EVLABEL !== "undefined") EVLABEL.syncToggles();
               const studyBox = book.querySelector(`.svf-figstudy[data-svf-study="${sIdx}"]`);
               const spNow = w.spreads[sIdx] || {};
               fillFigureStudy(studyBox, EVPLATE_KEY(w.id, files[n]), w.id, spNow.section);

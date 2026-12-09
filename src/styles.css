@@ -1244,18 +1244,30 @@ body:has(.modal:not([hidden])) .home-fab{display:grid}
 body[data-theme="classroom"] .pager-tools #btnAIDraft.active{background:#173d57;color:#fff;border-color:#173d57}
 
 .evzoom-next{min-height:44px;min-width:70px;border:1px solid #a8cfe5;border-radius:8px;background:#14324d;color:#fff;font-weight:700;cursor:pointer}.evzoom-next:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
+.evzoom-labels{min-height:36px;padding:4px 14px;border:1px solid #a8cfe5;border-radius:8px;background:#14324d;color:#fff;font:700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer}
+.evzoom-labels[aria-pressed="true"]{background:#1F5FBF;border-color:#64dbed}
+.evzoom-labels:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
+.ai-draft-labels{padding:2px 10px;border:1px solid rgba(124,231,255,.45);border-radius:6px;background:#0e2438;color:#cfe9ff;font:700 11.5px Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer;letter-spacing:.02em}
+.ai-draft-labels[aria-pressed="true"]{background:#1F5FBF;border-color:#64dbed;color:#fff}
+.ai-draft-labels:focus-visible{outline:2px solid #ffda70;outline-offset:2px}
 
 .evzoom-caption{flex:none;margin:0;color:#fff;font:700 14px Arial,'Noto Sans Devanagari Embedded',sans-serif;max-height:64px;overflow-y:auto;line-height:1.35}
 
 /* Clickable annotations: the artwork carries only small numbered pins. Every
    word lives in a figure key under the plate, so the illustration is never
-   covered by a label. Pins and key lines open the same bilingual note. */
+   covered by a label. Pins and key lines open the same bilingual note.
+   OPTIONAL LABELS (reader request): plates open as a clean image — no pins,
+   no key — until the figure's Labels toggle is switched on. The note opens
+   as a full-width row inside the key panel (static, never absolute), so it
+   pushes content down instead of overlaying the artwork or the reading. */
 .ev-label-layer{position:absolute;z-index:4;pointer-events:none;overflow:hidden}
+.ev-label-layer[hidden]{display:none!important}
 .ev-label-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:var(--ev-pin,22px);height:var(--ev-pin,22px);padding:0;border-radius:50%;border:2px solid #0B3A5B;background:#fff;color:#0B3A5B;cursor:pointer;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.42);font:800 var(--ev-pin-font,11px)/1 Arial,'Noto Sans Devanagari Embedded',sans-serif;-webkit-tap-highlight-color:transparent}
 .ev-label-pin b{font:inherit;pointer-events:none}
 .ev-label-pin:hover,.ev-label-pin:focus-visible,.ev-label-pin[aria-expanded="true"]{background:#1F5FBF;border-color:#1F5FBF;color:#fff;outline:none}
 /* the figure key sits in the empty space below the plate */
 .ev-label-key{position:relative;flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:3px;padding:4px;background:#F5F7FA;border:1px solid #DCE1E8;border-radius:8px;box-sizing:border-box}
+.ev-label-key[hidden]{display:none!important}
 .ev-key-item{display:grid;grid-template-columns:17px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;align-items:start;padding:3px 6px;border:1px solid transparent;border-radius:6px;background:#fff;color:#14213D;text-align:left;font:600 12.5px/1.18 Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer;min-width:0}
 .ev-key-item b{grid-row:1/3;align-self:start;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#14213D;color:#fff;font-size:10px;font-weight:800}
 .ev-key-item .ev-key-en{display:block;min-width:0;overflow-wrap:anywhere;word-break:break-word}
@@ -1263,7 +1275,9 @@ body[data-theme="classroom"] .pager-tools #btnAIDraft.active{background:#173d57;
 .ev-key-item:hover,.ev-key-item:focus-visible,.ev-key-item[aria-expanded="true"]{border-color:#1F5FBF;background:#EEF4FC;outline:none}
 /* the note opens under the key, never over the picture */
 /* the note opens under the key, never over the picture */
-.ev-label-pop{position:absolute;left:0;right:0;top:100%;margin-top:4px;width:auto;max-height:170px;overflow:auto;pointer-events:auto;background:#061c2a;color:#fff;border:2px solid #64dbed;border-radius:8px;padding:7px 36px 7px 9px;box-sizing:border-box;box-shadow:0 4px 15px #000a;font:600 clamp(12px,1vw,16px)/1.32 Arial,'Noto Sans Devanagari Embedded',sans-serif;z-index:8}
+/* the note is a full-width row INSIDE the key panel: it pushes the key
+   taller and never floats over the artwork or the text below it */
+.ev-label-pop{position:static;grid-column:1/-1;margin-top:3px;width:auto;max-height:170px;overflow:auto;pointer-events:auto;background:#061c2a;color:#fff;border:2px solid #64dbed;border-radius:8px;padding:7px 36px 7px 9px;box-sizing:border-box;box-shadow:0 4px 15px #000a;font:600 clamp(12px,1vw,16px)/1.32 Arial,'Noto Sans Devanagari Embedded',sans-serif}
 .ev-label-pop[hidden]{display:none!important}
 .ev-label-pop strong{display:block;color:#bfefff;margin-bottom:3px}
 .ev-label-close{position:absolute;right:3px;top:3px;min-width:28px;min-height:28px;color:#fff;background:#24465b;border:1px solid #bce9f5;border-radius:5px;cursor:pointer}
@@ -1271,7 +1285,7 @@ body[data-theme="classroom"] .pager-tools #btnAIDraft.active{background:#173d57;
 .evzoom-picture{position:relative;display:flex;flex-direction:column;justify-content:center;align-self:stretch;min-width:0;min-height:0;max-width:100%;max-height:100%;flex:11 auto}
 .evzoom-picture .evzoom-image{flex:01 auto;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain}
 .evzoom-picture .ev-label-key{flex:none;max-height:30vh;overflow:auto;margin-top:4px}
-.ai-draft-plate>.ev-label-key{flex:none;margin:4px 6px}
+.ai-draft-plate>.ev-label-key{flex:none;margin:4px 6px;max-height:172px;overflow:auto}
 .ev-label-hint{margin:0;color:#b8f2ff;font:600 13px Arial,'Noto Sans Devanagari Embedded',sans-serif;flex:none}.ev-label-hint[hidden]{display:none!important}
 
 /* Classroom reading polish: keep the textbook and its 3D geometry intact. */
@@ -1509,8 +1523,11 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
 .svf-caption{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:calc(clamp(14px,1.05vw,16px) * var(--fs));line-height:1.4;color:var(--ink)}
 .svf-caption b{color:var(--blue);margin-right:6px}
 .svf-caption .bi-hi{display:block}
-.svf-zoom,.svf-cycle{flex:none;font:inherit;font-size:calc(13.5px * var(--fs));font-weight:700;color:var(--blue);background:#fff;border:1.5px solid var(--blue);border-radius:7px;padding:4px 12px;cursor:pointer}
-.svf-zoom:hover,.svf-cycle:hover{background:#EEF4FC}
+.svf-zoom,.svf-cycle,.svf-labels{flex:none;font:inherit;font-size:calc(13.5px * var(--fs));font-weight:700;color:var(--blue);background:#fff;border:1.5px solid var(--blue);border-radius:7px;padding:4px 12px;cursor:pointer}
+.svf-zoom:hover,.svf-cycle:hover,.svf-labels:hover{background:#EEF4FC}
+.svf-labels[aria-pressed="true"]{background:#1F5FBF;border-color:#1F5FBF;color:#fff}
+.svf-labels:focus-visible{outline:2px solid #ffda70;outline-offset:2px}
+.svf-caption-actions{display:flex;gap:8px;flex:none;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .svf-plate-fallback{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--wash);border:1.5px dashed #C9D1DC;border-radius:10px;color:var(--ink2);font-size:calc(15px * var(--fs));line-height:1.5}
 .svf-plate-wrap.svf-missing .svf-plate-host img,.svf-hero.svf-missing img{visibility:hidden}
 .svf-plate-wrap.svf-missing .svf-plate-host::after{content:"Illustration unavailable · चित्र उपलब्ध नहीं";color:#C9D6E6;font-size:14px;position:absolute}
