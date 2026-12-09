@@ -132,14 +132,22 @@ def main(chapter):
             check_plate(plate, f"assets[{sec}]")
 
     # 5: book order vs app order (warnings only)
+    # Parse section numbers as sorted tuples so "2.10" > "2.9" and "8.2" < "8.2.1".
+    def _sec_key(s):
+        parts = s.split(".")
+        key = []
+        for p in parts:
+            try:
+                key.append((0, int(p), ""))
+            except ValueError:
+                key.append((1, 0, p))
+        while len(key) < 3:
+            key.append((0, 0, ""))
+        return tuple(key)
+
     seen = set()
     deduped = [s for s in app_order if not (s in seen or seen.add(s))]
-    numeric = []
-    for s in deduped:
-        try:
-            numeric.append((float(s), s))
-        except ValueError:
-            pass
+    numeric = [(_sec_key(s), s) for s in deduped]
     for a, b in zip(numeric, numeric[1:]):
         if b[0] < a[0]:
             warns.append(f"app order inversion vs book walk: {a[1]} then {b[1]}")
