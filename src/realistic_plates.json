@@ -6716,7 +6716,7 @@
     "y": 14
    },
    {
-    "anchor_x": 153,
+    "anchor_x": 212,
     "anchor_y": 540,
     "en": "Flagellum",
     "h": 66,
@@ -7012,8 +7012,8 @@
     "y": 90
    },
    {
-    "anchor_x": 480,
-    "anchor_y": 555,
+    "anchor_x": 610,
+    "anchor_y": 620,
     "en": "Nucleoplasm",
     "h": 66,
     "hi": "न्यूक्लियोप्लाज़्म",
@@ -7074,8 +7074,8 @@
     "y": 14
    },
    {
-    "anchor_x": 400,
-    "anchor_y": 500,
+    "anchor_x": 480,
+    "anchor_y": 545,
     "en": "Matrix",
     "h": 66,
     "hi": "मैट्रिस",
@@ -7098,8 +7098,8 @@
     "y": 90
    },
    {
-    "anchor_x": 770,
-    "anchor_y": 480,
+    "anchor_x": 860,
+    "anchor_y": 500,
     "en": "Stroma",
     "h": 66,
     "hi": "स्ट्रोमा",
@@ -7210,8 +7210,8 @@
   ],
   "rx/c9_cell_2_9_cell_division.webp": [
    {
-    "anchor_x": 655,
-    "anchor_y": 400,
+    "anchor_x": 640,
+    "anchor_y": 380,
     "en": "Chromosomes",
     "h": 66,
     "hi": "गुणसूत्र",
@@ -7234,8 +7234,8 @@
     "y": 14
    },
    {
-    "anchor_x": 716,
-    "anchor_y": 620,
+    "anchor_x": 672,
+    "anchor_y": 430,
     "en": "Furrow",
     "h": 66,
     "hi": "खाँच",
@@ -25868,7 +25868,7 @@
   ],
   "rx/c9_cell_2_3_prokaryote_detail.webp": [
    {
-    "anchor_x": 95,
+    "anchor_x": 140,
     "anchor_y": 340,
     "en": "Capsule",
     "h": 66,

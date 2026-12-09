@@ -555,8 +555,19 @@ function setPlateView(v) {
    in the empty space under the plate. Pin and key line open the same note. */
 const EV_LABEL_DATA=__EV_LABEL_DATA__;
 const EVLABEL=(()=>{
-  const active=new WeakMap(); let serial=0;
-  function destroy(host){const old=host&&active.get(host);if(!old)return;old.ro.disconnect();if(old.layer)old.layer.remove();if(old.key&&old.key.parentNode)old.key.remove();active.delete(host)}
+  const active=new WeakMap(); const live=new Set(); let serial=0;
+  /* Labels are OPTIONAL (reader request): every plate opens as a clean image
+     with no pins and no key. The per-figure "Labels" toggle reveals the
+     numbered pins and the bilingual figure key; tapping a pin or key line
+     opens the name + description — always in the key panel outside the
+     artwork, never over it. The choice persists across figures. */
+  let on=false; try{on=localStorage.getItem('evLabelsOn')==='1'}catch(e){}
+  function apply(host){const it=active.get(host);if(!it)return;if(!on)it.closeInfo();it.layer.hidden=!on;it.key.hidden=!on}
+  function syncToggles(){document.querySelectorAll('[data-ev-labels]').forEach(b=>{b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)})}
+  function setEnabled(v){on=!!v;try{localStorage.setItem('evLabelsOn',on?'1':'0')}catch(e){}live.forEach(apply);syncToggles()}
+  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-ev-labels]');if(b){setEnabled(!on)}});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncToggles);else syncToggles();
+  function destroy(host){const old=host&&active.get(host);if(!old)return;old.ro.disconnect();if(old.layer)old.layer.remove();if(old.key&&old.key.parentNode)old.key.remove();active.delete(host);live.delete(host)}
   function render(host,key,opts){
     opts=opts||{};
     if(!host)return; destroy(host);
@@ -628,9 +639,11 @@ const EVLABEL=(()=>{
     if(img.parentElement&&img.parentElement!==host)ro.observe(img.parentElement);
     img.addEventListener('load',size,{once:true});size();
     active.set(host,{ro,layer,key:keyEl,info,closeInfo});
+    live.add(host);
+    apply(host); syncToggles();
   }
   function closeOpen(host){const item=host&&active.get(host);if(!item)return false;const p=item.info;if(!p||p.hidden)return false;item.closeInfo();return true}
-  return {render,destroy,closeOpen,has:key=>!!EV_LABEL_DATA[key]};
+  return {render,destroy,closeOpen,setEnabled,isEnabled:()=>on,syncToggles,has:key=>!!EV_LABEL_DATA[key]};
 })();
 /* The 3D draft plate carries its figure key between the picture and the
    footer, so the artwork keeps its full size. */
@@ -1958,12 +1971,12 @@ const EVZOOM = (() => {
     if (!snapshot) { toast(uiTxt("zoom.unavailable")); return; }
     returnFocus = document.activeElement;
     overlay = document.createElement("div"); overlay.className = "evzoom"; overlay.dataset.kind=snapshot.kind;
-    overlay.innerHTML = `<section class="evzoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><div class="evzoom-head"><h2 id="zoomTitle" data-i18n="zoom.title"></h2>${snapshot.kind === "draft2d" && EVRASTER.multiple ? `<button type="button" class="evzoom-next" data-i18n-aria="draft.next" data-i18n-title="draft.next">${esc(EVRASTER.pageCounter())} ›</button>` : ""}<button type="button" class="evzoom-close" data-i18n-aria="ui.close" data-i18n-title="ui.close">×</button></div><div class="evzoom-content"><img class="evzoom-image" alt=""></div>${snapshot.kind === "draft2d" ? `<p class="evzoom-caption" aria-live="polite"></p>` : ""}<p class="evzoom-note" data-i18n="${snapshot.kind === "draft2d" ? "draft.labels" : "zoom.snapshot"}" ${snapshot.kind !== "3d" && snapshot.kind !== "draft2d" ? "hidden" : ""}></p></section>`;
+    overlay.innerHTML = `<section class="evzoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><div class="evzoom-head"><h2 id="zoomTitle" data-i18n="zoom.title"></h2>${snapshot.kind === "draft2d" && EVLABEL.has(snapshot.key) ? `<button type="button" class="evzoom-labels" data-ev-labels aria-pressed="false">${esc(BI("Labels","लेबल"))}</button>` : ""}${snapshot.kind === "draft2d" && EVRASTER.multiple ? `<button type="button" class="evzoom-next" data-i18n-aria="draft.next" data-i18n-title="draft.next">${esc(EVRASTER.pageCounter())} ›</button>` : ""}<button type="button" class="evzoom-close" data-i18n-aria="ui.close" data-i18n-title="ui.close">×</button></div><div class="evzoom-content"><img class="evzoom-image" alt=""></div>${snapshot.kind === "draft2d" ? `<p class="evzoom-caption" aria-live="polite"></p>` : ""}<p class="evzoom-note" data-i18n="${snapshot.kind === "draft2d" ? "draft.labels" : "zoom.snapshot"}" ${snapshot.kind !== "3d" && snapshot.kind !== "draft2d" ? "hidden" : ""}></p></section>`;
     const image = overlay.querySelector("img");
     if (snapshot.svg) { snapshot.svg.classList.add("evzoom-image"); image.replaceWith(snapshot.svg); }
     else { image.src = snapshot.src; image.alt = snapshot.alt || uiTxt("zoom.title"); if(snapshot.kind === "draft2d"){const host=document.createElement("div");host.className="evzoom-picture";image.replaceWith(host);host.append(image);} }
     const caption=overlay.querySelector(".evzoom-caption"); if(caption) { caption.textContent=snapshot.alt || ""; caption.tabIndex=0; }
-    if(snapshot.kind === "draft2d"){const hint=document.createElement("p");hint.className="ev-label-hint";hint.hidden=!EVLABEL.has(snapshot.key);hint.textContent=BI("Select an outlined label for brief information.","संक्षिप्त जानकारी के लिए घिरे लेबल को चुनें।");caption.before(hint);}
+    if(snapshot.kind === "draft2d"){const hint=document.createElement("p");hint.className="ev-label-hint";hint.hidden=!EVLABEL.has(snapshot.key);hint.textContent=BI("Tap Labels for the numbered figure key, then a number for its note.","क्रमांकित कुंजी के लिए लेबल दबाएँ, फिर किसी नंबर पर टैप कर नोट पढ़ें।");caption.before(hint);}
     document.body.appendChild(overlay);
     if(snapshot.kind === "draft2d") EVLABEL.render(overlay.querySelector(".evzoom-picture"),snapshot.key);
     EVDICT.apply(overlay, EV.lang);
@@ -1997,7 +2010,7 @@ const EVZOOM = (() => {
     if (overlay) close();
     returnFocus = document.activeElement;
     overlay = document.createElement("div"); overlay.className = "evzoom"; overlay.dataset.kind = "draft2d";
-    overlay.innerHTML = `<section class="evzoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><div class="evzoom-head"><h2 id="zoomTitle">${esc(alt || uiTxt("zoom.title"))}</h2><button type="button" class="evzoom-close" aria-label="Close">×</button></div><div class="evzoom-content"><div class="evzoom-picture"><img class="evzoom-image" alt="${esc(alt || "")}"></div></div><p class="evzoom-caption" tabindex="0">${esc(alt || "")}</p></section>`;
+    overlay.innerHTML = `<section class="evzoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><div class="evzoom-head"><h2 id="zoomTitle">${esc(alt || uiTxt("zoom.title"))}</h2>${key && EVLABEL.has(key) ? `<button type="button" class="evzoom-labels" data-ev-labels aria-pressed="false">${esc(BI("Labels","लेबल"))}</button>` : ""}<button type="button" class="evzoom-close" aria-label="Close">×</button></div><div class="evzoom-content"><div class="evzoom-picture"><img class="evzoom-image" alt="${esc(alt || "")}"></div></div><p class="evzoom-caption" tabindex="0">${esc(alt || "")}</p></section>`;
     overlay.querySelector("img").src = src;
     document.body.appendChild(overlay);
     if (key) EVLABEL.render(overlay.querySelector(".evzoom-picture"), key);
