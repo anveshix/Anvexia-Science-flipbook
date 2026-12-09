@@ -589,6 +589,7 @@
   },
   "c9_cell": {
    "2.1": [
+    "rx/c9_cell_cover_opener.webp",
     "rx/c9_cell_2_1_hooke_microscope.webp",
     "rx/compound_microscope.webp",
     "rx/microscope_resolution.webp"
@@ -607,18 +608,21 @@
     "rx/cell_plant.webp",
     "rx/cell_animal.webp",
     "rx/c9_cell_2_2_cell_shapes.webp",
-    "rx/c9_cell_2_2_onion_cheek.webp"
+    "rx/c9_cell_2_2_onion_cheek.webp",
+    "rx/c9_cell_2_2_cell_shapes_2.webp"
    ],
    "2.3": [
     "rx/c9_cell_2_3_prokaryote_eukaryote.webp",
-    "rx/bacteriophage_virus.webp"
+    "rx/bacteriophage_virus.webp",
+    "rx/c9_cell_2_3_prokaryote_detail.webp"
    ],
    "2.4": [
     "rx/c9_cell_2_4_plasma_membrane.webp",
     "rx/cell_membrane.webp",
     "rx/osmosis_tonicity.webp",
     "rx/cell_membrane--2.webp",
-    "rx/cell_membrane--1.webp"
+    "rx/cell_membrane--1.webp",
+    "rx/c9_cell_2_4_endocytosis_phagocytosis.webp"
    ],
    "2.5": [
     "rx/c9_cell_2_5_cell_wall_vacuole.webp",
@@ -637,7 +641,8 @@
    ],
    "2.8": [
     "rx/c9_cell_2_8_er_golgi_lysosome.webp",
-    "rx/cell_organelles.webp"
+    "rx/cell_organelles.webp",
+    "rx/c9_cell_2_8_ribosome_factory.webp"
    ],
    "2.9": [
     "rx/c9_cell_2_9_cell_division.webp",
@@ -1309,7 +1314,12 @@
   "rx/writing_chemical_formulae.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
   "rx/c9_tissues_3_3_onion_root_experiment.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
   "rx/c9_tissues_3_3_annual_rings.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
-  "rx/c9_tissues_3_4_stem_transverse_section.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)"
+  "rx/c9_tissues_3_4_stem_transverse_section.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+  "rx/c9_cell_cover_opener.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+  "rx/c9_cell_2_2_cell_shapes_2.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+  "rx/c9_cell_2_3_prokaryote_detail.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+  "rx/c9_cell_2_4_endocytosis_phagocytosis.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+  "rx/c9_cell_2_8_ribosome_factory.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)"
  },
  "figureStudy": {
   "rx/absorption_roots.webp": {
@@ -2887,6 +2897,26 @@
   "rx/c9_tissues_3_4_stem_transverse_section.webp": {
    "en": "Clean scientific illustration of a stem cut across: the waxy cuticle and single-layer epidermis guard the rim, broad ground tissue fills the space between, and a ring of vascular bundles carries phloem outward and xylem inward around a pale pith — the arrangement that lets water, minerals and food travel through the plant.",
    "hi": "काटे गए तने की स्वच्छ वैज्ञानिक चित्रण: किनारे पर मोमी क्यूटिकल और एकस्तरीय एपिडर्मिस रक्षा करते हैं, उनके भीतर चौड़ा पृष्ठ ऊतक भरा है, और संवहनी बंडलों की एक वलय श्रृंखला बाहर फ्लोएम तथा भीतर जाइलम को हल्के पिथ के चारों ओर ले जाती है — यही व्यवस्था पौधे में जल, खनिज और भोजन की यात्रा संभव बनाती है।"
+  },
+  "rx/c9_cell_cover_opener.webp": {
+   "en": "Chapter opener illustration: a bright neuron fires an impulse down its axon while an animal cell with a glowing nucleus and a boxy green plant cell drift beside it and bacteria pass in the background — the whole cast of the chapter gathered around one nerve cell.",
+   "hi": "अध्याय की आरंभिक चित्रण: एक चमकती तंत्रिका कोशिका अपनी अक्सॉन से संकेत भेजती है, उसके बगल में चमकते केंद्रक वाली पशुकोशिका और बक्सेदार हरी पादप कोशिका तैरती हैं तथा पृष्ठभूमि में जीवाणु गुजरते हैं — पूरा अध्याय एक तंत्रिका कोशिका के चारों ओर इकट्ठा, जो कोशिकाओं की अपार विविधता की झलक देता है।"
+  },
+  "rx/c9_cell_2_2_cell_shapes_2.webp": {
+   "en": "Clean scientific illustration of seven specialised cells in a row: a star-shaped bone cell, a flat epithelial tile, a round fat cell with its oil drop, a granule-packed liver cell, a collared choanocyte with its flagellum, a two-flagelled Chlamydomonas and a horned Ceratium — every shape matched to its job.",
+   "hi": "सात विशिष्ट कोशिकाओं की स्वच्छ वैज्ञानिक चित्रण: ताराकार हड्डीकोशिका, चपटी एपिथीलियल टाइल, तेल की बूँद वाली गोल वसाकोशिका, दानों से भरी यकृतकोशिका, फ्लैजेलम वाली झींगुरदानी चॉनोसाइट, दो फ्लैजेलम वाली क्लैमिडोमोनास और सींगों वाली सेरेटियम — हर आकार अपने कार्य के अनुरूप।"
+  },
+  "rx/c9_cell_2_3_prokaryote_detail.webp": {
+   "en": "Clean scientific illustration of two prokaryotes cut open: a bacterium with capsule, wall, plasma membrane, coiled nucleoid DNA, plasmid rings, scattered ribosomes, pili and a flagellum, beside a blue-green alga with concentric photosynthetic lamellae, central nucleoid, granules and reserve food — no nucleus anywhere.",
+   "hi": "दो प्रोकैरियोटों की कटी हुई स्वच्छ वैज्ञानिक चित्रण: कैप्सूल, भित्ति, प्लाज्मा झिल्ली, गुंथे न्यूक्लियोइड DNA, प्लाज़्मिड छल्ले, बिखरे राइबोसोम, पिलि और फ्लैजेलम वाला जीवाणु, उसके बगल में केंद्रीय न्यूक्लियोइड, संकेंद्रित प्रकाश-संश्लेषी पत्तियाँ, दाने और संचित भोजन वाला नील-हरितशैवाल — कहीं भी कोशिका-केंद्रक नहीं।"
+  },
+  "rx/c9_cell_2_4_endocytosis_phagocytosis.webp": {
+   "en": "Clean scientific illustration of bulk uptake: an amoeba reaches its pseudopodia around a food particle and closes it into a food vacuole, while a white blood cell folds its membrane around a bacterium and seals it in a vesicle — the flexible membrane eating solid food whole.",
+   "hi": "स्थूल अवशोषण की स्वच्छ वैज्ञानिक चित्रण: अमीबा अपने यूडोपोडिया फैलाकर भोजन कण को घेरकर भोजन रिक्तिका में बंद कर लेता है, जबकि श्वेत रक्त कोशिका अपनी झिल्ली जीवाणु के चारों ओर मोड़कर उसे थैली में बंद कर देती है — लचीली झिल्ली ठोस भोजन को पूरा निगल लेती है, इसीलिए यह निगलना संभव होता है।"
+  },
+  "rx/c9_cell_2_8_ribosome_factory.webp": {
+   "en": "Clean scientific illustration of the cell's protein factory: a large ribosome clamps the mRNA strand and threads amber amino acids into a folding protein, a small subunit sits below, a transport vesicle buds off beneath, and free ribosomes dot the surrounding cytoplasm.",
+   "hi": "कोशिका की प्रोटीन कारखाना की स्वच्छ वैज्ञानिक चित्रण: बड़ा राइबोसोम mRNA धारा को पकड़कर अंबर अमीनो अम्लों को मुड़ती प्रोटीन में पिरोता है, नीचे छोटी उपइकाई बैठी है, तले पर एक थैली निकल रही है, और मुक्त राइबोसोम आसपास के कोशिकाद्रव्य में बिखरे हैं, जहाँ नई प्रोटीन श्रृंखला तैयार होती है।"
   }
  },
  "figureStudyBySection": {
@@ -6956,6 +6986,42 @@
     "w": 250,
     "x": 788,
     "y": 14
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 65,
+    "en": "Nuclear envelope",
+    "h": 66,
+    "hi": "केंद्रक आवरण",
+    "info_en": "Nuclear envelope: labelled part of the illustration “Nucleus and Chromosomes”. Illustrative, not to scale.",
+    "info_hi": "केंद्रक आवरण: “केंद्रक और गुणसूत्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 1046,
+    "y": 14
+   },
+   {
+    "anchor_x": 450,
+    "anchor_y": 190,
+    "en": "Chromatin",
+    "h": 66,
+    "hi": "क्रोमैटिन",
+    "info_en": "Chromatin: labelled part of the illustration “Nucleus and Chromosomes”. Illustrative, not to scale.",
+    "info_hi": "क्रोमैटिन: “केंद्रक और गुणसूत्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 480,
+    "anchor_y": 555,
+    "en": "Nucleoplasm",
+    "h": 66,
+    "hi": "न्यूक्लियोप्लाज़्म",
+    "info_en": "Nucleoplasm: labelled part of the illustration “Nucleus and Chromosomes”. Illustrative, not to scale.",
+    "info_hi": "न्यूक्लियोप्लाज़्म: “केंद्रक और गुणसूत्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 90
    }
   ],
   "rx/c9_cell_2_7_mitochondria_chloroplast.webp": [
@@ -7006,6 +7072,42 @@
     "w": 250,
     "x": 788,
     "y": 14
+   },
+   {
+    "anchor_x": 400,
+    "anchor_y": 500,
+    "en": "Matrix",
+    "h": 66,
+    "hi": "मैट्रिस",
+    "info_en": "Matrix: labelled part of the illustration “Mitochondria and Chloroplast”. Illustrative, not to scale.",
+    "info_hi": "मैट्रिस: “माइटोकॉन्ड्रिया और हरितलवक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 1046,
+    "y": 14
+   },
+   {
+    "anchor_x": 870,
+    "anchor_y": 340,
+    "en": "Grana",
+    "h": 66,
+    "hi": "ग्रेना",
+    "info_en": "Grana: labelled part of the illustration “Mitochondria and Chloroplast”. Illustrative, not to scale.",
+    "info_hi": "ग्रेना: “माइटोकॉन्ड्रिया और हरितलवक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 770,
+    "anchor_y": 480,
+    "en": "Stroma",
+    "h": 66,
+    "hi": "स्ट्रोमा",
+    "info_en": "Stroma: labelled part of the illustration “Mitochondria and Chloroplast”. Illustrative, not to scale.",
+    "info_hi": "स्ट्रोमा: “माइटोकॉन्ड्रिया और हरितलवक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 90
    }
   ],
   "rx/c9_cell_2_8_er_golgi_lysosome.webp": [
@@ -25613,6 +25715,436 @@
     "info_hi": "पिथ: “तने का अनुप्रस्थ काट” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
     "w": 250,
     "x": 530,
+    "y": 90
+   }
+  ],
+  "rx/c9_cell_cover_opener.webp": [
+   {
+    "anchor_x": 205,
+    "anchor_y": 255,
+    "en": "Animal cell",
+    "h": 66,
+    "hi": "पशु कोशिका",
+    "info_en": "Animal cell: labelled part of the illustration “Chapter Cover: Cells at a Glance”. Illustrative, not to scale.",
+    "info_hi": "पशु कोशिका: “अध्याय आवरण: कोशिकाओं की झलक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 735,
+    "anchor_y": 115,
+    "en": "Neuron",
+    "h": 66,
+    "hi": "तंत्रिका कोशिका",
+    "info_en": "Neuron: labelled part of the illustration “Chapter Cover: Cells at a Glance”. Illustrative, not to scale.",
+    "info_hi": "तंत्रिका कोशिका: “अध्याय आवरण: कोशिकाओं की झलक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 14
+   },
+   {
+    "anchor_x": 625,
+    "anchor_y": 430,
+    "en": "Axon",
+    "h": 66,
+    "hi": "अक्सॉन",
+    "info_en": "Axon: labelled part of the illustration “Chapter Cover: Cells at a Glance”. Illustrative, not to scale.",
+    "info_hi": "अक्सॉन: “अध्याय आवरण: कोशिकाओं की झलक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 530,
+    "y": 14
+   },
+   {
+    "anchor_x": 1140,
+    "anchor_y": 495,
+    "en": "Plant cell",
+    "h": 66,
+    "hi": "पादप कोशिका",
+    "info_en": "Plant cell: labelled part of the illustration “Chapter Cover: Cells at a Glance”. Illustrative, not to scale.",
+    "info_hi": "पादप कोशिका: “अध्याय आवरण: कोशिकाओं की झलक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 788,
+    "y": 14
+   },
+   {
+    "anchor_x": 105,
+    "anchor_y": 700,
+    "en": "Bacterium",
+    "h": 66,
+    "hi": "जीवाणु",
+    "info_en": "Bacterium: labelled part of the illustration “Chapter Cover: Cells at a Glance”. Illustrative, not to scale.",
+    "info_hi": "जीवाणु: “अध्याय आवरण: कोशिकाओं की झलक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 1046,
+    "y": 14
+   }
+  ],
+  "rx/c9_cell_2_2_cell_shapes_2.webp": [
+   {
+    "anchor_x": 130,
+    "anchor_y": 375,
+    "en": "Bone cell",
+    "h": 66,
+    "hi": "हड्डी कोशिका",
+    "info_en": "Bone cell: labelled part of the illustration “Shapes of Specialised Cells”. Illustrative, not to scale.",
+    "info_hi": "हड्डी कोशिका: “विशिष्ट कोशिकाओं के आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 360,
+    "anchor_y": 410,
+    "en": "Epithelial cell",
+    "h": 66,
+    "hi": "एपिथीलियल कोशिका",
+    "info_en": "Epithelial cell: labelled part of the illustration “Shapes of Specialised Cells”. Illustrative, not to scale.",
+    "info_hi": "एपिथीलियल कोशिका: “विशिष्ट कोशिकाओं के आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 415,
+    "en": "Fat cell",
+    "h": 66,
+    "hi": "वसाकोशिका",
+    "info_en": "Fat cell: labelled part of the illustration “Shapes of Specialised Cells”. Illustrative, not to scale.",
+    "info_hi": "वसाकोशिका: “विशिष्ट कोशिकाओं के आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 530,
+    "y": 14
+   },
+   {
+    "anchor_x": 770,
+    "anchor_y": 400,
+    "en": "Liver cell",
+    "h": 66,
+    "hi": "यकृत कोशिका",
+    "info_en": "Liver cell: labelled part of the illustration “Shapes of Specialised Cells”. Illustrative, not to scale.",
+    "info_hi": "यकृत कोशिका: “विशिष्ट कोशिकाओं के आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 788,
+    "y": 14
+   },
+   {
+    "anchor_x": 955,
+    "anchor_y": 415,
+    "en": "Choanocyte",
+    "h": 66,
+    "hi": "चॉनोसाइट",
+    "info_en": "Choanocyte: labelled part of the illustration “Shapes of Specialised Cells”. Illustrative, not to scale.",
+    "info_hi": "चॉनोसाइट: “विशिष्ट कोशिकाओं के आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 1046,
+    "y": 14
+   },
+   {
+    "anchor_x": 1125,
+    "anchor_y": 415,
+    "en": "Chlamydomonas",
+    "h": 66,
+    "hi": "क्लैमिडोमोनास",
+    "info_en": "Chlamydomonas: labelled part of the illustration “Shapes of Specialised Cells”. Illustrative, not to scale.",
+    "info_hi": "क्लैमिडोमोनास: “विशिष्ट कोशिकाओं के आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 1300,
+    "anchor_y": 370,
+    "en": "Ceratium",
+    "h": 66,
+    "hi": "सेरेटियम",
+    "info_en": "Ceratium: labelled part of the illustration “Shapes of Specialised Cells”. Illustrative, not to scale.",
+    "info_hi": "सेरेटियम: “विशिष्ट कोशिकाओं के आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 90
+   }
+  ],
+  "rx/c9_cell_2_3_prokaryote_detail.webp": [
+   {
+    "anchor_x": 95,
+    "anchor_y": 340,
+    "en": "Capsule",
+    "h": 66,
+    "hi": "कैप्सूल",
+    "info_en": "Capsule: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "कैप्सूल: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 355,
+    "anchor_y": 72,
+    "en": "Cell wall",
+    "h": 66,
+    "hi": "कोशिका भित्ति",
+    "info_en": "Cell wall: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "कोशिका भित्ति: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 14
+   },
+   {
+    "anchor_x": 345,
+    "anchor_y": 315,
+    "en": "Nucleoid",
+    "h": 66,
+    "hi": "न्यूक्लियोइड",
+    "info_en": "Nucleoid: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "न्यूक्लियोइड: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 530,
+    "y": 14
+   },
+   {
+    "anchor_x": 510,
+    "anchor_y": 470,
+    "en": "Plasmid",
+    "h": 66,
+    "hi": "प्लाज़्मिड",
+    "info_en": "Plasmid: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "प्लाज़्मिड: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 788,
+    "y": 14
+   },
+   {
+    "anchor_x": 475,
+    "anchor_y": 245,
+    "en": "Ribosome",
+    "h": 66,
+    "hi": "राइबोसोम",
+    "info_en": "Ribosome: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "राइबोसोम: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 1046,
+    "y": 14
+   },
+   {
+    "anchor_x": 560,
+    "anchor_y": 700,
+    "en": "Flagellum",
+    "h": 66,
+    "hi": "फ्लैजेलम",
+    "info_en": "Flagellum: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "फ्लैजेलम: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 900,
+    "anchor_y": 180,
+    "en": "Photosynthetic lamellae",
+    "h": 66,
+    "hi": "प्रकाश-संश्लेषी पत्तियाँ",
+    "info_en": "Photosynthetic lamellae: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "प्रकाश-संश्लेषी पत्तियाँ: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 90
+   },
+   {
+    "anchor_x": 1215,
+    "anchor_y": 300,
+    "en": "Reserve food",
+    "h": 66,
+    "hi": "संचित भोजन",
+    "info_en": "Reserve food: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "संचित भोजन: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 530,
+    "y": 90
+   },
+   {
+    "anchor_x": 845,
+    "anchor_y": 545,
+    "en": "Granules",
+    "h": 66,
+    "hi": "दाने",
+    "info_en": "Granules: labelled part of the illustration “Prokaryotic Cells Up Close”. Illustrative, not to scale.",
+    "info_hi": "दाने: “प्रोकैरियोटी कोशिकाएँ: समीप से” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 788,
+    "y": 90
+   }
+  ],
+  "rx/c9_cell_2_4_endocytosis_phagocytosis.webp": [
+   {
+    "anchor_x": 165,
+    "anchor_y": 255,
+    "en": "Amoeba",
+    "h": 66,
+    "hi": "अमीबा",
+    "info_en": "Amoeba: labelled part of the illustration “Endocytosis and Phagocytosis”. Illustrative, not to scale.",
+    "info_hi": "अमीबा: “एन्डोसाइटोसिस व फैगोसाइटोसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 480,
+    "anchor_y": 240,
+    "en": "Pseudopodia",
+    "h": 66,
+    "hi": "यूडोपोडिया",
+    "info_en": "Pseudopodia: labelled part of the illustration “Endocytosis and Phagocytosis”. Illustrative, not to scale.",
+    "info_hi": "यूडोपोडिया: “एन्डोसाइटोसिस व फैगोसाइटोसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 14
+   },
+   {
+    "anchor_x": 447,
+    "anchor_y": 292,
+    "en": "Food particle",
+    "h": 66,
+    "hi": "भोजन कण",
+    "info_en": "Food particle: labelled part of the illustration “Endocytosis and Phagocytosis”. Illustrative, not to scale.",
+    "info_hi": "भोजन कण: “एन्डोसाइटोसिस व फैगोसाइटोसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 530,
+    "y": 14
+   },
+   {
+    "anchor_x": 405,
+    "anchor_y": 545,
+    "en": "Food vacuole",
+    "h": 66,
+    "hi": "भोजन रिक्तिका",
+    "info_en": "Food vacuole: labelled part of the illustration “Endocytosis and Phagocytosis”. Illustrative, not to scale.",
+    "info_hi": "भोजन रिक्तिका: “एन्डोसाइटोसिस व फैगोसाइटोसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 788,
+    "y": 14
+   },
+   {
+    "anchor_x": 905,
+    "anchor_y": 145,
+    "en": "White blood cell",
+    "h": 66,
+    "hi": "श्वेत रक्त कोशिका",
+    "info_en": "White blood cell: labelled part of the illustration “Endocytosis and Phagocytosis”. Illustrative, not to scale.",
+    "info_hi": "श्वेत रक्त कोशिका: “एन्डोसाइटोसिस व फैगोसाइटोसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 1046,
+    "y": 14
+   },
+   {
+    "anchor_x": 1075,
+    "anchor_y": 215,
+    "en": "Bacterium",
+    "h": 66,
+    "hi": "जीवाणु",
+    "info_en": "Bacterium: labelled part of the illustration “Endocytosis and Phagocytosis”. Illustrative, not to scale.",
+    "info_hi": "जीवाणु: “एन्डोसाइटोसिस व फैगोसाइटोसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 1085,
+    "anchor_y": 600,
+    "en": "Phagocytic vesicle",
+    "h": 66,
+    "hi": "फैगोसाइटिक थैली",
+    "info_en": "Phagocytic vesicle: labelled part of the illustration “Endocytosis and Phagocytosis”. Illustrative, not to scale.",
+    "info_hi": "फैगोसाइटिक थैली: “एन्डोसाइटोसिस व फैगोसाइटोसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 90
+   }
+  ],
+  "rx/c9_cell_2_8_ribosome_factory.webp": [
+   {
+    "anchor_x": 505,
+    "anchor_y": 300,
+    "en": "Large subunit",
+    "h": 66,
+    "hi": "बड़ी उपइकाई",
+    "info_en": "Large subunit: labelled part of the illustration “Ribosome: Protein Factory of the Cell”. Illustrative, not to scale.",
+    "info_hi": "बड़ी उपइकाई: “राइबोसोम: कोशिका की प्रोटीन कारखाना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 505,
+    "anchor_y": 545,
+    "en": "Small subunit",
+    "h": 66,
+    "hi": "छोटी उपइकाई",
+    "info_en": "Small subunit: labelled part of the illustration “Ribosome: Protein Factory of the Cell”. Illustrative, not to scale.",
+    "info_hi": "छोटी उपइकाई: “राइबोसोम: कोशिका की प्रोटीन कारखाना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
+    "y": 14
+   },
+   {
+    "anchor_x": 150,
+    "anchor_y": 470,
+    "en": "mRNA",
+    "h": 66,
+    "hi": "संदेशवाहक आरएनए",
+    "info_en": "mRNA: labelled part of the illustration “Ribosome: Protein Factory of the Cell”. Illustrative, not to scale.",
+    "info_hi": "संदेशवाहक आरएनए: “राइबोसोम: कोशिका की प्रोटीन कारखाना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 530,
+    "y": 14
+   },
+   {
+    "anchor_x": 590,
+    "anchor_y": 150,
+    "en": "Amino acid chain",
+    "h": 66,
+    "hi": "अमीनो अम्ल शृंखला",
+    "info_en": "Amino acid chain: labelled part of the illustration “Ribosome: Protein Factory of the Cell”. Illustrative, not to scale.",
+    "info_hi": "अमीनो अम्ल शृंखला: “राइबोसोम: कोशिका की प्रोटीन कारखाना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 788,
+    "y": 14
+   },
+   {
+    "anchor_x": 815,
+    "anchor_y": 110,
+    "en": "Protein",
+    "h": 66,
+    "hi": "प्रोटीन",
+    "info_en": "Protein: labelled part of the illustration “Ribosome: Protein Factory of the Cell”. Illustrative, not to scale.",
+    "info_hi": "प्रोटीन: “राइबोसोम: कोशिका की प्रोटीन कारखाना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 1046,
+    "y": 14
+   },
+   {
+    "anchor_x": 850,
+    "anchor_y": 695,
+    "en": "Transport vesicle",
+    "h": 66,
+    "hi": "परिवहन थैली",
+    "info_en": "Transport vesicle: labelled part of the illustration “Ribosome: Protein Factory of the Cell”. Illustrative, not to scale.",
+    "info_hi": "परिवहन थैली: “राइबोसोम: कोशिका की प्रोटीन कारखाना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 175,
+    "anchor_y": 330,
+    "en": "Free ribosome",
+    "h": 66,
+    "hi": "मुक्त राइबोसोम",
+    "info_en": "Free ribosome: labelled part of the illustration “Ribosome: Protein Factory of the Cell”. Illustrative, not to scale.",
+    "info_hi": "मुक्त राइबोसोम: “राइबोसोम: कोशिका की प्रोटीन कारखाना” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 272,
     "y": 90
    }
   ]
