@@ -1,10 +1,10 @@
 {
- "approvedAt": "2026-12-08",
+ "approvedAt": "2026-12-09",
  "approvedBy": "Anvexia repository owner",
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1731 labels, all with Devanagari Hindi",
+   "detail": "1753 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -20,11 +20,11 @@
    "ok": true
   },
   "uniqueContent": {
-   "detail": "388 unique SHA-256",
+   "detail": "391 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "388 plates",
+   "detail": "391 plates",
    "ok": true
   }
  },
@@ -906,6 +906,38 @@
    "width": 1376
   },
   {
+   "bytes": 129952,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+   "file": "rx/c9_cell_2_2_cell_shapes.webp",
+   "height": 768,
+   "id": "c9_cell_2_2_cell_shapes",
+   "labels": 9,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.2"
+    }
+   ],
+   "sha256": "f6bffcbf681fd33f622786bb99c90977ff14665e119528d709aea025a1a0b37d",
+   "width": 1408
+  },
+  {
+   "bytes": 241484,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+   "file": "rx/c9_cell_2_2_onion_cheek.webp",
+   "height": 768,
+   "id": "c9_cell_2_2_onion_cheek",
+   "labels": 6,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.2"
+    }
+   ],
+   "sha256": "1bb1855d827ffff04e43366a9bf11ef74c55198c4eb413e95cc81d1f071a488e",
+   "width": 1408
+  },
+  {
    "bytes": 127036,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_cell_2_2_plant_animal_cell.webp",
@@ -968,6 +1000,22 @@
    ],
    "sha256": "c1c571ae157cee74fab201fba79ee19a63eabaa1563575e94421521d4361e1fd",
    "width": 1376
+  },
+  {
+   "bytes": 205176,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+   "file": "rx/c9_cell_2_5_plasmolysis.webp",
+   "height": 768,
+   "id": "c9_cell_2_5_plasmolysis",
+   "labels": 7,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.5"
+    }
+   ],
+   "sha256": "a1a5ba2b0e0486a947b9de76f31fb1abc4b10344f0ea322abea416efbb07baa2",
+   "width": 1408
   },
   {
    "bytes": 128398,
@@ -6617,17 +6665,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 23644186,
+  "bytes": 24220798,
   "chapters": 33,
-  "creditsRecorded": 172,
+  "creditsRecorded": 175,
   "dimensions": {
    "1258x698": 78,
    "1376x768": 91,
-   "1408x768": 219
+   "1408x768": 222
   },
-  "labels": 1731,
-  "plates": 388,
+  "labels": 1753,
+  "plates": 391,
   "sections": 288,
-  "uniqueSha256": 388
+  "uniqueSha256": 391
  }
 }

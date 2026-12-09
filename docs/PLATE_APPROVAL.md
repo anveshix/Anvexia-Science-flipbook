@@ -1,6 +1,6 @@
 # Plate approval — 2026-11-24
 
-All **388** realistic 2D plates shown by the reader are approved by the Anvexia repository owner, covering **288 sections** in **33 chapters** with **1731** anchored bilingual labels.
+All **391** realistic 2D plates shown by the reader are approved by the Anvexia repository owner, covering **288 sections** in **33 chapters** with **1753** anchored bilingual labels.
 
 ## What approval means
 
@@ -8,10 +8,10 @@ A plate is approved when it passes automated technical verification:
 
 | Check | Result |
 | --- | --- |
-| `webpHeaderAndDimensions` | PASS — 388 plates |
-| `uniqueContent` | PASS — 388 unique SHA-256 |
+| `webpHeaderAndDimensions` | PASS — 391 plates |
+| `uniqueContent` | PASS — 391 unique SHA-256 |
 | `sectionMapping` | PASS — 33 chapters / 288 sections |
-| `bilingualLabels` | PASS — 1731 labels, all with Devanagari Hindi |
+| `bilingualLabels` | PASS — 1753 labels, all with Devanagari Hindi |
 | `labelGeometry` | PASS — all boxes inside 1408x768 |
 | `noLineArtFallback` | PASS — only rx/*.webp mapped; composite JPEGs never offered |
 
@@ -19,12 +19,12 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 
 ## Summary
 
-- Plates: 388 (all unique SHA-256)
+- Plates: 391 (all unique SHA-256)
 - Sections: 288 covered across 33 chapters
-- Labels: 1731 bilingual, all in bounds
-- Bytes: 23,644,186
-- Dimensions: 1258x698 × 78, 1376x768 × 91, 1408x768 × 219
-- Credits recorded: 172 / 388 (remaining plates are repository-generated AI drafts)
+- Labels: 1753 bilingual, all in bounds
+- Bytes: 24,220,798
+- Dimensions: 1258x698 × 78, 1376x768 × 91, 1408x768 × 222
+- Credits recorded: 175 / 391 (remaining plates are repository-generated AI drafts)
 
 ## Label corrected during verification
 
@@ -53,7 +53,7 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 | `c9_atom` | 12 | 20 | 85 |
 | `c9_atomic_foundations` | 12 | 17 | 81 |
 | `c9_atoms` | 3 | 3 | 15 |
-| `c9_cell` | 11 | 32 | 164 |
+| `c9_cell` | 11 | 35 | 186 |
 | `c9_disease` | 3 | 3 | 13 |
 | `c9_diversity` | 8 | 8 | 40 |
 | `c9_earth` | 9 | 11 | 69 |
@@ -75,4 +75,4 @@ python3 qa/plate_approval.py --check      # static verification + register parit
 node qa/plate_approval_browser.js         # Chromium decode proof for every plate
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `7ba3c167b2ecf3322fede0d317076c98572d28998e698afb2f611f3030e503da`).
+Register: `src/plate_approval.json` (SHA-256 `4a432fa8149b20c999ca5bef8c585a39fb4e8eedd8192eda4b3068cecc52aec4`).

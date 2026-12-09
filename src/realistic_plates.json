@@ -605,7 +605,9 @@
    "2.2": [
     "rx/c9_cell_2_2_plant_animal_cell.webp",
     "rx/cell_plant.webp",
-    "rx/cell_animal.webp"
+    "rx/cell_animal.webp",
+    "rx/c9_cell_2_2_cell_shapes.webp",
+    "rx/c9_cell_2_2_onion_cheek.webp"
    ],
    "2.3": [
     "rx/c9_cell_2_3_prokaryote_eukaryote.webp",
@@ -620,7 +622,8 @@
    ],
    "2.5": [
     "rx/c9_cell_2_5_cell_wall_vacuole.webp",
-    "rx/cell_plant.webp"
+    "rx/cell_plant.webp",
+    "rx/c9_cell_2_5_plasmolysis.webp"
    ],
    "2.6": [
     "rx/c9_cell_2_6_nucleus_chromosomes.webp",
@@ -1146,10 +1149,13 @@
   "rx/c9_cell_2_10_biomolecules.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_11_division_cancer.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_1_hooke_microscope.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_cell_2_2_cell_shapes.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+  "rx/c9_cell_2_2_onion_cheek.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
   "rx/c9_cell_2_2_plant_animal_cell.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_3_prokaryote_eukaryote.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_4_plasma_membrane.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_5_cell_wall_vacuole.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/c9_cell_2_5_plasmolysis.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
   "rx/c9_cell_2_6_nucleus_chromosomes.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_7_mitochondria_chloroplast.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
   "rx/c9_cell_2_8_er_golgi_lysosome.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-08) · after NCERT Fig. 2.13, Functions of the Golgi apparatus",
@@ -1504,6 +1510,14 @@
    "en": "Hooke's drawing is a record of one evening's light, and the four pins trace the whole path that light took. A candle burns beside the instrument, and the objective lens turns that flame into a narrow cone that passes through a thin slice of cork. What reaches the body tube is not the cork itself but its shadow, and the shadow falls into cells because the cork is honeycombed with air spaces that block light where the walls run. Remove the candle and the picture disappears: the first cell was seen because someone arranged a light source, a specimen and a lens in a straight line. Hooke named the empty compartments cellulae, little rooms, because that is what a monk's cell looked like to him, and he was describing walls with nothing living in them.",
    "hi": "हुक का चित्र एक शाम के प्रकाश का अभिलेख है, और चारों चिह्न उस पूरे पथ को दिखाते हैं जिससे प्रकाश गुज़रा। मोमबत्ती यंत्र के पास जलती है, अभिदृश्यक लेंस उस लौ को संकरा शंकु बनाकर कॉर्क की पतली परत पर गिराता है। नली तक कॉर्क स्वयं नहीं, उसकी छाया पहुँचती है, और छाया कोष्ठों में बँट जाती है क्योंकि कॉर्क में हवा के खाली स्थान प्रकाश को वहीं रोक देते हैं जहाँ भित्तियाँ हैं। मोमबत्ती हटा दें तो चित्र ही नहीं रहता: पहला कोष्ठ इसलिए दिखा कि किसी ने प्रकाश-स्रोत, नमूना और लेंस को एक सीध में रखा। हुक ने इन खाली डिब्बों को कोष्ठ कहा, क्योंकि उसे ये किसी सन्यासी के छोटे कक्ष जैसे लगे, और वह वस्तुतः दीवारों का वर्णन कर रहा था जिनमें कुछ भी जीवित नहीं था।"
   },
+  "rx/c9_cell_2_2_cell_shapes.webp": {
+   "en": "Shape follows the job, and this row shows nine jobs done nine ways. The nerve cell is stretched into a long branching thread so an impulse can travel from one end of the body to the other. The red blood cell is a dimpled disc that squeezes through the narrowest capillaries. The muscle cell is a tapering spindle built to contract. The sperm cell swims with its tail. Paramecium and Amoeba change shape as they move and feed, the guard cells hinge apart to open a stomatal pore for gas exchange, the xylem vessel is a hollow tube that carries water, and the white blood cell creeps through tissue to engulf invaders. Different cells, one shared plan: a membrane, cytoplasm and a nucleus.",
+   "hi": "आकार काम के अनुसार बनता है, और यह पंक्ति नौ कामों के नौ तरीके दिखाती है। तंत्रिका कोशिका लंबी डालीदार धागे जैसी खिंच जाती है ताकि संकेत शरीर के एक छोर से दूसरे छोर तक जा सके। लाल रक्त कोशिका गड्ढेदार चपटी गोली है जो संकरी रक्तवाहिनियों से आसानी से निकल जाती है। पेशी कोशिका सिकुड़ने वाली सुई जैसी होती है। शुक्राणु पूँछ से तैरता है। पैरामीशियम और अमीबा चलते तथा खाना खाते समय आकार बदलते हैं, रंध्रकोशिकाएँ खुलकर गैस आदान-प्रदान के लिए रंध्र बनाती हैं, जालिका नलिका जल ढोने की खोखली नली है और श्वेत रक्त कोशिका रोगाणुओं को निगलने टिश्यू में चलती है। भिन्न कोशिकाएँ, एक साझा योजना: एक झिल्ली, कोशिकाद्रव्य और केंद्रक।"
+  },
+  "rx/c9_cell_2_2_onion_cheek.webp": {
+   "en": "Two mounts, one lesson: what a wall does. On the left, onion epidermis peels off as a single sheet of brick-shaped cells that lock together like paving; each cell keeps its shape because a cellulose wall stands outside the membrane, a dark nucleus sits to one side, and a large vacuole fills the middle. On the right, cheek cells scraped from the inner cheek have no wall at all: each one is an irregular rounded blob bounded only by its membrane, with granular cytoplasm and a nucleus inside, and the stain is what makes that nucleus easy to see. Compare the outlines and the inference writes itself — plant cells are boxed and hold a fixed shape, animal cells are not, which is why a cheek cell can be pressed into new shapes.",
+   "hi": "दो माउंट, एक सबक: भित्ति क्या करती है। बाईं ओर प्याज की बाहरी परत ईंटजैसी कोशिकाओं की एक चादर के रूप में उतरती है जो आपस में जुड़ी रहती हैं; हर कोशिका का आकार सेलुलोज़ की भित्ति के कारण टिकाऊ रहता है जो झिल्ली के बाहर खड़ी रहती है, एक गहरा केंद्रक एक ओर बैठा होता है और बीच में बड़ी रिक्तिका भरी रहती है। दाईं ओर गाल के भीतर से खुरची गई कोशिकाओं में भित्ति बिल्कुल नहीं है: हर कोशिका अनियमित गोल थैली है जिसे केवल उसकी झिल्ली घेरे है, भीतर दानेदार कोशिकाद्रव्य और केंद्रक है, और रंगने से ही वह केंद्रक आसानी से दिखता है। रूपरेखाओं की तुलना करें और निष्कर्ष स्वयं लिखा जा सकता है — पादप कोशिकाएँ डिब्बों जैसी हैं और निश्चित आकार रखती हैं, जन्तु कोशिकाएँ नहीं, इसीलिए गाल की कोशिका नए आकार में दब सकती है।"
+  },
   "rx/c9_cell_2_2_plant_animal_cell.webp": {
    "en": "Four pins carry the whole comparison between a plant cell and an animal cell, and each one is a difference you could point at. The cell wall is the fixed outermost box that a plant cell keeps and an animal cell never builds. The chloroplast turns light into sugar and exists only where there is light to catch. The vacuole is large and central here, pressing the rest of the cell toward the wall, where an animal cell has only small scattered ones. The nucleus sits in the same place in both, which is the point of the picture: the two cells agree on everything that keeps them alive and differ on the parts that suit them to a life in soil or a life in tissue. Shape follows from the wall, not the other way round.",
    "hi": "चार चिह्न पादप कोशिका और जंतु कोशिका के बीच का पूरा तुलनात्मक चित्र उठाए हैं, और हर चिह्न ऐसा अंतर है जिसे उँगली से दिखाया जा सके। कोशिका भित्ति वह कठोर बाहरी खोल है जो पादप कोशिका रखती है और जंतु कोशिका कभी नहीं बनाती। हरितलवक प्रकाश को शर्करा में बदलता है और वहीं होता है जहाँ पकड़ने के लिए प्रकाश हो। रसधानी यहाँ बड़ी और मध्य में है, शेष कोशिका को भित्ति की ओर दबाती हुई, जबकि जंतु कोशिका में केवल छोटी बिखरी रसधानियाँ होती हैं। केंद्रक दोनों में एक ही स्थान पर है, और यही चित्र का मर्म है: दोनों कोशिकाएँ उन सब बातों पर एक हैं जो उन्हें जीवित रखती हैं और उन भागों पर भिन्न हैं जो उन्हें मिट्टी या ऊतक का जीवन देते हैं। आकार भित्ति का परिणाम है, उलटा नहीं।"
@@ -1520,6 +1534,10 @@
    "en": "This plate puts the wall and the vacuole in one frame because they are a pair, not two facts. The vacuole holds water and dissolved salts, and pushing outward from inside is the only thing it does; the cell wall sits outside the membrane and pushes back with equal force. Neither would matter alone: a bag of water with no wall bursts, and a rigid wall with no pressure collapses. The chloroplast beside them makes the sugars that keep the solute inside the vacuole concentrated enough to hold water, and the nucleus holds the instructions for building the wall in the first place. Turgor is not a wall property or a vacuole property but the standing balance between the two.",
    "hi": "यह चित्र भित्ति और रसधानी को एक ही फ्रेम में रखता है क्योंकि ये एक जोड़ी हैं, दो अलग तथ्य नहीं। रसधानी जल और घुले लवण रखती है, और भीतर से बाहर की ओर दबाना ही उसका एकमात्र काम है; कोशिका भित्ति झिल्ली के बाहर बैठी उतनी ही शक्ति से वापस दबाती है। अकेले में किसी का भी अर्थ नहीं: बिना भित्ति की जल-थैली फट जाती है, और बिना दाब की कठोर भित्ति बैठ जाती है। इनके पास का हरितलवक वे शर्कराएँ बनाता है जो रसधानी का विलेय इतना गाढ़ा रखती हैं कि जल बना रहे, और केंद्रक में भित्ति बनाने के निर्देश हैं। स्फीति न भित्ति का गुण है न रसधानी का, वह दोनों के बीच का खड़ा संतुलन है।"
   },
+  "rx/c9_cell_2_5_plasmolysis.webp": {
+   "en": "Read the three cells left to right as one experiment. The first cell sits in water, so water keeps entering by osmosis and the vacuole presses the living contents firmly against the wall — the cell is turgid, and the rigid wall takes the pressure so the cell does not burst. Move it into a concentrated salt or sugar solution and the balance reverses: water leaves faster than it enters, the vacuole shrinks, and the protoplast pulls away from the wall in a wavy sheet. That shrinking is plasmolysis, and it happens only in living cells, because only a selectively permeable membrane can lose water this way. Put the same cell back in fresh water and the water returns, the protoplast swells against the wall again, and the cell recovers.",
+   "hi": "तीन कोशिकाओं को बाएँ से दाएँ एक प्रयोग के रूप में पढ़ें। पहली कोशिका जल में रखी है, इसलिए जल परासरण से अंदर आता रहता है और रिक्तिका जीवित अंदरूनी भागों को भित्ति से दबाए रखती है — कोशिका तनी हुई है, और दृढ़ भित्ति दाब लेती है ताकि कोशिका फटे नहीं। इसे गाढ़े नमक या शर्करा के विलयन में रखें तो संतुलन उलट जाता है: जल निकलना तेज़ हो जाता है, रिक्तिका सिकुड़ जाती है, और प्रोटोप्लास्ट भित्ति से लहरदार परत में पीछे खिंच जाता है। यह सिकुड़न प्लाज्मोलाइसिस कहलाता है, और यह केवल जीवित कोशिकाओं में होता है, क्योंकि केवल चयनात्मक पारगम्य झिल्ली ही इस तरह जल खो सकती है। वही कोशिका यदि ताज़े जल में वापस रखें तो जल लौटता है, प्रोटोप्लास्ट दोबारा भित्ति से लग जाता है और कोशिका स्वस्थ हो जाती है।"
+  },
   "rx/c9_cell_2_6_nucleus_chromosomes.webp": {
    "en": "The nucleus is a room with a door, and the four pins are read from the outside in. The nuclear pore is the door, letting instructions out to the cytoplasm and building material in, so the room is not sealed. The nucleolus is the workshop inside where ribosome parts are assembled before they leave. The chromosome is the packaged instruction set, visible only when the cell divides, and the DNA is the same instruction read as a single molecule. The picture's point is the nesting: DNA is wound into chromosomes, chromosomes live in the nucleus, and the nucleus is inside the cell, so a change at the innermost level becomes a change in the whole organism.",
    "hi": "केंद्रक एक कमरा है जिसका एक द्वार है, और चारों चिह्न बाहर से भीतर की ओर पढ़े जाते हैं। केंद्रक छिद्र वह द्वार है, जो निर्देशों को कोशिकाद्रव्य में और निर्माण-सामग्री को भीतर आने देता है, अतः कमरा बंद नहीं है। केंद्रिका भीतर की कार्यशाला है जहाँ राइबोसोम के भाग जुड़कर बाहर जाने से पहले तैयार होते हैं। गुणसूत्र निर्देशों का पैक किया हुआ समूह है, जो केवल तब दिखता है जब कोशिका विभाजित होती है, और डीएनए वही निर्देश एक अकेले अणु के रूप में पढ़ा गया है। चित्र का मर्म यह नीड़-रचना है: डीएनए गुणसूत्र में लिपटा है, गुणसूत्र केंद्रक में रहते हैं, और केंद्रक कोशिका के भीतर है, अतः भीतरी स्तर का बदलाव पूरे जीव का बदलाव बन जाता है।"
@@ -1528,10 +1546,10 @@
    "en": "Two organelles that convert energy sit side by side here, and the four pins mark how differently each one folds its inner membrane. In the mitochondrion, the cristae are folds of the inner membrane that multiply the surface where glucose is broken down; the outer membrane is smooth and simply holds the organelle together. In the chloroplast, the thylakoids are stacked membranes holding the pigment that catches light, which is the same trick applied to a different fuel. The two are mirror processes: the chloroplast builds sugar by pulling energy in, the mitochondrion releases it by breaking that sugar down, and neither is possible without surface area packed into a small space.",
    "hi": "ऊर्जा बदलने वाले दो अंगक यहाँ साथ बैठे हैं, और चार चिह्न बताते हैं कि दोनों अपनी भीतरी झिल्ली को कितने भिन्न ढंग से मोड़ते हैं। सूत्रकणिका में क्राइस्टी भीतरी झिल्ली की सलवटें हैं जो उस सतह को कई गुना करती हैं जहाँ ग्लूकोज टूटता है; बाहरी झिल्ली चिकनी है और केवल अंगक को थामे रखती है। हरितलवक में थाइलेकॉइड प्रकाश पकड़ने वाला वर्णक रखने वाली पर्तें हैं, यही तरकीब दूसरे ईंधन पर लगाई गई है। दोनों प्रक्रियाएँ एक-दूसरे का प्रतिबिंब हैं: हरितलवक ऊर्जा भीतर लेकर शर्करा बनाता है, सूत्रकणिका उसी शर्करा को तोड़कर ऊर्जा छोड़ती है, और दोनों बिना छोटी जगह में ठुँसी हुई सतह के संभव नहीं।"
   },
-  "rx/c9_cell_2_8_er_golgi_lysosome.webp":  {
-  "en": "Read this plate from the bottom up, because that is the direction the cargo travels. The rough ER at the base, studded with ribosomes, builds the proteins, and transport vesicles carry them to the cis face — the receiving side of the Golgi stack. Each cisterna modifies the cargo a little more as it matures toward the trans face, where two products leave: on the left a lysosome full of digestive enzymes, on the right a secretory vesicle that meets the plasma membrane and releases its contents outside the cell. A cell that secretes a lot shows exactly this arrangement: a large rough ER and a large Golgi.",
-  "hi": "इस चित्र को नीचे से ऊपर पढ़ें, क्योंकि माल इसी दिशा में चलता है। नीचे राइबोसोम से जड़ी खुरदरी जालिका प्रोटीन बनाती है और परिवहन पुटिकाएँ उसे गॉल्जी स्टैक के सिस मुख तक पहुँचाती हैं, जो उसका ग्रहण करने वाला पार्श्व है। हर सिस्टर्ना माल को थोड़ा और बदलती है और वह ट्रांस मुख की ओर परिपक्व होती है, जहाँ से दो उत्पाद निकलते हैं: बाईं ओर पाचक एंजाइमों से भरा लाइसोसोम, दाईं ओर स्रावी पुटिका जो प्लाज्मा झिल्ली से मिलकर अपनी सामग्री कोशिका के बाहर छोड़ती है। जो कोशिका बहुत स्राव करती है उसमें यही रचना दिखती है: बड़ी खुरदरी जालिका और बड़ी गॉल्जी।"
- },
+  "rx/c9_cell_2_8_er_golgi_lysosome.webp": {
+   "en": "Read this plate from the bottom up, because that is the direction the cargo travels. The rough ER at the base, studded with ribosomes, builds the proteins, and transport vesicles carry them to the cis face — the receiving side of the Golgi stack. Each cisterna modifies the cargo a little more as it matures toward the trans face, where two products leave: on the left a lysosome full of digestive enzymes, on the right a secretory vesicle that meets the plasma membrane and releases its contents outside the cell. A cell that secretes a lot shows exactly this arrangement: a large rough ER and a large Golgi.",
+   "hi": "इस चित्र को नीचे से ऊपर पढ़ें, क्योंकि माल इसी दिशा में चलता है। नीचे राइबोसोम से जड़ी खुरदरी जालिका प्रोटीन बनाती है और परिवहन पुटिकाएँ उसे गॉल्जी स्टैक के सिस मुख तक पहुँचाती हैं, जो उसका ग्रहण करने वाला पार्श्व है। हर सिस्टर्ना माल को थोड़ा और बदलती है और वह ट्रांस मुख की ओर परिपक्व होती है, जहाँ से दो उत्पाद निकलते हैं: बाईं ओर पाचक एंजाइमों से भरा लाइसोसोम, दाईं ओर स्रावी पुटिका जो प्लाज्मा झिल्ली से मिलकर अपनी सामग्री कोशिका के बाहर छोड़ती है। जो कोशिका बहुत स्राव करती है उसमें यही रचना दिखती है: बड़ी खुरदरी जालिका और बड़ी गॉल्जी।"
+  },
   "rx/c9_cell_2_9_cell_division.webp": {
    "en": "One dividing cell, four pins, and the order they are numbered in is the order the event happens. The chromosomes have already doubled and are lined up before anything visible moves. The spindle is the apparatus that will pull them apart, and it must attach before it can pull. The furrow is the membrane pinching inward at the equator, which happens only after the two sets have separated. The daughter cell is the result: two cells, each with a full set, and neither one larger than the parent. The picture exists to correct the common assumption that a cell grows into two; it does not, it duplicates what it has and then divides, which is why the daughters start smaller.",
    "hi": "एक विभाजित होती कोशिका, चार चिह्न, और जिस क्रम में वे गिने गए हैं वही घटना का क्रम है। गुणसूत्र पहले ही दुगुने हो चुके हैं और कुछ भी दिखने से पहले पंक्ति में लग चुके हैं। तर्कु वह यंत्र है जो उन्हें अलग खींचेगा, और खींचने से पहले उसे जुड़ना पड़ता है। खाँच वह स्थान है जहाँ झिल्ली मध्य में भीतर की ओर दबती है, और यह दोनों समूह अलग होने के बाद ही होता है। पुत्री कोशिका परिणाम है: दो कोशिकाएँ, हर एक में पूरा समूह, और कोई भी जनक से बड़ी नहीं। यह चित्र इस सामान्य धारणा को सुधारने के लिए है कि कोशिका बढ़कर दो बन जाती है; वह ऐसा नहीं करती, वह जो है उसे दुगुना करके फिर बँटती है, इसीलिए संतानें छोटी शुरू होती हैं।"
@@ -6402,6 +6420,190 @@
     "y": 14
    }
   ],
+  "rx/c9_cell_2_2_cell_shapes.webp": [
+   {
+    "anchor_x": 120,
+    "anchor_y": 380,
+    "en": "Nerve cell",
+    "h": 66,
+    "hi": "तंत्रिका कोशिका",
+    "info_en": "Nerve cell: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "तंत्रिका कोशिका: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 290,
+    "anchor_y": 430,
+    "en": "Red blood cell",
+    "h": 66,
+    "hi": "लाल रक्त कोशिका",
+    "info_en": "Red blood cell: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "लाल रक्त कोशिका: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 440,
+    "anchor_y": 380,
+    "en": "Muscle cell",
+    "h": 66,
+    "hi": "पेशी कोशिका",
+    "info_en": "Muscle cell: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "पेशी कोशिका: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 555,
+    "anchor_y": 300,
+    "en": "Human sperm",
+    "h": 66,
+    "hi": "मानव शुक्राणु",
+    "info_en": "Human sperm: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "मानव शुक्राणु: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 848,
+    "y": 14
+   },
+   {
+    "anchor_x": 675,
+    "anchor_y": 390,
+    "en": "Paramecium",
+    "h": 66,
+    "hi": "पैरामीशियम",
+    "info_en": "Paramecium: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "पैरामीशियम: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 1126,
+    "y": 14
+   },
+   {
+    "anchor_x": 855,
+    "anchor_y": 380,
+    "en": "Amoeba",
+    "h": 66,
+    "hi": "अमीबा",
+    "info_en": "Amoeba: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "अमीबा: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 1045,
+    "anchor_y": 380,
+    "en": "Guard cell",
+    "h": 66,
+    "hi": "रंध्रकोशिका",
+    "info_en": "Guard cell: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "रंध्रकोशिका: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 292,
+    "y": 90
+   },
+   {
+    "anchor_x": 1180,
+    "anchor_y": 380,
+    "en": "Xylem vessel",
+    "h": 66,
+    "hi": "जालिका नलिका",
+    "info_en": "Xylem vessel: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "जालिका नलिका: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 570,
+    "y": 90
+   },
+   {
+    "anchor_x": 1310,
+    "anchor_y": 400,
+    "en": "White blood cell",
+    "h": 66,
+    "hi": "श्वेत रक्त कोशिका",
+    "info_en": "White blood cell: labelled part of the illustration “Cells of Many Shapes”. Illustrative, not to scale.",
+    "info_hi": "श्वेत रक्त कोशिका: “कोशिकाओं के अनेक आकार” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 848,
+    "y": 90
+   }
+  ],
+  "rx/c9_cell_2_2_onion_cheek.webp": [
+   {
+    "anchor_x": 300,
+    "anchor_y": 250,
+    "en": "Cell wall",
+    "h": 66,
+    "hi": "कोशिका भित्ति",
+    "info_en": "Cell wall: labelled part of the illustration “Onion Peel and Cheek Cells”. Illustrative, not to scale.",
+    "info_hi": "कोशिका भित्ति: “प्याज की छिलका और गाल की कोशिकाएँ” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 420,
+    "anchor_y": 350,
+    "en": "Nucleus",
+    "h": 66,
+    "hi": "केंद्रक",
+    "info_en": "Nucleus: labelled part of the illustration “Onion Peel and Cheek Cells”. Illustrative, not to scale.",
+    "info_hi": "केंद्रक: “प्याज की छिलका और गाल की कोशिकाएँ” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 250,
+    "anchor_y": 470,
+    "en": "Vacuole",
+    "h": 66,
+    "hi": "रिक्तिका",
+    "info_en": "Vacuole: labelled part of the illustration “Onion Peel and Cheek Cells”. Illustrative, not to scale.",
+    "info_hi": "रिक्तिका: “प्याज की छिलका और गाल की कोशिकाएँ” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 520,
+    "anchor_y": 550,
+    "en": "Cytoplasm",
+    "h": 66,
+    "hi": "कोशिकाद्रव्य",
+    "info_en": "Cytoplasm: labelled part of the illustration “Onion Peel and Cheek Cells”. Illustrative, not to scale.",
+    "info_hi": "कोशिकाद्रव्य: “प्याज की छिलका और गाल की कोशिकाएँ” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 848,
+    "y": 14
+   },
+   {
+    "anchor_x": 940,
+    "anchor_y": 300,
+    "en": "Plasma membrane",
+    "h": 66,
+    "hi": "प्लाज्मा झिल्ली",
+    "info_en": "Plasma membrane: labelled part of the illustration “Onion Peel and Cheek Cells”. Illustrative, not to scale.",
+    "info_hi": "प्लाज्मा झिल्ली: “प्याज की छिलका और गाल की कोशिकाएँ” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 1100,
+    "anchor_y": 500,
+    "en": "Granular cytoplasm",
+    "h": 66,
+    "hi": "दानेदार कोशिकाद्रव्य",
+    "info_en": "Granular cytoplasm: labelled part of the illustration “Onion Peel and Cheek Cells”. Illustrative, not to scale.",
+    "info_hi": "दानेदार कोशिकाद्रव्य: “प्याज की छिलका और गाल की कोशिकाएँ” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 292,
+    "y": 90
+   }
+  ],
   "rx/c9_cell_2_2_plant_animal_cell.webp": [
    {
     "anchor_x": 97,
@@ -6602,6 +6804,92 @@
     "y": 14
    }
   ],
+  "rx/c9_cell_2_5_plasmolysis.webp": [
+   {
+    "anchor_x": 230,
+    "anchor_y": 470,
+    "en": "Turgid cell",
+    "h": 66,
+    "hi": "तनी हुई कोशिका",
+    "info_en": "Turgid cell: labelled part of the illustration “Plasmolysis in a Plant Cell”. Illustrative, not to scale.",
+    "info_hi": "तनी हुई कोशिका: “पादप कोशिका में प्लाज्मोलाइसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 14
+   },
+   {
+    "anchor_x": 95,
+    "anchor_y": 250,
+    "en": "Cell wall",
+    "h": 66,
+    "hi": "कोशिका भित्ति",
+    "info_en": "Cell wall: labelled part of the illustration “Plasmolysis in a Plant Cell”. Illustrative, not to scale.",
+    "info_hi": "कोशिका भित्ति: “पादप कोशिका में प्लाज्मोलाइसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 292,
+    "y": 14
+   },
+   {
+    "anchor_x": 300,
+    "anchor_y": 250,
+    "en": "Central vacuole",
+    "h": 66,
+    "hi": "केंद्रीय रिक्तिका",
+    "info_en": "Central vacuole: labelled part of the illustration “Plasmolysis in a Plant Cell”. Illustrative, not to scale.",
+    "info_hi": "केंद्रीय रिक्तिका: “पादप कोशिका में प्लाज्मोलाइसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 570,
+    "y": 14
+   },
+   {
+    "anchor_x": 145,
+    "anchor_y": 585,
+    "en": "Nucleus",
+    "h": 66,
+    "hi": "केंद्रक",
+    "info_en": "Nucleus: labelled part of the illustration “Plasmolysis in a Plant Cell”. Illustrative, not to scale.",
+    "info_hi": "केंद्रक: “पादप कोशिका में प्लाज्मोलाइसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 848,
+    "y": 14
+   },
+   {
+    "anchor_x": 345,
+    "anchor_y": 600,
+    "en": "Chloroplast",
+    "h": 66,
+    "hi": "हरितलवक",
+    "info_en": "Chloroplast: labelled part of the illustration “Plasmolysis in a Plant Cell”. Illustrative, not to scale.",
+    "info_hi": "हरितलवक: “पादप कोशिका में प्लाज्मोलाइसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 14,
+    "y": 90
+   },
+   {
+    "anchor_x": 770,
+    "anchor_y": 180,
+    "en": "Hypertonic solution",
+    "h": 66,
+    "hi": "हाइपरटोनिक विलयन",
+    "info_en": "Hypertonic solution: labelled part of the illustration “Plasmolysis in a Plant Cell”. Illustrative, not to scale.",
+    "info_hi": "हाइपरटोनिक विलयन: “पादप कोशिका में प्लाज्मोलाइसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 292,
+    "y": 90
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 450,
+    "en": "Plasmolysed cell",
+    "h": 66,
+    "hi": "सिकुड़ी कोशिका",
+    "info_en": "Plasmolysed cell: labelled part of the illustration “Plasmolysis in a Plant Cell”. Illustrative, not to scale.",
+    "info_hi": "सिकुड़ी कोशिका: “पादप कोशिका में प्लाज्मोलाइसिस” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "w": 250,
+    "x": 570,
+    "y": 90
+   }
+  ],
   "rx/c9_cell_2_6_nucleus_chromosomes.webp": [
    {
     "anchor_x": 706,
@@ -6702,103 +6990,103 @@
     "y": 14
    }
   ],
-  "rx/c9_cell_2_8_er_golgi_lysosome.webp":   [
-    {
-      "anchor_x": 280,
-      "anchor_y": 720,
-      "en": "Rough ER",
-      "hi": "खुरदरी जालिका",
-      "info_en": "Rough ER: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
-      "info_hi": "खुरदरी जालिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-      "x": 14,
-      "y": 14,
-      "w": 250,
-      "h": 66
-    },
-    {
-      "anchor_x": 618,
-      "anchor_y": 600,
-      "en": "Transport vesicle",
-      "hi": "परिवहन पुटिका",
-      "info_en": "Transport vesicle: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
-      "info_hi": "परिवहन पुटिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-      "x": 292,
-      "y": 14,
-      "w": 250,
-      "h": 66
-    },
-    {
-      "anchor_x": 760,
-      "anchor_y": 592,
-      "en": "Cis face",
-      "hi": "सिस मुख (निर्माण मुख)",
-      "info_en": "Cis face: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
-      "info_hi": "सिस मुख (निर्माण मुख): “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-      "x": 570,
-      "y": 14,
-      "w": 250,
-      "h": 66
-    },
-    {
-      "anchor_x": 700,
-      "anchor_y": 470,
-      "en": "Golgi cisternae",
-      "hi": "गॉल्जी सिस्टर्नी",
-      "info_en": "Golgi cisternae: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
-      "info_hi": "गॉल्जी सिस्टर्नी: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-      "x": 848,
-      "y": 14,
-      "w": 250,
-      "h": 66
-    },
-    {
-      "anchor_x": 700,
-      "anchor_y": 340,
-      "en": "Trans face",
-      "hi": "ट्रांस मुख (परिपक्व मुख)",
-      "info_en": "Trans face: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
-      "info_hi": "ट्रांस मुख (परिपक्व मुख): “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-      "x": 1126,
-      "y": 14,
-      "w": 250,
-      "h": 66
-    },
-    {
-      "anchor_x": 383,
-      "anchor_y": 200,
-      "en": "Lysosome",
-      "hi": "लाइसोसोम",
-      "info_en": "Lysosome: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
-      "info_hi": "लाइसोसोम: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-      "x": 14,
-      "y": 90,
-      "w": 250,
-      "h": 66
-    },
-    {
-      "anchor_x": 978,
-      "anchor_y": 197,
-      "en": "Secretory vesicle",
-      "hi": "स्रावी पुटिका",
-      "info_en": "Secretory vesicle: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
-      "info_hi": "स्रावी पुटिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-      "x": 292,
-      "y": 90,
-      "w": 250,
-      "h": 66
-    },
-    {
-      "anchor_x": 450,
-      "anchor_y": 48,
-      "en": "Plasma membrane",
-      "hi": "प्लाज्मा झिल्ली",
-      "info_en": "Plasma membrane: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
-      "info_hi": "प्लाज्मा झिल्ली: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-      "x": 570,
-      "y": 90,
-      "w": 250,
-      "h": 66
-    }
+  "rx/c9_cell_2_8_er_golgi_lysosome.webp": [
+   {
+    "anchor_x": 280,
+    "anchor_y": 720,
+    "en": "Rough ER",
+    "hi": "खुरदरी जालिका",
+    "info_en": "Rough ER: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+    "info_hi": "खुरदरी जालिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "x": 14,
+    "y": 14,
+    "w": 250,
+    "h": 66
+   },
+   {
+    "anchor_x": 618,
+    "anchor_y": 600,
+    "en": "Transport vesicle",
+    "hi": "परिवहन पुटिका",
+    "info_en": "Transport vesicle: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+    "info_hi": "परिवहन पुटिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "x": 292,
+    "y": 14,
+    "w": 250,
+    "h": 66
+   },
+   {
+    "anchor_x": 760,
+    "anchor_y": 592,
+    "en": "Cis face",
+    "hi": "सिस मुख (निर्माण मुख)",
+    "info_en": "Cis face: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+    "info_hi": "सिस मुख (निर्माण मुख): “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "x": 570,
+    "y": 14,
+    "w": 250,
+    "h": 66
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 470,
+    "en": "Golgi cisternae",
+    "hi": "गॉल्जी सिस्टर्नी",
+    "info_en": "Golgi cisternae: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+    "info_hi": "गॉल्जी सिस्टर्नी: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "x": 848,
+    "y": 14,
+    "w": 250,
+    "h": 66
+   },
+   {
+    "anchor_x": 700,
+    "anchor_y": 340,
+    "en": "Trans face",
+    "hi": "ट्रांस मुख (परिपक्व मुख)",
+    "info_en": "Trans face: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+    "info_hi": "ट्रांस मुख (परिपक्व मुख): “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "x": 1126,
+    "y": 14,
+    "w": 250,
+    "h": 66
+   },
+   {
+    "anchor_x": 383,
+    "anchor_y": 200,
+    "en": "Lysosome",
+    "hi": "लाइसोसोम",
+    "info_en": "Lysosome: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+    "info_hi": "लाइसोसोम: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "x": 14,
+    "y": 90,
+    "w": 250,
+    "h": 66
+   },
+   {
+    "anchor_x": 978,
+    "anchor_y": 197,
+    "en": "Secretory vesicle",
+    "hi": "स्रावी पुटिका",
+    "info_en": "Secretory vesicle: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+    "info_hi": "स्रावी पुटिका: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "x": 292,
+    "y": 90,
+    "w": 250,
+    "h": 66
+   },
+   {
+    "anchor_x": 450,
+    "anchor_y": 48,
+    "en": "Plasma membrane",
+    "hi": "प्लाज्मा झिल्ली",
+    "info_en": "Plasma membrane: labelled part of the illustration “Functions of the Golgi apparatus (Fig. 2.13)”. Illustrative, not to scale.",
+    "info_hi": "प्लाज्मा झिल्ली: “गॉल्जी उपकरण के कार्य (चित्र 2.13)” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+    "x": 570,
+    "y": 90,
+    "w": 250,
+    "h": 66
+   }
   ],
   "rx/c9_cell_2_9_cell_division.webp": [
    {
