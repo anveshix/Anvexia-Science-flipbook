@@ -1,659 +1,696 @@
 {
- "chapter": "c9_cell",
- "book_title": "Cell — The Basic Unit of Life",
- "note": "Complete book outline in reading order. Every heading, subheading, figure, activity, table and pencil mark must map to an app section (concept keywords) and, where the book shows a picture, to a plate with a full bilingual figure description. Consumed by tools/review_chapter_coverage.py.",
- "items": [
-  {
-   "seq": 1,
-   "type": "cover",
-   "title": "Chapter opener page",
-   "section": "2.1",
-   "plate": "rx/c9_cell_cover_opener.webp"
-  },
-  {
-   "seq": 2,
-   "type": "heading",
-   "title": "What is a cell",
-   "section": "2.1",
-   "keywords": [
-    "structural and functional unit",
-    "cytology"
-   ]
-  },
-  {
-   "seq": 3,
-   "type": "subheading",
-   "title": "What Living Organisms are Made Up Of",
-   "section": "2.2",
-   "keywords": [
-    "building blocks",
-    "zygote"
-   ]
-  },
-  {
-   "seq": 4,
-   "type": "activity",
-   "title": "Activity 2.1 — temporary stained mount of an onion peel",
-   "section": "2.2",
-   "plate": "rx/c9_cell_2_2_onion_cheek.webp"
-  },
-  {
-   "seq": 5,
-   "type": "activity",
-   "title": "Activity 2.2 — temporary stained mount of human cheek cells",
-   "section": "2.2",
-   "plate": "rx/c9_cell_2_2_onion_cheek.webp"
-  },
-  {
-   "seq": 6,
-   "type": "heading",
-   "title": "Discovery of cell",
-   "section": "2.1",
-   "keywords": [
-    "Robert Hooke",
-    "cork"
-   ]
-  },
-  {
-   "seq": 7,
-   "type": "figure",
-   "title": "Fig 2.1 honeycomb-like cork structure",
-   "section": "2.1",
-   "plate": "rx/c9_cell_2_1_hooke_microscope.webp"
-  },
-  {
-   "seq": 8,
-   "type": "figure",
-   "title": "Fig 2.2 Robert Hooke's crude microscope",
-   "section": "2.1",
-   "plate": "rx/c9_cell_2_1_hooke_microscope.webp"
-  },
-  {
-   "seq": 9,
-   "type": "subheading",
-   "title": "Invention of Microscope",
-   "section": "2.1",
-   "keywords": [
-    "microscope"
-   ]
-  },
-  {
-   "seq": 10,
-   "type": "figure",
-   "title": "Fig 2.3 various types of microscopes",
-   "section": "2.1",
-   "plate": "rx/compound_microscope.webp",
-   "also_plates": [
-    "rx/microscope_resolution.webp"
-   ]
-  },
-  {
-   "seq": 11,
-   "type": "heading",
-   "title": "Cell Theory",
-   "section": "2.1",
-   "keywords": [
-    "cell theory",
-    "Schleiden",
-    "Virchow"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 12,
-   "type": "subheading",
-   "title": "Salient Features of Cell Theory",
-   "section": "2.1",
-   "keywords": [
-    "omnis cellula",
-    "unit of heredity"
-   ]
-  },
-  {
-   "seq": 13,
-   "type": "subheading",
-   "title": "Exceptions to Cell Theory",
-   "section": "2.1",
-   "keywords": [
-    "Viruses are not cells",
-    "nucleo-protein"
-   ]
-  },
-  {
-   "seq": 14,
-   "type": "heading",
-   "title": "Cell Number, Size and Shape",
-   "section": "2.2",
-   "keywords": [
-    "zygote",
-    "Mycoplasma"
-   ]
-  },
-  {
-   "seq": 15,
-   "type": "subheading",
-   "title": "Cells — How Numerous They Are",
-   "section": "2.2",
-   "keywords": [
-    "multicellular",
-    "zygote"
-   ]
-  },
-  {
-   "seq": 16,
-   "type": "subheading",
-   "title": "Cells — How Small or Large They Are",
-   "section": "2.2",
-   "keywords": [
-    "nerve cell",
-    "metre"
-   ]
-  },
-  {
-   "seq": 17,
-   "type": "activity",
-   "title": "Activity 2.3 — study cells from different sources",
-   "section": "2.2",
-   "plate": "rx/c9_cell_2_2_cell_shapes.webp"
-  },
-  {
-   "seq": 18,
-   "type": "subheading",
-   "title": "Cell Shape",
-   "section": "2.2",
-   "keywords": [
-    "spherical",
-    "cylindrical"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 19,
-   "type": "figure",
-   "title": "Fig 2.4 different types of animal and plant cells",
-   "section": "2.2",
-   "plate": "rx/c9_cell_2_2_cell_shapes.webp",
-   "also_plates": [
-    "rx/c9_cell_2_2_cell_shapes_2.webp"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 20,
-   "type": "subheading",
-   "title": "Characteristics of Cells",
-   "section": "2.2",
-   "keywords": [
-    "lifespan",
-    "labour"
-   ]
-  },
-  {
-   "seq": 21,
-   "type": "heading",
-   "title": "Structural Organisation of Cell",
-   "section": "2.2",
-   "keywords": [
-    "cell membrane",
-    "organelles"
-   ]
-  },
-  {
-   "seq": 22,
-   "type": "figure",
-   "title": "Fig 2.5 / 2.6 plant cell and animal cell",
-   "section": "2.2",
-   "plate": "rx/c9_cell_2_2_plant_animal_cell.webp"
-  },
-  {
-   "seq": 23,
-   "type": "heading",
-   "title": "Plasma membrane or cell membrane",
-   "section": "2.4",
-   "keywords": [
-    "selectively permeable"
-   ],
-   "plate": "rx/c9_cell_2_4_plasma_membrane.webp"
-  },
-  {
-   "seq": 24,
-   "type": "activity",
-   "title": "Activity 2.4 — demonstrate the process of diffusion",
-   "section": "2.4",
-   "keywords": [
-    "diffusion"
-   ]
-  },
-  {
-   "seq": 25,
-   "type": "subheading",
-   "title": "Example of Diffusion / Importance of Diffusion",
-   "section": "2.4",
-   "keywords": [
-    "diffusion",
-    "passive"
-   ]
-  },
-  {
-   "seq": 26,
-   "type": "heading",
-   "title": "Osmosis",
-   "section": "2.4",
-   "keywords": [
-    "osmosis"
-   ],
-   "plate": "rx/osmosis_tonicity.webp"
-  },
-  {
-   "seq": 27,
-   "type": "subheading",
-   "title": "Osmotic Solutions — isotonic, hypotonic, hypertonic",
-   "section": "2.4",
-   "keywords": [
-    "hypertonic",
-    "endosmosis"
-   ]
-  },
-  {
-   "seq": 28,
-   "type": "figure",
-   "title": "Fig 2.8 effect of different concentrations of solutions on an animal cell",
-   "section": "2.4",
-   "plate": "rx/osmosis_tonicity.webp"
-  },
-  {
-   "seq": 29,
-   "type": "activity",
-   "title": "Activity 2.5 — endosmosis and exosmosis in raisins",
-   "section": "2.4",
-   "keywords": [
-    "exosmosis"
-   ]
-  },
-  {
-   "seq": 30,
-   "type": "activity",
-   "title": "Activity 2.6 — endosmosis and exosmosis in a deshelled egg",
-   "section": "2.4",
-   "keywords": [
-    "osmosis"
-   ]
-  },
-  {
-   "seq": 31,
-   "type": "subheading",
-   "title": "Passive and Active Transport",
-   "section": "2.4",
-   "keywords": [
-    "active transport"
-   ]
-  },
-  {
-   "seq": 32,
-   "type": "heading",
-   "title": "Endocytosis and Phagocytosis",
-   "section": "2.4",
-   "keywords": [
-    "endocytosis",
-    "phagocytosis"
-   ],
-   "plate": "rx/c9_cell_2_4_endocytosis_phagocytosis.webp",
-   "pencil": true
-  },
-  {
-   "seq": 33,
-   "type": "table",
-   "title": "Table 2.1 differences between diffusion and osmosis",
-   "section": "2.4",
-   "keywords": [
-    "diffusion",
-    "osmosis"
-   ]
-  },
-  {
-   "seq": 34,
-   "type": "heading",
-   "title": "Cell Wall",
-   "section": "2.5",
-   "keywords": [
-    "cellulose"
-   ]
-  },
-  {
-   "seq": 35,
-   "type": "subheading",
-   "title": "Functions of Cell Wall",
-   "section": "2.5",
-   "keywords": [
-    "freely permeable",
-    "rigidity"
-   ]
-  },
-  {
-   "seq": 36,
-   "type": "activity",
-   "title": "Activity 2.7 — plasmolysis and deplasmolysis in plant cells",
-   "section": "2.5",
-   "keywords": [
-    "plasmolysis"
-   ],
-   "plate": "rx/c9_cell_2_5_plasmolysis.webp"
-  },
-  {
-   "seq": 37,
-   "type": "activity",
-   "title": "Activity 2.8 — plasmolysis occurs only in living cells",
-   "section": "2.5",
-   "keywords": [
-    "plasmolysis",
-    "fresh water"
-   ]
-  },
-  {
-   "seq": 38,
-   "type": "figure",
-   "title": "Stages of shrinkage of protoplasm (turgid → plasmolysed)",
-   "section": "2.5",
-   "plate": "rx/c9_cell_2_5_plasmolysis.webp"
-  },
-  {
-   "seq": 39,
-   "type": "heading",
-   "title": "Nucleus: control centre of cell",
-   "section": "2.6",
-   "keywords": [
-    "Robert Brown",
-    "nucleus"
-   ],
-   "plate": "rx/c9_cell_2_6_nucleus_chromosomes.webp",
-   "pencil": true
-  },
-  {
-   "seq": 40,
-   "type": "subheading",
-   "title": "Structure of Nucleus",
-   "section": "2.6",
-   "keywords": [
-    "nucleoplasm",
-    "nucleolus",
-    "chromatin"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 41,
-   "type": "figure",
-   "title": "Fig 2.9 structure of nucleus",
-   "section": "2.6",
-   "plate": "rx/c9_cell_2_6_nucleus_chromosomes.webp",
-   "also_plates": [
-    "rx/cell_nucleus.webp"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 42,
-   "type": "subheading",
-   "title": "Functions of Nucleus",
-   "section": "2.6",
-   "keywords": [
-    "control centre",
-    "23 pairs"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 43,
-   "type": "heading",
-   "title": "Cytoplasm",
-   "section": "2.2",
-   "keywords": [
-    "protoplasm",
-    "90% water"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 44,
-   "type": "subheading",
-   "title": "Cell Organelles (double / single / no membrane)",
-   "section": "2.8",
-   "keywords": [
-    "three boxes",
-    "centrioles"
-   ]
-  },
-  {
-   "seq": 45,
-   "type": "heading",
-   "title": "Endoplasmic Reticulum",
-   "section": "2.8",
-   "keywords": [
-    "endoplasmic reticulum",
-    "smooth ER"
-   ],
-   "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp",
-   "pencil": true
-  },
-  {
-   "seq": 46,
-   "type": "figure",
-   "title": "Fig 2.10 / 2.11 ER and proteins formed on ribosomes",
-   "section": "2.8",
-   "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp"
-  },
-  {
-   "seq": 47,
-   "type": "table",
-   "title": "Table 2.2 differences between SER and RER",
-   "section": "2.8",
-   "keywords": [
-    "smooth ER",
-    "rough ER"
-   ]
-  },
-  {
-   "seq": 48,
-   "type": "heading",
-   "title": "Golgi Apparatus",
-   "section": "2.8",
-   "keywords": [
-    "Golgi"
-   ],
-   "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp",
-   "pencil": true
-  },
-  {
-   "seq": 49,
-   "type": "figure",
-   "title": "Fig 2.12 / 2.13 Golgi apparatus functions",
-   "section": "2.8",
-   "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp"
-  },
-  {
-   "seq": 50,
-   "type": "heading",
-   "title": "Mitochondria — Powerhouse of the Cell",
-   "section": "2.7",
-   "keywords": [
-    "cristae",
-    "ATP",
-    "matrix"
-   ],
-   "plate": "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
-   "pencil": true
-  },
-  {
-   "seq": 51,
-   "type": "figure",
-   "title": "Fig 2.14 internal structure of a mitochondrion",
-   "section": "2.7",
-   "plate": "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
-   "also_plates": [
-    "rx/cell_mitochondria.webp"
-   ]
-  },
-  {
-   "seq": 52,
-   "type": "heading",
-   "title": "Plastids — The Kitchen of the Cell",
-   "section": "2.7",
-   "keywords": [
-    "chromoplast",
-    "leucoplast"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 53,
-   "type": "figure",
-   "title": "Fig 2.15 internal structure of a chloroplast",
-   "section": "2.7",
-   "plate": "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
-   "also_plates": [
-    "rx/photosynthesis.webp"
-   ],
-   "keywords": [
-    "grana",
-    "stroma"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 54,
-   "type": "table",
-   "title": "Table 2.3 plastid types / Table 2.4 chloroplast vs mitochondria",
-   "section": "2.7",
-   "keywords": [
-    "leucoplast",
-    "chromoplast"
-   ]
-  },
-  {
-   "seq": 55,
-   "type": "heading",
-   "title": "Vacuoles",
-   "section": "2.5",
-   "keywords": [
-    "tonoplast",
-    "turgid"
-   ],
-   "plate": "rx/c9_cell_2_5_cell_wall_vacuole.webp",
-   "pencil": true
-  },
-  {
-   "seq": 56,
-   "type": "heading",
-   "title": "Lysosomes — The Suicide Bags",
-   "section": "2.8",
-   "keywords": [
-    "suicide bags"
-   ],
-   "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp"
-  },
-  {
-   "seq": 57,
-   "type": "heading",
-   "title": "Ribosomes — Protein Factories of Cell",
-   "section": "2.8",
-   "keywords": [
-    "protein factories"
-   ],
-   "plate": "rx/c9_cell_2_8_ribosome_factory.webp",
-   "pencil": true
-  },
-  {
-   "seq": 58,
-   "type": "heading",
-   "title": "Centrosome and Centrioles",
-   "section": "2.8",
-   "keywords": [
-    "centrosomes",
-    "spindle"
-   ]
-  },
-  {
-   "seq": 59,
-   "type": "figure",
-   "title": "Fig 2.17 a pair of centrioles",
-   "section": "2.8",
-   "keywords": [
-    "centrioles"
-   ]
-  },
-  {
-   "seq": 60,
-   "type": "heading",
-   "title": "Prokaryotic and Eukaryotic Cells",
-   "section": "2.3",
-   "keywords": [
-    "nucleoid",
-    "plasmids",
-    "eukaryotes"
-   ]
-  },
-  {
-   "seq": 61,
-   "type": "figure",
-   "title": "Fig 2.18 prokaryotic cells — bacterium and blue-green alga",
-   "section": "2.3",
-   "plate": "rx/c9_cell_2_3_prokaryote_detail.webp",
-   "also_plates": [
-    "rx/c9_cell_2_3_prokaryote_eukaryote.webp"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 62,
-   "type": "table",
-   "title": "Table 2.5 differences between nucleus and nucleoid",
-   "section": "2.3",
-   "keywords": [
-    "nucleoid"
-   ]
-  },
-  {
-   "seq": 63,
-   "type": "heading",
-   "title": "Cell Division",
-   "section": "2.9",
-   "keywords": [
-    "mitosis",
-    "meiosis"
-   ],
-   "plate": "rx/c9_cell_2_9_cell_division.webp",
-   "pencil": true
-  },
-  {
-   "seq": 64,
-   "type": "subheading",
-   "title": "Mitosis / Meiosis (reduction division)",
-   "section": "2.9",
-   "keywords": [
-    "reduction division",
-    "haploid"
-   ]
-  },
-  {
-   "seq": 65,
-   "type": "subheading",
-   "title": "Need of Meiosis",
-   "section": "2.9",
-   "keywords": [
-    "diploid",
-    "zygote"
-   ],
-   "pencil": true
-  },
-  {
-   "seq": 66,
-   "type": "figure",
-   "title": "Fig 2.19 mitosis / Fig 2.20 meiosis",
-   "section": "2.9",
-   "plate": "rx/c9_cell_2_9_cell_division.webp",
-   "also_plates": [
-    "rx/cell_cycle_division.webp"
-   ]
-  }
- ]
+  "chapter": "c9_cell",
+  "book_title": "Cell — The Basic Unit of Life",
+  "note": "Complete book outline in reading order. Every heading, subheading, figure, activity, table and pencil mark must map to an app section (concept keywords) and, where the book shows a picture, to a plate with a full bilingual figure description. Consumed by tools/review_chapter_coverage.py.",
+  "items": [
+    {
+      "seq": 1,
+      "type": "cover",
+      "title": "Chapter opener page",
+      "section": "2.1",
+      "plate": "rx/c9_cell_cover_opener.webp"
+    },
+    {
+      "seq": 2,
+      "type": "heading",
+      "title": "What is a cell",
+      "section": "2.1",
+      "keywords": [
+        "structural and functional unit",
+        "cytology"
+      ]
+    },
+    {
+      "seq": 3,
+      "type": "heading",
+      "title": "Discovery of cell",
+      "section": "2.2",
+      "keywords": [
+        "Robert Hooke",
+        "cork"
+      ]
+    },
+    {
+      "seq": 4,
+      "type": "figure",
+      "title": "Fig 2.1 honeycomb-like cork structure",
+      "section": "2.2",
+      "plate": "rx/c9_cell_2_1_hooke_microscope.webp"
+    },
+    {
+      "seq": 5,
+      "type": "figure",
+      "title": "Fig 2.2 Robert Hooke's crude microscope",
+      "section": "2.2",
+      "plate": "rx/c9_cell_2_1_hooke_microscope.webp"
+    },
+    {
+      "seq": 6,
+      "type": "subheading",
+      "title": "Invention of Microscope",
+      "section": "2.3",
+      "keywords": [
+        "microscope"
+      ]
+    },
+    {
+      "seq": 7,
+      "type": "figure",
+      "title": "Fig 2.3 various types of microscopes",
+      "section": "2.3",
+      "plate": "rx/compound_microscope.webp",
+      "also_plates": [
+        "rx/microscope_resolution.webp"
+      ]
+    },
+    {
+      "seq": 8,
+      "type": "heading",
+      "title": "How cells appear under the microscope",
+      "section": "2.4",
+      "keywords": [
+        "transparent compartments",
+        "honeycomb",
+        "shapes"
+      ]
+    },
+    {
+      "seq": 9,
+      "type": "figure",
+      "title": "Fig 2.3 cells under the microscope — various shapes",
+      "section": "2.4",
+      "plate": "rx/c9_cell_2_1_hooke_microscope.webp"
+    },
+    {
+      "seq": 10,
+      "type": "heading",
+      "title": "Cell Theory",
+      "section": "2.5",
+      "keywords": [
+        "cell theory",
+        "Schleiden",
+        "Virchow"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 11,
+      "type": "subheading",
+      "title": "Salient Features of Cell Theory",
+      "section": "2.5",
+      "keywords": [
+        "omnis cellula",
+        "unit of heredity"
+      ]
+    },
+    {
+      "seq": 12,
+      "type": "subheading",
+      "title": "Exceptions to Cell Theory",
+      "section": "2.5",
+      "keywords": [
+        "Viruses are not cells",
+        "nucleo-protein"
+      ]
+    },
+    {
+      "seq": 13,
+      "type": "heading",
+      "title": "Structural Organisation of Cell",
+      "section": "2.6",
+      "keywords": [
+        "cell membrane",
+        "organelles"
+      ]
+    },
+    {
+      "seq": 14,
+      "type": "figure",
+      "title": "Fig 2.5 / 2.6 plant cell and animal cell",
+      "section": "2.6",
+      "plate": "rx/c9_cell_2_2_plant_animal_cell.webp"
+    },
+    {
+      "seq": 15,
+      "type": "subheading",
+      "title": "What Living Organisms are Made Up Of",
+      "section": "2.7",
+      "keywords": [
+        "building blocks",
+        "zygote"
+      ]
+    },
+    {
+      "seq": 16,
+      "type": "activity",
+      "title": "Activity 2.1 — temporary stained mount of an onion peel",
+      "section": "2.7",
+      "plate": "rx/c9_cell_2_2_onion_cheek.webp"
+    },
+    {
+      "seq": 17,
+      "type": "activity",
+      "title": "Activity 2.2 — temporary stained mount of human cheek cells",
+      "section": "2.7",
+      "plate": "rx/c9_cell_2_2_onion_cheek.webp"
+    },
+    {
+      "seq": 18,
+      "type": "heading",
+      "title": "Cell Number, Size and Shape",
+      "section": "2.7",
+      "keywords": [
+        "zygote",
+        "Mycoplasma"
+      ]
+    },
+    {
+      "seq": 19,
+      "type": "subheading",
+      "title": "Cells — How Numerous They Are",
+      "section": "2.7",
+      "keywords": [
+        "multicellular",
+        "zygote"
+      ]
+    },
+    {
+      "seq": 20,
+      "type": "subheading",
+      "title": "Cells — How Small or Large They Are",
+      "section": "2.7",
+      "keywords": [
+        "nerve cell",
+        "metre"
+      ]
+    },
+    {
+      "seq": 21,
+      "type": "activity",
+      "title": "Activity 2.3 — study cells from different sources",
+      "section": "2.7",
+      "plate": "rx/c9_cell_2_2_cell_shapes.webp"
+    },
+    {
+      "seq": 22,
+      "type": "subheading",
+      "title": "Cell Shape",
+      "section": "2.7",
+      "keywords": [
+        "spherical",
+        "cylindrical"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 23,
+      "type": "figure",
+      "title": "Fig 2.4 different types of animal and plant cells",
+      "section": "2.7",
+      "plate": "rx/c9_cell_2_2_cell_shapes.webp",
+      "also_plates": [
+        "rx/c9_cell_2_2_cell_shapes_2.webp"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 24,
+      "type": "subheading",
+      "title": "Characteristics of Cells",
+      "section": "2.7",
+      "keywords": [
+        "lifespan",
+        "labour"
+      ]
+    },
+    {
+      "seq": 25,
+      "type": "heading",
+      "title": "Structure of an animal cell",
+      "section": "2.8",
+      "keywords": [
+        "cell membrane",
+        "nucleus",
+        "mitochondria",
+        "ribosomes"
+      ]
+    },
+    {
+      "seq": 26,
+      "type": "figure",
+      "title": "Fig 2.7 structure of an animal cell",
+      "section": "2.8",
+      "plate": "rx/c9_cell_2_2_onion_cheek.webp"
+    },
+    {
+      "seq": 27,
+      "type": "heading",
+      "title": "Cytoplasm",
+      "section": "2.9",
+      "keywords": [
+        "protoplasm",
+        "90% water"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 28,
+      "type": "heading",
+      "title": "Prokaryotic and Eukaryotic Cells",
+      "section": "2.10",
+      "keywords": [
+        "nucleoid",
+        "plasmids",
+        "eukaryotes"
+      ]
+    },
+    {
+      "seq": 29,
+      "type": "figure",
+      "title": "Fig 2.18 prokaryotic cells — bacterium and blue-green alga",
+      "section": "2.10",
+      "plate": "rx/c9_cell_2_3_prokaryote_detail.webp",
+      "also_plates": [
+        "rx/c9_cell_2_3_prokaryote_eukaryote.webp"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 30,
+      "type": "table",
+      "title": "Table 2.5 differences between nucleus and nucleoid",
+      "section": "2.10",
+      "keywords": [
+        "nucleoid"
+      ]
+    },
+    {
+      "seq": 31,
+      "type": "heading",
+      "title": "Plasma membrane or cell membrane",
+      "section": "2.11",
+      "keywords": [
+        "selectively permeable"
+      ],
+      "plate": "rx/c9_cell_2_4_plasma_membrane.webp"
+    },
+    {
+      "seq": 32,
+      "type": "activity",
+      "title": "Activity 2.4 — demonstrate the process of diffusion",
+      "section": "2.11",
+      "keywords": [
+        "diffusion"
+      ]
+    },
+    {
+      "seq": 33,
+      "type": "subheading",
+      "title": "Example of Diffusion / Importance of Diffusion",
+      "section": "2.11",
+      "keywords": [
+        "diffusion",
+        "passive"
+      ]
+    },
+    {
+      "seq": 34,
+      "type": "heading",
+      "title": "Osmosis",
+      "section": "2.11",
+      "keywords": [
+        "osmosis"
+      ],
+      "plate": "rx/osmosis_tonicity.webp"
+    },
+    {
+      "seq": 35,
+      "type": "subheading",
+      "title": "Osmotic Solutions — isotonic, hypotonic, hypertonic",
+      "section": "2.11",
+      "keywords": [
+        "hypertonic",
+        "endosmosis"
+      ]
+    },
+    {
+      "seq": 36,
+      "type": "figure",
+      "title": "Fig 2.8 effect of different concentrations of solutions on an animal cell",
+      "section": "2.11",
+      "plate": "rx/osmosis_tonicity.webp"
+    },
+    {
+      "seq": 37,
+      "type": "activity",
+      "title": "Activity 2.5 — endosmosis and exosmosis in raisins",
+      "section": "2.11",
+      "keywords": [
+        "exosmosis"
+      ]
+    },
+    {
+      "seq": 38,
+      "type": "activity",
+      "title": "Activity 2.6 — endosmosis and exosmosis in a deshelled egg",
+      "section": "2.11",
+      "keywords": [
+        "osmosis"
+      ]
+    },
+    {
+      "seq": 39,
+      "type": "subheading",
+      "title": "Passive and Active Transport",
+      "section": "2.11",
+      "keywords": [
+        "active transport"
+      ]
+    },
+    {
+      "seq": 40,
+      "type": "heading",
+      "title": "Endocytosis and Phagocytosis",
+      "section": "2.11",
+      "keywords": [
+        "endocytosis",
+        "phagocytosis"
+      ],
+      "plate": "rx/c9_cell_2_4_endocytosis_phagocytosis.webp",
+      "pencil": true
+    },
+    {
+      "seq": 41,
+      "type": "table",
+      "title": "Table 2.1 differences between diffusion and osmosis",
+      "section": "2.11",
+      "keywords": [
+        "diffusion",
+        "osmosis"
+      ]
+    },
+    {
+      "seq": 42,
+      "type": "heading",
+      "title": "Cell Wall",
+      "section": "2.12",
+      "keywords": [
+        "cellulose"
+      ]
+    },
+    {
+      "seq": 43,
+      "type": "subheading",
+      "title": "Functions of Cell Wall",
+      "section": "2.12",
+      "keywords": [
+        "freely permeable",
+        "rigidity"
+      ]
+    },
+    {
+      "seq": 44,
+      "type": "activity",
+      "title": "Activity 2.7 — plasmolysis and deplasmolysis in plant cells",
+      "section": "2.12",
+      "keywords": [
+        "plasmolysis"
+      ],
+      "plate": "rx/c9_cell_2_5_plasmolysis.webp"
+    },
+    {
+      "seq": 45,
+      "type": "activity",
+      "title": "Activity 2.8 — plasmolysis occurs only in living cells",
+      "section": "2.12",
+      "keywords": [
+        "plasmolysis",
+        "fresh water"
+      ]
+    },
+    {
+      "seq": 46,
+      "type": "figure",
+      "title": "Stages of shrinkage of protoplasm (turgid → plasmolysed)",
+      "section": "2.12",
+      "plate": "rx/c9_cell_2_5_plasmolysis.webp"
+    },
+    {
+      "seq": 47,
+      "type": "heading",
+      "title": "Vacuoles",
+      "section": "2.12",
+      "keywords": [
+        "tonoplast",
+        "turgid"
+      ],
+      "plate": "rx/c9_cell_2_5_cell_wall_vacuole.webp",
+      "pencil": true
+    },
+    {
+      "seq": 48,
+      "type": "heading",
+      "title": "Nucleus: control centre of cell",
+      "section": "2.13",
+      "keywords": [
+        "Robert Brown",
+        "nucleus"
+      ],
+      "plate": "rx/c9_cell_2_6_nucleus_chromosomes.webp",
+      "pencil": true
+    },
+    {
+      "seq": 49,
+      "type": "subheading",
+      "title": "Structure of Nucleus",
+      "section": "2.13",
+      "keywords": [
+        "nucleoplasm",
+        "nucleolus",
+        "chromatin"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 50,
+      "type": "figure",
+      "title": "Fig 2.9 structure of nucleus",
+      "section": "2.13",
+      "plate": "rx/c9_cell_2_6_nucleus_chromosomes.webp",
+      "also_plates": [
+        "rx/cell_nucleus.webp"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 51,
+      "type": "subheading",
+      "title": "Functions of Nucleus",
+      "section": "2.13",
+      "keywords": [
+        "control centre",
+        "23 pairs"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 52,
+      "type": "heading",
+      "title": "Mitochondria — Powerhouse of the Cell",
+      "section": "2.14",
+      "keywords": [
+        "cristae",
+        "ATP",
+        "matrix"
+      ],
+      "plate": "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
+      "pencil": true
+    },
+    {
+      "seq": 53,
+      "type": "figure",
+      "title": "Fig 2.14 internal structure of a mitochondrion",
+      "section": "2.14",
+      "plate": "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
+      "also_plates": [
+        "rx/cell_mitochondria.webp"
+      ]
+    },
+    {
+      "seq": 54,
+      "type": "heading",
+      "title": "Plastids — The Kitchen of the Cell",
+      "section": "2.14",
+      "keywords": [
+        "chromoplast",
+        "leucoplast"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 55,
+      "type": "figure",
+      "title": "Fig 2.15 internal structure of a chloroplast",
+      "section": "2.14",
+      "plate": "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
+      "also_plates": [
+        "rx/photosynthesis.webp"
+      ],
+      "keywords": [
+        "grana",
+        "stroma"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 56,
+      "type": "table",
+      "title": "Table 2.3 plastid types / Table 2.4 chloroplast vs mitochondria",
+      "section": "2.14",
+      "keywords": [
+        "leucoplast",
+        "chromoplast"
+      ]
+    },
+    {
+      "seq": 57,
+      "type": "subheading",
+      "title": "Cell Organelles (double / single / no membrane)",
+      "section": "2.15",
+      "keywords": [
+        "three boxes",
+        "centrioles"
+      ]
+    },
+    {
+      "seq": 58,
+      "type": "heading",
+      "title": "Endoplasmic Reticulum",
+      "section": "2.15",
+      "keywords": [
+        "endoplasmic reticulum",
+        "smooth ER"
+      ],
+      "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp",
+      "pencil": true
+    },
+    {
+      "seq": 59,
+      "type": "figure",
+      "title": "Fig 2.10 / 2.11 ER and proteins formed on ribosomes",
+      "section": "2.15",
+      "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp"
+    },
+    {
+      "seq": 60,
+      "type": "table",
+      "title": "Table 2.2 differences between SER and RER",
+      "section": "2.15",
+      "keywords": [
+        "smooth ER",
+        "rough ER"
+      ]
+    },
+    {
+      "seq": 61,
+      "type": "heading",
+      "title": "Golgi Apparatus",
+      "section": "2.15",
+      "keywords": [
+        "Golgi"
+      ],
+      "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp",
+      "pencil": true
+    },
+    {
+      "seq": 62,
+      "type": "figure",
+      "title": "Fig 2.12 / 2.13 Golgi apparatus functions",
+      "section": "2.15",
+      "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp"
+    },
+    {
+      "seq": 63,
+      "type": "heading",
+      "title": "Lysosomes — The Suicide Bags",
+      "section": "2.15",
+      "keywords": [
+        "suicide bags"
+      ],
+      "plate": "rx/c9_cell_2_8_er_golgi_lysosome.webp"
+    },
+    {
+      "seq": 64,
+      "type": "heading",
+      "title": "Ribosomes — Protein Factories of Cell",
+      "section": "2.15",
+      "keywords": [
+        "protein factories"
+      ],
+      "plate": "rx/c9_cell_2_8_ribosome_factory.webp",
+      "pencil": true
+    },
+    {
+      "seq": 65,
+      "type": "heading",
+      "title": "Centrosome and Centrioles",
+      "section": "2.15",
+      "keywords": [
+        "centrosomes",
+        "spindle"
+      ]
+    },
+    {
+      "seq": 66,
+      "type": "figure",
+      "title": "Fig 2.17 a pair of centrioles",
+      "section": "2.15",
+      "keywords": [
+        "centrioles"
+      ]
+    },
+    {
+      "seq": 67,
+      "type": "heading",
+      "title": "Cell Division",
+      "section": "2.16",
+      "keywords": [
+        "mitosis",
+        "meiosis"
+      ],
+      "plate": "rx/c9_cell_2_9_cell_division.webp",
+      "pencil": true
+    },
+    {
+      "seq": 68,
+      "type": "subheading",
+      "title": "Mitosis / Meiosis (reduction division)",
+      "section": "2.16",
+      "keywords": [
+        "reduction division",
+        "haploid"
+      ]
+    },
+    {
+      "seq": 69,
+      "type": "subheading",
+      "title": "Need of Meiosis",
+      "section": "2.16",
+      "keywords": [
+        "diploid",
+        "zygote"
+      ],
+      "pencil": true
+    },
+    {
+      "seq": 70,
+      "type": "figure",
+      "title": "Fig 2.19 mitosis / Fig 2.20 meiosis",
+      "section": "2.16",
+      "plate": "rx/c9_cell_2_9_cell_division.webp",
+      "also_plates": [
+        "rx/cell_cycle_division.webp"
+      ]
+    }
+  ]
 }

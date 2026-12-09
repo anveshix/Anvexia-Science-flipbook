@@ -365,6 +365,29 @@ def main():
                 safe_eval(r["expr"], vals_for(c["params"], {p["id"]: p["max"]}))
         assert len(c["topics"]) >= 3, f"{c['id']} needs >=3 spreads"
         assert len(set(t["sec"] for t in c["topics"])) == len(c["topics"]), f"duplicate section in {c['id']}"
+        # SEQUENCE GUARD: section numbers must be in strictly ascending numeric
+        # order so that pages render in the correct reading order. "2.10" must
+        # come after "2.9", not before. Parse as (major, minor) integer pairs.
+        def _sec_key(s):
+            # Handle numeric ("2.10") and letter-prefixed ("P.1", "S.2") sections.
+            # Numeric parts sort before letter parts; pad to 3 components so
+            # "8.2" = (8,2,0,'','') sorts before "8.2.1" = (8,2,1,'','').
+            parts = s.split(".")
+            key = []
+            for p in parts:
+                try:
+                    key.append((0, int(p), ""))
+                except ValueError:
+                    key.append((1, 0, p))
+            while len(key) < 3:
+                key.append((0, 0, ""))
+            return tuple(key)
+        secs = [_sec_key(t["sec"]) for t in c["topics"]]
+        for i in range(1, len(secs)):
+            assert secs[i] > secs[i - 1], (
+                f"{c['id']} section order violation: {c['topics'][i-1]['sec']} "
+                f"(#{secs[i-1]}) comes before {c['topics'][i]['sec']} (#{secs[i]}) "
+                f"— topics must be in strictly ascending numeric order")
 
     # ---- generated JS -----------------------------------------------------
     lines = [

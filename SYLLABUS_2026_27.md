@@ -10,8 +10,8 @@
 | Student chapters | 26 (all live, one 3D spread per topic/subtopic) |
 | Reference packs | 3 (formative-only / outside syllabus, clearly labelled, Tools shelf only) |
 | Generated packs | 27 |
-| Generated spreads | 249 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
-| Topic status | assessed 233 · formative-only 8 · archive 8 |
+| Generated spreads | 256 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
+| Topic status | assessed 240 · formative-only 8 · archive 8 |
 | Compiler | `python3 tools/build_chapters.py` → `src/chapters_generated.js` |
 | Validator | `node qa/syllabus_smoke.js` asserts one section per topic, bilingual parity, model + challenge reachability |
 
@@ -39,23 +39,30 @@
 | 1.5 | Models connect the unseen to the seen | प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं | assessed |
 | 1.6 | Science links mathematics, technology and society | विज्ञान गणित, तकनीक और समाज को जोड़ता है | assessed |
 
-### IX · Cell: The Building Block of Life (`c9_cell`) — 11 spreads · STUDENT
+### IX · Cell: The Building Block of Life (`c9_cell`) — 18 spreads · STUDENT
 
 *कोशिका: जीवन की निर्माण इकाई* · NCERT Exploration IX · Ch 2 · pp 8-27 · figure grammar `cell` · formula `Cell → Tissue → Organ → System`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
-| 2.1 | Discovery of the cell | कोशिका की खोज | assessed |
-| 2.2 | Plant cell and animal cell | पादप कोशिका और जन्तु कोशिका | assessed |
-| 2.3 | Prokaryotic and eukaryotic cells | प्रोकैरियोटी और यूकैरियोटी कोशिका | assessed |
-| 2.4 | Plasma membrane and permeability | जीवद्रव्य झिल्ली और पारगम्यता | assessed |
-| 2.5 | Cell wall and vacuoles | कोशिका भित्ति और रिक्तिका | assessed |
-| 2.6 | Nucleus and chromosomes | केन्द्रक और गुणसूत्र | assessed |
-| 2.7 | Mitochondria and chloroplast | माइटोकॉन्ड्रिया और हरितलवक | assessed |
-| 2.8 | Endoplasmic reticulum, Golgi and lysosomes | अंतर्द्रव्यी जालिका, गॉल्जी और लाइसोसोम | assessed |
-| 2.9 | Cell division: mitosis and meiosis | कोशिका विभाजन: समसूत्री और अर्धसूत्री | assessed |
-| 2.10 | Biomolecules and cell functions | जैव-अणु और कोशिका कार्य | assessed |
-| 2.11 | Recent advances, cell division and cancer | नई खोजें, विभाजन और कैंसर | assessed |
+| 2.1 | What is a cell | कोशिका क्या है | assessed |
+| 2.2 | Discovery of the cell | कोशिका की खोज | assessed |
+| 2.3 | Invention of the microscope | सूक्ष्मदर्शी का आविष्कार | assessed |
+| 2.4 | How cells appear | कोशिकाएँ कैसे दिखती हैं | assessed |
+| 2.5 | The cell theory | कोशिका सिद्धांत | assessed |
+| 2.6 | Plant cell and animal cell | पादप कोशिका और जन्तु कोशिका | assessed |
+| 2.7 | Characteristics of cells | कोशिकाओं के लक्षण | assessed |
+| 2.8 | Structure of an animal cell | जन्तु कोशिका की संरचना | assessed |
+| 2.9 | Structure of a plant cell | पादप कोशिका की संरचना | assessed |
+| 2.10 | Prokaryotic and eukaryotic cells | प्रोकैरियोटी और यूकैरियोटी कोशिका | assessed |
+| 2.11 | Plasma membrane and permeability | जीवद्रव्य झिल्ली और पारगम्यता | assessed |
+| 2.12 | Cell wall and vacuoles | कोशिका भित्ति और रिक्तिका | assessed |
+| 2.13 | Nucleus and chromosomes | केन्द्रक और गुणसूत्र | assessed |
+| 2.14 | Mitochondria and chloroplast | माइटोकॉन्ड्रिया और हरितलवक | assessed |
+| 2.15 | Endoplasmic reticulum, Golgi and lysosomes | अंतर्द्रव्यी जालिका, गॉल्जी और लाइसोसोम | assessed |
+| 2.16 | Cell division: mitosis and meiosis | कोशिका विभाजन: समसूत्री और अर्धसूत्री | assessed |
+| 2.17 | Biomolecules and cell functions | जैव-अणु और कोशिका कार्य | assessed |
+| 2.18 | Recent advances, cell division and cancer | नई खोजें, विभाजन और कैंसर | assessed |
 
 ### IX · Tissues in Action (`c9_tissues`) — 11 spreads · STUDENT
 
