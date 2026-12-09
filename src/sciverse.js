@@ -507,7 +507,24 @@ const SCIVERSE = (function () {
             <span class="svf-stamp ${pg.stamped ? "earned" : ""}">${pg.stamped ? "★ " + esc(t("stamp")) : esc(BI("Section", "खंड")) + " " + (i + 1) + " / " + w.spreads.length}</span>
           </div>
           <h3 class="svf-title">${EV.lang === "both" ? BX(sp.title, sp.titleHi) : esc(BI(sp.title, sp.titleHi))}</h3>
-          <p class="svf-concept">${EV.lang === "both" ? BX(sp.concept, sp.conceptHi) : esc(BI(sp.concept, sp.conceptHi))}</p>
+          ${(() => {
+            /* Book-faithful concepts: "¶" separates paragraphs and a "## "
+               marks a book-style sub-heading (e.g. Mitosis / Meiosis / Need
+               of Meiosis in the Cell Division section). Spreads without the
+               markers render exactly as before — one <p class="svf-concept">. */
+            const rawE = String(sp.concept || ""), rawH = String(sp.conceptHi || "");
+            const pe = rawE.split(/\s*¶\s*/).map(s => s.trim()).filter(Boolean);
+            const ph = rawH.split(/\s*¶\s*/).map(s => s.trim()).filter(Boolean);
+            if (!rawE.includes("¶") || pe.length !== ph.length) {
+              return `<p class="svf-concept">${EV.lang === "both" ? BX(rawE.replace(/\s*¶\s*/g, " ").replace(/## /g, ""), rawH.replace(/\s*¶\s*/g, " ").replace(/## /g, "")) : esc(BI(rawE, rawH).replace(/\s*¶\s*/g, " ").replace(/## /g, ""))}</p>`;
+            }
+            return `<div class="svf-concept svf-concept-blocks">` + pe.map((b, i) => {
+              const subE = b.startsWith("## "), subH = ph[i].startsWith("## ");
+              const e = subE ? b.slice(3) : b, h = subH ? ph[i].slice(3) : ph[i];
+              const cls = subE || subH ? "svf-csub" : "svf-cpara";
+              return `<p class="${cls}">${EV.lang === "both" ? BX(e, h) : esc(BI(e, h))}</p>`;
+            }).join("") + `</div>`;
+          })()}
           ${formulaHtml}
           ${pointsHtml}
           <div class="svf-pnum">${spreadPage(i)}</div>
@@ -935,8 +952,8 @@ const SCIVERSE = (function () {
           section: sp.section || String(sIdx + 1),
           title: sp.title || "",
           titleHi: sp.titleHi || "",
-          concept: sp.concept || "",
-          conceptHi: sp.conceptHi || "",
+          concept: String(sp.concept || "").replace(/\s*¶\s*/g, " ").replace(/## /g, ""),
+          conceptHi: String(sp.conceptHi || "").replace(/\s*¶\s*/g, " ").replace(/## /g, ""),
           formula: sp.formula ? `${sp.formula.label || ""} ${sp.formula.eq || ""}` : "",
           vocab: (sp.vocab || []).map(v => v.join(" ")).join(" ") + " " + ((sp.vocabHi || []).map(v => v.join(" ")).join(" "))
         };

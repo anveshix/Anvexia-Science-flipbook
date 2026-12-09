@@ -77,7 +77,7 @@ const EVDICT = (function () {
     "draft.badge": { en: "APPROVED 2D PLATE", hi: "स्वीकृत 2D पटल" },
     "draft.labels": { en: "Labels verified · Tap Labels for the figure key, then a number for its note · Click image to zoom", hi: "लेबल सत्यापित · कुंजी के लिए लेबल दबाएँ, फिर नंबर पर टैप कर नोट पढ़ें · बड़ा देखने हेतु चित्र चुनें" },
     "draft.next": { en: "Next topic illustration", hi: "अगला विषय चित्र" },
-    "ui.credit": { en: "Copyright / Developer : Paras Pranav", hi: "Copyright / Developer : Paras Pranav", both: "Copyright / Developer : Paras Pranav" },
+    "ui.credit": { en: "Copyright / Developer : Paras Pranav · Science Review : Mrs. Deep Shikha — TGT Bio", hi: "कॉपीराइट / विकासकर्ता : Paras Pranav · विज्ञान समीक्षा : Mrs. Deep Shikha — TGT Bio", both: "Copyright / Developer : Paras Pranav · Science Review : Mrs. Deep Shikha — TGT Bio" },
     "ui.eyebrow": { en: "ANVEXIA · SCIENCE, BROUGHT TO LIFE.", hi: "अन्वेक्सिया · विज्ञान को जीवंत देखिए।" },
     "ui.class": { en: "Class", hi: "कक्षा" },
     "ui.classUpper": { en: "CLASS", hi: "कक्षा" },

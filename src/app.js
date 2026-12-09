@@ -277,7 +277,9 @@ function renderLesson() {
   const w = EV.world, sp = w && w.spreads[WORLD.index]; if (!w || !sp) return;
   const hi = EV.lang === "hi", pg = pget(w, sp);
   const pr = P(sp), raw = sp.predict || { q: "", options: [], a: 0 }, rawHi = sp.predictHi;
-  const title = BI(sp.title, sp.titleHi), concept = BI(sp.concept, sp.conceptHi), explain = BI(sp.explain, sp.explainHi);
+  /* concept may carry book-style ¶ / ## sub-section markers (flipbook renders
+     them as headings); the lesson card and narrator speak a clean single line */
+  const title = BI(sp.title, sp.titleHi), concept = BI(sp.concept, sp.conceptHi).replace(/\s*¶\s*/g, " ").replace(/## /g, "").replace(/\s+/g, " ").trim(), explain = BI(sp.explain, sp.explainHi);
   const opts = pr.options.map((o, i) => {
     let cls = "popt";
     if (pg.locked) { cls += i === pr.a ? " correct" : (i === pg.answer ? " wrong" : " dim"); }
