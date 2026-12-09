@@ -127,5 +127,17 @@
  "rx/nervous_system--1.webp|c9_tissues/3.9": {
   "en": "Section 3.9 also needs the neuron's one-way property, and this plate makes it explicit. Read the dendrites as the receiving end and the axon as the sending end, with the arrow as the rule rather than a label, since a signal that could travel backwards would make coordination impossible. Read the nucleus pin as the reminder that this is a living cell with a metabolic cost, not a passive cable, which is why nervous tissue needs a blood supply like any other.",
   "hi": "खंड 3.9 को न्यूरॉन की एकदिश गुण भी चाहिए, और यह चित्र उसे स्पष्ट करता है। डेंड्राइट को ग्रहण करने वाला सिरा और अक्षतंतु को भेजने वाला सिरा मानिए, तीर को लेबल नहीं, नियम मानिए, क्योंकि उलटी चल सकने वाला संकेत समन्वय असंभव कर देता। केंद्रक वाले चिह्न को इस स्मरण की तरह पढ़ें कि यह उपापचयी लागत वाली जीवित कोशिका है, निष्क्रिय तार नहीं, इसीलिए तंत्रिका ऊतक को भी बाकी की तरह रक्त-आपूर्ति चाहिए।"
+ },
+ "rx/c9_tissues_3_3_onion_root_experiment.webp": {
+  "en": "Clean scientific illustration of the root-tip growth test from the meristem activity: two onion bulbs rest over jars of water, the left jar showing a long white cascade of roots growing from the bulb while the right jar shows only short stubs because the root tips were cut off — with the tips cut the apical meristem is gone and lengthwise growth nearly stops.",
+  "hi": "विभज्योतक क्रियाकलाप के मूल-शीर्ष वृद्धि परीक्षण की स्वच्छ वैज्ञानिक चित्रण: दो प्याज के कन्द पानी के जारों के ऊपर टिके हैं — बाएँ जार में कन्द से सफ़ेद लंबी जड़ों की झुरमुट बढ़ रही है, जबकि दाएँ जार में केवल छोटे टुकड़े रह गए क्योंकि मूल शीर्ष काट दिए गए थे — शीर्ष कटने पर शीर्षस्थ विभज्योतक समाप्त हो जाता है और लंबाई में वृद्धि लगभग रुक जाती है।"
+ },
+ "rx/c9_tissues_3_3_annual_rings.webp": {
+  "en": "Clean scientific illustration of a trunk cut across its rings: concentric annual growth rings alternate wide and narrow around a pale centre, rough bark rims the outer edge, and one wedge is lifted out to show how each ring records one year — wide rings mark favourable years of fast growth and narrow rings mark harsh years.",
+  "hi": "वलयों के पार काटे गए तने की स्वच्छ वैज्ञानिक चित्रण: हल्के केंद्र के चारों ओर वार्षिक वलय एकांतर रूप से चौड़े और संकरे दिखते हैं, किनारे पर कठोर छाल चढ़ी है, और यह दिखाने के लिए कि हर वलय एक वर्ष को समेटे रहता है, एक टुकड़ा उठाकर रखा गया है — चौड़े वलय अनुकूल वर्षों की तेज़ वृद्धि और संकरे वलय कठिन वर्षों को बताते हैं।"
+ },
+ "rx/c9_tissues_3_4_stem_transverse_section.webp": {
+  "en": "Clean scientific illustration of a stem cut across: the waxy cuticle and single-layer epidermis guard the rim, broad ground tissue fills the space between, and a ring of vascular bundles carries phloem outward and xylem inward around a pale pith — the arrangement that lets water, minerals and food travel through the plant.",
+  "hi": "काटे गए तने की स्वच्छ वैज्ञानिक चित्रण: किनारे पर मोमी क्यूटिकल और एकस्तरीय एपिडर्मिस रक्षा करते हैं, उनके भीतर चौड़ा पृष्ठ ऊतक भरा है, और संवहनी बंडलों की एक वलय श्रृंखला बाहर फ्लोएम तथा भीतर जाइलम को हल्के पिथ के चारों ओर ले जाती है — यही व्यवस्था पौधे में जल, खनिज और भोजन की यात्रा संभव बनाती है।"
  }
 }
