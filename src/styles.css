@@ -1491,6 +1491,12 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
 .svf-title .bi-hi{display:block;margin-top:calc(6px * var(--fs));font-size:.82em;font-weight:700}
 .svf-concept{margin:0;color:var(--ink);line-height:1.62;font-size:calc(clamp(15.5px,1.2vw,18px) * var(--fs));max-width:none}
 .svf-concept .bi-hi{display:block;margin-top:calc(8px * var(--fs));font-weight:500;line-height:1.7}
+/* multi-block concepts: book-style sub-headings between paragraphs */
+.svf-cpara{margin:0 0 calc(8px * var(--fs))}
+.svf-cpara:last-child{margin-bottom:0}
+.svf-csub{margin:calc(12px * var(--fs)) 0 calc(3px * var(--fs));font-weight:800;color:var(--blue);letter-spacing:.005em}
+.svf-csub:first-child{margin-top:0}
+.svf-csub .bi-hi{display:block;margin-top:calc(2px * var(--fs));font-size:.86em;font-weight:700}
 /* formula: the one boxed element on the text page */
 .svf-formula{flex:none;border-left:4px solid var(--blue);background:#EEF4FC;border-radius:0 8px 8px 0;padding:calc(10px * var(--fs)) calc(16px * var(--fs));display:flex;flex-direction:column;gap:4px}
 .svf-flabel{font-size:calc(13px * var(--fs));font-weight:700;color:var(--blue)}

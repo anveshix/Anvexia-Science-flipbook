@@ -19,7 +19,7 @@ import json, math, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CREDIT = "Copyright / Developer : Paras Pranav"
+CREDIT = "Copyright / Developer : Paras Pranav · Science Review : Mrs. Deep Shikha — TGT Bio"
 FILES = [ROOT / "authoring/syllabus_ix.txt", ROOT / "authoring/syllabus_x.txt"]
 
 # Chapter ids that are retained but are NOT part of the 26 assessed student chapters.

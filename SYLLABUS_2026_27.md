@@ -1,6 +1,6 @@
 # CBSE 2026-27 Science · complete topic & subtopic coverage ledger
 
-**Copyright / Developer : Paras Pranav** · EduVerse offline 3D textbook
+**Copyright / Developer : Paras Pranav · Science Review : Mrs. Deep Shikha — TGT Bio** · EduVerse offline 3D textbook
 
 | | |
 |---|---|
@@ -473,5 +473,5 @@
 
 ## Credit
 
-**Copyright / Developer : Paras Pranav** — application code, curriculum compiler, visual engine and documentation.
+**Copyright / Developer : Paras Pranav · Science Review : Mrs. Deep Shikha — TGT Bio** — application code, curriculum compiler, visual engine and documentation.
 NCERT textbook content, chapter titles and syllabus belong to NCERT / CBSE. EduVerse is an independent, unofficial visual study aid; see `CREDITS.md` and `THIRD_PARTY.md`.
