@@ -4,7 +4,7 @@
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1753 labels, all with Devanagari Hindi",
+   "detail": "1772 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -20,11 +20,11 @@
    "ok": true
   },
   "uniqueContent": {
-   "detail": "391 unique SHA-256",
+   "detail": "394 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "391 plates",
+   "detail": "394 plates",
    "ok": true
   }
  },
@@ -1626,6 +1626,22 @@
    "width": 1376
   },
   {
+   "bytes": 282466,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+   "file": "rx/c9_tissues_3_3_annual_rings.webp",
+   "height": 768,
+   "id": "c9_tissues_3_3_annual_rings",
+   "labels": 6,
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.3"
+    }
+   ],
+   "sha256": "5eecf553446c8e1f94bd637138b2a0bb46b106de970a7ff2fed5839b6a22b268",
+   "width": 1408
+  },
+  {
    "bytes": 136402,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_tissues_3_3_meristem_tips.webp",
@@ -1642,6 +1658,22 @@
    "width": 1376
   },
   {
+   "bytes": 154282,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+   "file": "rx/c9_tissues_3_3_onion_root_experiment.webp",
+   "height": 768,
+   "id": "c9_tissues_3_3_onion_root_experiment",
+   "labels": 5,
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.3"
+    }
+   ],
+   "sha256": "8c6e9fba9afdb99f6227ae6c87687f744070e88f46c4ed1c4c738b7c82b543cb",
+   "width": 1408
+  },
+  {
    "bytes": 87894,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_tissues_3_4_simple_permanent.webp",
@@ -1656,6 +1688,22 @@
    ],
    "sha256": "b0c371e561ccf008b5324c3d590630004e24ffc9a8d154293809d5578e39b762",
    "width": 1376
+  },
+  {
+   "bytes": 216010,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+   "file": "rx/c9_tissues_3_4_stem_transverse_section.webp",
+   "height": 768,
+   "id": "c9_tissues_3_4_stem_transverse_section",
+   "labels": 8,
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.4"
+    }
+   ],
+   "sha256": "efdaaeb9bde92ae561f2f2a67f3bd1afef32dc5eaba4dbc34958444759201ee1",
+   "width": 1408
   },
   {
    "bytes": 124174,
@@ -6665,17 +6713,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 24220798,
+  "bytes": 24873556,
   "chapters": 33,
-  "creditsRecorded": 175,
+  "creditsRecorded": 178,
   "dimensions": {
    "1258x698": 78,
    "1376x768": 91,
-   "1408x768": 222
+   "1408x768": 225
   },
-  "labels": 1753,
-  "plates": 391,
+  "labels": 1772,
+  "plates": 394,
   "sections": 288,
-  "uniqueSha256": 391
+  "uniqueSha256": 394
  }
 }
