@@ -618,6 +618,34 @@ const EVLABEL=(()=>{
       pin.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
       item.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
       layer.append(pin);keyEl.append(item);
+
+      /* Expanded zoom labels: name + brief description visible directly on the image.
+         Shown when the host has the evzoom-picture class (image enlarge mode). */
+      if(host.classList.contains('evzoom-picture')){
+        const chip=document.createElement('button');chip.type='button';chip.className='ev-label-chip';chip.dataset.labelIndex=String(i);
+        chip.setAttribute('aria-label',BI(spec.en,spec.hi));
+        chip.setAttribute('aria-expanded','false');
+        const chipHead=document.createElement('strong');chipHead.textContent=(i+1)+'. '+(spec.en||'');
+        const chipHi=document.createElement('span');chipHi.className='chip-hi';chipHi.textContent=spec.hi||'';
+        const chipDesc=document.createElement('span');chipDesc.className='chip-desc';
+        // Brief description: first sentence or truncated info
+        const descEn=(spec.info_en||'').split(/(?<=[.!?])\s/)[0];
+        const descHi=(spec.info_hi||'').split(/(?<=[।.!?])\s/)[0];
+        chipDesc.textContent=BI(descEn,descHi);
+        chip.append(chipHead,chipHi,chipDesc);
+        // Position chip near the pin, alternating top/bottom to avoid overlap
+        const isTop=i%2===0;
+        chip.classList.add(isTop?'top':'bottom');
+        const chipX=(pts[i].x/1408*100);
+        const chipY=isTop?(pts[i].y/768*100)-8:(pts[i].y/768*100)+8;
+        chip.style.left='calc('+chipX+'% - 110px)';
+        chip.style.top=isTop?(chipY-3)+'%':(chipY+2)+'%';
+        chip.style.transform='translateY('+(isTop?'-100%':'0')+')';
+        chip.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
+        chip.addEventListener('mouseenter',()=>pin.classList.add('ev-pin-active'));
+        chip.addEventListener('mouseleave',()=>pin.classList.remove('ev-pin-active'));
+        layer.append(chip);
+      }
     });
     keyEl.append(info);
     host.append(layer);
@@ -632,9 +660,11 @@ const EVLABEL=(()=>{
       layer.style.width=iw+'px';layer.style.height=ih+'px';
       layer.style.left=(br.left-hr.left+(br.width-iw)/2)+'px';
       layer.style.top=(br.top-hr.top+(br.height-ih)/2)+'px';
-      const pin=Math.max(14,Math.min(23,iw/28));
+      // Larger pins in zoom mode for visibility from distance
+      const isZoom=host.classList.contains('evzoom-picture');
+      const pin=isZoom?Math.max(26,Math.min(36,iw/30)):Math.max(14,Math.min(23,iw/28));
       layer.style.setProperty('--ev-pin',pin.toFixed(1)+'px');
-      layer.style.setProperty('--ev-pin-font',Math.max(8,Math.min(11.5,pin*0.5)).toFixed(1)+'px');
+      layer.style.setProperty('--ev-pin-font',Math.max(10,Math.min(16,pin*0.52)).toFixed(1)+'px');
       layer.classList.toggle('ev-compact',iw<560);
     }
     const ro=new ResizeObserver(size);ro.observe(host);
