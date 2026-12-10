@@ -4,7 +4,7 @@
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1822 labels, all with Devanagari Hindi",
+   "detail": "1823 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -1086,22 +1086,6 @@
    "width": 1408
   },
   {
-   "bytes": 60950,
-   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific diagram)",
-   "file": "rx/c9_cell_2_6_annotated_plant_animal.webp",
-   "height": 768,
-   "id": "c9_cell_2_6_annotated_plant_animal",
-   "labels": 9,
-   "sections": [
-    {
-     "chapter": "c9_cell",
-     "section": "2.6"
-    }
-   ],
-   "sha256": "d930a35397af6bc20a161325b506ca4ed64897ee88a15a1ab86bfe7de1fe1dc0",
-   "width": 1408
-  },
-  {
    "bytes": 128398,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_cell_2_6_nucleus_chromosomes.webp",
@@ -1116,6 +1100,22 @@
    ],
    "sha256": "987fa351378bea2c418b7dd24db94bb158479761e986576c51254da1020b9c8d",
    "width": 1376
+  },
+  {
+   "bytes": 383498,
+   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
+   "file": "rx/c9_cell_2_6_plant_animal_8k.webp",
+   "height": 768,
+   "id": "c9_cell_2_6_plant_animal_8k",
+   "labels": 10,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.6"
+    }
+   ],
+   "sha256": "0844c0f8ac8d57b88e0e947a0f5c9e49b654b48eb1ebd89b80ae090027a1d2a8",
+   "width": 1408
   },
   {
    "bytes": 76786,
@@ -6849,7 +6849,7 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 25824814,
+  "bytes": 26147362,
   "chapters": 33,
   "creditsRecorded": 205,
   "dimensions": {
@@ -6857,7 +6857,7 @@
    "1376x768": 91,
    "1408x768": 231
   },
-  "labels": 1822,
+  "labels": 1823,
   "plates": 400,
   "sections": 298,
   "uniqueSha256": 400
