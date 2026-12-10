@@ -43,15 +43,16 @@ All bilingual (English + हिंदी) text — titles, descriptions, figure 
 
 ## 4. Class IX chapter building — mandatory mapping rule
 
-Every Class IX chapter is built from the official NCERT *Science* (2026-27) textbook structure — the same document the syllabus and chapter packs are derived from. Topics and subtopics are mapped **carefully and deliberately**; nothing is invented, nothing is dropped, nothing is merged.
+Every Class IX chapter is built from the **actual NCERT *Science* (2026-27) Class IX textbook PDFs**, which are the single authoritative source. The full 13-chapter textbook is available in Google Drive (folder **`class ix`**, one PDF per chapter: `iesc101.pdf` = Chapter 1 … `iesc113.pdf` = Chapter 13). The textbook is read directly before every build or update — topics and subtopics are mapped **carefully and deliberately** from the PDF itself; nothing is invented, nothing is dropped, nothing is merged.
 
 | # | Rule | Enforced by |
 | --- | --- | --- |
-| C-1 | **Map topics and subtopics one-to-one from the textbook.** Each chapter's topic list and subtopic list must match the chapter's *Key Concepts* from the NCERT 2026-27 Class IX book — the same structure carried in `SYLLABUS_2026_27.md` and the `authoring/packs/*.json` section lists. A topic may only be renamed for bilingual clarity; its substance and order must stay aligned with the book. | `tools/review_chapter_coverage.py`; owner review |
-| C-2 | **No invented topics, no dropped topics.** A topic exists in a chapter only if the textbook lists it; every textbook topic must appear. A topic may be split into spreads, but the split must keep the textbook subtopics intact and traceable — never merge two distinct textbook subtopics into one, never split one subtopic into unrelated pieces. | Coverage review; PR checklist |
+| C-1 | **The textbook PDF is the source of truth.** Each chapter's topic list and subtopic list must match the actual chapter PDF in the Drive `class ix` folder — the same structure carried in `SYLLABUS_2026_27.md` and the `authoring/packs/*.json` section lists. Before building or updating a chapter, the corresponding PDF is read and its section headings are the mapping basis. A topic may only be renamed for bilingual clarity; its substance and order must stay aligned with the book. | `tools/review_chapter_coverage.py`; owner review |
+| C-2 | **No invented topics, no dropped topics.** A topic exists in a chapter only if the textbook PDF lists it; every textbook topic must appear. A topic may be split into spreads, but the split must keep the textbook subtopics intact and traceable — never merge two distinct textbook subtopics into one, never split one subtopic into unrelated pieces. Completeness is checked against the PDF's own section headings, not from memory. | Coverage review; PR checklist |
 | C-3 | **Extra knowledge goes only into its own "Extra Knowledge" section.** Anything beyond the textbook syllabus — deeper detail, applications, extensions, enrichment, real-life connections, Indian-contribution notes, competency extensions — must be placed in a clearly separated **Extra Knowledge** area, never mixed into the main topic text, concept notes, figure studies or labels. Main topic content teaches exactly the textbook point; extra knowledge sits clearly apart and clearly labelled as extra. | Owner review; PR checklist |
 | C-4 | **Extra knowledge must not dilute or contradict the main content.** It may deepen, illustrate or extend the textbook point, but it must never redefine a topic, introduce a syllabus topic that the textbook does not list, or contradict the main explanation. If extra knowledge and the main text would overlap, the main text keeps the textbook wording and the extra goes to Extra Knowledge. | Owner subject review |
-| C-5 | **Mapping changes are deliberate and recorded.** When a chapter's topics/subtopics are re-mapped (rename, split, reorder, new mapping), the PR must state the textbook source it follows and why the mapping changed. Mapping is never adjusted silently as a side effect of another edit. | PR checklist; git history review |
+| C-5 | **Mapping changes are deliberate and recorded.** When a chapter's topics/subtopics are re-mapped (rename, split, reorder, new mapping), the PR must state the textbook PDF it follows and why the mapping changed. Mapping is never adjusted silently as a side effect of another edit. | PR checklist; git history review |
+| C-6 | **Read the PDF before you build.** Any task that adds, edits or reviews Class IX chapter content must start from the actual chapter PDF (Drive `class ix` folder), not from assumptions or memory. If the PDF is not accessible for a chapter, the task stops and the gap is reported — it is never worked around by guessing topics. | Build/review workflow; PR checklist |
 
 ## 5. Consistency enforcement — hard gates
 
@@ -78,6 +79,30 @@ Quality must be **deliberate and verifiable**, not accidental:
 - **A teacher zooming into any plate** gets the same readability, the same label quality and the same description standard everywhere.
 - **A future contributor** can add a chapter and know exactly what bar to meet, with no guesswork and no room to "improve" or "lower" the bar arbitrarily.
 
-## 8. Amendment
+## 8. The self-improving next-step system
 
-This policy can only be amended by the repository owner, in a dedicated PR, with the reason recorded. Version: **1.1 — 2026-12-03** (added §4 Class IX chapter building mapping rule).
+The app must improve on **every** next instruction — no prompt may leave the app worse, incomplete or drifting. This is the operating rule for all work on the app.
+
+| # | Rule | Enforced by |
+| --- | --- | --- |
+| S-1 | **Every next prompt must improve or add, immediately.** When the next instruction arrives, it is applied directly to the app: it fixes, adds, or improves something concrete. A prompt is never answered with only talk — the change lands in the code/content in the same turn. | Every PR; turn review |
+| S-2 | **The app only moves forward.** After any change, the app is **more complete and more consistent** than before — never less. No partial edits, no half-applied changes, no regressions left behind. If a change cannot be completed cleanly, it is not applied. | Build gate; QA gate; PR review |
+| S-3 | **No re-explaining the same standard.** The Quality Standards document is the standing rulebook. Once a standard is written here, future work follows it automatically — it does not need to be re-explained or re-negotiated in each prompt. New instructions add to or refine the standards; they do not repeat them. | Owner review; docs kept current |
+| S-4 | **Consistency is checked after every step.** Before a change is considered done, the build and QA gates run and confirm the whole app is still consistent and clear. A change that makes one part better but another part inconsistent is not accepted. | Build gate; QA gate |
+| S-5 | **The goal is a finished, shining app.** Every step moves toward the finished product: complete chapters, correct textbook mapping, perfect images, clean bilingual text, consistent UI. The standard is not "good enough" — it is "students open it and say wow". | Owner review; final acceptance |
+
+## 9. GitHub repositories & multi-agent alignment
+
+The project may span several GitHub repositories and multiple agents working on different parts. All of it must stay **aligned** with this policy and with the single source of truth.
+
+| # | Rule | Enforced by |
+| --- | --- | --- |
+| G-1 | **Every repository involved in the app is registered and active.** The main app repo (`anveshix/Anvexia-Science-flipbook`) is the central repository. Related repos that contribute to the app (e.g. `ifinite-horizon`, `EduVerse`, `virtual-physics-lab`) stay public, active and in sync with the app's standards. No orphaned or stale repo is left without a stated purpose. | Owner review; `gh repo list` |
+| G-2 | **The main repo is the single source of truth.** Plate register, chapter mappings, syllabus and quality gates live in the main app repository. Other repos contribute assets or code, but the canonical content and standards live here — nothing important exists only in a side repo. | Owner review; PR checklist |
+| G-3 | **Multi-agentic work is aligned, not parallel drift.** When multiple agents work on the app (text, images, chapters, UI), every agent follows the same Quality Standards and the same source of truth. An agent's work must not contradict another agent's work — the build and QA gates catch any drift before merge. | Build gate; QA gate; PR review |
+| G-4 | **Cross-repo changes are recorded.** A change that affects another repository (shared assets, shared mappings, shared standards) must state that in the PR, so the other repo can be updated or kept in sync deliberately — never left to drift. | PR checklist |
+| G-5 | **Repositories carry their purpose.** Each repo's description states what it is and how it relates to the app, so any agent or contributor can see the role at a glance. | Owner review; `gh repo list` |
+
+## 10. Amendment
+
+This policy can only be amended by the repository owner, in a dedicated PR, with the reason recorded. Version: **1.2 — 2026-12-03** (added §4 textbook source of truth + C-6, §8 self-improving next-step system, §9 GitHub repositories & multi-agent alignment).
