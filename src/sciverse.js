@@ -885,11 +885,24 @@ const SCIVERSE = (function () {
       };
       flipInst.loadFromHTML(pageEls);
       requestAnimationFrame(fitWhenReady);
+      /* A second, delayed pass: the first fit can run before web fonts and
+         async plate content settle, underestimating overflow on long spreads.
+         Re-measure shortly after layout so svf-scrollable lands on every page
+         that truly overflows. */
+      setTimeout(() => { if (flipInst === inst) fitPages(book); }, 900);
+      setTimeout(() => { if (flipInst === inst) fitPages(book); }, 1800);
       flipInst.on("flip", e => {
         const p = e && typeof e.data === "number" ? e.data : undefined;
         updateFlipHud(p);
         const sIdx = currentFlipSpreadIndex(p);
         warmChapter(w, sIdx);
+        /* The initial async fitPages() pass can measure a page before web
+           fonts/content settle, so it underestimates overflow and never adds
+           svf-scrollable. The base .svf-page-inner has overflow:hidden, which
+           then clips a long concept below the title. Re-measure the now-rendered
+           current page (and its facing partner) on every flip so the scrollable
+           class is always applied when a long spread is actually shown. */
+        [pageEls[p], pageEls[p + 1]].forEach(pg => { if (pg) fitLive(pg); });
         try { localStorage.setItem("sciverse-flip-pos-v1", JSON.stringify({ id: w.id, s: sIdx })); } catch (_e) {}
         if (window.EV_2D_ONLY) { if (EV.world && EV.world.id === w.id) EV.flipSpread = sIdx; return; }
         if (EV.world && EV.world.id === w.id && EV.view === "book") {
