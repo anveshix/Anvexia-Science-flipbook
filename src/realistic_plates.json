@@ -589,67 +589,90 @@
   },
   "c9_cell": {
    "2.1": [
-    "rx/c9_cell_cover_opener.webp",
-    "rx/c9_cell_2_1_hooke_microscope.webp",
+    "rx/c9_cell_cover_opener.webp"
+   ],
+   "2.2": [
+    "rx/c9_cell_2_1_hooke_microscope.webp"
+   ],
+   "2.3": [
     "rx/compound_microscope.webp",
     "rx/microscope_resolution.webp"
    ],
-   "2.10": [
-    "rx/c9_cell_2_10_biomolecules.webp",
-    "rx/biomolecules_cell.webp"
-   ],
-   "2.11": [
-    "rx/c9_cell_2_11_division_cancer.webp",
-    "rx/recombinant_insulin.webp",
-    "rx/bioreactor_growth_curve.webp"
-   ],
-   "2.2": [
-    "rx/c9_cell_2_2_plant_animal_cell.webp",
-    "rx/cell_plant.webp",
-    "rx/cell_animal.webp",
+   "2.4": [
     "rx/c9_cell_2_2_cell_shapes.webp",
-    "rx/c9_cell_2_2_onion_cheek.webp",
     "rx/c9_cell_2_2_cell_shapes_2.webp"
    ],
-   "2.3": [
-    "rx/c9_cell_2_3_prokaryote_eukaryote.webp",
-    "rx/bacteriophage_virus.webp",
-    "rx/c9_cell_2_3_prokaryote_detail.webp"
+   "2.5": [
+    "rx/c9_cell_cover_opener.webp",
+    "rx/c9_cell_2_1_hooke_microscope.webp"
    ],
-   "2.4": [
+   "2.6": [
+    "rx/c9_cell_2_2_plant_animal_cell.webp",
+    "rx/cell_plant.webp",
+    "rx/cell_animal.webp"
+   ],
+   "2.7": [
+    "rx/c9_cell_2_2_cell_shapes.webp",
+    "rx/c9_cell_2_2_cell_shapes_2.webp",
+    "rx/c9_cell_2_2_onion_cheek.webp"
+   ],
+   "2.8": [
+    "rx/cell_animal.webp",
+    "rx/c9_cell_2_2_onion_cheek.webp"
+   ],
+   "2.9": [
+    "rx/c9_cell_2_2_plant_animal_cell.webp",
+    "rx/cell_plant.webp"
+   ],
+   "2.10": [
+    "rx/c9_cell_2_3_prokaryote_eukaryote.webp",
+    "rx/c9_cell_2_3_prokaryote_detail.webp",
+    "rx/bacteriophage_virus.webp"
+   ],
+   "2.11": [
     "rx/c9_cell_2_4_plasma_membrane.webp",
     "rx/cell_membrane.webp",
-    "rx/osmosis_tonicity.webp",
-    "rx/cell_membrane--2.webp",
     "rx/cell_membrane--1.webp",
+    "rx/cell_membrane--2.webp",
+    "rx/osmosis_tonicity.webp",
+    "rx/diffusion.webp",
     "rx/c9_cell_2_4_endocytosis_phagocytosis.webp"
    ],
-   "2.5": [
+   "2.12": [
     "rx/c9_cell_2_5_cell_wall_vacuole.webp",
     "rx/cell_plant.webp",
     "rx/c9_cell_2_5_plasmolysis.webp"
    ],
-   "2.6": [
+   "2.13": [
     "rx/c9_cell_2_6_nucleus_chromosomes.webp",
     "rx/cell_nucleus.webp",
     "rx/chromosome_structure.webp"
    ],
-   "2.7": [
+   "2.14": [
     "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
     "rx/cell_mitochondria.webp",
     "rx/photosynthesis.webp"
    ],
-   "2.8": [
+   "2.15": [
     "rx/c9_cell_2_8_er_golgi_lysosome.webp",
     "rx/cell_organelles.webp",
     "rx/c9_cell_2_8_ribosome_factory.webp"
    ],
-   "2.9": [
+   "2.16": [
     "rx/c9_cell_2_9_cell_division.webp",
     "rx/cell_cycle_division.webp",
     "rx/cell_cycle_division--3.webp",
     "rx/cell_cycle_division--4.webp",
     "rx/cell_cycle_division--6.webp"
+   ],
+   "2.17": [
+    "rx/c9_cell_2_10_biomolecules.webp",
+    "rx/biomolecules_cell.webp"
+   ],
+   "2.18": [
+    "rx/c9_cell_2_11_division_cancer.webp",
+    "rx/recombinant_insulin.webp",
+    "rx/bioreactor_growth_curve.webp"
    ]
   },
   "c9_disease": {
@@ -1319,7 +1342,28 @@
   "rx/c9_cell_2_2_cell_shapes_2.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
   "rx/c9_cell_2_3_prokaryote_detail.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
   "rx/c9_cell_2_4_endocytosis_phagocytosis.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
-  "rx/c9_cell_2_8_ribosome_factory.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)"
+  "rx/c9_cell_2_8_ribosome_factory.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
+  "rx/compound_microscope.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/microscope_resolution.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_plant.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_animal.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/bacteriophage_virus.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_membrane.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_membrane--1.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_membrane--2.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/osmosis_tonicity.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/diffusion.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_nucleus.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/chromosome_structure.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_mitochondria.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/photosynthesis.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_organelles.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_cycle_division.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_cycle_division--3.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_cycle_division--4.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/cell_cycle_division--6.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/recombinant_insulin.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+  "rx/bioreactor_growth_curve.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)"
  },
  "figureStudy": {
   "rx/absorption_roots.webp": {
@@ -2928,10 +2972,6 @@
    "en": "Section 3.5 is about xylem, and this plate shows the tissue in the position it works from. Read the root hair pin as the surface that makes absorption possible, since an extension of a single cell multiplies area without adding root, and read the xylem vessel pin as the destination, a dead continuous tube that can carry water without spending energy. Read the mineral-ion pin as the reminder that not everything moves passively, since ions are taken up against their gradient.",
    "hi": "खंड 3.5 जाइलम का है, और यह चित्र ऊतक को उसी स्थिति में दिखाता है जहाँ से वह काम करता है। जड़-रोएँ वाले चिह्न को वह सतह मानिए जो अवशोषण संभव बनाती है, क्योंकि एक ही कोशिका का विस्तार जड़ बढ़ाए बिना क्षेत्र कई गुना कर देता है, और जाइलम वाहिका वाले चिह्न को गंतव्य मानिए, मृत अखंड नली जो ऊर्जा खर्च किए बिना जल ढो सकती है। खनिज-आयन वाले चिह्न को इस स्मरण की तरह पढ़ें कि सब कुछ निष्क्रिय रूप से नहीं चलता, क्योंकि आयन ढाल के विपरीत लिए जाते हैं।"
   },
-  "rx/bacteriophage_virus.webp|c9_cell/2.3": {
-   "en": "Section 2.3 separates prokaryotic from eukaryotic cells, and the bacterium on this plate is the prokaryotic case. Read what it has: a cell wall, a membrane, ribosomes and a loop of DNA, but no nucleus and no membrane-bound organelle anywhere. Read the virus beside it as a third category rather than a fourth kind of cell, since a capsid with a genome has no cytoplasm and no metabolism at all, which is why it cannot be placed on the same scale as either.",
-   "hi": "खंड 2.3 प्रोकैरियोटी को यूकैरियोटी कोशिका से अलग करता है, और इस चित्र का जीवाणु प्रोकैरियोटी स्थिति है। देखें उसमें क्या है: कोशिका भित्ति, झिल्ली, राइबोसोम और डीएनए का छल्ला, पर केंद्रक नहीं और झिल्ली-बद्ध अंगक कहीं नहीं। साथ के विषाणु को चौथा प्रकार की कोशिका नहीं, तीसरी श्रेणी मानिए, क्योंकि कैप्सिड और जीनोम में कोशिकाद्रव्य नहीं और उपापचय बिलकुल नहीं, इसीलिए उसे किसी के भी साथ उसी पैमाने पर नहीं रखा जा सकता।"
-  },
   "rx/bacteriophage_virus.webp|c9_disease/1": {
    "en": "This section is about health, disease and infectious agents, and the plate shows the agent and its host together. Read the capsid head as the genome's container: a virus carries instructions and nothing to run them with, so it must enter a cell and use that cell's machinery, and that dependence is what makes it a pathogen rather than a small organism. Read the tail fibres and sheath as the attachment and entry mechanism, since a virus that cannot bind a particular host cell cannot infect it, which is why host specificity is a property of the surface.",
    "hi": "यह खंड स्वास्थ्य, रोग और संक्रामक कारकों का है, और चित्र कारक और उसके परपोषी को साथ दिखाता है। कैप्सिड शीर्ष को जीनोम का पात्र मानिए: विषाणु निर्देश रखता है और उन्हें चलाने का कुछ नहीं, इसलिए उसे कोशिका में घुसकर उसी की मशीनरी लेनी पड़ती है, और यही निर्भरता उसे छोटा जीव नहीं, रोगकारक बनाती है। पुच्छ तंतु और आवरण को जुड़ने और घुसने की क्रियाविधि मानिए, क्योंकि जो विषाणु किसी विशेष परपोषी कोशिका से बँध नहीं सकता वह उसे संक्रमित नहीं कर सकता, इसीलिए परपोषी-विशिष्टता सतह का गुण है।"
@@ -3032,14 +3072,6 @@
    "en": "For the homologous series, the pins are a definition rather than four examples. Consecutive members differ by exactly one CH₂, share the same functional group, and therefore show a gradual change in physical properties and almost no change in chemical ones; that combination is what a series means. Read the row for the two trends at once, since melting and boiling points rise steadily while the reactions stay the same, and a question that asks why a member behaves like its neighbours is asking about the functional group rather than the chain.",
    "hi": "सजातीय श्रेणी के लिए ये चिह्न चार उदाहरण नहीं, एक परिभाषा हैं। क्रमागत सदस्यों में ठीक एक CH₂ का अंतर होता है, वे वही क्रियात्मक समूह रखते हैं, और इसलिए भौतिक गुणों में क्रमिक बदलाव तथा रासायनिक गुणों में लगभग कोई बदलाव नहीं होता; यही संयोजन श्रेणी का अर्थ है। पंक्ति को दोनों प्रवृत्तियों के लिए एक साथ पढ़ें, क्योंकि गलनांक और क्वथनांक लगातार बढ़ते हैं जबकि अभिक्रियाएँ वही रहती हैं, और जो प्रश्न पूछता है कि कोई सदस्य अपने पड़ोसियों जैसा क्यों है वह श्रृंखला नहीं, क्रियात्मक समूह के बारे में पूछ रहा है।"
   },
-  "rx/cell_plant.webp|c9_cell/2.2": {
-   "en": "Section 2.2 compares the plant cell with the animal cell, and this plate is the plant half of the comparison. The two pins that decide the difference are the cell wall outside the membrane and the chloroplast, because an animal cell has neither; the central vacuole is the third, large and permanent here where an animal cell's are small and temporary. Read the shared pins first, since nucleus, membrane and cytoplasm appear in both and the comparison only means something against that common plan.",
-   "hi": "खंड 2.2 पादप कोशिका की जन्तु कोशिका से तुलना करता है, और यह चित्र तुलना का पादप आधा भाग है। अंतर तय करने वाले दो चिह्न झिल्ली के बाहर की कोशिका भित्ति और हरितलवक हैं, क्योंकि जन्तु कोशिका में दोनों नहीं; तीसरा केंद्रीय रिक्तिका है, यहाँ बड़ी और स्थायी जबकि जन्तु कोशिका में छोटी और अस्थायी। पहले साझा चिह्न पढ़ें, क्योंकि केंद्रक, झिल्ली और कोशिकाद्रव्य दोनों में हैं और तुलना का अर्थ उसी साझा योजना के सामने बनता है।"
-  },
-  "rx/cell_plant.webp|c9_cell/2.5": {
-   "en": "Section 2.5 is about the cell wall and the vacuole, and the plate shows them as a pair that solves one problem. The wall resists pressure from outside, the vacuole supplies that pressure from inside by holding solution, and a plant cell therefore stands upright instead of collapsing. Read the membrane pin as the part that stays selectively permeable while the wall is fully permeable, since the wall gives strength but not control, and that division of labour is the point of having both.",
-   "hi": "खंड 2.5 कोशिका भित्ति और रिक्तिका का है, और चित्र उन्हें एक ही समस्या का युग्म हल बताता है। भित्ति बाहर से दाब सहती है, रिक्तिका भीतर से वह दाब विलयन रखकर देती है, और इसलिए पादप कोशिका बैठती नहीं, सीधी खड़ी रहती है। झिल्ली वाले चिह्न को वह भाग मानिए जो चयनात्मक पारगम्य रहता है जबकि भित्ति पूर्ण पारगम्य है, क्योंकि भित्ति मजबूती देती है, नियंत्रण नहीं, और दोनों को रखने का उद्देश्य यही कार्य-विभाजन है।"
-  },
   "rx/chemical_coordination_plants.webp|c10_control/6.1": {
    "en": "For tropic movements, the pins are a mechanism rather than a list of responses. Auxin is made at the shoot tip, moves away from light, and makes cells on the shaded side elongate, so the shoot bends toward the window; in a horizontal root the same hormone gathers on the lower side and slows those cells instead. Read the two tropism pins as one hormone read in two organs, because phototropism and gravitropism are not separate systems, they are the same signal interpreted differently by root and shoot.",
    "hi": "अनुवर्ती गतियों के लिए ये चिह्न प्रतिक्रियाओं की सूची नहीं, तंत्र हैं। ऑक्सिन शीर्ष पर बनता है, प्रकाश से दूर जाता है, और छाया वाली ओर की कोशिकाओं को लंबा करता है, इसलिए तना खिड़की की ओर मुड़ता है; क्षैतिज जड़ में वही हार्मोन निचली ओर इकट्ठा होकर उन कोशिकाओं को धीमा कर देता है। दोनों अनुवर्तन चिह्नों को एक ही हार्मोन का दो अंगों में पढ़ा गया रूप मानिए, क्योंकि प्रकाशानुवर्तन और गुरुत्वानुवर्तन अलग तंत्र नहीं, जड़ और तना द्वारा अलग तरह से समझा गया एक ही संकेत हैं।"
@@ -3051,10 +3083,6 @@
   "rx/chromosome_structure.webp|c10_heredity/8.6": {
    "en": "Section 8.6 is sex determination, and this plate shows the structure the whole argument rests on rather than the pair itself. Read the chromatid and centromere pins first: a chromosome is a packaged thread that a dividing cell can move without losing, and only a packaging this reliable can hand exactly one copy of each chromosome to a child. The plate does not draw the X and Y pair, so use it for what it does show, and carry one fact to the next figure: the mother supplies an X, the father an X or a Y, so the father's gamete is the variable that decides the sex of the child.",
    "hi": "खंड 8.6 लिंग निर्धारण है, और यह चित्र जोड़ी नहीं, वह संरचना दिखाता है जिस पर पूरा तर्क टिका है। पहले क्रोमेटिड और सेंट्रोमीयर वाले चिह्न पढ़ें: गुणसूत्र एक पैक किया हुआ धागा है जिसे विभाजित कोशिका बिना खोए खिसका सकती है, और इतना भरोसेमंद संकुलन ही संतान को हर गुणसूत्र की ठीक एक प्रति सौंप सकता है। चित्र X और Y की जोड़ी नहीं खींचता, इसलिए इसे इसी बात के लिए उपयोग करें जो यह दिखाता है, और एक तथ्य अगले चित्र तक ले जाएँ: माता X देती है, पिता X या Y, अर्थात पिता का युग्मक ही वह चर है जो संतान का लिंग तय करता है।"
-  },
-  "rx/chromosome_structure.webp|c9_cell/2.6": {
-   "en": "Section 2.6 is about the nucleus and its chromosomes, and this plate answers the packing question: two metres of DNA in a nucleus a few micrometres wide. Read the histone pin as the mechanism, since DNA wound round protein spools is what makes that compression possible, and read the chromatin pin as the same thread in its working state rather than its dividing one. Read the centromere and chromatid pins as what appears only at division, when one copied chromosome must be split evenly.",
-   "hi": "खंड 2.6 केंद्रक और उसके गुणसूत्रों का है, और यह चित्र संकुलन का प्रश्न हल करता है: कुछ माइक्रोमीटर चौड़े केंद्रक में दो मीटर डीएनए। हिस्टोन वाले चिह्न को तंत्र मानिए, क्योंकि प्रोटीन के डिब्बों पर लिपटा डीएनए ही वह संपीडन संभव बनाता है, और क्रोमेटिन चिह्न को उसी धागे की विभाजन-रहित कामकाजी अवस्था मानिए। सेंट्रोमियर और क्रोमेटिड चिह्नों को वह मानिए जो केवल विभाजन पर दिखता है, जब एक प्रतिलिपित गुणसूत्र बराबर बाँटा जाना होता है।"
   },
   "rx/circuit.webp|c10_electricity/11.1": {
    "en": "For current and potential difference, the loop is doing the teaching. The battery maintains a difference in potential, charge flows because of it, the wire carries the current, and the bulb converts energy; the switch is what shows that current is not stored anywhere but exists only while the path is complete. Read the battery pin as a pump rather than a supply of charge, since a cell does not make electrons, it gives the ones already in the wire the energy to move round.",
@@ -3428,10 +3456,6 @@
    "en": "For photosynthesis and chlorophyll, the plate shows the two inputs and one output, and the organism's accounting is the lesson. Chlorophyll absorbs mainly in the blue and red, which is why leaves look green: the wavelength they reflect is the one they are not using. Read the inputs as separate jobs, since light supplies energy while carbon dioxide and water supply matter, and the oxygen released comes from water rather than from the carbon dioxide a student often assumes.",
    "hi": "प्रकाश-संश्लेषण और क्लोरोफ़िल के लिए चित्र दो आदान और एक निर्गम दिखाता है, और पाठ उसी का हिसाब है। क्लोरोफ़िल मुख्यतः नीले और लाल भाग में सोखता है, इसीलिए पत्तियाँ हरी दिखती हैं: जो तरंगदैर्ध्य परावर्तित होती है वही उपयोग नहीं हो रही। आदानों को अलग-अलग काम मानिए, क्योंकि प्रकाश ऊर्जा देता है जबकि कार्बन डाइऑक्साइड और जल पदार्थ, और निकलने वाली ऑक्सीजन जल से आती है, उस कार्बन डाइऑक्साइड से नहीं जो विद्यार्थी प्रायः मान लेता है।"
   },
-  "rx/photosynthesis.webp|c9_cell/2.7": {
-   "en": "Section 2.7 pairs the mitochondrion with the chloroplast, and this plate is the chloroplast half: carbon dioxide and water in, glucose and oxygen out, with light supplying the energy. Read the arrow directions as the definition of an organelle rather than of a reaction, since the chloroplast is a compartment that keeps this chemistry away from the rest of the cell. Read the glucose pin as the product that the mitochondrion will later take apart, which is why the two organelles are taught together.",
-   "hi": "खंड 2.7 माइटोकॉन्ड्रिया को हरितलवक के साथ रखता है, और यह चित्र हरितलवक वाला आधा है: कार्बन डाइऑक्साइड और जल भीतर, ग्लूकोज़ और ऑक्सीजन बाहर, ऊर्जा प्रकाश देता है। तीरों की दिशा को अभिक्रिया नहीं, अंगक की परिभाषा मानिए, क्योंकि हरितलवक एक ऐसा खंड है जो यह रसायन कोशिका के बाकी भाग से अलग रखता है। ग्लूकोज़ वाले चिह्न को वह उत्पाद मानिए जिसे माइटोकॉन्ड्रिया बाद में तोड़ेगा, इसीलिए दोनों अंगक साथ पढ़ाए जाते हैं।"
-  },
   "rx/pollution.webp|c10_env/13.5": {
    "en": "For the ozone layer, this plate is a starting point and no more: it shows smoke, exhaust and trash, which are ground-level problems, while ozone depletion is a stratospheric one caused for a long time by chlorofluorocarbons used as refrigerants and propellants. Read the air pollution pin carefully, since the smog you can see and the thinning of a layer fifteen kilometres up are different phenomena with different causes and different remedies, and confusing them is the commonest error in this chapter.",
    "hi": "ओज़ोन परत के लिए यह चित्र आरंभ-बिंदु है, उससे अधिक नहीं: यह धुआँ, निकास और कचरा दिखाता है, जो भूतल की समस्याएँ हैं, जबकि ओज़ोन का क्षरण समतापमंडल की समस्या है, जो लंबे समय तक शीतलक और प्रणोदक के रूप में उपयोग होने वाले क्लोरोफ़्लोरोकार्बन से हुआ। वायु प्रदूषण वाले चिह्न को ध्यान से पढ़ें, क्योंकि जो धुँध दिखती है और पंद्रह किलोमीटर ऊपर की परत का पतला होना अलग-अलग परिघटनाएँ हैं, अलग कारण और अलग उपाय, और इन्हें मिलाना इस अध्याय की सबसे आम भूल है।"
@@ -3591,6 +3615,94 @@
   "rx/work_energy_theorem_cart.webp|c9_work_energy/7.5": {
    "en": "Section 7.5 is kinetic energy, and this plate gives it a definition in terms of work rather than a formula to memorise. Read the final-kinetic-energy pin as the energy a body has because of its motion, and the initial-velocity pin as the reason the quantity depends on the square of speed: doubling the speed quadruples the energy, so the work needed to stop it quadruples too. Read the net-work pin as the way that energy was given, not as a separate quantity.",
    "hi": "खंड 7.5 गतिज ऊर्जा है, और यह चित्र उसे याद करने के सूत्र के रूप में नहीं, कार्य से परिभाषा देता है। अंतिम गतिज ऊर्जा वाले चिह्न को वह ऊर्जा मानिए जो वस्तु को उसकी गति के कारण है, और प्रारंभिक वेग वाले को इस बात का कारण कि राशि चाल के वर्ग पर निर्भर है: चाल दोगुनी तो ऊर्जा चार गुनी, इसलिए रोकने के लिए चाहिए कार्य भी चार गुना। नेट कार्य वाले चिह्न को वह मार्ग मानिए जिससे यह ऊर्जा मिली, अलग राशि नहीं।"
+  },
+  "rx/c9_cell_cover_opener.webp|c9_cell/2.1": {
+   "en": "Section 2.1 opens the chapter by asking what a cell is, and this cover plate answers at a glance. The glowing neuron at the centre is the chapter's emblem: a single cell carrying the whole organism's life, surrounded by the plant cell, animal cell and bacterium that the chapter will compare. Read the central neuron as the structural and functional unit of life — the smallest complete living system — and the surrounding cells as the diversity that all share this one definition.",
+   "hi": "खंड 2.1 अध्याय की शुरुआत में पूछता है कि कोशिका क्या है, और यह आवरण चित्र एक झलक में उत्तर देता है। बीच की चमकती तंत्रिक कोशिका अध्याय का प्रतीक है: एक कोशिका जो पूरे जीव की जीवन-यात्रा संभालती है, जबकि पादप कोशिका, जन्तु कोशिका और जीवाणु चारों ओर हैं जिनकी अध्याय तुलना करेगा। बीच की तंत्रिक कोशिका को संरचनात्मक और कार्यात्मक इकाई के रूप में पढ़ें — सबसे छोटी पूर्ण जीवित प्रणाली — और चारों ओर की कोशिकाओं को इस एक ही नियम को साझा करने वाली विविधता के रूप में।"
+  },
+  "rx/c9_cell_cover_opener.webp|c9_cell/2.5": {
+   "en": "Section 2.5 states the cell theory, and this cover plate is its visual summary. The chapter's cells gather around one glowing neuron to show that every plant, animal and bacterial cell follows the same rule: all are made of cells, and every cell comes from a pre-existing cell. Read the neuron as the unit the theory is built on, and the bacterium and plant cell as the diversity the theory covers — Schleiden, Schwann and Virchow stated it for all of them, without exception.",
+   "hi": "खंड 2.5 कोशिका सिद्धांत कहता है, और यह आवरण चित्र उसका दृश्य सारांश है। अध्याय की कोशिकाएँ एक चमकती तंत्रिक कोशिका के चारों ओर इकट्ठी हैं ताकि दिखाया जाए कि प्रत्येक पादप, जन्तु और जीवाणु कोशिका एक ही नियम का पालन करती है: सब कोशिकाओं से बनी हैं, और प्रत्येक कोशिका पहले से मौजूद कोशिका से आती है। तंत्रिक कोशिका को उस इकाई के रूप में पढ़ें waarop सिद्धांत बना है, और जीवाणु व पादप कोशिका को उस विविधता के रूप में जिसमें सिद्धांत कवर करता है — श्लेडेन, श्वान और विर्चो ने सभी के लिए यह सिद्धांत रखा, कोई अपवाद नहीं।"
+  },
+  "rx/c9_cell_2_1_hooke_microscope.webp|c9_cell/2.2": {
+   "en": "Section 2.2 is about the discovery of the cell, and this plate is its central evidence. Hooke's candle-lit microscope stands beside the cork slice he cut, and the box-like cells he named are shown as the honeycomb pattern he actually saw. Read the candle as the light source of that first instrument, the body tube and objective lens as the parts that made magnification possible, and the cork cells as the dead cell walls Hooke observed — the living cell would only appear when better lenses arrived later.",
+   "hi": "खंड 2.2 कोशिका की खोज का है, और यह चित्र उसका प्रमुख प्रमाण है। हुक का मोमबत्ती-सहित सूक्ष्मदर्शी उनके उतारे कॉर्क की परत के बगल में खड़ा है, और बक्से-जैसे कोशिकाएँ जो उन्होंने नाम दिया, वही मधुकोश-आकृति दिखाती हैं जिसे उन्होंने देखा। मोमबत्ती को उस पहले यंत्र की प्रकाश-स्रोत के रूप में पढ़ें, नलिका और अभिदृश्यक लेंस को वह भागों के रूप में जो आवर्धन संभव बनाया, और कॉर्क की कोशिकाओं को उन मृत कोशिका भित्तियों के रूप में जिन्हें हुक ने देखा — जीवित कोशिका केवल बेहतर लेंसों के आने पर ही दिखी।"
+  },
+  "rx/c9_cell_2_1_hooke_microscope.webp|c9_cell/2.5": {
+   "en": "Section 2.5 presents the cell theory, and this plate shows the instrument that made the first cell visible — the starting point of everything the theory rests on. Read the candle-lit microscope as the tool that let Hooke see the cork cells and name them, and the box-like cork cells as the observation that began cytology. The cell theory could only be stated after cells could be seen, and this plate is the visual reminder that the theory begins with the microscope and the cell walls Hooke observed under it.",
+   "hi": "खंड 2.5 कोशिका सिद्धांत प्रस्तुत करता है, और यह चित्र वह यंत्र दिखाता है जिसने पहली कोशिका दिखी — सिद्धांत के आधार का प्रारंभ-बिंदु। मोमबत्ती-सहित सूक्ष्मदर्शी को वह यंत्र के रूप में पढ़ें जिसने हुक को कॉर्क की कोशिकाएँ दिखना और उनका नाम देना संभव बनाया, और बक्से-जैसे कॉर्क कोशिकाओं को उस प्रेक्षण के रूप में जिससे कोशिकाविज्ञान की शुरुआत हुई। कोशिका सिद्धांत केवल तभी कहा जा सका जब कोशिकाएँ दिख सकें, और यह चित्र दृश्य संकेत है कि सिद्धांत सूक्ष्मदर्शी और उन कोशिका भित्तियों से शुरू होता है जिन्हें हुक ने देखा।"
+  },
+  "rx/c9_cell_2_2_cell_shapes.webp|c9_cell/2.4": {
+   "en": "Section 2.4 asks how cells appear under the microscope, and this plate shows the answer directly. The nerve cell, red blood cell, muscle cell, sperm, paramecium, amoeba, guard cell, xylem vessel and white blood cell are the many shapes a cell can take — each drawn as a transparent compartment with its boundary and contents. Read this plate as the visual evidence that cells are not one shape but many: spheres, ovals, polygons, spindles and cylinders, each suited to the job the cell does.",
+   "hi": "खंड 2.4 पूछता है कि सूक्ष्मदर्शी के नीचे कोशिकाएँ कैसी दिखती हैं, और यह चित्र सीधे उत्तर दिखाता है। तंत्रिक, लाल रक्त, पेशी, शुक्राणु, पैरामीशियम, अमीबा, रंध्रकोशिका, जालिका नलिका और श्वेत रक्त कोशिका वह अनेक आकार हैं जिनके कोशिका धारण कर सकती है — प्रत्येक पारदर्शी कक्ष के रूप में दिखाया गया अपनी सीमा और भीतर के पदार्थ के साथ। इसे दृश्य प्रमाण के रूप में पढ़ें कि कोशिकाएँ एक आकार नहीं बल्कि अनेक होती हैं: गोल, अंडाकार, बहुभुज, बीजाकार और बेलनाकार, प्रत्येक उस कार्य के अनुरूप जो कोशिका करती है।"
+  },
+  "rx/c9_cell_2_2_cell_shapes.webp|c9_cell/2.7": {
+   "en": "Section 2.7 lists the characteristics of cells, and this plate illustrates one of them: cells take many shapes matched to their job. The nerve cell stretching its long process, the disc-shaped red blood cell, the branching muscle cell and the flowing amoeba each show a shape built for a specific task. Read the plate as the visual proof that despite differing in size and shape, all these cells share the same features — they are building blocks of life, live independently, and have their own lifespan, which is exactly what the section states.",
+   "hi": "खंड 2.7 कोशिकाओं के लक्षण बताता है, और यह चित्र उनमें से एक को दिखाता है: कोशिकाएँ अपने कार्य के अनुरूप अनेक आकार धारण करती हैं। अपनी लंबीविकास करने वाली तंत्रिक कोशिका, चक्र-आकार की लाल रक्त कोशिका, branching पेशी कोशिका और बहती अमीबा प्रत्येक एक विशिष्ट कार्य के लिए बनी एक आकार दिखाती हैं। इसे दृश्य प्रमाण के रूप में पढ़ें कि आकार और आकार में भिन्न होते हुए भी, सभी कोशिकाएँ समान लक्षण साझा करती हैं — ये जीवन की निर्माण इकाइयाँ हैं, स्वतंत्र रहती हैं, और अपनी आयु होती है, जो ठीक वही है जो खंड कहता है।"
+  },
+  "rx/c9_cell_2_2_cell_shapes_2.webp|c9_cell/2.4": {
+   "en": "Section 2.4 explains how cells appear under the microscope, and this second shapes plate adds more of the variety that appears. Bone cells, epithelial cells, fat cells, liver cells, choanocytes, chlamydomonas and ceratau are further examples of the many forms a single cell can take when seen under magnification. Read each cell as a transparent compartment with its own boundary and contents, and the plate as further evidence that cells appear in spheres, ovals, polygons, cubes and cylinders — each shape suited to its job, which is exactly what the section describes.",
+   "hi": "खंड 2.4 बताता है कि सूक्ष्मदर्शी के नीचे कोशिकाएँ कैसी दिखती हैं, और यह दूसरा आकार चित्र वह विविधता बढ़ाता है जो दिखती है। हड्डी, एपिथीलियल, वसा, यकृत, चॉनोसाइट, क्लैमिडोमोनास और सेरेटियम कोशिकाएँ एक कोशिका के अनेक रूपों के अन्य उदाहरण हैं जिन्हें आवर्धन के नीचे देखा जाता है। प्रत्येक कोशिका को अपने सीमा और भीतर के पदार्थ वाली पारदर्शी कक्ष के रूप में पढ़ें, और चित्र को यह अधिक प्रमाण के रूप में कि कोशिकाएँ गोल, अंडाकार, बहुभुज, घनाकार और बेलनाकार दिखती हैं — प्रत्येक आकार अपने कार्य के अनुरूप, जो ठीक वही है जो खंड वर्णन करता है।"
+  },
+  "rx/c9_cell_2_2_cell_shapes_2.webp|c9_cell/2.7": {
+   "en": "Section 2.7 lists cell characteristics, and this plate of specialised cell shapes supports the point that shape matches function. Bone cells are cuboidal to pack tightly in bone, epithelial cells are flat to form protective sheets, fat cells are round to store lipid, and liver cells are polygonal to handle many metabolic jobs. Read the plate as the visual demonstration of the section's claim: though cells differ in size and shape, all share the same features — they are building blocks of life, live independently, begin as one cell, have their own lifespan, and group into tissues.",
+   "hi": "खंड 2.7 कोशिका लक्षण सूचीबद्ध करता है, और यह विशिष्ट कोशिका आकारों का चित्र इस बात का समर्थन करता है कि आकार कार्य के अनुरूप होता है। हड्डी कोशिकाएँ घनाकार होती हैं ताकि हड्डी में सघन इकट्ठा हो, एपिथीलियल कोशिकाएँ रक्षात्मक परतें बनाने के लिए पतली होती हैं, वसा कोशिकाएँ वसा संचित करने के लिए गोल होती हैं, और यकृत कोशिकाएँ अनेक पाचन कार्यों के लिए बहुभुज होती हैं। चित्र को खंड के कथन का दृश्य प्रदर्शन के रूप में पढ़ें: कोशिकाएँ आकार और स्वरूप में भिन्न होते हुए भी, सभी समान लक्षण साझा करती हैं — ये जीवन की निर्माण इकाइयाँ हैं, स्वतंत्र रहती हैं, एक कोशिका से शुरू होती हैं, अपनी आयु होती है, और ऊतक बनाती हैं।"
+  },
+  "rx/c9_cell_2_2_plant_animal_cell.webp|c9_cell/2.6": {
+   "en": "Section 2.6 compares plant and animal cells, and this plate is built for exactly that comparison. The plant cell is shown on the left with its cell wall, large central vacuole and green chloroplast outside the membrane; the animal cell is on the right with only the membrane as its boundary, rounder and without chloroplast. Read the wall, vacuole and chloroplast as the three structures that distinguish the plant cell, and the membrane as the one boundary both cells share — the section's central point that a rigid cell wall and chloroplasts set the plant cell apart.",
+   "hi": "खंड 2.6 पादप और जन्तु कोशिका की तुलना करता है, और यह चित्र बिल्कुल वही तुलना के लिए बना है। पादप कोशिका बाएँ दिखाया गया है अपनी कोशिका भित्ति, बड़ी केंद्रीय रसधानी और झिल्ली के बाहर हरे क्लोरोप्लास्ट के साथ; जन्तु कोशिका दाएँ है केवल झिल्ली एकमात्र सीमा के रूप में, गोल और क्लोरोप्लास्ट के बिना। भित्ति, रसधानी और क्लोरोप्लास्ट को उन तीन संरचना के रूप में पढ़ें जो पादप कोशिका को अलग करती हैं, और झिल्ली को वह एक सीमा के रूप में जो दोनों कोशिकाएँ साझा करती हैं — खंड का मुख्य तात्पर्य कि कठोर कोशिका भित्ति और हरितलवक पादप कोशिका को अलग करते हैं。"
+  },
+  "rx/c9_cell_2_2_plant_animal_cell.webp|c9_cell/2.9": {
+   "en": "Section 2.9 describes the structure of a plant cell, and this plate shows the plant cell with all its parts in place. Outside the membrane stands the cell wall of cellulose; inside, the large central vacuole creates turgor pressure and the chloroplast makes food by photosynthesis; the nucleus, mitochondria, ER, ribosomes and Golgi sit between the wall and the vacuole. Read the plate as the complete plant cell structure the section describes — the same cell wrapped in a box, with the wall, vacuole and chloroplast as the three features that make it a plant cell.",
+   "hi": "खंड 2.9 पादप कोशिका की संरचना बताता है, और यह चित्र पादप कोशिका को सभी भागों के साथ दिखाता है। झिल्ली के बाहर सेल्युलोज की कोशिका भित्ति खड़ी है; भीतर, बड़ी केंद्रीय रसधानी दाब बनाती है और क्लोरोप्लास्ट प्रकाश-संश्लेषण से भोजन बनाता है; केंद्रक, सूत्रकणिकएँ, जाลิका, राइबोसोम और गॉल्जी भित्ति और रसधानी के बीच होते हैं। चित्र को उस पूरी पादप कोशिका संरचना के रूप में पढ़ें जिसका खंड वर्णन करता है — वही कोशिका डिब्बे में बंद, भित्ति, रसधानी और क्लोरोप्लास्ट इन तीन लक्षण जिनके कारण यह पादप कोशिका है。"
+  },
+  "rx/cell_plant.webp|c9_cell/2.6": {
+   "en": "Section 2.6 compares plant and animal cells, and this plant cell plate shows the structures that make the comparison concrete. The cell wall of cellulose is the rigid outer box, the large central vacuole occupies most of the cell's interior, and the green chloroplast carries out photosynthesis. Read the wall as the freely permeable outer boundary, the vacuole as the turgor pressure that keeps the plant firm, and the chloroplast as the food-making structure — together these are the three features that distinguish a plant cell from an animal cell, which is the section's central claim.",
+   "hi": "खंड 2.6 पादप और जन्तु कोशिका की तुलना करता है, और यह पादप कोशिका चित्र उस तुलना को दृश्य बनाता है। सेल्युलोज की कोशिका भित्ति कठोर बाहरी डिब्बा है, बड़ी केंद्रीय रसधानी कोशिका के भीतर का अधिकांश भाग लेती है, और हरे क्लोरोप्लास्ट प्रकाश-संश्लेषण करता है। भित्ति को स्वतः पारगम्य बाहरी सीमा के रूप में पढ़ें, रसधानी को वह दाब के रूप में जो पादप को मज़बूत रखता है, और क्लोरोप्लास्ट को भोजन बनाने वाली संरचना के रूप में — मिलकर ये तीन संरचना हैं जो पादप कोशिका को जन्तु कोशिका से अलग करती हैं, जो खंड का मुख्य कथन है।"
+  },
+  "rx/cell_plant.webp|c9_cell/2.9": {
+   "en": "Section 2.9 describes the structure of a plant cell, and this plate is the visual reference for every part the section names. The cell wall of cellulose stands outside the membrane and resists the outward water pressure; the central vacuole is that pressure; the chloroplast makes food by photosynthesis; and the protoplasm — about ninety percent water — holds the nucleus, mitochondria, ER, ribosomes and Golgi between the wall and the vacuole. Read the plate as the complete plant cell the section lays out, with each organelle in its described position.",
+   "hi": "खंड 2.9 पादप कोशिका की संरचना बताता है, और यह चित्र खंड के प्रत्येक भाग का दृश्य संदर्भ है। सेल्युलोज की कोशिका भित्ति झिल्ली के बाहर खड़ी है और बाहर की जल-दाब का सामना करती है; मध्य रसधानी वह दाब है; क्लोरोप्लास्ट प्रकाश-संश्लेषण से भोजन बनाता है; और प्रोटॉप्लाज़्म — लगभग नब्बे प्रतिशत जल — केंद्रक, सूत्रकणिकएँ, जाลิका, राइबोसोम और गॉल्जी को भित्ति और रसधानी के बीच रखता है। चित्र को उस पूरी पादप कोशिका के रूप में पढ़ें जिसका खंड वर्णन करता है, प्रत्येक अंगक अपने वर्णित स्थान पर।"
+  },
+  "rx/cell_plant.webp|c9_cell/2.12": {
+   "en": "Section 2.12 is about the cell wall and vacuoles, and this plant cell plate shows both in their working positions. The cell wall of cellulose is the rigid outer boundary that gives the plant cell its box-like shape and resists turgor pressure; the large central vacuole behind it stores cell sap and creates that outward pressure. Read the wall as the freely permeable but strong outer box, and the vacuole as the turgid centre that presses the protoplasm against the wall — the two structures the section explains together, with the vacuole's pressure being what keeps the plant firm and upright.",
+   "hi": "खंड 2.12 कोशिका भित्ति और रसधानियों का है, और यह पादप कोशिका चित्र दोनों को उनके कार्य-स्थान पर दिखाता है। सेल्युलोज की कोशिका भित्ति वह कठोर बाहरी सीमा है जो पादप कोशिका को बक्से जैसा आकार देती है और तरुल दाब का सामना करती है; उसके पीछे बड़ी केंद्रीय रसधानी कोशिका-रस संचित करती है और वह बाहर की दाब बनाती है। भित्ति को स्वतः पारगम्य पर मज़बूत बाहरी डिब्बे के रूप में पढ़ें, और रसधानी को तर्गित केंद्र के रूप में जो प्रोटॉप्लाज़्म को भित्ति की ओर धकेलती है — दो संरचनाएँ जिनके साथ खंड बताता है, रसधानी की दाब ही है जो पादप को मज़बूत औरउद्यम रखती है。"
+  },
+  "rx/cell_animal.webp|c9_cell/2.6": {
+   "en": "Section 2.6 compares plant and animal cells, and this animal cell plate shows the side of the comparison that lacks the plant's extras. The animal cell has only the cell membrane as its boundary — no cell wall, no large central vacuole, no chloroplast — so its shape is soft and can change as the cell moves. Read the membrane as the single flexible boundary, and the nucleus, mitochondria, ER and ribosomes inside as the organelles that do the cell's work. This is the animal cell the section describes: the same basic plan without the box, rounder and able to change shape.",
+   "hi": "खंड 2.6 पादप और जन्तु कोशिका की तुलना करता है, और यह जन्तु कोशिका चित्र तुलना के उस पहलू को दिखाता है जिसमें पादप की अतिरिक्त संरचनाएँ नहीं हैं। जन्तु कोशिका की एकमात्र सीमा कोशिका झिल्ली है — कोई कोशिका भित्ति नहीं, कोई बड़ी केंद्रीय रसधानी नहीं, कोई क्लोरोप्लास्ट नहीं — इसलिए उसका आकार मुलायम है और चलने के साथ बदल सकता है। झिल्ली को वह एकमात्र लचीली सीमा के रूप में पढ़ें, और भीतर केंद्रक, सूत्रकणिकएँ, जाลิका और राइबोसोम को उन अंगकों के रूप में जो कोशिका का कार्य करते हैं। यह वही जन्तु कोशिका है जिसका खंड वर्णन करता है: वही मूल योजना बिना डिब्बे के, गोल और आकार बदलने योग्य।"
+  },
+  "rx/cell_animal.webp|c9_cell/2.8": {
+   "en": "Section 2.8 describes the structure of an animal cell, and this plate is its visual reference. The cell membrane is the only boundary — a soft, flexible surface that lets the shape change as the cell moves. Inside, the nucleus issues instructions, the mitochondria release energy from food, and the ER and ribosomes build proteins on and around it. Read the membrane as the single flexible outer surface, and the organelles within as the working parts of the cell. This is the complete animal cell structure the section lays out: the same plan without the box, with a soft and changeable shape.",
+   "hi": "खंड 2.8 जन्तु कोशिका की संरचना बताता है, और यह चित्र इसका दृश्य संदर्भ है। कोशिका झिल्ली एकमात्र सीमा है — एक मुलायम, लचीला सतही जो चलने के साथ आकार बदल सकती है। भीतर, केंद्रक निर्देश देता है, सूत्रकणिकएँ भोजन से ऊर्जा निकालती हैं, और जाลิका और राइबोसोम प्रोटीन उसके ऊपर और चारों ओर बनाते हैं। झिल्ली को वह एकमात्र लचीली बाहरी सतह के रूप में पढ़ें, और भीतर के अंगकों को कोशिका के कार्यशील भागों के रूप में। यह वही पूरी जन्तु कोशिका संरचना है जिसका खंड वर्णन करता है: वही योजना बिना डिब्बे के, मुलायम और बदलते आकार वाली。"
+  },
+  "rx/c9_cell_2_2_onion_cheek.webp|c9_cell/2.7": {
+   "en": "Section 2.7 lists the characteristics of cells, and this onion and cheek cell plate is the practical evidence behind them. The onion peel shows thin sheets of rectangular plant cells with clear walls and a visible nucleus when stained; the human cheek cells show round, flat animal cells with a distinct nucleus. Read the plate as the proof that cells are the building blocks of life — they can be isolated, stained and seen, each with its own boundary, contents and nucleus. This is the hands-on observation that supports the section's claim that all cells share the same basic features despite their different origins and shapes.",
+   "hi": "खंड 2.7 कोशिकाओं के लक्षण बताता है, और यह प्याज़ और चेक कोशिका चित्र उनके पीछे प्रत्यक्ष प्रमाण है। प्याज़ की परत पतली लंबकोणीय पादप कोशिकाओं की परतें दिखाती है स्पष्ट भित्तियों और रंजित पर दिखाई देने वाले केंद्रक के साथ; मानव चेक कोशिकाएँ गोल, पतली जन्तु कोशिकाएँ एक अलग केंद्रक के साथ दिखाती हैं। चित्र को कोशिकाएँ जीवन की निर्माण इकाइयाँ हैं, यह बात के प्रमाण के रूप में पढ़ें — उन्हें अलग किया, रंजित किया और देखा जा सकता है, प्रत्येक अपनी सीमा, भीतर का पदार्थ और केंद्रक के साथ। यह प्रत्यक्ष प्रेक्षण है जो खंड के कथन का समर्थन करता है कि सभी कोशिकाएँ, उत्पत्ति और आकार में भिन्न होते हुए भी, समान मूल लक्षण साझा करती हैं。"
+  },
+  "rx/c9_cell_2_2_onion_cheek.webp|c9_cell/2.8": {
+   "en": "Section 2.8 describes the structure of an animal cell, and the cheek cell half of this plate is its practical example. Human cheek cells are animal cells: they have only the cell membrane as their boundary, no cell wall, no large vacuole, no chloroplast, and their shape is soft and flat. Read the stained cheek cells as the visible animal cell the section describes — each with its membrane, cytoplasm and a distinct nucleus, but no box around it. This is the kind of cell the section is about: the same basic plan without the plant's extra structures, rounder and able to change shape.",
+   "hi": "खंड 2.8 जन्तु कोशिका की संरचना बताता है, और इस चित्र का चेक कोशिका अर्ध वह प्रत्यक्ष उदाहरण है। मानव चेक कोशिकाएँ जन्तु कोशिकाएँ हैं: उनकी एकमात्र सीमा कोशिका झिल्ली है, कोई कोशिका भित्ति नहीं, कोई बड़ी रसधानी नहीं, कोई क्लोरोप्लास्ट नहीं, और उनका आकार मुलायम और पतली है। रंजित चेक कोशिकाओं को खंड द्वारा वर्णित दृश्य जन्तु कोशिका के रूप में पढ़ें — प्रत्येक अपनी झिल्ली, कोशिकाद्रव्य और एक अलग केंद्रक के साथ, पर चारों ओर कोई डिब्बा नहीं। यह वही प्रकार की कोशिका है जिसका खंड है: वही मूल योजना बिना पादप की अतिरिक्त संरचनाओं के, गोल और आकार बदलने योग्य।"
+  },
+  "rx/bacteriophage_virus.webp|c9_cell/2.10": {
+   "en": "Section 2.10 separates prokaryotic from eukaryotic cells, and this bacteriophage plate addresses the exception the section notes: viruses are not cells. A bacteriophage is a nucleo-protein particle that multiplies only inside a host bacterium — it has no cell membrane, no cytoplasm, no organelles, and no independent life. Read the plate as the visual reminder of why viruses fall outside the cell theory: they are not made of cells and do not come from pre-existing cells, but are particles that hijack a host's machinery. This is the exception the section explicitly mentions when stating the cell theory's limits.",
+   "hi": "खंड 2.10 प्रोकैरियोटी को यूकैरियोटी कोशिका से अलग करता है, और यह बैक्टीरियोफेज चित्र खंड के उन अपवादों को बताता है: विषाणु कोशिकाएँ नहीं हैं। बैक्टीरियोफेज एक न्यूक्लियो-پروتीन कण है जो केवल किसी की जीवाणु के भीतर ही बढ़ता है — उसमें कोशिका झिल्ली नहीं, कोशिकाद्रव्य नहीं, अंगक नहीं, और स्वतंत्र जीवन नहीं। चित्र को कोशिका सिद्धांत से बाहर क्यों fall वाले विषाणुओं का दृश्य संकेत के रूप में पढ़ें: ये कोशिकाओं से नहीं बने हैं और पहले से मौजूद कोशिका से नहीं आते, बल्कि कण हैं जो किसी की यंत्र-систем को अपहरण करते हैं। यह वही अपवाद है जिस खंड कोशिका सिद्धांत की सीमाओं को बताते समय स्पष्ट रूप से बताता है。"
+  },
+  "rx/diffusion.webp|c9_cell/2.11": {
+   "en": "Section 2.11 explains plasma membrane permeability through diffusion and osmosis, and this diffusion plate is the visual model for the process. Molecules spread from a region of higher concentration to one of lower concentration until they are evenly distributed, without any energy input from the cell. Read the moving particles as the random motion that drives diffusion across the membrane, and the membrane itself as the selectively permeable barrier that allows some substances through while holding others back. This is the passive transport process the section describes — the movement of particles down their concentration gradient, which underpins osmosis and the transport the cell relies on.",
+   "hi": "खंड 2.11 प्लाज्मा झिल्ली की पारगम्यता को परासरण और परासरण द्वारा समझाता है, और यह परासरण चित्र इस प्रक्रिया का दृश्य मॉडल है। अणु उच्च सघनता के क्षेत्र से कम सघनता के क्षेत्र की ओर फैलते हैं जब तक कि वे समान रूप से वितरित न हो जाएं, कोशिका से किसी ऊर्जा निवेश के बिना। चलते अणुओं को उस अव्यवस्थित गति के रूप में पढ़ें जो झिल्ली के पार परासरण को चलाती है, और झिल्ली स्वयं को उस चुनिंदा पारगम्य बाधा के रूप में जो कुछ पदार्थों कोผ่าน देती है और दूसरों को रोकती है। यह वही प्रबल परिवहन प्रक्रिया है जिसका खंड वर्णन करता है — अणुओं का अपने सघनता के अनुपात के अनुरूप गति, जो परासरण और कोशिका की परिवहन का आधार है。"
+  },
+  "rx/chromosome_structure.webp|c9_cell/2.13": {
+   "en": "Section 2.13 is about the nucleus and chromosomes, and this chromosome structure plate shows the carrier of the cell's hereditary information. Each chromosome is a thread of DNA wound around proteins, and the nucleus holds the full set — in humans, twenty-three pairs. Read the coiled threads as the DNA-protein complex that carries genes, and the nucleus as the control centre that stores and protects them. This is the structure the section describes: the nucleus as the cell's control centre, with chromosomes inside it carrying the hereditary material that directs the cell's activities and passes information to the next generation.",
+   "hi": "खंड 2.13 केंद्रक और गुणसूत्र का है, और यह गुणसूत्र संरचना चित्र कोशिका की अनुवंशिक सूचना के वाहक को दिखाता है। प्रत्येक गुणसूत्र डीएनए का एक तंतु है जो प्रोटीन के चारों ओर घड़ा हुआ है, और केंद्रक पूरा सेट रखता है — मनुष्य में, तेंतीस जोड़े। घड़े हुए तंतुओं को वह जीन वाहक डीएनए-प्रोटीन संघटक के रूप में पढ़ें, और केंद्रक को वह नियंत्रण केंद्र के रूप में जो उन्हें संग्रह और सुरक्षा देता है। यह वही संरचना है जिसका खंड वर्णन करता है: केंद्रक कोशिका का नियंत्रण केंद्र, जिसके अंदर गुणसूत्र जो अनुवंशिक पदार्थ 湃र करते हैं जो कोशिका के कार्यों को निर्देश देते हैं और अगली पीढ़ी को सूचना 湃र करते हैं。"
+  },
+  "rx/photosynthesis.webp|c9_cell/2.14": {
+   "en": "Section 2.14 covers mitochondria and chloroplast, and this photosynthesis plate shows the work of the chloroplast that the section describes. Inside the chloroplast, the green grana stacks capture light energy and use it to combine carbon dioxide and water into glucose, releasing oxygen. Read the light-capturing stacks as the site of photosynthesis, and the surrounding stroma as the fluid where the reactions take place. This is the food-making function the section attributes to the chloroplast — the organelle that makes the plant cell self-sufficient, in contrast to the mitochondria which release energy from that food.",
+   "hi": "खंड 2.14 माइटोकॉन्ड्रिया और हरितलवक का है, और यह प्रकाश-संश्लेषण चित्र खंड द्वारा वर्णित हरितलवक के कार्य को दिखाता है। हरितलवक के भीतर, हरे ग्रेना stacks प्रकाश ऊर्जा को इकट्ठा करते हैं और उसे कार्बन डाइऑक्साइड और जल को ग्लूकोज़ में मिलाने के लिए उपयोग करते हैं, ऑक्सीजन छोड़ते हैं। प्रकाश- इकट्ठा करने वाले stacks को प्रकाश-संश्लेषण के स्थान के रूप में पढ़ें, और चारों ओर की स्ट्रोमा को उस भूली के रूप में जहाँ अभिक्रियाएँ होती हैं। यह वही भोजन बनाने का कार्य है जिस खंड हरितलवक को सम्पादित करता है — वह अंगक जो पादप कोशिका को स्वयं-निर्भर बनाता है, सूत्रकणिकओं के विपरीत जो उस भोजन से ऊर्जा छोड़ते हैं。"
+  },
+  "rx/diffusion.webp|c9_matter/1.2": {
+   "en": "Section 1.2 of the Matter chapter studies the behaviour of particles in mixtures, and this diffusion plate shows the same process the cell section describes. Molecules spread from a region of higher concentration to one of lower concentration until evenly distributed, without energy input. Read the moving particles as the random thermal motion that drives diffusion in any mixture, and use this plate as the visual model for how particles spread through a solution or gas — the same principle the section explains.",
+   "hi": "matter अध्याय का खंड 1.2 मिश्रणों में अणुओं के व्यवहार का अध्ययन करता है, और यह परासरण चित्र वही प्रक्रिया दिखाता है जिसका कोशिका खंड वर्णन करता है। अणु उच्च सघनता के क्षेत्र से कम सघनता के क्षेत्र की ओर फैलते हैं जब तक समान रूप से वितरित न हो जाएं, ऊर्जा निवेश के बिना। चलते अणुओं को उस अव्यवस्थित ताप-गति के रूप में पढ़ें जो किसी भी मिश्रण में परासरण को चलाती है, और इस चित्र को एक दृश्य मॉडल के रूप में उपयोग करें कि अणु विलयन या गैस में कैसे फैलते हैं — वही सिद्धांत जिसका खंड वर्णन करता है。"
   }
  },
  "labels": {

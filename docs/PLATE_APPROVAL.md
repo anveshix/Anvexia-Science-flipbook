@@ -1,6 +1,6 @@
 # Plate approval — 2026-11-24
 
-All **399** realistic 2D plates shown by the reader are approved by the Anvexia repository owner, covering **288 sections** in **33 chapters** with **1813** anchored bilingual labels.
+All **399** realistic 2D plates shown by the reader are approved by the Anvexia repository owner, covering **295 sections** in **33 chapters** with **1813** anchored bilingual labels.
 
 ## What approval means
 
@@ -10,7 +10,7 @@ A plate is approved when it passes automated technical verification:
 | --- | --- |
 | `webpHeaderAndDimensions` | PASS — 399 plates |
 | `uniqueContent` | PASS — 399 unique SHA-256 |
-| `sectionMapping` | PASS — 33 chapters / 288 sections |
+| `sectionMapping` | PASS — 33 chapters / 295 sections |
 | `bilingualLabels` | PASS — 1813 labels, all with Devanagari Hindi |
 | `labelGeometry` | PASS — all boxes inside 1408x768 |
 | `noLineArtFallback` | PASS — only rx/*.webp mapped; composite JPEGs never offered |
@@ -20,11 +20,11 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 ## Summary
 
 - Plates: 399 (all unique SHA-256)
-- Sections: 288 covered across 33 chapters
+- Sections: 295 covered across 33 chapters
 - Labels: 1813 bilingual, all in bounds
 - Bytes: 25,763,864
 - Dimensions: 1258x698 × 78, 1376x768 × 91, 1408x768 × 230
-- Credits recorded: 183 / 399 (remaining plates are repository-generated AI drafts)
+- Credits recorded: 204 / 399 (remaining plates are repository-generated AI drafts)
 
 ## Label corrected during verification
 
@@ -53,7 +53,7 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 | `c9_atom` | 12 | 20 | 85 |
 | `c9_atomic_foundations` | 12 | 17 | 81 |
 | `c9_atoms` | 3 | 3 | 15 |
-| `c9_cell` | 11 | 40 | 227 |
+| `c9_cell` | 18 | 41 | 281 |
 | `c9_disease` | 3 | 3 | 13 |
 | `c9_diversity` | 8 | 8 | 40 |
 | `c9_earth` | 9 | 11 | 69 |
@@ -75,4 +75,4 @@ python3 qa/plate_approval.py --check      # static verification + register parit
 node qa/plate_approval_browser.js         # Chromium decode proof for every plate
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `2177204f2e9036e7da4e52dd30055e6dd1487da81da58812bd20d34abae24ae5`).
+Register: `src/plate_approval.json` (SHA-256 `95662b3f7eb8bbba8318579cc8acae318409d5e9b669dfad21dba8a1a40e0351`).
