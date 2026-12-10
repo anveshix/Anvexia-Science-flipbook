@@ -634,7 +634,7 @@
         "rx/cell_cycle_division--4.webp"
       ],
       "2.18": [
-        "rx/cell_cycle_division--6.webp"
+        "rx/c9_cell_2_18_meiosis_8k.webp"
       ],
       "2.19": [
         "rx/c9_cell_2_9_cell_division.webp"
@@ -1189,6 +1189,7 @@
     "rx/c9_atom_8_8.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_10_biomolecules.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_11_division_cancer.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+    "rx/c9_cell_2_18_meiosis_8k.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/c9_cell_2_1_hooke_microscope.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_2_cell_shapes.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
     "rx/c9_cell_2_2_cell_shapes_2.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
@@ -1265,7 +1266,6 @@
     "rx/cell_animal.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/cell_cycle_division--3.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/cell_cycle_division--4.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
-    "rx/cell_cycle_division--6.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/cell_cycle_division.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/cell_membrane--1.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/cell_membrane--2.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
@@ -1574,6 +1574,10 @@
     "rx/c9_cell_2_11_division_cancer.webp": {
       "en": "This plate carries a warning and the four pins are the evidence for it. A cell in mitosis is shown dividing normally under a microscope, which is the process the chapter has just explained. Beside it, a tumour-like mass is the same process with its controls removed: cells keep dividing where and when they should not. The petri dish holds the experimental setup where such growth is studied under controlled conditions, and the microscope is the instrument that makes both observations possible. The picture is careful not to claim that division causes cancer; it shows that cancer is division that has stopped obeying the rules, which is why the mechanism and not the cell is the story.",
       "hi": "यह चित्र एक चेतावनी लिए है और चारों चिह्न उसके प्रमाण हैं। समसूत्री विभाजन में एक कोशिका सूक्ष्मदर्शी के नीचे सामान्य रूप से बँटती दिखाई गई है, यही वह प्रक्रिया है जो अध्याय ने अभी समझाई। उसके पास का ऊतक-सदृश पिंड वही प्रक्रिया है जिसके नियंत्रण हट गए: कोशिकाएँ वहाँ और तब बँटती रहती हैं जहाँ और जब उन्हें नहीं बँटना चाहिए। पेट्री डिश वह प्रयोग-व्यवस्था है जिसमें ऐसी वृद्धि नियंत्रित परिस्थिति में पढ़ी जाती है, और सूक्ष्मदर्शी वह यंत्र है जो दोनों प्रेक्षण संभव बनाता है। चित्र यह दावा नहीं करता कि विभाजन कैंसर पैदा करता है; वह दिखाता है कि कैंसर वह विभाजन है जिसने नियम मानना छोड़ दिया, इसीलिए कहानी कोशिका की नहीं, तंत्र की है।"
+    },
+    "rx/c9_cell_2_18_meiosis_8k.webp": {
+      "en": "Section 2.18 covers meiosis, the cell division that halves the chromosome number to form gametes. This ultra-realistic plate walks the complete meiosis process: interphase with DNA replication, prophase I where homologous chromosomes form tetrads and cross over, metaphase I where pairs align at the equator, anaphase I where homologues separate, telophase I producing two haploid cells, meiosis II where sister chromatids separate, and the final four haploid gametes. Each stage is labelled so the full reduction-division process can be followed step by step.",
+      "hi": "खंड 2.18 अर्धसूत्री को कवर करता है, जो युग्मक बनाने के लिए गुणसूत्र संख्या आधा कर देती है। यह अति-वास्तविक प्लेट पूरी अर्धसूत्री प्रक्रिया दिखाती है: DNA प्रतिकृति वाली अंतरावस्था, टेट्राड और पारगमन वाली पूर्वावस्था I, जोड़ी सटी हुई मध्यावस्था I, समजात अलग होने वाली पश्चावस्था I, दो अर्धगुणसूत्री कोशिकाओं वाली अंतिमावस्था I, बहन क्रोमैटिड अलग होने वाली अर्धसूत्री II, और अंतिम चार अर्धगुणसूत्री युग्मक। प्रत्येक चरण को लेबल किया गया है ताकि पूरी अपभेदन प्रक्रिया को चरण-दर-चरण قوغा जा सके।"
     },
     "rx/c9_cell_2_1_hooke_microscope.webp": {
       "en": "Hooke's drawing is a record of one evening's light, and the four pins trace the whole path that light took. A candle burns beside the instrument, and the objective lens turns that flame into a narrow cone that passes through a thin slice of cork. What reaches the body tube is not the cork itself but its shadow, and the shadow falls into cells because the cork is honeycombed with air spaces that block light where the walls run. Remove the candle and the picture disappears: the first cell was seen because someone arranged a light source, a specimen and a lens in a straight line. Hooke named the empty compartments cellulae, little rooms, because that is what a monk's cell looked like to him, and he was describing walls with nothing living in them.",
@@ -1886,10 +1890,6 @@
     "rx/cell_cycle_division--4.webp": {
       "en": "The next frame of the same division, and here the action has happened: the spindle fibres have shortened and the chromatids have been pulled apart toward opposite poles. The pin marked poles is where identical sets now sit, one complete copy on each side, and that identity is the whole aim of mitosis. If the pull were uneven, one daughter would gain a chromosome and the other would lose one, which is exactly what happens when this step fails. The fibres are drawn still attached because they are still attached; the movement has finished but the separation is not complete until new nuclei form around each set.",
       "hi": "उसी विभाजन का अगला फ्रेम, और यहाँ क्रिया हो चुकी है: तर्कु तंतु छोटे हो गए और अर्धगुणसूत्र विपरीत ध्रुवों की ओर खिंच गए। ध्रुवों वाला चिह्न वह स्थान है जहाँ अब समान समूह बैठे हैं, हर ओर एक पूरी प्रति, और यही समानता समसूत्री विभाजन का पूरा लक्ष्य है। यदि खिंचाव असमान होता तो एक संतान को गुणसूत्र मिल जाता और दूसरी उसे खो देती, और इस चरण के विफल होने पर ठीक यही होता है। तंतु अभी जुड़े हुए इसलिए बनाए गए हैं क्योंकि वे सचमुच जुड़े हैं; गति समाप्त हो चुकी है पर अलगाव तब तक पूरा नहीं जब तक हर समूह के चारों ओर नए केंद्रक न बन जाएँ।"
-    },
-    "rx/cell_cycle_division--6.webp": {
-      "en": "This is a different division from the frames beside it, and the three pins make the difference impossible to miss. A homologous pair has come together as a tetrad, which never happens in mitosis, where every chromosome lines up alone. Crossing over at the chiasma has exchanged segments between the two partners, so the chromatids that leave are not identical copies of what arrived. The red and blue colouring records where each chromosome came from, one from each parent. This is meiosis: two divisions, four cells, and each carries a mixture rather than a copy, which is why sexual reproduction produces variation while mitotic division produces none.",
-      "hi": "यह पास के फ्रेम से भिन्न विभाजन है, और तीन चिह्न इस अंतर को छिपाने ही नहीं देते। समजात युग्म चतुष्क के रूप में एक साथ आया है, जो समसूत्री विभाजन में कभी नहीं होता, वहाँ हर गुणसूत्र अकेला पंक्ति में आता है। काइऐज़्मा पर होने वाली विनिमय क्रिया से दोनों साथियों के खंड बदल गए हैं, अतः जो अर्धगुणसूत्र बाहर जाते हैं वे आए हुए की समान प्रतियाँ नहीं हैं। लाल और नीला रंग दर्ज करता है कि हर गुणसूत्र कहाँ से आया, एक-एक हर जनक से। यह अर्धसूत्री विभाजन है: दो विभाजन, चार कोशिकाएँ, और हर एक में प्रति नहीं, मिश्रण जाता है, इसीलिए लैंगिक जनन में विविधता मिलती है जबकि समसूत्री विभाजन में कोई नहीं।"
     },
     "rx/cell_cycle_division.webp": {
       "en": "Seven pins turn one division into a timeline, and the point of the plate is that most of it is not division at all. Interphase is the longest stage and the busiest: the cell grows and copies its DNA, which is why the chromosomes are already doubled by the time anything is visible. Prophase builds the mitotic spindle, metaphase lines the chromosomes on the equator, anaphase pulls the two sets to opposite poles, and telophase rebuilds two nuclei. Cytokinesis finally cuts the cytoplasm. The two visible stages people remember, metaphase and anaphase, are a small fraction of the cycle, and a cell that skipped interphase would have nothing to separate.",
@@ -3081,6 +3081,10 @@
       "en": "Section 10.7.1 defines an echo, and the clicks on this rope are the timing that makes one audible. Read the first click as the original sound and the third as its return, since the ear needs them separated by about a tenth of a second to hear two events rather than one. Read the slab as the requirement, because an echo needs a large hard.",
       "hi": "खंड 10.7.1 प्रतिध्वनि को परिभाषित करता है, और इस रस्सी पर रखी क्लिकें वही समय-निर्धारण हैं जो उसे सुनाई देने योग्य बनाते हैं। पहली क्लिक को मूल ध्वनि और तीसरी को उसका लौटना मानिए, क्योंकि कान को दो घटनाएँ सुनने के लिए उनके बीच लगभग दसवाँ हिस्सा सेकंड का अंतर चाहिए। पट्ट को शर्त मानिए, क्योंकि प्रतिध्वनि के लिए बड़ी।"
     },
+    "rx/c9_cell_2_18_meiosis_8k.webp|c9_cell/2.18": {
+      "en": "Section 2.18 covers meiosis, the cell division that halves the chromosome number to form gametes. This ultra-realistic plate walks the complete meiosis process: interphase with DNA replication, prophase I where homologous chromosomes form tetrads and cross over, metaphase I where pairs align at the equator, anaphase I where homologues separate, telophase I producing two haploid cells, meiosis II where sister chromatids separate, and the final four haploid gametes. Each stage is labelled so the full reduction-division process can be followed step by step.",
+      "hi": "खंड 2.18 अर्धसूत्री को कवर करता है, जो युग्मक बनाने के लिए गुणसूत्र संख्या आधा कर देती है। यह अति-वास्तविक प्लेट पूरी अर्धसूत्री प्रक्रिया दिखाती है: DNA प्रतिकृति वाली अंतरावस्था, टेट्राड और पारगमन वाली पूर्वावस्था I, जोड़ी सटी हुई मध्यावस्था I, समजात अलग होने वाली पश्चावस्था I, दो अर्धगुणसूत्री कोशिकाओं वाली अंतिमावस्था I, बहन क्रोमैटिड अलग होने वाली अर्धसूत्री II, और अंतिम चार अर्धगुणसूत्री युग्मक। प्रत्येक चरण को लेबल किया गया है ताकि पूरी अपभेदन प्रक्रिया को चरण-दर-चरण قوغा जा सके।"
+    },
     "rx/c9_cell_2_1_hooke_microscope.webp|c9_cell/2.2": {
       "en": "Section 2.2 is about the discovery of the cell, and this plate is its central evidence. Hooke's candle-lit microscope stands beside the cork slice he cut, and the box-like cells he named are shown as the honeycomb pattern he actually saw. Read the candle as the light source of that first instrument, the body tube and objective lens as.",
       "hi": "खंड 2.2 कोशिका की खोज का है, और यह चित्र उसका प्रमुख प्रमाण है। हुक का मोमबत्ती-सहित सूक्ष्मदर्शी उनके उतारे कॉर्क की परत के बगल में खड़ा है, और बक्से-जैसे कोशिकाएँ जो उन्होंने नाम दिया, वही मधुकोश-आकृति दिखाती हैं जिसे उन्होंने देखा। मोमबत्ती को उस पहले यंत्र की प्रकाश-स्रोत के रूप में पढ़ें, नलिका और अभिदृश्यक लेंस।"
@@ -3164,10 +3168,6 @@
     "rx/cell_cycle_division--4.webp|c9_cell/2.17": {
       "en": "Section 2.17 covers mitosis. This plate shows the anaphase stage of mitosis: the spindle fibres shorten, pulling the sister chromatids apart towards opposite poles of the cell, and each pole is gathering an identical set of chromosomes so that the two resulting daughter cells will each carry the same genetic information as the parent.",
       "hi": "खंड 2.17 समसूत्री को कवर करता है। यह चित्र समसूत्री की पश्चावस्था दिखाता है: तर्कु तंतु लाल होते हैं, बांध क्रोमैटिड को विपरीत ध्रुवों की ओर खींचते हैं, और प्रत्येक ध्रुव समान गुणसूत्र समूह एकत्र कर रहा है ताकि दोनों संतति कोशिकाएँ प्रत्येक जनक के समान जीन की जानकारी ले सकें।"
-    },
-    "rx/cell_cycle_division--6.webp|c9_cell/2.18": {
-      "en": "Section 2.18 covers meiosis, the division that halves the chromosome number to form gametes. This plate captures the defining moment: a homologous pair of chromosomes coming together to form a tetrad and undergoing crossing over at the chiasma, where segments of genetic material are exchanged between the maternal and paternal chromosomes, creating new combinations.",
-      "hi": "खंड 2.18 अर्धसूत्री को कवर करता है, जो युग्मक बनाने के लिए गुणसूत्र संख्या आधा कर देती है। यह चित्र महत्वपूर्ण क्षण दिखाता है: सम-युग्मक गुणसूत्रों का जोड़ी टेट्राड बनाकर हुएज पर पारगमन करती है, जहाँ मातृक और पैतृक गुणसूत्रों के बीच जेनेटिक सामग्री के खंड बदल जाते हैं, नए संयोजन बनते हैं。"
     },
     "rx/cell_cycle_division.webp|c9_cell/2.17": {
       "en": "Section 2.17 covers mitosis, the division that gives two identical daughter cells. This plate walks the full mitotic timeline in sequence: interphase where the cell prepares and replicates its chromosomes, prophase where the spindle forms, metaphase where chromosomes line up at the equator, anaphase where chromatids separate,.",
@@ -6569,6 +6569,92 @@
         "w": 250,
         "x": 1024,
         "y": 14
+      }
+    ],
+    "rx/c9_cell_2_18_meiosis_8k.webp": [
+      {
+        "anchor_x": 150,
+        "anchor_y": 200,
+        "en": "Interphase (DNA replication)",
+        "h": 60,
+        "hi": "अंतरावस्था (DNA प्रतिकृति)",
+        "info_en": "Before meiosis begins, the cell replicates its DNA during interphase. Each chromosome is copied into two sister chromatids held together at the centromere.",
+        "info_hi": "अर्धसूत्री शुरू होने से पहले, कोशिका अंतरावस्था में अपने DNA की प्रतिकृति बनाती है। प्रत्येक गुणसूत्र दो बहन क्रोमैटिडों में बदल जाता है जो केंद्रक के पाससाथ रहते हैं।",
+        "w": 260,
+        "x": 30,
+        "y": 60
+      },
+      {
+        "anchor_x": 460,
+        "anchor_y": 200,
+        "en": "Prophase I (tetrad & crossing over)",
+        "h": 60,
+        "hi": "पूर्वावस्था I (टेट्राड और पारगमन)",
+        "info_en": "In prophase I, homologous chromosomes pair up to form a tetrad. Crossing over occurs at chiasmata, where segments of DNA are exchanged between non-sister chromatids, creating genetic variation.",
+        "info_hi": "पूर्वावस्था I में, समजात गुणसूत्र टेट्राड बनाते हैं। हुएज पर पारगमन होता है, जहाँ अनन-बहन क्रोमैटिडों के बीच DNA के खंड बदलते हैं, जिससे जेनेटिक विविधता बनती है।",
+        "w": 300,
+        "x": 310,
+        "y": 60
+      },
+      {
+        "anchor_x": 750,
+        "anchor_y": 200,
+        "en": "Metaphase I (pairs align)",
+        "h": 60,
+        "hi": "मध्यावस्था I (जोड़ी सटी है)",
+        "info_en": "In metaphase I, homologous pairs align along the equatorial plate. Spindle fibres attach to each chromosome, preparing them for separation.",
+        "info_hi": "मध्यावस्था I में, समजात जोड़ी मध्य रेखा पर सटी होती है। तर्कु तंतु प्रत्येक गुणसूत्र से जुड़ते हैं, оларды अलग होने के लिए तैयार करते हैं。",
+        "w": 260,
+        "x": 630,
+        "y": 60
+      },
+      {
+        "anchor_x": 1050,
+        "anchor_y": 200,
+        "en": "Anaphase I (homologues separate)",
+        "h": 60,
+        "hi": "पश्चावस्था I (समजात अलग होते)",
+        "info_en": "In anaphase I, homologous chromosomes are pulled apart to opposite poles. Unlike mitosis, sister chromatids stay together at this stage.",
+        "info_hi": "पश्चावस्था I में, समजात गुणसूत्र विपरीत ध्रुवों की ओर खींचे जाते हैं। समसूत्री के विपरीत, बहन क्रोमैटिड इसअवस्था में साथ रहते हैं。",
+        "w": 280,
+        "x": 910,
+        "y": 60
+      },
+      {
+        "anchor_x": 180,
+        "anchor_y": 480,
+        "en": "Telophase I (two haploid cells)",
+        "h": 60,
+        "hi": "अंतिमावस्था I (दो अर्धगुणसूत्री कोशिकाएँ)",
+        "info_en": "In telophase I, the cell divides into two haploid cells. Each cell has half the original chromosome number, but each chromosome still consists of two sister chromatids.",
+        "info_hi": "अंतिमावस्था I में, कोशिका दो अर्धगुणसूत्री कोशिकाओं में विभाजित होती है। प्रत्येक कोशिका में मूल गुणसूत्र संख्या आधी होती है, लेकिन प्रत्येक गुणसूत्र दो बहन क्रोमैटिडों वाला होता है।",
+        "w": 300,
+        "x": 30,
+        "y": 400
+      },
+      {
+        "anchor_x": 600,
+        "anchor_y": 480,
+        "en": "Meiosis II (sister chromatids separate)",
+        "h": 60,
+        "hi": "अर्धसूत्री II (बहन क्रोमैटिड अलग)",
+        "info_en": "Meiosis II resembles mitosis: the two cells divide again, separating sister chromatids. This results in four haploid cells, each with a single set of chromosomes.",
+        "info_hi": "अर्धसूत्री II समसूत्री से मिलती-जुलती है: दो कोशिकाएँ फिर विभाजित होती हैं, बहन क्रोमैटिड अलग होती हैं। इसके परिणाम में चार अर्धगुणसूत्री कोशिकाएँ बनती हैं, प्रत्येक में एक सेट गुणसूत्र होता है।",
+        "w": 300,
+        "x": 450,
+        "y": 400
+      },
+      {
+        "anchor_x": 1050,
+        "anchor_y": 520,
+        "en": "Four haploid gametes",
+        "h": 60,
+        "hi": "चार अर्धगुणसूत्री युग्मक",
+        "info_en": "The final result of meiosis is four haploid gametes. Each gamete carries half the chromosome number of the original parent cell, ready for fertilisation.",
+        "info_hi": "अर्धसूत्री का अंतिम परिणाम चार अर्धगुणसूत्री युग्मक हैं। प्रत्येक युग्मक में मूल जनक कोशिका की आधी गुणसूत्र संख्या होती है, निषेचन के लिए तैयार।",
+        "w": 280,
+        "x": 850,
+        "y": 400
       }
     ],
     "rx/c9_cell_2_1_hooke_microscope.webp": [
@@ -11138,44 +11224,6 @@
         "hi": "क्रोमैटिड अलग खिंचते",
         "info_en": "Chromatids pulled apart: labelled part of the illustration “Mitosis · Anaphase”. Illustrative, not to scale.",
         "info_hi": "क्रोमैटिड अलग खिंचते: “समसूत्री · पश्चावस्था” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 453,
-        "x": 940,
-        "y": 14
-      }
-    ],
-    "rx/cell_cycle_division--6.webp": [
-      {
-        "anchor_x": 621,
-        "anchor_y": 207,
-        "en": "Homologous pair (tetrad)",
-        "h": 66,
-        "hi": "समजात जोड़ी (टेट्राड)",
-        "info_en": "Homologous pair (tetrad): labelled part of the illustration “Meiosis I · Prophase I: pairing and crossing over”. Illustrative, not to scale.",
-        "info_hi": "समजात जोड़ी (टेट्राड): “अर्धसूत्री-I · पूर्वावस्था-I: जोड़ी व विनिमय” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 453,
-        "x": 14,
-        "y": 14
-      },
-      {
-        "anchor_x": 621,
-        "anchor_y": 243,
-        "en": "Crossing over (chiasma)",
-        "h": 66,
-        "hi": "जीन विनिमय (किएज़्मा)",
-        "info_en": "Crossing over (chiasma): labelled part of the illustration “Meiosis I · Prophase I: pairing and crossing over”. Illustrative, not to scale.",
-        "info_hi": "जीन विनिमय (किएज़्मा): “अर्धसूत्री-I · पूर्वावस्था-I: जोड़ी व विनिमय” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 453,
-        "x": 477,
-        "y": 14
-      },
-      {
-        "anchor_x": 859,
-        "anchor_y": 278,
-        "en": "Maternal (red) · paternal (blue)",
-        "h": 66,
-        "hi": "मातृक (लाल) · पैतृक (नीला)",
-        "info_en": "Maternal (red) · paternal (blue): labelled part of the illustration “Meiosis I · Prophase I: pairing and crossing over”. Illustrative, not to scale.",
-        "info_hi": "मातृक (लाल) · पैतृक (नीला): “अर्धसूत्री-I · पूर्वावस्था-I: जोड़ी व विनिमय” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
         "w": 453,
         "x": 940,
         "y": 14

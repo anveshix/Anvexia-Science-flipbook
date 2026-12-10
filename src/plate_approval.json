@@ -4,7 +4,7 @@
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1823 labels, all with Devanagari Hindi",
+   "detail": "1827 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -888,6 +888,22 @@
    ],
    "sha256": "d051745d7ea33e960c2652550cc3d3c85cb4ad993782d20f86788994fd8ae9af",
    "width": 1376
+  },
+  {
+   "bytes": 175096,
+   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
+   "file": "rx/c9_cell_2_18_meiosis_8k.webp",
+   "height": 768,
+   "id": "c9_cell_2_18_meiosis_8k",
+   "labels": 7,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.18"
+    }
+   ],
+   "sha256": "86dc83328c266063d73f5b8fafb7cd7fb5f10c732194b95adab4eea4731aa41b",
+   "width": 1408
   },
   {
    "bytes": 63482,
@@ -2171,22 +2187,6 @@
     }
    ],
    "sha256": "c0f096971b33dc530d02f8123f7a40d07011aa554bc2fdcee110a1bb08cb059e",
-   "width": 1258
-  },
-  {
-   "bytes": 11398,
-   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
-   "file": "rx/cell_cycle_division--6.webp",
-   "height": 698,
-   "id": "cell_cycle_division--6",
-   "labels": 3,
-   "sections": [
-    {
-     "chapter": "c9_cell",
-     "section": "2.18"
-    }
-   ],
-   "sha256": "51f79ead73a0e940e4a2e5d16c485e65766a0cbdf5e644d3d5c31422e75ce368",
    "width": 1258
   },
   {
@@ -6849,15 +6849,15 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 26147362,
+  "bytes": 26311060,
   "chapters": 33,
   "creditsRecorded": 205,
   "dimensions": {
-   "1258x698": 78,
+   "1258x698": 77,
    "1376x768": 91,
-   "1408x768": 231
+   "1408x768": 232
   },
-  "labels": 1823,
+  "labels": 1827,
   "plates": 400,
   "sections": 298,
   "uniqueSha256": 400
