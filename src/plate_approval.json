@@ -1,5 +1,5 @@
 {
- "approvedAt": "2026-12-09",
+ "approvedAt": "2026-12-10",
  "approvedBy": "Anvexia repository owner",
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
@@ -16,7 +16,7 @@
    "ok": true
   },
   "sectionMapping": {
-   "detail": "33 chapters / 288 sections",
+   "detail": "33 chapters / 295 sections",
    "ok": true
   },
   "uniqueContent": {
@@ -163,7 +163,7 @@
   },
   {
    "bytes": 93918,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/bacteriophage_virus.webp",
    "height": 768,
    "id": "bacteriophage_virus",
@@ -171,7 +171,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.3"
+     "section": "2.10"
     },
     {
      "chapter": "c9_disease",
@@ -327,7 +327,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.10"
+     "section": "2.17"
     }
    ],
    "sha256": "a3b04db1ad00897660d0520f1df17bb4ce45e0c3f3eda0a62ac10f1870dbaf3f",
@@ -335,7 +335,7 @@
   },
   {
    "bytes": 43296,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/bioreactor_growth_curve.webp",
    "height": 768,
    "id": "bioreactor_growth_curve",
@@ -343,7 +343,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.11"
+     "section": "2.18"
     }
    ],
    "sha256": "ea39aadb975781f5363f2facc9e2c90076ccc614820b3ca7bdee18db48bd4e1e",
@@ -867,7 +867,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.10"
+     "section": "2.17"
     }
    ],
    "sha256": "920ccf43bf8e00bad077409a09e8a6d88c4603849fbdff774d2b45013da4375b",
@@ -883,7 +883,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.11"
+     "section": "2.18"
     }
    ],
    "sha256": "d051745d7ea33e960c2652550cc3d3c85cb4ad993782d20f86788994fd8ae9af",
@@ -899,7 +899,11 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.1"
+     "section": "2.2"
+    },
+    {
+     "chapter": "c9_cell",
+     "section": "2.5"
     }
    ],
    "sha256": "e7cc47812b1b620205ec247f8e621776c916838ee9dfae71e61544bebe7fa432",
@@ -915,7 +919,11 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.2"
+     "section": "2.4"
+    },
+    {
+     "chapter": "c9_cell",
+     "section": "2.7"
     }
    ],
    "sha256": "f6bffcbf681fd33f622786bb99c90977ff14665e119528d709aea025a1a0b37d",
@@ -931,7 +939,11 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.2"
+     "section": "2.4"
+    },
+    {
+     "chapter": "c9_cell",
+     "section": "2.7"
     }
    ],
    "sha256": "d92b3c3771b467b1665ff4aad566fc87ae2ad887d92e0f522011d76488f6d4a0",
@@ -947,7 +959,11 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.2"
+     "section": "2.7"
+    },
+    {
+     "chapter": "c9_cell",
+     "section": "2.8"
     }
    ],
    "sha256": "1bb1855d827ffff04e43366a9bf11ef74c55198c4eb413e95cc81d1f071a488e",
@@ -963,7 +979,11 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.2"
+     "section": "2.6"
+    },
+    {
+     "chapter": "c9_cell",
+     "section": "2.9"
     }
    ],
    "sha256": "020a4d33c0e086dcd95de2eb2f6553728e7254485f76b9adfe1380b9121cd833",
@@ -979,7 +999,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.3"
+     "section": "2.10"
     }
    ],
    "sha256": "4ffff0ff304c86b86952169cab59cf25f6c0b14c0b2ce3c6501cab5d439b42d4",
@@ -995,7 +1015,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.3"
+     "section": "2.10"
     }
    ],
    "sha256": "30f8d43a5fe5502e9b32640416aadedfd08b19827d9c380a23efdd151dfeb75d",
@@ -1011,7 +1031,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.4"
+     "section": "2.11"
     }
    ],
    "sha256": "39d402da70fff375a39f2bf59c0163b16a30d2ed2e238c48f330f1edca5e5413",
@@ -1027,7 +1047,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.4"
+     "section": "2.11"
     }
    ],
    "sha256": "c5e65b28d5b35be40a2c296164baad073b1afde31727d754cbee0bea1f0b3a69",
@@ -1043,7 +1063,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.5"
+     "section": "2.12"
     }
    ],
    "sha256": "c1c571ae157cee74fab201fba79ee19a63eabaa1563575e94421521d4361e1fd",
@@ -1059,7 +1079,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.5"
+     "section": "2.12"
     }
    ],
    "sha256": "a1a5ba2b0e0486a947b9de76f31fb1abc4b10344f0ea322abea416efbb07baa2",
@@ -1075,7 +1095,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.6"
+     "section": "2.13"
     }
    ],
    "sha256": "987fa351378bea2c418b7dd24db94bb158479761e986576c51254da1020b9c8d",
@@ -1091,7 +1111,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.7"
+     "section": "2.14"
     }
    ],
    "sha256": "a90b1f0332e9d58c0caddcc71fa99352153cda359b93a5a21fcba19d0de19214",
@@ -1107,7 +1127,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.8"
+     "section": "2.15"
     }
    ],
    "sha256": "b9f9ae8cbbe8ec74d05bc6fb6662cdb78135b0f233591ede6ed73062f18dc809",
@@ -1123,7 +1143,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.8"
+     "section": "2.15"
     }
    ],
    "sha256": "55afa5c042786ef71be661f2358865ed56773dbea0859afda917d2bc59eca3a6",
@@ -1139,7 +1159,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.9"
+     "section": "2.16"
     }
    ],
    "sha256": "825d92abfe13641653a149190086688a3464a44777756afc65dd12dc07807ba5",
@@ -1156,6 +1176,10 @@
     {
      "chapter": "c9_cell",
      "section": "2.1"
+    },
+    {
+     "chapter": "c9_cell",
+     "section": "2.5"
     }
    ],
    "sha256": "ad0272cd5cf6787b6cc78befad30332ec70a8da00a2cbc1601d8e321455a1e04",
@@ -2079,7 +2103,7 @@
   },
   {
    "bytes": 131678,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_animal.webp",
    "height": 768,
    "id": "cell_animal",
@@ -2087,7 +2111,11 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.2"
+     "section": "2.6"
+    },
+    {
+     "chapter": "c9_cell",
+     "section": "2.8"
     }
    ],
    "sha256": "5bfa8b9134a0b6f3645435ea6d46df9cf00fbc6603a3b4467eb81f3278a326e3",
@@ -2095,7 +2123,7 @@
   },
   {
    "bytes": 12140,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_cycle_division--3.webp",
    "height": 698,
    "id": "cell_cycle_division--3",
@@ -2103,7 +2131,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.9"
+     "section": "2.16"
     }
    ],
    "sha256": "6c73dc50d767f6584c307266e1e39e8946fc2d536cea2ee44d225e4d3ec69b67",
@@ -2111,7 +2139,7 @@
   },
   {
    "bytes": 13834,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_cycle_division--4.webp",
    "height": 698,
    "id": "cell_cycle_division--4",
@@ -2119,7 +2147,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.9"
+     "section": "2.16"
     }
    ],
    "sha256": "c0f096971b33dc530d02f8123f7a40d07011aa554bc2fdcee110a1bb08cb059e",
@@ -2127,7 +2155,7 @@
   },
   {
    "bytes": 11398,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_cycle_division--6.webp",
    "height": 698,
    "id": "cell_cycle_division--6",
@@ -2135,7 +2163,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.9"
+     "section": "2.16"
     }
    ],
    "sha256": "51f79ead73a0e940e4a2e5d16c485e65766a0cbdf5e644d3d5c31422e75ce368",
@@ -2143,7 +2171,7 @@
   },
   {
    "bytes": 101686,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_cycle_division.webp",
    "height": 768,
    "id": "cell_cycle_division",
@@ -2151,7 +2179,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.9"
+     "section": "2.16"
     }
    ],
    "sha256": "78764c5d68a947d7268f48a8d1177b5ea20601fb544851b451956c42d89cd6d8",
@@ -2159,7 +2187,7 @@
   },
   {
    "bytes": 8272,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_membrane--1.webp",
    "height": 698,
    "id": "cell_membrane--1",
@@ -2167,7 +2195,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.4"
+     "section": "2.11"
     }
    ],
    "sha256": "04d899b0d2b44d7d04a33a7cedcd1e7456ed472044985a1c59a6bb6ec6e8bbfe",
@@ -2175,7 +2203,7 @@
   },
   {
    "bytes": 8430,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_membrane--2.webp",
    "height": 698,
    "id": "cell_membrane--2",
@@ -2183,7 +2211,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.4"
+     "section": "2.11"
     }
    ],
    "sha256": "7ddec0e087772214ac64ec2f16979a817df7ed6ca3185cc89c8e8ab929e81dd8",
@@ -2191,7 +2219,7 @@
   },
   {
    "bytes": 184730,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_membrane.webp",
    "height": 768,
    "id": "cell_membrane",
@@ -2199,7 +2227,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.4"
+     "section": "2.11"
     }
    ],
    "sha256": "6ff5d705e16a5a32be39324449b5c28ee132c89253ee4afbaf025cf6970eb9a1",
@@ -2207,7 +2235,7 @@
   },
   {
    "bytes": 119984,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_mitochondria.webp",
    "height": 768,
    "id": "cell_mitochondria",
@@ -2215,7 +2243,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.7"
+     "section": "2.14"
     }
    ],
    "sha256": "339f347ab570f44f5b5b4c0d5ff6de9071eaf17267699c6a3073e5e2f1b01c05",
@@ -2223,7 +2251,7 @@
   },
   {
    "bytes": 174776,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_nucleus.webp",
    "height": 768,
    "id": "cell_nucleus",
@@ -2231,7 +2259,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.6"
+     "section": "2.13"
     }
    ],
    "sha256": "f178e72f8f5dc5cb6aff1a9d94a8800b411f3ec37bfddbfb473fd60fc5e78500",
@@ -2239,7 +2267,7 @@
   },
   {
    "bytes": 157282,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_organelles.webp",
    "height": 768,
    "id": "cell_organelles",
@@ -2247,7 +2275,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.8"
+     "section": "2.15"
     }
    ],
    "sha256": "1fe38fe36b4dba0b527e6e98825cd91230807dc0c34ce7b74bdabeb25d2c513f",
@@ -2255,7 +2283,7 @@
   },
   {
    "bytes": 135332,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/cell_plant.webp",
    "height": 768,
    "id": "cell_plant",
@@ -2263,11 +2291,15 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.2"
+     "section": "2.6"
     },
     {
      "chapter": "c9_cell",
-     "section": "2.5"
+     "section": "2.9"
+    },
+    {
+     "chapter": "c9_cell",
+     "section": "2.12"
     }
    ],
    "sha256": "76b7099409299a4631c3f7ceb12ff12b3e007187b20880ebb2e160393cda7708",
@@ -2343,7 +2375,7 @@
   },
   {
    "bytes": 92422,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/chromosome_structure.webp",
    "height": 768,
    "id": "chromosome_structure",
@@ -2355,7 +2387,7 @@
     },
     {
      "chapter": "c9_cell",
-     "section": "2.6"
+     "section": "2.13"
     }
    ],
    "sha256": "d89a88b8d1bf142959479477c2af7109cce81088a2f2e5252f4a8331f855e25d",
@@ -2559,7 +2591,7 @@
   },
   {
    "bytes": 31000,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/compound_microscope.webp",
    "height": 768,
    "id": "compound_microscope",
@@ -2567,7 +2599,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.1"
+     "section": "2.3"
     }
    ],
    "sha256": "72f0c03cbcfc59e4fe4a53c4a167e359fe11ac0d547dfa9348dd996840ac6c7b",
@@ -2823,12 +2855,16 @@
   },
   {
    "bytes": 76060,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/diffusion.webp",
    "height": 768,
    "id": "diffusion",
    "labels": 5,
    "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.11"
+    },
     {
      "chapter": "c9_matter",
      "section": "1.2"
@@ -4895,7 +4931,7 @@
   },
   {
    "bytes": 40848,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/microscope_resolution.webp",
    "height": 768,
    "id": "microscope_resolution",
@@ -4903,7 +4939,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.1"
+     "section": "2.3"
     }
    ],
    "sha256": "a6493bf296b1802e89bb8754b9dd6fb3f042386fc3b40069da71576ef27748ba",
@@ -5423,7 +5459,7 @@
   },
   {
    "bytes": 101634,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/osmosis_tonicity.webp",
    "height": 768,
    "id": "osmosis_tonicity",
@@ -5431,7 +5467,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.4"
+     "section": "2.11"
     }
    ],
    "sha256": "aeac5958425781f6ccfee03ed3d7c2955270c624bf91c903e239cedfa82df840",
@@ -5555,7 +5591,7 @@
   },
   {
    "bytes": 109222,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/photosynthesis.webp",
    "height": 768,
    "id": "photosynthesis",
@@ -5571,7 +5607,7 @@
     },
     {
      "chapter": "c9_cell",
-     "section": "2.7"
+     "section": "2.14"
     }
    ],
    "sha256": "3c12951391a5e51306f69cf846e1d72460ee91fde8e6872b71bed6f841e18cfd",
@@ -5767,7 +5803,7 @@
   },
   {
    "bytes": 48416,
-   "credit": "",
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/recombinant_insulin.webp",
    "height": 768,
    "id": "recombinant_insulin",
@@ -5775,7 +5811,7 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.11"
+     "section": "2.18"
     }
    ],
    "sha256": "267f97c87cde5527d536e5f59f394971b0666c0ca72e881988bb38d0f5fecb58",
@@ -6795,7 +6831,7 @@
  "summary": {
   "bytes": 25763864,
   "chapters": 33,
-  "creditsRecorded": 183,
+  "creditsRecorded": 204,
   "dimensions": {
    "1258x698": 78,
    "1376x768": 91,
@@ -6803,7 +6839,7 @@
   },
   "labels": 1813,
   "plates": 399,
-  "sections": 288,
+  "sections": 295,
   "uniqueSha256": 399
  }
 }

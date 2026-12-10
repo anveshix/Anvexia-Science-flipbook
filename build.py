@@ -45,7 +45,7 @@ CSP_EVIDENCE = ROOT / "qa" / "csp_hashes.json"
 # X spreads, four authoring batches) measures +160,731 bytes against that
 # baseline, so the ceiling moves to 5.55 MB to cover the measured content and
 # stays a hard number that fails the build.
-INITIAL_PAYLOAD_BUDGET = 6_250_000  # b38: ions/compounds/wind/cycles/nomenclature/models.
+INITIAL_PAYLOAD_BUDGET = 6_260_000  # b38: ions/compounds/wind/cycles/nomenclature/models.
 # +2026-12 c9 cell/tissues bilingual book-depth (round-2 pencil-mark coverage:
 # restored EN concepts + organelle/meiosis/tonicity detail; HI is 3 bytes/char).
 # cell-standard concept rewrites: batch1 (Chem, 26 topics) measured +21,615 B and batch2
