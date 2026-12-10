@@ -1282,7 +1282,7 @@
     "rx/contraceptive_methods_overview.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/controlled_experiment_evidence.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/conventional_vs_nonconventional.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
-    "rx/diffusion.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+    "rx/diffusion.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-03)",
     "rx/dihybrid_cross_punnett.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/direct_vs_alternating_current.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/disease_prevention_immunity.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
@@ -2060,8 +2060,8 @@
       "hi": "पूरा जलवायु-यंत्र एक फ्रेम में, और चिह्न कारण से परिणाम तक क्रम में हैं। भूमध्य रेखा पर सीधा तापन ऊर्जा वहीं केंद्रित करता है जहाँ सूर्य सिर पर है, जबकि ध्रुवों की तिरछी किरणें वही ऊर्जा पतली फैला देती हैं। झुका अक्ष ही कारण है कि यह पैटर्न वर्ष भर एक जगह नहीं रहता बल्कि खिसकता है, जिससे ऋतुएँ बनती हैं।।"
     },
     "rx/diffusion.webp": {
-      "en": "A beaker of water and a few crystals at the bottom show a process nobody watches happen, and the five pins mark what to look for. The copper sulphate crystals are dropped into still water and stay at the bottom at first, because sinking is faster than dissolving. Then the blue colour spreads upward without anything stirring it, which is the.",
-      "hi": "जल से भरा बीकर और तले पर कुछ क्रिस्टल ऐसी प्रक्रिया दिखाते हैं जिसे कोई होते नहीं देखता, और पाँच चिह्न बताते हैं कि क्या देखना है। कॉपर सल्फेट के क्रिस्टल शांत जल में डाले जाते हैं और पहले तले पर रहते हैं, क्योंकि डूबना घुलने से तेज़ है। फिर नीला रंग बिना किसी हिलाए ऊपर की ओर फैलता है, और।"
+      "en": "A clear glass beaker of still water holds a small cluster of blue copper sulphate crystals at its bottom, and the five pins mark what to look for. The crystals rest on the base at first because sinking is faster than dissolving. Then the blue colour spreads upward through the water on its own, with nothing stirring it, as dissolved particles move from a region of higher concentration near the crystals to regions of lower concentration above. That spontaneous net spreading of particles, driven by their random motion, is diffusion, and it continues until the colour is evenly mixed. No energy is spent by the water itself; temperature and the medium only change how fast the spreading happens.",
+      "hi": "एक साफ़ बीकर में शांत पानी है और इसके तले पर नीले तांबे सल्फेट क्रिस्टल की एक छोट सी जमा है, और पाँच चिह्न बताते हैं कि क्या देखना है। क्रिस्टल पहले तले पर रहते हैं क्योंकि डूबना घुलने से तेज़ है। फिर नीला रंग बिना किसी हिलाए पानी के माध्यम से ऊपर की ओर फैलता है, जब घुले अणु क्रिस्टलों के पास उच्च सांद्रता के क्षेत्र से ऊपर के कम सांद्रता के क्षेत्र की ओर चलते हैं। कणों के यादृच्छिक गति से होने वाली इस स्वतःस्फूर्त शुद्ध फैलाव प्रक्रिया को विसरण कहते हैं, और यह तब तक चलता है जब तक रंग समान रूप से मिश्रित न हो जाए। पानी स्वयं कोई ऊर्जा नहीं खर्च करता; तापमान और माध्यम बस यह बताते हैं कि यह कितना तेज़ होता है।"
     },
     "rx/digestive_intestine.webp": {
       "en": "The small intestine is where absorption actually happens, and the villi are the reason it can happen fast enough to keep you alive. Each finger-like fold multiplies the surface, and inside each one is a capillary network that carries away the sugars and amino acids as they arrive. Length and surface are the theme of the plate: the small.",
@@ -3234,12 +3234,12 @@
       "hi": "खंड 13.3 सतह से अंतःक्रिया का है, और चारों चिह्न ज्यामिति को तापमान में बदल देते हैं। सूर्य की ओर सीधा पड़ने वाला भाग वही पुंज छोटे क्षेत्र पर पाता है, इसलिए प्रति वर्ग मीटर ऊर्जा अधिक; तिरछा पड़ने वाला भाग वही पुंज बड़े क्षेत्र पर फैला देता है, इसलिए कम। सतह-भाग वाले चिह्न को स्थानीय चर मानिए,।"
     },
     "rx/diffusion.webp|c9_cell/2.11": {
-      "en": "Section 2.11 explains plasma membrane permeability through diffusion and osmosis, and this diffusion plate is the visual model for the process. Molecules spread from a region of higher concentration to one of lower concentration until they are evenly distributed, without any energy input from the cell. Read the moving particles as the random motion that.",
-      "hi": "खंड 2.11 प्लाज्मा झिल्ली की पारगम्यता को परासरण और परासरण द्वारा समझाता है, और यह परासरण चित्र इस प्रक्रिया का दृश्य मॉडल है। अणु उच्च सघनता के क्षेत्र से कम सघनता के क्षेत्र की ओर फैलते हैं जब तक कि वे समान रूप से वितरित न हो जाएं, कोशिका से किसी ऊर्जा निवेश के बिना। चलते अणुओं को उस अव्यवस्थित।"
+      "en": "Section 2.11 uses this diffusion plate as its visual model for how substances cross the plasma membrane. The blue colour spreading through the water is the same net movement seen at the molecular level: dissolved particles drift from a region of higher concentration, near the crystals, to regions of lower concentration above, with no energy spent by the cell. Small molecules cross the plasma membrane in exactly this way by diffusion, while water crosses by osmosis, the diffusion of water through a selectively permeable membrane. Both are passive processes, and the spreading continues until the concentration is even on both sides of the membrane.",
+      "hi": "खंड 2.11 यह विसरण चित्र प्लाज्मा झिल्ली पार करने के तरीके के दृश्य रूप के रूप में उपयोग करता है। पानी में फैलते नीले रंग की तरह अणुओं के स्तर पर यही शुद्ध गति होती है: घुले अणु क्रिस्टलों के पास उच्च सांद्रता के क्षेत्र से ऊपर के कम सांद्रता के क्षेत्र की ओर घूमते हैं, कोशिका द्वारा कोई ऊर्जा नहीं खर्च होती। छोटे अणु इसी तरह विसरण द्वारा प्लाज्मा झिल्ली पार करते हैं, जबकि पानी परासरण द्वारा पार करता है — चयनात्मक रूप से पारगम्य झिल्ली से होकर पानी का विसरण। दोनों निष्क्रिय प्रक्रियाएँ हैं, और यह फैलाव तब तक चलता है जब तक झिल्ली के दोनों तरफ सांद्रता समान न हो जाए।"
     },
     "rx/diffusion.webp|c9_matter/1.2": {
-      "en": "Section 1.2 of the Matter chapter studies the behaviour of particles in mixtures, and this diffusion plate shows the same process the cell section describes. Molecules spread from a region of higher concentration to one of lower concentration until evenly distributed, without energy input. Read the moving particles as the random.",
-      "hi": "matter अध्याय का खंड 1.2 मिश्रणों में अणुओं के व्यवहार का अध्ययन करता है, और यह परासरण चित्र वही प्रक्रिया दिखाता है जिसका कोशिका खंड वर्णन करता है। अणु उच्च सघनता के क्षेत्र से कम सघनता के क्षेत्र की ओर फैलते हैं जब तक समान रूप से वितरित न हो जाएं, ऊर्जा निवेश के बिना। चलते अणुओं को उस अव्यवस्थित ताप-गति के रूप में पढ़ें।"
+      "en": "Section 1.2 studies the behaviour of particles in matter, and this diffusion plate shows that behaviour directly. The blue colour spreading upward through the still water is the particles of the dissolved crystal moving from a region of higher concentration at the bottom to regions of lower concentration above, by their own random motion and without any stirring or energy input. This net intermingling of particles of two different substances — here the crystal and the water — is diffusion. It is faster at higher temperatures, because the particles gain kinetic energy and move more quickly.",
+      "hi": "खंड 1.2 द्रव्य के कणों के व्यवहार का अध्ययन करता है, और यह विसरण चित्र वह व्यवहार सीधा दिखाता है। शांत पानी में ऊपर की ओर फैलता नीला रंग घुले क्रिस्टल के कणों का चलना है, जो तले के उच्च सांद्रता क्षेत्र से ऊपर के कम सांद्रता क्षेत्र की ओर अपनी यादृच्छिक गति से और बिना किसी हिलाए या ऊर्जा निवेश के जाते हैं। दो अलग पदार्थों — यहाँ क्रिस्टल और पानी — के कणों का यह शुद्ध मिलााव विसरण है। तापमान बढ़ने पर यह तेज़ होता है, क्योंकि कण गति ऊर्जा प्राप्त कर लेते हैं और तेज़ चलते हैं।"
     },
     "rx/dispersion.webp|c10_eye/10.5": {
       "en": "For refraction through a prism, ignore the spectrum for a moment and read the geometry: light entering one face bends toward the normal inside the glass and away from it at the second face, and because the two faces are not parallel the ray leaves deviated from its original direction rather than merely displaced. The deviation depends on the angle of the.",
@@ -13877,64 +13877,64 @@
     ],
     "rx/diffusion.webp": [
       {
-        "anchor_x": 774,
-        "anchor_y": 269,
         "en": "Beaker",
-        "h": 66,
         "hi": "बीकर",
-        "info_en": "Beaker: labelled part of the illustration “Diffusion”. Illustrative, not to scale.",
-        "info_hi": "बीकर: “विसरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 268,
         "x": 14,
-        "y": 14
+        "y": 14,
+        "w": 268,
+        "h": 66,
+        "anchor_x": 465,
+        "anchor_y": 300,
+        "info_en": "A clear glass beaker holds the still water in which the crystals are placed; it is the container for the diffusion demonstration.",
+        "info_hi": "एक साफ़ बीकर में शांत पानी है, जिसमें क्रिस्टल डाले गए हैं; यह विसरण प्रदर्शन का उपकरण है।"
       },
       {
-        "anchor_x": 845,
-        "anchor_y": 445,
         "en": "Water",
-        "h": 66,
         "hi": "पानी",
-        "info_en": "Water: labelled part of the illustration “Diffusion”. Illustrative, not to scale.",
-        "info_hi": "पानी: “विसरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 268,
         "x": 292,
-        "y": 14
+        "y": 14,
+        "w": 268,
+        "h": 66,
+        "anchor_x": 880,
+        "anchor_y": 420,
+        "info_en": "Still water fills the beaker and is the medium through which the dissolved colour spreads by diffusion.",
+        "info_hi": "बीकर में शांत पानी है; यह वह माध्यम है जिसमें घुले रंग का विसरण से फैलाव होता है।"
       },
       {
-        "anchor_x": 915,
-        "anchor_y": 668,
         "en": "Copper Sulfate Crystals",
-        "h": 66,
         "hi": "तांबा सल्फेट क्रिस्टल",
-        "info_en": "Copper Sulfate Crystals: labelled part of the illustration “Diffusion”. Illustrative, not to scale.",
-        "info_hi": "तांबा सल्फेट क्रिस्टल: “विसरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 268,
         "x": 570,
-        "y": 14
+        "y": 14,
+        "w": 268,
+        "h": 66,
+        "anchor_x": 700,
+        "anchor_y": 715,
+        "info_en": "Blue copper sulphate crystals rest at the bottom of the beaker and are the source of the diffusing particles.",
+        "info_hi": "नीले तांबे सल्फेट क्रिस्टल बीकर के तले पर हैं और फैलते कणों का स्रोत हैं।"
       },
       {
-        "anchor_x": 915,
-        "anchor_y": 353,
         "en": "Diffusing Particles",
-        "h": 66,
         "hi": "फैलते कण",
-        "info_en": "Diffusing Particles: labelled part of the illustration “Diffusion”. Illustrative, not to scale.",
-        "info_hi": "फैलते कण: “विसरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 268,
         "x": 848,
-        "y": 14
+        "y": 14,
+        "w": 268,
+        "h": 66,
+        "anchor_x": 700,
+        "anchor_y": 480,
+        "info_en": "Dissolved particles leave the crystals and drift through the water from higher concentration to lower concentration.",
+        "info_hi": "घुले अणु क्रिस्टल से निकलकर पानी में उच्च सांद्रता से कम सांद्रता की ओर फैलते हैं।"
       },
       {
-        "anchor_x": 986,
-        "anchor_y": 499,
         "en": "Blue Colour Spreading",
-        "h": 66,
         "hi": "नीला रंग फैलता है",
-        "info_en": "Blue Colour Spreading: labelled part of the illustration “Diffusion”. Illustrative, not to scale.",
-        "info_hi": "नीला रंग फैलता है: “विसरण” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 268,
         "x": 1126,
-        "y": 14
+        "y": 14,
+        "w": 268,
+        "h": 66,
+        "anchor_x": 620,
+        "anchor_y": 330,
+        "info_en": "The blue colour spreads upward through the water on its own, with nothing stirring it — the visible result of diffusion.",
+        "info_hi": "नीला रंग बिना किसी हिलाए पानी के माध्यम से ऊपर की ओर फैलता है — विसरण का स्पष्ट परिणाम।"
       }
     ],
     "rx/digestive_intestine.webp": [

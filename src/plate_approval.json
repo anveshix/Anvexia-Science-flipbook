@@ -2882,8 +2882,8 @@
    "width": 1408
   },
   {
-   "bytes": 76060,
-   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+   "bytes": 63262,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-03)",
    "file": "rx/diffusion.webp",
    "height": 768,
    "id": "diffusion",
@@ -2898,7 +2898,7 @@
      "section": "1.2"
     }
    ],
-   "sha256": "8ca9d2e3e5c9fb5098b8173504250f8dda9b3ecbb542be6361d1e5a45de08aa8",
+   "sha256": "0a7db6c3c90fa7283c8da7377a070cf5ee6f3b3699c46e02577c14421a096763",
    "width": 1408
   },
   {
@@ -6857,7 +6857,7 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 27064276,
+  "bytes": 27051478,
   "chapters": 33,
   "creditsRecorded": 208,
   "dimensions": {
