@@ -4,7 +4,7 @@
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1813 labels, all with Devanagari Hindi",
+   "detail": "1822 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -20,11 +20,11 @@
    "ok": true
   },
   "uniqueContent": {
-   "detail": "399 unique SHA-256",
+   "detail": "400 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "399 plates",
+   "detail": "400 plates",
    "ok": true
   }
  },
@@ -1083,6 +1083,22 @@
     }
    ],
    "sha256": "a1a5ba2b0e0486a947b9de76f31fb1abc4b10344f0ea322abea416efbb07baa2",
+   "width": 1408
+  },
+  {
+   "bytes": 60950,
+   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific diagram)",
+   "file": "rx/c9_cell_2_6_annotated_plant_animal.webp",
+   "height": 768,
+   "id": "c9_cell_2_6_annotated_plant_animal",
+   "labels": 9,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.6"
+    }
+   ],
+   "sha256": "d930a35397af6bc20a161325b506ca4ed64897ee88a15a1ab86bfe7de1fe1dc0",
    "width": 1408
   },
   {
@@ -6833,17 +6849,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 25763864,
+  "bytes": 25824814,
   "chapters": 33,
-  "creditsRecorded": 204,
+  "creditsRecorded": 205,
   "dimensions": {
    "1258x698": 78,
    "1376x768": 91,
-   "1408x768": 230
+   "1408x768": 231
   },
-  "labels": 1813,
-  "plates": 399,
+  "labels": 1822,
+  "plates": 400,
   "sections": 298,
-  "uniqueSha256": 399
+  "uniqueSha256": 400
  }
 }
