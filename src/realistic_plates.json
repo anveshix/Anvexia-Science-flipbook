@@ -664,7 +664,7 @@
         "rx/c9_cell_2_1_hooke_microscope.webp"
       ],
       "2.6": [
-        "rx/c9_cell_2_6_annotated_plant_animal.webp",
+        "rx/c9_cell_2_6_plant_animal_8k.webp",
         "rx/c9_cell_2_2_plant_animal_cell.webp",
         "rx/cell_plant.webp",
         "rx/cell_animal.webp"
@@ -1200,8 +1200,8 @@
     "rx/c9_cell_2_4_plasma_membrane.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_5_cell_wall_vacuole.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_5_plasmolysis.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
-    "rx/c9_cell_2_6_annotated_plant_animal.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific diagram)",
     "rx/c9_cell_2_6_nucleus_chromosomes.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+    "rx/c9_cell_2_6_plant_animal_8k.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/c9_cell_2_7_mitochondria_chloroplast.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_8_er_golgi_lysosome.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-08) · after NCERT Fig. 2.13, Functions of the Golgi apparatus",
     "rx/c9_cell_2_8_ribosome_factory.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
@@ -1619,13 +1619,13 @@
       "en": "Read the three cells left to right as one experiment. The first cell sits in water, so water keeps entering by osmosis and the vacuole presses the living contents firmly against the wall — the cell is turgid, and the rigid wall takes the pressure so the cell does not burst. Move it into a concentrated salt or sugar solution and the balance reverses: water leaves faster than it enters, the vacuole shrinks, and the protoplast pulls away from the wall in a wavy sheet. That shrinking is plasmolysis, and it happens only in living cells, because only a selectively permeable membrane can lose water this way. Put the same cell back in fresh water and the water returns, the protoplast swells against the wall again, and the cell recovers.",
       "hi": "तीन कोशिकाओं को बाएँ से दाएँ एक प्रयोग के रूप में पढ़ें। पहली कोशिका जल में रखी है, इसलिए जल परासरण से अंदर आता रहता है और रिक्तिका जीवित अंदरूनी भागों को भित्ति से दबाए रखती है — कोशिका तनी हुई है, और दृढ़ भित्ति दाब लेती है ताकि कोशिका फटे नहीं। इसे गाढ़े नमक या शर्करा के विलयन में रखें तो संतुलन उलट जाता है: जल निकलना तेज़ हो जाता है, रिक्तिका सिकुड़ जाती है, और प्रोटोप्लास्ट भित्ति से लहरदार परत में पीछे खिंच जाता है। यह सिकुड़न प्लाज्मोलाइसिस कहलाता है, और यह केवल जीवित कोशिकाओं में होता है, क्योंकि केवल चयनात्मक पारगम्य झिल्ली ही इस तरह जल खो सकती है। वही कोशिका यदि ताज़े जल में वापस रखें तो जल लौटता है, प्रोटोप्लास्ट दोबारा भित्ति से लग जाता है और कोशिका स्वस्थ हो जाती है।"
     },
-    "rx/c9_cell_2_6_annotated_plant_animal.webp": {
-      "en": "Section 2.6 compares plant and animal cells side by side in a clear annotated diagram. Every key part is labelled with an arrow pointing directly to it: the cell wall, cell membrane, central vacuole, chloroplast and nucleus in the plant cell; and the cell membrane, nucleus, mitochondria, Golgi apparatus and lysosomes in the animal cell. The side-by-side layout makes it easy to compare which parts are common and which are unique to each cell type.",
-      "hi": "खंड 2.6 पादप और जन्तु कोशिकाओं की तुलना एक स्पष्ट अनुसरणित चित्र में साथ-साथ करता है। प्रत्येक महत्वपूर्ण भाग को तीर से सीधे इशारा किया गया है: पादप कोशिका में कोशिका भित्ति, झिल्ली, केंद्रीय रसकोष, क्लोरोप्लास्ट और केंद्रक; और जन्तु कोशिका में झिल्ली, केंद्रक, सूत्रकणिकाएँ, गॉल्जी उपकरण और लाइसोसोम। साथ-साथ रखे गए यह व्यवस्था से यह स्पष्ट हो जाता है कि कौन से भाग सामान्य हैं और कौन से कोशिका प्रकार के विशेष हैं।"
-    },
     "rx/c9_cell_2_6_nucleus_chromosomes.webp": {
       "en": "The nucleus is a room with a door, and the four pins are read from the outside in. The nuclear pore is the door, letting instructions out to the cytoplasm and building material in, so the room is not sealed. The nucleolus is the workshop inside where ribosome parts are assembled before they leave. The chromosome is the packaged instruction set, visible only when the cell divides, and the DNA is the same instruction read as a single molecule. The picture's point is the nesting: DNA is wound into chromosomes, chromosomes live in the nucleus, and the nucleus is inside the cell, so a change at the innermost level becomes a change in the whole organism.",
       "hi": "केंद्रक एक कमरा है जिसका एक द्वार है, और चारों चिह्न बाहर से भीतर की ओर पढ़े जाते हैं। केंद्रक छिद्र वह द्वार है, जो निर्देशों को कोशिकाद्रव्य में और निर्माण-सामग्री को भीतर आने देता है, अतः कमरा बंद नहीं है। केंद्रिका भीतर की कार्यशाला है जहाँ राइबोसोम के भाग जुड़कर बाहर जाने से पहले तैयार होते हैं। गुणसूत्र निर्देशों का पैक किया हुआ समूह है, जो केवल तब दिखता है जब कोशिका विभाजित होती है, और डीएनए वही निर्देश एक अकेले अणु के रूप में पढ़ा गया है। चित्र का मर्म यह नीड़-रचना है: डीएनए गुणसूत्र में लिपटा है, गुणसूत्र केंद्रक में रहते हैं, और केंद्रक कोशिका के भीतर है, अतः भीतरी स्तर का बदलाव पूरे जीव का बदलाव बन जाता है।"
+    },
+    "rx/c9_cell_2_6_plant_animal_8k.webp": {
+      "en": "Section 2.6 compares plant and animal cells side by side in a single ultra-realistic medical-level illustration. Every key part is clearly visible: the plant cell shows its rigid cell wall, cell membrane, large central vacuole, green chloroplasts and nucleus; the animal cell shows its flexible cell membrane, nucleus, mitochondria, Golgi apparatus and lysosomes. The side-by-side layout lets students compare which organelles are common to both cell types and which are unique to each.",
+      "hi": "खंड 2.6 पादप और जन्तु कोशिकाओं की तुलना एक৬ ultra-realistic medical-level चित्र में साथ-साथ करता है। प्रत्येक महत्वपूर्ण भाग स्पष्ट दिखाई देता है: पादप कोशिका में कठोर कोशिका भित्ति, झिल्ली, बड़ी केंद्रीय रसकोष, हरे क्लोरोप्लास्ट और केंद्रक; जन्तु कोशिका में लचीली झिल्ली, केंद्रक, सूत्रकणिकाएँ, गॉल्जी उपकरण और लाइसोसोम। साथ-साथ रखे गए यह व्यवस्था से छात्र यह तुलना कर सकते हैं कि कौन से अंग दोनों कोशिका प्रकारों में सामान्य हैं और कौन से प्रत्येक के विशेष हैं।"
     },
     "rx/c9_cell_2_7_mitochondria_chloroplast.webp": {
       "en": "Two organelles that convert energy sit side by side here, and the four pins mark how differently each one folds its inner membrane. In the mitochondrion, the cristae are folds of the inner membrane that multiply the surface where glucose is broken down; the outer membrane is smooth and simply holds the organelle together. In the chloroplast, the thylakoids are stacked membranes holding the pigment that catches light, which is the same trick applied to a different fuel. The two are mirror processes: the chloroplast builds sugar by pulling energy in, the mitochondrion releases it by breaking that sugar down, and neither is possible without surface area packed into a small space.",
@@ -3121,9 +3121,9 @@
       "en": "Section 2.9 describes the structure of a plant cell, and this plate shows the plant cell with all its parts in place. Outside the membrane stands the cell wall of cellulose; inside, the large central vacuole creates turgor pressure and the chloroplast makes food by photosynthesis; the nucleus, mitochondria, ER, ribosomes and Golgi sit between the.",
       "hi": "खंड 2.9 पादप कोशिका की संरचना बताता है, और यह चित्र पादप कोशिका को सभी भागों के साथ दिखाता है। झिल्ली के बाहर सेल्युलोज की कोशिका भित्ति खड़ी है; भीतर, बड़ी केंद्रीय रसधानी दाब बनाती है और क्लोरोप्लास्ट प्रकाश-संश्लेषण से भोजन बनाता है; केंद्रक, सूत्रकणिकएँ, जाลิका, राइबोसोम और गॉल्जी भित्ति और रसधानी के।"
     },
-    "rx/c9_cell_2_6_annotated_plant_animal.webp|c9_cell/2.6": {
-      "en": "Section 2.6 compares plant and animal cells side by side in a clear annotated diagram. Every key part is labelled with an arrow pointing directly to it: the cell wall, cell membrane, central vacuole, chloroplast and nucleus in the plant cell; and the cell membrane, nucleus, mitochondria, Golgi apparatus and lysosomes in the animal cell. The.",
-      "hi": "खंड 2.6 पादप और जन्तु कोशिकाओं की तुलना एक स्पष्ट अनुसरणित चित्र में साथ-साथ करता है। प्रत्येक महत्वपूर्ण भाग को तीर से सीधे इशारा किया गया है: पादप कोशिका में कोशिका भित्ति, झिल्ली, केंद्रीय रसकोष, क्लोरोप्लास्ट और केंद्रक; और जन्तु कोशिका में झिल्ली, केंद्रक, सूत्रकणिकाएँ, गॉल्जी उपकरण और लाइसोसोम। साथ-साथ रखे।"
+    "rx/c9_cell_2_6_plant_animal_8k.webp|c9_cell/2.6": {
+      "en": "Section 2.6 compares plant and animal cells side by side in a single ultra-realistic medical-level illustration. Every key part is clearly visible: the plant cell shows its rigid cell wall, cell membrane, large central vacuole, green chloroplasts and nucleus; the animal cell shows its flexible cell membrane, nucleus, mitochondria, Golgi apparatus and lysosomes. The side-by-side layout lets students compare which organelles are common to both cell types and which are unique to each.",
+      "hi": "खंड 2.6 पादप और जन्तु कोशिकाओं की तुलना एक৬ ultra-realistic medical-level चित्र में साथ-साथ करता है। प्रत्येक महत्वपूर्ण भाग स्पष्ट दिखाई देता है: पादप कोशिका में कठोर कोशिका भित्ति, झिल्ली, बड़ी केंद्रीय रसकोष, हरे क्लोरोप्लास्ट और केंद्रक; जन्तु कोशिका में लचीली झिल्ली, केंद्रक, सूत्रकणिकाएँ, गॉल्जी उपकरण और लाइसोसोम। साथ-साथ रखे गए यह व्यवस्था से छात्र यह तुलना कर सकते हैं कि कौन से अंग दोनों कोशिका प्रकारों में सामान्य हैं और कौन से प्रत्येक के विशेष हैं।"
     },
     "rx/c9_cell_2_9_cell_division.webp|c9_cell/2.16": {
       "en": "Section 2.16 introduces cell division, the process that produces new cells in all living organisms. The plate shows a parent cell that has replicated its chromosomes, the spindle apparatus pulling the copied chromosomes apart towards opposite poles, and a furrow forming across the middle as the cell pinches into two daughter cells,.",
@@ -7373,116 +7373,6 @@
         "y": 90
       }
     ],
-    "rx/c9_cell_2_6_annotated_plant_animal.webp": [
-      {
-        "anchor_x": 340,
-        "anchor_y": 210,
-        "en": "Cell Wall",
-        "h": 52,
-        "hi": "कोशिका भित्ति",
-        "info_en": "The cell wall is a rigid outer layer found only in plant cells. It gives the cell its box-like shape and provides structural support and protection.",
-        "info_hi": "कोशिका भित्ति एक कठोर बाहरी परत है जो केवल पादप कोशिकाओं में होती है। यह कोशिका को बक्से जैसी गति प्रदान करती है और संरचनात्मक सहारा तथा रक्षा करती है。",
-        "w": 250,
-        "x": 40,
-        "y": 165
-      },
-      {
-        "anchor_x": 340,
-        "anchor_y": 390,
-        "en": "Cell Membrane",
-        "h": 52,
-        "hi": "कोशिका झिल्ली",
-        "info_en": "The cell membrane is a thin flexible layer that surrounds every cell, controlling what enters and leaves the cell.",
-        "info_hi": "कोशिका झिल्ली एक 얇ी लचीली परत है जो प्रत्येक कोशिका को घेरे रहती है और यह नियंत्रित करती है कि क्या कोशिका में प्रवेश करता है और क्या बाहर जाता है।",
-        "w": 280,
-        "x": 60,
-        "y": 245
-      },
-      {
-        "anchor_x": 340,
-        "anchor_y": 470,
-        "en": "Central Vacuole",
-        "h": 52,
-        "hi": "केंद्रीय रसकोष",
-        "info_en": "The large central vacuole is a fluid-filled space unique to plant cells. It stores water, nutrients and waste, and maintains cell turgor pressure.",
-        "info_hi": "बड़ी केंद्रीय रसकोष एक तरल- भरा된 स्थान है जो पादप कोशिकाओं मेंเป็น विशेष है। यह जल, पोषक और अपायдерін सुरक्षित रखती है और कोशिकाகा दबाव को बनाए रखती है。",
-        "w": 280,
-        "x": 100,
-        "y": 345
-      },
-      {
-        "anchor_x": 340,
-        "anchor_y": 350,
-        "en": "Chloroplast",
-        "h": 52,
-        "hi": "क्लोरोप्लास्ट",
-        "info_en": "Chloroplasts are green organelles containing chlorophyll. They capture sunlight and carry out photosynthesis to make food for the plant cell.",
-        "info_hi": "क्लोरोप्लास्ट हरे अंग हैं जिनमें क्लोरोफिल होता है। ये सूर्य की रोशनी को रोकते हैं और प्रकाश-संश्लेषण द्वारा पादप कोशिका के लिए भोजन बनाते हैं。",
-        "w": 220,
-        "x": 380,
-        "y": 180
-      },
-      {
-        "anchor_x": 950,
-        "anchor_y": 370,
-        "en": "Nucleus",
-        "h": 52,
-        "hi": "केंद्रक",
-        "info_en": "The nucleus is the control centre of the cell. It contains the cell's DNA and directs all cell activities including growth and division.",
-        "info_hi": "केंद्रक कोशिका का नियंत्रण केंद्र है। यह कोशिका के DNA को रखता है और विकास और विभाजन सहित सभी कोशिका कार्यों को निर्देश देता है।",
-        "w": 200,
-        "x": 520,
-        "y": 300
-      },
-      {
-        "anchor_x": 950,
-        "anchor_y": 250,
-        "en": "Cell Membrane (Animal)",
-        "h": 52,
-        "hi": "कोशिका झिल्ली (जंतु)",
-        "info_en": "The animal cell membrane is a flexible outer boundary. Unlike plant cells, animal cells have no rigid cell wall outside the membrane.",
-        "info_hi": "जंतु कोशिका झिल्ली एक लचीला बाहरी सीमा है। पादप कोशिकाओं के विपरीत, जंतु कोशिकाओं में झिल्ली के बाहर कोई कठोर कोशिका भित्ति नहीं होती।",
-        "w": 280,
-        "x": 740,
-        "y": 145
-      },
-      {
-        "anchor_x": 1010,
-        "anchor_y": 330,
-        "en": "Mitochondria",
-        "h": 52,
-        "hi": "सूत्रकणिकाएँ",
-        "info_en": "Mitochondria are the powerhouses of the cell. They release energy from food through cellular respiration, supplying energy for all cell activities.",
-        "info_hi": "सूत्रकणिकाएँ कोशिका की शक्ति-केंद्र हैं। यह कोशिकीय श्वसन द्वारा भोजन से ऊर्जा मुक्त करती हैं, कोशिका के सभी कार्यों के लिए ऊर्जा प्रदान करती हैं।",
-        "w": 240,
-        "x": 1160,
-        "y": 285
-      },
-      {
-        "anchor_x": 1050,
-        "anchor_y": 440,
-        "en": "Golgi Apparatus",
-        "h": 52,
-        "hi": "गॉल्जी उपकरण",
-        "info_en": "The Golgi apparatus modifies, sorts and packages proteins and lipids, then sends them to their correct destinations inside or outside the cell.",
-        "info_hi": "गॉल्जी उपकरणโปรटीन और लिपिדים को संशोधित, व्यवस्थित और पैक करता है, और उन्हें कोशिका के अंदर या बाहर उनकी सही जगह पर भेजता है।",
-        "w": 240,
-        "x": 1100,
-        "y": 410
-      },
-      {
-        "anchor_x": 880,
-        "anchor_y": 470,
-        "en": "Lysosomes",
-        "h": 52,
-        "hi": "लाइसोसोम",
-        "info_en": "Lysosomes are small sacs containing digestive enzymes. They break down waste materials, old cell parts and foreign invaders.",
-        "info_hi": "लाइसोसोम संवादी एंजाइमों वाले छोटे थैले हैं। यह अपाय ماتېرىيال, पुरानी कोशिका भाग और विदेशी आक्रमणकारियों को तोड़ते हैं。",
-        "w": 220,
-        "x": 640,
-        "y": 545
-      }
-    ],
     "rx/c9_cell_2_6_nucleus_chromosomes.webp": [
       {
         "anchor_x": 706,
@@ -7567,6 +7457,128 @@
         "w": 250,
         "x": 272,
         "y": 90
+      }
+    ],
+    "rx/c9_cell_2_6_plant_animal_8k.webp": [
+      {
+        "anchor_x": 150,
+        "anchor_y": 200,
+        "en": "Cell Wall",
+        "h": 60,
+        "hi": "कोशिका भित्ति",
+        "info_en": "The cell wall is a rigid outer layer found only in plant cells. It gives the cell its box-like shape and provides structural support and protection.",
+        "info_hi": "कोशिका भित्ति एक कठोर बाहरी परत है जो केवल पादप कोशिकाओं में होती है। यह कोशिका को बक्से जैसी गति प्रदान करती है और संरचनात्मक सहारा तथा रक्षा करती है।",
+        "w": 240,
+        "x": 30,
+        "y": 60
+      },
+      {
+        "anchor_x": 160,
+        "anchor_y": 280,
+        "en": "Cell Membrane",
+        "h": 60,
+        "hi": "कोशिका झिल्ली",
+        "info_en": "The cell membrane is a thin flexible layer that surrounds every cell, controlling what enters and leaves the cell.",
+        "info_hi": "कोशिका झिल्ली एक पतली लचीली परत है जो प्रत्येक कोशिका को घेरे रहती है और यह नियंत्रित करती है कि क्या कोशिका में प्रवेश करता है और क्या बाहर जाता है।",
+        "w": 240,
+        "x": 30,
+        "y": 130
+      },
+      {
+        "anchor_x": 250,
+        "anchor_y": 350,
+        "en": "Central Vacuole",
+        "h": 60,
+        "hi": "केंद्रीय रसकोष",
+        "info_en": "The large central vacuole is a fluid-filled space unique to plant cells. It stores water, nutrients and waste, and maintains cell turgor pressure.",
+        "info_hi": "बड़ी केंद्रीय रसकोष एक तरल-भरा स्थान है जो पादप कोशिकाओं में विशेष है। यह जल, पोषक और अपाय पदार्थ सुरक्षित रखती है और कोशिका दबाव को बनाए रखती है।",
+        "w": 240,
+        "x": 30,
+        "y": 200
+      },
+      {
+        "anchor_x": 180,
+        "anchor_y": 450,
+        "en": "Chloroplast",
+        "h": 60,
+        "hi": "क्लोरोप्लास्ट",
+        "info_en": "Chloroplasts are green organelles containing chlorophyll. They capture sunlight and carry out photosynthesis to make food for the plant cell.",
+        "info_hi": "क्लोरोप्लास्ट हरे अंग हैं जिनमें क्लोरोफिल होता है। ये सूर्य की रोशनी को रोकते हैं और प्रकाश-संश्लेषण द्वारा पादप कोशिका के लिए भोजन बनाते हैं।",
+        "w": 240,
+        "x": 30,
+        "y": 270
+      },
+      {
+        "anchor_x": 280,
+        "anchor_y": 520,
+        "en": "Nucleus",
+        "h": 60,
+        "hi": "केंद्रक",
+        "info_en": "The nucleus is the control centre of the cell. It contains the cell's DNA and directs all cell activities including growth and division.",
+        "info_hi": "केंद्रक कोशिका का नियंत्रण केंद्र है। यह कोशिका के DNA को रखता है और विकास और विभाजन सहित सभी कोशिका कार्यों को निर्देश देता है।",
+        "w": 240,
+        "x": 30,
+        "y": 340
+      },
+      {
+        "anchor_x": 750,
+        "anchor_y": 200,
+        "en": "Cell Membrane",
+        "h": 60,
+        "hi": "कोशिका झिल्ली",
+        "info_en": "The animal cell membrane is a flexible outer boundary. Unlike plant cells, animal cells have no rigid cell wall outside the membrane.",
+        "info_hi": "जंतु कोशिका झिल्ली एक लचीला बाहरी सीमा है। पादप कोशिकाओं के विपरीत, जंतु कोशिकाओं में झिल्ली के बाहर कोई कठोर कोशिका भित्ति नहीं होती।",
+        "w": 240,
+        "x": 730,
+        "y": 60
+      },
+      {
+        "anchor_x": 820,
+        "anchor_y": 300,
+        "en": "Nucleus",
+        "h": 60,
+        "hi": "केंद्रक",
+        "info_en": "The nucleus is the control centre of the animal cell. It contains the cell's DNA and directs all cell activities including growth and division.",
+        "info_hi": "केंद्रक जंतु कोशिका का नियंत्रण केंद्र है। यह कोशिका के DNA को रखता है और विकास और विभाजन सहित सभी कोशिका कार्यों को निर्देश देता है।",
+        "w": 240,
+        "x": 730,
+        "y": 130
+      },
+      {
+        "anchor_x": 880,
+        "anchor_y": 400,
+        "en": "Mitochondria",
+        "h": 60,
+        "hi": "सूत्रकणिकाएँ",
+        "info_en": "Mitochondria are the powerhouses of the cell. They release energy from food through cellular respiration, supplying energy for all cell activities.",
+        "info_hi": "सूत्रकणिकाएँ कोशिका की शक्ति-केंद्र हैं। यह कोशिकीय श्वसन द्वारा भोजन से ऊर्जा मुक्त करती हैं, कोशिका के सभी कार्यों के लिए ऊर्जा प्रदान करती हैं।",
+        "w": 240,
+        "x": 730,
+        "y": 200
+      },
+      {
+        "anchor_x": 950,
+        "anchor_y": 500,
+        "en": "Golgi Apparatus",
+        "h": 60,
+        "hi": "गॉल्जी उपकरण",
+        "info_en": "The Golgi apparatus modifies, sorts and packages proteins and lipids, then sends them to their correct destinations inside or outside the cell.",
+        "info_hi": "गॉल्जी उपकरण प्रोटीन और लिपिדים को संशोधित, व्यवस्थित और पैक करता है, और उन्हें कोशिका के अंदर या बाहर उनकी सही जगह पर भेजता है।",
+        "w": 240,
+        "x": 730,
+        "y": 270
+      },
+      {
+        "anchor_x": 1050,
+        "anchor_y": 580,
+        "en": "Lysosomes",
+        "h": 60,
+        "hi": "लाइसोसोम",
+        "info_en": "Lysosomes are small sacs containing digestive enzymes. They break down waste materials, old cell parts and foreign invaders.",
+        "info_hi": "लाइसोसोम संवादी एंजाइमों वाले छोटे थैले हैं। यह अपाय पदार्थ, पुरानी कोशिका भाग और विदेशी आक्रमणकारियों को तोड़ते हैं।",
+        "w": 240,
+        "x": 730,
+        "y": 340
       }
     ],
     "rx/c9_cell_2_7_mitochondria_chloroplast.webp": [
