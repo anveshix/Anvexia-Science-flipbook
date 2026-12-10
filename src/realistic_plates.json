@@ -637,7 +637,7 @@
         "rx/c9_cell_2_18_meiosis_8k.webp"
       ],
       "2.19": [
-        "rx/c9_cell_2_9_cell_division.webp"
+        "rx/c9_cell_2_19_need_meiosis_8k.webp"
       ],
       "2.2": [
         "rx/c9_cell_2_1_hooke_microscope.webp"
@@ -660,27 +660,20 @@
         "rx/c9_cell_2_2_cell_shapes_2.webp"
       ],
       "2.5": [
-        "rx/c9_cell_cover_opener.webp",
-        "rx/c9_cell_2_1_hooke_microscope.webp"
+        "rx/c9_cell_2_5_cell_theory_8k.webp"
       ],
       "2.6": [
-        "rx/c9_cell_2_6_plant_animal_8k.webp",
-        "rx/c9_cell_2_2_plant_animal_cell.webp",
-        "rx/cell_plant.webp",
-        "rx/cell_animal.webp"
+        "rx/c9_cell_2_6_plant_animal_8k.webp"
       ],
       "2.7": [
-        "rx/c9_cell_2_2_cell_shapes.webp",
-        "rx/c9_cell_2_2_cell_shapes_2.webp",
-        "rx/c9_cell_2_2_onion_cheek.webp"
+        "rx/c9_cell_2_7_characteristics_8k.webp"
       ],
       "2.8": [
         "rx/cell_animal.webp",
         "rx/c9_cell_2_2_onion_cheek.webp"
       ],
       "2.9": [
-        "rx/c9_cell_2_2_plant_animal_cell.webp",
-        "rx/cell_plant.webp"
+        "rx/c9_cell_2_9_plant_cell_structure_8k.webp"
       ]
     },
     "c9_disease": {
@@ -1190,23 +1183,26 @@
     "rx/c9_cell_2_10_biomolecules.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_11_division_cancer.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_18_meiosis_8k.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
+    "rx/c9_cell_2_19_need_meiosis_8k.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/c9_cell_2_1_hooke_microscope.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_2_cell_shapes.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
     "rx/c9_cell_2_2_cell_shapes_2.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
     "rx/c9_cell_2_2_onion_cheek.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
-    "rx/c9_cell_2_2_plant_animal_cell.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_3_prokaryote_detail.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
     "rx/c9_cell_2_3_prokaryote_eukaryote.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_4_endocytosis_phagocytosis.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
     "rx/c9_cell_2_4_plasma_membrane.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+    "rx/c9_cell_2_5_cell_theory_8k.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/c9_cell_2_5_cell_wall_vacuole.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_5_plasmolysis.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
     "rx/c9_cell_2_6_nucleus_chromosomes.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_6_plant_animal_8k.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
+    "rx/c9_cell_2_7_characteristics_8k.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/c9_cell_2_7_mitochondria_chloroplast.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_cell_2_8_er_golgi_lysosome.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-08) · after NCERT Fig. 2.13, Functions of the Golgi apparatus",
     "rx/c9_cell_2_8_ribosome_factory.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
     "rx/c9_cell_2_9_cell_division.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+    "rx/c9_cell_2_9_plant_cell_structure_8k.webp": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
     "rx/c9_cell_cover_opener.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
     "rx/c9_forces_6_1_push_and_pull.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_forces_6_2_effects_of_force.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
@@ -1579,6 +1575,10 @@
       "en": "Section 2.18 covers meiosis, the cell division that halves the chromosome number to form gametes. This ultra-realistic plate walks the complete meiosis process: interphase with DNA replication, prophase I where homologous chromosomes form tetrads and cross over, metaphase I where pairs align at the equator, anaphase I where homologues separate, telophase I producing two haploid cells, meiosis II where sister chromatids separate, and the final four haploid gametes. Each stage is labelled so the full reduction-division process can be followed step by step.",
       "hi": "खंड 2.18 अर्धसूत्री को कवर करता है, जो युग्मक बनाने के लिए गुणसूत्र संख्या आधा कर देती है। यह अति-वास्तविक प्लेट पूरी अर्धसूत्री प्रक्रिया दिखाती है: DNA प्रतिकृति वाली अंतरावस्था, टेट्राड और पारगमन वाली पूर्वावस्था I, जोड़ी सटी हुई मध्यावस्था I, समजात अलग होने वाली पश्चावस्था I, दो अर्धगुणसूत्री कोशिकाओं वाली अंतिमावस्था I, बहन क्रोमैटिड अलग होने वाली अर्धसूत्री II, और अंतिम चार अर्धगुणसूत्री युग्मक। प्रत्येक चरण को लेबल किया गया है ताकि पूरी अपभेदन प्रक्रिया को चरण-दर-चरण قوغा जा सके।"
     },
+    "rx/c9_cell_2_19_need_meiosis_8k.webp": {
+      "en": "Section 2.19 explains why meiosis is needed in a single ultra-realistic medical-level illustration. The plate shows the cycle that keeps the chromosome number steady across generations: diploid body cells (2n) produce haploid gametes (n) through meiosis, and fertilisation restores the diploid set when two gametes fuse. Without meiosis, the chromosome number would double each generation.",
+      "hi": "खंड 2.19 बताता है कि अर्धसूत्री की आवश्यकता क्यों है, एक अति-वास्तविक medical-level चित्र में। चित्र वह चक्र दिखाता है जो पीढ़ियों के बीच गुणसूत्र संख्या स्थिर रखता है: द्विगुणसूत्री शरीर कोशिकाएँ (2n) अर्धसूत्री से अर्धगुणसूत्री युग्मक (n) बनाती हैं, और निषेचन दो युग्मकों के मिलन पर द्विगुणसूत्री समुच्चय वापस लाता है। अर्धसूत्री के बिना, गुणसूत्र संख्या प्रत्येक पीढ़ी में दोगुनी हो जाती。"
+    },
     "rx/c9_cell_2_1_hooke_microscope.webp": {
       "en": "Hooke's drawing is a record of one evening's light, and the four pins trace the whole path that light took. A candle burns beside the instrument, and the objective lens turns that flame into a narrow cone that passes through a thin slice of cork. What reaches the body tube is not the cork itself but its shadow, and the shadow falls into cells because the cork is honeycombed with air spaces that block light where the walls run. Remove the candle and the picture disappears: the first cell was seen because someone arranged a light source, a specimen and a lens in a straight line. Hooke named the empty compartments cellulae, little rooms, because that is what a monk's cell looked like to him, and he was describing walls with nothing living in them.",
       "hi": "हुक का चित्र एक शाम के प्रकाश का अभिलेख है, और चारों चिह्न उस पूरे पथ को दिखाते हैं जिससे प्रकाश गुज़रा। मोमबत्ती यंत्र के पास जलती है, अभिदृश्यक लेंस उस लौ को संकरा शंकु बनाकर कॉर्क की पतली परत पर गिराता है। नली तक कॉर्क स्वयं नहीं, उसकी छाया पहुँचती है, और छाया कोष्ठों में बँट जाती है क्योंकि कॉर्क में हवा के खाली स्थान प्रकाश को वहीं रोक देते हैं जहाँ भित्तियाँ हैं। मोमबत्ती हटा दें तो चित्र ही नहीं रहता: पहला कोष्ठ इसलिए दिखा कि किसी ने प्रकाश-स्रोत, नमूना और लेंस को एक सीध में रखा। हुक ने इन खाली डिब्बों को कोष्ठ कहा, क्योंकि उसे ये किसी सन्यासी के छोटे कक्ष जैसे लगे, और वह वस्तुतः दीवारों का वर्णन कर रहा था जिनमें कुछ भी जीवित नहीं था।"
@@ -1594,10 +1594,6 @@
     "rx/c9_cell_2_2_onion_cheek.webp": {
       "en": "Two mounts, one lesson: what a wall does. On the left, onion epidermis peels off as a single sheet of brick-shaped cells that lock together like paving; each cell keeps its shape because a cellulose wall stands outside the membrane, a dark nucleus sits to one side, and a large vacuole fills the middle. On the right, cheek cells scraped from the inner cheek have no wall at all: each one is an irregular rounded blob bounded only by its membrane, with granular cytoplasm and a nucleus inside, and the stain is what makes that nucleus easy to see. Compare the outlines and the inference writes itself — plant cells are boxed and hold a fixed shape, animal cells are not, which is why a cheek cell can be pressed into new shapes.",
       "hi": "दो माउंट, एक सबक: भित्ति क्या करती है। बाईं ओर प्याज की बाहरी परत ईंटजैसी कोशिकाओं की एक चादर के रूप में उतरती है जो आपस में जुड़ी रहती हैं; हर कोशिका का आकार सेलुलोज़ की भित्ति के कारण टिकाऊ रहता है जो झिल्ली के बाहर खड़ी रहती है, एक गहरा केंद्रक एक ओर बैठा होता है और बीच में बड़ी रिक्तिका भरी रहती है। दाईं ओर गाल के भीतर से खुरची गई कोशिकाओं में भित्ति बिल्कुल नहीं है: हर कोशिका अनियमित गोल थैली है जिसे केवल उसकी झिल्ली घेरे है, भीतर दानेदार कोशिकाद्रव्य और केंद्रक है, और रंगने से ही वह केंद्रक आसानी से दिखता है। रूपरेखाओं की तुलना करें और निष्कर्ष स्वयं लिखा जा सकता है — पादप कोशिकाएँ डिब्बों जैसी हैं और निश्चित आकार रखती हैं, जन्तु कोशिकाएँ नहीं, इसीलिए गाल की कोशिका नए आकार में दब सकती है।"
-    },
-    "rx/c9_cell_2_2_plant_animal_cell.webp": {
-      "en": "Four pins carry the whole comparison between a plant cell and an animal cell, and each one is a difference you could point at. The cell wall is the fixed outermost box that a plant cell keeps and an animal cell never builds. The chloroplast turns light into sugar and exists only where there is light to catch. The vacuole is large and central here, pressing the rest of the cell toward the wall, where an animal cell has only small scattered ones. The nucleus sits in the same place in both, which is the point of the picture: the two cells agree on everything that keeps them alive and differ on the parts that suit them to a life in soil or a life in tissue. Shape follows from the wall, not the other way round.",
-      "hi": "चार चिह्न पादप कोशिका और जंतु कोशिका के बीच का पूरा तुलनात्मक चित्र उठाए हैं, और हर चिह्न ऐसा अंतर है जिसे उँगली से दिखाया जा सके। कोशिका भित्ति वह कठोर बाहरी खोल है जो पादप कोशिका रखती है और जंतु कोशिका कभी नहीं बनाती। हरितलवक प्रकाश को शर्करा में बदलता है और वहीं होता है जहाँ पकड़ने के लिए प्रकाश हो। रसधानी यहाँ बड़ी और मध्य में है, शेष कोशिका को भित्ति की ओर दबाती हुई, जबकि जंतु कोशिका में केवल छोटी बिखरी रसधानियाँ होती हैं। केंद्रक दोनों में एक ही स्थान पर है, और यही चित्र का मर्म है: दोनों कोशिकाएँ उन सब बातों पर एक हैं जो उन्हें जीवित रखती हैं और उन भागों पर भिन्न हैं जो उन्हें मिट्टी या ऊतक का जीवन देते हैं। आकार भित्ति का परिणाम है, उलटा नहीं।"
     },
     "rx/c9_cell_2_3_prokaryote_detail.webp": {
       "en": "Clean scientific illustration of two prokaryotes cut open: a bacterium with capsule, wall, plasma membrane, coiled nucleoid DNA, plasmid rings, scattered ribosomes, pili and a flagellum, beside a blue-green alga with concentric photosynthetic lamellae, central nucleoid, granules and reserve food — no nucleus anywhere.",
@@ -1615,6 +1611,10 @@
       "en": "The plasma membrane is two layers of fat with a stripe of water on either side, and these four pins explain why that arrangement is useful. The lipid bilayer forms by itself because phospholipids have a water-loving head and a water-fearing tail, so the tails hide in the middle and the heads face out. Nothing crosses that layer easily, which is why the cell needs the channel protein: a hole with a shape that lets one kind of substance through and refuses the rest. The sugar chain sits on the outside, where it works as a name tag and is read by other cells. Water surrounds all of it and is small enough to slip past the tails, but slowly, so the channels let the cell absorb water quickly when it must.",
       "hi": "जीवद्रव्य झिल्ली वसा की दो परतें हैं जिनके दोनों ओर जल की एक पट्टी है, और ये चार चिह्न बताते हैं कि यह विन्यास क्यों उपयोगी है। लिपिड द्विपरत अपने आप बनती है क्योंकि फॉस्फोलिपिड का सिर जल-प्रेमी और पुच्छ जल-भीरु होती है, अतः पुच्छ बीच में छिप जाती हैं और सिर बाहर की ओर रहते हैं। इस परत को कोई पदार्थ सहज ही पार नहीं करता, इसीलिए कोशिका को वाहक प्रोटीन चाहिए: एक सुराख़ जिसका आकार एक ही प्रकार के पदार्थ को जाने देता है और शेष को रोक देता है। शर्करा शृंखला बाहरी ओर है, जहाँ वह नाम-पट्टिका का काम करती है और दूसरी कोशिकाएँ उसे पढ़ती हैं। जल चारों ओर है और इतना छोटा है कि पुच्छों से फिसल सकता है, पर धीरे, इसलिए जब कोशिका को जल जल्दी लेना हो तो वाहक सहायक होते हैं।"
     },
+    "rx/c9_cell_2_5_cell_theory_8k.webp": {
+      "en": "Section 2.5 presents the cell theory in a single ultra-realistic medical-level illustration. The plate shows the three main tenets: that all living organisms are made of cells, that the cell is the basic unit of life, and that all cells arise from pre-existing cells. A diverse collection of cell types from plants, animals and single-celled organisms makes the universality of the theory visible.",
+      "hi": "खंड 2.5 कोशिका सिद्धांत को एक अति-वास्तविक medical-level चित्र में प्रस्तुत करता है। चित्र तीन मुख्य सिद्धांत दिखाता है: कि सभी जीव कोशिकाओं से बनाए गए हैं, कि कोशिका जीवन की मूल इकाई है, और कि सभी कोशिकाएँ पहले से मौजूद कोशिकाओं से उत्पन्न होती हैं। पादप, जंतु और एककोशिकीय जीवों से कोशिका प्रकारों का एक विविध संग्रह इस सिद्धांत की सर्वजनिकता को स्पष्ट दिखाता है。"
+    },
     "rx/c9_cell_2_5_cell_wall_vacuole.webp": {
       "en": "This plate puts the wall and the vacuole in one frame because they are a pair, not two facts. The vacuole holds water and dissolved salts, and pushing outward from inside is the only thing it does; the cell wall sits outside the membrane and pushes back with equal force. Neither would matter alone: a bag of water with no wall bursts, and a rigid wall with no pressure collapses. The chloroplast beside them makes the sugars that keep the solute inside the vacuole concentrated enough to hold water, and the nucleus holds the instructions for building the wall in the first place. Turgor is not a wall property or a vacuole property but the standing balance between the two.",
       "hi": "यह चित्र भित्ति और रसधानी को एक ही फ्रेम में रखता है क्योंकि ये एक जोड़ी हैं, दो अलग तथ्य नहीं। रसधानी जल और घुले लवण रखती है, और भीतर से बाहर की ओर दबाना ही उसका एकमात्र काम है; कोशिका भित्ति झिल्ली के बाहर बैठी उतनी ही शक्ति से वापस दबाती है। अकेले में किसी का भी अर्थ नहीं: बिना भित्ति की जल-थैली फट जाती है, और बिना दाब की कठोर भित्ति बैठ जाती है। इनके पास का हरितलवक वे शर्कराएँ बनाता है जो रसधानी का विलेय इतना गाढ़ा रखती हैं कि जल बना रहे, और केंद्रक में भित्ति बनाने के निर्देश हैं। स्फीति न भित्ति का गुण है न रसधानी का, वह दोनों के बीच का खड़ा संतुलन है।"
@@ -1631,6 +1631,10 @@
       "en": "Section 2.6 compares plant and animal cells side by side in a single ultra-realistic medical-level illustration. Every key part is clearly visible: the plant cell shows its rigid cell wall, cell membrane, large central vacuole, green chloroplasts and nucleus; the animal cell shows its flexible cell membrane, nucleus, mitochondria, Golgi apparatus and lysosomes. The side-by-side layout lets students compare which organelles are common to both cell types and which are unique to each.",
       "hi": "खंड 2.6 पादप और जन्तु कोशिकाओं की तुलना एक৬ ultra-realistic medical-level चित्र में साथ-साथ करता है। प्रत्येक महत्वपूर्ण भाग स्पष्ट दिखाई देता है: पादप कोशिका में कठोर कोशिका भित्ति, झिल्ली, बड़ी केंद्रीय रसकोष, हरे क्लोरोप्लास्ट और केंद्रक; जन्तु कोशिका में लचीली झिल्ली, केंद्रक, सूत्रकणिकाएँ, गॉल्जी उपकरण और लाइसोसोम। साथ-साथ रखे गए यह व्यवस्था से छात्र यह तुलना कर सकते हैं कि कौन से अंग दोनों कोशिका प्रकारों में सामान्य हैं और कौन से प्रत्येक के विशेष हैं।"
     },
+    "rx/c9_cell_2_7_characteristics_8k.webp": {
+      "en": "Section 2.7 presents the characteristics of cells in a single ultra-realistic medical-level illustration. The plate shows that every multicellular organism starts as a single-celled zygote, that cells vary widely in size and shape, and that cells carry out all life processes. Multiple cell types — from tiny Mycoplasma to long nerve cells — illustrate the range of cell characteristics.",
+      "hi": "खंड 2.7 कोशिकाओं के लक्षण एक अति-वास्तविक medical-level चित्र में प्रस्तुत करता है। चित्र दिखाता है कि प्रत्येक बहुकोशिकीय जीव एक एककोशिकीय युग्मनज से शुरू होता है, कि कोशिकाओं के आकार और रूप में बड़ी विविधता होती है, और कि कोशिकाएँ सभी जीवन प्रक्रियाएँ करती हैं। कई कोशिका प्रकार — छोटी माइकोप्लाज्म से लेकर लंबी नर्व कोशिका तक — कोशिका लक्षणों के परिवेश को दिखाते हैं。"
+    },
     "rx/c9_cell_2_7_mitochondria_chloroplast.webp": {
       "en": "Two organelles that convert energy sit side by side here, and the four pins mark how differently each one folds its inner membrane. In the mitochondrion, the cristae are folds of the inner membrane that multiply the surface where glucose is broken down; the outer membrane is smooth and simply holds the organelle together. In the chloroplast, the thylakoids are stacked membranes holding the pigment that catches light, which is the same trick applied to a different fuel. The two are mirror processes: the chloroplast builds sugar by pulling energy in, the mitochondrion releases it by breaking that sugar down, and neither is possible without surface area packed into a small space.",
       "hi": "ऊर्जा बदलने वाले दो अंगक यहाँ साथ बैठे हैं, और चार चिह्न बताते हैं कि दोनों अपनी भीतरी झिल्ली को कितने भिन्न ढंग से मोड़ते हैं। सूत्रकणिका में क्राइस्टी भीतरी झिल्ली की सलवटें हैं जो उस सतह को कई गुना करती हैं जहाँ ग्लूकोज टूटता है; बाहरी झिल्ली चिकनी है और केवल अंगक को थामे रखती है। हरितलवक में थाइलेकॉइड प्रकाश पकड़ने वाला वर्णक रखने वाली पर्तें हैं, यही तरकीब दूसरे ईंधन पर लगाई गई है। दोनों प्रक्रियाएँ एक-दूसरे का प्रतिबिंब हैं: हरितलवक ऊर्जा भीतर लेकर शर्करा बनाता है, सूत्रकणिका उसी शर्करा को तोड़कर ऊर्जा छोड़ती है, और दोनों बिना छोटी जगह में ठुँसी हुई सतह के संभव नहीं।"
@@ -1646,6 +1650,10 @@
     "rx/c9_cell_2_9_cell_division.webp": {
       "en": "One dividing cell, four pins, and the order they are numbered in is the order the event happens. The chromosomes have already doubled and are lined up before anything visible moves. The spindle is the apparatus that will pull them apart, and it must attach before it can pull. The furrow is the membrane pinching inward at the equator, which happens only after the two sets have separated. The daughter cell is the result: two cells, each with a full set, and neither one larger than the parent. The picture exists to correct the common assumption that a cell grows into two; it does not, it duplicates what it has and then divides, which is why the daughters start smaller.",
       "hi": "एक विभाजित होती कोशिका, चार चिह्न, और जिस क्रम में वे गिने गए हैं वही घटना का क्रम है। गुणसूत्र पहले ही दुगुने हो चुके हैं और कुछ भी दिखने से पहले पंक्ति में लग चुके हैं। तर्कु वह यंत्र है जो उन्हें अलग खींचेगा, और खींचने से पहले उसे जुड़ना पड़ता है। खाँच वह स्थान है जहाँ झिल्ली मध्य में भीतर की ओर दबती है, और यह दोनों समूह अलग होने के बाद ही होता है। पुत्री कोशिका परिणाम है: दो कोशिकाएँ, हर एक में पूरा समूह, और कोई भी जनक से बड़ी नहीं। यह चित्र इस सामान्य धारणा को सुधारने के लिए है कि कोशिका बढ़कर दो बन जाती है; वह ऐसा नहीं करती, वह जो है उसे दुगुना करके फिर बँटती है, इसीलिए संतानें छोटी शुरू होती हैं।"
+    },
+    "rx/c9_cell_2_9_plant_cell_structure_8k.webp": {
+      "en": "Section 2.9 presents the structure of a plant cell in a single ultra-realistic medical-level cross-section illustration. Every organelle is clearly visible: the thick cell wall, cell membrane, large central vacuole, chloroplasts with grana, nucleus, mitochondria, Golgi apparatus and endoplasmic reticulum. The detailed rendering lets students study each part of the plant cell in full.",
+      "hi": "खंड 2.9 पादप कोशिका की संरचना को एक अति-वास्तविक medical-level अर्ध-चतन चित्र में प्रस्तुत करता है। प्रत्येक अंगक स्पष्ट दिखाई देता है: मोटी कोशिका भित्ति, झिल्ली, बड़ी केंद्रीय रसकोष, क्लोरोप्लास्ट, केंद्रक, सूत्रकणikaएँ, गॉल्जी उपकरण और एנדोप्लाज्मिक रेटिकुलम। विस्तृत चित्र पादप कोशिका के प्रत्येक भाग को पूरी तरह अध्ययन करने की अनुमति देता है。"
     },
     "rx/c9_cell_cover_opener.webp": {
       "en": "Chapter opener illustration: a bright neuron fires an impulse down its axon while an animal cell with a glowing nucleus and a boxy green plant cell drift beside it and bacteria pass in the background — the whole cast of the chapter gathered around one nerve cell.",
@@ -3085,65 +3093,49 @@
       "en": "Section 2.18 covers meiosis, the cell division that halves the chromosome number to form gametes. This ultra-realistic plate walks the complete meiosis process: interphase with DNA replication, prophase I where homologous chromosomes form tetrads and cross over, metaphase I where pairs align at the equator, anaphase I where homologues separate, telophase I producing two haploid cells, meiosis II where sister chromatids separate, and the final four haploid gametes. Each stage is labelled so the full reduction-division process can be followed step by step.",
       "hi": "खंड 2.18 अर्धसूत्री को कवर करता है, जो युग्मक बनाने के लिए गुणसूत्र संख्या आधा कर देती है। यह अति-वास्तविक प्लेट पूरी अर्धसूत्री प्रक्रिया दिखाती है: DNA प्रतिकृति वाली अंतरावस्था, टेट्राड और पारगमन वाली पूर्वावस्था I, जोड़ी सटी हुई मध्यावस्था I, समजात अलग होने वाली पश्चावस्था I, दो अर्धगुणसूत्री कोशिकाओं वाली अंतिमावस्था I, बहन क्रोमैटिड अलग होने वाली अर्धसूत्री II, और अंतिम चार अर्धगुणसूत्री युग्मक। प्रत्येक चरण को लेबल किया गया है ताकि पूरी अपभेदन प्रक्रिया को चरण-दर-चरण قوغा जा सके।"
     },
+    "rx/c9_cell_2_19_need_meiosis_8k.webp|c9_cell/2.19": {
+      "en": "Section 2.19 explains why meiosis is needed in a single ultra-realistic medical-level illustration. The plate shows the cycle that keeps the chromosome number steady across generations: diploid body cells (2n) produce haploid gametes (n) through meiosis, and fertilisation restores the diploid set when two gametes fuse. Without meiosis, the chromosome number would double each generation.",
+      "hi": "खंड 2.19 बताता है कि अर्धसूत्री की आवश्यकता क्यों है, एक अति-वास्तविक medical-level चित्र में। चित्र वह चक्र दिखाता है जो पीढ़ियों के बीच गुणसूत्र संख्या स्थिर रखता है: द्विगुणसूत्री शरीर कोशिकाएँ (2n) अर्धसूत्री से अर्धगुणसूत्री युग्मक (n) बनाती हैं, और निषेचन दो युग्मकों के मिलन पर द्विगुणसूत्री समुच्चय वापस लाता है। अर्धसूत्री के बिना, गुणसूत्र संख्या प्रत्येक पीढ़ी में दोगुनी हो जाती。"
+    },
     "rx/c9_cell_2_1_hooke_microscope.webp|c9_cell/2.2": {
       "en": "Section 2.2 is about the discovery of the cell, and this plate is its central evidence. Hooke's candle-lit microscope stands beside the cork slice he cut, and the box-like cells he named are shown as the honeycomb pattern he actually saw. Read the candle as the light source of that first instrument, the body tube and objective lens as.",
       "hi": "खंड 2.2 कोशिका की खोज का है, और यह चित्र उसका प्रमुख प्रमाण है। हुक का मोमबत्ती-सहित सूक्ष्मदर्शी उनके उतारे कॉर्क की परत के बगल में खड़ा है, और बक्से-जैसे कोशिकाएँ जो उन्होंने नाम दिया, वही मधुकोश-आकृति दिखाती हैं जिसे उन्होंने देखा। मोमबत्ती को उस पहले यंत्र की प्रकाश-स्रोत के रूप में पढ़ें, नलिका और अभिदृश्यक लेंस।"
-    },
-    "rx/c9_cell_2_1_hooke_microscope.webp|c9_cell/2.5": {
-      "en": "Section 2.5 presents the cell theory, and this plate shows the instrument that made the first cell visible — the starting point of everything the theory rests on. Read the candle-lit microscope as the tool that let Hooke see the cork cells and name them, and the box-like cork cells as the observation that began cytology. The cell.",
-      "hi": "खंड 2.5 कोशिका सिद्धांत प्रस्तुत करता है, और यह चित्र वह यंत्र दिखाता है जिसने पहली कोशिका दिखी — सिद्धांत के आधार का प्रारंभ-बिंदु। मोमबत्ती-सहित सूक्ष्मदर्शी को वह यंत्र के रूप में पढ़ें जिसने हुक को कॉर्क की कोशिकाएँ दिखना और उनका नाम देना संभव बनाया, और बक्से-जैसे कॉर्क कोशिकाओं को उस प्रेक्षण के रूप में जिससे।"
     },
     "rx/c9_cell_2_2_cell_shapes.webp|c9_cell/2.4": {
       "en": "Section 2.4 asks how cells appear under the microscope, and this plate shows the answer directly. The nerve cell, red blood cell, muscle cell, sperm, paramecium, amoeba, guard cell, xylem vessel and white blood cell are the many shapes a cell can take — each drawn as a transparent compartment with its boundary and contents..",
       "hi": "खंड 2.4 पूछता है कि सूक्ष्मदर्शी के नीचे कोशिकाएँ कैसी दिखती हैं, और यह चित्र सीधे उत्तर दिखाता है। तंत्रिक, लाल रक्त, पेशी, शुक्राणु, पैरामीशियम, अमीबा, रंध्रकोशिका, जालिका नलिका और श्वेत रक्त कोशिका वह अनेक आकार हैं जिनके कोशिका धारण कर सकती है — प्रत्येक पारदर्शी कक्ष के रूप में दिखाया गया अपनी सीमा और भीतर के पदार्थ के साथ।।"
     },
-    "rx/c9_cell_2_2_cell_shapes.webp|c9_cell/2.7": {
-      "en": "Section 2.7 lists the characteristics of cells, and this plate illustrates one of them: cells take many shapes matched to their job. The nerve cell stretching its long process, the disc-shaped red blood cell, the branching muscle cell and the flowing amoeba each show a shape built for a specific task. Read the plate as the visual proof that.",
-      "hi": "खंड 2.7 कोशिकाओं के लक्षण बताता है, और यह चित्र उनमें से एक को दिखाता है: कोशिकाएँ अपने कार्य के अनुरूप अनेक आकार धारण करती हैं। अपनी लंबीविकास करने वाली तंत्रिक कोशिका, चक्र-आकार की लाल रक्त कोशिका, branching पेशी कोशिका और बहती अमीबा प्रत्येक एक विशिष्ट कार्य के लिए बनी एक आकार दिखाती हैं। इसे दृश्य प्रमाण के।"
-    },
     "rx/c9_cell_2_2_cell_shapes_2.webp|c9_cell/2.4": {
       "en": "Section 2.4 explains how cells appear under the microscope, and this second shapes plate adds more of the variety that appears. Bone cells, epithelial cells, fat cells, liver cells, choanocytes, chlamydomonas and ceratau are further examples of the many forms a single cell can take when seen under magnification. Read each cell as a transparent.",
       "hi": "खंड 2.4 बताता है कि सूक्ष्मदर्शी के नीचे कोशिकाएँ कैसी दिखती हैं, और यह दूसरा आकार चित्र वह विविधता बढ़ाता है जो दिखती है। हड्डी, एपिथीलियल, वसा, यकृत, चॉनोसाइट, क्लैमिडोमोनास और सेरेटियम कोशिकाएँ एक कोशिका के अनेक रूपों के अन्य उदाहरण हैं जिन्हें आवर्धन के नीचे देखा जाता है। प्रत्येक कोशिका को अपने सीमा।"
-    },
-    "rx/c9_cell_2_2_cell_shapes_2.webp|c9_cell/2.7": {
-      "en": "Section 2.7 lists cell characteristics, and this plate of specialised cell shapes supports the point that shape matches function. Bone cells are cuboidal to pack tightly in bone, epithelial cells are flat to form protective sheets, fat cells are round to store lipid, and liver cells are polygonal to handle many metabolic jobs. Read the plate as the.",
-      "hi": "खंड 2.7 कोशिका लक्षण सूचीबद्ध करता है, और यह विशिष्ट कोशिका आकारों का चित्र इस बात का समर्थन करता है कि आकार कार्य के अनुरूप होता है। हड्डी कोशिकाएँ घनाकार होती हैं ताकि हड्डी में सघन इकट्ठा हो, एपिथीलियल कोशिकाएँ रक्षात्मक परतें बनाने के लिए पतली होती हैं, वसा कोशिकाएँ वसा संचित करने के लिए गोल होती हैं,।"
-    },
-    "rx/c9_cell_2_2_onion_cheek.webp|c9_cell/2.7": {
-      "en": "Section 2.7 lists the characteristics of cells, and this onion and cheek cell plate is the practical evidence behind them. The onion peel shows thin sheets of rectangular plant cells with clear walls and a visible nucleus when stained; the human cheek cells show round, flat animal cells with a distinct nucleus. Read the plate as the proof that cells are.",
-      "hi": "खंड 2.7 कोशिकाओं के लक्षण बताता है, और यह प्याज़ और चेक कोशिका चित्र उनके पीछे प्रत्यक्ष प्रमाण है। प्याज़ की परत पतली लंबकोणीय पादप कोशिकाओं की परतें दिखाती है स्पष्ट भित्तियों और रंजित पर दिखाई देने वाले केंद्रक के साथ; मानव चेक कोशिकाएँ गोल, पतली जन्तु कोशिकाएँ एक अलग केंद्रक के साथ दिखाती हैं।।"
     },
     "rx/c9_cell_2_2_onion_cheek.webp|c9_cell/2.8": {
       "en": "Section 2.8 describes the structure of an animal cell, and the cheek cell half of this plate is its practical example. Human cheek cells are animal cells: they have only the cell membrane as their boundary, no cell wall, no large vacuole, no chloroplast, and their shape is soft and flat. Read the stained cheek cells as the visible animal cell the.",
       "hi": "खंड 2.8 जन्तु कोशिका की संरचना बताता है, और इस चित्र का चेक कोशिका अर्ध वह प्रत्यक्ष उदाहरण है। मानव चेक कोशिकाएँ जन्तु कोशिकाएँ हैं: उनकी एकमात्र सीमा कोशिका झिल्ली है, कोई कोशिका भित्ति नहीं, कोई बड़ी रसधानी नहीं, कोई क्लोरोप्लास्ट नहीं, और उनका आकार मुलायम और पतली है। रंजित चेक कोशिकाओं को खंड।"
     },
-    "rx/c9_cell_2_2_plant_animal_cell.webp|c9_cell/2.6": {
-      "en": "Section 2.6 compares plant and animal cells, and this plate is built for exactly that comparison. The plant cell is shown on the left with its cell wall, large central vacuole and green chloroplast outside the membrane; the animal cell is on the right with only the membrane as its boundary, rounder and without chloroplast. Read the wall, vacuole.",
-      "hi": "खंड 2.6 पादप और जन्तु कोशिका की तुलना करता है, और यह चित्र बिल्कुल वही तुलना के लिए बना है। पादप कोशिका बाएँ दिखाया गया है अपनी कोशिका भित्ति, बड़ी केंद्रीय रसधानी और झिल्ली के बाहर हरे क्लोरोप्लास्ट के साथ; जन्तु कोशिका दाएँ है केवल झिल्ली एकमात्र सीमा के रूप में, गोल और क्लोरोप्लास्ट के बिना। भित्ति, रसधानी।"
-    },
-    "rx/c9_cell_2_2_plant_animal_cell.webp|c9_cell/2.9": {
-      "en": "Section 2.9 describes the structure of a plant cell, and this plate shows the plant cell with all its parts in place. Outside the membrane stands the cell wall of cellulose; inside, the large central vacuole creates turgor pressure and the chloroplast makes food by photosynthesis; the nucleus, mitochondria, ER, ribosomes and Golgi sit between the.",
-      "hi": "खंड 2.9 पादप कोशिका की संरचना बताता है, और यह चित्र पादप कोशिका को सभी भागों के साथ दिखाता है। झिल्ली के बाहर सेल्युलोज की कोशिका भित्ति खड़ी है; भीतर, बड़ी केंद्रीय रसधानी दाब बनाती है और क्लोरोप्लास्ट प्रकाश-संश्लेषण से भोजन बनाता है; केंद्रक, सूत्रकणिकएँ, जाลิका, राइबोसोम और गॉल्जी भित्ति और रसधानी के।"
+    "rx/c9_cell_2_5_cell_theory_8k.webp|c9_cell/2.5": {
+      "en": "Section 2.5 presents the cell theory in a single ultra-realistic medical-level illustration. The plate shows the three main tenets: that all living organisms are made of cells, that the cell is the basic unit of life, and that all cells arise from pre-existing cells. A diverse collection of cell types from plants, animals and single-celled organisms makes the universality of the theory visible.",
+      "hi": "खंड 2.5 कोशिका सिद्धांत को एक अति-वास्तविक medical-level चित्र में प्रस्तुत करता है। चित्र तीन मुख्य सिद्धांत दिखाता है: कि सभी जीव कोशिकाओं से बनाए गए हैं, कि कोशिका जीवन की मूल इकाई है, और कि सभी कोशिकाएँ पहले से मौजूद कोशिकाओं से उत्पन्न होती हैं। पादप, जंतु और एककोशिकीय जीवों से कोशिका प्रकारों का एक विविध संग्रह इस सिद्धांत की सर्वजनिकता को स्पष्ट दिखाता है。"
     },
     "rx/c9_cell_2_6_plant_animal_8k.webp|c9_cell/2.6": {
       "en": "Section 2.6 compares plant and animal cells side by side in a single ultra-realistic medical-level illustration. Every key part is clearly visible: the plant cell shows its rigid cell wall, cell membrane, large central vacuole, green chloroplasts and nucleus; the animal cell shows its flexible cell membrane, nucleus, mitochondria, Golgi apparatus and lysosomes. The side-by-side layout lets students compare which organelles are common to both cell types and which are unique to each.",
       "hi": "खंड 2.6 पादप और जन्तु कोशिकाओं की तुलना एक৬ ultra-realistic medical-level चित्र में साथ-साथ करता है। प्रत्येक महत्वपूर्ण भाग स्पष्ट दिखाई देता है: पादप कोशिका में कठोर कोशिका भित्ति, झिल्ली, बड़ी केंद्रीय रसकोष, हरे क्लोरोप्लास्ट और केंद्रक; जन्तु कोशिका में लचीली झिल्ली, केंद्रक, सूत्रकणिकाएँ, गॉल्जी उपकरण और लाइसोसोम। साथ-साथ रखे गए यह व्यवस्था से छात्र यह तुलना कर सकते हैं कि कौन से अंग दोनों कोशिका प्रकारों में सामान्य हैं और कौन से प्रत्येक के विशेष हैं।"
     },
+    "rx/c9_cell_2_7_characteristics_8k.webp|c9_cell/2.7": {
+      "en": "Section 2.7 presents the characteristics of cells in a single ultra-realistic medical-level illustration. The plate shows that every multicellular organism starts as a single-celled zygote, that cells vary widely in size and shape, and that cells carry out all life processes. Multiple cell types — from tiny Mycoplasma to long nerve cells — illustrate the range of cell characteristics.",
+      "hi": "खंड 2.7 कोशिकाओं के लक्षण एक अति-वास्तविक medical-level चित्र में प्रस्तुत करता है। चित्र दिखाता है कि प्रत्येक बहुकोशिकीय जीव एक एककोशिकीय युग्मनज से शुरू होता है, कि कोशिकाओं के आकार और रूप में बड़ी विविधता होती है, और कि कोशिकाएँ सभी जीवन प्रक्रियाएँ करती हैं। कई कोशिका प्रकार — छोटी माइकोप्लाज्म से लेकर लंबी नर्व कोशिका तक — कोशिका लक्षणों के परिवेश को दिखाते हैं。"
+    },
     "rx/c9_cell_2_9_cell_division.webp|c9_cell/2.16": {
       "en": "Section 2.16 introduces cell division, the process that produces new cells in all living organisms. The plate shows a parent cell that has replicated its chromosomes, the spindle apparatus pulling the copied chromosomes apart towards opposite poles, and a furrow forming across the middle as the cell pinches into two daughter cells,.",
       "hi": "खंड 2.16 कोशिका विभाजन की शुरुआत पेश करता है — यह प्रक्रिया सभी जीवों में नई कोशिकाएँ बनाती है। चित्र में जनक कोशिका दिखती है जिसने अपने गुणसूत्रों की प्रतिलिपि बना ली है, तर्कु यंत्र दोहरी गुणसूत्रों को विपरीत ध्रुवों की ओर खींच रहा है, और मध्य में खाँच बन रही है जिस से कोशिका दो संतति कोशिकाओं में बँट रही है, प्रत्येक।"
     },
-    "rx/c9_cell_2_9_cell_division.webp|c9_cell/2.19": {
-      "en": "Section 2.19 explains why meiosis is needed for sexual reproduction. The plate reminds you that body cells are diploid with two sets of chromosomes while gametes are haploid with half the number. When two haploid gametes fuse during fertilisation, the resulting zygote restores the full diploid set, one set from each parent, keeping the.",
-      "hi": "खंड 2.19 बताता है कि यौन प्रजनन के लिए अर्धसूत्री की आवश्यकता क्यों है। चित्र यह दिखाता है कि शरीर कोशिकाएँ दो सेट के गुणसूत्रों वाली द्विगुणसूत्री होती हैं जबकि युग्मक आधी संख्या वाली अर्धगुणसूत्री होते हैं। दो अर्धगुणसूत्री युग्मकों के निषेचन के समय मिलन से परिणामी युग्मनज पूरा द्विगुणसूत्री समुच्चय लौटाता है, प्रत्येक जनक से एक-एक सेट,।"
+    "rx/c9_cell_2_9_plant_cell_structure_8k.webp|c9_cell/2.9": {
+      "en": "Section 2.9 presents the structure of a plant cell in a single ultra-realistic medical-level cross-section illustration. Every organelle is clearly visible: the thick cell wall, cell membrane, large central vacuole, chloroplasts with grana, nucleus, mitochondria, Golgi apparatus and endoplasmic reticulum. The detailed rendering lets students study each part of the plant cell in full.",
+      "hi": "खंड 2.9 पादप कोशिका की संरचना को एक अति-वास्तविक medical-level अर्ध-चतन चित्र में प्रस्तुत करता है। प्रत्येक अंगक स्पष्ट दिखाई देता है: मोटी कोशिका भित्ति, झिल्ली, बड़ी केंद्रीय रसकोष, क्लोरोप्लास्ट, केंद्रक, सूत्रकणikaएँ, गॉल्जी उपकरण और एנדोप्लाज्मिक रेटिकुलम। विस्तृत चित्र पादप कोशिका के प्रत्येक भाग को पूरी तरह अध्ययन करने की अनुमति देता है。"
     },
     "rx/c9_cell_cover_opener.webp|c9_cell/2.1": {
       "en": "Section 2.1 opens the chapter by asking what a cell is, and this cover plate answers at a glance. The glowing neuron at the centre is the chapter's emblem: a single cell carrying the whole organism's life, surrounded by the plant cell, animal cell and bacterium that the chapter will compare. Read the central neuron as the structural.",
       "hi": "खंड 2.1 अध्याय की शुरुआत में पूछता है कि कोशिका क्या है, और यह आवरण चित्र एक झलक में उत्तर देता है। बीच की चमकती तंत्रिक कोशिका अध्याय का प्रतीक है: एक कोशिका जो पूरे जीव की जीवन-यात्रा संभालती है, जबकि पादप कोशिका, जन्तु कोशिका और जीवाणु चारों ओर हैं जिनकी अध्याय तुलना करेगा। बीच की तंत्रिक कोशिका को संरचनात्मक और।"
-    },
-    "rx/c9_cell_cover_opener.webp|c9_cell/2.5": {
-      "en": "Section 2.5 states the cell theory, and this cover plate is its visual summary. The chapter's cells gather around one glowing neuron to show that every plant, animal and bacterial cell follows the same rule: all are made of cells, and every cell comes from a pre-existing cell. Read the neuron as the unit the theory.",
-      "hi": "खंड 2.5 कोशिका सिद्धांत कहता है, और यह आवरण चित्र उसका दृश्य सारांश है। अध्याय की कोशिकाएँ एक चमकती तंत्रिक कोशिका के चारों ओर इकट्ठी हैं ताकि दिखाया जाए कि प्रत्येक पादप, जन्तु और जीवाणु कोशिका एक ही नियम का पालन करती है: सब कोशिकाओं से बनी हैं, और प्रत्येक कोशिका पहले से मौजूद कोशिका से आती है। तंत्रिक कोशिका को उस इकाई के रूप में पढ़ें।"
     },
     "rx/carbon_homologous.webp|c10_carbon/4.2": {
       "en": "For carbon's tendency to form chains, read the pins as one chain growing rather than four separate gases. Each additional carbon brings two hydrogens with it, so the family can be written with a single formula and the members can be counted; the backbone pin is the one that matters, because carbon's ability to bond to itself in long runs.",
@@ -3152,10 +3144,6 @@
     "rx/carbon_homologous.webp|c10_carbon/4.2.4": {
       "en": "For the homologous series, the pins are a definition rather than four examples. Consecutive members differ by exactly one CH₂, share the same functional group, and therefore show a gradual change in physical properties and almost no change in chemical ones; that combination is what a series means. Read the row for the two trends at.",
       "hi": "सजातीय श्रेणी के लिए ये चिह्न चार उदाहरण नहीं, एक परिभाषा हैं। क्रमागत सदस्यों में ठीक एक CH₂ का अंतर होता है, वे वही क्रियात्मक समूह रखते हैं, और इसलिए भौतिक गुणों में क्रमिक बदलाव तथा रासायनिक गुणों में लगभग कोई बदलाव नहीं होता; यही संयोजन श्रेणी का अर्थ है। पंक्ति को दोनों प्रवृत्तियों के लिए एक साथ पढ़ें, क्योंकि।"
-    },
-    "rx/cell_animal.webp|c9_cell/2.6": {
-      "en": "Section 2.6 compares plant and animal cells, and this animal cell plate shows the side of the comparison that lacks the plant's extras. The animal cell has only the cell membrane as its boundary — no cell wall, no large central vacuole, no chloroplast — so its shape is soft and can change as the cell moves. Read the membrane as the single flexible.",
-      "hi": "खंड 2.6 पादप और जन्तु कोशिका की तुलना करता है, और यह जन्तु कोशिका चित्र तुलना के उस पहलू को दिखाता है जिसमें पादप की अतिरिक्त संरचनाएँ नहीं हैं। जन्तु कोशिका की एकमात्र सीमा कोशिका झिल्ली है — कोई कोशिका भित्ति नहीं, कोई बड़ी केंद्रीय रसधानी नहीं, कोई क्लोरोप्लास्ट नहीं — इसलिए उसका आकार मुलायम है और चलने।"
     },
     "rx/cell_animal.webp|c9_cell/2.8": {
       "en": "Section 2.8 describes the structure of an animal cell, and this plate is its visual reference. The cell membrane is the only boundary — a soft, flexible surface that lets the shape change as the cell moves. Inside, the nucleus issues instructions, the mitochondria release energy from food, and the ER and ribosomes build proteins on and around it. Read.",
@@ -3176,14 +3164,6 @@
     "rx/cell_plant.webp|c9_cell/2.12": {
       "en": "Section 2.12 is about the cell wall and vacuoles, and this plant cell plate shows both in their working positions. The cell wall of cellulose is the rigid outer boundary that gives the plant cell its box-like shape and resists turgor pressure; the large central vacuole behind it stores cell sap and creates that outward pressure. Read the wall as the freely.",
       "hi": "खंड 2.12 कोशिका भित्ति और रसधानियों का है, और यह पादप कोशिका चित्र दोनों को उनके कार्य-स्थान पर दिखाता है। सेल्युलोज की कोशिका भित्ति वह कठोर बाहरी सीमा है जो पादप कोशिका को बक्से जैसा आकार देती है और तरुल दाब का सामना करती है; उसके पीछे बड़ी केंद्रीय रसधानी कोशिका-रस संचित करती है और वह बाहर की।"
-    },
-    "rx/cell_plant.webp|c9_cell/2.6": {
-      "en": "Section 2.6 compares plant and animal cells, and this plant cell plate shows the structures that make the comparison concrete. The cell wall of cellulose is the rigid outer box, the large central vacuole occupies most of the cell's interior, and the green chloroplast carries out photosynthesis. Read the wall as the freely permeable outer boundary, the.",
-      "hi": "खंड 2.6 पादप और जन्तु कोशिका की तुलना करता है, और यह पादप कोशिका चित्र उस तुलना को दृश्य बनाता है। सेल्युलोज की कोशिका भित्ति कठोर बाहरी डिब्बा है, बड़ी केंद्रीय रसधानी कोशिका के भीतर का अधिकांश भाग लेती है, और हरे क्लोरोप्लास्ट प्रकाश-संश्लेषण करता है। भित्ति को स्वतः पारगम्य बाहरी सीमा के रूप में।"
-    },
-    "rx/cell_plant.webp|c9_cell/2.9": {
-      "en": "Section 2.9 describes the structure of a plant cell, and this plate is the visual reference for every part the section names. The cell wall of cellulose stands outside the membrane and resists the outward water pressure; the central vacuole is that pressure; the chloroplast makes food by photosynthesis; and the protoplasm — about ninety percent.",
-      "hi": "खंड 2.9 पादप कोशिका की संरचना बताता है, और यह चित्र खंड के प्रत्येक भाग का दृश्य संदर्भ है। सेल्युलोज की कोशिका भित्ति झिल्ली के बाहर खड़ी है और बाहर की जल-दाब का सामना करती है; मध्य रसधानी वह दाब है; क्लोरोप्लास्ट प्रकाश-संश्लेषण से भोजन बनाता है; और प्रोटॉप्लाज़्म — लगभग नब्बे प्रतिशत जल — केंद्रक,।"
     },
     "rx/chemical_coordination_plants.webp|c10_control/6.1": {
       "en": "For tropic movements, the pins are a mechanism rather than a list of responses. Auxin is made at the shoot tip, moves away from light, and makes cells on the shaded side elongate, so the shoot bends toward the window; in a horizontal root the same hormone gathers on the lower side and slows those cells instead. Read the two tropism pins as one.",
@@ -6657,6 +6637,56 @@
         "y": 400
       }
     ],
+    "rx/c9_cell_2_19_need_meiosis_8k.webp": [
+      {
+        "anchor_x": 200,
+        "anchor_y": 220,
+        "en": "Diploid body cells (2n)",
+        "h": 60,
+        "hi": "द्विगुणसूत्री शरीर कोशिकाएँ (2n)",
+        "info_en": "Body cells of multicellular organisms are diploid (2n), carrying two sets of chromosomes — one set from each parent.",
+        "info_hi": "बहुकोशिकीय जीवों की शरीर कोशिकाएँ द्विगुणसूत्री (2n) होती हैं, जिनमें गुणसूत्रों के दो सेट होते हैं — प्रत्येक जनक से एक-एक सेट।",
+        "w": 320,
+        "x": 40,
+        "y": 60
+      },
+      {
+        "anchor_x": 500,
+        "anchor_y": 300,
+        "en": "Haploid gametes (n)",
+        "h": 60,
+        "hi": "अर्धगुणसूत्री युग्मक (n)",
+        "info_en": "Meiosis produces haploid gametes with half the chromosome number (n). Each gamete carries only one set of chromosomes.",
+        "info_hi": "अर्धसूत्री अर्धगुणसूत्री युग्मक बनाती है जिनमें आधी गुणसूत्र संख्या (n) होती है। प्रत्येक युग्मक में केवल एक सेट गुणसूत्र होता है।",
+        "w": 320,
+        "x": 40,
+        "y": 140
+      },
+      {
+        "anchor_x": 800,
+        "anchor_y": 380,
+        "en": "Fertilisation restores 2n",
+        "h": 60,
+        "hi": "निषेचन 2n वापस लाता है",
+        "info_en": "When two haploid gametes fuse during fertilisation, the resulting zygote restores the full diploid set — one set from each gamete.",
+        "info_hi": "जब दो अर्धगुणसूत्री युग्मक निषेचन के समय मिलती हैं, तो परिणामी युग्मनज पूरा द्विगुणसूत्री समुच्चय वापस लाता है — प्रत्येक युग्मक से एक-एक सेट。",
+        "w": 340,
+        "x": 40,
+        "y": 220
+      },
+      {
+        "anchor_x": 1100,
+        "anchor_y": 450,
+        "en": "Steady across generations",
+        "h": 60,
+        "hi": "पीढ़ियों के बीच स्थिर",
+        "info_en": "Meiosis keeps the chromosome number steady from one generation to the next. Without it, the chromosome number would double each generation.",
+        "info_hi": "अर्धसूत्री पीढ़ियों के बीच गुणसूत्र संख्या स्थिर रखती है। इसके बिना, गुणसूत्र संख्या प्रत्येक पीढ़ी में दोगुनी हो जाती।",
+        "w": 320,
+        "x": 40,
+        "y": 300
+      }
+    ],
     "rx/c9_cell_2_1_hooke_microscope.webp": [
       {
         "anchor_x": 634,
@@ -6977,56 +7007,6 @@
         "y": 90
       }
     ],
-    "rx/c9_cell_2_2_plant_animal_cell.webp": [
-      {
-        "anchor_x": 97,
-        "anchor_y": 300,
-        "en": "Cell wall",
-        "h": 66,
-        "hi": "कोशिका भित्ति",
-        "info_en": "Cell wall: labelled part of the illustration “Plant Cell and Animal Cell”. Illustrative, not to scale.",
-        "info_hi": "कोशिका भित्ति: “पादप कोशिका और जन्तु कोशिका” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 250,
-        "x": 14,
-        "y": 14
-      },
-      {
-        "anchor_x": 307,
-        "anchor_y": 150,
-        "en": "Chloroplast",
-        "h": 66,
-        "hi": "हरितलवक",
-        "info_en": "Chloroplast: labelled part of the illustration “Plant Cell and Animal Cell”. Illustrative, not to scale.",
-        "info_hi": "हरितलवक: “पादप कोशिका और जन्तु कोशिका” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 250,
-        "x": 272,
-        "y": 14
-      },
-      {
-        "anchor_x": 368,
-        "anchor_y": 300,
-        "en": "Vacuole",
-        "h": 66,
-        "hi": "रिक्तिका",
-        "info_en": "Vacuole: labelled part of the illustration “Plant Cell and Animal Cell”. Illustrative, not to scale.",
-        "info_hi": "रिक्तिका: “पादप कोशिका और जन्तु कोशिका” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 250,
-        "x": 530,
-        "y": 14
-      },
-      {
-        "anchor_x": 1023,
-        "anchor_y": 330,
-        "en": "Nucleus",
-        "h": 66,
-        "hi": "केन्द्रक",
-        "info_en": "Nucleus: labelled part of the illustration “Plant Cell and Animal Cell”. Illustrative, not to scale.",
-        "info_hi": "केन्द्रक: “पादप कोशिका और जन्तु कोशिका” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
-        "w": 250,
-        "x": 788,
-        "y": 14
-      }
-    ],
     "rx/c9_cell_2_3_prokaryote_detail.webp": [
       {
         "anchor_x": 140,
@@ -7321,6 +7301,56 @@
         "w": 250,
         "x": 788,
         "y": 14
+      }
+    ],
+    "rx/c9_cell_2_5_cell_theory_8k.webp": [
+      {
+        "anchor_x": 200,
+        "anchor_y": 250,
+        "en": "Cells are the building units",
+        "h": 60,
+        "hi": "कोशिकाएँ निर्माण इकाियाँ हैं",
+        "info_en": "The first tenet of the cell theory states that all living organisms are composed of one or more cells. Cells are the fundamental building units of life.",
+        "info_hi": "कोशिका सिद्धांत का पहला सिद्धांत है कि सभी जीव एक या अधिक कोशिकाओं से बनाए गए हैं। कोशिकाएँ जीवन की मूल निर्मिति इकाियाँ हैं。",
+        "w": 300,
+        "x": 40,
+        "y": 60
+      },
+      {
+        "anchor_x": 500,
+        "anchor_y": 280,
+        "en": "Cell is the basic unit",
+        "h": 60,
+        "hi": "कोशिका मूल इकाई है",
+        "info_en": "The second tenet states that the cell is the basic structural and functional unit of life. All life processes happen within cells.",
+        "info_hi": "दूसरा सिद्धांत है कि कोशिका जीवन की मूल संरचनात्मक एवं कार्यात्मक इकाई है। सभी जीवन प्रक्रियाएँ कोशिकाओं के भीतर होती हैं।",
+        "w": 300,
+        "x": 40,
+        "y": 140
+      },
+      {
+        "anchor_x": 800,
+        "anchor_y": 320,
+        "en": "Cells from pre-existing cells",
+        "h": 60,
+        "hi": "कोशिकाएँ पहले से मौजूद कोशिकाओं से",
+        "info_en": "Virchow's third tenet states that all cells arise from pre-existing cells. Cells divide to produce new cells, ensuring continuity of life.",
+        "info_hi": "वीरचो का तीसरा सिद्धांत है कि सभी कोशिकाएँ पहले से मौजूद कोशिकाओं से उत्पन्न होती हैं। कोशिकाएँ नए कोशिकाओं के लिए विभाजित होती हैं, जीवन की निरन्तरता सुनिश्चित करती हैं।",
+        "w": 320,
+        "x": 40,
+        "y": 220
+      },
+      {
+        "anchor_x": 1100,
+        "anchor_y": 380,
+        "en": "Diverse organisms made of cells",
+        "h": 60,
+        "hi": "विविध जीव कोशिकाओं से बने हैं",
+        "info_en": "Whether a single-celled organism or a complex multicellular organism, all life is built from cells — plants, animals, fungi and bacteria alike.",
+        "info_hi": "एककोशिकीय जीव हो या जटिल बहुकोशिकीय जीव, सभी जीवन कोशिकाओं से बना है — पादप, जंतु, कवक और जीवाणु सभी।",
+        "w": 320,
+        "x": 40,
+        "y": 300
       }
     ],
     "rx/c9_cell_2_5_cell_wall_vacuole.webp": [
@@ -7667,6 +7697,56 @@
         "y": 340
       }
     ],
+    "rx/c9_cell_2_7_characteristics_8k.webp": [
+      {
+        "anchor_x": 200,
+        "anchor_y": 250,
+        "en": "Zygote to multicellular organism",
+        "h": 60,
+        "hi": "युग्मनज से बहुकोशिकीय जीव",
+        "info_en": "Every multicellular organism starts as a single-celled zygote. The zygote divides repeatedly to form the many cells of the mature organism.",
+        "info_hi": "प्रत्येक बहुकोशिकीय जीव एक एककोशिकीय युग्मनज से शुरू होता है। युग्मनज बार-बार विभाजित होकर परिपक्व जीव की कई कोशिकाएँ बनाता है。",
+        "w": 320,
+        "x": 40,
+        "y": 60
+      },
+      {
+        "anchor_x": 500,
+        "anchor_y": 280,
+        "en": "Variety of cell sizes",
+        "h": 60,
+        "hi": "कोशिका आकारों की विविधता",
+        "info_en": "Cells range widely in size. Mycoplasma, the smallest, is about 0.1 micron, while a nerve cell can be over a metre long in large animals.",
+        "info_hi": "कोशिकाओं के आकार में बड़ी विविधता होती है। माइकोप्लाज्म, सबसे छोटा, लगभग 0.1 माइक्रोन है, जबकि एक नर्व कोशिका बड़े जंतुओं में मीटर से अधिक लंबी हो सकती है।",
+        "w": 320,
+        "x": 40,
+        "y": 140
+      },
+      {
+        "anchor_x": 800,
+        "anchor_y": 320,
+        "en": "Different cell shapes",
+        "h": 60,
+        "hi": "विविध कोशिका आकार",
+        "info_en": "Cells come in many shapes: round, elongated, irregular. Shape is linked to the cell's function — nerve cells are long to transmit signals, red blood cells are disc-shaped.",
+        "info_hi": "कोशिकाएँ कई आकार में होती हैं: गोल, लंबित, अनियमित। आकार कोशिका के कार्य से जुड़ा होता है — नर्व कोशिका संकेत देने के लिए लंबी होती हैं, लाल रक्त कोशिका ह्वेल के आकार की होती हैं।",
+        "w": 320,
+        "x": 40,
+        "y": 220
+      },
+      {
+        "anchor_x": 1100,
+        "anchor_y": 380,
+        "en": "Cells carry out life processes",
+        "h": 60,
+        "hi": "कोशिकाएँ जीवन प्रक्रियाएँ करती हैं",
+        "info_en": "Cells are living units: they take in nutrients, grow, respond to stimuli, reproduce and carry out all functions necessary for life.",
+        "info_hi": "कोशिकाएँ जीवित इकाियाँ हैं: यह पोषक ग्रहण करती हैं, बढ़ती हैं, उत्तेजना का प्रतिक्रिया देती हैं, पुनरुत्पादन करती हैं और जीवन के लिए आवश्यक सभी कार्य करती हैं。",
+        "w": 320,
+        "x": 40,
+        "y": 300
+      }
+    ],
     "rx/c9_cell_2_7_mitochondria_chloroplast.webp": [
       {
         "anchor_x": 256,
@@ -7985,6 +8065,80 @@
         "w": 250,
         "x": 788,
         "y": 14
+      }
+    ],
+    "rx/c9_cell_2_9_plant_cell_structure_8k.webp": [
+      {
+        "anchor_x": 200,
+        "anchor_y": 200,
+        "en": "Cell Wall",
+        "h": 60,
+        "hi": "कोशिका भित्ति",
+        "info_en": "The cell wall is a thick, rigid outer layer made of cellulose. It gives the plant cell its fixed box-like shape and provides structural support.",
+        "info_hi": "कोशिका भित्ति सिल्लीज से बनी एक मोटी, कठोर बाहरी परत है। यह पादप कोशिका को स्थिर बक्से जैसी गति देती है और संरचनात्मक सहारा प्रदान करती है।",
+        "w": 240,
+        "x": 40,
+        "y": 60
+      },
+      {
+        "anchor_x": 220,
+        "anchor_y": 280,
+        "en": "Cell Membrane",
+        "h": 60,
+        "hi": "कोशिका झिल्ली",
+        "info_en": "Just inside the cell wall is the cell membrane, a thin flexible layer that controls what enters and leaves the cell.",
+        "info_hi": "कोशिका भित्ति के ठीक अंदर कोशिका झिल्ली होती है, एक पतली लचीली परत जो यह नियंत्रित करती है कि क्या कोशिका में प्रवेश करता है और बाहर जाता है।",
+        "w": 240,
+        "x": 40,
+        "y": 130
+      },
+      {
+        "anchor_x": 350,
+        "anchor_y": 380,
+        "en": "Central Vacuole",
+        "h": 60,
+        "hi": "केंद्रीय रसकोष",
+        "info_en": "The large central vacuole fills most of the plant cell interior. It stores water, nutrients and waste, and maintains turgor pressure.",
+        "info_hi": "बड़ी केंद्रीय रसकोष पादप कोशिका के अधिकांश को भरती है। यह जल, पोषक और अपाय पदार्थ सुरक्षित रखती है और दबाव बनाए रखती है。",
+        "w": 260,
+        "x": 40,
+        "y": 200
+      },
+      {
+        "anchor_x": 600,
+        "anchor_y": 300,
+        "en": "Chloroplast",
+        "h": 60,
+        "hi": "क्लोरोप्लास्ट",
+        "info_en": "Chloroplasts are green organelles containing chlorophyll. They capture sunlight and carry out photosynthesis to make food.",
+        "info_hi": "क्लोरोप्लास्ट हरे अंग हैं जिनमें क्लोरोफिल होता है। ये सूर्य की रोशनी को रोकते हैं और प्रकाश-संश्लेषण द्वारा भोजन बनाते हैं。",
+        "w": 240,
+        "x": 40,
+        "y": 270
+      },
+      {
+        "anchor_x": 750,
+        "anchor_y": 450,
+        "en": "Nucleus",
+        "h": 60,
+        "hi": "केंद्रक",
+        "info_en": "The nucleus is the control centre of the plant cell. It contains DNA and directs all cell activities including growth and division.",
+        "info_hi": "केंद्रक पादप कोशिका का नियंत्रण केंद्र है। यह DNA को रखता है और विकास और विभाजन सहित सभी कोशिका कार्यों को निर्देश देता है。",
+        "w": 240,
+        "x": 40,
+        "y": 340
+      },
+      {
+        "anchor_x": 950,
+        "anchor_y": 520,
+        "en": "Protoplasm",
+        "h": 60,
+        "hi": "प्रोटोप्लाज्म",
+        "info_en": "The protoplasm is the living content of the cell — everything inside the cell membrane, including the cytoplasm and organelles.",
+        "info_hi": "प्रोटोप्लाज्म कोशिका का जीवित सामग्री है — झिल्ली के अंदर की सब कुछ, कोशिकाद्रव्य और अंगक饿了么 सहित।",
+        "w": 240,
+        "x": 40,
+        "y": 410
       }
     ],
     "rx/c9_cell_cover_opener.webp": [

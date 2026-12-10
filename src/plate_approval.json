@@ -4,7 +4,7 @@
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1827 labels, all with Devanagari Hindi",
+   "detail": "1841 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -20,11 +20,11 @@
    "ok": true
   },
   "uniqueContent": {
-   "detail": "400 unique SHA-256",
+   "detail": "403 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "400 plates",
+   "detail": "403 plates",
    "ok": true
   }
  },
@@ -906,6 +906,22 @@
    "width": 1408
   },
   {
+   "bytes": 170028,
+   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
+   "file": "rx/c9_cell_2_19_need_meiosis_8k.webp",
+   "height": 768,
+   "id": "c9_cell_2_19_need_meiosis_8k",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.19"
+    }
+   ],
+   "sha256": "ca9645803cc1d545e402b0564839db89a77430d0326e3de25314cdd57826e41b",
+   "width": 1408
+  },
+  {
    "bytes": 63482,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_cell_2_1_hooke_microscope.webp",
@@ -916,10 +932,6 @@
     {
      "chapter": "c9_cell",
      "section": "2.2"
-    },
-    {
-     "chapter": "c9_cell",
-     "section": "2.5"
     }
    ],
    "sha256": "e7cc47812b1b620205ec247f8e621776c916838ee9dfae71e61544bebe7fa432",
@@ -936,10 +948,6 @@
     {
      "chapter": "c9_cell",
      "section": "2.4"
-    },
-    {
-     "chapter": "c9_cell",
-     "section": "2.7"
     }
    ],
    "sha256": "f6bffcbf681fd33f622786bb99c90977ff14665e119528d709aea025a1a0b37d",
@@ -956,10 +964,6 @@
     {
      "chapter": "c9_cell",
      "section": "2.4"
-    },
-    {
-     "chapter": "c9_cell",
-     "section": "2.7"
     }
    ],
    "sha256": "d92b3c3771b467b1665ff4aad566fc87ae2ad887d92e0f522011d76488f6d4a0",
@@ -975,35 +979,11 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.7"
-    },
-    {
-     "chapter": "c9_cell",
      "section": "2.8"
     }
    ],
    "sha256": "1bb1855d827ffff04e43366a9bf11ef74c55198c4eb413e95cc81d1f071a488e",
    "width": 1408
-  },
-  {
-   "bytes": 127036,
-   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
-   "file": "rx/c9_cell_2_2_plant_animal_cell.webp",
-   "height": 768,
-   "id": "c9_cell_2_2_plant_animal_cell",
-   "labels": 4,
-   "sections": [
-    {
-     "chapter": "c9_cell",
-     "section": "2.6"
-    },
-    {
-     "chapter": "c9_cell",
-     "section": "2.9"
-    }
-   ],
-   "sha256": "020a4d33c0e086dcd95de2eb2f6553728e7254485f76b9adfe1380b9121cd833",
-   "width": 1376
   },
   {
    "bytes": 246300,
@@ -1070,6 +1050,22 @@
    "width": 1376
   },
   {
+   "bytes": 227092,
+   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
+   "file": "rx/c9_cell_2_5_cell_theory_8k.webp",
+   "height": 768,
+   "id": "c9_cell_2_5_cell_theory_8k",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.5"
+    }
+   ],
+   "sha256": "d7a2b98fc0da0b8b9eff18d84a9178ff4bc9777feceb3b5655ad3536906d802e",
+   "width": 1408
+  },
+  {
    "bytes": 128824,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_cell_2_5_cell_wall_vacuole.webp",
@@ -1134,6 +1130,22 @@
    "width": 1408
   },
   {
+   "bytes": 192324,
+   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
+   "file": "rx/c9_cell_2_7_characteristics_8k.webp",
+   "height": 768,
+   "id": "c9_cell_2_7_characteristics_8k",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.7"
+    }
+   ],
+   "sha256": "263c15418472bf7c175fb63d4a073b2cd5722cf259d2a516ff8966321de0e22c",
+   "width": 1408
+  },
+  {
    "bytes": 76786,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
@@ -1192,14 +1204,26 @@
     {
      "chapter": "c9_cell",
      "section": "2.16"
-    },
-    {
-     "chapter": "c9_cell",
-     "section": "2.19"
     }
    ],
    "sha256": "825d92abfe13641653a149190086688a3464a44777756afc65dd12dc07807ba5",
    "width": 1376
+  },
+  {
+   "bytes": 290808,
+   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
+   "file": "rx/c9_cell_2_9_plant_cell_structure_8k.webp",
+   "height": 768,
+   "id": "c9_cell_2_9_plant_cell_structure_8k",
+   "labels": 6,
+   "sections": [
+    {
+     "chapter": "c9_cell",
+     "section": "2.9"
+    }
+   ],
+   "sha256": "7e50d8a1a468c7ac058446d775b16534afd132185d514746235fb5af5f12952f",
+   "width": 1408
   },
   {
    "bytes": 181578,
@@ -1212,10 +1236,6 @@
     {
      "chapter": "c9_cell",
      "section": "2.1"
-    },
-    {
-     "chapter": "c9_cell",
-     "section": "2.5"
     }
    ],
    "sha256": "ad0272cd5cf6787b6cc78befad30332ec70a8da00a2cbc1601d8e321455a1e04",
@@ -2147,10 +2167,6 @@
    "sections": [
     {
      "chapter": "c9_cell",
-     "section": "2.6"
-    },
-    {
-     "chapter": "c9_cell",
      "section": "2.8"
     }
    ],
@@ -2312,14 +2328,6 @@
     {
      "chapter": "c9_cell",
      "section": "2.12"
-    },
-    {
-     "chapter": "c9_cell",
-     "section": "2.6"
-    },
-    {
-     "chapter": "c9_cell",
-     "section": "2.9"
     }
    ],
    "sha256": "76b7099409299a4631c3f7ceb12ff12b3e007187b20880ebb2e160393cda7708",
@@ -6849,17 +6857,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 26311060,
+  "bytes": 27064276,
   "chapters": 33,
-  "creditsRecorded": 205,
+  "creditsRecorded": 208,
   "dimensions": {
    "1258x698": 77,
-   "1376x768": 91,
-   "1408x768": 232
+   "1376x768": 90,
+   "1408x768": 236
   },
-  "labels": 1827,
-  "plates": 400,
+  "labels": 1841,
+  "plates": 403,
   "sections": 298,
-  "uniqueSha256": 400
+  "uniqueSha256": 403
  }
 }
