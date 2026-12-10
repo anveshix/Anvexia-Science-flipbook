@@ -22,7 +22,7 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 - Plates: 403 (all unique SHA-256)
 - Sections: 298 covered across 33 chapters
 - Labels: 1841 bilingual, all in bounds
-- Bytes: 27,064,276
+- Bytes: 27,051,478
 - Dimensions: 1258x698 × 77, 1376x768 × 90, 1408x768 × 236
 - Credits recorded: 208 / 403 (remaining plates are repository-generated AI drafts)
 
@@ -75,4 +75,4 @@ python3 qa/plate_approval.py --check      # static verification + register parit
 node qa/plate_approval_browser.js         # Chromium decode proof for every plate
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `0391e023548b7a91475fd48adcebcc39d23711dc6f09f93f310e55c96fe2d13e`).
+Register: `src/plate_approval.json` (SHA-256 `021ab9455308ef2935b37ff62016460a31d4f1ba4e0dee09402637b9696cd7d4`).
