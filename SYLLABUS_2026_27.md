@@ -10,8 +10,8 @@
 | Student chapters | 26 (all live, one 3D spread per topic/subtopic) |
 | Reference packs | 3 (formative-only / outside syllabus, clearly labelled, Tools shelf only) |
 | Generated packs | 27 |
-| Generated spreads | 256 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
-| Topic status | assessed 240 · formative-only 8 · archive 8 |
+| Generated spreads | 259 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
+| Topic status | assessed 243 · formative-only 8 · archive 8 |
 | Compiler | `python3 tools/build_chapters.py` → `src/chapters_generated.js` |
 | Validator | `node qa/syllabus_smoke.js` asserts one section per topic, bilingual parity, model + challenge reachability |
 
@@ -39,7 +39,7 @@
 | 1.5 | Models connect the unseen to the seen | प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं | assessed |
 | 1.6 | Science links mathematics, technology and society | विज्ञान गणित, तकनीक और समाज को जोड़ता है | assessed |
 
-### IX · Cell: The Building Block of Life (`c9_cell`) — 18 spreads · STUDENT
+### IX · Cell: The Building Block of Life (`c9_cell`) — 21 spreads · STUDENT
 
 *कोशिका: जीवन की निर्माण इकाई* · NCERT Exploration IX · Ch 2 · pp 8-27 · figure grammar `cell` · formula `Cell → Tissue → Organ → System`
 
@@ -60,9 +60,12 @@
 | 2.13 | Nucleus and chromosomes | केन्द्रक और गुणसूत्र | assessed |
 | 2.14 | Mitochondria and chloroplast | माइटोकॉन्ड्रिया और हरितलवक | assessed |
 | 2.15 | Endoplasmic reticulum, Golgi and lysosomes | अंतर्द्रव्यी जालिका, गॉल्जी और लाइसोसोम | assessed |
-| 2.16 | Cell division: mitosis and meiosis | कोशिका विभाजन: समसूत्री और अर्धसूत्री | assessed |
-| 2.17 | Biomolecules and cell functions | जैव-अणु और कोशिका कार्य | assessed |
-| 2.18 | Recent advances, cell division and cancer | नई खोजें, विभाजन और कैंसर | assessed |
+| 2.16 | Cell division | कोशिका विभाजन | assessed |
+| 2.17 | Mitosis (mitotic cell division) | समसूत्री (माइटोटिक कोशिका विभाजन) | assessed |
+| 2.18 | Meiosis (meiotic cell division) | अर्धसूत्री (माइयोटिक कोशिका विभाजन) | assessed |
+| 2.19 | Need of meiosis | अर्धसूत्री विभाजन की आवश्यकता | assessed |
+| 2.20 | Biomolecules and cell functions | जैव-अणु और कोशिका कार्य | assessed |
+| 2.21 | Recent advances, cell division and cancer | नई खोजें, विभाजन और कैंसर | assessed |
 
 ### IX · Tissues in Action (`c9_tissues`) — 11 spreads · STUDENT
 

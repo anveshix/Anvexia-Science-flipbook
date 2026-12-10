@@ -175,18 +175,36 @@
         },
         {
           "id": "2.16",
-          "en": "Cell division: mitosis and meiosis",
-          "hi": "कोशिका विभाजन: समसूत्री और अर्धसूत्री",
+          "en": "Cell division",
+          "hi": "कोशिका विभाजन",
           "status": "assessed"
         },
         {
           "id": "2.17",
+          "en": "Mitosis (mitotic cell division)",
+          "hi": "समसूत्री (माइटोटिक कोशिका विभाजन)",
+          "status": "assessed"
+        },
+        {
+          "id": "2.18",
+          "en": "Meiosis (meiotic cell division)",
+          "hi": "अर्धसूत्री (माइयोटिक कोशिका विभाजन)",
+          "status": "assessed"
+        },
+        {
+          "id": "2.19",
+          "en": "Need of meiosis",
+          "hi": "अर्धसूत्री विभाजन की आवश्यकता",
+          "status": "assessed"
+        },
+        {
+          "id": "2.20",
           "en": "Biomolecules and cell functions",
           "hi": "जैव-अणु और कोशिका कार्य",
           "status": "assessed"
         },
         {
-          "id": "2.18",
+          "id": "2.21",
           "en": "Recent advances, cell division and cancer",
           "hi": "नई खोजें, विभाजन और कैंसर",
           "status": "assessed"
@@ -1763,8 +1781,8 @@
   },
   "totals": {
     "packs": 27,
-    "spreads": 256,
-    "assessed": 240,
+    "spreads": 259,
+    "assessed": 243,
     "formative": 8,
     "archive": 8
   }

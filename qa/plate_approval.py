@@ -28,7 +28,7 @@ REGISTER = ROOT / "src/plate_approval.json"
 REPORT = ROOT / "docs/PLATE_APPROVAL.md"
 
 EXPECTED_CHAPTERS = 33
-EXPECTED_SECTIONS = 295
+EXPECTED_SECTIONS = 298
 ALLOWED_SIZES = {(1408, 768), (1258, 698), (1376, 768)}
 LABEL_SPACE = (1408, 768)          # every label box is authored in this space
 DEVANAGARI = lambda s: any("\u0900" <= c <= "\u097f" for c in s)
