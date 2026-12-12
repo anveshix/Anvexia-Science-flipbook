@@ -1,10 +1,10 @@
 {
- "approvedAt": "2026-12-10",
+ "approvedAt": "2026-12-12",
  "approvedBy": "Anvexia repository owner",
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1841 labels, all with Devanagari Hindi",
+   "detail": "1857 labels, all with Devanagari Hindi",
    "ok": true
   },
   "labelGeometry": {
@@ -16,15 +16,15 @@
    "ok": true
   },
   "sectionMapping": {
-   "detail": "33 chapters / 298 sections",
+   "detail": "33 chapters / 307 sections",
    "ok": true
   },
   "uniqueContent": {
-   "detail": "403 unique SHA-256",
+   "detail": "407 unique SHA-256",
    "ok": true
   },
   "webpHeaderAndDimensions": {
-   "detail": "403 plates",
+   "detail": "407 plates",
    "ok": true
   }
  },
@@ -43,7 +43,7 @@
     },
     {
      "chapter": "c9_tissues",
-     "section": "3.5"
+     "section": "3.7"
     }
    ],
    "sha256": "9dd23c0f962053ed50832e613fd3233139419d7cbf6d05c4739ab2a2d4635bf6",
@@ -199,7 +199,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.11"
+     "section": "3.18"
     }
    ],
    "sha256": "7246ada128e31f7aafaedfe92b5c72c6c446f6fad35a12591ac86bb2ca2bb391",
@@ -1731,7 +1731,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.10"
+     "section": "3.17"
     }
    ],
    "sha256": "6fff05e82f5298ede48ffe6899e84587a884b3f75e1f0e72db5aa65e04fa7b04",
@@ -1747,11 +1747,27 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.11"
+     "section": "3.18"
     }
    ],
    "sha256": "4c99c3e91e2216be66caeb084e3c4e1d843a6330e55276c37a941e528f48241b",
    "width": 1376
+  },
+  {
+   "bytes": 115688,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
+   "file": "rx/c9_tissues_3_19_totipotency.webp",
+   "height": 768,
+   "id": "c9_tissues_3_19_totipotency",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.19"
+    }
+   ],
+   "sha256": "b3a23b54cb3c114e25c20b134f29d1d7e8951771f2a1926d664abd615008f454",
+   "width": 1408
   },
   {
    "bytes": 96414,
@@ -1768,6 +1784,22 @@
    ],
    "sha256": "05b3c63d210030006460ddacc2a0f30d85eae6b79a2cff87efaa0c0762e43359",
    "width": 1376
+  },
+  {
+   "bytes": 206808,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
+   "file": "rx/c9_tissues_3_20_crown_gall.webp",
+   "height": 768,
+   "id": "c9_tissues_3_20_crown_gall",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.20"
+    }
+   ],
+   "sha256": "bd359318879a29c5a460e18a53ca94c74920802a9d6c0668e26c66c60ad0c903",
+   "width": 1408
   },
   {
    "bytes": 106968,
@@ -1795,7 +1827,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.3"
+     "section": "3.5"
     }
    ],
    "sha256": "5eecf553446c8e1f94bd637138b2a0bb46b106de970a7ff2fed5839b6a22b268",
@@ -1827,7 +1859,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.3"
+     "section": "3.4"
     }
    ],
    "sha256": "8c6e9fba9afdb99f6227ae6c87687f744070e88f46c4ed1c4c738b7c82b543cb",
@@ -1843,7 +1875,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.4"
+     "section": "3.8"
     }
    ],
    "sha256": "b0c371e561ccf008b5324c3d590630004e24ffc9a8d154293809d5578e39b762",
@@ -1859,7 +1891,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.4"
+     "section": "3.9"
     }
    ],
    "sha256": "efdaaeb9bde92ae561f2f2a67f3bd1afef32dc5eaba4dbc34958444759201ee1",
@@ -1875,11 +1907,27 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.5"
+     "section": "3.10"
     }
    ],
    "sha256": "57abb29f8e0e736c33c53dc589d619738b83a6ece0e6eec074a448c252642ee2",
    "width": 1376
+  },
+  {
+   "bytes": 274392,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
+   "file": "rx/c9_tissues_3_6_intercalary_meristem.webp",
+   "height": 768,
+   "id": "c9_tissues_3_6_intercalary_meristem",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.6"
+    }
+   ],
+   "sha256": "cd07c900c6e2b635cc030da7e039de87f2ed9d8fbf443950281f65f4f135ab63",
+   "width": 1408
   },
   {
    "bytes": 135230,
@@ -1891,11 +1939,27 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.6"
+     "section": "3.11"
     }
    ],
    "sha256": "bbdc6a763be79a2dcc8683b22bf9aab436b85272bb29275349e8f81c114dc038",
    "width": 1376
+  },
+  {
+   "bytes": 239878,
+   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
+   "file": "rx/c9_tissues_3_7_epidermis.webp",
+   "height": 768,
+   "id": "c9_tissues_3_7_epidermis",
+   "labels": 4,
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.7"
+    }
+   ],
+   "sha256": "2234a15bb7cd34f2c2979efe68e0f56b6c8cfab32eb12547d0301590530705a7",
+   "width": 1408
   },
   {
    "bytes": 54272,
@@ -1907,7 +1971,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.7"
+     "section": "3.12"
     }
    ],
    "sha256": "9816023c8e79e86239f90fcab2d9166f4fc74efa2c0a746aa61ddc2640cfb32b",
@@ -1923,7 +1987,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.8"
+     "section": "3.13"
     }
    ],
    "sha256": "77487df2889ff90f19cd6b449f88d5aaecf33e1a134c557de97cbc324e0d1227",
@@ -1939,7 +2003,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.9"
+     "section": "3.14"
     }
    ],
    "sha256": "a15ced764d7a8a5c0a849303b0f8dcb877802a2ead1d2c695ea7bcf540fe2965",
@@ -5223,7 +5287,7 @@
     },
     {
      "chapter": "c9_tissues",
-     "section": "3.9"
+     "section": "3.15"
     }
    ],
    "sha256": "8a80d894cad26889f875f17844ba6a2328bb11e3241798c6aadc07a9101699cc",
@@ -5611,7 +5675,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.6"
+     "section": "3.11"
     }
    ],
    "sha256": "3ef282d3c457b4e032f3480cc931467ebe6d54438aa59586c1df467081b77288",
@@ -6303,7 +6367,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.4"
+     "section": "3.8"
     }
    ],
    "sha256": "f3f95484dc1a4187a484b399b1fd0c9f8a604f2f93fa5cea212b228f86ad9cc1",
@@ -6319,7 +6383,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.10"
+     "section": "3.16"
     }
    ],
    "sha256": "68010840b0dc327f931255fc0dacdaae42ce964223359ddeb3a3cc385aef4da1",
@@ -6335,7 +6399,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.10"
+     "section": "3.16"
     }
    ],
    "sha256": "0141e81527c8304f383df94cf060b9475e5023324edbe801f2626fcc185a0af5",
@@ -6351,7 +6415,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.10"
+     "section": "3.16"
     }
    ],
    "sha256": "2d19ff60284b76a1ea7833315ddde0044a1cfb27a3e17ee01cef740602c99911",
@@ -6587,7 +6651,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.8"
+     "section": "3.13"
     }
    ],
    "sha256": "37a2bc9ec481a291fa26e6a4920f22082abb2486c035fe6372dbf0d1e40ac9db",
@@ -6603,11 +6667,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.1"
-    },
-    {
-     "chapter": "c9_tissues",
-     "section": "3.7"
+     "section": "3.12"
     }
    ],
    "sha256": "fb0c756745902da17ab4de03ddc38cc15eadd59aef1a72e415540202b9efa4b0",
@@ -6623,7 +6683,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.9"
+     "section": "3.14"
     }
    ],
    "sha256": "39d20f012bce37396e4625b2f8ccd7c519326920e2f6c9ee5e75ab02d5450a97",
@@ -6643,7 +6703,7 @@
     },
     {
      "chapter": "c9_tissues",
-     "section": "3.9"
+     "section": "3.15"
     }
    ],
    "sha256": "ad4a5f1ee3aaa939d939fce89306fd208507041aee053ddcfb0dd9106bc86d92",
@@ -6663,7 +6723,7 @@
     },
     {
      "chapter": "c9_tissues",
-     "section": "3.5"
+     "section": "3.10"
     }
    ],
    "sha256": "31b6b75ae905a43b38e00576cee641d4e725bf8c28f186611c1a3ec26aa6ca82",
@@ -6857,17 +6917,17 @@
  "schema": "anvexia/plate-approval/v1",
  "scope": "All realistic 2D plates shown by the 2D-only reader.",
  "summary": {
-  "bytes": 27051478,
+  "bytes": 27888244,
   "chapters": 33,
-  "creditsRecorded": 208,
+  "creditsRecorded": 212,
   "dimensions": {
    "1258x698": 77,
    "1376x768": 90,
-   "1408x768": 236
+   "1408x768": 240
   },
-  "labels": 1841,
-  "plates": 403,
-  "sections": 298,
-  "uniqueSha256": 403
+  "labels": 1857,
+  "plates": 407,
+  "sections": 307,
+  "uniqueSha256": 407
  }
 }
