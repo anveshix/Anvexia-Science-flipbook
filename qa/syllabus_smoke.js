@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * qa/syllabus_smoke.js
- * Headless smoke verification across all 33 chapters, 298 spreads, 29 EVPACK v2
+ * Headless smoke verification across all 33 chapters, 307 spreads, 29 EVPACK v2
  * chapter packs, bilingual strings, Three.js 3D rebuilds, and 296 2D plates.
  */
 const fs = require("fs");
@@ -169,12 +169,12 @@ for (const k of keys) {
   }
 }
 
-if (summary.catalogueCount !== 33 || summary.spreads !== 298 || summary.built3d !== 298) {
+if (summary.catalogueCount !== 33 || summary.spreads !== 307 || summary.built3d !== 307) {
   throw new Error("Unexpected syllabus counts: " + JSON.stringify(summary));
 }
 
 console.log(
   `PASS syllabus_smoke: ${summary.catalogueCount} chapters · ${summary.spreads} spreads · ` +
-  `${summary.built3d}/298 3D scenes rebuilt · ${packList.length} EVPACK v2 files · ` +
+  `${summary.built3d}/307 3D scenes rebuilt · ${packList.length} EVPACK v2 files · ` +
   `${keys.length}/296 2D plates verified`
 );

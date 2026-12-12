@@ -1,6 +1,6 @@
 # Plate approval — 2026-11-24
 
-All **403** realistic 2D plates shown by the reader are approved by the Anvexia repository owner, covering **298 sections** in **33 chapters** with **1841** anchored bilingual labels.
+All **407** realistic 2D plates shown by the reader are approved by the Anvexia repository owner, covering **307 sections** in **33 chapters** with **1857** anchored bilingual labels.
 
 ## What approval means
 
@@ -8,10 +8,10 @@ A plate is approved when it passes automated technical verification:
 
 | Check | Result |
 | --- | --- |
-| `webpHeaderAndDimensions` | PASS — 403 plates |
-| `uniqueContent` | PASS — 403 unique SHA-256 |
-| `sectionMapping` | PASS — 33 chapters / 298 sections |
-| `bilingualLabels` | PASS — 1841 labels, all with Devanagari Hindi |
+| `webpHeaderAndDimensions` | PASS — 407 plates |
+| `uniqueContent` | PASS — 407 unique SHA-256 |
+| `sectionMapping` | PASS — 33 chapters / 307 sections |
+| `bilingualLabels` | PASS — 1857 labels, all with Devanagari Hindi |
 | `labelGeometry` | PASS — all boxes inside 1408x768 |
 | `noLineArtFallback` | PASS — only rx/*.webp mapped; composite JPEGs never offered |
 
@@ -19,12 +19,12 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 
 ## Summary
 
-- Plates: 403 (all unique SHA-256)
-- Sections: 298 covered across 33 chapters
-- Labels: 1841 bilingual, all in bounds
-- Bytes: 27,051,478
-- Dimensions: 1258x698 × 77, 1376x768 × 90, 1408x768 × 236
-- Credits recorded: 208 / 403 (remaining plates are repository-generated AI drafts)
+- Plates: 407 (all unique SHA-256)
+- Sections: 307 covered across 33 chapters
+- Labels: 1857 bilingual, all in bounds
+- Bytes: 27,888,244
+- Dimensions: 1258x698 × 77, 1376x768 × 90, 1408x768 × 240
+- Credits recorded: 212 / 407 (remaining plates are repository-generated AI drafts)
 
 ## Label corrected during verification
 
@@ -65,7 +65,7 @@ Approval is **not** a claim of scientific, medical or teacher review. Illustrati
 | `c9_pure` | 3 | 3 | 16 |
 | `c9_reproduction9` | 21 | 33 | 175 |
 | `c9_sound` | 17 | 14 | 115 |
-| `c9_tissues` | 11 | 29 | 138 |
+| `c9_tissues` | 20 | 33 | 150 |
 | `c9_work_energy` | 9 | 16 | 85 |
 
 ## Reproduce
@@ -75,4 +75,4 @@ python3 qa/plate_approval.py --check      # static verification + register parit
 node qa/plate_approval_browser.js         # Chromium decode proof for every plate
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `021ab9455308ef2935b37ff62016460a31d4f1ba4e0dee09402637b9696cd7d4`).
+Register: `src/plate_approval.json` (SHA-256 `615a24f431ac38e038c851a2aa632249cf1002d7ff668efa7c5a4bebcf2baac8`).

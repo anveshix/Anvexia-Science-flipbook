@@ -1,0 +1,312 @@
+{
+  "book_title": "Tissues in Action",
+  "chapter": "c9_tissues",
+  "items": [
+    {
+      "section": "3.1",
+      "seq": 1,
+      "title": "Chapter opener — Tissues in Action",
+      "type": "cover",
+      "keywords": []
+    },
+    {
+      "keywords": [
+        "tissue",
+        "cells",
+        "division of labour",
+        "function"
+      ],
+      "section": "3.1",
+      "seq": 2,
+      "title": "What a tissue is",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_1_cell_to_tissue.webp"
+    },
+    {
+      "keywords": [
+        "levels",
+        "organ system",
+        "division of labour"
+      ],
+      "section": "3.2",
+      "seq": 3,
+      "title": "Levels of organisation in organisms",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_2_levels_of_organisation.webp",
+      "also_plates": [
+        "rx/skin.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "meristematic",
+        "dividing",
+        "differentiation",
+        "growth"
+      ],
+      "section": "3.3",
+      "seq": 4,
+      "title": "Meristematic tissues",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_3_meristem_tips.webp",
+      "also_plates": [
+        "rx/meristematic_tissues.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "apical",
+        "root tip",
+        "shoot tip",
+        "onion"
+      ],
+      "section": "3.4",
+      "seq": 5,
+      "title": "Apical meristem: growth in length",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_3_onion_root_experiment.webp"
+    },
+    {
+      "keywords": [
+        "lateral",
+        "girth",
+        "annual growth rings"
+      ],
+      "section": "3.5",
+      "seq": 6,
+      "title": "Lateral meristem: growth in girth",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_3_annual_rings.webp"
+    },
+    {
+      "keywords": [
+        "intercalary",
+        "node",
+        "regrow"
+      ],
+      "section": "3.6",
+      "seq": 7,
+      "title": "Intercalary meristem: regrowth after cutting",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_6_intercalary_meristem.webp"
+    },
+    {
+      "keywords": [
+        "epidermis",
+        "cuticle",
+        "stomata",
+        "transpiration"
+      ],
+      "section": "3.7",
+      "seq": 8,
+      "title": "Epidermis: the protective tissue",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_7_epidermis.webp",
+      "also_plates": [
+        "rx/absorption_roots.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "parenchyma",
+        "collenchyma",
+        "sclerenchyma",
+        "permanent"
+      ],
+      "section": "3.8",
+      "seq": 9,
+      "title": "Simple permanent tissues",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_4_simple_permanent.webp",
+      "also_plates": [
+        "rx/simple_permanent_tissues.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "dermal",
+        "ground",
+        "vascular",
+        "tissue systems"
+      ],
+      "section": "3.9",
+      "seq": 10,
+      "title": "Tissue systems in plants",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_4_stem_transverse_section.webp"
+    },
+    {
+      "keywords": [
+        "xylem",
+        "tracheids",
+        "vessels",
+        "water",
+        "minerals"
+      ],
+      "section": "3.10",
+      "seq": 11,
+      "title": "Xylem: water transport",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_5_xylem_transport.webp",
+      "also_plates": [
+        "rx/transpiration.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "phloem",
+        "sieve tubes",
+        "companion cells",
+        "food"
+      ],
+      "section": "3.11",
+      "seq": 12,
+      "title": "Phloem: food transport",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_6_phloem_transport.webp",
+      "also_plates": [
+        "rx/phloem_translocation.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "epithelial",
+        "basement membrane",
+        "absorption",
+        "secretion"
+      ],
+      "section": "3.12",
+      "seq": 13,
+      "title": "Epithelial tissue",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_7_epithelial_types.webp",
+      "also_plates": [
+        "rx/tissue_epithelial.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "connective",
+        "matrix",
+        "blood",
+        "bone",
+        "cartilage"
+      ],
+      "section": "3.13",
+      "seq": 14,
+      "title": "Connective tissue",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_8_connective_tissues.webp",
+      "also_plates": [
+        "rx/tissue_connective.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "muscular",
+        "skeletal",
+        "smooth",
+        "cardiac"
+      ],
+      "section": "3.14",
+      "seq": 15,
+      "title": "Muscular tissue",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_9_muscle_nerve.webp",
+      "also_plates": [
+        "rx/tissue_muscular.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "nervous",
+        "neuron",
+        "dendrites",
+        "axon"
+      ],
+      "section": "3.15",
+      "seq": 16,
+      "title": "Nervous tissue",
+      "type": "heading",
+      "plate": "rx/tissue_nervous.webp",
+      "also_plates": [
+        "rx/nervous_system--1.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "musculoskeletal",
+        "bones",
+        "muscles",
+        "tendons",
+        "joints"
+      ],
+      "section": "3.16",
+      "seq": 17,
+      "title": "The musculoskeletal system",
+      "type": "heading",
+      "plate": "rx/skeleton_joint.webp",
+      "also_plates": [
+        "rx/skeleton_joint--1.webp",
+        "rx/skeleton_joint--2.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "joints",
+        "ball and socket",
+        "hinge",
+        "pivot",
+        "fixed"
+      ],
+      "section": "3.17",
+      "seq": 18,
+      "title": "Types of joints",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_10_knee_joint.webp"
+    },
+    {
+      "keywords": [
+        "skeletal",
+        "vertebral",
+        "cartilage",
+        "rib cage",
+        "breathing"
+      ],
+      "section": "3.18",
+      "seq": 19,
+      "title": "Skeletal system and its care",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_11_care_posture_yoga.webp",
+      "also_plates": [
+        "rx/balanced_diet.webp"
+      ]
+    },
+    {
+      "keywords": [
+        "totipotency",
+        "phloem",
+        "dedifferentiated",
+        "redifferentiated"
+      ],
+      "section": "3.19",
+      "seq": 20,
+      "title": "Totipotency: one cell makes a whole plant",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_19_totipotency.webp"
+    },
+    {
+      "keywords": [
+        "crown gall",
+        "agrobacterium",
+        "tumour",
+        "genetic engineering"
+      ],
+      "section": "3.20",
+      "seq": 21,
+      "title": "Crown gall disease and its use",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_20_crown_gall.webp"
+    }
+  ]
+}
