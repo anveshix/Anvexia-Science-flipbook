@@ -1085,7 +1085,8 @@
         "rx/c9_tissues_3_3_onion_root_experiment.webp"
       ],
       "3.6": [
-        "rx/c9_tissues_3_3_annual_rings.webp"
+        "rx/c9_tissues_3_3_annual_rings.webp",
+        "rx/c9_tissues_3_4_fig34_annual_rings.webp"
       ],
       "3.7": [
         "rx/c9_tissues_3_6_intercalary_meristem.webp"
@@ -1095,24 +1096,29 @@
         "rx/absorption_roots.webp"
       ],
       "3.9": [
-        "rx/c9_tissues_3_9_parenchyma.webp"
+        "rx/c9_tissues_3_9_parenchyma.webp",
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
       ],
       "3.10": [
-        "rx/c9_tissues_3_10_collenchyma.webp"
+        "rx/c9_tissues_3_10_collenchyma.webp",
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
       ],
       "3.11": [
-        "rx/c9_tissues_3_11_sclerenchyma.webp"
+        "rx/c9_tissues_3_11_sclerenchyma.webp",
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
       ],
       "3.12": [
         "rx/c9_tissues_3_4_stem_transverse_section.webp"
       ],
       "3.13": [
         "rx/c9_tissues_3_5_xylem_transport.webp",
-        "rx/transpiration.webp"
+        "rx/transpiration.webp",
+        "rx/c9_tissues_3_9_fig39_vascular.webp"
       ],
       "3.14": [
         "rx/c9_tissues_3_6_phloem_transport.webp",
-        "rx/phloem_translocation.webp"
+        "rx/phloem_translocation.webp",
+        "rx/c9_tissues_3_9_fig39_vascular.webp"
       ],
       "3.15": [
         "rx/c9_tissues_3_7_epithelial_types.webp",
@@ -1417,7 +1423,10 @@
     "rx/c9_tissues_3_18_tendon_ligament.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
     "rx/c9_tissues_3_19_skeletal_muscle.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
     "rx/c9_tissues_3_20_smooth_muscle.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
-    "rx/c9_tissues_3_21_cardiac_muscle.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)"
+    "rx/c9_tissues_3_21_cardiac_muscle.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
+    "rx/c9_tissues_3_4_fig34_annual_rings.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
+    "rx/c9_tissues_3_8_fig38_simple_permanent.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
+    "rx/c9_tissues_3_9_fig39_vascular.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)"
   },
   "figureStudy": {
     "rx/absorption_roots.webp": {
@@ -3063,6 +3072,18 @@
     "rx/c9_tissues_3_21_cardiac_muscle.webp": {
       "en": "This plate shows cardiac muscle, found only in the heart. Its fibres are cylindrical and branched, each with a single nucleus and faint striations, joined by intercalated discs that let electrical signals spread quickly so the whole heart contracts as one unit. Cardiac muscle works involuntarily and rhythmically, beating tirelessly throughout life without fatigue, pumping blood with each contraction. The pins mark the branched fibres, the intercalated discs and the rhythmic involuntary action, so the plate shows how cardiac muscle's structure lets the heart beat as a single, tireless unit.",
       "hi": "यह चित्र हृदय पेशी show करता है, जो केवल हृदय में पाई जाती है। इसके रेशे बेलनाकार और branches हैं, प्रत्येक एक केंद्रक और धुंधली रेखण के साथ, और intercalated discs से जुड़े होते हैं जो electrical signals को तेज़ी से फैलाते हैं ताकि पूरा हृदय एक इकाई के रूप में संकुचित हो。 हृदय पेशी अनैच्छिक और लयत्र रूप से काम करती है, जीवन भर fatigue बिना धड़कती है, प्रत्येक संकुचटन से रक्त pump करती है。 pins branches रेशे, intercalated discs और लयत्र अनैच्छिक कार्य show करते हैं, इसलिए चित्र show करता है कि हृदय पेशी की संरचना हृदय को एक, fatigue-रहित इकाई के रूप में धड़कने देती है。"
+    },
+    "rx/c9_tissues_3_4_fig34_annual_rings.webp": {
+      "en": "This plate illustrates NCERT Figure 3.4: a transverse section of a tree trunk showing annual growth rings. The concentric rings alternate between wide and narrow — wide rings record years of favourable, fast growth while narrow rings mark years of slow or unfavourable conditions. The pale central pith is where growth begins, and the rough bark on the outer rim protects the wood. By counting these rings from the pith outward, scientists can estimate a tree's age and the climate it grew through, which is exactly how the lateral meristem's year-on-year thickening is read.",
+      "hi": "यह चित्र NCERT चित्र 3.4 show करता है: तने के across काटे गएschnitt में वार्षिक वलय। केंद्रकीय वलय चौड़े और संकरे एकांतर रूप से होते हैं — चौड़े वलय अनुकूल और तेज़ विकास वाले वर्ष record करते हैं जबकि संकरे वलय धीमे या असंबेद्य वर्ष mark करते हैं। हल्का केंद्र पिथ है जहाँ विकास शुरू होता है, और बाहरी किनारे पर कठोर छाल काठ की रक्षा करती है। पिथ से बाहर की ओर वलयों के गिने से वैज्ञानिकों का उम्र और climate का अनुमान लगाया जा सकता है,यह tepat lateral meristem के वर्ष-दर-वर्ष मोटे होने की reading है。"
+    },
+    "rx/c9_tissues_3_8_fig38_simple_permanent.webp": {
+      "en": "This plate illustrates NCERT Figure 3.8: the three types of simple permanent tissues shown side by side. Panel (a) Parenchyma shows living cells with thin flexible walls, loosely packed with intercellular spaces — these store food and, when they hold chloroplasts, carry out photosynthesis. Panel (b) Collenchyma shows living cells whose corners are unevenly thickened by pectin, giving the tissue flexibility so stems can bend. Panel (c) Sclerenchyma shows cells with thick lignified walls that are dead at maturity, leaving a narrow empty lumen and providing the hard mechanical strength that holds the plant upright. Together these three tissues give a plant its mix of storage, flexibility and rigid support.",
+      "hi": "यह चित्र NCERT चित्र 3.8 show करता है: तीन प्रकार के सरल स्थायी ऊतक एक साथ। भाग (क) पैरेन्काइमा में पतली लचीली भित्तियाँ और intercellular स्थान वाली जीवित koshikaen दिखाए गए हैं — ये भोजन संचित करती हैं और, क्लोरोप्लास्ट धारण करने पर, प्रकाश-संश्लेषण करती हैं। भाग (ख) कोलेन्काइमा में պեქtin से कोनों में असमान रूप से मोटी जीवित koshikaen shown हैं, जो ऊतक को लचीलापन देती हैं ताकि तने मुड़ सकें। भाग (ग) स्क्लेरेन्काइमा में लिग्निन युक्त मोटी भित्तियाँ show की गई हैं जो परिपक्वता पर मृत होती हैं, नन्हीं रिक्त lumen छोड़ती हैं और पादप को दृढ़ आधार देती हैं। bersama ये तीन ऊतक पादप को संचित, लचीलापन और दृढ़ आधार का मिश्रण देते हैं।"
+    },
+    "rx/c9_tissues_3_9_fig39_vascular.webp": {
+      "en": "This plate illustrates NCERT Figure 3.9: the two vascular tissues shown side by side. Panel (a) Xylem shows the vessels and tracheids — wide and narrower tubular cells respectively, with thick lignified walls that are dead at maturity, letting water and minerals move upward as one continuous column without a pump. Panel (b) Phloem shows the sieve tubes and companion cells — living tubes with perforated sieve plates at their end walls that carry food from the leaves to every part of the plant, with companion cells keeping each sieve element alive. Together xylem and phloem form the plant's conducting system, one carrying water up and the other carrying food down.",
+      "hi": "यह चित्र NCERT चित्र 3.9 show करता है: दो वैस्कुलर ऊतक एक साथ। भाग (क) जाइलम में वाहिका और ट्रैकिड show किए गए हैं —  соответственно चौड़ी और संकरी बेलनाकार koshikaen, जिनकी लिग्निन युक्त मोटी भित्तियाँ परिपक्वता पर मृत होती हैं, जल और खनिजों को बिना पंप के एक अखंड स्तंभ की तरह ऊपर पहुँचाती हैं। भाग (ख) फ्लोएम में चालनी नलिका और सहचर koshikaen show हैं — जीविा छिद्रित सिरे वाली भित्तियाँ वाली नलियाँ जो पत्तों से सभी अंगों तक भोजन पहुँचाती हैं, और सहचर koshikaen प्रत्येक चालनी अवयव को जीवित रखती हैं। साथ ही जाइलम और फ्लोएम पादप का परिवहन तंत्र बनाते हैं, एक जल ऊपर पहुँचाता है और दूसरा भोजन नीचे।"
     }
   },
   "figureStudyBySection": {
@@ -3929,6 +3950,30 @@
     "rx/c9_tissues_3_20_crown_gall.webp|c9_tissues/3.27": {
       "en": "Clean scientific illustration of crown gall disease and its use in genetic engineering: on the left a plant stem with several rough tumour-like swellings along it caused by rapid uncontrolled cell division, and on the right a magnified view of the bacterium Agrobacterium tumefaciens transferring its genetic material into a plant cell, showing how a plant disease became a tool for introducing useful genes into crops.",
       "hi": "क्राउन गैल रोग और genetic engineering में उसके उपयोग की स्वच्छ वैज्ञानिक चित्रण: बाएँ पादप तने पर several रूख tumor-सदृश गाँठें हैं जो तदन, नियंत्रणशून्य कोशिका-विभाजन के कारण बनी हैं, और दाएँ bacteria Agrobacterium tumefaciens की magnified view है जो पादप कोशिका में अपने genetic material पहुँचा रही है, यह दिखाता है कि एक पादप रोग crop में उपयोगी gene प्रवेश के उपकरण के रूप में कैसे बदल गया。"
+    },
+    "rx/c9_tissues_3_4_fig34_annual_rings.webp|c9_tissues/3.6": {
+      "en": "This plate illustrates NCERT Figure 3.4: a transverse section of a tree trunk showing annual growth rings. The concentric rings alternate between wide and narrow — wide rings record years of favourable, fast growth while narrow rings mark years of slow or unfavourable conditions. The pale central pith is where growth begins, and the rough bark on the outer rim protects the wood. By counting these rings from the pith outward, scientists can estimate a tree's age and the climate it grew through, which is exactly how the lateral meristem's year-on-year thickening is read.",
+      "hi": "यह चित्र NCERT चित्र 3.4 show करता है: तने के across काटे गए横schnitt में वार्षिक वलय। केंद्रकीय वलय चौड़े और संकरे एकांतर रूप से होते हैं — चौड़े वलय अनुकूल और तेज़ विकास वाले वर्ष record करते हैं जबकि संकरे वलय धीमे या असंबेद्य वर्ष mark करते हैं। हल्का केंद्र पिथ है जहाँ विकास शुरू होता है, और बाहरी किनारे पर कठोर छाल काठ की रक्षा करती है। पिथ से बाहर की ओर वलयों के गिने से वैज्ञानिकों का उम्र और climate का अनुमान लगाया जा सकता है,这正是 lateral meristem के वर्ष-दर-वर्ष मोटे होने की reading है。"
+    },
+    "rx/c9_tissues_3_8_fig38_simple_permanent.webp|c9_tissues/3.9": {
+      "en": "This plate illustrates NCERT Figure 3.8: the three types of simple permanent tissues shown side by side. Panel (a) Parenchyma shows living cells with thin flexible walls, loosely packed with intercellular spaces — these store food and, when they hold chloroplasts, carry out photosynthesis. Panel (b) Collenchyma shows living cells whose corners are unevenly thickened by pectin, giving the tissue flexibility so stems can bend. Panel (c) Sclerenchyma shows cells with thick lignified walls that are dead at maturity, leaving a narrow empty lumen and providing the hard mechanical strength that holds the plant upright. Together these three tissues give a plant its mix of storage, flexibility and rigid support.",
+      "hi": "यह चित्र NCERT चित्र 3.8 show करता है: तीन प्रकार के सरल स्थायी ऊतक एक साथ। भाग (क) पैरेन्काइमा में पतली लचीली भित्तियाँ और intercellular स्थान वाली जीवित koshikaen दिखाए गए हैं — ये भोजन संचित करती हैं और, क्लोरोप्लास्ट धारण करने पर, प्रकाश-संश्लेषण करती हैं। भाग (ख) कोलेन्काइमा में պեქtin से कोनों में असमान रूप से मोटी जीवित koshikaen shown हैं, जो ऊतक को लचीलापन देती हैं ताकि तने मुड़ सकें। भाग (ग) स्क्लेरेन्काइमा में लिग्निन युक्त मोटी भित्तियाँ show की गई हैं जो परिपक्वता पर मृत होती हैं, नन्हीं रिक्त lumen छोड़ती हैं और पादप को दृढ़ आधार देती हैं। bersama ये तीन ऊतक पादप को संचित, लचीलापन और दृढ़ आधार का मिश्रण देते हैं।"
+    },
+    "rx/c9_tissues_3_8_fig38_simple_permanent.webp|c9_tissues/3.10": {
+      "en": "This plate illustrates NCERT Figure 3.8: the three types of simple permanent tissues shown side by side. Panel (a) Parenchyma shows living cells with thin flexible walls, loosely packed with intercellular spaces — these store food and, when they hold chloroplasts, carry out photosynthesis. Panel (b) Collenchyma shows living cells whose corners are unevenly thickened by pectin, giving the tissue flexibility so stems can bend. Panel (c) Sclerenchyma shows cells with thick lignified walls that are dead at maturity, leaving a narrow empty lumen and providing the hard mechanical strength that holds the plant upright. Together these three tissues give a plant its mix of storage, flexibility and rigid support.",
+      "hi": "यह चित्र NCERT चित्र 3.8 show करता है: तीन प्रकार के सरल स्थायी ऊतक एक साथ। भाग (क) पैरेन्काइमा में पतली लचीली भित्तियाँ और intercellular स्थान वाली जीवित koshikaen दिखाए गए हैं — ये भोजन संचित करती हैं और, क्लोरोप्लास्ट धारण करने पर, प्रकाश-संश्लेषण करती हैं। भाग (ख) कोलेन्काइमा में պեქtin से कोनों में असमान रूप से मोटी जीवित koshikaen shown हैं, जो ऊतक को लचीलापन देती हैं ताकि तने मुड़ सकें। भाग (ग) स्क्लेरेन्काइमा में लिग्निन युक्त मोटी भित्तियाँ show की गई हैं जो परिपक्वता पर मृत होती हैं, नन्हीं रिक्त lumen छोड़ती हैं और पादप को दृढ़ आधार देती हैं। bersama ये तीन ऊतक पादप को संचित, लचीलापन और दृढ़ आधार का मिश्रण देते हैं।"
+    },
+    "rx/c9_tissues_3_8_fig38_simple_permanent.webp|c9_tissues/3.11": {
+      "en": "This plate illustrates NCERT Figure 3.8: the three types of simple permanent tissues shown side by side. Panel (a) Parenchyma shows living cells with thin flexible walls, loosely packed with intercellular spaces — these store food and, when they hold chloroplasts, carry out photosynthesis. Panel (b) Collenchyma shows living cells whose corners are unevenly thickened by pectin, giving the tissue flexibility so stems can bend. Panel (c) Sclerenchyma shows cells with thick lignified walls that are dead at maturity, leaving a narrow empty lumen and providing the hard mechanical strength that holds the plant upright. Together these three tissues give a plant its mix of storage, flexibility and rigid support.",
+      "hi": "यह चित्र NCERT चित्र 3.8 show करता है: तीन प्रकार के सरल स्थायी ऊतक एक साथ। भाग (क) पैरेन्काइमा में पतली लचीली भित्तियाँ और intercellular स्थान वाली जीवित koshikaen दिखाए गए हैं — ये भोजन संचित करती हैं और, क्लोरोप्लास्ट धारण करने पर, प्रकाश-संश्लेषण करती हैं। भाग (ख) कोलेन्काइमा में պեქtin से कोनों में असमान रूप से मोटी जीवित koshikaen shown हैं, जो ऊतक को लचीलापन देती हैं ताकि तने मुड़ सकें। भाग (ग) स्क्लेरेन्काइमा में लिग्निन युक्त मोटी भित्तियाँ show की गई हैं जो परिपक्वता पर मृत होती हैं, नन्हीं रिक्त lumen छोड़ती हैं और पादप को दृढ़ आधार देती हैं। bersama ये तीन ऊतक पादप को संचित, लचीलापन और दृढ़ आधार का मिश्रण देते हैं।"
+    },
+    "rx/c9_tissues_3_9_fig39_vascular.webp|c9_tissues/3.13": {
+      "en": "This plate illustrates NCERT Figure 3.9: the two vascular tissues shown side by side. Panel (a) Xylem shows the vessels and tracheids — wide and narrower tubular cells respectively, with thick lignified walls that are dead at maturity, letting water and minerals move upward as one continuous column without a pump. Panel (b) Phloem shows the sieve tubes and companion cells — living tubes with perforated sieve plates at their end walls that carry food from the leaves to every part of the plant, with companion cells keeping each sieve element alive. Together xylem and phloem form the plant's conducting system, one carrying water up and the other carrying food down.",
+      "hi": "यह चित्र NCERT चित्र 3.9 show करता है: दो वैस्कुलर ऊतक एक साथ। भाग (क) जाइलम में वाहिका और ट्रैकिड show किए गए हैं —  соответственно चौड़ी और संकरी बेलनाकार koshikaen, जिनकी लिग्निन युक्त मोटी भित्तियाँ परिपक्वता पर मृत होती हैं, जल और खनिजों को बिना पंप के एक अखंड स्तंभ की तरह ऊपर पहुँचाती हैं। भाग (ख) फ्लोएम में चालनी नलिका और सहचर koshikaen show हैं — जीविा छिद्रित सिरे वाली भित्तियाँ वाली नलियाँ जो पत्तों से सभी अंगों तक भोजन पहुँचाती हैं, और सहचर koshikaen प्रत्येक चालनी अवयव को जीवित रखती हैं। साथ ही जाइलम और फ्लोएम पादप का परिवहन तंत्र बनाते हैं, एक जल ऊपर पहुँचाता है और दूसरा भोजन नीचे।"
+    },
+    "rx/c9_tissues_3_9_fig39_vascular.webp|c9_tissues/3.14": {
+      "en": "This plate illustrates NCERT Figure 3.9: the two vascular tissues shown side by side. Panel (a) Xylem shows the vessels and tracheids — wide and narrower tubular cells respectively, with thick lignified walls that are dead at maturity, letting water and minerals move upward as one continuous column without a pump. Panel (b) Phloem shows the sieve tubes and companion cells — living tubes with perforated sieve plates at their end walls that carry food from the leaves to every part of the plant, with companion cells keeping each sieve element alive. Together xylem and phloem form the plant's conducting system, one carrying water up and the other carrying food down.",
+      "hi": "यह चित्र NCERT चित्र 3.9 show करता है: दो वैस्कुलर ऊतक एक साथ। भाग (क) जाइलम में वाहिका और ट्रैकिड show किए गए हैं —  соответственно चौड़ी और संकरी बेलनाकार koshikaen, जिनकी लिग्निन युक्त मोटी भित्तियाँ परिपक्वता पर मृत होती हैं, जल और खनिजों को बिना पंप के एक अखंड स्तंभ की तरह ऊपर पहुँचाती हैं। भाग (ख) फ्लोएम में चालनी नलिका और सहचर koshikaen show हैं — जीविा छिद्रित सिरे वाली भित्तियाँ वाली नलियाँ जो पत्तों से सभी अंगों तक भोजन पहुँचाती हैं, और सहचर koshikaen प्रत्येक चालनी अवयव को जीवित रखती हैं। साथ ही जाइलम और फ्लोएम पादप का परिवहन तंत्र बनाते हैं, एक जल ऊपर पहुँचाता है और दूसरा भोजन नीचे।"
     }
   },
   "labels": {
@@ -27096,6 +27141,180 @@
         "h": 66,
         "x": 14,
         "y": 150
+      }
+    ],
+    "rx/c9_tissues_3_4_fig34_annual_rings.webp": [
+      {
+        "anchor_x": 560,
+        "anchor_y": 384,
+        "en": "Pith",
+        "hi": "पिथ",
+        "info_en": "The pale central core of the trunk, from which the rings grow outward.",
+        "info_hi": "तने का हल्का केंद्र, ממנו वलय बाहर की ओर बढ़ते हैं।",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 14
+      },
+      {
+        "anchor_x": 820,
+        "anchor_y": 280,
+        "en": "Wide ring",
+        "hi": "चौड़ा वलय",
+        "info_en": "A thick ring marking a year of favourable growth and fast expansion.",
+        "info_hi": "ज़्यादा बढ़ने और तेज़ विकास वाले वर्ष की मोटा वलय।",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 82
+      },
+      {
+        "anchor_x": 820,
+        "anchor_y": 500,
+        "en": "Narrow ring",
+        "hi": "संकरा वलय",
+        "info_en": "A thin ring marking a year of unfavourable or slow growth.",
+        "info_hi": "धीमी या असंबेद्य विकास वाले वर्ष की संकरी वलय。",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 150
+      },
+      {
+        "anchor_x": 200,
+        "anchor_y": 300,
+        "en": "Bark",
+        "hi": "छाल",
+        "info_en": "The rough outer covering of the trunk protecting the wood.",
+        "info_hi": "तने की दाढ़ी वाला कठोर बाहरी आवरण, काठ की रक्षा करता है。",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 218
+      },
+      {
+        "anchor_x": 400,
+        "anchor_y": 200,
+        "en": "Annual growth rings",
+        "hi": "वार्षिक वलय",
+        "info_en": "Concentric rings seen in a trunk cross-section, one ring per year of growth.",
+        "info_hi": "तने केकमी में दिखने वाले केंद्रकीय वलय, प्रत्येक वलय एक वर्ष के विकास का।",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 286
+      },
+      {
+        "anchor_x": 560,
+        "anchor_y": 650,
+        "en": "Wood",
+        "hi": "काठ",
+        "info_en": "The tissue between the bark and pith that builds up ring by ring.",
+        "info_hi": "छाल और पिथ के बीच का ऊतक, वलय-वलय build up होता है。",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 354
+      }
+    ],
+    "rx/c9_tissues_3_8_fig38_simple_permanent.webp": [
+      {
+        "anchor_x": 280,
+        "anchor_y": 384,
+        "en": "(a) Parenchyma",
+        "hi": "(क) पैरेन्काइमा",
+        "info_en": "Living cells with thin flexible walls and intercellular spaces; stores food and photosynthesises.",
+        "info_hi": "पतली लचीली भित्तियाँ और intercellular स्थान वाली जीवित कोशिकाएँ; भोजन संचित करती हैं और प्रकाश-संश्लेषण करती हैं।",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 14
+      },
+      {
+        "anchor_x": 730,
+        "anchor_y": 300,
+        "en": "(b) Collenchyma",
+        "hi": "(ख) कोलेन्काइमा",
+        "info_en": "Living cells with pectin-thickened corners, giving flexibility and support.",
+        "info_hi": "պեქtin-Mota कोनों वाली जीवित koshikaen, लचीलापन और आधार देती हैं।",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 82
+      },
+      {
+        "anchor_x": 730,
+        "anchor_y": 500,
+        "en": "(c) Sclerenchyma",
+        "hi": "(ग) स्क्लेरेन्काइमा",
+        "info_en": "Cells with thick lignified walls, dead at maturity, giving mechanical strength.",
+        "info_hi": "लिग्निन युक्त मोटी भित्ति वाली koshikaen, परिपक्वता पर मृत, यांत्रिक शक्ति देती हैं。",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 150
+      },
+      {
+        "anchor_x": 560,
+        "anchor_y": 200,
+        "en": "Simple permanent tissues",
+        "hi": "सरल स्थायी ऊतक",
+        "info_en": "Three types of permanent plant tissue that give support, flexibility and strength.",
+        "info_hi": "आधार, लचीलापन और शक्ति देने वाले तीन प्रकार के पादप स्थायी ऊतक。",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 218
+      }
+    ],
+    "rx/c9_tissues_3_9_fig39_vascular.webp": [
+      {
+        "anchor_x": 280,
+        "anchor_y": 384,
+        "en": "(a) Xylem",
+        "hi": "(क) जाइलम",
+        "info_en": "Transports water and minerals upward; made of vessels, tracheids and fibres.",
+        "info_hi": "जल और खनिजों को ऊपर की ओर पहुँचाता है; वाहिका, ट्रैकिड और रेशेों से बना है。",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 14
+      },
+      {
+        "anchor_x": 730,
+        "anchor_y": 384,
+        "en": "(b) Phloem",
+        "hi": "(ख) फ्लोएम",
+        "info_en": "Transports food from leaves to all parts; made of sieve tubes and companion cells.",
+        "info_hi": "पत्तों से सभी अंगों तक भोजन पहुँचाता है; चालनी नलिका और सहचर कोशिकाओं से बना है。",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 82
+      },
+      {
+        "anchor_x": 480,
+        "anchor_y": 200,
+        "en": "Vascular tissue",
+        "hi": "वैस्कुलर ऊतक",
+        "info_en": "The conducting tissue system of plants, made of xylem and phloem.",
+        "info_hi": "पादपों का परिवहन ऊतक तंत्र, जाइलम और फ्लोएम से बना है。",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 150
+      },
+      {
+        "anchor_x": 480,
+        "anchor_y": 550,
+        "en": "Vessel & sieve tube",
+        "hi": "वाहिका और चालनी नलिका",
+        "info_en": "Xylem vessel: wide, dead tube. Phloem sieve tube: living, perforated tube.",
+        "info_hi": "जाइलम वाहिका: चौड़ी, मृत नली। फ्लोเอ็ม चालनी नलिका: जीवित, छिद्रित नली।",
+        "w": 250,
+        "h": 66,
+        "x": 14,
+        "y": 218
       }
     ]
   },
