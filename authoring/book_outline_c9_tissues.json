@@ -24,12 +24,25 @@
     },
     {
       "keywords": [
+        "cell wall",
+        "photosynthesis",
+        "support",
+        "movement"
+      ],
+      "section": "3.2",
+      "title": "Why plant and animal tissues differ",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp",
+      "seq": 3
+    },
+    {
+      "keywords": [
         "levels",
         "organ system",
         "division of labour"
       ],
-      "section": "3.2",
-      "seq": 3,
+      "section": "3.3",
+      "seq": 4,
       "title": "Levels of organisation in organisms",
       "type": "heading",
       "plate": "rx/c9_tissues_3_2_levels_of_organisation.webp",
@@ -44,8 +57,8 @@
         "differentiation",
         "growth"
       ],
-      "section": "3.3",
-      "seq": 4,
+      "section": "3.4",
+      "seq": 5,
       "title": "Meristematic tissues",
       "type": "heading",
       "plate": "rx/c9_tissues_3_3_meristem_tips.webp",
@@ -60,8 +73,8 @@
         "shoot tip",
         "onion"
       ],
-      "section": "3.4",
-      "seq": 5,
+      "section": "3.5",
+      "seq": 6,
       "title": "Apical meristem: growth in length",
       "type": "heading",
       "plate": "rx/c9_tissues_3_3_onion_root_experiment.webp"
@@ -72,8 +85,8 @@
         "girth",
         "annual growth rings"
       ],
-      "section": "3.5",
-      "seq": 6,
+      "section": "3.6",
+      "seq": 7,
       "title": "Lateral meristem: growth in girth",
       "type": "heading",
       "plate": "rx/c9_tissues_3_3_annual_rings.webp"
@@ -84,8 +97,8 @@
         "node",
         "regrow"
       ],
-      "section": "3.6",
-      "seq": 7,
+      "section": "3.7",
+      "seq": 8,
       "title": "Intercalary meristem: regrowth after cutting",
       "type": "heading",
       "plate": "rx/c9_tissues_3_6_intercalary_meristem.webp"
@@ -97,8 +110,8 @@
         "stomata",
         "transpiration"
       ],
-      "section": "3.7",
-      "seq": 8,
+      "section": "3.8",
+      "seq": 9,
       "title": "Epidermis: the protective tissue",
       "type": "heading",
       "plate": "rx/c9_tissues_3_7_epidermis.webp",
@@ -109,18 +122,41 @@
     {
       "keywords": [
         "parenchyma",
-        "collenchyma",
-        "sclerenchyma",
-        "permanent"
+        "storage",
+        "chloroplast",
+        "photosynthesis"
       ],
-      "section": "3.8",
-      "seq": 9,
-      "title": "Simple permanent tissues",
+      "section": "3.9",
+      "title": "Parenchyma",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_4_simple_permanent.webp",
-      "also_plates": [
-        "rx/simple_permanent_tissues.webp"
-      ]
+      "plate": "rx/c9_tissues_3_9_parenchyma.webp",
+      "seq": 10
+    },
+    {
+      "keywords": [
+        "collenchyma",
+        "pectin",
+        "flexibility",
+        "support"
+      ],
+      "section": "3.10",
+      "title": "Collenchyma",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_10_collenchyma.webp",
+      "seq": 11
+    },
+    {
+      "keywords": [
+        "sclerenchyma",
+        "lignin",
+        "strength",
+        "fibre"
+      ],
+      "section": "3.11",
+      "title": "Sclerenchyma",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_11_sclerenchyma.webp",
+      "seq": 12
     },
     {
       "keywords": [
@@ -129,8 +165,8 @@
         "vascular",
         "tissue systems"
       ],
-      "section": "3.9",
-      "seq": 10,
+      "section": "3.12",
+      "seq": 13,
       "title": "Tissue systems in plants",
       "type": "heading",
       "plate": "rx/c9_tissues_3_4_stem_transverse_section.webp"
@@ -143,8 +179,8 @@
         "water",
         "minerals"
       ],
-      "section": "3.10",
-      "seq": 11,
+      "section": "3.13",
+      "seq": 14,
       "title": "Xylem: water transport",
       "type": "heading",
       "plate": "rx/c9_tissues_3_5_xylem_transport.webp",
@@ -159,8 +195,8 @@
         "companion cells",
         "food"
       ],
-      "section": "3.11",
-      "seq": 12,
+      "section": "3.14",
+      "seq": 15,
       "title": "Phloem: food transport",
       "type": "heading",
       "plate": "rx/c9_tissues_3_6_phloem_transport.webp",
@@ -175,8 +211,8 @@
         "absorption",
         "secretion"
       ],
-      "section": "3.12",
-      "seq": 13,
+      "section": "3.15",
+      "seq": 16,
       "title": "Epithelial tissue",
       "type": "heading",
       "plate": "rx/c9_tissues_3_7_epithelial_types.webp",
@@ -186,36 +222,81 @@
     },
     {
       "keywords": [
-        "connective",
-        "matrix",
         "blood",
-        "bone",
-        "cartilage"
+        "plasma",
+        "haemoglobin",
+        "platelets"
       ],
-      "section": "3.13",
-      "seq": 14,
-      "title": "Connective tissue",
+      "section": "3.16",
+      "title": "Connective tissue: blood",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_8_connective_tissues.webp",
-      "also_plates": [
-        "rx/tissue_connective.webp"
-      ]
+      "plate": "rx/c9_tissues_3_16_blood.webp",
+      "seq": 17
     },
     {
       "keywords": [
-        "muscular",
-        "skeletal",
-        "smooth",
-        "cardiac"
+        "bone",
+        "cartilage",
+        "calcium",
+        "matrix"
       ],
-      "section": "3.14",
-      "seq": 15,
-      "title": "Muscular tissue",
+      "section": "3.17",
+      "title": "Connective tissue: bone and cartilage",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_9_muscle_nerve.webp",
-      "also_plates": [
-        "rx/tissue_muscular.webp"
-      ]
+      "plate": "rx/c9_tissues_3_17_bone_cartilage.webp",
+      "seq": 18
+    },
+    {
+      "keywords": [
+        "tendon",
+        "ligament",
+        "collagen",
+        "stability"
+      ],
+      "section": "3.18",
+      "title": "Connective tissue: tendon and ligament",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_18_tendon_ligament.webp",
+      "seq": 19
+    },
+    {
+      "keywords": [
+        "skeletal muscle",
+        "striated",
+        "voluntary",
+        "multinucleate"
+      ],
+      "section": "3.19",
+      "title": "Muscular tissue: skeletal",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_19_skeletal_muscle.webp",
+      "seq": 20
+    },
+    {
+      "keywords": [
+        "smooth muscle",
+        "involuntary",
+        "spindle",
+        "digestion"
+      ],
+      "section": "3.20",
+      "title": "Muscular tissue: smooth",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_20_smooth_muscle.webp",
+      "seq": 21
+    },
+    {
+      "keywords": [
+        "cardiac muscle",
+        "involuntary",
+        "branched",
+        "rhythmic"
+      ],
+      "section": "3.21",
+      "title": "Muscular tissue: cardiac",
+      "type": "heading",
+      "plate": "rx/c9_tissues_3_21_cardiac_muscle.webp",
+      "seq": 22
     },
     {
       "keywords": [
@@ -224,8 +305,8 @@
         "dendrites",
         "axon"
       ],
-      "section": "3.15",
-      "seq": 16,
+      "section": "3.22",
+      "seq": 23,
       "title": "Nervous tissue",
       "type": "heading",
       "plate": "rx/tissue_nervous.webp",
@@ -241,8 +322,8 @@
         "tendons",
         "joints"
       ],
-      "section": "3.16",
-      "seq": 17,
+      "section": "3.23",
+      "seq": 24,
       "title": "The musculoskeletal system",
       "type": "heading",
       "plate": "rx/skeleton_joint.webp",
@@ -259,8 +340,8 @@
         "pivot",
         "fixed"
       ],
-      "section": "3.17",
-      "seq": 18,
+      "section": "3.24",
+      "seq": 25,
       "title": "Types of joints",
       "type": "heading",
       "plate": "rx/c9_tissues_3_10_knee_joint.webp"
@@ -273,8 +354,8 @@
         "rib cage",
         "breathing"
       ],
-      "section": "3.18",
-      "seq": 19,
+      "section": "3.25",
+      "seq": 26,
       "title": "Skeletal system and its care",
       "type": "heading",
       "plate": "rx/c9_tissues_3_11_care_posture_yoga.webp",
@@ -289,8 +370,8 @@
         "dedifferentiated",
         "redifferentiated"
       ],
-      "section": "3.19",
-      "seq": 20,
+      "section": "3.26",
+      "seq": 27,
       "title": "Totipotency: one cell makes a whole plant",
       "type": "heading",
       "plate": "rx/c9_tissues_3_19_totipotency.webp"
@@ -302,8 +383,8 @@
         "tumour",
         "genetic engineering"
       ],
-      "section": "3.20",
-      "seq": 21,
+      "section": "3.27",
+      "seq": 28,
       "title": "Crown gall disease and its use",
       "type": "heading",
       "plate": "rx/c9_tissues_3_20_crown_gall.webp"

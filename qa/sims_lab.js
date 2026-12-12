@@ -266,7 +266,7 @@ console.log("batch38 oracle:14 ids + modes OK");
 
 /* --------------------- batch39: discovery/biomolecules/levels/care/newlands/forests/metals --- */
 const B39 = [
-  "c9_cell_2_1", "c9_cell_2_10", "c9_tissues_3_2", "c9_tissues_3_11",
+  "c9_cell_2_1", "c9_cell_2_10", "c9_tissues_3_2_plant_vs_animal_tissues", "c9_tissues_3_11_sclerenchyma",
   "c10_periodic_P_2", "c10_sustainable_M_2", "c10_metals_3_1"
 ];
 B39.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "b39 missing: " + id));
@@ -294,7 +294,7 @@ assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Nucleic aci
 assert(bioReads[0].textContent.includes("nucleotides"), "bio nucleotides: " + bioReads[0].textContent);
 ov.querySelector(".simmodal-close").click();
 /* tissue levels: Cell → Organism */
-EVSIMS.open("c9_tissues_3_2");
+EVSIMS.open("c9_tissues_3_2_plant_vs_animal_tissues");
 ov = document.querySelector(".simmodal");
 const tisReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Cell", "levels default: " + ov.querySelector(".sim-ctl output").textContent);
@@ -306,7 +306,7 @@ assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Organism", 
 assert(tisReads[1].textContent.includes("living being"), "levels being: " + tisReads[1].textContent);
 ov.querySelector(".simmodal-close").click();
 /* tissue care: Posture → Injury care */
-EVSIMS.open("c9_tissues_3_11");
+EVSIMS.open("c9_tissues_3_11_sclerenchyma");
 ov = document.querySelector(".simmodal");
 const carReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Posture", "care default: " + ov.querySelector(".sim-ctl output").textContent);
@@ -1635,7 +1635,7 @@ EVSIMS.open("c9_tissues_3_8");
 ov = document.querySelector(".simmodal");
 assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Blood"), "con init selected");
 ov.querySelector(".simmodal-close").click();
-EVSIMS.open("c9_tissues_3_9");
+EVSIMS.open("c9_tissues_3_9_parenchyma");
 ov = document.querySelector(".simmodal");
 assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Skeletal"), "mus init selected");
 ov.querySelector(".simmodal-close").click();
@@ -1730,7 +1730,7 @@ EVSIMS.open("c9_tissues_3_3");
 ov = document.querySelector(".simmodal");
 assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Growing tips"), "meri init");
 ov.querySelector(".simmodal-close").click();
-EVSIMS.open("c9_tissues_3_10");
+EVSIMS.open("c9_tissues_3_10_collenchyma");
 ov = document.querySelector(".simmodal");
 assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Skeletal"), "mus init");
 ov.querySelector(".simmodal-close").click();

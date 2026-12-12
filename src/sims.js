@@ -225,7 +225,7 @@ const EVSIMS = (() => {
     covalent_carbon_shares_it_does_not_: { label: () => BI("Carbon Shares Electrons", "कार्बन इलेक्ट्रॉन साझा"), mount: b => atomLab("covalent", b) },
     c9_tissues_3_7: { label: () => BI("Epithelial Tissue", "उपकला ऊतक"), mount: b => tissueLab("types", b, "epi") },
     c9_tissues_3_8: { label: () => BI("Connective Tissue", "संयोजी ऊतक"), mount: b => tissueLab("types", b, "con") },
-    c9_tissues_3_9: { label: () => BI("Muscular & Nervous", "पेशी व स्नायु"), mount: b => tissueLab("types", b, "mus") },
+    c9_tissues_3_9_parenchyma: { label: () => BI("Muscular & Nervous", "पेशी व स्नायु"), mount: b => tissueLab("types", b, "mus") },
     c9_diversity_12_6: { label: () => BI("Binomial Nomenclature", "द्विपदीय नामकरण"), mount: b => earthLab("taxonomy", b) },
     c9_diversity_12_8: { label: () => BI("Viruses", "विषाणु"), mount: b => healthLab("pathogen", b) },
     c10_eye_10_6: { label: () => BI("Dispersion & Spectrum", "वर्ण-विक्षेपण व वर्णक्रम"), mount: b => eyeLab("prism", b) },
@@ -264,7 +264,7 @@ const EVSIMS = (() => {
     c9_diversity_12_5: { label: () => BI("Major Animal Divisions", "\u091c\u0902\u0935\u0930\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "animalia") },
     c9_tissues_3_3: { label: () => BI("Meristematic Tissue", "\u092e\u0930\u093f\u0938\u094d\u091f\u0947\u092e \u090a\u0924\u0915"), mount: b => tissueLab("types", b, "meri") },
     c9_tissues_3_6: { label: () => BI("Phloem \u00b7 Food Transport", "\u092b\u0932\u094b\u090f\u092e \u00b7 \u0916\u093e\u0926\u0928 \u092a\u0930\u093f\u0935\u0939\u0928"), mount: transportLab },
-    c9_tissues_3_10: { label: () => BI("Musculoskeletal Care", "\u0915\u0902\u0915\u093e\u0932-\u092a\u0947\u0936\u0940 \u0938\u0902\u092d\u093e\u0932"), mount: b => tissueLab("types", b, "mus") },
+    c9_tissues_3_10_collenchyma: { label: () => BI("Musculoskeletal Care", "\u0915\u0902\u0915\u093e\u0932-\u092a\u0947\u0936\u0940 \u0938\u0902\u092d\u093e\u0932"), mount: b => tissueLab("types", b, "mus") },
     /* Batch31 — formula/corrosion/structure/plant + atomic/metals/eye fills */
     c9_atomic_foundations_9_1: { label: () => BI("Conservation of Mass", "\u0926\u094d\u0930\u0935\u094d\u092f\u092e\u093e\u0928 \u0938\u0902\u0930\u0915\u094d\u0937\u0923"), mount: b => pureLab("balance", b) },
     c9_atomic_foundations_9_2: { label: () => BI("Constant Proportions", "\u0938\u094d\u0925\u093f\u0930 \u0905\u0902\u0939\u093e\u0928 \u0905\u0928\u0941\u092a\u093e\u0924"), mount: b => chemLab("formula", b) },
@@ -391,8 +391,8 @@ const EVSIMS = (() => {
     /* Batch39 — discovery/biomolecules/levels/care/newlands/forests/metals + FULL fills */
     c9_cell_2_1: { label: () => BI("Discovery of the Cell", "कोशिका की खोज"), mount: b => cellLab("discovery", b) },
     c9_cell_2_10: { label: () => BI("Biomolecules & Cell Functions", "जैव-अणु व कोशिका कार्य"), mount: b => cellLab("biomolecules", b) },
-    c9_tissues_3_2: { label: () => BI("Levels of Organisation", "संगठन के स्तर"), mount: b => tissueLab("levels", b) },
-    c9_tissues_3_11: { label: () => BI("Injury, Posture & Exercise", "चोट, मुद्रा व व्यायाम"), mount: b => tissueLab("care", b) },
+    c9_tissues_3_2_plant_vs_animal_tissues: { label: () => BI("Levels of Organisation", "संगठन के स्तर"), mount: b => tissueLab("levels", b) },
+    c9_tissues_3_11_sclerenchyma: { label: () => BI("Injury, Posture & Exercise", "चोट, मुद्रा व व्यायाम"), mount: b => tissueLab("care", b) },
     c10_periodic_P_2: { label: () => BI("Newlands' Law of Octaves", "न्यूलैंड्स का आवर्ती आठक नियम"), mount: b => periodLab("newlands", b) },
     c10_sustainable_M_2: { label: () => BI("Forest & Wildlife Conservation", "वन व वन्यजीव संरक्षण"), mount: b => envLab("forests", b) },
     c10_metals_3_1: { label: () => BI("Physical Properties: Metals & Non-metals", "भौतिक गुण: धातु व अधातु"), mount: b => chemLab("metals", b) },
