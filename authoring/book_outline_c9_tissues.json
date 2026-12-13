@@ -89,9 +89,10 @@
       "seq": 7,
       "title": "Lateral meristem: growth in girth",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_3_annual_rings.webp",
+      "plate": "rx/c9_tissues_3_4_fig34_annual_rings.webp",
       "also_plates": [
-        "rx/c9_tissues_3_4_fig34_annual_rings.webp"
+        "rx/c9_tissues_3_4_fig34_annual_rings.webp",
+        "rx/c9_tissues_3_3_annual_rings.webp"
       ]
     },
     {
@@ -132,10 +133,11 @@
       "section": "3.9",
       "title": "Parenchyma",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_9_parenchyma.webp",
+      "plate": "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
       "seq": 10,
       "also_plates": [
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
+        "rx/c9_tissues_3_9_parenchyma.webp"
       ]
     },
     {
@@ -148,10 +150,11 @@
       "section": "3.10",
       "title": "Collenchyma",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_10_collenchyma.webp",
+      "plate": "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
       "seq": 11,
       "also_plates": [
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
+        "rx/c9_tissues_3_10_collenchyma.webp"
       ]
     },
     {
@@ -164,10 +167,11 @@
       "section": "3.11",
       "title": "Sclerenchyma",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_11_sclerenchyma.webp",
+      "plate": "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
       "seq": 12,
       "also_plates": [
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
+        "rx/c9_tissues_3_11_sclerenchyma.webp"
       ]
     },
     {
@@ -195,10 +199,11 @@
       "seq": 14,
       "title": "Xylem: water transport",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_5_xylem_transport.webp",
+      "plate": "rx/c9_tissues_3_9_fig39_vascular.webp",
       "also_plates": [
         "rx/transpiration.webp",
-        "rx/c9_tissues_3_9_fig39_vascular.webp"
+        "rx/c9_tissues_3_9_fig39_vascular.webp",
+        "rx/c9_tissues_3_5_xylem_transport.webp"
       ]
     },
     {
@@ -212,10 +217,11 @@
       "seq": 15,
       "title": "Phloem: food transport",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_6_phloem_transport.webp",
+      "plate": "rx/c9_tissues_3_9_fig39_vascular.webp",
       "also_plates": [
         "rx/phloem_translocation.webp",
-        "rx/c9_tissues_3_9_fig39_vascular.webp"
+        "rx/c9_tissues_3_9_fig39_vascular.webp",
+        "rx/c9_tissues_3_6_phloem_transport.webp"
       ]
     },
     {
