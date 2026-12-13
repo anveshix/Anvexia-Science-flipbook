@@ -647,7 +647,7 @@ const CARBON_BLOCKS = {
 
   /* 4.3.3 · addition / hydrogenation ----------------------------------------- */
   hydrogenation: {
-    label: "Addition · hydrogenation", icon: "＋",
+    label: "Addition · hydrogenation", icon: "+",
     controls: [
       { id: "h2", label: "Hydrogen added", min: 0, max: 100, value: 20, unit: "%" },
       { id: "catalyst", label: "Ni / Pd catalyst", min: 0, max: 1, value: 0, unit: "" }

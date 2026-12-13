@@ -1624,7 +1624,7 @@ const EVSIMS = (() => {
         eq.textContent = E[2];
         chip.textContent = st === 3 ? BI("anode dissolves, metal plates on cathode",
                                          "एनोड घुलता, धातु कैथोड पर जमती")
-                                    : BI("一步步 → pure metal", "चरण-दर-चरण → शुद्ध धातु");
+                                    : BI("step by step → pure metal", "चरण-दर-चरण → शुद्ध धातु");
       } else {
         const A = {
           diamond: [BI("tetrahedral3-D network", "चतुष्फलक3-D जाल"),
