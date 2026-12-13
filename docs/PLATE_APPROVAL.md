@@ -75,4 +75,4 @@ python3 qa/plate_approval.py --check      # static verification + register parit
 node qa/plate_approval_browser.js         # Chromium decode proof for every plate
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `113c2303be851ce1eff81f7ef710df75b6c5004a76509788f357f3787035dc59`).
+Register: `src/plate_approval.json` (SHA-256 `7364a87fbef70d7907dfde5268142ce0d402566c23d5e514574ba498807d701a`).

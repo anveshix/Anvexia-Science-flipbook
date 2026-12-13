@@ -1,5 +1,5 @@
 {
- "approvedAt": "2026-12-12",
+ "approvedAt": "2026-12-13",
  "approvedBy": "Anvexia repository owner",
  "basis": "Approved after automated technical verification: WebP header and dimensions, unique content hash, runtime section mapping, and in-bounds bilingual labels. This is not a claim of scientific, medical or teacher review; that remains a separate track.",
  "checks": {
