@@ -1085,8 +1085,8 @@
         "rx/c9_tissues_3_3_onion_root_experiment.webp"
       ],
       "3.6": [
-        "rx/c9_tissues_3_4_fig34_annual_rings.webp",
-        "rx/c9_tissues_3_3_annual_rings.webp"
+        "rx/c9_tissues_3_3_annual_rings.webp",
+        "rx/c9_tissues_3_4_fig34_annual_rings.webp"
       ],
       "3.7": [
         "rx/c9_tissues_3_6_intercalary_meristem.webp"
@@ -1096,29 +1096,29 @@
         "rx/absorption_roots.webp"
       ],
       "3.9": [
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
-        "rx/c9_tissues_3_9_parenchyma.webp"
+        "rx/c9_tissues_3_9_parenchyma.webp",
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
       ],
       "3.10": [
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
-        "rx/c9_tissues_3_10_collenchyma.webp"
+        "rx/c9_tissues_3_10_collenchyma.webp",
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
       ],
       "3.11": [
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp",
-        "rx/c9_tissues_3_11_sclerenchyma.webp"
+        "rx/c9_tissues_3_11_sclerenchyma.webp",
+        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
       ],
       "3.12": [
         "rx/c9_tissues_3_4_stem_transverse_section.webp"
       ],
       "3.13": [
-        "rx/c9_tissues_3_9_fig39_vascular.webp",
         "rx/c9_tissues_3_5_xylem_transport.webp",
-        "rx/transpiration.webp"
+        "rx/transpiration.webp",
+        "rx/c9_tissues_3_9_fig39_vascular.webp"
       ],
       "3.14": [
-        "rx/c9_tissues_3_9_fig39_vascular.webp",
         "rx/c9_tissues_3_6_phloem_transport.webp",
-        "rx/phloem_translocation.webp"
+        "rx/phloem_translocation.webp",
+        "rx/c9_tissues_3_9_fig39_vascular.webp"
       ],
       "3.15": [
         "rx/c9_tissues_3_7_epithelial_types.webp",
