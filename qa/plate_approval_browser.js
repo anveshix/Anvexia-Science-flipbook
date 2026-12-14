@@ -37,14 +37,18 @@ const register = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'p
     assert(/Labels checked/i.test(badge.foot) && /समीक्षा/.test(badge.foot), `footnote does not separate review tracks: ${badge.foot}`);
     assert(!/APPROVED 2D PLATE|स्वीकृत 2D पटल/i.test(badge.badge), 'badge still implies blanket approval');
     const s = register.summary;
-    assert.equal(register.schema, 'anvexia/plate-approval/v2');
+    assert.equal(register.schema, 'anvexia/plate-approval/v3');
     assert.equal(s.ownerApproved + s.ownerApprovalPending, register.plates.length);
-    assert.equal(s.ownerApprovalPending, 36);
+    assert.equal(s.ownerApprovalPending, 6);
+    assert.equal(s.activeNativePlates, 0); assert.equal(s.nativeHeldPlates, 36); assert.equal(s.prelabeledPlates, 14);
     const pending = register.plates.filter(p => p.review.ownerApproval === 'PENDING');
-    assert(pending.every(p => p.review.pixelOverlayQa?.status === 'PIXEL_OVERLAY_QA_REVIEWED' &&
+    assert(pending.every(p => p.qualityClass === 'cell-direction-original-candidate' &&
+      p.genuine8K === false && p.review.technicalVerification === 'PASS' &&
       p.review.teacherApproval === 'PENDING' &&
-      p.review.distributionClearance === 'OWNER_DISTRIBUTION_CLEARANCE_REQUIRED'),
-    'native pending plates lost their review/clearance state');
+      p.review.distributionClearance === 'NOT_CERTIFIED_BY_THIS_REGISTER'),
+    'original candidate plates lost their separate technical/scientific/owner review state');
+    assert(register.plates.filter(p => p.prelabeled).every(p => p.labels === 0),
+      'pre-labelled artwork must have zero active runtime labels');
 
     const files = register.plates.map(p => p.file);
     const decoded = [];

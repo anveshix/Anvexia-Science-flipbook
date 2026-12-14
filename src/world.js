@@ -1942,8 +1942,8 @@ const WORLD = (function () {
     return [[96,196],[804,196],[804,806],[96,806]].map(p => {
       const pt = new THREE.Vector3(p[0] / 900 * PW, 0.235, -PD / 2 + p[1] / 1200 * PD);
       paperRoot.localToWorld(pt); pt.project(camera);
-      return {x:(pt.x + 1) * bounds.width / 2 + bounds.left - sb.left,
-              y:(1 - pt.y) * bounds.height / 2 + bounds.top - sb.top, z:pt.z};
+      return {x:(pt.x + 1) * bounds.width / 2 + bounds.left - sb.left + stage.scrollLeft,
+              y:(1 - pt.y) * bounds.height / 2 + bounds.top - sb.top + stage.scrollTop, z:pt.z};
     });
   }
   function zoomSnapshot() {

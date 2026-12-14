@@ -32,7 +32,8 @@ NATIVE_REGISTER = ROOT / "authoring/tissues_native_plates.json"
 REPORT = ROOT / "docs/PLATE_APPROVAL.md"
 EXPECTED_CHAPTERS = 33
 EXPECTED_SECTIONS = 345
-EXPECTED_PLATES = 443
+EXPECTED_PLATES = 404
+EXPECTED_PLATED_SECTIONS = 327
 ALLOWED_SUFFIXES = {".webp", ".png", ".jpg", ".jpeg"}
 DEVANAGARI = lambda s: any("\u0900" <= c <= "\u097f" for c in s)
 
@@ -60,6 +61,7 @@ def verify(prior: dict[str, dict]) -> dict:
     assets, labels = manifest["assets"], manifest["labels"]
     credits, plate_meta = manifest.get("credits") or {}, manifest.get("plateMeta") or {}
     retired = set(manifest.get("retiredPlates") or [])
+    held = (manifest.get("qualityHold") or {}).get("plates") or {}
     native = json.loads(NATIVE_REGISTER.read_text(encoding="utf-8"))
     native_review = native["technicalReview"]
     assert native["canonical"] is True and native_review["status"] == "PIXEL_OVERLAY_QA_REVIEWED"
@@ -73,7 +75,11 @@ def verify(prior: dict[str, dict]) -> dict:
     assert not unexpected, f"unsupported plate files in {PLATE_DIR}: {unexpected}"
     assert len(assets) == EXPECTED_CHAPTERS, f"expected {EXPECTED_CHAPTERS} chapters, got {len(assets)}"
     sections = {(chapter, section) for chapter, group in assets.items() for section in group}
-    assert len(sections) == EXPECTED_SECTIONS, f"expected {EXPECTED_SECTIONS} sections, got {len(sections)}"
+    policies = {(chapter, section) for chapter, group in (manifest.get("sectionVisualPolicy") or {}).items()
+                for section in group}
+    universe = sections | policies
+    assert len(sections) == EXPECTED_PLATED_SECTIONS, f"expected {EXPECTED_PLATED_SECTIONS} plated sections, got {len(sections)}"
+    assert len(universe) == EXPECTED_SECTIONS, f"expected {EXPECTED_SECTIONS} section policies, got {len(universe)}"
 
     placed: dict[str, list[dict]] = {}
     for chapter, group in assets.items():
@@ -90,6 +96,7 @@ def verify(prior: dict[str, dict]) -> dict:
     active, disk_names = set(placed), set(on_disk)
     assert len(active) == EXPECTED_PLATES, f"expected {EXPECTED_PLATES} active plates, got {len(active)}"
     assert active <= disk_names, f"missing active files {sorted(active - disk_names)[:5]}"
+    assert not (active & native_files) and native_files <= retired and native_files <= set(held), "all 36 NCERT mirrors must be inactive holds"
     assert disk_names - active == retired, (
         f"unmapped disk files must equal retiredPlates: extra={sorted((disk_names-active)-retired)}, "
         f"missing_retired={sorted(retired-(disk_names-active))}")
@@ -112,7 +119,10 @@ def verify(prior: dict[str, dict]) -> dict:
         assert credit.strip() and name in credits_md, f"{name}: missing provenance/CREDITS.md entry"
 
         specs = labels.get(name)
-        assert specs, f"{name}: no bilingual labels"
+        prelabeled = bool(meta.get("prelabeled"))
+        assert specs is not None and ((prelabeled and specs == []) or (not prelabeled and bool(specs))), (
+            f"{name}: invalid pre-labelled/external-label contract")
+        assert meta.get("labelMode") == ("printed-on-art" if prelabeled else "external-arrows-v1"), f"{name}: labelMode drift"
         seen_boxes = set()
         for spec in specs:
             for field in ("en", "hi", "info_en", "info_hi"):
@@ -120,15 +130,19 @@ def verify(prior: dict[str, dict]) -> dict:
                 assert isinstance(value, str) and value.strip(), f"{name}: empty {field}"
             for field in ("hi", "info_hi"):
                 assert DEVANAGARI(spec[field]), f"{name}: {field} is not Devanagari: {spec[field]!r}"
-            x, y, w, h = (spec[k] for k in ("x", "y", "w", "h"))
             ax, ay = spec["anchor_x"], spec["anchor_y"]
-            assert all(isinstance(v, (int, float)) for v in (x, y, w, h, ax, ay)), f"{name}: non-numeric geometry"
-            assert x >= 0 and y >= 0 and w > 0 and h > 0, f"{name}: invalid box {x},{y},{w},{h}"
-            assert x + w <= lw and y + h <= lh, f"{name}: chip outside {lw}x{lh} label space"
+            assert all(isinstance(v, (int, float)) for v in (ax, ay)), f"{name}: non-numeric external anchor"
             assert 0 <= ax <= lw and 0 <= ay <= lh, f"{name}: anchor outside {lw}x{lh} label space"
-            box = (x, y, w, h, spec["en"])
-            assert box not in seen_boxes, f"{name}: duplicate label {spec['en']!r}"
-            seen_boxes.add(box)
+            present = [k in spec for k in ("x", "y", "w", "h")]
+            assert all(present) or not any(present), f"{name}: partial legacy box"
+            if all(present):
+                x, y, w, h = (spec[k] for k in ("x", "y", "w", "h"))
+                assert all(isinstance(v, (int, float)) for v in (x, y, w, h)), f"{name}: non-numeric legacy geometry"
+                assert x >= 0 and y >= 0 and w > 0 and h > 0, f"{name}: invalid legacy box"
+                assert x + w <= lw and y + h <= lh, f"{name}: legacy box outside label space"
+                box = (x, y, w, h, spec["en"])
+                assert box not in seen_boxes, f"{name}: duplicate label {spec['en']!r}"
+                seen_boxes.add(box)
         label_total += len(specs)
         previous = prior.get(name)
         approved = bool(previous and previous["sha256"] == digest)
@@ -150,34 +164,41 @@ def verify(prior: dict[str, dict]) -> dict:
         plates.append({
             "file": name, "id": path.stem, "format": kind, "bytes": len(data), "sha256": digest,
             "width": width, "height": height, "labelWidth": lw, "labelHeight": lh,
-            "labels": len(specs), "credit": credit, "sections": placed[name], "review": review,
+            "labels": len(specs), "prelabeled": prelabeled,
+            "qualityClass": meta.get("qualityClass", "legacy-frozen"), "subject": meta.get("subject"),
+            "genuine8K": bool(meta.get("genuine8K", False)),
+            "credit": credit, "sections": placed[name], "review": review,
         })
 
     dimensions = Counter(f"{p['width']}x{p['height']}" for p in plates)
     formats = Counter(p["format"] for p in plates)
     approved_count = sum(p["review"]["ownerApproval"] == "APPROVED" for p in plates)
     return {
-        "schema": "anvexia/plate-approval/v2",
-        "scope": "All active realistic raster plates offered by the reader; retired files are excluded.",
+        "schema": "anvexia/plate-approval/v3",
+        "scope": "All active realistic raster plates offered by the reader; byte-preserved quality holds are excluded.",
         "approvalPolicy": (
             "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval "
             "is carried forward only when SHA-256 is unchanged. New/changed plates remain PENDING."
         ),
         "nativeSourceNotice": (
-            "The 36 canonical Tissues plates have pixel-overlay technical QA only. Teacher approval is "
-            "PENDING and owner distribution clearance is REQUIRED for Hariom/Litmus source material."
+            "The 36 historical Tissues NCERT mirrors are inactive byte-preserved quality holds. Their pixel-overlay "
+            "technical QA is retained as history; teacher approval is PENDING and owner distribution clearance would "
+            "still be REQUIRED before any reactivation."
         ),
         "checks": {
             "decodeAndDimensions": {"ok": True, "detail": f"{len(plates)} plates match plateMeta"},
             "uniqueContent": {"ok": True, "detail": f"{len(hashes)} unique active SHA-256; {len(retired)} retired excluded"},
-            "sectionMapping": {"ok": True, "detail": f"{EXPECTED_CHAPTERS} chapters / {EXPECTED_SECTIONS} sections"},
-            "bilingualLabels": {"ok": True, "detail": f"{label_total} labels, all with Devanagari Hindi"},
-            "labelGeometry": {"ok": True, "detail": "all anchors/chips inside each plate's independent label space"},
+            "sectionMapping": {"ok": True, "detail": f"{EXPECTED_CHAPTERS} chapters / {EXPECTED_SECTIONS} section policies ({len(sections)} plated + {len(universe-sections)} hold/text)"},
+            "bilingualLabels": {"ok": True, "detail": f"{label_total} external-arrow labels, all with Devanagari Hindi; {sum(bool(p.get('prelabeled')) for p in plates)} pre-labelled plates suppressed"},
+            "labelGeometry": {"ok": True, "detail": "all external-arrow anchors inside native label space; historical boxes audit-only; zero on-art runtime labels"},
             "provenance": {"ok": True, "detail": f"{len(plates)} active credits recorded in CREDITS.md"},
             "noLineArtFallback": {"ok": True, "detail": "only active rx/ WebP, PNG and JPEG plates mapped"},
         },
         "summary": {
             "plates": len(plates), "chapters": EXPECTED_CHAPTERS, "sections": EXPECTED_SECTIONS,
+            "platedSections": len(sections), "policyOnlySections": len(universe - sections),
+            "prelabeledPlates": sum(bool(p.get("prelabeled")) for p in plates),
+            "activeNativePlates": 0, "nativeHeldPlates": len(native_files),
             "labels": label_total, "bytes": sum(p["bytes"] for p in plates), "uniqueSha256": len(hashes),
             "dimensions": dict(sorted(dimensions.items())), "formats": dict(sorted(formats.items())),
             "creditsRecorded": len(plates), "retiredPlates": len(retired),
@@ -203,20 +224,20 @@ def render_report(register: dict, register_sha256: str) -> str:
     lines = [
         "# Plate technical QA and approval register", "",
         f"All **{s['plates']}** active reader plates pass technical verification across "
-        f"**{s['sections']} sections** in **{s['chapters']} chapters**, with **{s['labels']}** "
-        f"anchored bilingual labels and **{s['creditsRecorded']}** provenance records.", "",
+        f"**{s['platedSections']} plated sections** in **{s['chapters']} chapters**, plus **{s['policyOnlySections']}** "
+        f"explicit hold/text-led Tissues sections (**{s['sections']}** total), with **{s['labels']}** external-arrow "
+        f"bilingual labels, **{s['prelabeledPlates']}** pre-labelled plates kept runtime-clean and **{s['creditsRecorded']}** provenance records.", "",
         f"Owner approval is retained for **{s['ownerApproved']} byte-identical** previously approved "
-        f"plates. **{s['ownerApprovalPending']} newly added native Tissues plates are PENDING owner "
-        "approval**; regenerating this report does not approve them.", "",
+        f"plates. **{s['ownerApprovalPending']}** active plates are PENDING owner approval; regenerating this report does not approve them.", "",
         "## Independent review tracks", "",
         "- **Technical QA:** file decode, native dimensions/metadata, unique hash, active section mapping, "
         "bilingual labels in each plate's own label space, and provenance.",
-        "- **Native pixel-overlay QA:** all 36 canonical Tissues plates and 175 anchors were checked "
-        "against their pixels; this is still technical review, not teacher sign-off.",
+        "- **Historical native pixel-overlay QA:** all 36 Tissues NCERT mirrors and 175 anchors remain in inactive "
+        "byte-preserved quality hold; zero are offered by the reader. Historical technical review is not teacher sign-off.",
         f"- **Teacher/subject approval:** PENDING for all {s['teacherApprovalPending']} plates; technical "
         "or owner approval has never certified scientific or medical review.",
-        f"- **Distribution clearance:** REQUIRED from the owner for the {s['nativeDistributionClearanceRequired']} "
-        "native Tissues plates derived from Hariom/Litmus material. A code licence is not an image licence.",
+        f"- **Distribution clearance:** {s['activeNativePlates']} native mirrors are active; {s['nativeHeldPlates']} held "
+        "NCERT mirrors would still REQUIRE owner clearance before any reactivation. A code licence is not an image licence.",
         f"- **Retirements:** {s['retiredPlates']} byte-preserved files remain on disk for audit but are "
         "not active reader plates and are not counted as approved.", "",
         "## Automated checks", "", "| Check | Result |", "| --- | --- |",
@@ -242,7 +263,8 @@ def render_report(register: dict, register_sha256: str) -> str:
         "", "## Reproduce", "", "```sh",
         "python3 qa/plate_approval.py --check      # static verification + exact register parity",
         "node qa/plate_approval_browser.js         # Chromium decode proof for every active plate",
-        "python3 qa/tissues_native_register.py     # canonical 36-plate / 175-pin pixel-audit guard",
+        "python3 qa/visual_quality_guard.py       # frozen bytes, lossless candidates, pre-label and pairing guard",
+        "python3 qa/tissues_native_register.py     # historical 36/175 evidence + zero-active hold guard",
         "```", "", f"Register: `src/plate_approval.json` (SHA-256 `{register_sha256}`).", "",
     ]
     return "\n".join(lines)

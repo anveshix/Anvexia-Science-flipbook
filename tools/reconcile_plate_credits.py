@@ -7,6 +7,7 @@ The generated CREDITS.md appendix makes every newly recorded filename auditable.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import import_realistic_plates as importer
@@ -39,6 +40,8 @@ def main() -> None:
     local = json.loads((ROOT / "src/local_illustrations.json").read_text(encoding="utf-8"))
     native = json.loads((ROOT / "authoring/tissues_source/asset_sources.json").read_text(encoding="utf-8"))["assets"]
     rights = json.loads((ROOT / "authoring/tissues_source/license_verification.json").read_text(encoding="utf-8"))
+    batch = json.loads((ROOT / "authoring/tissues_reference_batch1.json").read_text(encoding="utf-8"))
+    batch_files = {row["activeFile"] for row in batch["items"] if row.get("activeFile")}
     active = {f for sections in register["assets"].values() for files in sections.values() for f in files}
     local_files = {f for sections in local["assets"].values() for files in sections.values() for f in files}
     upstream = upstream_references()
@@ -50,7 +53,7 @@ def main() -> None:
     assert documented_in_repo <= active
 
     missing = active - set(register.get("credits") or {})
-    classified = (missing & upstream) | (missing & local_files) | (missing & documented_in_repo)
+    classified = (missing & upstream) | (missing & local_files) | (missing & documented_in_repo) | (missing & batch_files)
     assert classified == missing, f"Unclassified provenance: {sorted(missing - classified)}"
     assert not ((missing & upstream) & local_files)
 
@@ -61,6 +64,10 @@ def main() -> None:
         # upstream MAP reference (c9_atom_8_9 and c9_atom_8_10 occur in both).
         if fname in documented_in_repo:
             credit = IN_REPO_CREDIT
+        elif fname in batch_files:
+            credit = ("Anvexia original AI teaching illustration · batch tissues-reference-001 · native PNG master "
+                      "and decoded-pixel-identical lossless VP8L · scientific/teacher and owner approval PENDING; "
+                      "see authoring/tissues_reference_batch1.json")
         elif fname in upstream:
             credit = importer.UPSTREAM_RIGHTS_NOTICE
         else:
@@ -71,9 +78,14 @@ def main() -> None:
     upstream_notice_files = {f for f in active if register["credits"][f] == importer.UPSTREAM_RIGHTS_NOTICE}
     active_local = {f for f in active & local_files if register["credits"][f].startswith(local_source)}
     active_documented = active & documented_in_repo
-    assert len(upstream_notice_files) == 161 and len(active_local) == 11 and len(active_documented) == 21
+    assert len(active_local) == 11 and len(active_documented) == 21
     REGISTER.write_text(json.dumps(register, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    plated_sections = sum(len(s) for s in register["assets"].values())
+    policy_sections = {(w, sec) for w, rows in (register.get("sectionVisualPolicy") or {}).items() for sec in rows}
+    active_universe = {(w, sec) for w, rows in register["assets"].items() for sec in rows}
+    total_sections = len(active_universe | policy_sections)
+    original_active = [row for row in batch["items"] if row.get("activeFile") in active]
     appendix = [
         BEGIN,
         "",
@@ -83,12 +95,12 @@ def main() -> None:
         "`src/local_illustrations.json` and `authoring/tissues_source/`. This is a provenance "
         "record, **not** teacher approval or owner distribution clearance.",
         "",
-        f"- Active plates: **{len(active)}** across "
-        f"**{sum(len(s) for s in register['assets'].values())}** mapped sections in "
-        f"**{len(register['assets'])}** worlds; every active plate has a `credits` entry.",
-        f"- Native Tissues publication gate: **{rights['publicationStatus']}**. Hariom's "
-        "Apache-2.0 repository licence covers its code, not extracted NCERT images; Litmus "
-        "grants no repository image licence. Do not label these plates CC or public domain.",
+        f"- Active plates: **{len(active)}** across **{plated_sections}** plated sections in "
+        f"**{len(register['assets'])}** worlds, plus **{total_sections-plated_sections}** explicit Tissues "
+        f"original-art holds / text-exercise sections (**{total_sections}** total section policies); every active plate has a `credits` entry.",
+        f"- Native NCERT Tissues mirrors: **0 active / {len(native)} inactive quality holds**. Any future "
+        f"reactivation still has publication gate **{rights['publicationStatus']}**. Hariom's Apache-2.0 "
+        "repository licence covers code, not extracted NCERT images; Litmus grants no repository image licence.",
         "",
         f"#### Upstream imports without an asset-specific upstream rights statement ({len(upstream_notice_files)})",
         "",
@@ -111,9 +123,27 @@ def main() -> None:
         "",
         *list_lines(active_documented),
         "",
-        f"#### Byte-preserved native NCERT Tissues sources ({len(native)})",
+        f"#### Original Tissues reference batch `{batch['batchId']}` ({len(original_active)} active candidates / {len(batch['items'])-len(original_active)} rejected holds)",
         "",
-        "Source bytes, dimensions and SHA-256 values are verified by `tools/migrate_tissues_plates.py`. "
+        "Original AI masters use NCERT only for syllabus concepts. Cell plates were style references, not templates. "
+        "Native 1376×768 is not genuine 8K and is never upscaled under that name. Technical/decoded-pixel QA is "
+        "separate from scientific/teacher and owner approval, both PENDING. Uncompressed PNG masters under "
+        "`assets/2d/gen/` are local-only review evidence (ignored by Git); fresh checkouts fail-closed verify the "
+        "tracked lossless WebP bytes and frozen browser-decoded RGB/RGBA hashes, and additionally compare the PNG "
+        "master whenever it is present locally.",
+        "",
+        "| Subject | Master | Disposition | Active plate / reason |",
+        "|---|---|---|---|",
+        *[
+            f"| `{row['subject']}` | `{row['master']}` | {row['status']} | " +
+            (f"`{row['activeFile']}`" if row.get("activeFile") else row["rejectionReason"]) + " |"
+            for row in batch["items"]
+        ],
+        "",
+        f"#### Inactive byte-preserved native NCERT Tissues quality hold ({len(native)})",
+        "",
+        "Source bytes, dimensions and SHA-256 values are verified by `tools/sync_visual_plates.py` and "
+        "`qa/tissues_native_register.py`. These mirrors are syllabus/audit evidence only, never active reader art. "
         "Teacher review and owner distribution clearance remain separate, unclaimed gates.",
         "",
         "| Plate | NCERT Ch. 3 source | Printed page | Extraction mirror |",
@@ -139,15 +169,16 @@ def main() -> None:
     appendix += ["", END]
 
     text = CREDITS.read_text(encoding="utf-8")
-    old_intro = "Shared single-copy WebP plates (`1408×768`) covering **276 / 276** NCERT Class IX–X sections:"
-    new_intro = (
-        "Shared single-copy WebP/PNG/JPEG plates at their verified native dimensions cover "
-        "**345 / 345** mapped sections across 33 worlds (443 active plates plus seven explicit, "
-        "byte-preserved Tissues retirements). Geometry/provenance coverage is technical QA, not approval:"
+    text = re.sub(
+        r"Shared single-copy WebP/PNG/JPEG plates at their verified native dimensions cover[^\n]*",
+        f"Shared single-copy WebP/PNG/JPEG plates at verified native dimensions cover **{total_sections} / {total_sections}** "
+        f"section policies across 33 worlds (**{len(active)}** active plates: {plated_sections} plated sections + "
+        f"{total_sections-plated_sections} explicit Tissues holds/text-only; **{len(register.get('retiredPlates') or {})}** "
+        "byte-preserved retirements). Geometry/provenance coverage is technical QA, not approval:",
+        text,
+        count=1,
     )
-    if old_intro in text:
-        text = text.replace(old_intro, new_intro, 1)
-    assert new_intro in text
+    assert f"**{len(active)}** active plates" in text
     old_upstream = "- 193 plates imported from `anveshix/ifinite-horizon` (`main`) by `tools/import_realistic_plates.py`."
     new_upstream = (
         "- Upstream references from `anveshix/ifinite-horizon` (`main`) are imported by "

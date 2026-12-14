@@ -53,7 +53,7 @@ a{color:var(--cyan)}
 .stat-row{text-align:center;flex:1}.stat-row span{display:block;font-size:19px;font-weight:800;color:var(--cyan)}
 .stat-row small{font-size:9px;color:var(--muted);letter-spacing:.6px}
 /* ---------- stage ---------- */
-.stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#12283f,#081221 72%)}
+.stage{position:relative;overflow:hidden;overflow:clip;background:radial-gradient(ellipse at 50% 40%,#12283f,#081221 72%)}
 #gl{display:block;width:100%;height:100%;position:absolute;inset:0}
 .stage.screen-mode #gl{filter:brightness(.35) blur(2px)}
 .hud{position:absolute;inset:0;pointer-events:none;z-index:4}.hud>*{pointer-events:auto}
@@ -323,9 +323,11 @@ pre.json{height:300px}pre.schema{max-height:230px}pre.prompt{max-height:210px;co
  background:linear-gradient(180deg,rgba(7,18,31,.86),rgba(7,18,31,.97));border-top:1px solid var(--line2);
  backdrop-filter:blur(9px);box-shadow:0 -14px 40px rgba(0,0,0,.45)}
 .dock .page-bar{position:relative;left:auto;bottom:auto;transform:none;border-radius:0;border:0;border-bottom:1px solid var(--line);
- background:transparent;box-shadow:none;padding:5px 14px;gap:9px;min-height:36px;flex:none}
+ background:transparent;box-shadow:none;padding:5px 14px;gap:9px;min-height:36px;flex:none;min-width:0;max-width:100%;box-sizing:border-box}
 .dock .page-bar .btn{padding:5px 9px;font-size:10.5px}
-.dock .pdot{width:20px;height:20px;font-size:9px}
+.dock .pdots{min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.dock .pdot{width:20px;height:20px;font-size:9px;flex:0 0 20px}
+.dock .page-bar>.btn,.dock .pb-center,.dock .pager-tools,.dock .plate-view{flex:none}
 .dock .pb-center{min-width:auto}.dock .pb-center b{font-size:10px}.dock .pb-center small{display:none}
 .dock-row{flex:1;display:flex;gap:10px;padding:8px 12px 10px;min-height:0}
 /* compact left: prediction only (concept/vocab/formula stay printed on the 3D page) */
@@ -1217,19 +1219,9 @@ body:has(.modal:not([hidden])) .home-fab{display:grid}
 .evzoom-dialog{width:100vw;height:100vh;max-height:none;display:flex;flex-direction:column;gap:0;border:none;border-radius:0;background:#0b1a2b;color:#fff;padding:0;box-sizing:border-box}
 .evzoom-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;min-width:0;padding:8px 14px;background:rgba(10,26,43,.85);backdrop-filter:blur(6px)}.evzoom-head h2{font-size:16px;margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.evzoom-close{width:40px;height:40px;border:1px solid #a8cfe5;border-radius:8px;background:#14324d;color:#fff;font-size:28px;line-height:1;cursor:pointer;flex:none}.evzoom-close:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
 .evzoom-content{min-height:0;flex:11 auto;display:flex;justify-content:center;align-items:center;overflow:auto;padding:8px}.evzoom-image{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}.evzoom-note{font-size:13px;margin:0;color:#d4e8f5;flex:none}.evzoom-note[hidden]{display:none}
-/* Expanded zoom labels: names and brief descriptions visible directly on the image */
-.evzoom-picture .ev-label-layer{z-index:5;pointer-events:none}
-.evzoom-picture .ev-label-pin{width:var(--ev-pin,28px);height:var(--ev-pin,28px);font-size:var(--ev-pin-font,14px)}
-.evzoom-picture .ev-label-chip{position:absolute;z-index:6;pointer-events:auto;max-width:220px;background:rgba(10,26,43,.92);border:2px solid #64dbed;border-radius:10px;padding:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.5);font:700 13px/1.3 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#fff;cursor:pointer;backdrop-filter:blur(4px)}
-.evzoom-picture .ev-label-chip strong{display:block;color:#bfefff;font-size:14px;margin-bottom:2px}
-.evzoom-picture .ev-label-chip .chip-hi{display:block;color:#f0c0e0;font-size:12px;font-weight:600;margin-bottom:3px}
-.evzoom-picture .ev-label-chip .chip-desc{display:block;color:#c8d8e8;font-size:11px;font-weight:500;line-height:1.35}
-.evzoom-picture .ev-label-layer.ev-shallow .chip-desc{display:none}
-.evzoom-picture .ev-label-layer.ev-strip .ev-label-chip{display:none}
-.evzoom-picture .ev-label-chip:hover,.evzoom-picture .ev-label-chip:focus-visible{border-color:#ffda70;box-shadow:0 4px 18px rgba(255,218,112,.3)}
-.evzoom-picture .ev-label-chip .chip-arrow{position:absolute;width:0;height:0;border:6px solid transparent;border-top-color:rgba(10,26,43,.92)}
-.evzoom-picture .ev-label-chip.top .chip-arrow{top:-12px;left:50%;transform:translateX(-50%)}
-.evzoom-picture .ev-label-chip.bottom .chip-arrow{bottom:-12px;left:50%;transform:translateX(-50%);border-top-color:transparent;border-bottom-color:rgba(10,26,43,.92)}
+/* Enlarged figures use the same external-label + leader-arrow contract as
+   flipbook and draft plates. No text chips are positioned over artwork. */
+.evzoom-picture .ev-leader-layer{z-index:5}
 /* Keep zoom and navigation reachable on narrow screens without removing controls. */
 @media(max-width:700px){
  .dock .page-bar{gap:4px;padding-left:6px;padding-right:6px}
@@ -1272,38 +1264,46 @@ body[data-theme="classroom"] .pager-tools #btnAIDraft.active{background:#173d57;
 
 .evzoom-caption{flex:none;margin:0;color:#fff;font:700 14px Arial,'Noto Sans Devanagari Embedded',sans-serif;max-height:64px;overflow-y:auto;line-height:1.35}
 
-/* Clickable annotations: the artwork carries only small numbered pins. Every
-   word lives in a figure key under the plate, so the illustration is never
-   covered by a label. Pins and key lines open the same bilingual note.
-   OPTIONAL LABELS (reader request): plates open as a clean image — no pins,
-   no key — until the figure's Labels toggle is switched on. The note opens
-   as a full-width row inside the key panel (static, never absolute), so it
-   pushes content down instead of overlaying the artwork or the reading. */
-.ev-label-layer{position:absolute;z-index:4;pointer-events:none;overflow:hidden}
-.ev-label-layer[hidden]{display:none!important}
-.ev-label-pin{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:var(--ev-pin,22px);height:var(--ev-pin,22px);padding:0;border-radius:50%;border:2px solid #0B3A5B;background:#fff;color:#0B3A5B;cursor:pointer;pointer-events:auto;box-shadow:0 1px 4px rgba(0,0,0,.42);font:800 var(--ev-pin-font,11px)/1 Arial,'Noto Sans Devanagari Embedded',sans-serif;-webkit-tap-highlight-color:transparent}
-.ev-label-pin b{font:inherit;pointer-events:none}
-.ev-label-pin:hover,.ev-label-pin:focus-visible,.ev-label-pin[aria-expanded="true"],.ev-label-pin.ev-pin-active{background:#1F5FBF;border-color:#1F5FBF;color:#fff;outline:none}
-/* the figure key sits in the empty space below the plate */
-.ev-label-key{position:relative;flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:3px;padding:4px;background:#F5F7FA;border:1px solid #DCE1E8;border-radius:8px;box-sizing:border-box}
+/* External figure callouts: the complete label lives in a gutter outside the
+   image; only a thin SVG leader and arrow tip enter the artwork. Labels are
+   optional and plates open clean. A note expands in normal flow below the
+   gutter, so it pushes content rather than covering art. */
+.ev-callout-root{position:relative}
+.ev-leader-layer{position:absolute;left:0;top:0;z-index:4;pointer-events:none;overflow:visible}
+.ev-leader-layer[hidden]{display:none!important}
+.ev-leader-halo,.ev-leader-path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ev-leader-halo{stroke:rgba(255,255,255,.94);stroke-width:4.6}
+.ev-leader-path{stroke:#087da2;stroke-width:1.8}
+.ev-leader-target{fill:#fff;stroke:#087da2;stroke-width:1.5}
+.ev-leader-layer marker path{fill:#087da2}
+.ev-leader.hover .ev-leader-path,.ev-leader.active .ev-leader-path{stroke:#b84b00;stroke-width:2.5}
+.ev-leader.hover .ev-leader-target,.ev-leader.active .ev-leader-target{fill:#ffda70;stroke:#8a3800;stroke-width:2}
+.svf-plate-host{z-index:1}
+.svf-caption{position:relative;z-index:5}
+/* One horizontal gutter keeps every leader in front of empty space, never
+   across a caption or another row of labels. On narrow screens the gutter
+   scrolls horizontally; visible labels retain live arrows while scrolling. */
+.ev-label-key{position:relative;z-index:5;flex:none;display:flex;flex-direction:column;gap:4px;padding:4px;background:#F5F7FA;border:1px solid #DCE1E8;border-radius:8px;box-sizing:border-box;min-width:0}
 .ev-label-key[hidden]{display:none!important}
-.ev-key-item{display:grid;grid-template-columns:17px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;align-items:start;padding:3px 6px;border:1px solid transparent;border-radius:6px;background:#fff;color:#14213D;text-align:left;font:600 12.5px/1.18 Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer;min-width:0}
-.ev-key-item b{grid-row:1/3;align-self:start;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#14213D;color:#fff;font-size:10px;font-weight:800}
-.ev-key-item .ev-key-en{display:block;min-width:0;overflow-wrap:anywhere;word-break:break-word}
-.ev-key-item .ev-key-hi{display:block;color:#6B2140;font-size:11.5px;line-height:1.18;overflow-wrap:anywhere;word-break:break-word}
-.ev-key-item:hover,.ev-key-item:focus-visible,.ev-key-item[aria-expanded="true"]{border-color:#1F5FBF;background:#EEF4FC;outline:none}
+.ev-key-track{display:flex;align-items:stretch;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;padding:2px 2px 7px;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+.ev-key-item{flex:0 0 clamp(132px,31%,176px);scroll-snap-align:center;display:grid;grid-template-columns:20px minmax(0,1fr);grid-template-rows:auto auto;column-gap:6px;align-content:center;align-items:start;min-height:48px;padding:5px 7px;border:1.5px solid #c8d6e5;border-radius:7px;background:#fff;color:#14213D;text-align:left;font:700 12.5px/1.22 Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer;min-width:0;box-shadow:0 1px 2px rgba(8,25,45,.08)}
+.ev-key-item b{grid-row:1/3;align-self:center;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0B3A5B;color:#fff;font-size:10px;font-weight:800}
+.ev-key-item .ev-key-en{display:block;min-width:0;overflow-wrap:anywhere}
+.ev-key-item [hidden]{display:none!important}
+.ev-key-item .ev-key-hi{display:block;color:#6B2140;font-size:11.5px;line-height:1.22;overflow-wrap:anywhere;margin-top:2px}
+.ev-key-item:hover,.ev-key-item:focus-visible,.ev-key-item[aria-expanded="true"]{border-color:#1F5FBF;background:#EEF4FC;outline:2px solid #1F5FBF;outline-offset:-2px}
 /* the note opens under the key, never over the picture */
 /* the note opens under the key, never over the picture */
 /* the note is a full-width row INSIDE the key panel: it pushes the key
    taller and never floats over the artwork or the text below it */
-.ev-label-pop{position:static;grid-column:1/-1;margin-top:3px;width:auto;max-height:170px;overflow:auto;pointer-events:auto;background:#061c2a;color:#fff;border:2px solid #64dbed;border-radius:8px;padding:7px 36px 7px 9px;box-sizing:border-box;box-shadow:0 4px 15px #000a;font:600 clamp(12px,1vw,16px)/1.32 Arial,'Noto Sans Devanagari Embedded',sans-serif}
+.ev-label-pop{position:relative;grid-column:1/-1;margin-top:3px;width:auto;max-height:170px;overflow:auto;pointer-events:auto;background:#061c2a;color:#fff;border:2px solid #64dbed;border-radius:8px;padding:7px 36px 7px 9px;box-sizing:border-box;box-shadow:none;font:600 clamp(12px,1vw,16px)/1.32 Arial,'Noto Sans Devanagari Embedded',sans-serif}
 .ev-label-pop[hidden]{display:none!important}
 .ev-label-pop strong{display:block;color:#bfefff;margin-bottom:3px}
 .ev-label-close{position:absolute;right:3px;top:3px;min-width:28px;min-height:28px;color:#fff;background:#24465b;border:1px solid #bce9f5;border-radius:5px;cursor:pointer}
 .ev-label-close:focus-visible{outline:2px solid #ffda70}
 .evzoom-picture{position:relative;display:flex;flex-direction:column;justify-content:center;align-self:stretch;min-width:0;min-height:0;max-width:100%;max-height:100%;flex:11 auto}
-.evzoom-picture .evzoom-image{flex:1 1 0;width:100%;height:0;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain}
-.evzoom-picture .ev-label-key{flex:none;max-height:18vh;overflow:auto;margin-top:4px;font-size:11px}
+.evzoom-picture .evzoom-image{flex:1 1 0;width:100%;height:0;min-width:0;min-height:0;max-width:min(100%,var(--ev-native-w,10000px));max-height:min(100%,var(--ev-native-h,10000px));object-fit:contain;margin-inline:auto}
+.evzoom-picture .ev-label-key{flex:none;max-height:25vh;overflow:auto;margin-top:4px;font-size:11px}
 .evzoom-picture .ev-key-item{font-size:11px;padding:2px 5px}
 .evzoom-picture .ev-key-item .ev-key-hi{font-size:10px}
 .ai-draft-plate>.ev-label-key{flex:none;margin:4px 6px;max-height:172px;overflow:auto}
@@ -1797,8 +1797,7 @@ body.mode-2d #btnFar{display:none!important}
 .svf-toc-ttl .bi-hi{display:inline;font-size:1em}
 .svf-toc-ttl .bi-hi::before{content:" · ";color:#94A3B8}
 
-/* Narrow figures (phones): chips become numbered callouts on the same leader
-   lines; tapping one opens its full bilingual name and note. */
+/* Narrow figures use a scrollable external key and one selected leader. */
 @media(max-width:1100px){.ev-key-item{font-size:11.5px;padding:2px 5px}.ev-key-item .ev-key-hi{font-size:10.5px}.ev-label-key{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));padding:4px}}
 .svf-fsep{color:#94A3B8;margin:0 .35em}
 
@@ -1933,8 +1932,22 @@ body.mode-2d #btnFar{display:none!important}
  .pr-row{grid-template-columns:30px minmax(0,1fr) 56px 44px;gap:7px}
  .pr-row .pr-track,.pr-row small{display:none}
 }
-.evzoom-picture .ev-label-chip[hidden]{display:none!important}
-.evzoom-picture .ev-label-layer.ev-dense .chip-desc{display:none}
-.evzoom-picture .ev-label-layer.ev-dense .ev-label-chip{padding:4px 7px;font-size:11px}
-.evzoom-picture .ev-label-layer.ev-dense .ev-label-chip strong{font-size:12px}
-.evzoom-picture .ev-label-layer.ev-dense .ev-label-chip .chip-hi{font-size:10px;margin-bottom:0}
+
+/* Wide zoom: true side gutters keep every word off the art and align short
+   leaders vertically with their targets. Narrow/inline figures intentionally
+   show one unambiguous leader at a time to avoid a web of lines over anatomy. */
+.ev-callout-rail[hidden]{display:none!important}
+.evzoom-picture.ev-side-callouts{display:grid;grid-template-columns:minmax(164px,196px) minmax(0,1fr) minmax(164px,196px);grid-template-rows:minmax(0,1fr) auto;gap:8px 14px;align-items:stretch;justify-content:stretch}
+.evzoom-picture.ev-side-callouts .evzoom-image{grid-column:2;grid-row:1;align-self:center;justify-self:center;width:100%;height:100%;max-width:min(100%,var(--ev-native-w,10000px));max-height:min(100%,var(--ev-native-h,10000px));object-fit:contain}
+.ev-callout-rail{position:relative;z-index:6;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;min-height:0;max-height:100%;overflow-y:auto;scrollbar-width:thin;padding:2px}
+.ev-rail-left{grid-column:1;grid-row:1}.ev-rail-right{grid-column:3;grid-row:1}
+.ev-callout-rail .ev-key-item{flex:0 0 auto;width:100%;min-height:44px;font-size:12px}
+.evzoom-picture.ev-side-callouts .ev-label-key{grid-column:1/-1;grid-row:2;width:100%!important;max-height:22vh;margin:0;padding:0;border:0;background:transparent;overflow:visible}
+.evzoom-picture.ev-side-callouts .ev-label-key:has(.ev-label-pop:not([hidden])){padding:4px;border:1px solid #64dbed;background:#0b1a2b}
+.evzoom-picture.ev-side-callouts .ev-label-pop{max-width:960px;margin:0 auto}
+.evzoom-picture:not(.ev-side-callouts) .evzoom-image{flex:0 1 auto;width:100%;height:auto;max-height:100%;object-fit:contain}
+@media(max-width:700px){.evzoom-head{padding:6px 8px}.evzoom-content{padding:6px 8px}.ev-label-hint{font-size:11px;padding:2px 8px}}
+.evzoom-picture.ev-side-callouts .ev-callout-rail{display:block;position:relative;overflow:hidden}
+
+/* Historical 320px library fit: keep the full developer/science credit inside 640px-high phones. */
+@media(max-width:340px){#worldHud.library-mode #libDash{padding-bottom:12px}#worldHud.library-mode .lib-foot{margin-top:5px;padding-top:5px}}

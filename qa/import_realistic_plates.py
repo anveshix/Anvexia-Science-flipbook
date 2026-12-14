@@ -22,6 +22,7 @@ local_file = local["assets"][chapter][section][0]
 studio_file = "rx/science_observation_patterns.webp"
 native_file = "rx/c9_tissues_fig3_15_musculoskeletal.png"
 retired_file = "rx/c9_tissues_3_4_fig34_annual_rings.webp"
+held_native = actual["qualityHold"]["plates"][native_file]
 assert studio_file in actual["assets"][chapter][section]
 help_run = subprocess.run([sys.executable, str(ROOT / "tools/import_realistic_plates.py"), "--help"],
                           capture_output=True, text=True)
@@ -75,14 +76,14 @@ with tempfile.TemporaryDirectory() as tmp:
         "assets": {chapter: {section: [local_file, studio_file]},
                    "c9_tissues": {"3.7": [native_file]}},
         "labels": {local_file: local["labels"][local_file], studio_file: actual["labels"][studio_file],
-                   native_file: actual["labels"][native_file]},
+                   native_file: held_native["labels"]},
         "credits": {local_file: actual["credits"][local_file], studio_file: actual["credits"][studio_file],
-                    native_file: actual["credits"][native_file]},
-        "figureStudy": {native_file: actual["figureStudy"][native_file]},
+                    native_file: held_native["credit"]},
+        "figureStudy": {native_file: held_native["study"]},
         "plateMeta": {
             local_file: {"width": 1408, "height": 768, "format": "webp", "labelWidth": 1408, "labelHeight": 768},
             studio_file: {"width": 1408, "height": 768, "format": "webp", "labelWidth": 1408, "labelHeight": 768},
-            native_file: actual["plateMeta"][native_file],
+            native_file: held_native["plateMeta"],
         },
         "retiredPlates": {retired_file: {
             **actual["retiredPlates"][retired_file],
@@ -90,8 +91,13 @@ with tempfile.TemporaryDirectory() as tmp:
             "bytesPreserved": True,
         }},
         "removedPlacements": list(actual["removedPlacements"]),
-        "managedChapters": {"c9_tissues": "tools/migrate_tissues_plates.py"},
+        "managedChapters": {"c9_tissues": "tools/sync_visual_plates.py"},
     }
+    # Native-format historical fixture now represents pre-labelled art: empty
+    # runtime labels are valid only with an explicit metadata contract.
+    baseline["labels"][native_file] = []
+    baseline["plateMeta"][native_file]["prelabeled"] = True
+    baseline["plateMeta"][native_file]["labelMode"] = "printed-on-art"
     mod.ROOT, mod.OUT_JSON = project, project / "src/realistic_plates.json"
 
     # A historical MAP addition cannot silently reorder/extend an existing register.
@@ -122,7 +128,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert result["assets"]["c9_tissues"] == {"3.7": [native_file]}
         assert result["labels"][local_file] == local["labels"][local_file]
         assert result["labels"][studio_file] == actual["labels"][studio_file]
-        assert result["figureStudy"][native_file] == actual["figureStudy"][native_file]
+        assert result["figureStudy"][native_file] == held_native["study"]
+        assert result["labels"][native_file] == [] and result["plateMeta"][native_file]["prelabeled"] is True
         assert result["credits"][studio_file] == actual["credits"][studio_file]
         assert result["plateMeta"][native_file]["height"] > result["plateMeta"][native_file]["width"]
         assert (store / Path(retired_file).name).read_bytes() == (ROOT / "assets/2d" / retired_file).read_bytes()

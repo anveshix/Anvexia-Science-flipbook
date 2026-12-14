@@ -553,232 +553,206 @@ function setPlateView(v) {
 }
 /* Approved local realistic raster plate. This is an HTML image
    layered over the 2D page: never sample file:// pixels into the WebGL canvas. */
-/* Image label information: authored positions, no guessed hotspots.
-   The artwork is never covered by a label: every entry becomes a small
-   numbered pin on its subject plus a numbered line in a figure key that sits
-   in the empty space under the plate. Pin and key line open the same note. */
+/* Image label information: authored native-pixel anchors, never guessed
+   hotspots. Complete labels and notes stay outside artwork; only SVG leader
+   lines, tiny target dots and arrow tips enter it. Plates open clean. */
 const EV_LABEL_DATA=__EV_LABEL_DATA__;
 const EV_PLATE_META=__EV_PLATE_META__;
 const EVLABEL=(()=>{
-  const active=new WeakMap(); const live=new Set(); let serial=0;
-  /* Labels are OPTIONAL (reader request): every plate opens as a clean image
-     with no pins and no key. The per-figure "Labels" toggle reveals the
-     numbered pins and the bilingual figure key; tapping a pin or key line
-     opens the name + description — always in the key panel outside the
-     artwork, never over it. The choice persists across figures. */
-  let on=false; try{on=localStorage.getItem('evLabelsOn')==='1'}catch(e){}
+  const active=new WeakMap(),live=new Set();let serial=0,on=false;
+  try{on=localStorage.getItem('evLabelsOn')==='1'}catch(e){}
+  /* STANDING VISUAL CONTRACT: artwork opens clean. When requested, complete
+     bilingual labels live in a single horizontal gutter OUTSIDE the artwork;
+     non-interactive SVG arrows connect visible gutter labels to native-pixel
+     anchors. No word chips, numbered pins or note popups are mounted on art. */
+  function has(key){
+    const file=String(key||'').split('|')[0],meta=EV_PLATE_META[file];
+    return !!(EV_LABEL_DATA[key]&&EV_LABEL_DATA[key].length&&!(meta&&meta.prelabeled));
+  }
+  function syncToggles(){document.querySelectorAll('[data-ev-labels]').forEach(b=>{const scope=b.closest('.svf-page,.evzoom-dialog,.ai-draft-plate');let available=true;if(scope){const h=scope.querySelector('[data-ev-plate]');if(h){const wid=h.dataset.svfSp!=null&&EV.world?EV.world.id:'';const k=wid?EVPLATE_KEY(wid,h.dataset.evPlate):h.dataset.evPlate;available=has(k)}}b.hidden=!available;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)})}
+  function refit(host){const page=host&&host.closest&&host.closest('.svf-page');if(page&&typeof SCIVERSE!=='undefined'&&SCIVERSE.refitPage)SCIVERSE.refitPage(page)}
   function apply(host){
     const it=active.get(host);if(!it)return;
-    if(!on)it.closeInfo();
-    it.layer.hidden=!on;it.key.hidden=!on;
-    /* Showing the key changes the zoom image's flex height. Re-measure now as
-       well as through ResizeObserver so a same-frame hit test sees real geometry. */
-    it.size();
+    if(!on)it.closeInfo(false);
+    it.svg.toggleAttribute('hidden',!on);it.key.hidden=!on;host.classList.toggle('ev-labels-on',on);
+    it.size();refit(host);
   }
-  function syncToggles(){document.querySelectorAll('[data-ev-labels]').forEach(b=>{b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)})}
-  function setEnabled(v){on=!!v;try{localStorage.setItem('evLabelsOn',on?'1':'0')}catch(e){}live.forEach(apply);syncToggles()}
-  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-ev-labels]');if(b){setEnabled(!on)}});
+  function setEnabled(v){on=!!v;try{localStorage.setItem('evLabelsOn',on?'1':'0')}catch(e){}[...live].forEach(apply);syncToggles()}
+  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-ev-labels]');if(b&&!b.hidden)setEnabled(!on)});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncToggles);else syncToggles();
   function destroy(host){
     const old=host&&active.get(host);if(!old)return;
-    old.alive=false;old.ro.disconnect();
-    if(old.layer)old.layer.remove();if(old.key&&old.key.parentNode)old.key.remove();
+    old.alive=false;old.ro.disconnect();if(old.scrollRO)old.scrollRO.disconnect();
+    old.svg.remove();old.key.remove();if(old.rails)old.rails.forEach(r=>r.remove());host.classList.remove('ev-labels-on','ev-side-callouts');
     active.delete(host);live.delete(host);
   }
   function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
-  function overlapArea(a,b){
-    const w=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x));
-    const h=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
-    return w*h;
+  function commonRoot(a,b){
+    if(a.contains(b))return a;if(b.contains(a))return b;
+    const ancestors=new Set();for(let n=a;n;n=n.parentElement)ancestors.add(n);
+    for(let n=b;n;n=n.parentElement)if(ancestors.has(n))return n;
+    return a;
+  }
+  /* Untransformed local layout coordinates are essential on the 3D draft page:
+     DOMRects include its matrix3d perspective, while the SVG inherits it. */
+  function localRect(el,root){
+    if(!el||el===root)return{x:0,y:0,w:root.clientWidth,h:root.clientHeight};
+    let x=el.offsetLeft||0,y=el.offsetTop||0,node=el.offsetParent,guard=0;
+    while(node&&node!==root&&guard++<30){x+=(node.offsetLeft||0);y+=(node.offsetTop||0);node=node.offsetParent}
+    if(node===root){
+      for(let p=el.parentElement;p&&p!==root;p=p.parentElement){x-=p.scrollLeft||0;y-=p.scrollTop||0}
+      x-=root.scrollLeft||0;y-=root.scrollTop||0;return{x,y,w:el.offsetWidth,h:el.offsetHeight}
+    }
+    const er=el.getBoundingClientRect(),rr=root.getBoundingClientRect(),sx=rr.width/(root.clientWidth||rr.width||1),sy=rr.height/(root.clientHeight||rr.height||1);
+    return{x:(er.left-rr.left)/(sx||1),y:(er.top-rr.top)/(sy||1),w:er.width/(sx||1),h:er.height/(sy||1)};
   }
   function render(host,key,opts){
-    opts=opts||{};
-    if(!host)return; destroy(host);
-    const specs=EV_LABEL_DATA[key]; const img=host.querySelector('img');
-    if(!specs||!img)return;
+    opts=opts||{};if(!host)return;destroy(host);
+    if(!has(key))return;
+    const specs=EV_LABEL_DATA[key],img=host.querySelector('img');if(!img)return;
     const file=String(key).split('|')[0];
     if(typeof EVRASTER!=='undefined'&&EVRASTER.applyImage)EVRASTER.applyImage(host,img,file);
     const meta=typeof EVRASTER!=='undefined'&&EVRASTER.metaFor?EVRASTER.metaFor(file,img):{width:1408,height:768,labelWidth:1408,labelHeight:768};
     const labelW=meta.labelWidth||meta.width||1408,labelH=meta.labelHeight||meta.height||768;
-    const layer=document.createElement('div');layer.className='ev-label-layer';
-    const keyEl=document.createElement('div');keyEl.className='ev-label-key';
-    keyEl.setAttribute('role','group');keyEl.setAttribute('aria-label',BI('Figure key','चित्र कुंजी'));
-    /* STANDING RULE (class IX/X viewers): the description never overlays the
-       artwork — pins stay on the picture, the note always opens in the figure
-       key panel outside the image (zoom, flipbook and draft plates alike). */
+    /* Sorting both the gutter and targets by x prevents leader crossings. */
+    const ordered=specs.map((spec,index)=>({spec,index})).sort((a,b)=>{
+      const ax=a.spec.anchor_x!=null?a.spec.anchor_x:a.spec.x+a.spec.w/2,bx=b.spec.anchor_x!=null?b.spec.anchor_x:b.spec.x+b.spec.w/2;
+      return ax-bx||a.index-b.index;
+    });
+    const keyEl=document.createElement('div');keyEl.className='ev-label-key';keyEl.setAttribute('role','group');keyEl.setAttribute('aria-label',BI('External figure labels with arrows','तीरों सहित चित्र के बाहरी लेबल'));
+    const track=document.createElement('div');track.className='ev-key-track';keyEl.append(track);
+    const sideCapable=host.classList.contains('evzoom-picture');
+    const rails=sideCapable?['left','right'].map(side=>{const r=document.createElement('div');r.className='ev-callout-rail ev-rail-'+side;r.hidden=true;r.setAttribute('aria-label',BI(side+' figure labels',side==='left'?'बाएँ चित्र लेबल':'दाएँ चित्र लेबल'));return r}):[];
     const info=document.createElement('div');info.className='ev-label-pop';info.id='evLabelInfo'+(++serial);info.hidden=true;info.setAttribute('role','region');info.setAttribute('aria-live','polite');info.tabIndex=0;
     const heading=document.createElement('strong'),body=document.createElement('span'),close=document.createElement('button');
     close.type='button';close.className='ev-label-close';close.textContent='×';close.setAttribute('aria-label',BI('Close information','जानकारी बंद करें'));
-    info.append(heading,body,close);
-    let selected=null,selectedItem=null;
-    function closeInfo(){
-      info.hidden=true;
-      if(selected)selected.setAttribute('aria-expanded','false');
-      if(selectedItem)selectedItem.setAttribute('aria-expanded','false');
-      selected=null;selectedItem=null;
-    }
-    close.addEventListener('click',e=>{e.stopPropagation();const prior=selected;closeInfo();size();if(prior)prior.focus({preventScroll:true})});
-    info.addEventListener('click',e=>e.stopPropagation());
-    function show(spec,pin,item){
-      if(selected===pin&&!info.hidden){closeInfo();size();return}
-      closeInfo();selected=pin;selectedItem=item;
-      pin.setAttribute('aria-expanded','true');item.setAttribute('aria-expanded','true');
-      heading.textContent=BI(spec.en,spec.hi);body.textContent=BI(spec.info_en,spec.info_hi);
-      info.hidden=false;
-      /* The key grows synchronously and the flex image shrinks. Move the pin
-         layer in the same frame; waiting for ResizeObserver briefly leaves
-         the old artwork rectangle underneath the newly opened note. */
-      size();
-      if(info.scrollIntoView)info.scrollIntoView({block:'nearest'});
-    }
-    /* Pixel dimensions and label-space dimensions are deliberately separate.
-       Keep fractional authored anchors here; collision separation belongs in
-       rendered screen pixels, because 30 source pixels mean very different
-       things on a 168px portrait and a 1500px diagram. */
-    const basePts=specs.map(spec=>({
-      x:clamp((spec.anchor_x!=null?spec.anchor_x:spec.x+spec.w/2)/labelW,0,1),
-      y:clamp((spec.anchor_y!=null?spec.anchor_y:spec.y+spec.h/2)/labelH,0,1)
-    }));
-    const pins=[],chips=[];
-    specs.forEach((spec,i)=>{
-      const pin=document.createElement('button');pin.type='button';pin.className='ev-label-pin';pin.dataset.labelIndex=String(i);
-      pin.innerHTML='<b>'+(i+1)+'</b>';
+    info.append(heading,body,close);keyEl.append(info);
+    const keyHost=opts.keyHost||host;
+    if(opts.keyBefore&&opts.keyBefore.parentNode===keyHost)keyHost.insertBefore(keyEl,opts.keyBefore);else keyHost.append(keyEl);
+    const root=commonRoot(host,keyEl);root.classList.add('ev-callout-root');
+    const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+    svg.classList.add('ev-leader-layer');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+    const defs=document.createElementNS(NS,'defs'),marker=document.createElementNS(NS,'marker'),tip=document.createElementNS(NS,'path');
+    const markerId='evArrow'+(++serial);marker.setAttribute('id',markerId);marker.setAttribute('viewBox','0 0 10 10');marker.setAttribute('refX','8.5');marker.setAttribute('refY','5');marker.setAttribute('markerWidth','6');marker.setAttribute('markerHeight','6');marker.setAttribute('orient','auto-start-reverse');marker.setAttribute('markerUnits','strokeWidth');
+    tip.setAttribute('d','M 0 1 L 9 5 L 0 9 z');marker.append(tip);defs.append(marker);svg.append(defs);root.append(svg);
+    let selected=null,alive=true,scrollFrame=0,sideMode=false,leader=null,lockedLeader=null;
+    const entries=ordered.map(({spec},i)=>{
+      const ax=spec.anchor_x!=null?spec.anchor_x:spec.x+spec.w/2,ay=spec.anchor_y!=null?spec.anchor_y:spec.y+spec.h/2;
       const item=document.createElement('button');item.type='button';item.className='ev-key-item';item.dataset.labelIndex=String(i);
-      const n=document.createElement('b');n.textContent=String(i+1);
+      const n=document.createElement('b');n.textContent=String(i+1);n.setAttribute('aria-hidden','true');
       const en=document.createElement('span');en.className='ev-key-en';en.textContent=spec.en||'';
       const hi=document.createElement('span');hi.className='ev-key-hi';hi.textContent=spec.hi||'';
-      item.append(n,en,hi);
-      [pin,item].forEach(el=>{el.setAttribute('aria-label',BI(spec.en,spec.hi)+' · '+BI('more information','और जानकारी'));el.setAttribute('aria-controls',info.id);el.setAttribute('aria-expanded','false')});
-      pin.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
-      item.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
-      layer.append(pin);keyEl.append(item);pins.push(pin);
-
-      if(host.classList.contains('evzoom-picture')){
-        const chip=document.createElement('button');chip.type='button';chip.className='ev-label-chip';chip.dataset.labelIndex=String(i);
-        chip.setAttribute('aria-label',BI(spec.en,spec.hi));chip.setAttribute('aria-expanded','false');
-        const chipHead=document.createElement('strong');chipHead.textContent=(i+1)+'. '+(spec.en||'');
-        const chipHi=document.createElement('span');chipHi.className='chip-hi';chipHi.textContent=spec.hi||'';
-        const chipDesc=document.createElement('span');chipDesc.className='chip-desc';
-        const descEn=(spec.info_en||'').split(/(?<=[.!?])\s/)[0];
-        const descHi=(spec.info_hi||'').split(/(?<=[।.!?])\s/)[0];
-        chipDesc.textContent=BI(descEn,descHi);
-        chip.append(chipHead,chipHi,chipDesc);
-        chip.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
-        chip.addEventListener('mouseenter',()=>pin.classList.add('ev-pin-active'));
-        chip.addEventListener('mouseleave',()=>pin.classList.remove('ev-pin-active'));
-        layer.append(chip);chips.push(chip);
-      }
+      item.append(n,en,hi);item.setAttribute('aria-label',BI(spec.en,spec.hi)+' · '+BI('show arrow and more information','तीर और अधिक जानकारी दिखाएँ'));item.setAttribute('aria-controls',info.id);item.setAttribute('aria-expanded','false');
+      const group=document.createElementNS(NS,'g'),halo=document.createElementNS(NS,'path'),line=document.createElementNS(NS,'path'),dot=document.createElementNS(NS,'circle');
+      group.classList.add('ev-leader');group.dataset.labelIndex=String(i);halo.classList.add('ev-leader-halo');line.classList.add('ev-leader-path');line.setAttribute('marker-end',`url(#${markerId})`);dot.classList.add('ev-leader-target');dot.setAttribute('r','2.2');
+      group.append(halo,line,dot);svg.append(group);track.append(item);
+      const entry={spec,item,group,halo,line,dot,point:{x:clamp(ax/labelW,0,1),y:clamp(ay/labelH,0,1)}};
+      item.addEventListener('click',e=>{e.stopPropagation();lockedLeader=entry;setLeader(entry);show(entry)});
+      item.addEventListener('mouseenter',()=>{group.classList.add('hover');if(!sideMode){setLeader(entry);size()}});
+      item.addEventListener('mouseleave',()=>{group.classList.remove('hover');if(!sideMode){setLeader(lockedLeader||entries[0]);size()}});
+      item.addEventListener('focus',()=>{group.classList.add('hover');if(!sideMode){setLeader(entry);size()}});
+      item.addEventListener('blur',()=>group.classList.remove('hover'));
+      return entry;
     });
-    keyEl.append(info);
-    host.append(layer);
-    const keyHost=opts.keyHost||host;
-    if(opts.keyBefore&&opts.keyBefore.parentNode===keyHost)keyHost.insertBefore(keyEl,opts.keyBefore);
-    else keyHost.append(keyEl);
-    let alive=true;
+    rails.forEach(r=>host.append(r));
+    function language(){
+      entries.forEach(entry=>{
+        entry.item.querySelector('.ev-key-en').hidden=EV.lang==='hi';
+        entry.item.querySelector('.ev-key-hi').hidden=EV.lang==='en';
+        entry.item.setAttribute('aria-label',BI(entry.spec.en,entry.spec.hi)+' · '+BI('show arrow and more information','तीर और अधिक जानकारी दिखाएँ'));
+      });
+      rails.forEach((r,k)=>r.setAttribute('aria-label',BI(k?'right figure labels':'left figure labels',k?'दाएँ चित्र लेबल':'बाएँ चित्र लेबल')));
+      if(selected){heading.textContent=BI(selected.spec.en,selected.spec.hi);body.textContent=BI(selected.spec.info_en,selected.spec.info_hi)}
+    }
+    function setLeader(entry){leader=entry||null;entries.forEach(e=>e.group.classList.toggle('leader-now',e===leader))}
+    function closeInfo(resize=true){
+      info.hidden=true;if(selected){selected.item.setAttribute('aria-expanded','false');selected.group.classList.remove('active')}selected=null;
+      if(resize)size();
+    }
+    close.addEventListener('click',e=>{e.stopPropagation();const prior=selected;closeInfo();if(prior)prior.item.focus({preventScroll:true})});
+    info.addEventListener('click',e=>e.stopPropagation());
+    function show(entry){
+      if(selected===entry&&!info.hidden){closeInfo();return}
+      closeInfo(false);selected=entry;lockedLeader=entry;setLeader(entry);entry.item.setAttribute('aria-expanded','true');entry.group.classList.add('active');
+      heading.textContent=BI(entry.spec.en,entry.spec.hi);body.textContent=BI(entry.spec.info_en,entry.spec.info_hi);info.hidden=false;
+      const desired=entry.item.offsetLeft-(track.clientWidth-entry.item.offsetWidth)/2;track.scrollLeft=Math.max(0,desired);
+      size();refit(host);if(info.scrollIntoView)info.scrollIntoView({block:'nearest'});
+    }
     function size(){
       if(!alive)return;
-      const hr=host.getBoundingClientRect(),br=img.getBoundingClientRect();
-      if(!br.width||!br.height)return;
-      if(keyHost!==host){
-        keyEl.style.width=Math.min(br.width,keyHost.clientWidth||br.width).toFixed(1)+'px';
-        keyEl.style.marginInline='auto';keyEl.style.alignSelf='center';
-      }
-      const pw=meta.width||(img.naturalWidth||1408),ph=meta.height||(img.naturalHeight||768),ar=pw/ph;
-      const iw=Math.min(br.width,br.height*ar),ih=iw/ar;
-      if(!(iw>0&&ih>0))return;
-      layer.style.width=iw+'px';layer.style.height=ih+'px';
-      layer.style.left=(br.left-hr.left+(br.width-iw)/2)+'px';
-      layer.style.top=(br.top-hr.top+(br.height-ih)/2)+'px';
-      const isZoom=host.classList.contains('evzoom-picture');
-      let pin=isZoom?Math.max(26,Math.min(36,iw/30)):Math.max(14,Math.min(23,iw/28));
-      pin=Math.min(pin,Math.max(10,Math.min(iw,ih)*.18));
-      layer.style.setProperty('--ev-pin',pin.toFixed(1)+'px');
-      layer.style.setProperty('--ev-pin-font',Math.max(9,Math.min(16,pin*.52)).toFixed(1)+'px');
-      layer.classList.toggle('ev-compact',iw<560);
-      layer.classList.toggle('ev-shallow',ih<340);
-      layer.classList.toggle('ev-strip',ih<150);
-
-      const pts=basePts.map(p=>({x:p.x*iw,y:p.y*ih}));
-      const radius=pin/2+1;
-      const minSep=Math.min(pin+6,Math.max(12,Math.min(iw,ih)*.24));
-      /* Deterministic screen-space relaxation. A fixed number of passes keeps
-         resizing cheap; the final clamp guarantees every pin stays on art. */
-      for(let pass=0;pass<8;pass++){
-        for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
-          let dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y,d=Math.hypot(dx,dy);
-          if(d<minSep){
-            if(d<.01){const angle=((i+1)*2.399963+(j+1)*.73);dx=Math.cos(angle);dy=Math.sin(angle);d=1}
-            const push=(minSep-d)/2;
-            pts[i].x-=dx/d*push;pts[i].y-=dy/d*push;
-            pts[j].x+=dx/d*push;pts[j].y+=dy/d*push;
-          }
-        }
-        pts.forEach(p=>{p.x=clamp(p.x,Math.min(radius,iw/2),Math.max(iw-radius,iw/2));p.y=clamp(p.y,Math.min(radius,ih/2),Math.max(ih-radius,ih/2))});
-      }
-      pts.forEach((p,i)=>{pins[i].style.left=p.x.toFixed(2)+'px';pins[i].style.top=p.y.toFixed(2)+'px'});
-
-      /* Zoom chips use unique grid slots inside the real contain rectangle.
-         Local greedy candidates used to stack chips when several anchors were
-         close. If a small mobile image cannot fit every chip cleanly, keep all
-         pins + the complete external key rather than overlapping labels. */
-      if(chips.length){
-        const gap=6,margin=4;
-        const cw=Math.min(220,Math.max(Math.min(136,iw-2*margin),Math.min(iw-2*margin,iw*.34)));
-        chips.forEach(chip=>{
-          chip.hidden=false;chip.style.width=cw.toFixed(1)+'px';chip.style.transform='none';
-          chip.style.left='0px';chip.style.top='0px';
-        });
-        const grid=()=>{
-          const heights=chips.map(chip=>Math.max(24,chip.offsetHeight||48));
-          const cellH=Math.max(...heights);
-          const cols=Math.max(1,Math.floor((iw-2*margin+gap)/(cw+gap)));
-          const rows=Math.max(1,Math.floor((ih-2*margin+gap)/(cellH+gap)));
-          return {heights,cellH,cols,rows,capacity:cols*rows};
-        };
-        layer.classList.remove('ev-dense');
-        let layout=grid();
-        if(ih>=150&&layout.capacity<chips.length){
-          layer.classList.add('ev-dense');layout=grid();
-        }
-        if(ih<150||layout.capacity<chips.length){
-          chips.forEach(chip=>{chip.hidden=true});
+      const visible=on;svg.toggleAttribute('hidden',!visible);keyEl.hidden=!visible;
+      if(!visible)return;
+      const wantSide=sideCapable&&host.clientWidth>=860&&host.clientHeight>=500;
+      if(wantSide!==sideMode){
+        sideMode=wantSide;host.classList.toggle('ev-side-callouts',sideMode);track.hidden=sideMode;
+        if(sideMode){
+          rails.forEach(r=>{r.hidden=false});
+          ['left','right'].forEach((side,k)=>entries.filter(e=>(e.point.x<.5?'left':'right')===side).sort((a,b)=>a.point.y-b.point.y).forEach(e=>rails[k].append(e.item)));
         }else{
-          const {heights,cellH,cols,rows}=layout;
-          const gridW=cols*cw+(cols-1)*gap,gridH=rows*cellH+(rows-1)*gap;
-          const startX=(iw-gridW)/2,startY=(ih-gridH)/2;
-          const free=Array.from({length:rows*cols},(_,slot)=>({
-            slot,x:startX+(slot%cols)*(cw+gap),y:startY+Math.floor(slot/cols)*(cellH+gap)
-          }));
-          chips.forEach((chip,i)=>{
-            const p=pts[i],ch=heights[i];
-            let bestIndex=0,bestBox=null,bestScore=Infinity;
-            free.forEach((candidate,index)=>{
-              const box={x:candidate.x,y:candidate.y+(cellH-ch)/2,w:cw,h:ch};
-              let coversOwn=false,coversOther=false;
-              pts.forEach((point,j)=>{
-                const hit=point.x>=box.x-radius&&point.x<=box.x+box.w+radius&&point.y>=box.y-radius&&point.y<=box.y+box.h+radius;
-                if(hit){if(i===j)coversOwn=true;else coversOther=true}
-              });
-              const score=Math.hypot(box.x+cw/2-p.x,box.y+ch/2-p.y)+(coversOwn?5000:0)+(coversOther?1800:0);
-              if(score<bestScore){bestScore=score;bestIndex=index;bestBox=box}
-            });
-            free.splice(bestIndex,1);
-            chip.classList.toggle('top',bestBox.y+bestBox.h/2<p.y);
-            chip.classList.toggle('bottom',bestBox.y+bestBox.h/2>=p.y);
-            chip.style.left=bestBox.x.toFixed(1)+'px';chip.style.top=bestBox.y.toFixed(1)+'px';
-          });
+          rails.forEach(r=>{r.hidden=true});entries.forEach(e=>{e.item.style.cssText='';track.append(e.item)});
+          if(selected&&!info.hidden){const desired=selected.item.offsetLeft-(track.clientWidth-selected.item.offsetWidth)/2;track.scrollLeft=Math.max(0,desired);setLeader(selected)}
         }
       }
+      if(!leader)lockedLeader=entries[0],setLeader(entries[0]);
+      const rw=root.clientWidth,rh=root.scrollHeight||root.clientHeight;if(!(rw>0&&rh>0))return;
+      svg.setAttribute('viewBox',`0 0 ${rw} ${rh}`);svg.style.width=rw+'px';svg.style.height=rh+'px';
+      const br=localRect(img,root),pw=meta.width||img.naturalWidth||1408,ph=meta.height||img.naturalHeight||768,ar=pw/ph;
+      const iw=Math.min(br.w,br.h*ar),ih=iw/ar;if(!(iw>0&&ih>0))return;
+      const art={x:br.x+(br.w-iw)/2,y:br.y+(br.h-ih)/2,w:iw,h:ih};
+      host.style.setProperty('--ev-art-ratio',String(ar));
+      keyEl.style.width=sideMode?'100%':Math.max(140,Math.min(iw,keyHost.clientWidth||iw)).toFixed(1)+'px';
+      keyEl.style.marginInline='auto';keyEl.style.alignSelf='center';
+      const tr=localRect(track,root);
+      if(sideMode){
+        /* Place each side-gutter label at its target's height, then relax only
+           enough to prevent button overlap. This keeps leaders short and level. */
+        rails.forEach((rail,k)=>{
+          const rr=localRect(rail,root),list=entries.filter(e=>(e.point.x<.5?'left':'right')===(k===0?'left':'right')).sort((a,b)=>a.point.y-b.point.y);
+          let cursor=rr.y+4;const placed=[];
+          list.forEach(entry=>{const h=entry.item.offsetHeight||48,desired=art.y+entry.point.y*art.h-h/2,top=Math.max(desired,cursor);placed.push({entry,h,top});cursor=top+h+6});
+          const overflow=Math.max(0,cursor-(rr.y+rr.h));if(overflow>0){placed.forEach(p=>p.top-=overflow);cursor=rr.y+4;placed.forEach(p=>{p.top=Math.max(p.top,cursor);cursor=p.top+p.h+6})}
+          placed.forEach(({entry,top})=>{Object.assign(entry.item.style,{position:'absolute',left:'2px',width:'calc(100% - 4px)',top:(top-rr.y).toFixed(1)+'px'})});
+        });
+      }
+      const metrics=entries.map(entry=>{
+        const ir=localRect(entry.item,root),cx=ir.x+ir.w/2,cy=ir.y+ir.h/2;
+        let visiblePart,inside;
+        if(sideMode){
+          const rail=entry.point.x<.5?rails[0]:rails[1],rr=localRect(rail,root);
+          visiblePart=Math.max(0,Math.min(ir.y+ir.h,rr.y+rr.h)-Math.max(ir.y,rr.y));inside=cy>=rr.y-1&&cy<=rr.y+rr.h+1;
+        }else{
+          visiblePart=Math.max(0,Math.min(ir.x+ir.w,tr.x+tr.w)-Math.max(ir.x,tr.x));inside=cx>=tr.x-1&&cx<=tr.x+tr.w+1;
+        }
+        return{entry,ir,cx,canShow:visiblePart>=Math.min(44,(sideMode?ir.h:ir.w)*.45)&&inside};
+      });
+      if(!sideMode){
+        if(selected&&!info.hidden){const chosen=metrics.find(m=>m.entry===selected);if(chosen&&chosen.canShow)setLeader(selected);else closeInfo(false)}
+        const current=metrics.find(m=>m.entry===leader&&m.canShow)||metrics.find(m=>m.canShow);if(current)setLeader(current.entry)
+      }
+      metrics.forEach(({entry,ir,cx,canShow})=>{
+        const showLine=canShow&&(sideMode||entry===leader);
+        entry.group.style.display=showLine?'':'none';entry.item.dataset.arrowVisible=showLine?'true':'false';
+        if(!showLine)return;
+        /* All current surfaces put the gutter below art. Support side/above
+           gutters too so future layouts retain the same no-overlay invariant. */
+        let sx=cx,sy=ir.y;
+        if(ir.y+ir.h<=art.y)sy=ir.y+ir.h;
+        else if(ir.x>=art.x+art.w){sx=ir.x;sy=ir.y+ir.h/2}
+        else if(ir.x+ir.w<=art.x){sx=ir.x+ir.w;sy=ir.y+ir.h/2}
+        const tx=art.x+entry.point.x*art.w,ty=art.y+entry.point.y*art.h,d=`M ${sx.toFixed(2)} ${sy.toFixed(2)} L ${tx.toFixed(2)} ${ty.toFixed(2)}`;
+        entry.halo.setAttribute('d',d);entry.line.setAttribute('d',d);entry.dot.setAttribute('cx',tx.toFixed(2));entry.dot.setAttribute('cy',ty.toFixed(2));
+      });
     }
-    const ro=new ResizeObserver(size);ro.observe(host);ro.observe(img);
+    track.addEventListener('scroll',()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;size()})},{passive:true});
+    const ro=new ResizeObserver(size);ro.observe(root);ro.observe(host);ro.observe(img);ro.observe(keyEl);
     if(img.parentElement&&img.parentElement!==host)ro.observe(img.parentElement);
     img.addEventListener('load',size,{once:true});
-    const entry={ro,layer,key:keyEl,info,closeInfo,size,get alive(){return alive},set alive(v){alive=v}};
-    active.set(host,entry);live.add(host);
-    size();apply(host);syncToggles();
+    const entry={ro,svg,key:keyEl,rails,info,closeInfo,size,language,get alive(){return alive},set alive(v){alive=v}};
+    active.set(host,entry);live.add(host);language();apply(host);syncToggles();
   }
-  function closeOpen(host){const item=host&&active.get(host);if(!item)return false;const p=item.info;if(!p||p.hidden)return false;item.closeInfo();return true}
-  return {render,destroy,closeOpen,setEnabled,isEnabled:()=>on,syncToggles,has:key=>!!EV_LABEL_DATA[key]};
+  function closeOpen(host){const item=host&&active.get(host);if(!item||item.info.hidden)return false;item.closeInfo();return true}
+  function onLang(){[...live].forEach(host=>{const item=active.get(host);if(item){item.language();item.size()}});document.querySelectorAll('[data-ev-labels]').forEach(b=>b.textContent=BI('Labels','लेबल'));document.querySelectorAll('.ev-label-close').forEach(b=>b.setAttribute('aria-label',BI('Close information','जानकारी बंद करें')))}
+  return{render,destroy,closeOpen,setEnabled,onLang,isEnabled:()=>on,syncToggles,has};
 })();
 /* The 3D draft plate carries its figure key between the picture and the
    footer, so the artwork keeps its full size. */
@@ -1734,6 +1708,7 @@ const EVRASTER = (() => {
   /* Realistic plates imported from anveshix/ifinite-horizon (tools/import_realistic_plates.py):
      shown FIRST for each mapped section; the generated composite stays as the next image. */
   const realistic = __EV_REALISTIC_ASSETS__;
+  const visualPolicy = __EV_VISUAL_POLICY__;
   /* Verified source-pixel geometry is independent of authored label space.
      Legacy plates default to 1408x768 in both; native plates may be portrait,
      strip, table, PNG or JPEG. Registered dimensions win over a reused DOM
@@ -1747,7 +1722,10 @@ const EVRASTER = (() => {
       labelWidth:raw&&raw.labelWidth||(!raw&&nw?nw:width)||1408,
       labelHeight:raw&&raw.labelHeight||(!raw&&nh?nh:height)||768,
       format:raw&&raw.format||'',
-      background:raw&&raw.background||'dark'
+      background:raw&&raw.background||'dark',
+      prelabeled:!!(raw&&raw.prelabeled),allowUpscale:!(raw&&raw.allowUpscale===false),
+      labelMode:raw&&raw.labelMode||'external-arrows-v1',qualityClass:raw&&raw.qualityClass||'',
+      genuine8K:!!(raw&&raw.genuine8K),subject:raw&&raw.subject||''
     };
   }
   function hostStyle(file,maxHeight){
@@ -1767,6 +1745,9 @@ const EVRASTER = (() => {
       if(host.dataset)host.dataset.evPlate=String(file||'');
       if(host.classList)host.classList.toggle('ev-plate-paper',paper);
       if(opts.maxHeight&&host.style)host.style.cssText=hostStyle(file,opts.maxHeight);
+      if(host.dataset){host.dataset.evPrelabeled=m.prelabeled?'true':'false';if(m.allowUpscale)delete host.dataset.evUpscaleBlocked;else host.dataset.evUpscaleBlocked='true'}
+      if(host.classList)host.classList.toggle('ev-plate-prelabeled',m.prelabeled);
+      [host,img].forEach(node=>{if(!node||!node.style)return;if(m.allowUpscale){node.style.removeProperty('--ev-native-w');node.style.removeProperty('--ev-native-h')}else{node.style.setProperty('--ev-native-w',m.width+'px');node.style.setProperty('--ev-native-h',m.height+'px')}});
     }
     return m;
   }
@@ -1787,6 +1768,7 @@ const EVRASTER = (() => {
     return g ? g.filter(f => String(f).indexOf("rx/") === 0) : [];
   }
   function has(world, sp) { return !!(world && sp && filesFor(world.id, sp.section).length); }
+  function policyFor(wid,sec){return visualPolicy[wid]&&visualPolicy[wid][sec]||null}
   function validContext() {
     return enabled && EV.view === 'book' && EV.world && has(EV.world,EV.world.spreads[WORLD.index]) &&
       WORLD.plate2d && !WORLD.turning && !EV.precision && !EV.ultra;
@@ -1797,6 +1779,7 @@ const EVRASTER = (() => {
     ready=false; if(el) el.hidden=true;
     EVLABEL.destroy(document.querySelector('.ai-draft-visual'));
     const file=currentFiles[imageIndex]; if(!file || !img) return;
+    const draftLabels=$('aiDraftLabels');if(draftLabels)draftLabels.hidden=!EVLABEL.has(EVPLATE_KEY(EV.world.id,file));
     const views={
       '7-09-lever.jpg':['First-class lever','प्रथम श्रेणी उत्तोलक'],
       '7-09-second-class-supplement.jpg':['Second-class lever','द्वितीय श्रेणी उत्तोलक'],
@@ -2119,7 +2102,7 @@ const EVRASTER = (() => {
     const k = Object.keys(g)[0]; const f = k ? filesFor(wid, k) : [];
     return f.length ? EVPLATE_SRC(wid, f[0]) : '';
   }
-  return {frame,toggle,install,zoomSource,has,filesFor,fileFor,firstThumb,metaFor,hostStyle,applyImage,activate,deactivate,next,pageCounter,get multiple(){return currentFiles.length>1;},get enabled(){return enabled;},isVisible(){const el=$('aiDraftPlate');return !!el && !el.hidden;}};
+  return {frame,toggle,install,zoomSource,has,policyFor,filesFor,fileFor,firstThumb,metaFor,hostStyle,applyImage,activate,deactivate,next,pageCounter,get multiple(){return currentFiles.length>1;},get enabled(){return enabled;},isVisible(){const el=$('aiDraftPlate');return !!el && !el.hidden;}};
 })();
 window.EVRASTER = EVRASTER;
 
@@ -2148,7 +2131,7 @@ const EVZOOM = (() => {
     if (snapshot.svg) { snapshot.svg.classList.add("evzoom-image"); image.replaceWith(snapshot.svg); }
     else { image.src = snapshot.src; image.alt = snapshot.alt || uiTxt("zoom.title"); if(snapshot.kind === "draft2d"){const host=document.createElement("div");host.className="evzoom-picture";image.replaceWith(host);host.append(image);EVRASTER.applyImage(host,image,String(snapshot.key||'').split('|')[0]);} }
     const caption=overlay.querySelector(".evzoom-caption"); if(caption) { caption.textContent=snapshot.alt || ""; caption.tabIndex=0; }
-    if(snapshot.kind === "draft2d"){const hint=document.createElement("p");hint.className="ev-label-hint";hint.hidden=!EVLABEL.has(snapshot.key);hint.textContent=BI("Tap Labels for the numbered figure key, then a number for its note.","क्रमांकित कुंजी के लिए लेबल दबाएँ, फिर किसी नंबर पर टैप कर नोट पढ़ें।");caption.before(hint);}
+    if(snapshot.kind === "draft2d"){const hint=document.createElement("p");hint.className="ev-label-hint";hint.hidden=!EVLABEL.has(snapshot.key);hint.textContent=BI("Tap Labels for external arrows, then a label for its note.","बाहरी तीरों के लिए लेबल दबाएँ, फिर नोट पढ़ने के लिए किसी लेबल पर टैप करें।");caption.before(hint);}
     document.body.appendChild(overlay);
     if(snapshot.kind === "draft2d") EVLABEL.render(overlay.querySelector(".evzoom-picture"),snapshot.key);
     EVDICT.apply(overlay, EV.lang);
@@ -2226,6 +2209,11 @@ function renderPageBar() {
   const bp = $("btnPrev"), bn = $("btnNext");
   if (bp) bp.onclick = () => WORLD.startTurn(-1);
   if (bn) bn.onclick = () => WORLD.startTurn(1);
+  const dotStrip=$("pageBar")&&$("pageBar").querySelector(".pdots"),activeDot=dotStrip&&dotStrip.querySelector(".pdot.on");
+  if(dotStrip&&activeDot)requestAnimationFrame(()=>{
+    if(!activeDot.isConnected)return;const sr=dotStrip.getBoundingClientRect(),ar=activeDot.getBoundingClientRect();
+    if(ar.left<sr.left||ar.right>sr.right)dotStrip.scrollLeft+=(ar.left+ar.right-sr.left-sr.right)/2;
+  });
   renderSectionSelect();
 }
 function toggleDemo() {
@@ -2753,6 +2741,7 @@ function setLanguage(mode) {
   if (typeof EVBIND !== "undefined") EVBIND.setLang(mode);
   if (typeof O3LAB !== "undefined") O3LAB.setLang(mode);
   if (typeof EVPROJ !== "undefined") EVPROJ.onLang(mode);
+  if (typeof EVLABEL !== "undefined" && EVLABEL.onLang) EVLABEL.onLang(mode);
   if (typeof EVLAZY !== "undefined") EVLAZY.onLang(mode);
   if (EV.view !== "world" && EV.view !== "book") { html($("screenInner"), renderScreen(EV.view)); rebindScreen(); }
   if (typeof EVDICT !== "undefined") EVDICT.apply(document, mode);

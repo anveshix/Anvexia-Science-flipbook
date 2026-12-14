@@ -7,8 +7,8 @@ verifies point-to-point against the app:
   1. every outline item maps to an existing syllabus section;
   2. every keyword of the item appears in that section's concept (EN, case-insensitive);
   3. every mapped plate exists on disk, sits in that section's assets list, carries a
-     bilingual figure study of 260-900 chars (the full image description), has valid
-     pins (info lines, anchors and chips inside its independent label space),
+     bilingual figure study of 260-900 chars (the full image description), has either
+     printed-on-art label suppression or valid external-arrow anchors in native label space,
      decoded pixel metadata matching plateMeta, a credit entry and CREDITS.md mention;
   4. every plate of the chapter (even ones the book does not show) has a full
      bilingual figure study + credits — no undescribed image anywhere;
@@ -58,6 +58,10 @@ def main(chapter):
     studies = rp["figureStudy"]
     credits = rp["credits"]
     plate_meta = rp.get("plateMeta") or {}
+    policies = (rp.get("sectionVisualPolicy") or {}).get(chapter) or {}
+    explicit_empty = {sec for sec, row in policies.items()
+                      if row.get("status") in {"ORIGINAL_REQUIRED_HOLD", "TEXT_OR_EXERCISE_NO_PLATE"}}
+    curated = chapter == "c9_tissues"
     decoded_cache = {}
 
     errors, warns, stats = [], [], {"items": 0, "pencil": 0, "plates": set()}
@@ -96,10 +100,12 @@ def main(chapter):
             errors.append(f"{where}: {plate} missing credit entry")
         if plate not in credits_md:
             errors.append(f"{where}: {plate} missing from CREDITS.md")
-        # pins
+        # Pre-labelled artwork carries zero runtime labels; every other plate
+        # uses native-pixel anchors with external SVG arrows.
         pins = labels.get(plate, [])
-        if not pins:
-            errors.append(f"{where}: {plate} has no pins")
+        prelabeled = bool((meta or {}).get("prelabeled"))
+        if (prelabeled and pins) or (not prelabeled and not pins):
+            errors.append(f"{where}: {plate} invalid pre-labelled/external-arrow label contract")
         lw = (meta or {}).get("labelWidth", 1408)
         lh = (meta or {}).get("labelHeight", 768)
         if not (isinstance(lw, int) and isinstance(lh, int) and lw > 0 and lh > 0):
@@ -109,9 +115,12 @@ def main(chapter):
             if not p.get("info_en") or not p.get("info_hi"):
                 errors.append(f"{where}: {plate} pin '{p.get('en')}' missing info_en/info_hi")
             if not (0 <= p["anchor_x"] <= lw and 0 <= p["anchor_y"] <= lh):
-                errors.append(f"{where}: {plate} pin '{p.get('en')}' anchor out of label space")
-            if not (0 <= p["x"] and p["x"] + p["w"] <= lw and 0 <= p["y"] and p["y"] + p["h"] <= lh):
-                errors.append(f"{where}: {plate} pin '{p.get('en')}' chip out of label space")
+                errors.append(f"{where}: {plate} external label '{p.get('en')}' anchor out of label space")
+            present = [k in p for k in ("x", "y", "w", "h")]
+            if any(present) and not all(present):
+                errors.append(f"{where}: {plate} partial historical box for '{p.get('en')}'")
+            elif all(present) and not (0 <= p["x"] and p["x"] + p["w"] <= lw and 0 <= p["y"] and p["y"] + p["h"] <= lh):
+                errors.append(f"{where}: {plate} historical audit box out of label space")
 
     # 1-3: walk the book outline in sequence
     last_seq = 0
@@ -139,20 +148,31 @@ def main(chapter):
                 errors.append(f"{tag}: keyword '{kw}' not in concept of section {sec}")
 
         if item.get("plate"):
+            if curated and item["plate"] not in assets.get(sec, []):
+                errors.append(f"{tag}: curated plate {item['plate']} is not placed in exact section {sec}")
             check_plate(item["plate"], tag)
         for extra in item.get("also_plates", []):
+            if curated and extra not in assets.get(sec, []):
+                errors.append(f"{tag}: curated companion plate {extra} is not placed in exact section {sec}")
             check_plate(extra, tag)
+        if curated:
+            policy = policies.get(sec)
+            if not policy or item.get("visualStatus") != policy.get("status") or item.get("visualSubject") != policy.get("subject"):
+                errors.append(f"{tag}: outline visual status/subject differs from curated policy")
+            if sec in explicit_empty and (item.get("plate") or item.get("also_plates")):
+                errors.append(f"{tag}: explicit hold/text-only section cannot request active artwork")
 
     # 4: every plate of the chapter fully described, even if the book never shows it
     for sec, plates in assets.items():
         for plate in plates:
             check_plate(plate, f"assets[{sec}]")
 
-    if set(assets) != set(sections):
-        errors.append(f"chapter asset/syllabus sections differ: assets-only={sorted(set(assets)-set(sections))}, "
-                      f"syllabus-only={sorted(set(sections)-set(assets))}")
-    if set(assets) - set(app_order):
-        errors.append(f"chapter sections absent from outline: {sorted(set(assets)-set(app_order))}")
+    visual_universe = set(assets) | explicit_empty
+    if visual_universe != set(sections) or (set(assets) & explicit_empty):
+        errors.append(f"chapter active/policy/syllabus sections differ: active-only={sorted(set(assets)-set(sections))}, "
+                      f"syllabus-uncovered={sorted(set(sections)-visual_universe)}, active-explicit-empty={sorted(set(assets)&explicit_empty)}")
+    if visual_universe - set(app_order):
+        errors.append(f"chapter sections absent from outline: {sorted(visual_universe-set(app_order))}")
 
     # 5: book order vs app order (warnings only)
     # Parse section numbers as sorted tuples so "2.10" > "2.9" and "8.2" < "8.2.1".

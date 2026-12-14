@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Protect the canonical, pixel-reviewed 36-plate / 175-pin Tissues register."""
+"""Preserve historical 36-plate/175-pin QA while enforcing inactive NCERT holds."""
 import hashlib
 import json
 import re
@@ -17,6 +17,8 @@ compiled = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="u
 sources = json.loads((ROOT / "authoring/tissues_source/asset_sources.json").read_text(encoding="utf-8"))["assets"]
 plates = register["plates"]
 errors = []
+active_files = {f for group in compiled["assets"].values() for files in group.values() for f in files}
+held_plates = (compiled.get("qualityHold") or {}).get("plates") or {}
 
 
 def check(condition, message):
@@ -47,12 +49,16 @@ for source in sources:
           f"{file}: shipped bytes differ from source evidence")
     kind, width, height = image_size(raw, file)
     check((width, height) == (source["width"], source["height"]), f"{file}: native dimensions drift")
-    specs = compiled["labels"].get(file) or []
-    check(len(specs) == len(pins), f"{file}: compiled pin count differs")
-    check(compiled["figureStudy"].get(file) == record.get("study"), f"{file}: compiled study differs")
-    check(compiled["plateMeta"].get(file, {}).get("labelWidth") == width and
-          compiled["plateMeta"].get(file, {}).get("labelHeight") == height,
-          f"{file}: label space must be native pixels")
+    check(file not in active_files, f"{file}: rejected NCERT mirror is still active")
+    check((compiled.get("retiredPlates", {}).get(file) or {}).get("qualityHold") == "NCERT_MIRROR_HOLD",
+          f"{file}: missing explicit NCERT_MIRROR_HOLD retirement")
+    held = held_plates.get(file) or {}
+    specs = held.get("labels") or []
+    check(len(specs) == len(pins), f"{file}: held historical pin count differs")
+    check(held.get("study") == record.get("study"), f"{file}: held historical study differs")
+    check((held.get("plateMeta") or {}).get("labelWidth") == width and
+          (held.get("plateMeta") or {}).get("labelHeight") == height,
+          f"{file}: held label space must remain native pixels")
     for index, (pin, spec) in enumerate(zip(pins, specs)):
         where = f"{file} pin {index} ({pin.get('en')})"
         fx, fy = pin.get("anchor") or [None, None]
@@ -60,9 +66,9 @@ for source in sources:
               where + ": fractional anchor outside (0,1)")
         check(pin.get("en") and pin.get("hi") and not DEVA.search(pin["en"]) and
               DEVA.search(pin["hi"]) and not LATIN.search(pin["hi"]), where + ": bilingual pin script")
-        check((spec.get("en"), spec.get("hi")) == (pin.get("en"), pin.get("hi")), where + ": compiled names differ")
+        check((spec.get("en"), spec.get("hi")) == (pin.get("en"), pin.get("hi")), where + ": held historical names differ")
         check((spec.get("anchor_x"), spec.get("anchor_y")) == (round(fx * width), round(fy * height)),
-              where + ": compiled native-pixel anchor differs")
+              where + ": held native-pixel anchor differs")
     study = record.get("study") or {}
     en, hi = study.get("en", ""), study.get("hi", "")
     check(260 <= len(en) <= 900 and 260 <= len(hi) <= 900, f"{file}: study length")
@@ -90,5 +96,5 @@ check("Point your toes down and then up" in ankle["study"]["en"] and
 if errors:
     print("FAIL tissues_native_register:\n  " + "\n  ".join(errors[:30]))
     sys.exit(1)
-print(f"PASS tissues_native_register: canonical 36 plates / {pin_total} pins, source hashes, native-pixel anchors, "
-      f"bilingual studies, high-risk corrections and review digest · teacher approval PENDING · rights clearance REQUIRED")
+print(f"PASS tissues_native_register: historical 36 plates / {pin_total} pins and high-risk corrections preserved; "
+      f"36/36 byte-preserved NCERT_MIRROR_HOLD · 0 active · teacher approval PENDING · rights clearance REQUIRED before any reactivation")

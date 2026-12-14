@@ -218,6 +218,8 @@ def main():
     if overlap:
         raise SystemExit("realistic label keys collide with label_data.json: " + repr(sorted(overlap)[:3]))
     label_map.update(realistic["labels"])
+    # Pre-labelled plates carry an explicit metadata contract and no runtime labels.
+    label_map = {k: v for k, v in label_map.items() if v}
     raw_labels = json.dumps(label_map, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     b64_labels = base64.b64encode(zlib.compress(raw_labels, 9)).decode("ascii")
     decoder = (
@@ -237,9 +239,11 @@ def main():
     assert app_js.count("__EV_LABEL_DATA__") == 1
     assert app_js.count("__EV_REALISTIC_ASSETS__") == 1
     assert app_js.count("__EV_PLATE_META__") == 1
+    assert app_js.count("__EV_VISUAL_POLICY__") == 1
     app_resolved = app_js.replace("__EV_LABEL_DATA__", decoder).replace(
         "__EV_PLATE_META__", meta_decoder).replace(
-        "__EV_REALISTIC_ASSETS__", json.dumps(realistic["assets"], ensure_ascii=False, separators=(",", ":"), sort_keys=True))
+        "__EV_REALISTIC_ASSETS__", json.dumps(realistic["assets"], ensure_ascii=False, separators=(",", ":"), sort_keys=True)).replace(
+        "__EV_VISUAL_POLICY__", json.dumps(realistic.get("sectionVisualPolicy", {}), ensure_ascii=False, separators=(",", ":"), sort_keys=True))
     print(f"plate geometry {len(realistic.get('plateMeta', {}))} · {len(raw_meta)} raw → {len(b64_meta)} zlib+base64")
     # The figure study — the explanation printed under a plate's figure key.
     # Plate keyed, so the same picture carries the same reading in every chapter.

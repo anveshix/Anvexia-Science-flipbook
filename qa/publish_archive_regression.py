@@ -25,9 +25,13 @@ if not ZIP.is_file():
 
 mapping = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))["assets"]
 plates = sorted({"assets/2d/" + name for sections in mapping.values() for files in sections.values() for name in files})
-assert len(plates) == 443, f"Expected 443 active plates, got {len(plates)}"
-native_png = next(n for n in plates if n.endswith(".png"))
-native_jpg = next(n for n in plates if n.endswith(".jpg"))
+assert len(plates) == 404, f"Expected 404 active plates, got {len(plates)}"
+assert all(n.endswith(".webp") for n in plates), "Active reader must ship native WebP only"
+manifest = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
+prelabeled_webp = next("assets/2d/" + n for n, meta in manifest["plateMeta"].items()
+                       if meta.get("prelabeled") and "assets/2d/" + n in plates)
+candidate_webp = next("assets/2d/" + n for n, meta in manifest["plateMeta"].items()
+                      if meta.get("qualityClass") == "cell-direction-original-candidate")
 formats = Counter(Path(n).suffix.lower() for n in plates)
 
 
@@ -51,8 +55,8 @@ with TemporaryDirectory(prefix="sciflip-package-test-") as tmp:
     cases = (
         ("missing-plate", plates[0], "ZIP missing"),
         ("corrupt-plate", plates[0], "ZIP content mismatch"),
-        ("missing-native-png", native_png, "ZIP missing"),
-        ("corrupt-native-jpg", native_jpg, "ZIP content mismatch"),
+        ("missing-prelabeled-webp", prelabeled_webp, "ZIP missing"),
+        ("corrupt-original-candidate-webp", candidate_webp, "ZIP content mismatch"),
         ("missing-legacy-jpeg", legacy_jpeg, "ZIP legacy JPEG set mismatch"),
     )
     for kind, target, expected in cases:
@@ -86,6 +90,6 @@ with TemporaryDirectory(prefix="sciflip-package-test-") as tmp:
         server.server_close()
         thread.join()
 
-print(f"PASS publish_archive_regression: missing ZIP/JPEG/PNG and altered WebP/JPEG rejected; "
+print(f"PASS publish_archive_regression: missing ZIP/JPEG/pre-labelled WebP and altered candidate WebP rejected; "
       f"extracted HTTP serves index + {len(legacy_jpegs)} legacy JPEGs + {len(plates)} active plates "
       f"{dict(sorted(formats.items()))} byte-for-byte")

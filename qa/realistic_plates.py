@@ -78,8 +78,13 @@ for wid, secs in data["assets"].items():
                 errors.append(f"{f}: missing plateMeta")
             elif (meta.get("format"), meta.get("width"), meta.get("height")) != (kind, width, height):
                 errors.append(f"{f}: plateMeta {meta} != decoded {kind} {width}x{height}")
-            if not data["labels"].get(f):
-                errors.append(f"no labels for {f}")
+            is_prelabeled = bool(meta and meta.get("prelabeled"))
+            if is_prelabeled and data["labels"].get(f) != []:
+                errors.append(f"pre-labelled art must have zero runtime labels: {f}")
+            elif not is_prelabeled and not data["labels"].get(f):
+                errors.append(f"no external-arrow labels for {f}")
+            if meta and meta.get("labelMode") != ("printed-on-art" if is_prelabeled else "external-arrows-v1"):
+                errors.append(f"labelMode/prelabeled mismatch: {f}")
 
 if set(plate_meta) != active_files:
     errors.append(f"plateMeta/active mismatch: extra={sorted(set(plate_meta)-active_files)[:3]}, "
@@ -100,14 +105,21 @@ for key, specs in data["labels"].items():
         n_labels += 1
         if not (s.get("en") and s.get("hi") and s.get("info_en") and s.get("info_hi")):
             errors.append(f"{key}: missing bilingual text")
-        if not (0 <= s["x"] and s["x"] + s["w"] <= lw and 0 <= s["y"] and s["y"] + s["h"] <= lh):
-            errors.append(f"{key}: chip outside image")
-        if not (0 <= s["anchor_x"] <= lw and 0 <= s["anchor_y"] <= lh):
-            errors.append(f"{key}: anchor outside image")
-        for b in boxes:
-            if s["x"] < b["x"] + b["w"] and b["x"] < s["x"] + s["w"] and s["y"] < b["y"] + b["h"] and b["y"] < s["y"] + s["h"]:
-                errors.append(f"{key}: chips overlap ({s['en']} / {b['en']})")
-        boxes.append(s)
+        if not (isinstance(s.get("anchor_x"), (int, float)) and isinstance(s.get("anchor_y"), (int, float))
+                and 0 <= s["anchor_x"] <= lw and 0 <= s["anchor_y"] <= lh):
+            errors.append(f"{key}: external-arrow anchor outside image")
+        # x/y/w/h are retained only on historical imported records for audit;
+        # v3 external callouts need anchors alone and never render boxes on art.
+        present = [k in s for k in ("x", "y", "w", "h")]
+        if any(present) and not all(present):
+            errors.append(f"{key}: partial legacy box geometry")
+        elif all(present):
+            if not (0 <= s["x"] and s["x"] + s["w"] <= lw and 0 <= s["y"] and s["y"] + s["h"] <= lh):
+                errors.append(f"{key}: historical box outside label space")
+            for b in boxes:
+                if s["x"] < b["x"] + b["w"] and b["x"] < s["x"] + s["w"] and s["y"] < b["y"] + b["h"] and b["y"] < s["y"] + s["h"]:
+                    errors.append(f"{key}: historical boxes overlap ({s['en']} / {b['en']})")
+            boxes.append(s)
 
 # Figure study: the reading that fills the band under the figure key on the
 # right page. Bilingual, keyed to a plate that is actually placed, and long
@@ -253,9 +265,10 @@ for f in sorted(credited | set(retired)):
     if f not in creds_md:
         errors.append(f"licence/provenance credit for {f} missing from CREDITS.md")
 
-# Byte-preserved native Tissues sources additionally carry paper backing and
-# native-pixel label space; their upstream hashes remain a release gate.
+# Native NCERT mirrors are inactive quality holds. Their historical pixels and
+# metadata remain fully auditable, but none may leak back into active display.
 native_source_path = ROOT / "authoring/tissues_source/asset_sources.json"
+held_plates = (data.get("qualityHold") or {}).get("plates") or {}
 if native_source_path.exists():
     native_sources = json.loads(native_source_path.read_text(encoding="utf-8"))["assets"]
     for row in native_sources:
@@ -263,9 +276,20 @@ if native_source_path.exists():
         raw = (ROOT / "assets/2d" / f).read_bytes()
         if hashlib.sha256(raw).hexdigest() != row["sha256"] or len(raw) != row["bytes"]:
             errors.append(f"{f}: native source bytes changed")
-        meta = plate_meta.get(f) or {}
+        if f in active_files or (retired.get(f) or {}).get("qualityHold") != "NCERT_MIRROR_HOLD":
+            errors.append(f"{f}: NCERT mirror must be inactive in NCERT_MIRROR_HOLD")
+        meta = (held_plates.get(f) or {}).get("plateMeta") or {}
         if meta.get("background") != "paper" or (meta.get("labelWidth"), meta.get("labelHeight")) != (meta.get("width"), meta.get("height")):
-            errors.append(f"{f}: native plate needs paper backing and native-pixel label space")
+            errors.append(f"{f}: held native plate lost paper/native-pixel audit metadata")
+
+# Active plate lists plus explicit no-plate/hold policies cover all 345 sections.
+policy = data.get("sectionVisualPolicy") or {}
+policy_universe = {(wid, sec) for wid, rows in policy.items() for sec in rows}
+runtime_universe = {(wid, sec) for wid, rows in data["assets"].items() for sec in rows}
+explicit_empty = {(wid, sec) for wid, rows in policy.items() for sec, row in rows.items()
+                  if row.get("status") in {"ORIGINAL_REQUIRED_HOLD", "TEXT_OR_EXERCISE_NO_PLATE"}}
+if len(runtime_universe | policy_universe) != 345 or runtime_universe & explicit_empty:
+    errors.append("active placements and explicit visual policies do not partition the 345-section universe")
 
 # generated composites stay as fallbacks
 for key in labels:
@@ -275,11 +299,13 @@ for key in labels:
 if errors:
     print("FAIL realistic_plates:\n  " + "\n  ".join(errors[:40]))
     sys.exit(1)
-sections = sum(len(s) for s in data["assets"].values())
+sections = len(runtime_universe | policy_universe)
+plated_sections = len(runtime_universe)
+prelabeled_count = sum(bool(plate_meta[f].get("prelabeled")) for f in active_files)
 kinds = dict(sorted(Counter(plate_meta[f]["format"] for f in active_files).items()))
 print(f"PASS realistic_plates: {len(placements)} placements · {len(active_files)} active plates stored once {kinds} · "
-      f"{len(preserved_retired)} byte-preserved retirements · {sections} sections in {len(data['assets'])} chapters · "
+      f"{len(preserved_retired)} byte-preserved retirements · {sections} sections ({plated_sections} plated + {sections-plated_sections} explicit holds/text) in {len(data['assets'])} chapters · "
       f"{len(credited)} provenance records · {n_labels} anchored bilingual labels · "
-      f"{n_study} figure studies"
+      f"{n_study} figure studies · {prelabeled_count} pre-labelled plates with runtime labels suppressed"
       + (f" (+{n_section_study} section-scoped)" if n_section_study else "")
       + f" · {len(labels)} generated fallbacks intact")

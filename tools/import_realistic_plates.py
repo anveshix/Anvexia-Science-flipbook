@@ -234,7 +234,7 @@ UPSTREAM_RIGHTS_NOTICE = (
     "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. "
     "See CREDITS.md."
 )
-MANAGED_CHAPTERS = {"c9_tissues": "tools/migrate_tissues_plates.py"}
+MANAGED_CHAPTERS = {"c9_tissues": "tools/sync_visual_plates.py"}
 
 
 def load_conditions(src):
@@ -337,6 +337,7 @@ def refresh_existing(src, data, conds, prev):
     if not assets:
         raise ValueError("Existing register has no assets")
     labels, credits = prev.get("labels") or {}, prev.get("credits") or {}
+    previous_meta = prev.get("plateMeta") or {}
     managed = dict(MANAGED_CHAPTERS, **(prev.get("managedChapters") or {}))
     removed = removed_keys(prev)
     retired = dict(prev.get("retiredPlates") or {})
@@ -353,8 +354,9 @@ def refresh_existing(src, data, conds, prev):
                 if not disk.is_file():
                     raise ValueError(f"Missing active plate: {fname}")
                 image_size(disk.read_bytes(), fname)
-                if not labels.get(fname) or not str(credits.get(fname) or "").strip():
-                    raise ValueError(f"Active plate lacks labels or provenance: {fname}")
+                prelabeled = bool((previous_meta.get(fname) or {}).get("prelabeled"))
+                if (not labels.get(fname) and not prelabeled) or (prelabeled and labels.get(fname) != []) or not str(credits.get(fname) or "").strip():
+                    raise ValueError(f"Active plate lacks valid pre-labelled/external-label contract or provenance: {fname}")
                 if fname in retired:
                     raise ValueError(f"Retired plate remains active: {fname}")
                 uses.add((wid, str(sec), fname))
@@ -607,13 +609,15 @@ def main():
         raw = (ROOT / "assets" / "2d" / fname).read_bytes()
         kind, width, height = image_size(raw, fname)
         old = previous_meta.get(fname) or {}
-        meta = {
+        # Preserve quality provenance, no-upscale and pre-labelled contracts.
+        meta = copy.deepcopy(old)
+        meta.update({
             "width": width, "height": height, "format": kind,
             "labelWidth": old.get("labelWidth") or W,
             "labelHeight": old.get("labelHeight") or H,
-        }
-        if old.get("background"):
-            meta["background"] = old["background"]
+        })
+        meta.setdefault("prelabeled", False)
+        meta.setdefault("labelMode", "printed-on-art" if meta["prelabeled"] else "external-arrows-v1")
         plate_meta[fname] = meta
     out["plateMeta"] = plate_meta
 

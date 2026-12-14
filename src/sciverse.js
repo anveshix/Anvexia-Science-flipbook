@@ -344,7 +344,7 @@ const SCIVERSE = (function () {
       const file = files[fIdx];
       if (file) {
         /* the key goes after the caption, in the empty space under the plate */
-        EVLABEL.render(host, EVPLATE_KEY(w.id, file), { keyHost: host.parentElement, popInKey: true });
+        EVLABEL.render(host, EVPLATE_KEY(w.id, file), { keyHost: host.parentElement, keyBefore: host.nextElementSibling });
       }
     });
     /* keep the caption's Labels toggle in step with the shared label state */
@@ -551,11 +551,18 @@ const SCIVERSE = (function () {
                 </span>
               </figcaption>
             </figure>
-          ` : `
-            <div class="svf-plate-fallback">
-              <p>${esc(BI("The illustration for this section is not available yet. Read the concept on the facing page.", "इस खंड का चित्र अभी उपलब्ध नहीं है। सामने के पृष्ठ पर अवधारणा पढ़ें।"))}</p>
-            </div>
-          `}
+          ` : (() => {
+            const policy = typeof EVRASTER !== "undefined" && EVRASTER.policyFor ? EVRASTER.policyFor(w.id, sp.section) : null;
+            const held = policy && policy.status === "ORIGINAL_REQUIRED_HOLD";
+            const textOnly = policy && policy.status === "TEXT_OR_EXERCISE_NO_PLATE";
+            return `<div class="svf-plate-fallback ${held ? "svf-quality-hold" : ""} ${textOnly ? "svf-text-exercise" : ""}" data-visual-status="${esc(policy ? policy.status : "UNMAPPED")}">
+              <p>${esc(held
+                ? BI("Original visual on quality hold — no copied, blurry or mismatched substitute is shown. Read the concept while the matched plate is reviewed.", "मूल चित्र गुणवत्ता-समीक्षा में है — नकल की हुई, धुंधली या असंगत तस्वीर नहीं दिखाई गई है। मिलान वाले चित्र की समीक्षा तक अवधारणा पढ़ें।")
+                : textOnly
+                  ? BI("Review and apply — use the facing questions and the chapter's matched figures; no unrelated filler image is needed here.", "पुनरावृत्ति और अभ्यास — सामने के प्रश्न तथा अध्याय के सुमेलित चित्र देखें; यहाँ असंबंधित चित्र की आवश्यकता नहीं है।")
+                  : BI("The illustration for this section is not available yet. Read the concept on the facing page.", "इस खंड का चित्र अभी उपलब्ध नहीं है। सामने के पृष्ठ पर अवधारणा पढ़ें।"))}</p>
+            </div>`;
+          })()}
           <div class="svf-figstudy" data-svf-study="${i}" hidden></div>
           ${figNote}
           ${typeof EVSIMS !== "undefined" && EVSIMS.has(sp.id) ? `<button type="button" class="svf-sim svf-interactive" data-svf-sim="${esc(sp.id)}">▶ ${esc(BI("Try it", "प्रयोग करें"))} · ${esc(EVSIMS.label(sp.id))}</button>` : ""}
@@ -703,7 +710,7 @@ const SCIVERSE = (function () {
               if (typeof EVLABEL !== "undefined") EVLABEL.destroy(host);
               EVRASTER.applyImage(host, img, files[n], { maxHeight: 340 });
               img.src = src;
-              if (typeof EVLABEL !== "undefined") EVLABEL.render(host, EVPLATE_KEY(w.id, files[n]), { keyHost: host.parentElement, popInKey: true });
+              if (typeof EVLABEL !== "undefined") EVLABEL.render(host, EVPLATE_KEY(w.id, files[n]), { keyHost: host.parentElement, keyBefore: host.nextElementSibling });
               /* keep this spread's Labels toggle in step with the plate it now shows */
               const hasLb = typeof EVLABEL !== "undefined" && EVLABEL.has(EVPLATE_KEY(w.id, files[n]));
               let lb = book.querySelector(`[data-svf-labels="${sIdx}"]`);
@@ -1369,6 +1376,7 @@ Refraction at Spherical Surfaces and Lensmaker's Formula: Thin lenses obey 1/f =
     openFlipbook,
     closeFlipbook,
     isFlipOpen,
+    refitPage: page => fitLive(page),
     flipState: () => flipInst && flipInst.getState ? flipInst.getState() : null,
     openSearch,
     closeSearch,

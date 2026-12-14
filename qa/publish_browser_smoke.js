@@ -34,7 +34,7 @@ const options = {
     await host.locator('img').waitFor({ state: 'visible' });
     await page.locator('[data-svf-zoom="0"]').click();
     assert(await page.locator('.evzoom').isVisible());
-    /* Labels are opt-in: enable pins + figure key, then open a key note. */
+    /* Labels are opt-in: enable external arrows + figure key, then open a note. */
     const zoomLabels = page.locator('.evzoom [data-ev-labels]');
     if (await zoomLabels.getAttribute('aria-pressed') !== 'true') await zoomLabels.click();
     await page.locator('.evzoom .ev-key-item').first().click();
@@ -98,7 +98,7 @@ const options = {
     // the extracted archive. openFlipbook is used for coverage, not as a claim
     // that every navigation path has been manually exercised.
     const chapters = await page.evaluate(() => CATALOGUE_ALL.map(c => [c.id, getWorld(c.id).spreads.length]));
-    let views = 0;
+    let views = 0, platedViews = 0, holdViews = 0, textOnlyViews = 0;
     for (const [id, count] of chapters) {
       for (let i = 0; i < count; i++) {
         await page.evaluate(([id, i]) => SCIVERSE.openFlipbook(id, i), [id, i]);
@@ -111,20 +111,34 @@ const options = {
         assert.equal(headings.section, headings.expected, `${id} spread ${i}: section heading`);
         assert(headings.figure?.includes(headings.expected) && !/[§$�]/.test(headings.figure), `${id} spread ${i}: figure heading ${headings.figure}`);
         assert(headings.counter.startsWith(headings.expected + ' ·'), `${id} spread ${i}: counter ${headings.counter}`);
-        const image = await page.evaluate(async i => {
+        const image = await page.evaluate(async ([id, i]) => {
           const img = document.querySelector(`.svf-plate-host[data-svf-sp="${i}"] img`);
-          if (!img) return { error: 'no image element' };
+          const section = getWorld(id).spreads[i].section, policy = EVRASTER.policyFor(id, section);
+          const fallback = document.querySelector(`.svf-right-page[data-spread="${i}"] .svf-plate-fallback`);
+          if (!img) {
+            if (fallback && (policy?.status === 'ORIGINAL_REQUIRED_HOLD' || policy?.status === 'TEXT_OR_EXERCISE_NO_PLATE'))
+              return { policyOnly: true, status: policy.status, fallbackStatus: fallback.dataset.visualStatus,
+                substituteControls: fallback.parentElement.querySelectorAll('[data-ev-labels],.svf-zoom').length };
+            return { error: 'no image element or explicit visual policy', section, policy };
+          }
           try { await img.decode(); } catch (e) { return { error: e.message, src: img.src }; }
           return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight,
             missing: img.closest('.svf-plate-wrap').classList.contains('svf-missing') };
-        }, i);
-        assert(!image.error && image.width > 0 && image.height > 0 && !image.missing && image.src.includes('/rx/'),
-          `${id} spread index ${i}: ${JSON.stringify(image)}`);
+        }, [id, i]);
+        if (image.policyOnly) {
+          assert.equal(image.status, image.fallbackStatus, `${id} spread ${i}: fallback/policy status mismatch`);
+          assert.equal(image.substituteControls, 0, `${id} spread ${i}: policy-only spread exposes substitute controls`);
+          if (image.status === 'ORIGINAL_REQUIRED_HOLD') holdViews++; else textOnlyViews++;
+        } else {
+          assert(!image.error && image.width > 0 && image.height > 0 && !image.missing && image.src.includes('/rx/'),
+            `${id} spread index ${i}: ${JSON.stringify(image)}`);
+          platedViews++;
+        }
         views++;
       }
     }
-    assert.equal(views, 345);
-    console.log(`Checked Chromium ${browser.version()}: 33 chapters / ${views} first-view native plates decoded from extracted package; navigation, zoom, opt-in labels, image cycle, prediction and EN/HI controls exercised`);
+    assert.equal(views, 345); assert.equal(platedViews, 327); assert.equal(holdViews, 13); assert.equal(textOnlyViews, 5);
+    console.log(`Checked Chromium ${browser.version()}: 33 chapters / ${platedViews} native plates + ${holdViews} original-art holds + ${textOnlyViews} text-led views (${views} total); navigation, zoom, opt-in labels, image cycle, prediction and EN/HI controls exercised`);
     if (errors.length || badResponses.length || external.size) {
       console.error('FAIL publish_browser_smoke:', JSON.stringify({ errors, badResponses, external: [...external] }, null, 2));
       process.exitCode = 1;

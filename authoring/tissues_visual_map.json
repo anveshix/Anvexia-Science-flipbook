@@ -1,0 +1,479 @@
+{
+  "schema": "anvexia/tissues-visual-map/v1",
+  "chapter": "c9_tissues",
+  "policy": "NCERT is syllabus evidence only; no native NCERT mirror is active. Every placement is an explicit single-subject decision. Technical curation is not scientific or owner approval.",
+  "subjectAliases": {
+    "blood_components": "blood",
+    "spine_ribcage_musculoskeletal": "musculoskeletal_anatomy"
+  },
+  "plateSubjects": {
+    "rx/c9_tissues_3_1_cell_to_tissue.webp": [
+      "cell_to_tissue"
+    ],
+    "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp": [
+      "plant_vs_animal_tissues"
+    ],
+    "rx/c9_tissues_3_2_levels_of_organisation.webp": [
+      "levels_of_organisation"
+    ],
+    "rx/c9_tissues_3_3_meristem_tips.webp": [
+      "apical_meristems"
+    ],
+    "rx/c9_tissues_3_3_onion_root_experiment.webp": [
+      "onion_root_growth_setup"
+    ],
+    "rx/c9_tissues_3_3_annual_rings.webp": [
+      "annual_rings_lateral_growth"
+    ],
+    "rx/c9_tissues_3_6_intercalary_meristem.webp": [
+      "intercalary_meristem"
+    ],
+    "rx/c9_tissues_3_4_stem_transverse_section.webp": [
+      "stem_tissue_systems"
+    ],
+    "rx/c9_tissues_3_7_epidermis.webp": [
+      "epidermis_stoma_root_hair"
+    ],
+    "rx/c9_tissues_ref_01_parenchyma.webp": [
+      "parenchyma"
+    ],
+    "rx/c9_tissues_ref_02_collenchyma.webp": [
+      "collenchyma"
+    ],
+    "rx/c9_tissues_3_11_sclerenchyma.webp": [
+      "sclerenchyma"
+    ],
+    "rx/c9_tissues_ref_04_xylem.webp": [
+      "xylem"
+    ],
+    "rx/phloem_translocation.webp": [
+      "phloem"
+    ],
+    "rx/tissue_epithelial.webp": [
+      "epithelial_tissue"
+    ],
+    "rx/c9_tissues_ref_06_blood.webp": [
+      "blood"
+    ],
+    "rx/c9_tissues_3_17_bone_cartilage.webp": [
+      "bone_and_cartilage"
+    ],
+    "rx/c9_tissues_3_18_tendon_ligament.webp": [
+      "tendon_and_ligament"
+    ],
+    "rx/c9_tissues_3_19_skeletal_muscle.webp": [
+      "skeletal_muscle"
+    ],
+    "rx/c9_tissues_3_20_smooth_muscle.webp": [
+      "smooth_muscle"
+    ],
+    "rx/c9_tissues_3_21_cardiac_muscle.webp": [
+      "cardiac_muscle"
+    ],
+    "rx/c9_tissues_ref_08_neuron.webp": [
+      "neuron"
+    ],
+    "rx/c9_tissues_ref_10_musculoskeletal.webp": [
+      "musculoskeletal_anatomy"
+    ],
+    "rx/c9_tissues_3_10_knee_joint.webp": [
+      "hinge_knee_joint"
+    ],
+    "rx/c9_tissues_3_19_totipotency.webp": [
+      "carrot_totipotency_culture"
+    ],
+    "rx/c9_tissues_3_20_crown_gall.webp": [
+      "crown_gall_agrobacterium"
+    ]
+  },
+  "sections": {
+    "3.1": {
+      "plates": [
+        "rx/c9_tissues_3_1_cell_to_tissue.webp"
+      ],
+      "subject": "cell_to_tissue",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.2": {
+      "plates": [
+        "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp"
+      ],
+      "subject": "plant_vs_animal_tissues",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.3": {
+      "plates": [
+        "rx/c9_tissues_3_2_levels_of_organisation.webp"
+      ],
+      "subject": "levels_of_organisation",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.4": {
+      "plates": [
+        "rx/c9_tissues_3_3_meristem_tips.webp"
+      ],
+      "subject": "apical_meristems",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.5": {
+      "plates": [
+        "rx/c9_tissues_3_3_onion_root_experiment.webp"
+      ],
+      "subject": "onion_root_growth_setup",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.6": {
+      "plates": [],
+      "subject": "scientist_bgl_swamy",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Do not fabricate a likeness of B. G. L. Swamy; requires a rights-cleared portrait or an original scientist-at-work feature."
+    },
+    "3.7": {
+      "plates": [],
+      "subject": "onion_root_data_table_graph",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Replace the copied NCERT table/graph with an original accessible data visualisation authored from the syllabus data."
+    },
+    "3.8": {
+      "plates": [
+        "rx/c9_tissues_3_3_meristem_tips.webp"
+      ],
+      "subject": "apical_meristems",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.9": {
+      "plates": [
+        "rx/c9_tissues_3_3_annual_rings.webp"
+      ],
+      "subject": "annual_rings_lateral_growth",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.10": {
+      "plates": [
+        "rx/c9_tissues_3_6_intercalary_meristem.webp"
+      ],
+      "subject": "intercalary_meristem",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.11": {
+      "plates": [],
+      "subject": "meristem_to_permanent_differentiation",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Requires one coherent original differentiation sequence from meristematic to permanent cells."
+    },
+    "3.12": {
+      "plates": [
+        "rx/c9_tissues_3_4_stem_transverse_section.webp"
+      ],
+      "subject": "stem_tissue_systems",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.13": {
+      "plates": [
+        "rx/c9_tissues_3_7_epidermis.webp"
+      ],
+      "subject": "epidermis_stoma_root_hair",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.14": {
+      "plates": [
+        "rx/c9_tissues_ref_01_parenchyma.webp"
+      ],
+      "subject": "parenchyma",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.15": {
+      "plates": [
+        "rx/c9_tissues_ref_02_collenchyma.webp"
+      ],
+      "subject": "collenchyma",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.16": {
+      "plates": [
+        "rx/c9_tissues_3_11_sclerenchyma.webp"
+      ],
+      "subject": "sclerenchyma",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.17": {
+      "plates": [
+        "rx/c9_tissues_ref_04_xylem.webp"
+      ],
+      "subject": "xylem",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.18": {
+      "plates": [
+        "rx/phloem_translocation.webp"
+      ],
+      "subject": "phloem",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.19": {
+      "plates": [
+        "rx/c9_tissues_3_4_stem_transverse_section.webp"
+      ],
+      "subject": "stem_tissue_systems",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.20": {
+      "plates": [],
+      "subject": "cork_cambium_bark_cross_section",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Requires a dedicated bark and cork-cambium cross-section; annual rings alone do not resolve cork cambium."
+    },
+    "3.21": {
+      "plates": [],
+      "subject": "anther_culture_haploid_plantlets",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Batch-1 anther-culture draft rejected: seed-like objects lacked a clear bilobed anther, filament, callus/embryoids and haploid plantlets; v2 pending."
+    },
+    "3.22": {
+      "plates": [],
+      "subject": "four_animal_tissue_roles",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Four tiny NCERT mirrors withdrawn; requires one coherent original four-role animal-tissue plate."
+    },
+    "3.23": {
+      "plates": [
+        "rx/tissue_epithelial.webp"
+      ],
+      "subject": "epithelial_tissue",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.24": {
+      "plates": [
+        "rx/tissue_epithelial.webp"
+      ],
+      "subject": "epithelial_tissue",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.25": {
+      "plates": [
+        "rx/c9_tissues_ref_06_blood.webp"
+      ],
+      "subject": "blood_components",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.26": {
+      "plates": [
+        "rx/c9_tissues_ref_06_blood.webp"
+      ],
+      "subject": "blood_components",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.27": {
+      "plates": [
+        "rx/c9_tissues_3_17_bone_cartilage.webp"
+      ],
+      "subject": "bone_and_cartilage",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.28": {
+      "plates": [
+        "rx/c9_tissues_3_18_tendon_ligament.webp"
+      ],
+      "subject": "tendon_and_ligament",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.29": {
+      "plates": [
+        "rx/c9_tissues_3_18_tendon_ligament.webp"
+      ],
+      "subject": "tendon_and_ligament",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.30": {
+      "plates": [
+        "rx/c9_tissues_3_19_skeletal_muscle.webp"
+      ],
+      "subject": "skeletal_muscle",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.31": {
+      "plates": [
+        "rx/c9_tissues_3_20_smooth_muscle.webp"
+      ],
+      "subject": "smooth_muscle",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.32": {
+      "plates": [
+        "rx/c9_tissues_3_21_cardiac_muscle.webp"
+      ],
+      "subject": "cardiac_muscle",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.33": {
+      "plates": [],
+      "subject": "three_muscle_types_comparison",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Copied three-muscle panel withdrawn; requires an original matched skeletal/smooth/cardiac comparison."
+    },
+    "3.34": {
+      "plates": [
+        "rx/c9_tissues_ref_08_neuron.webp"
+      ],
+      "subject": "neuron",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.35": {
+      "plates": [
+        "rx/c9_tissues_ref_10_musculoskeletal.webp"
+      ],
+      "subject": "musculoskeletal_anatomy",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.36": {
+      "plates": [
+        "rx/c9_tissues_ref_10_musculoskeletal.webp"
+      ],
+      "subject": "musculoskeletal_anatomy",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.37": {
+      "plates": [
+        "rx/c9_tissues_ref_10_musculoskeletal.webp"
+      ],
+      "subject": "musculoskeletal_anatomy",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.38": {
+      "plates": [],
+      "subject": "ball_and_socket_joint",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Requires a dedicated ball-and-socket joint plate; knee/skeleton art is not a substitute."
+    },
+    "3.39": {
+      "plates": [
+        "rx/c9_tissues_3_10_knee_joint.webp"
+      ],
+      "subject": "hinge_knee_joint",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.40": {
+      "plates": [],
+      "subject": "pivot_joint_atlas_axis",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Requires an atlas-axis pivot-joint original; generic joint panels are not substitutes."
+    },
+    "3.41": {
+      "plates": [],
+      "subject": "fixed_skull_sutures",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Requires a skull-sutures original; generic joint panels do not show fixed joints."
+    },
+    "3.42": {
+      "plates": [],
+      "subject": "indian_dance_joint_movement",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Requires original/rights-cleared Indian-dance movement art with anatomically explicit joint cues."
+    },
+    "3.43": {
+      "plates": [],
+      "subject": "bone_marrow_stem_cells",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Blood-cell art does not show bone-marrow stem cells; dedicated original required."
+    },
+    "3.44": {
+      "plates": [
+        "rx/c9_tissues_ref_10_musculoskeletal.webp"
+      ],
+      "subject": "spine_ribcage_musculoskeletal",
+      "status": "BATCH1_ORIGINAL_CANDIDATE"
+    },
+    "3.45": {
+      "plates": [],
+      "subject": "complete_surya_namaskar_sequence",
+      "status": "ORIGINAL_REQUIRED_HOLD",
+      "holdReason": "Existing yoga plate shows tree pose rather than the complete Surya Namaskar sequence; mismatched art withdrawn."
+    },
+    "3.46": {
+      "plates": [
+        "rx/c9_tissues_3_19_totipotency.webp"
+      ],
+      "subject": "carrot_totipotency_culture",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.47": {
+      "plates": [
+        "rx/c9_tissues_3_19_totipotency.webp"
+      ],
+      "subject": "carrot_totipotency_culture",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.48": {
+      "plates": [
+        "rx/c9_tissues_3_20_crown_gall.webp"
+      ],
+      "subject": "crown_gall_agrobacterium",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.49": {
+      "plates": [
+        "rx/c9_tissues_3_2_levels_of_organisation.webp"
+      ],
+      "subject": "levels_of_organisation",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.50": {
+      "plates": [],
+      "subject": "multi_question_revision",
+      "status": "TEXT_OR_EXERCISE_NO_PLATE",
+      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+    },
+    "3.51": {
+      "plates": [
+        "rx/c9_tissues_3_10_knee_joint.webp"
+      ],
+      "subject": "hinge_knee_joint",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.52": {
+      "plates": [],
+      "subject": "multi_tissue_assertion_reason",
+      "status": "TEXT_OR_EXERCISE_NO_PLATE",
+      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+    },
+    "3.53": {
+      "plates": [
+        "rx/c9_tissues_3_3_annual_rings.webp"
+      ],
+      "subject": "annual_rings_lateral_growth",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.54": {
+      "plates": [
+        "rx/phloem_translocation.webp"
+      ],
+      "subject": "phloem",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.55": {
+      "plates": [],
+      "subject": "multi_question_flexibility_complex_tissues",
+      "status": "TEXT_OR_EXERCISE_NO_PLATE",
+      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+    },
+    "3.56": {
+      "plates": [],
+      "subject": "multi_question_critical_statements",
+      "status": "TEXT_OR_EXERCISE_NO_PLATE",
+      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+    },
+    "3.57": {
+      "plates": [
+        "rx/c9_tissues_3_18_tendon_ligament.webp"
+      ],
+      "subject": "tendon_and_ligament",
+      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+    },
+    "3.58": {
+      "plates": [],
+      "subject": "leaves_dance_next_quest_mixed_coda",
+      "status": "TEXT_OR_EXERCISE_NO_PLATE",
+      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+    }
+  }
+}

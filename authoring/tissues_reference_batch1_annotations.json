@@ -1,0 +1,318 @@
+{
+  "schema": "anvexia/tissues-reference-annotations/v1",
+  "coordinateSpace": "native pixels on 1376x768 masters",
+  "plates": {
+    "parenchyma": {
+      "labels": [
+        {
+          "anchor_x": 552,
+          "anchor_y": 285,
+          "en": "Thin primary cell wall",
+          "hi": "पतली प्राथमिक कोशिका भित्ति",
+          "info_en": "A thin, flexible cellulose-rich primary wall surrounds each living parenchyma cell.",
+          "info_hi": "प्रत्येक जीवित मृदुत्तक कोशिका के चारों ओर सेल्यूलोज़-युक्त पतली और लचीली प्राथमिक भित्ति होती है।"
+        },
+        {
+          "anchor_x": 455,
+          "anchor_y": 275,
+          "en": "Large central vacuole",
+          "hi": "बड़ी केंद्रीय रसधानी",
+          "info_en": "The large vacuole stores cell sap and maintains turgor; most of the mature cell interior is vacuolar space.",
+          "info_hi": "बड़ी रसधानी कोशिका-रस संग्रहीत करके तनाव बनाए रखती है; परिपक्व कोशिका का अधिकांश भीतरी भाग रसधानी होता है।"
+        },
+        {
+          "anchor_x": 514,
+          "anchor_y": 312,
+          "en": "Peripheral nucleus",
+          "hi": "परिधीय केंद्रक",
+          "info_en": "The large vacuole pushes the living cytoplasm and its nucleus toward the cell wall.",
+          "info_hi": "बड़ी रसधानी जीवित साइटोप्लाज़्म और केंद्रक को कोशिका-भित्ति की ओर धकेल देती है।"
+        },
+        {
+          "anchor_x": 558,
+          "anchor_y": 343,
+          "en": "Intercellular space",
+          "hi": "अंतराकोशिकीय स्थान",
+          "info_en": "Small air spaces between the rounded cells allow gas exchange within the tissue.",
+          "info_hi": "गोल कोशिकाओं के बीच छोटे वायु-रिक्त स्थान ऊतक के भीतर गैस-विनिमय में सहायता करते हैं।"
+        },
+        {
+          "anchor_x": 797,
+          "anchor_y": 348,
+          "en": "Chloroplasts in chlorenchyma",
+          "hi": "हरितमृदुत्तक में क्लोरोप्लास्ट",
+          "info_en": "Green chloroplasts distinguish photosynthetic parenchyma, called chlorenchyma, from non-green storage parenchyma.",
+          "info_hi": "हरे क्लोरोप्लास्ट प्रकाश-संश्लेषी मृदुत्तक, जिसे हरितमृदुत्तक कहते हैं, को अहरे संग्रहण मृदुत्तक से अलग करते हैं।"
+        }
+      ],
+      "study": {
+        "en": "Parenchyma is a living simple permanent tissue made of relatively unspecialised cells with thin primary walls. Mature cells commonly contain a large vacuole that pushes the nucleus and cytoplasm toward the periphery, while small intercellular spaces remain at cell junctions. Some cells store food or water; cells rich in chloroplasts form chlorenchyma and perform photosynthesis. The plate shows both non-green vacuolated cells and green chlorenchyma in one continuous tissue.",
+        "hi": "मृदुत्तक अपेक्षाकृत अल्प-विभेदित, पतली प्राथमिक भित्तियों वाली जीवित कोशिकाओं का सरल स्थायी ऊतक है। परिपक्व कोशिकाओं में प्रायः बड़ी रसधानी होती है जो केंद्रक और साइटोप्लाज़्म को परिधि की ओर धकेलती है, तथा कोशिका-संधियों पर छोटे अंतराकोशिकीय स्थान रहते हैं। कुछ कोशिकाएँ भोजन या जल संग्रहीत करती हैं; क्लोरोप्लास्ट-युक्त कोशिकाएँ हरितमृदुत्तक बनाकर प्रकाश-संश्लेषण करती हैं। चित्र में एक ही सतत ऊतक के अहरे रसधानी-युक्त और हरे हरितमृदुत्तक भाग दिखे हैं।"
+      }
+    },
+    "collenchyma": {
+      "labels": [
+        {
+          "anchor_x": 673,
+          "anchor_y": 381,
+          "en": "Uneven corner thickening",
+          "hi": "कोनों पर असमान मोटाई",
+          "info_en": "Cellulose and pectin thicken the primary wall most strongly where several cells meet at their corners.",
+          "info_hi": "जहाँ कई कोशिकाएँ कोनों पर मिलती हैं, वहाँ सेल्यूलोज़ और पेक्टिन से प्राथमिक भित्ति सबसे अधिक मोटी होती है।"
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 320,
+          "en": "Elongated living cell",
+          "hi": "लंबी जीवित कोशिका",
+          "info_en": "Collenchyma cells are living at maturity and are commonly elongated along the growing stem or leaf stalk.",
+          "info_hi": "मृदुत्तक-संवर्ध ऊतक की कोशिकाएँ परिपक्वता पर भी जीवित रहती हैं और प्रायः बढ़ते तने या पत्ती-वृंत के अनुदिश लंबी होती हैं।"
+        },
+        {
+          "anchor_x": 926,
+          "anchor_y": 407,
+          "en": "Pectin-rich primary wall",
+          "hi": "पेक्टिन-युक्त प्राथमिक भित्ति",
+          "info_en": "The wall remains non-lignified and flexible, giving mechanical support without preventing growth.",
+          "info_hi": "भित्ति में लिग्निन नहीं होता और वह लचीली रहती है, इसलिए वह वृद्धि रोके बिना यांत्रिक सहारा देती है।"
+        },
+        {
+          "anchor_x": 735,
+          "anchor_y": 326,
+          "en": "Nucleus of a living cell",
+          "hi": "जीवित कोशिका का केंद्रक",
+          "info_en": "A visible nucleus is consistent with collenchyma remaining alive and metabolically active at maturity.",
+          "info_hi": "दिखाई देता केंद्रक बताता है कि मृदुत्तक-संवर्ध की कोशिकाएँ परिपक्वता पर भी जीवित और चयापचयी रहती हैं।"
+        },
+        {
+          "anchor_x": 604,
+          "anchor_y": 470,
+          "en": "Peripheral chloroplasts",
+          "hi": "परिधीय क्लोरोप्लास्ट",
+          "info_en": "Young collenchyma cells often contain chloroplasts in their peripheral cytoplasm and can photosynthesise.",
+          "info_hi": "युवा मृदुत्तक-संवर्ध कोशिकाओं के परिधीय साइटोप्लाज़्म में प्रायः क्लोरोप्लास्ट होते हैं और वे प्रकाश-संश्लेषण कर सकती हैं।"
+        }
+      ],
+      "study": {
+        "en": "Collenchyma provides flexible support in growing stems, petioles and leaf veins. Its cells remain alive at maturity, so nuclei and peripheral cytoplasm are visible. The primary walls contain cellulose and pectin and are unevenly thickened, especially at the corners where cells meet; they are not heavily lignified. Closely packed elongated cells resist bending while still allowing the organ to elongate. Small green chloroplasts may also occur in young collenchyma.",
+        "hi": "मृदुत्तक-संवर्ध बढ़ते तनों, पर्ण-वृंतों और पर्ण-शिराओं को लचीला सहारा देता है। इसकी कोशिकाएँ परिपक्वता पर जीवित रहती हैं, इसलिए केंद्रक और परिधीय साइटोप्लाज़्म दिखते हैं। सेल्यूलोज़ तथा पेक्टिन-युक्त प्राथमिक भित्तियाँ विशेषकर कोशिकाओं के मिलने वाले कोनों पर असमान रूप से मोटी होती हैं; इनमें भारी लिग्निन जमाव नहीं होता। पास-पास रखी लंबी कोशिकाएँ झुकने का प्रतिरोध करती हैं, फिर भी अंग को लंबा बढ़ने देती हैं। युवा कोशिकाओं में छोटे हरे क्लोरोप्लास्ट भी हो सकते हैं।"
+      }
+    },
+    "xylem": {
+      "labels": [
+        {
+          "anchor_x": 350,
+          "anchor_y": 500,
+          "en": "Continuous vessel lumen",
+          "hi": "वाहिका का सतत रिक्तिका",
+          "info_en": "Mature vessel elements lose their living contents and join into hollow tubes for efficient axial water flow.",
+          "info_hi": "परिपक्व वाहिका-अवयव अपना जीवित अंतर्वस्तु खोकर जल के दक्ष अक्षीय प्रवाह के लिए खोखली नलिकाएँ बनाते हैं।"
+        },
+        {
+          "anchor_x": 642,
+          "anchor_y": 318,
+          "en": "Pitted vessel wall",
+          "hi": "छिद्रयुक्त वाहिका-भित्ति",
+          "info_en": "A thick lignified wall resists collapse under tension, while pits permit lateral water exchange between adjacent cells.",
+          "info_hi": "मोटी लिग्निन-युक्त भित्ति खिंचाव में धंसने का प्रतिरोध करती है, जबकि छिद्र पास की कोशिकाओं के बीच पार्श्व जल-विनिमय कराते हैं।"
+        },
+        {
+          "anchor_x": 875,
+          "anchor_y": 540,
+          "en": "Tapered tracheid",
+          "hi": "नुकीला ट्रेकियड",
+          "info_en": "A tracheid is a long, narrow, tapering dead cell with pitted lignified walls; water moves through its lumen and pits.",
+          "info_hi": "ट्रेकियड लंबी, संकरी, नुकीली मृत कोशिका होती है जिसकी लिग्निन-युक्त भित्ति में छिद्र होते हैं; जल इसके रिक्तिका और छिद्रों से चलता है।"
+        },
+        {
+          "anchor_x": 435,
+          "anchor_y": 252,
+          "en": "Living xylem parenchyma",
+          "hi": "जीवित जाइलम मृदुत्तक",
+          "info_en": "Unlike vessels, tracheids and fibres, xylem parenchyma cells remain living and support storage and radial transport.",
+          "info_hi": "वाहिकाओं, ट्रेकियडों और तंतुओं के विपरीत जाइलम मृदुत्तक की कोशिकाएँ जीवित रहती हैं और संग्रहण तथा अरीय परिवहन में सहायता करती हैं।"
+        }
+      ],
+      "study": {
+        "en": "Xylem is a complex vascular tissue specialised for water and mineral conduction and mechanical support. Broad vessel elements form continuous hollow conduits, while narrower tapered tracheids conduct water through their lumina and wall pits. Both have lignified walls and are dead at functional maturity, so their empty interiors offer little resistance to flow. Living xylem parenchyma is also present for storage and radial exchange. The surrounding translucent cells provide anatomical context; the coral elements are the water-conducting cells.",
+        "hi": "जाइलम जल तथा खनिज-परिवहन और यांत्रिक सहारे के लिए विशिष्ट जटिल संवहन ऊतक है। चौड़े वाहिका-अवयव सतत खोखली नलिकाएँ बनाते हैं, जबकि संकरे नुकीले ट्रेकियड अपने रिक्तिका और भित्ति-छिद्रों से जल ले जाते हैं। दोनों की भित्तियाँ लिग्निन-युक्त होती हैं और कार्यात्मक परिपक्वता पर वे मृत होते हैं, इसलिए खाली भीतरी भाग प्रवाह में कम बाधा डालता है। संग्रहण और अरीय विनिमय के लिए जीवित जाइलम मृदुत्तक भी उपस्थित रहता है। पारदर्शी कोशिकाएँ संरचनात्मक संदर्भ देती हैं; मूँगा-रंग के अवयव जल-वाहक हैं।"
+      }
+    },
+    "blood": {
+      "labels": [
+        {
+          "anchor_x": 780,
+          "anchor_y": 315,
+          "en": "Red blood cell (erythrocyte)",
+          "hi": "लाल रक्त कोशिका (एरिथ्रोसाइट)",
+          "info_en": "The biconcave, anucleate mature red cell contains haemoglobin and transports respiratory gases.",
+          "info_hi": "द्वि-अवतल, केंद्रक-रहित परिपक्व लाल कोशिका में हीमोग्लोबिन होता है और यह श्वसन-गैसों का परिवहन करती है।"
+        },
+        {
+          "anchor_x": 493,
+          "anchor_y": 360,
+          "en": "Neutrophil (a white blood cell)",
+          "hi": "न्यूट्रोफिल (श्वेत रक्त कोशिका)",
+          "info_en": "This granular leucocyte has a multilobed nucleus and is an abundant phagocytic defender in blood.",
+          "info_hi": "इस कणिकामय ल्यूकोसाइट का बहुपालीय केंद्रक होता है और यह रक्त में प्रचुर भक्षणकारी रक्षा-कोशिका है।"
+        },
+        {
+          "anchor_x": 881,
+          "anchor_y": 474,
+          "en": "Lymphocyte (a white blood cell)",
+          "hi": "लसीकाणु (श्वेत रक्त कोशिका)",
+          "info_en": "A large rounded nucleus occupying most of the cell is characteristic of a small resting lymphocyte of adaptive immunity.",
+          "info_hi": "कोशिका का अधिकांश भाग घेरने वाला बड़ा गोल केंद्रक अनुकूली प्रतिरक्षा की विश्राम अवस्था की छोटी लसीकाणु का लक्षण है।"
+        },
+        {
+          "anchor_x": 489,
+          "anchor_y": 578,
+          "en": "Platelet (thrombocyte)",
+          "hi": "प्लेटलेट (थ्रॉम्बोसाइट)",
+          "info_en": "These tiny anucleate cell fragments adhere and aggregate to help plug an injured vessel during clotting.",
+          "info_hi": "ये अत्यंत छोटे केंद्रक-रहित कोशिका-खंड रक्त-स्राव के समय क्षतिग्रस्त वाहिका को बंद करने के लिए चिपककर समूह बनाते हैं।"
+        },
+        {
+          "anchor_x": 1040,
+          "anchor_y": 185,
+          "en": "Plasma (fluid matrix)",
+          "hi": "प्लाज़्मा (तरल आधात्री)",
+          "info_en": "Plasma is the straw-coloured extracellular fluid that suspends blood cells and carries dissolved nutrients, wastes and proteins.",
+          "info_hi": "प्लाज़्मा पीली-सुनहरी बाह्यकोशिकीय तरल है जिसमें रक्त-कोशिकाएँ तैरती हैं और घुले पोषक तत्व, अपशिष्ट तथा प्रोटीन चलते हैं।"
+        }
+      ],
+      "study": {
+        "en": "Blood is a fluid connective tissue: formed elements are suspended in plasma, its extracellular matrix. Numerous red biconcave erythrocytes carry respiratory gases through haemoglobin. Larger nucleated leucocytes defend the body; the plate distinguishes a multilobed neutrophil from a lymphocyte with a large rounded nucleus. Much smaller irregular platelets are cell fragments involved in clotting. Cell sizes and spacing are deliberately exaggerated for teaching, so this is an anatomical model rather than a measured blood smear.",
+        "hi": "रक्त एक तरल संयोजी ऊतक है जिसमें निर्मित अवयव इसके बाह्यकोशिकीय आधात्री प्लाज़्मा में निलंबित रहते हैं। अनेक लाल द्वि-अवतल एरिथ्रोसाइट हीमोग्लोबिन द्वारा श्वसन-गैसें ले जाते हैं। बड़ी केंद्रक-युक्त ल्यूकोसाइट शरीर की रक्षा करती हैं; चित्र बहुपालीय केंद्रक वाले न्यूट्रोफिल को बड़े गोल केंद्रक वाली लसीकाणु से अलग दिखाता है। बहुत छोटी अनियमित प्लेटलेट्स रक्त-स्कंदन में भाग लेने वाले कोशिका-खंड हैं। शिक्षण हेतु आकार और दूरी बढ़ाकर दिखाई गई है; यह मापित रक्त-फैलाव नहीं, एक सांकेतिक संरचना-मॉडल है।"
+      }
+    },
+    "neuron": {
+      "labels": [
+        {
+          "anchor_x": 204,
+          "anchor_y": 176,
+          "en": "Dendrite",
+          "hi": "डेन्ड्राइट",
+          "info_en": "Short, highly branched receptive processes carry incoming signals toward the cell body.",
+          "info_hi": "छोटे, अत्यधिक शाखित ग्राही प्रवर्ध आने वाले संकेतों को कोशिका-काय की ओर पहुँचाते हैं।"
+        },
+        {
+          "anchor_x": 380,
+          "anchor_y": 245,
+          "en": "Cell body (soma)",
+          "hi": "कोशिका-काय (सोमा)",
+          "info_en": "The soma contains the nucleus and much of the neuron’s cytoplasmic organelles and integrates incoming activity.",
+          "info_hi": "सोमा में केंद्रक तथा न्यूरॉन के अधिकांश साइटोप्लाज़्मिक अंगक होते हैं और यह आने वाली क्रिया का समाकलन करता है।"
+        },
+        {
+          "anchor_x": 444,
+          "anchor_y": 283,
+          "en": "Nucleus",
+          "hi": "केंद्रक",
+          "info_en": "The prominent nucleus in the soma directs the maintenance and protein synthesis needed by this large cell.",
+          "info_hi": "सोमा का प्रमुख केंद्रक इस बड़ी कोशिका के रखरखाव और आवश्यक प्रोटीन-संश्लेषण का निर्देशन करता है।"
+        },
+        {
+          "anchor_x": 592,
+          "anchor_y": 352,
+          "en": "Axon initial region",
+          "hi": "एक्सॉन प्रारंभिक भाग",
+          "info_en": "The axon emerges from the soma as one long conducting process that carries impulses away from the cell body.",
+          "info_hi": "एक्सॉन सोमा से एक लंबे चालक प्रवर्ध के रूप में निकलता है जो आवेगों को कोशिका-काय से दूर ले जाता है।"
+        },
+        {
+          "anchor_x": 871,
+          "anchor_y": 447,
+          "en": "Myelin sheath segment",
+          "hi": "माइलिन आवरण खंड",
+          "info_en": "Insulating glial membrane segments surround many axons and increase the speed of saltatory impulse conduction.",
+          "info_hi": "ग्लियल झिल्ली के रोधनी खंड कई एक्सॉन को घेरते हैं और साल्टेटरी आवेग-चालन की गति बढ़ाते हैं।"
+        },
+        {
+          "anchor_x": 691,
+          "anchor_y": 389,
+          "en": "Node of Ranvier",
+          "hi": "रैनवियर संधि",
+          "info_en": "The short exposed gap between adjacent myelin segments allows the action potential to be regenerated.",
+          "info_hi": "पास-पास के माइलिन खंडों के बीच छोटा खुला अंतर क्रिया-विभव को पुनः उत्पन्न होने देता है।"
+        },
+        {
+          "anchor_x": 1271,
+          "anchor_y": 528,
+          "en": "Axon terminal bouton",
+          "hi": "एक्सॉन अंतिम बूटॉन",
+          "info_en": "Branched endings form terminals that pass signals to the next neuron, muscle cell or gland cell across a junction.",
+          "info_hi": "शाखित सिरे ऐसे अंतिम सिरे बनाते हैं जो संधि के पार संकेत अगले न्यूरॉन, मांसपेशी या ग्रंथि-कोशिका को देते हैं।"
+        }
+      ],
+      "study": {
+        "en": "A neuron is structurally polarised for one-way information flow. Branched dendrites receive signals and conduct them toward the soma, where the nucleus and biosynthetic machinery reside. A single axon carries the impulse away from the cell body. Cream-coloured myelin segments insulate much of this axon, leaving narrow nodes of Ranvier where the action potential is refreshed. Finally, branching terminal boutons relay the signal onward. The illustration is not to scale and does not depict a specific synapse’s target cell.",
+        "hi": "न्यूरॉन की संरचना सूचना के एकदिश प्रवाह के लिए ध्रुवीय होती है। शाखित डेन्ड्राइट संकेत ग्रहण करके सोमा की ओर लाते हैं, जहाँ केंद्रक और जैव-संश्लेषण तंत्र स्थित है। एकल एक्सॉन आवेग को कोशिका-काय से दूर ले जाता है। क्रीम-रंग के माइलिन खंड इस एक्सॉन के अधिकांश भाग का रोधन करते हैं और बीच में संकरे रैनवियर संधियाँ छोड़ते हैं, जहाँ क्रिया-विभव पुनः बनता है। अंत में शाखित टर्मिनल बूटॉन संकेत आगे पहुँचाते हैं। चित्र पैमाने पर नहीं है और किसी विशिष्ट सिनैप्स की लक्ष्य-कोशिका नहीं दिखाता।"
+      }
+    },
+    "musculoskeletal": {
+      "labels": [
+        {
+          "anchor_x": 625,
+          "anchor_y": 220,
+          "en": "Skeletal muscle",
+          "hi": "कंकालीय मांसपेशी",
+          "info_en": "Voluntary striated muscle contracts to pull on bones; the pectoral muscle shown here moves the upper limb at the shoulder.",
+          "info_hi": "ऐच्छिक धारीदार मांसपेशी संकुचित होकर हड्डियों को खींचती है; यहाँ दिखी वक्षीय मांसपेशी कंधे पर ऊपरी अंग को चलाती है।"
+        },
+        {
+          "anchor_x": 553,
+          "anchor_y": 382,
+          "en": "Wrist tendons",
+          "hi": "कलाई के कंडरा",
+          "info_en": "Dense collagenous tendons transmit force from forearm muscles across the wrist to move the hand and fingers.",
+          "info_hi": "घने कोलेजनयुक्त कंडरा पूर्वबाहु की मांसपेशियों का बल कलाई के पार हाथ और उँगलियों तक पहुँचाते हैं।"
+        },
+        {
+          "anchor_x": 733,
+          "anchor_y": 455,
+          "en": "Femur (long bone)",
+          "hi": "फीमर (लंबी हड्डी)",
+          "info_en": "The femur is the thigh’s long bone; it bears body weight and provides lever arms and attachment sites for muscles.",
+          "info_hi": "फीमर जाँघ की लंबी हड्डी है; यह शरीर का भार वहन करती है और मांसपेशियों के लिए उत्तोलक-भुजा तथा जुड़ने का स्थल देती है।"
+        },
+        {
+          "anchor_x": 727,
+          "anchor_y": 232,
+          "en": "Rib cage",
+          "hi": "पसली पिंजर",
+          "info_en": "Ribs, costal cartilages, sternum and thoracic vertebrae protect thoracic organs and move during breathing.",
+          "info_hi": "पसलियाँ, उपास्थि-पसलियाँ, उरोस्थि और वक्षीय कशेरुकाएँ वक्षीय अंगों की रक्षा तथा श्वसन में गति करती हैं।"
+        },
+        {
+          "anchor_x": 691,
+          "anchor_y": 178,
+          "en": "Vertebral column",
+          "hi": "कशेरुक-दंड",
+          "info_en": "Articulating vertebrae support the trunk, protect the spinal cord and permit controlled bending and rotation.",
+          "info_hi": "संधियुक्त कशेरुकाएँ धड़ को सहारा देती हैं, मेरुरज्जु की रक्षा करती हैं और नियंत्रित झुकाव तथा घूर्णन कराती हैं।"
+        },
+        {
+          "anchor_x": 738,
+          "anchor_y": 386,
+          "en": "Hip ball-and-socket joint",
+          "hi": "कूल्हे का गोल-संधि",
+          "info_en": "The rounded femoral head moves within the pelvic acetabulum, allowing multiaxial movement including rotation.",
+          "info_hi": "गोल फीमर-शीर्ष श्रोणि के एसिटैबुलम में चलकर घूर्णन सहित बहु-अक्षीय गति कराता है।"
+        },
+        {
+          "anchor_x": 735,
+          "anchor_y": 550,
+          "en": "Knee hinge joint",
+          "hi": "घुटने का कब्जा-संधि",
+          "info_en": "The modified hinge between femur and tibia allows mainly flexion and extension of the lower limb.",
+          "info_hi": "फीमर और टिबिया के बीच रूपांतरित कब्जा-संधि मुख्यतः निचले अंग का मोड़ और फैलाव कराता है।"
+        }
+      ],
+      "study": {
+        "en": "One continuous anterior body view places superficial skeletal muscles on the reader’s left and the matching skeleton on the reader’s right, avoiding unrelated figures. Muscles generate force and tendons transmit it across joints to bones. The femur, hip, knee, rib cage and vertebral column show how levers, support and protection work together. Cartilage smooths and connects parts of the framework, while ligaments stabilise joints. The two halves depict complementary tissues of the same body, not two anatomical variants.",
+        "hi": "एक ही सतत अग्र-दृश्य में पाठक के बाएँ सतही कंकालीय मांसपेशियाँ और दाएँ उसी शरीर का कंकाल रखा गया है, ताकि असंबद्ध चित्र न हों। मांसपेशियाँ बल बनाती हैं और कंडरा उसे संधियों के पार हड्डियों तक पहुँचाते हैं। फीमर, कूल्हा, घुटना, पसली-पिंजर और कशेरुक-दंड दिखाते हैं कि उत्तोलक, सहारा और सुरक्षा मिलकर कैसे काम करते हैं। उपास्थि ढाँचे के भागों को चिकना व जोड़ती है और स्नायु संधियों को स्थिर करते हैं। दोनों आधे भाग एक ही शरीर के पूरक ऊतक हैं, दो अलग संरचनाएँ नहीं।"
+      }
+    }
+  }
+}
