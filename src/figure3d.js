@@ -178,8 +178,8 @@ const FIGURE3D = (function () {
   function buildVolumetric(sp, parent, params) {
     const fig = (sp && sp.scene && sp.scene.fig) || {};
     const kind = String(fig.kind || "flow");
-    const L = ((fig.labels && fig.labels.length >= 3) ? fig.labels
-              : ["NCERT", "OBSERVE", "EXPLAIN"]).slice(0, 6);
+    const figLabels = typeof atlasFigLabels === "function" ? atlasFigLabels(sp, true) : (fig.labels || []);
+    const L = (figLabels.length >= 3 ? figLabels : ["NCERT", "OBSERVE", "EXPLAIN"]).slice(0, 6);
     const n = L.length;
     let model = null;
     try { model = evalModel(sp, params || {}); } catch (e) {}

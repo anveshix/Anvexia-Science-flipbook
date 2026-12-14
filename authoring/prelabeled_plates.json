@@ -1,0 +1,798 @@
+{
+  "schema": "anvexia/prelabeled-plates/v1",
+  "rule": "Artwork with printed text labels MUST have prelabeled=true and zero runtime labels. Historical runtime notes are archived for audit only.",
+  "plates": {
+    "rx/c9_cell_2_18_meiosis_8k.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "86dc83328c266063d73f5b8fafb7cd7fb5f10c732194b95adab4eea4731aa41b",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 150,
+          "anchor_y": 200,
+          "en": "Interphase (DNA replication)",
+          "h": 60,
+          "hi": "अंतरावस्था (DNA प्रतिकृति)",
+          "info_en": "Before meiosis begins, the cell replicates its DNA during interphase. Each chromosome is copied into two sister chromatids held together at the centromere.",
+          "info_hi": "अर्धसूत्री शुरू होने से पहले, कोशिका अंतरावस्था में अपने DNA की प्रतिकृति बनाती है। प्रत्येक गुणसूत्र दो बहन क्रोमैटिडों में बदल जाता है जो केंद्रक के पाससाथ रहते हैं।",
+          "w": 260,
+          "x": 30,
+          "y": 60
+        },
+        {
+          "anchor_x": 460,
+          "anchor_y": 200,
+          "en": "Prophase I (tetrad & crossing over)",
+          "h": 60,
+          "hi": "पूर्वावस्था I (टेट्राड और पारगमन)",
+          "info_en": "In prophase I, homologous chromosomes pair up to form a tetrad. Crossing over occurs at chiasmata, where segments of DNA are exchanged between non-sister chromatids, creating genetic variation.",
+          "info_hi": "पूर्वावस्था I में, समजात गुणसूत्र टेट्राड बनाते हैं। हुएज पर पारगमन होता है, जहाँ अनन-बहन क्रोमैटिडों के बीच DNA के खंड बदलते हैं, जिससे जेनेटिक विविधता बनती है।",
+          "w": 300,
+          "x": 310,
+          "y": 60
+        },
+        {
+          "anchor_x": 750,
+          "anchor_y": 200,
+          "en": "Metaphase I (pairs align)",
+          "h": 60,
+          "hi": "मध्यावस्था I (जोड़ी सटी है)",
+          "info_en": "In metaphase I, homologous pairs align along the equatorial plate. Spindle fibres attach to each chromosome, preparing them for separation.",
+          "info_hi": "मध्यावस्था I में, समजात जोड़ी मध्य रेखा पर सटी होती है। तर्कु तंतु प्रत्येक गुणसूत्र से जुड़ते हैं, оларды अलग होने के लिए तैयार करते हैं.",
+          "w": 260,
+          "x": 630,
+          "y": 60
+        },
+        {
+          "anchor_x": 1050,
+          "anchor_y": 200,
+          "en": "Anaphase I (homologues separate)",
+          "h": 60,
+          "hi": "पश्चावस्था I (समजात अलग होते)",
+          "info_en": "In anaphase I, homologous chromosomes are pulled apart to opposite poles. Unlike mitosis, sister chromatids stay together at this stage.",
+          "info_hi": "पश्चावस्था I में, समजात गुणसूत्र विपरीत ध्रुवों की ओर खींचे जाते हैं। समसूत्री के विपरीत, बहन क्रोमैटिड इसअवस्था में साथ रहते हैं.",
+          "w": 280,
+          "x": 910,
+          "y": 60
+        },
+        {
+          "anchor_x": 180,
+          "anchor_y": 480,
+          "en": "Telophase I (two haploid cells)",
+          "h": 60,
+          "hi": "अंतिमावस्था I (दो अर्धगुणसूत्री कोशिकाएँ)",
+          "info_en": "In telophase I, the cell divides into two haploid cells. Each cell has half the original chromosome number, but each chromosome still consists of two sister chromatids.",
+          "info_hi": "अंतिमावस्था I में, कोशिका दो अर्धगुणसूत्री कोशिकाओं में विभाजित होती है। प्रत्येक कोशिका में मूल गुणसूत्र संख्या आधी होती है, लेकिन प्रत्येक गुणसूत्र दो बहन क्रोमैटिडों वाला होता है।",
+          "w": 300,
+          "x": 30,
+          "y": 400
+        },
+        {
+          "anchor_x": 600,
+          "anchor_y": 480,
+          "en": "Meiosis II (sister chromatids separate)",
+          "h": 60,
+          "hi": "अर्धसूत्री II (बहन क्रोमैटिड अलग)",
+          "info_en": "Meiosis II resembles mitosis: the two cells divide again, separating sister chromatids. This results in four haploid cells, each with a single set of chromosomes.",
+          "info_hi": "अर्धसूत्री II समसूत्री से मिलती-जुलती है: दो कोशिकाएँ फिर विभाजित होती हैं, बहन क्रोमैटिड अलग होती हैं। इसके परिणाम में चार अर्धगुणसूत्री कोशिकाएँ बनती हैं, प्रत्येक में एक सेट गुणसूत्र होता है।",
+          "w": 300,
+          "x": 450,
+          "y": 400
+        },
+        {
+          "anchor_x": 1050,
+          "anchor_y": 520,
+          "en": "Four haploid gametes",
+          "h": 60,
+          "hi": "चार अर्धगुणसूत्री युग्मक",
+          "info_en": "The final result of meiosis is four haploid gametes. Each gamete carries half the chromosome number of the original parent cell, ready for fertilisation.",
+          "info_hi": "अर्धसूत्री का अंतिम परिणाम चार अर्धगुणसूत्री युग्मक हैं। प्रत्येक युग्मक में मूल जनक कोशिका की आधी गुणसूत्र संख्या होती है, निषेचन के लिए तैयार।",
+          "w": 280,
+          "x": 850,
+          "y": 400
+        }
+      ]
+    },
+    "rx/c9_cell_2_19_need_meiosis_8k.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "ca9645803cc1d545e402b0564839db89a77430d0326e3de25314cdd57826e41b",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 200,
+          "anchor_y": 220,
+          "en": "Diploid body cells (2n)",
+          "h": 60,
+          "hi": "द्विगुणसूत्री शरीर कोशिकाएँ (2n)",
+          "info_en": "Body cells of multicellular organisms are diploid (2n), carrying two sets of chromosomes — one set from each parent.",
+          "info_hi": "बहुकोशिकीय जीवों की शरीर कोशिकाएँ द्विगुणसूत्री (2n) होती हैं, जिनमें गुणसूत्रों के दो सेट होते हैं — प्रत्येक जनक से एक-एक सेट।",
+          "w": 320,
+          "x": 40,
+          "y": 60
+        },
+        {
+          "anchor_x": 500,
+          "anchor_y": 300,
+          "en": "Haploid gametes (n)",
+          "h": 60,
+          "hi": "अर्धगुणसूत्री युग्मक (n)",
+          "info_en": "Meiosis produces haploid gametes with half the chromosome number (n). Each gamete carries only one set of chromosomes.",
+          "info_hi": "अर्धसूत्री अर्धगुणसूत्री युग्मक बनाती है जिनमें आधी गुणसूत्र संख्या (n) होती है। प्रत्येक युग्मक में केवल एक सेट गुणसूत्र होता है।",
+          "w": 320,
+          "x": 40,
+          "y": 140
+        },
+        {
+          "anchor_x": 800,
+          "anchor_y": 380,
+          "en": "Fertilisation restores 2n",
+          "h": 60,
+          "hi": "निषेचन 2n वापस लाता है",
+          "info_en": "When two haploid gametes fuse during fertilisation, the resulting zygote restores the full diploid set — one set from each gamete.",
+          "info_hi": "जब दो अर्धगुणसूत्री युग्मक निषेचन के समय मिलती हैं, तो परिणामी युग्मनज पूरा द्विगुणसूत्री समुच्चय वापस लाता है — प्रत्येक युग्मक से एक-एक सेट.",
+          "w": 340,
+          "x": 40,
+          "y": 220
+        },
+        {
+          "anchor_x": 1100,
+          "anchor_y": 450,
+          "en": "Steady across generations",
+          "h": 60,
+          "hi": "पीढ़ियों के बीच स्थिर",
+          "info_en": "Meiosis keeps the chromosome number steady from one generation to the next. Without it, the chromosome number would double each generation.",
+          "info_hi": "अर्धसूत्री पीढ़ियों के बीच गुणसूत्र संख्या स्थिर रखती है। इसके बिना, गुणसूत्र संख्या प्रत्येक पीढ़ी में दोगुनी हो जाती।",
+          "w": 320,
+          "x": 40,
+          "y": 300
+        }
+      ]
+    },
+    "rx/c9_cell_2_5_cell_theory_8k.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "d7a2b98fc0da0b8b9eff18d84a9178ff4bc9777feceb3b5655ad3536906d802e",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 200,
+          "anchor_y": 250,
+          "en": "Cells are the building units",
+          "h": 60,
+          "hi": "कोशिकाएँ निर्माण इकाियाँ हैं",
+          "info_en": "The first tenet of the cell theory states that all living organisms are composed of one or more cells. Cells are the fundamental building units of life.",
+          "info_hi": "कोशिका सिद्धांत का पहला सिद्धांत है कि सभी जीव एक या अधिक कोशिकाओं से बनाए गए हैं। कोशिकाएँ जीवन की मूल निर्मिति इकाियाँ हैं.",
+          "w": 300,
+          "x": 40,
+          "y": 60
+        },
+        {
+          "anchor_x": 500,
+          "anchor_y": 280,
+          "en": "Cell is the basic unit",
+          "h": 60,
+          "hi": "कोशिका मूल इकाई है",
+          "info_en": "The second tenet states that the cell is the basic structural and functional unit of life. All life processes happen within cells.",
+          "info_hi": "दूसरा सिद्धांत है कि कोशिका जीवन की मूल संरचनात्मक एवं कार्यात्मक इकाई है। सभी जीवन प्रक्रियाएँ कोशिकाओं के भीतर होती हैं।",
+          "w": 300,
+          "x": 40,
+          "y": 140
+        },
+        {
+          "anchor_x": 800,
+          "anchor_y": 320,
+          "en": "Cells from pre-existing cells",
+          "h": 60,
+          "hi": "कोशिकाएँ पहले से मौजूद कोशिकाओं से",
+          "info_en": "Virchow's third tenet states that all cells arise from pre-existing cells. Cells divide to produce new cells, ensuring continuity of life.",
+          "info_hi": "वीरचो का तीसरा सिद्धांत है कि सभी कोशिकाएँ पहले से मौजूद कोशिकाओं से उत्पन्न होती हैं। कोशिकाएँ नए कोशिकाओं के लिए विभाजित होती हैं, जीवन की निरन्तरता सुनिश्चित करती हैं।",
+          "w": 320,
+          "x": 40,
+          "y": 220
+        },
+        {
+          "anchor_x": 1100,
+          "anchor_y": 380,
+          "en": "Diverse organisms made of cells",
+          "h": 60,
+          "hi": "विविध जीव कोशिकाओं से बने हैं",
+          "info_en": "Whether a single-celled organism or a complex multicellular organism, all life is built from cells — plants, animals, fungi and bacteria alike.",
+          "info_hi": "एककोशिकीय जीव हो या जटिल बहुकोशिकीय जीव, सभी जीवन कोशिकाओं से बना है — पादप, जंतु, कवक और जीवाणु सभी।",
+          "w": 320,
+          "x": 40,
+          "y": 300
+        }
+      ]
+    },
+    "rx/c9_cell_2_7_characteristics_8k.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "263c15418472bf7c175fb63d4a073b2cd5722cf259d2a516ff8966321de0e22c",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 200,
+          "anchor_y": 250,
+          "en": "Zygote to multicellular organism",
+          "h": 60,
+          "hi": "युग्मनज से बहुकोशिकीय जीव",
+          "info_en": "Every multicellular organism starts as a single-celled zygote. The zygote divides repeatedly to form the many cells of the mature organism.",
+          "info_hi": "प्रत्येक बहुकोशिकीय जीव एक एककोशिकीय युग्मनज से शुरू होता है। युग्मनज बार-बार विभाजित होकर परिपक्व जीव की कई कोशिकाएँ बनाता है.",
+          "w": 320,
+          "x": 40,
+          "y": 60
+        },
+        {
+          "anchor_x": 500,
+          "anchor_y": 280,
+          "en": "Variety of cell sizes",
+          "h": 60,
+          "hi": "कोशिका आकारों की विविधता",
+          "info_en": "Cells range widely in size. Mycoplasma, the smallest, is about 0.1 micron, while a nerve cell can be over a metre long in large animals.",
+          "info_hi": "कोशिकाओं के आकार में बड़ी विविधता होती है। माइकोप्लाज्म, सबसे छोटा, लगभग 0.1 माइक्रोन है, जबकि एक नर्व कोशिका बड़े जंतुओं में मीटर से अधिक लंबी हो सकती है।",
+          "w": 320,
+          "x": 40,
+          "y": 140
+        },
+        {
+          "anchor_x": 800,
+          "anchor_y": 320,
+          "en": "Different cell shapes",
+          "h": 60,
+          "hi": "विविध कोशिका आकार",
+          "info_en": "Cells come in many shapes: round, elongated, irregular. Shape is linked to the cell's function — nerve cells are long to transmit signals, red blood cells are disc-shaped.",
+          "info_hi": "कोशिकाएँ कई आकार में होती हैं: गोल, लंबित, अनियमित। आकार कोशिका के कार्य से जुड़ा होता है — नर्व कोशिका संकेत देने के लिए लंबी होती हैं, लाल रक्त कोशिका ह्वेल के आकार की होती हैं।",
+          "w": 320,
+          "x": 40,
+          "y": 220
+        },
+        {
+          "anchor_x": 1100,
+          "anchor_y": 380,
+          "en": "Cells carry out life processes",
+          "h": 60,
+          "hi": "कोशिकाएँ जीवन प्रक्रियाएँ करती हैं",
+          "info_en": "Cells are living units: they take in nutrients, grow, respond to stimuli, reproduce and carry out all functions necessary for life.",
+          "info_hi": "कोशिकाएँ जीवित इकाियाँ हैं: यह पोषक ग्रहण करती हैं, बढ़ती हैं, उत्तेजना का प्रतिक्रिया देती हैं, पुनरुत्पादन करती हैं और जीवन के लिए आवश्यक सभी कार्य करती हैं.",
+          "w": 320,
+          "x": 40,
+          "y": 300
+        }
+      ]
+    },
+    "rx/c9_cell_2_9_plant_cell_structure_8k.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "7e50d8a1a468c7ac058446d775b16534afd132185d514746235fb5af5f12952f",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 200,
+          "anchor_y": 200,
+          "en": "Cell Wall",
+          "h": 60,
+          "hi": "कोशिका भित्ति",
+          "info_en": "The cell wall is a thick, rigid outer layer made of cellulose. It gives the plant cell its fixed box-like shape and provides structural support.",
+          "info_hi": "कोशिका भित्ति सिल्लीज से बनी एक मोटी, कठोर बाहरी परत है। यह पादप कोशिका को स्थिर बक्से जैसी गति देती है और संरचनात्मक सहारा प्रदान करती है।",
+          "w": 240,
+          "x": 40,
+          "y": 60
+        },
+        {
+          "anchor_x": 220,
+          "anchor_y": 280,
+          "en": "Cell Membrane",
+          "h": 60,
+          "hi": "कोशिका झिल्ली",
+          "info_en": "Just inside the cell wall is the cell membrane, a thin flexible layer that controls what enters and leaves the cell.",
+          "info_hi": "कोशिका भित्ति के ठीक अंदर कोशिका झिल्ली होती है, एक पतली लचीली परत जो यह नियंत्रित करती है कि क्या कोशिका में प्रवेश करता है और बाहर जाता है।",
+          "w": 240,
+          "x": 40,
+          "y": 130
+        },
+        {
+          "anchor_x": 350,
+          "anchor_y": 380,
+          "en": "Central Vacuole",
+          "h": 60,
+          "hi": "केंद्रीय रसकोष",
+          "info_en": "The large central vacuole fills most of the plant cell interior. It stores water, nutrients and waste, and maintains turgor pressure.",
+          "info_hi": "बड़ी केंद्रीय रसकोष पादप कोशिका के अधिकांश को भरती है। यह जल, पोषक और अपाय पदार्थ सुरक्षित रखती है और दबाव बनाए रखती है.",
+          "w": 260,
+          "x": 40,
+          "y": 200
+        },
+        {
+          "anchor_x": 600,
+          "anchor_y": 300,
+          "en": "Chloroplast",
+          "h": 60,
+          "hi": "क्लोरोप्लास्ट",
+          "info_en": "Chloroplasts are green organelles containing chlorophyll. They capture sunlight and carry out photosynthesis to make food.",
+          "info_hi": "क्लोरोप्लास्ट हरे अंग हैं जिनमें क्लोरोफिल होता है। ये सूर्य की रोशनी को रोकते हैं और प्रकाश-संश्लेषण द्वारा भोजन बनाते हैं.",
+          "w": 240,
+          "x": 40,
+          "y": 270
+        },
+        {
+          "anchor_x": 750,
+          "anchor_y": 450,
+          "en": "Nucleus",
+          "h": 60,
+          "hi": "केंद्रक",
+          "info_en": "The nucleus is the control centre of the plant cell. It contains DNA and directs all cell activities including growth and division.",
+          "info_hi": "केंद्रक पादप कोशिका का नियंत्रण केंद्र है। यह DNA को रखता है और विकास और विभाजन सहित सभी कोशिका कार्यों को निर्देश देता है.",
+          "w": 240,
+          "x": 40,
+          "y": 340
+        },
+        {
+          "anchor_x": 950,
+          "anchor_y": 520,
+          "en": "Protoplasm",
+          "h": 60,
+          "hi": "प्रोटोप्लाज्म",
+          "info_en": "The protoplasm is the living content of the cell — everything inside the cell membrane, including the cytoplasm and organelles.",
+          "info_hi": "प्रोटोप्लाज्म कोशिका का जीवित सामग्री है — झिल्ली के अंदर की सब कुछ, कोशिकाद्रव्य और अंगक सहित।",
+          "w": 240,
+          "x": 40,
+          "y": 410
+        }
+      ]
+    },
+    "rx/cell_cycle_division.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "78764c5d68a947d7268f48a8d1177b5ea20601fb544851b451956c42d89cd6d8",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 197,
+          "anchor_y": 399,
+          "en": "Interphase",
+          "h": 66,
+          "hi": "अंतरावस्था",
+          "info_en": "Interphase: labelled part of the illustration “Cell Cycle & Division”. Illustrative, not to scale.",
+          "info_hi": "अंतरावस्था: “कोशिका चक्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+          "w": 268,
+          "x": 14,
+          "y": 14
+        },
+        {
+          "anchor_x": 422,
+          "anchor_y": 399,
+          "en": "Prophase",
+          "h": 66,
+          "hi": "पूर्वावस्था",
+          "info_en": "Prophase: labelled part of the illustration “Cell Cycle & Division”. Illustrative, not to scale.",
+          "info_hi": "पूर्वावस्था: “कोशिका चक्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+          "w": 268,
+          "x": 292,
+          "y": 14
+        },
+        {
+          "anchor_x": 605,
+          "anchor_y": 323,
+          "en": "Mitotic Spindle",
+          "h": 66,
+          "hi": "माइटोटिक स्पिंडल",
+          "info_en": "Mitotic Spindle: labelled part of the illustration “Cell Cycle & Division”. Illustrative, not to scale.",
+          "info_hi": "माइटोटिक स्पिंडल: “कोशिका चक्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+          "w": 268,
+          "x": 570,
+          "y": 14
+        },
+        {
+          "anchor_x": 648,
+          "anchor_y": 399,
+          "en": "Metaphase",
+          "h": 66,
+          "hi": "मध्यावस्था",
+          "info_en": "Metaphase: labelled part of the illustration “Cell Cycle & Division”. Illustrative, not to scale.",
+          "info_hi": "मध्यावस्था: “कोशिका चक्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+          "w": 268,
+          "x": 848,
+          "y": 14
+        },
+        {
+          "anchor_x": 859,
+          "anchor_y": 399,
+          "en": "Anaphase",
+          "h": 66,
+          "hi": "पश्चावस्था",
+          "info_en": "Anaphase: labelled part of the illustration “Cell Cycle & Division”. Illustrative, not to scale.",
+          "info_hi": "पश्चावस्था: “कोशिका चक्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+          "w": 268,
+          "x": 1126,
+          "y": 14
+        },
+        {
+          "anchor_x": 1070,
+          "anchor_y": 399,
+          "en": "Telophase",
+          "h": 66,
+          "hi": "अंतिमावस्था",
+          "info_en": "Telophase: labelled part of the illustration “Cell Cycle & Division”. Illustrative, not to scale.",
+          "info_hi": "अंतिमावस्था: “कोशिका चक्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+          "w": 685,
+          "x": 14,
+          "y": 90
+        },
+        {
+          "anchor_x": 1267,
+          "anchor_y": 407,
+          "en": "Cytokinesis",
+          "h": 66,
+          "hi": "साइटोकाइनेसिस",
+          "info_en": "Cytokinesis: labelled part of the illustration “Cell Cycle & Division”. Illustrative, not to scale.",
+          "info_hi": "साइटोकाइनेसिस: “कोशिका चक्र” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।",
+          "w": 685,
+          "x": 709,
+          "y": 90
+        }
+      ]
+    },
+    "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "03af9f000eb6ff571f455ba41c23154c9cec122f3b6e517b83f478f481fab497",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 300,
+          "anchor_y": 400,
+          "en": "Plant cell: rigid wall",
+          "hi": "पादप कोशिका: दृढ़ भित्ति",
+          "info_en": "A walled plant cell with a rigid cell wall, large vacuole and fixed shape.",
+          "info_hi": "दृढ़ कोशिका भित्ति और बड़ी रिक्तिका वाली पादप कोशिका, जिसका आकार स्थिर रहता है।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 14
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 400,
+          "en": "Animal cell: no wall",
+          "hi": "जन्तु कोशिका: भित्ति रहित",
+          "info_en": "A flexible animal cell without a cell wall, able to change shape.",
+          "info_hi": "कोशिका भित्ति रहित लचीली जन्तु कोशिका, जो आवश्यकतानुसार आकार बदल सकती है।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 82
+        },
+        {
+          "anchor_x": 560,
+          "anchor_y": 200,
+          "en": "Different functions",
+          "hi": "भिन्न कार्य",
+          "info_en": "Plant tissue needs support and self-feeding; animal tissue needs movement and digestion.",
+          "info_hi": "पादप ऊतक आधार और स्वयं-भोजन के लिए, जन्तु ऊतक गति और पाचन के लिए अनुकूल हैं।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 150
+        }
+      ]
+    },
+    "rx/c9_tissues_3_6_intercalary_meristem.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "cd07c900c6e2b635cc030da7e039de87f2ed9d8fbf443950281f65f4f135ab63",
+      "archivedRuntimeLabels": [
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 14,
+          "anchor_x": 220,
+          "anchor_y": 180,
+          "en": "Node",
+          "hi": "पर्व",
+          "info_en": "Node: labelled part of the illustration “Intercalary meristem: regrowth after cutting”. Illustrative, not to scale.",
+          "info_hi": "पर्व: “अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 82,
+          "anchor_x": 520,
+          "anchor_y": 150,
+          "en": "Internode",
+          "hi": "अंतःपर्व",
+          "info_en": "Internode: labelled part of the illustration “Intercalary meristem: regrowth after cutting”. Illustrative, not to scale.",
+          "info_hi": "अंतःपर्व: “अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 150,
+          "anchor_x": 900,
+          "anchor_y": 160,
+          "en": "Intercalary meristem",
+          "hi": "अंतर्वेशी विभज्योतक",
+          "info_en": "Intercalary meristem: labelled part of the illustration “Intercalary meristem: regrowth after cutting”. Illustrative, not to scale.",
+          "info_hi": "अंतर्वेशी विभज्योतक: “अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 218,
+          "anchor_x": 1100,
+          "anchor_y": 420,
+          "en": "Regrowth",
+          "hi": "पुनर्वृद्धि",
+          "info_en": "Regrowth: labelled part of the illustration “Intercalary meristem: regrowth after cutting”. Illustrative, not to scale.",
+          "info_hi": "पुनर्वृद्धि: “अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        }
+      ]
+    },
+    "rx/c9_tissues_3_7_epidermis.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "2234a15bb7cd34f2c2979efe68e0f56b6c8cfab32eb12547d0301590530705a7",
+      "archivedRuntimeLabels": [
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 14,
+          "anchor_x": 300,
+          "anchor_y": 180,
+          "en": "Epidermal cells",
+          "hi": "एपिडर्मल कोशिकाएँ",
+          "info_en": "Epidermal cells: labelled part of the illustration “Epidermis: the protective tissue”. Illustrative, not to scale.",
+          "info_hi": "एपिडर्मल कोशिकाएँ: “एपिडर्मिस: सुरक्षात्मक ऊतक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 82,
+          "anchor_x": 700,
+          "anchor_y": 140,
+          "en": "Cuticle",
+          "hi": "क्यूटिकल",
+          "info_en": "Cuticle: labelled part of the illustration “Epidermis: the protective tissue”. Illustrative, not to scale.",
+          "info_hi": "क्यूटिकल: “एपिडर्मिस: सुरक्षात्मक ऊतक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 150,
+          "anchor_x": 1150,
+          "anchor_y": 470,
+          "en": "Stomata",
+          "hi": "रंध्र",
+          "info_en": "Stomata: labelled part of the illustration “Epidermis: the protective tissue”. Illustrative, not to scale.",
+          "info_hi": "रंध्र: “एपिडर्मिस: सुरक्षात्मक ऊतक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 218,
+          "anchor_x": 350,
+          "anchor_y": 560,
+          "en": "Root hair",
+          "hi": "मूलरोम",
+          "info_en": "Root hair: labelled part of the illustration “Epidermis: the protective tissue”. Illustrative, not to scale.",
+          "info_hi": "मूलरोम: “एपिडर्मिस: सुरक्षात्मक ऊतक” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        }
+      ]
+    },
+    "rx/c9_tissues_3_11_sclerenchyma.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "98bb3677ca8b90bc3eba140c76da77d578e52b2386e6508df5b602014efaf67b",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 400,
+          "anchor_y": 420,
+          "en": "Thick lignified walls",
+          "hi": "लिग्निन युक्त मोटी भित्तियाँ",
+          "info_en": "Cell walls are thick with lignin, the hard strengthening substance.",
+          "info_hi": "लिग्निन से मोटी और दृढ़ भित्तियाँ कोशिकाओं को यांत्रिक शक्ति देती हैं।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 14
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 300,
+          "en": "Dead at maturity",
+          "hi": "परिपक्वता पर मृत",
+          "info_en": "Most sclerenchyma cells are dead at maturity, leaving a narrow empty lumen.",
+          "info_hi": "अधिकांश स्क्लेरेन्काइमा कोशिकाएँ परिपक्वता पर मृत होकर संकरा खाली ल्यूमेन छोड़ती हैं।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 82
+        },
+        {
+          "anchor_x": 560,
+          "anchor_y": 200,
+          "en": "Mechanical strength",
+          "hi": "यांत्रिक शक्ति",
+          "info_en": "The thick walls give the plant rigid strength and stiffness.",
+          "info_hi": "मोटी भित्तियाँ और तंतु पादप को मोड़ तथा दाब सहने की शक्ति देते हैं।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 150
+        }
+      ]
+    },
+    "rx/c9_tissues_3_17_bone_cartilage.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "4af051ba0c6ab7a597d7ed08c52393af1dcb41bb74adca828c258db7bb2f8b81",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 400,
+          "anchor_y": 420,
+          "en": "Hard bone matrix",
+          "hi": "कठोर अस्थि-आधात्री",
+          "info_en": "Bone matrix is hard, solid and rigid, with calcium and phosphorus compounds.",
+          "info_hi": "कैल्शियम और फॉस्फोरस यौगिकों से बना ठोस, कठोर अस्थि-आधात्री।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 14
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 300,
+          "en": "Flexible cartilage",
+          "hi": "लचीली उपास्थि",
+          "info_en": "Cartilage has a softer, jelly-like matrix that cushions bone ends at joints.",
+          "info_hi": "उपास्थि का कोमल जेल-सदृश आधात्री संधियों पर अस्थि-सिरों को गद्दी देता है।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 82
+        },
+        {
+          "anchor_x": 560,
+          "anchor_y": 200,
+          "en": "Support roles",
+          "hi": "आधार कार्य",
+          "info_en": "Bone gives hard protection; cartilage allows smooth movement.",
+          "info_hi": "अस्थि कठोर आधार और सुरक्षा देती है; उपास्थि लचीलापन तथा सुगम गति देती है।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 150
+        }
+      ]
+    },
+    "rx/c9_tissues_3_18_tendon_ligament.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "532975883afaa38d6657c39b987bf02f32162eaf087eaea855ac7a6580ffdff7",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 400,
+          "anchor_y": 420,
+          "en": "Tendon",
+          "hi": "कंडरा",
+          "info_en": "A strong flexible band connecting a muscle to a bone.",
+          "info_hi": "पेशी को अस्थि से जोड़कर संकुचन का बल पहुँचाने वाला दृढ़ कोलेजन-पट्ट।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 14
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 300,
+          "en": "Ligament",
+          "hi": "स्नायुबंध",
+          "info_en": "A band connecting bone to bone at a joint for stability.",
+          "info_hi": "संधि पर अस्थि को अस्थि से जोड़कर अत्यधिक गति रोकने और स्थिरता देने वाला पट्ट।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 82
+        },
+        {
+          "anchor_x": 560,
+          "anchor_y": 200,
+          "en": "Collagen fibres",
+          "hi": "कोलेजन रेशे",
+          "info_en": "Both are made of the fibre protein collagen, giving strength.",
+          "info_hi": "कंडरा और स्नायुबंध में कसकर व्यवस्थित मज़बूत रेशेदार प्रोटीन।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 150
+        }
+      ]
+    },
+    "rx/c9_tissues_3_19_skeletal_muscle.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "1117f02496ea0d920bc0cd3f8235c5fb72f6f231393af3c01cc9da203a50d38d",
+      "archivedRuntimeLabels": [
+        {
+          "anchor_x": 400,
+          "anchor_y": 420,
+          "en": "Striated fibres",
+          "hi": "रेखित रेशे",
+          "info_en": "Long, unbranched, multinucleate fibres with light and dark striations.",
+          "info_hi": "हल्की और गहरी पट्टियाँ दिखाने वाले लंबे, अशाखित, बहुकेंद्रकीय रेशे।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 14
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 300,
+          "en": "Voluntary",
+          "hi": "ऐच्छिक",
+          "info_en": "Skeletal muscle is under conscious control for movement.",
+          "info_hi": "कंकाल पेशी हमारे चेतन तंत्रिका नियंत्रण में संकुचित होती है।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 82
+        },
+        {
+          "anchor_x": 560,
+          "anchor_y": 200,
+          "en": "Attached to bone",
+          "hi": "अस्थि से जुड़ी",
+          "info_en": "Tendons pull on bones to produce movement when it contracts.",
+          "info_hi": "कंडरा पेशी के संकुचन का बल अस्थि तक पहुँचाकर गति कराते हैं।",
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 150
+        }
+      ]
+    },
+    "rx/c9_tissues_3_20_crown_gall.webp": {
+      "evidence": "Printed text/leader labels visually verified on the artwork contact sheet.",
+      "sha256": "bd359318879a29c5a460e18a53ca94c74920802a9d6c0668e26c66c60ad0c903",
+      "archivedRuntimeLabels": [
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 14,
+          "anchor_x": 350,
+          "anchor_y": 200,
+          "en": "Crown gall tumour",
+          "hi": "क्राउन गैल गाँठ",
+          "info_en": "Crown gall tumour: labelled part of the illustration “Crown gall disease and its use”. Illustrative, not to scale.",
+          "info_hi": "क्राउन गैल गाँठ: “क्राउन गैल रोग और उसका उपयोग” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 82,
+          "anchor_x": 820,
+          "anchor_y": 220,
+          "en": "Stem",
+          "hi": "तना",
+          "info_en": "Stem: labelled part of the illustration “Crown gall disease and its use”. Illustrative, not to scale.",
+          "info_hi": "तना: “क्राउन गैल रोग और उसका उपयोग” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 150,
+          "anchor_x": 1100,
+          "anchor_y": 430,
+          "en": "Agrobacterium",
+          "hi": "एग्रोबैक्टीरियम",
+          "info_en": "Agrobacterium: labelled part of the illustration “Crown gall disease and its use”. Illustrative, not to scale.",
+          "info_hi": "एग्रोबैक्टीरियम: “क्राउन गैल रोग और उसका उपयोग” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        },
+        {
+          "w": 250,
+          "h": 66,
+          "x": 14,
+          "y": 218,
+          "anchor_x": 250,
+          "anchor_y": 540,
+          "en": "Gene transfer",
+          "hi": "जीन-स्थानांतरण",
+          "info_en": "Gene transfer: labelled part of the illustration “Crown gall disease and its use”. Illustrative, not to scale.",
+          "info_hi": "जीन-स्थानांतरण: “क्राउन गैल रोग और उसका उपयोग” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
+        }
+      ]
+    }
+  }
+}

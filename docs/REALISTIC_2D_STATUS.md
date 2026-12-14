@@ -521,13 +521,13 @@ Layout: the study is a fixed block like the key, so the picture gives way first 
 
 Gates: `qa/realistic_plates.py` checks that every study is keyed to a placed plate, is bilingual and 260–900 characters per language; `qa/flipbook_layout.js` checks that a study is never printed together with the figure note and never mounted empty.
 
-## Plate approval — 2026-11-24
+## Plate technical QA and approval — updated 2026-12-13
 
-The reader is now 2D-only and every one of the **278** realistic plates it can show has been approved by the repository owner after automated technical verification. The register is `src/plate_approval.json` and the human-readable report is `docs/PLATE_APPROVAL.md`; `python3 qa/plate_approval.py --check` and `node qa/plate_approval_browser.js` keep it honest.
+This entry supersedes the earlier 278-plate approval snapshot. The active reader set is now **443 plates across 345 sections in 33 chapters**, with **2,021 bilingual labels**, **443 provenance records**, native WebP/PNG/JPEG dimensions, and **7 byte-preserved retirements** excluded from active approval. The register is `src/plate_approval.json` (schema v2) and the generated report is `docs/PLATE_APPROVAL.md`; `python3 qa/plate_approval.py --check` and `node qa/plate_approval_browser.js` verify exact parity and Chromium decoding.
 
-Verified for every plate: WebP header and dimensions (1408×768, 1258×698 or 1376×768), a unique SHA-256, a mapping to at least one of the 33 chapters / 266 sections, and 1,246 bilingual labels whose boxes stay inside the 1408×768 authoring space. Only `rx/*.webp` files are mapped, so the legacy composite line diagrams can no longer be offered as a reading image. One Hindi label was corrected during verification (`rx/decomposition.webp`, *Tongs* → `चिमटा`).
+The v2 reconciler never grants human approval. It carries forward owner approval only for the **407 byte-identical** plates already approved in the prior register. The **36 canonical Tissues plates** have pixel-overlay technical QA for all **175 pins**, but remain **PENDING owner approval**, **PENDING teacher/subject approval**, and **REQUIRE owner distribution clearance** for Hariom/Litmus source material. Teacher/subject review remains a separate track for every plate; provenance is not a substitute for rights clearance.
 
-The reader badge now reads **APPROVED 2D PLATE · स्वीकृत 2D पटल** with the footnote **Labels verified · लेबल सत्यापित**. This approval is technical and product-level: it is **not** a claim of scientific, medical or teacher review, which remains a separate track.
+Because one global badge cannot truthfully describe mixed per-plate approval states, the reader now says **TECH-QA 2D PLATE · तकनीकी QA 2D पटल** and explicitly notes that subject review and source clearance are tracked separately. See `docs/PLATE_APPROVAL.md` for per-chapter counts and reproduction commands.
 
 ## Unified `Sci-flip` repository restoration (274 / 274 plates & full modular source)
 

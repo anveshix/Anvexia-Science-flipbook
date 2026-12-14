@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Exercise the ZIP audit against missing/corrupted plates and extracted HTTP assets.
+"""Exercise the ZIP audit against missing/corrupted native plates and HTTP extraction.
 
 Run after `npm run publish`; skip if no archive exists in a normal source-only QA run.
 """
+from collections import Counter
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -23,8 +24,15 @@ if not ZIP.is_file():
     raise SystemExit(0)
 
 mapping = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))["assets"]
-webps = sorted({"assets/2d/" + name for sections in mapping.values() for files in sections.values() for name in files})
-assert webps, "No WebP assets in runtime mapping"
+plates = sorted({"assets/2d/" + name for sections in mapping.values() for files in sections.values() for name in files})
+assert len(plates) == 404, f"Expected 404 active plates, got {len(plates)}"
+assert all(n.endswith(".webp") for n in plates), "Active reader must ship native WebP only"
+manifest = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
+prelabeled_webp = next("assets/2d/" + n for n, meta in manifest["plateMeta"].items()
+                       if meta.get("prelabeled") and "assets/2d/" + n in plates)
+candidate_webp = next("assets/2d/" + n for n, meta in manifest["plateMeta"].items()
+                      if meta.get("qualityClass") == "cell-direction-original-candidate")
+formats = Counter(Path(n).suffix.lower() for n in plates)
 
 
 def audit(path):
@@ -42,10 +50,16 @@ with TemporaryDirectory(prefix="sciflip-package-test-") as tmp:
     missing_zip = audit(tmp / "does-not-exist.zip")
     assert missing_zip.returncode != 0 and "Required ZIP missing" in missing_zip.stderr
     with zipfile.ZipFile(ZIP) as src:
-        jpeg = next(n for n in src.namelist() if n.startswith("assets/2d/") and n.endswith(".jpg"))
-    for kind, target, expected in (("missing-webp", webps[0], "ZIP missing"),
-                                   ("corrupt-webp", webps[0], "ZIP content mismatch"),
-                                   ("missing-jpeg", jpeg, "ZIP JPEG set mismatch")):
+        legacy_jpeg = next(n for n in src.namelist() if n.startswith("assets/2d/") and
+                           not n.startswith("assets/2d/rx/") and n.endswith(".jpg"))
+    cases = (
+        ("missing-plate", plates[0], "ZIP missing"),
+        ("corrupt-plate", plates[0], "ZIP content mismatch"),
+        ("missing-prelabeled-webp", prelabeled_webp, "ZIP missing"),
+        ("corrupt-original-candidate-webp", candidate_webp, "ZIP content mismatch"),
+        ("missing-legacy-jpeg", legacy_jpeg, "ZIP legacy JPEG set mismatch"),
+    )
+    for kind, target, expected in cases:
         modified = tmp / (kind + ".zip")
         with zipfile.ZipFile(ZIP) as src, zipfile.ZipFile(modified, "w", zipfile.ZIP_STORED) as dst:
             for info in src.infolist():
@@ -62,12 +76,13 @@ with TemporaryDirectory(prefix="sciflip-package-test-") as tmp:
     extracted = tmp / "extracted"
     with zipfile.ZipFile(ZIP) as z:
         z.extractall(extracted)
-        jpeg_refs = sorted(n for n in z.namelist() if n.startswith("assets/2d/") and n.endswith(".jpg"))
+        legacy_jpegs = sorted(n for n in z.namelist() if n.startswith("assets/2d/") and
+                              not n.startswith("assets/2d/rx/") and n.endswith(".jpg"))
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(extracted)))
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        for ref in ["index.html", *jpeg_refs, *webps]:
+        for ref in dict.fromkeys(["index.html", *legacy_jpegs, *plates]):
             with urlopen(f"http://127.0.0.1:{server.server_port}/" + ref, timeout=5) as response:
                 assert response.read() == (ROOT / ref).read_bytes(), ref
     finally:
@@ -75,4 +90,6 @@ with TemporaryDirectory(prefix="sciflip-package-test-") as tmp:
         server.server_close()
         thread.join()
 
-print(f"PASS publish_archive_regression: missing ZIP, missing JPEG/WebP and altered WebP rejected; extracted HTTP serves index + {len(jpeg_refs)} JPEGs + {len(webps)} WebPs byte-for-byte")
+print(f"PASS publish_archive_regression: missing ZIP/JPEG/pre-labelled WebP and altered candidate WebP rejected; "
+      f"extracted HTTP serves index + {len(legacy_jpegs)} legacy JPEGs + {len(plates)} active plates "
+      f"{dict(sorted(formats.items()))} byte-for-byte")

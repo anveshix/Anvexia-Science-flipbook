@@ -40,6 +40,13 @@ CURATED_UPDATES = [
          status="syllabus-2026-27"),
 ]
 
+# Tissues has hand-reviewed NCERT assessment items, complete vocabulary
+# definitions and section-specific visual metadata. A generic compiler pass
+# must enrich its declarative syllabus rows, never flatten those fields.
+CURATED_OVERLAYS = {
+    "c9_tissues": json.loads((ROOT / "authoring/tissues_overlay.json").read_text(encoding="utf-8")),
+}
+
 ORDER_IX = ["c9_exploration", "c9_cell", "c9_tissues", "c9_motion", "c9_mixtures",
             "c9_forces", "c9_work_energy", "c9_atom", "c9_atomic_foundations",
             "c9_sound", "c9_reproduction9", "c9_diversity", "c9_earth"]
@@ -239,6 +246,22 @@ def build_spread(ch, i, t):
                    controls=ch["params"], readouts=ch["readouts"], params={}))
     if t["status"] != "assessed":
         sp["status"] = t["status"]
+    overlay_pack = CURATED_OVERLAYS.get(ch["id"])
+    if overlay_pack:
+        reviewed = overlay_pack["spreads"][t["sec"]]
+        reviewed_scene = reviewed.get("scene", {})
+        custom_lab = "controls" in reviewed_scene or "readouts" in reviewed_scene
+        if custom_lab:
+            assert "controls" in reviewed_scene and "readouts" in reviewed_scene, (
+                f"{ch['id']} {t['sec']}: custom lab needs both controls and readouts")
+        scene_controls, scene_readouts = sp["scene"]["controls"], sp["scene"]["readouts"]
+        sp.update(json.loads(json.dumps(reviewed, ensure_ascii=False)))
+        if custom_lab:
+            sp["_customLab"] = True
+        else:
+            sp["scene"]["controls"], sp["scene"]["readouts"] = scene_controls, scene_readouts
+        assert sp["predict"]["a"] == sp["predictHi"]["a"] == overlay_pack["answerPositions"][i]
+        assert len(sp["predict"]["options"]) == len(sp["predictHi"]["options"]) == 3
     return sp
 
 
@@ -414,14 +437,15 @@ def main():
         spreads = []
         for i, t in enumerate(c["topics"]):
             sp = build_spread(c, i, t)
-            sp["scene"]["controls"] = {"__ref__": f"LAB[{js(c['id'])}].controls"}
-            sp["scene"]["readouts"] = {"__ref__": f"LAB[{js(c['id'])}].readouts"}
+            if not sp.pop("_customLab", False):
+                sp["scene"]["controls"] = {"__ref__": f"LAB[{js(c['id'])}].controls"}
+                sp["scene"]["readouts"] = {"__ref__": f"LAB[{js(c['id'])}].readouts"}
             spreads.append(sp)
         # emit spread array with function-valued control labels
         lines.append(f"  LAB[{js(c['id'])}] = " + emit_lab(ctrl, rd) + ";")
         def emit(v, ind=2):
-            # compact: this file is generated, and the 5,000,000-byte initial
-            # payload cap is the real budget for chapter text.
+            # Compact chapter text keeps the offline single-file payload within
+            # build.py's 7,600,000-byte budget.
             pad = ""
             if isinstance(v, dict):
                 if "__ref__" in v:
@@ -446,18 +470,26 @@ def main():
             if isinstance(v, (int, float)):
                 return str(v)
             return js(v)
-        fx = json.dumps(spreads[0]["formula"], ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-        for sp in spreads[1:]:
-            assert json.dumps(sp["formula"], ensure_ascii=False, separators=(",", ":"), sort_keys=True) == fx
-        lines.append("  FX[" + js(fx) + "] = " + js(fx) + ";")
+        # Most chapters share one formula card; curated chapters may use one
+        # per section. Intern every distinct object with the exact key used by
+        # emit(), otherwise a missing FX entry silently drops the formula.
+        formulas = []
+        for sp in spreads:
+            fx = json.dumps(sp["formula"], ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+            if fx not in formulas:
+                formulas.append(fx)
+        for fx in formulas:
+            lines.append("  FX[" + js(fx) + "] = " + emit(json.loads(fx)) + ";")
         lines.append(f"  WORLDS[{js(c['id'])}] = {emit(spreads)}.map(WY);")
         # The pack's quiz array is exactly the spread predictions under another
         # name. Emitting it as a literal shipped every question twice (275 kB
         # across the book) for no reader benefit, so the pack derives it from
         # WORLDS at load time: same items, same order, one copy in the bundle.
         sections = [dict(id=t["sec"], en=t["en"], hi=t["hi"], spread=i, color=c["color"]) for i, t in enumerate(c["topics"])]
+        overlay_topics = CURATED_OVERLAYS.get(c["id"], {}).get("spreads", {})
         groups = [dict(id=t["sec"], en=t["en"], hi=t["hi"], color=c["color"], spread=i,
-                       desc=t["fact"][:48]) for i, t in enumerate(c["topics"])]
+                       desc=overlay_topics.get(t["sec"], {}).get("groupDesc", t["fact"][:48]))
+                  for i, t in enumerate(c["topics"])]
         pack = dict(
             id=c["id"], cls=c["cls"], title=c["en"], titleHi=c["hi"], source=c["source"],
             generated_by=f"EduVerse · CBSE 2026-27 · {c['en']} · {CREDIT}",
@@ -502,7 +534,41 @@ def main():
         total_spreads=sum(len(c["topics"]) for c in chapters))) + ";")
     lines.append("})();")
     out = ROOT / "src" / "chapters_generated.js"
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    generated = "\n".join(lines) + "\n"
+    only = sys.argv[2] if len(sys.argv) == 3 and sys.argv[1] == "--chapter" else None
+    if len(sys.argv) > 1 and not only:
+        raise SystemExit("usage: python3 tools/build_chapters.py [--chapter CHAPTER_ID]")
+    if only:
+        # Surgical regeneration for a reviewed chapter: compare and replace
+        # complete chapter objects, never shifted line numbers from a full run.
+        marker = f"  LAB[{js(only)}] = "
+        start = generated.index(marker)
+        pack_token = f"CHAPTER_PACKS[{js(only)}] = "
+        end = generated.index("\n", generated.index(pack_token, start)) + 1
+        block = generated[start:end]
+        current = out.read_text(encoding="utf-8")
+        old_start = current.index(marker)
+        next_lab = current.find("\n  LAB[", old_start + len(marker))
+        if next_lab < 0:
+            raise SystemExit(f"cannot find chapter boundary after {only}")
+        old_end = next_lab + 1
+        if pack_token not in current[old_start:old_end]:
+            raise SystemExit(f"chapter pack missing inside {only} boundary")
+        updated = current[:old_start] + block + current[old_end:]
+        # The summary feeds adaptive practice. Refresh only its single emitted
+        # line as well; leaving the old chapter count here makes a surgical
+        # regeneration internally inconsistent even when every WORLDS block is right.
+        summary_token = "  window.EV_SYLLABUS = "
+        new_summary_start = generated.index(summary_token)
+        new_summary_end = generated.index("\n", new_summary_start)
+        old_summary_start = updated.index(summary_token)
+        old_summary_end = updated.index("\n", old_summary_start)
+        updated = (updated[:old_summary_start] + generated[new_summary_start:new_summary_end]
+                   + updated[old_summary_end:])
+        out.write_text(updated, encoding="utf-8")
+        print(f"CHAPTER {only} regenerated in place · {len(block.encode('utf-8'))} bytes · EV_SYLLABUS summary refreshed")
+        return
+    out.write_text(generated, encoding="utf-8")
 
     # ---- coverage ledger --------------------------------------------------
     total = sum(len(c["topics"]) for c in chapters)

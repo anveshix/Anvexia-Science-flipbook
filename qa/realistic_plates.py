@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """QA for realistic plates imported by tools/import_realistic_plates.py.
 
-Checks: every mapped file exists and is an 11:6 (1408x768-space) WebP; every mapped
-chapter/section exists in the runtime chapter data; every placement has
-bilingual anchored labels inside the image; chips never overlap; the
-generated composite plates are kept as fallbacks (never deleted).
+Checks: every mapped WebP/PNG/JPEG exists, is untruncated and matches its real
+pixel metadata; authored boxes/anchors fit the independent label space; every
+chapter/section and bilingual study is real; active plates have explicit provenance;
+retirements are hash-verified; generated composite fallbacks are never deleted.
 """
-import csv
+import hashlib
 import json
 import re
 import struct
 import sys
 from pathlib import Path
+from collections import Counter
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+from plate_formats import ALLOWED_EXTENSIONS, image_size
 
 ROOT = Path(__file__).resolve().parent.parent
 data = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
@@ -22,8 +26,10 @@ errors = []
 # their section while keeping their own bilingual metadata.
 local = json.loads((ROOT / "src/local_illustrations.json").read_text(encoding="utf-8"))
 local_files = set()
-with (ROOT / "ROLLOUT_STATUS.csv").open(encoding="utf-8-sig", newline="") as f:
-    runtime_sections = {(r["chapter_id"], r["section"]) for r in csv.DictReader(f)}
+# ROLLOUT_STATUS.csv is a preserved 288-row legacy-composite snapshot, not the
+# active 345-section universe. Local/native plates may live in expanded sections.
+runtime_sections = {(chapter, section) for chapter, sections in data["assets"].items()
+                    for section in sections}
 for chapter, sections in local["assets"].items():
     for section, names in sections.items():
         if (chapter, section) not in runtime_sections:
@@ -39,58 +45,81 @@ if local_files != set(local["labels"]):
     errors.append("local label keys differ from local plate files")
 
 
-def webp_size(b):
-    if b[:4] != b"RIFF" or b[8:12] != b"WEBP":
-        return None
-    chunk = b[12:16]
-    if chunk == b"VP8X":
-        return 1 + int.from_bytes(b[24:27], "little"), 1 + int.from_bytes(b[27:30], "little")
-    if chunk == b"VP8 ":
-        w, h = struct.unpack("<HH", b[26:30]); return w & 0x3FFF, h & 0x3FFF
-    if chunk == b"VP8L":
-        v = int.from_bytes(b[21:25], "little"); return (v & 0x3FFF) + 1, ((v >> 14) & 0x3FFF) + 1
-    return None
-
-
 # chapter/section universe from the generated chapter source + the app's built-in asset map
 src = (ROOT / "src/app.js").read_text(encoding="utf-8")
 gen = (ROOT / "src/chapters_generated.js").read_text(encoding="utf-8")
 known = set(re.findall(r'"(c(?:9|10)_[a-z0-9_]+)"', src + gen))
 
-files, n_labels = set(), 0
+placements, n_labels = set(), 0
+active_files, plate_meta = set(), data.get("plateMeta") or {}
 for wid, secs in data["assets"].items():
     if wid not in known:
         errors.append(f"unknown chapter {wid}")
     for sec, fl in secs.items():
+        if not isinstance(fl, list) or not fl or len(fl) != len(set(fl)):
+            errors.append(f"{wid}/{sec}: plate list is empty or has duplicates")
         for f in fl:
             p = ROOT / "assets/2d" / f if f.startswith("rx/") else ROOT / "assets/2d" / wid / f
-            if not f.startswith("rx/"):
-                errors.append(f"{wid}/{f}: imported plates must live in the shared store assets/2d/rx/")
-            if not p.exists():
-                errors.append(f"missing {wid}/{f}"); continue
-            dim = webp_size(p.read_bytes()[:40])
-            if not dim or abs(dim[0] / dim[1] / (1408 / 768) - 1) > 0.05 or dim[0] < 1200:
-                errors.append(f"{wid}/{f} is not a landscape ~11:6 WebP (labels follow the image aspect): {dim}")
-            files.add(f"{wid}/{f}")
-            if not data["labels"].get(f):
-                errors.append(f"no labels for {f}")
+            if not f.startswith("rx/") or Path(f).name != f[3:] or Path(f).suffix.lower() not in ALLOWED_EXTENSIONS:
+                errors.append(f"{wid}/{f}: imported plates need a safe shared assets/2d/rx/ path")
+                continue
+            if not p.is_file():
+                errors.append(f"missing {wid}/{f}")
+                continue
+            active_files.add(f)
+            placements.add((wid, sec, f))
+            try:
+                kind, width, height = image_size(p.read_bytes(), f)
+            except ValueError as exc:
+                errors.append(f"{wid}/{f}: invalid or truncated image: {exc}")
+                continue
+            meta = plate_meta.get(f)
+            if not meta:
+                errors.append(f"{f}: missing plateMeta")
+            elif (meta.get("format"), meta.get("width"), meta.get("height")) != (kind, width, height):
+                errors.append(f"{f}: plateMeta {meta} != decoded {kind} {width}x{height}")
+            is_prelabeled = bool(meta and meta.get("prelabeled"))
+            if is_prelabeled and data["labels"].get(f) != []:
+                errors.append(f"pre-labelled art must have zero runtime labels: {f}")
+            elif not is_prelabeled and not data["labels"].get(f):
+                errors.append(f"no external-arrow labels for {f}")
+            if meta and meta.get("labelMode") != ("printed-on-art" if is_prelabeled else "external-arrows-v1"):
+                errors.append(f"labelMode/prelabeled mismatch: {f}")
+
+if set(plate_meta) != active_files:
+    errors.append(f"plateMeta/active mismatch: extra={sorted(set(plate_meta)-active_files)[:3]}, "
+                  f"missing={sorted(active_files-set(plate_meta))[:3]}")
+if set(data["labels"]) != active_files:
+    errors.append("label keys must equal the active plate set")
 
 for key, specs in data["labels"].items():
     if key in labels or not key.startswith("rx/"):
         errors.append(f"label key collides with label_data.json: {key}")
     boxes = []
+    meta = plate_meta.get(key) or {}
+    lw, lh = meta.get("labelWidth", 1408), meta.get("labelHeight", 768)
+    if not (isinstance(lw, int) and isinstance(lh, int) and lw > 0 and lh > 0):
+        errors.append(f"{key}: invalid label space {lw}x{lh}")
+        continue
     for s in specs:
         n_labels += 1
         if not (s.get("en") and s.get("hi") and s.get("info_en") and s.get("info_hi")):
             errors.append(f"{key}: missing bilingual text")
-        if not (0 <= s["x"] and s["x"] + s["w"] <= 1408 and 0 <= s["y"] and s["y"] + s["h"] <= 768):
-            errors.append(f"{key}: chip outside image")
-        if not (0 <= s["anchor_x"] <= 1408 and 0 <= s["anchor_y"] <= 768):
-            errors.append(f"{key}: anchor outside image")
-        for b in boxes:
-            if s["x"] < b["x"] + b["w"] and b["x"] < s["x"] + s["w"] and s["y"] < b["y"] + b["h"] and b["y"] < s["y"] + s["h"]:
-                errors.append(f"{key}: chips overlap ({s['en']} / {b['en']})")
-        boxes.append(s)
+        if not (isinstance(s.get("anchor_x"), (int, float)) and isinstance(s.get("anchor_y"), (int, float))
+                and 0 <= s["anchor_x"] <= lw and 0 <= s["anchor_y"] <= lh):
+            errors.append(f"{key}: external-arrow anchor outside image")
+        # x/y/w/h are retained only on historical imported records for audit;
+        # v3 external callouts need anchors alone and never render boxes on art.
+        present = [k in s for k in ("x", "y", "w", "h")]
+        if any(present) and not all(present):
+            errors.append(f"{key}: partial legacy box geometry")
+        elif all(present):
+            if not (0 <= s["x"] and s["x"] + s["w"] <= lw and 0 <= s["y"] and s["y"] + s["h"] <= lh):
+                errors.append(f"{key}: historical box outside label space")
+            for b in boxes:
+                if s["x"] < b["x"] + b["w"] and b["x"] < s["x"] + s["w"] and s["y"] < b["y"] + b["h"] and b["y"] < s["y"] + s["h"]:
+                    errors.append(f"{key}: historical boxes overlap ({s['en']} / {b['en']})")
+            boxes.append(s)
 
 # Figure study: the reading that fills the band under the figure key on the
 # right page. Bilingual, keyed to a plate that is actually placed, and long
@@ -115,7 +144,7 @@ def script_errors(where, study):
 
 n_study = 0
 for key, study in data.get("figureStudy", {}).items():
-    if f"{key}" not in {f.split("/", 1)[1] for f in files}:
+    if key not in active_files:
         errors.append(f"figure study for an unplaced plate: {key}")
         continue
     if not (study.get("en") and study.get("hi")):
@@ -175,18 +204,92 @@ if unscoped:
     errors.append(f"{len(unscoped)} shared-plate sections have no reading of their own, "
                   f"e.g. {', '.join(unscoped[:4])}")
 
-# one copy per image: the store holds exactly the referenced files, no per-chapter copies
-store = {"rx/" + p.name for p in (ROOT / "assets/2d/rx").glob("*")}
-if store != {f.split("/", 1)[1] for f in files}:
-    errors.append(f"shared store mismatch: unreferenced {sorted(store - {f.split('/', 1)[1] for f in files})[:3]}")
+# One copy per image. Retired art remains only when its record explicitly says
+# bytesPreserved; shared-placement removals must retain their other real uses.
+retired = data.get("retiredPlates") or {}
+if active_files & set(retired):
+    errors.append(f"retired plates are still active: {sorted(active_files & set(retired))[:3]}")
+preserved_retired = set()
+for f, row in sorted(retired.items()):
+    p = ROOT / "assets/2d" / f
+    if not row.get("reason") or not row.get("retiredAt") or not row.get("formerPlacements"):
+        errors.append(f"{f}: incomplete retirement record")
+    if row.get("bytesPreserved"):
+        preserved_retired.add(f)
+        if not p.is_file():
+            errors.append(f"{f}: byte-preserved retirement missing from disk")
+            continue
+        raw = p.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != row.get("sha256") or len(raw) != row.get("bytes"):
+            errors.append(f"{f}: retired bytes/hash do not match record")
+        try:
+            _kind, width, height = image_size(raw, f)
+            if (width, height) != (row.get("width"), row.get("height")):
+                errors.append(f"{f}: retired dimensions do not match record")
+        except ValueError as exc:
+            errors.append(f"{f}: invalid retired image: {exc}")
+    for replacement in row.get("replacementPlates") or []:
+        if replacement not in active_files:
+            errors.append(f"{f}: replacement is not active: {replacement}")
+
+placed_by_retired_check = {}
+for wid, sections in data["assets"].items():
+    for sec, plates in sections.items():
+        for f in plates:
+            placed_by_retired_check.setdefault(f, set()).add(f"{wid}/{sec}")
+for row in data.get("removedPlacements") or []:
+    f, wid, sec = row.get("plate"), row.get("chapter"), str(row.get("formerSection"))
+    former = f"{wid}/{sec}"
+    if former in placed_by_retired_check.get(f, set()):
+        errors.append(f"removed placement is still active: {f} at {former}")
+    actual_retained = sorted(placed_by_retired_check.get(f, set()))
+    if sorted(row.get("retainedPlacements") or []) != actual_retained:
+        errors.append(f"{f}: retainedPlacements drift after removing {former}")
+    if f in active_files and hashlib.sha256((ROOT / "assets/2d" / f).read_bytes()).hexdigest() != row.get("sha256"):
+        errors.append(f"{f}: shared-placement removal hash mismatch")
+
+store = {f"rx/{p.name}" for p in (ROOT / "assets/2d/rx").iterdir() if p.is_file()}
+if store != active_files | preserved_retired:
+    errors.append(f"shared store mismatch: unclassified={sorted(store-active_files-preserved_retired)[:3]}, "
+                  f"missing={sorted((active_files|preserved_retired)-store)[:3]}")
 stale = list((ROOT / "assets/2d").glob("*/rx-*"))
 if stale:
     errors.append(f"{len(stale)} stale per-chapter copies, e.g. {stale[0]}")
+
 credited = set(data.get("credits", {}))
+if credited != active_files:
+    errors.append(f"active credit coverage mismatch: missing={len(active_files-credited)}, "
+                  f"extra={len(credited-active_files)}; e.g. {sorted(active_files-credited)[:3]}")
 creds_md = (ROOT / "CREDITS.md").read_text(encoding="utf-8")
-for f in credited:
+for f in sorted(credited | set(retired)):
     if f not in creds_md:
-        errors.append(f"licence credit for {f} missing from CREDITS.md")
+        errors.append(f"licence/provenance credit for {f} missing from CREDITS.md")
+
+# Native NCERT mirrors are inactive quality holds. Their historical pixels and
+# metadata remain fully auditable, but none may leak back into active display.
+native_source_path = ROOT / "authoring/tissues_source/asset_sources.json"
+held_plates = (data.get("qualityHold") or {}).get("plates") or {}
+if native_source_path.exists():
+    native_sources = json.loads(native_source_path.read_text(encoding="utf-8"))["assets"]
+    for row in native_sources:
+        f = row["file"]
+        raw = (ROOT / "assets/2d" / f).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != row["sha256"] or len(raw) != row["bytes"]:
+            errors.append(f"{f}: native source bytes changed")
+        if f in active_files or (retired.get(f) or {}).get("qualityHold") != "NCERT_MIRROR_HOLD":
+            errors.append(f"{f}: NCERT mirror must be inactive in NCERT_MIRROR_HOLD")
+        meta = (held_plates.get(f) or {}).get("plateMeta") or {}
+        if meta.get("background") != "paper" or (meta.get("labelWidth"), meta.get("labelHeight")) != (meta.get("width"), meta.get("height")):
+            errors.append(f"{f}: held native plate lost paper/native-pixel audit metadata")
+
+# Active plate lists plus explicit no-plate/hold policies cover all 345 sections.
+policy = data.get("sectionVisualPolicy") or {}
+policy_universe = {(wid, sec) for wid, rows in policy.items() for sec in rows}
+runtime_universe = {(wid, sec) for wid, rows in data["assets"].items() for sec in rows}
+explicit_empty = {(wid, sec) for wid, rows in policy.items() for sec, row in rows.items()
+                  if row.get("status") in {"ORIGINAL_REQUIRED_HOLD", "TEXT_OR_EXERCISE_NO_PLATE"}}
+if len(runtime_universe | policy_universe) != 345 or runtime_universe & explicit_empty:
+    errors.append("active placements and explicit visual policies do not partition the 345-section universe")
 
 # generated composites stay as fallbacks
 for key in labels:
@@ -196,9 +299,13 @@ for key in labels:
 if errors:
     print("FAIL realistic_plates:\n  " + "\n  ".join(errors[:40]))
     sys.exit(1)
-sections = sum(len(s) for s in data["assets"].values())
-print(f"PASS realistic_plates: {len(files)} placements · {len({f.split('/', 1)[1] for f in files})} unique WebP plates stored once · "
-      f"{sections} sections in {len(data['assets'])} chapters · {n_labels} anchored bilingual labels · "
-      f"{n_study} figure studies"
+sections = len(runtime_universe | policy_universe)
+plated_sections = len(runtime_universe)
+prelabeled_count = sum(bool(plate_meta[f].get("prelabeled")) for f in active_files)
+kinds = dict(sorted(Counter(plate_meta[f]["format"] for f in active_files).items()))
+print(f"PASS realistic_plates: {len(placements)} placements · {len(active_files)} active plates stored once {kinds} · "
+      f"{len(preserved_retired)} byte-preserved retirements · {sections} sections ({plated_sections} plated + {sections-plated_sections} explicit holds/text) in {len(data['assets'])} chapters · "
+      f"{len(credited)} provenance records · {n_labels} anchored bilingual labels · "
+      f"{n_study} figure studies · {prelabeled_count} pre-labelled plates with runtime labels suppressed"
       + (f" (+{n_section_study} section-scoped)" if n_section_study else "")
       + f" · {len(labels)} generated fallbacks intact")

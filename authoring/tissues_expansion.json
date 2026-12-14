@@ -1,0 +1,2623 @@
+{
+  "schema": "anvexia/tissues-expansion/v1",
+  "topics": {
+    "3.5": {
+      "id": "c9_tissues_3_5",
+      "en": "Activity 3.1: Testing where onion roots grow",
+      "hi": "गतिविधि 3.1: प्याज की जड़ें कहाँ से बढ़ती हैं",
+      "short": "Onion-root tip experiment",
+      "concept": "Design a fair test with two onion bulbs resting over water-filled jars as in Fig. 3.1. Let both bulbs grow roots and measure root length from the bulb base on Days 1, 2 and 3. On Day 3, cut about 1 cm from every root tip of the bulb in Jar B while leaving Jar A intact. Continue the same water and light conditions and measure both jars on Days 4–7. ¶ Compare the two trends instead of judging from appearance alone. If intact Jar A roots lengthen while cut Jar B roots stop increasing in length, the evidence localises the growth zone at the root tip. The next spreads analyse the data table, graph and shoot-tip comparison.",
+      "conceptHi": "जल से भरे दो जारों पर प्याज के दो कन्द रखकर चित्र 3.1 की भाँति निष्पक्ष परीक्षण बनाइए। दोनों में जड़ें उगने दीजिए और दिन 1, 2 तथा 3 को कन्द के आधार से जड़ की लंबाई मापिए। तीसरे दिन जार बी की प्रत्येक जड़ का लगभग 1 सेमी शीर्ष काटिए, जार ए को अछूता रहने दीजिए। जल और प्रकाश समान रखते हुए दिन 4–7 तक माप जारी रखिए। ¶ केवल दिखावे से नहीं, दोनों रुझानों की तुलना कीजिए। यदि जार ए की अछूती जड़ें लंबी होती रहें और जार बी की कटी जड़ों की लंबाई न बढ़े, तो प्रमाण वृद्धि-क्षेत्र को मूल शीर्ष पर स्थित बताता है। अगले प्रसंगों में आँकड़ा-तालिका, आलेख और प्ररोह शीर्ष की तुलना है।",
+      "fact": "Cutting about 1 cm from Jar B root tips on Day 3 stops their further increase in length, whereas intact Jar A roots continue growing.",
+      "factHi": "तीसरे दिन जार बी के मूल शीर्षों का लगभग 1 सेमी भाग काटने पर उनकी लंबाई बढ़नी रुक जाती है, जबकि जार ए की अछूती जड़ें बढ़ती रहती हैं।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Jar A: intact tips",
+          "जार ए: अछूते शीर्ष",
+          "The comparison bulb whose apical meristems remain present throughout the investigation.",
+          "तुलना-कन्द जिसके शीर्षस्थ विभज्योतक पूरी जाँच में सुरक्षित रहते हैं।"
+        ],
+        [
+          "Jar B: cut tips",
+          "जार बी: कटे शीर्ष",
+          "The experimental bulb whose terminal 1 cm of each root is removed on Day 3.",
+          "प्रयोग-कन्द जिसकी प्रत्येक जड़ का अग्रभाग तीसरे दिन हटाया जाता है।"
+        ],
+        [
+          "Independent variable",
+          "स्वतंत्र चर",
+          "The one deliberate difference between jars: whether the root tips are cut or left intact.",
+          "दोनों जारों में जानबूझकर किया गया एकमात्र अंतर: मूल शीर्ष कटे हैं या अछूते हैं।"
+        ],
+        [
+          "Root length",
+          "मूल लंबाई",
+          "The dependent measurement in centimetres from the base of the bulb on each observation day.",
+          "प्रत्येक अवलोकन-दिन कन्द के आधार से सेंटीमीटर में मापा जाने वाला निर्भर माप।"
+        ],
+        [
+          "Fair comparison",
+          "निष्पक्ष तुलना",
+          "Water, bulb condition and environment are kept alike so the tip treatment explains the difference.",
+          "जल, कन्द की दशा और वातावरण समान रखे जाते हैं ताकि अंतर का कारण शीर्ष-उपचार ही हो।"
+        ]
+      ],
+      "points": [
+        "Measure both jars on Days 1–3 before changing either bulb.",
+        "On Day 3 remove about 1 cm from Jar B root tips only.",
+        "Record Days 4–7 in Table 3.1 and compare trends with Fig. 3.2."
+      ],
+      "pointsHi": [
+        "किसी कन्द में बदलाव से पहले दिन 1–3 पर दोनों जारों की माप लें।",
+        "तीसरे दिन केवल जार बी के मूल शीर्षों का लगभग 1 सेमी भाग काटें।",
+        "दिन 4–7 के आँकड़े तालिका 3.1 में लिखें और चित्र 3.2 से रुझान की तुलना करें।"
+      ],
+      "figNote": "Fig. 3.1 compares intact and tip-cut onion bulbs; the treatment begins only after Day 3.",
+      "figNoteHi": "चित्र 3.1 अछूते और शीर्ष-कटे प्याज-कन्दों की तुलना करता है; उपचार तीसरे दिन के बाद ही शुरू होता है।",
+      "formula": [
+        "Root growth = change in root length ÷ elapsed days",
+        "ROOT GROWTH · मूल वृद्धि",
+        "समान अंतराल में जड़ की लंबाई के परिवर्तन की तुलना"
+      ],
+      "quiz": {
+        "q": "Why must Jar A remain uncut in Activity 3.1?",
+        "qHi": "गतिविधि 3.1 में जार ए को क्यों नहीं काटना चाहिए?",
+        "correct": "It is the comparison that shows normal root growth under the same conditions.",
+        "correctHi": "यह तुलना-जार है जो समान परिस्थितियों में सामान्य मूल वृद्धि दिखाता है।",
+        "d1": [
+          "It prevents water from entering Jar B.",
+          "यह जार बी में जल जाने से रोकता है।"
+        ],
+        "d2": [
+          "It removes all variable factors from the experiment.",
+          "यह प्रयोग के सभी चरों को समाप्त कर देता है।"
+        ],
+        "why": "Without an intact comparison, a slowdown caused by cutting could not be separated from other changes in conditions.",
+        "whyHi": "अछूती तुलना के बिना काटने से हुई मंदी को परिस्थितियों के अन्य बदलावों से अलग नहीं किया जा सकता।"
+      }
+    },
+    "3.6": {
+      "id": "c9_tissues_3_6_bgl_swamy",
+      "en": "Meet a Scientist: B. G. L. Swamy",
+      "hi": "वैज्ञानिक से मिलिए: बी. जी. एल. स्वामी",
+      "short": "B. G. L. Swamy",
+      "concept": "B. G. L. Swamy was an Indian botanist renowned for plant morphology, the study of form, and plant anatomy, the study of internal structure. His popular Kannada book Hasuru Honnu blends science, satire and culture while describing a botanical excursion through the forests of the Western Ghats. ¶ The book brings together plant descriptions, uses, conservation practices, botanical folklore and myths, showing that careful field observation can speak to both science and society. It received the Sahitya Akademi Award in 1978.",
+      "conceptHi": "बी. जी. एल. स्वामी पादप आकारिकी अर्थात बाहरी रूप के अध्ययन और पादप शारीरिकी अर्थात आंतरिक संरचना के अध्ययन के लिए प्रसिद्ध भारतीय वनस्पतिशास्त्री थे। उनकी लोकप्रिय कन्नड़ पुस्तक हसुरु होन्नु में विज्ञान, व्यंग्य और संस्कृति का मेल है तथा पश्चिमी घाट के वनों की वानस्पतिक यात्रा का वर्णन है। ¶ इस पुस्तक में पादपों का वर्णन, उपयोग, संरक्षण-पद्धतियाँ, वानस्पतिक लोककथाएँ और मिथक साथ आते हैं। यह दिखाता है कि सूक्ष्म क्षेत्र-अवलोकन विज्ञान और समाज दोनों से जुड़ सकता है। इसे 1978 में साहित्य अकादमी पुरस्कार मिला।",
+      "fact": "B. G. L. Swamy connected plant morphology and anatomy with conservation and culture in his award-winning Kannada book Hasuru Honnu.",
+      "factHi": "बी. जी. एल. स्वामी ने अपनी पुरस्कार-विजेता कन्नड़ पुस्तक हसुरु होन्नु में पादप आकारिकी और शारीरिकी को संरक्षण तथा संस्कृति से जोड़ा।",
+      "kind": "tree",
+      "terms": [
+        [
+          "Plant morphology",
+          "पादप आकारिकी",
+          "The branch of botany that studies the external form and arrangement of plant parts.",
+          "वनस्पतिशास्त्र की शाखा जो पादप-भागों के बाहरी रूप और व्यवस्था का अध्ययन करती है।"
+        ],
+        [
+          "Plant anatomy",
+          "पादप शारीरिकी",
+          "The branch that studies the internal arrangement of cells and tissues in plant organs.",
+          "वह शाखा जो पादप-अंगों में कोशिकाओं और ऊतकों की आंतरिक व्यवस्था का अध्ययन करती है।"
+        ],
+        [
+          "Western Ghats",
+          "पश्चिमी घाट",
+          "The biologically rich mountain region whose forests are described in Hasuru Honnu.",
+          "जैव-विविधता से समृद्ध पर्वत-क्षेत्र जिसके वनों का हसुरु होन्नु में वर्णन है।"
+        ],
+        [
+          "Hasuru Honnu",
+          "हसुरु होन्नु",
+          "Swamy’s Kannada work combining a forest excursion, science, satire, folklore and conservation.",
+          "स्वामी की कन्नड़ रचना जिसमें वन-यात्रा, विज्ञान, व्यंग्य, लोककथा और संरक्षण मिलते हैं।"
+        ],
+        [
+          "Sahitya Akademi Award",
+          "साहित्य अकादमी पुरस्कार",
+          "The literary honour received by Hasuru Honnu in 1978.",
+          "1978 में हसुरु होन्नु को प्राप्त साहित्यिक सम्मान।"
+        ]
+      ],
+      "points": [
+        "Morphology examines external plant form — anatomy examines internal tissues.",
+        "Hasuru Honnu records Western Ghats plants, their uses and conservation knowledge.",
+        "The Kannada book received the Sahitya Akademi Award in 1978."
+      ],
+      "pointsHi": [
+        "आकारिकी बाहरी पादप-रूप और शारीरिकी आंतरिक ऊतकों का अध्ययन करती है।",
+        "हसुरु होन्नु में पश्चिमी घाट के पादपों, उनके उपयोग और संरक्षण-ज्ञान का विवरण है।",
+        "कन्नड़ पुस्तक को 1978 में साहित्य अकादमी पुरस्कार मिला।"
+      ],
+      "figNote": "Portrait accompanying the chapter’s Meet a Scientist feature on B. G. L. Swamy.",
+      "figNoteHi": "बी. जी. एल. स्वामी पर पाठ्यपुस्तक के वैज्ञानिक-परिचय के साथ दिया गया चित्र।",
+      "formula": [
+        "External form → Morphology · Internal tissues → Anatomy",
+        "FIELD BOTANY · क्षेत्रीय वनस्पतिशास्त्र",
+        "बाहरी रूप और आंतरिक संरचना के पूरक अध्ययन"
+      ],
+      "quiz": {
+        "q": "Which fields formed the scientific basis of B. G. L. Swamy’s work?",
+        "qHi": "बी. जी. एल. स्वामी के कार्य का वैज्ञानिक आधार कौन-से क्षेत्र थे?",
+        "correct": "Plant morphology and plant anatomy.",
+        "correctHi": "पादप आकारिकी और पादप शारीरिकी।",
+        "d1": [
+          "Cardiac physiology and blood banking.",
+          "हृदय-कार्यिकी और रक्त-बैंकिंग।"
+        ],
+        "d2": [
+          "Chemical kinetics and metallurgy.",
+          "रासायनिक बलगतिकी और धातुकर्म।"
+        ],
+        "why": "The feature identifies him as a botanist known for contributions to plant morphology and anatomy.",
+        "whyHi": "परिचय में उन्हें पादप आकारिकी और शारीरिकी में योगदान के लिए जाना जाने वाला वनस्पतिशास्त्री बताया गया है।"
+      }
+    },
+    "3.7": {
+      "id": "c9_tissues_3_7_root_growth_data",
+      "en": "Reading the onion-root table and graph",
+      "hi": "प्याज-मूल की तालिका और आलेख पढ़ना",
+      "short": "Root-growth data",
+      "concept": "Table 3.1 organises root length by jar and day, with Days 1–7 across the columns. In the representative graph of Fig. 3.2, days lie on the horizontal axis and root length in centimetres on the vertical axis. Jar A and Jar B follow nearly the same rising line through Day 3. After Jar B’s tips are cut, its line becomes horizontal near 1.8 cm, while Jar A continues rising to about 5.7 cm on Day 7. ¶ A horizontal graph means zero further increase in measured length, not that the remaining root is dead. The divergence begins immediately after the only planned change, supporting the inference that continuously dividing cells at intact tips drive root elongation.",
+      "conceptHi": "तालिका 3.1 में जार और दिन के अनुसार मूल लंबाई व्यवस्थित है तथा दिन 1–7 स्तंभों में हैं। चित्र 3.2 के प्रतिनिधि आलेख में क्षैतिज अक्ष पर दिन और ऊर्ध्व अक्ष पर सेंटीमीटर में मूल लंबाई है। जार ए और जार बी दिन 3 तक लगभग एक ही बढ़ती रेखा पर चलते हैं। जार बी के शीर्ष काटने के बाद उसकी रेखा लगभग 1.8 सेमी पर समस्तरीय हो जाती है, जबकि जार ए दिन 7 पर लगभग 5.7 सेमी तक बढ़ता है। ¶ समस्तरीय आलेख का अर्थ मापी लंबाई में आगे वृद्धि शून्य होना है, यह नहीं कि शेष जड़ मृत है। अंतर एकमात्र नियोजित बदलाव के ठीक बाद शुरू होता है, जिससे अनुमान मिलता है कि अछूते शीर्ष की सतत विभाजित कोशिकाएँ मूल-दीर्घीकरण कराती हैं।",
+      "fact": "After Day 3, Jar B’s graph is flat near 1.8 cm while Jar A rises to about 5.7 cm by Day 7, isolating the effect of removing root tips.",
+      "factHi": "दिन 3 के बाद जार बी का आलेख लगभग 1.8 सेमी पर समतल रहता है जबकि जार ए दिन 7 तक लगभग 5.7 सेमी तक बढ़ता है, जिससे मूल शीर्ष हटाने का प्रभाव स्पष्ट होता है।",
+      "kind": "graph",
+      "terms": [
+        [
+          "Horizontal axis: days",
+          "क्षैतिज अक्ष: दिन",
+          "The time variable plotted from Day 1 through Day 7.",
+          "दिन 1 से दिन 7 तक अंकित समय-चर।"
+        ],
+        [
+          "Vertical axis: root length",
+          "ऊर्ध्व अक्ष: मूल लंबाई",
+          "The measured length in centimetres from the base of the bulb.",
+          "कन्द के आधार से सेंटीमीटर में मापी गई लंबाई।"
+        ],
+        [
+          "Rising Jar A line",
+          "जार ए की बढ़ती रेखा",
+          "Positive slope across all seven days shows continued elongation with intact meristems.",
+          "सातों दिनों की धनात्मक ढाल अछूते विभज्योतक के साथ सतत दीर्घीकरण दिखाती है।"
+        ],
+        [
+          "Flat Jar B line",
+          "जार बी की समतल रेखा",
+          "Zero slope after Day 3 shows no further length increase once tips are removed.",
+          "दिन 3 के बाद शून्य ढाल शीर्ष हटने पर लंबाई में आगे वृद्धि न होना दिखाती है।"
+        ],
+        [
+          "Divergence after treatment",
+          "उपचार के बाद अंतर",
+          "The separation between curves is the evidence linked to cutting the tips.",
+          "दोनों वक्रों के बीच अलगाव शीर्ष काटने से जुड़ा प्रमाण है।"
+        ]
+      ],
+      "points": [
+        "Plot days on the x-axis and root length in centimetres on the y-axis.",
+        "Both curves overlap until Day 3, before Jar B is cut.",
+        "A flat line after Day 3 means no added length, not disappearance of the root."
+      ],
+      "pointsHi": [
+        "दिनों को x-अक्ष और सेंटीमीटर में मूल लंबाई को y-अक्ष पर अंकित करें।",
+        "जार बी काटने से पहले दिन 3 तक दोनों वक्र लगभग मिलते हैं।",
+        "दिन 3 के बाद समतल रेखा का अर्थ लंबाई न बढ़ना है, जड़ का गायब होना नहीं।"
+      ],
+      "figNote": "Fig. 3.2 plots the two treatments; Table 3.1 is the blank record for your own measurements.",
+      "figNoteHi": "चित्र 3.2 दोनों उपचारों का आलेख है; तालिका 3.1 आपके स्वयं के मापों के लिए रिक्त अभिलेख है।",
+      "formula": [
+        "Slope = Δroot length ÷ Δdays",
+        "GRAPH READING · आलेख-पठन",
+        "शून्य ढाल अर्थात मापी लंबाई में आगे वृद्धि नहीं"
+      ],
+      "quiz": {
+        "q": "What does the horizontal portion of Jar B’s graph after Day 3 show?",
+        "qHi": "दिन 3 के बाद जार बी के आलेख का समस्तरीय भाग क्या दिखाता है?",
+        "correct": "Root length stops increasing after the tips are cut.",
+        "correctHi": "शीर्ष काटने के बाद मूल लंबाई बढ़नी रुक जाती है।",
+        "d1": [
+          "The roots grow at a constant negative rate.",
+          "जड़ें स्थिर ऋणात्मक दर से बढ़ती हैं।"
+        ],
+        "d2": [
+          "Jar B receives more water than Jar A.",
+          "जार बी को जार ए से अधिक जल मिलता है।"
+        ],
+        "why": "On a length-versus-time graph, zero slope means no change in length over time.",
+        "whyHi": "लंबाई-समय आलेख में शून्य ढाल का अर्थ समय के साथ लंबाई में परिवर्तन नहीं होना है।"
+      }
+    },
+    "3.8": {
+      "id": "c9_tissues_3_8_apical_sapling",
+      "en": "Apical meristems in a sapling",
+      "hi": "पौधे में शीर्षस्थ विभज्योतक",
+      "short": "Apical growth zones",
+      "concept": "The onion result identifies one apical growth zone; Fig. 3.3 shows its partner at the opposite end of a young plant. Root apical meristem lies at the root tip and adds cells that increase root length and help the root penetrate soil. Shoot apical meristem lies at the shoot tip and adds cells that increase stem length. ¶ Mitosis observed in onion root tips confirms active division there, and comparable division at shoot tips supports elongation above ground. Apical refers to position at an apex or tip: these meristems increase length, unlike lateral meristems that increase girth.",
+      "conceptHi": "प्याज के परिणाम से एक शीर्षस्थ वृद्धि-क्षेत्र पहचाना जाता है; चित्र 3.3 युवा पादप के दूसरे सिरे का समान क्षेत्र दिखाता है। मूल शीर्षस्थ विभज्योतक मूलाग्र पर होता है और ऐसी कोशिकाएँ जोड़ता है जिनसे जड़ लंबी होकर मृदा में बढ़ती है। प्ररोह शीर्षस्थ विभज्योतक प्ररोहाग्र पर होता है और तने की लंबाई बढ़ाने वाली कोशिकाएँ जोड़ता है। ¶ प्याज के मूलाग्र में देखा गया समसूत्री विभाजन वहाँ सक्रिय विभाजन की पुष्टि करता है, और प्ररोहाग्र का इसी तरह का विभाजन मृदा के ऊपर दीर्घीकरण कराता है। शीर्षस्थ का अर्थ शीर्ष पर स्थित होना है: ये विभज्योतक लंबाई बढ़ाते हैं, जबकि पार्श्व विभज्योतक मोटाई बढ़ाता है।",
+      "fact": "Root and shoot apical meristems are actively dividing tip regions that increase the length of roots and shoots respectively.",
+      "factHi": "मूल और प्ररोह के शीर्षस्थ विभज्योतक सक्रिय विभाजित अग्र-क्षेत्र हैं जो क्रमशः जड़ और प्ररोह की लंबाई बढ़ाते हैं।",
+      "kind": "layers",
+      "terms": [
+        [
+          "Shoot apical meristem",
+          "प्ररोह शीर्षस्थ विभज्योतक",
+          "Actively dividing cells at the shoot apex that produce primary growth in stem length.",
+          "प्ररोहाग्र की सक्रिय विभाजित कोशिकाएँ जो तने की लंबाई में प्राथमिक वृद्धि कराती हैं।"
+        ],
+        [
+          "Young shoot",
+          "युवा प्ररोह",
+          "The aerial axis bearing young leaves and elongating from its tip.",
+          "युवा पत्तियाँ धारण करने वाला वायवीय अक्ष जो अपने शीर्ष से लंबा होता है।"
+        ],
+        [
+          "Root apical meristem",
+          "मूल शीर्षस्थ विभज्योतक",
+          "Actively dividing cells near the root tip responsible for growth in root length.",
+          "मूलाग्र के निकट सक्रिय विभाजित कोशिकाएँ जो जड़ की लंबाई बढ़ाती हैं।"
+        ],
+        [
+          "Soil zone",
+          "मृदा-क्षेत्र",
+          "The medium through which the lengthening root grows while anchoring the sapling.",
+          "वह माध्यम जिसमें लंबी होती जड़ बढ़ती है और पौधे को थामती है।"
+        ]
+      ],
+      "points": [
+        "The shoot apex adds cells for elongation above the soil.",
+        "The root apex adds cells for elongation into the soil.",
+        "Both tips show primary growth in length, not an increase in stem diameter."
+      ],
+      "pointsHi": [
+        "प्ररोहाग्र मृदा के ऊपर दीर्घीकरण के लिए कोशिकाएँ जोड़ता है।",
+        "मूलाग्र मृदा में आगे बढ़ने के लिए कोशिकाएँ जोड़ता है।",
+        "दोनों शीर्ष लंबाई की प्राथमिक वृद्धि कराते हैं, तने का व्यास नहीं बढ़ाते।"
+      ],
+      "figNote": "Fig. 3.3 locates shoot and root apical meristems at the two ends of a sapling.",
+      "figNoteHi": "चित्र 3.3 पौधे के दोनों सिरों पर प्ररोह और मूल शीर्षस्थ विभज्योतक बताता है।",
+      "formula": [
+        "Primary length growth ← Apical meristem at root + shoot tips",
+        "APICAL MERISTEM · शीर्षस्थ विभज्योतक",
+        "दोनों अग्र-क्षेत्र लंबाई की वृद्धि कराते हैं"
+      ],
+      "quiz": {
+        "q": "Which change is directly produced by apical meristems in Fig. 3.3?",
+        "qHi": "चित्र 3.3 में शीर्षस्थ विभज्योतकों से सीधे कौन-सा परिवर्तन होता है?",
+        "correct": "An increase in root and shoot length.",
+        "correctHi": "जड़ और प्ररोह की लंबाई में वृद्धि।",
+        "d1": [
+          "An increase only in trunk diameter.",
+          "केवल तने के व्यास में वृद्धि।"
+        ],
+        "d2": [
+          "Formation of impermeable cork in old bark.",
+          "पुरानी छाल में अभेद्य कॉर्क बनना।"
+        ],
+        "why": "Apical meristems are positioned at root and shoot tips and drive primary growth in length.",
+        "whyHi": "शीर्षस्थ विभज्योतक मूल और प्ररोह शीर्षों पर स्थित होकर लंबाई की प्राथमिक वृद्धि कराते हैं।"
+      }
+    },
+    "3.11": {
+      "id": "c9_tissues_3_11_differentiation",
+      "en": "From meristem to permanent tissue: differentiation",
+      "hi": "विभज्योतक से स्थायी ऊतक: विभेदन",
+      "short": "Differentiation",
+      "concept": "Meristematic cells are small and tightly packed, with thin walls, dense cytoplasm rich in organelles, a large prominent nucleus and generally no large vacuole. These features suit rapid, repeated division rather than long-term storage. Each division adds new cells: some retain the ability to divide, while others lose it and change in shape, wall structure, organelles and internal space. ¶ The process by which newly formed cells become specialised in structure and function is differentiation. Differentiated cells form permanent tissues for support, transport, storage, protection or photosynthesis. Permanent does not always mean dead: parenchyma and collenchyma remain living, whereas most sclerenchyma cells die at maturity.",
+      "conceptHi": "विभज्योतक कोशिकाएँ छोटी और कसकर जुड़ी होती हैं, जिनमें पतली भित्ति, कोशिका-अंगकों से समृद्ध सघन कोशिकाद्रव्य, बड़ा स्पष्ट केंद्रक और सामान्यतः बड़ी रिक्तिका नहीं होती। ये लक्षण दीर्घकालीन संचय के बजाय तीव्र बारंबार विभाजन के अनुकूल हैं। प्रत्येक विभाजन से नई कोशिकाएँ बनती हैं: कुछ विभाजन-क्षमता बनाए रखती हैं, जबकि अन्य उसे खोकर आकार, भित्ति, कोशिका-अंगकों और आंतरिक स्थान में बदलती हैं। ¶ नई कोशिकाओं की संरचना और कार्य में विशिष्ट होने की प्रक्रिया विभेदन है। विभेदित कोशिकाएँ आधार, परिवहन, संचय, सुरक्षा या प्रकाश-संश्लेषण के स्थायी ऊतक बनाती हैं। स्थायी का अर्थ सदैव मृत नहीं है: पैरेन्काइमा और कोलेन्काइमा जीवित रहते हैं, जबकि अधिकांश स्क्लेरेन्काइमा कोशिकाएँ परिपक्वता पर मृत होती हैं।",
+      "fact": "Differentiation is the structural and functional specialisation through which cells derived from meristem lose division capacity and form permanent tissues.",
+      "factHi": "विभेदन वह संरचनात्मक और कार्यात्मक विशिष्टीकरण है जिससे विभज्योतक से बनी कोशिकाएँ विभाजन-क्षमता खोकर स्थायी ऊतक बनाती हैं।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Meristematic cell",
+          "विभज्योतक कोशिका",
+          "A small thin-walled cell with dense cytoplasm and a large nucleus that can divide repeatedly.",
+          "घना कोशिकाद्रव्य और बड़ा केंद्रक रखने वाली छोटी पतली-भित्ति की कोशिका जो बारंबार विभाजित होती है।"
+        ],
+        [
+          "Retained division",
+          "विभाजन-क्षमता बनी रहना",
+          "Some daughter cells remain meristematic and sustain the growth zone.",
+          "कुछ संतति कोशिकाएँ विभज्योतक बनी रहकर वृद्धि-क्षेत्र को चालू रखती हैं।"
+        ],
+        [
+          "Differentiation",
+          "विभेदन",
+          "Loss of division capacity accompanied by specialised structure and function.",
+          "विशिष्ट संरचना और कार्य के साथ विभाजन-क्षमता का समाप्त होना।"
+        ],
+        [
+          "Permanent tissue",
+          "स्थायी ऊतक",
+          "A tissue whose differentiated cells perform specialised roles such as storage, support or conduction.",
+          "ऐसा ऊतक जिसकी विभेदित कोशिकाएँ संचय, आधार या संवहन जैसी विशिष्ट भूमिका करती हैं।"
+        ],
+        [
+          "Living or dead at maturity",
+          "परिपक्वता पर जीवित या मृत",
+          "Maturity state depends on tissue type: parenchyma lives while most sclerenchyma is dead.",
+          "परिपक्व अवस्था ऊतक पर निर्भर है: पैरेन्काइमा जीवित और अधिकांश स्क्लेरेन्काइमा मृत होता है।"
+        ]
+      ],
+      "points": [
+        "Meristematic cells generally lack large vacuoles and have little intercellular space.",
+        "Some daughter cells stay meristematic while others differentiate.",
+        "Permanent tissues may be living or dead depending on their specialised function."
+      ],
+      "pointsHi": [
+        "विभज्योतक कोशिकाओं में सामान्यतः बड़ी रिक्तिका और अंतःकोशिकीय स्थान बहुत कम होता है।",
+        "कुछ संतति कोशिकाएँ विभज्योतक रहती हैं और अन्य विभेदित होती हैं।",
+        "विशिष्ट कार्य के अनुसार स्थायी ऊतक जीवित या मृत हो सकते हैं।"
+      ],
+      "figNote": "The paired plates contrast an active apical growth zone with differentiated simple permanent tissues.",
+      "figNoteHi": "युग्मित चित्र सक्रिय शीर्षस्थ वृद्धि-क्षेत्र और विभेदित सरल स्थायी ऊतकों की तुलना करते हैं।",
+      "formula": [
+        "Meristematic cell → Differentiation → Specialised permanent cell",
+        "DIFFERENTIATION · विभेदन",
+        "विभाजन से विशिष्ट संरचना और कार्य की ओर"
+      ],
+      "quiz": {
+        "q": "Which event defines differentiation in a plant?",
+        "qHi": "पादप में कौन-सी घटना विभेदन को परिभाषित करती है?",
+        "correct": "A meristem-derived cell loses division capacity and becomes structurally and functionally specialised.",
+        "correctHi": "विभज्योतक से बनी कोशिका विभाजन-क्षमता खोकर संरचना और कार्य में विशिष्ट हो जाती है।",
+        "d1": [
+          "Every permanent cell immediately becomes an apical meristem.",
+          "प्रत्येक स्थायी कोशिका तुरंत शीर्षस्थ विभज्योतक बन जाती है।"
+        ],
+        "d2": [
+          "All differentiated plant cells die before functioning.",
+          "सभी विभेदित पादप कोशिकाएँ कार्य करने से पहले मर जाती हैं।"
+        ],
+        "why": "Differentiation explains how the same stream of new cells can produce storage parenchyma, flexible collenchyma, conducting xylem and other specialised tissues.",
+        "whyHi": "विभेदन बताता है कि नई कोशिकाओं की एक ही धारा से संचयी पैरेन्काइमा, लचीला कोलेन्काइमा, संवहनी जाइलम और अन्य विशिष्ट ऊतक कैसे बनते हैं।"
+      }
+    },
+    "3.12": {
+      "id": "c9_tissues_3_12",
+      "en": "Permanent tissues in a sunflower stem",
+      "hi": "सूरजमुखी के तने में स्थायी ऊतक",
+      "short": "Sunflower stem section",
+      "concept": "Permanent tissues have differentiated from meristematic cells and may be simple, made of one cell type, or complex, made of more than one cell type working together. Examine a transverse section of a herbaceous root or stem, or a vertical section of a leaf, under a microscope. The sunflower stem T.S. in Fig. 3.7 shows that its cells are not all alike in shape, size or arrangement. ¶ A cuticle-covered epidermis forms the outer protective layer. Collenchyma, parenchyma and sclerenchyma contribute to the ground and supporting regions. Vascular bundles contain phloem toward the outside and xylem toward the inside, while a lateral meristem region can add girth. Each tissue occupies a position suited to protection, support, storage or conduction.",
+      "conceptHi": "स्थायी ऊतक विभज्योतक कोशिकाओं से विभेदित होकर बनते हैं और सरल हो सकते हैं, जिनमें एक प्रकार की कोशिका हो, या जटिल, जिनमें एक से अधिक प्रकार की कोशिकाएँ मिलकर कार्य करें। सूक्ष्मदर्शी में शाकीय जड़ या तने के अनुप्रस्थ काट अथवा पत्ती के ऊर्ध्व काट का अवलोकन कीजिए। चित्र 3.7 के सूरजमुखी तने के अनुप्रस्थ काट में सभी कोशिकाओं का आकार, आमाप और व्यवस्था समान नहीं है। ¶ क्यूटिकल से ढकी एपिडर्मिस बाहरी सुरक्षा-परत बनाती है। कोलेन्काइमा, पैरेन्काइमा और स्क्लेरेन्काइमा मूलभूत तथा आधार-प्रदान करने वाले भाग बनाते हैं। संवहन-पुलों में फ्लोएम बाहर और जाइलम भीतर की ओर होता है, तथा पार्श्व विभज्योतक मोटाई बढ़ा सकता है। प्रत्येक ऊतक की स्थिति सुरक्षा, आधार, संचय या संवहन के अनुकूल होती है।",
+      "fact": "A sunflower stem T.S. contains simple and complex permanent tissues arranged for protection, support, storage and transport rather than one uniform cell type.",
+      "factHi": "सूरजमुखी तने के अनुप्रस्थ काट में सुरक्षा, आधार, संचय और परिवहन के लिए सरल तथा जटिल स्थायी ऊतक व्यवस्थित होते हैं, केवल एक समान कोशिका-प्रकार नहीं होता।",
+      "kind": "layers",
+      "terms": [
+        [
+          "Cuticle and epidermis",
+          "क्यूटिकल और एपिडर्मिस",
+          "The outer protective boundary that limits injury and water loss.",
+          "बाहरी सुरक्षात्मक सीमा जो चोट और जल-हानि घटाती है।"
+        ],
+        [
+          "Ground tissue",
+          "मूलभूत ऊतक",
+          "Parenchyma, collenchyma and sclerenchyma occupying the regions between dermal and vascular tissues.",
+          "त्वचीय और संवहनी ऊतकों के बीच स्थित पैरेन्काइमा, कोलेन्काइमा और स्क्लेरेन्काइमा।"
+        ],
+        [
+          "Vascular bundle",
+          "संवहन-पुल",
+          "An organised strand containing xylem and phloem for long-distance transport.",
+          "दूर-परिवहन के लिए जाइलम और फ्लोएम से बना संगठित पुल।"
+        ],
+        [
+          "Phloem outside",
+          "बाहर की ओर फ्लोएम",
+          "The food-conducting portion positioned toward the outside of a sunflower vascular bundle.",
+          "सूरजमुखी के संवहन-पुल में बाहर की ओर स्थित भोजन-संवहनी भाग।"
+        ],
+        [
+          "Xylem inside",
+          "भीतर की ओर जाइलम",
+          "The water-conducting and strengthening portion positioned toward the stem interior.",
+          "तने के भीतर की ओर स्थित जल-संवहनी और दृढ़ता देने वाला भाग।"
+        ]
+      ],
+      "points": [
+        "Simple permanent tissue contains one cell type — complex tissue contains several.",
+        "The outer cuticle and epidermis protect the stem surface.",
+        "Vascular bundles place phloem outside and xylem inside in this dicot stem."
+      ],
+      "pointsHi": [
+        "सरल स्थायी ऊतक में एक कोशिका-प्रकार और जटिल में कई होते हैं।",
+        "बाहरी क्यूटिकल और एपिडर्मिस तने की सतह की रक्षा करते हैं।",
+        "इस द्विबीजपत्री तने के संवहन-पुलों में फ्लोएम बाहर और जाइलम भीतर होता है।"
+      ],
+      "figNote": "Fig. 3.7 links a sunflower plant, stem sector and T.S. to show where each permanent tissue lies.",
+      "figNoteHi": "चित्र 3.7 सूरजमुखी पादप, तने के खंड और अनुप्रस्थ काट को जोड़कर प्रत्येक स्थायी ऊतक की स्थिति दिखाता है।",
+      "formula": [
+        "Simple: one cell type · Complex: several cooperating cell types",
+        "PERMANENT TISSUES · स्थायी ऊतक",
+        "सूरजमुखी तने में ऊतकों की संगठित व्यवस्था"
+      ],
+      "quiz": {
+        "q": "Why is the sunflower stem a useful example of permanent-tissue organisation?",
+        "qHi": "स्थायी ऊतक-संगठन के लिए सूरजमुखी का तना उपयोगी उदाहरण क्यों है?",
+        "correct": "Its section shows several differentiated tissues in definite positions performing complementary functions.",
+        "correctHi": "इसके काट में कई विभेदित ऊतक निश्चित स्थितियों में पूरक कार्य करते दिखते हैं।",
+        "d1": [
+          "Every cell in its stem has the same shape and function.",
+          "इसके तने की हर कोशिका का आकार और कार्य समान है।"
+        ],
+        "d2": [
+          "It contains only xylem and no protective tissue.",
+          "इसमें केवल जाइलम है और सुरक्षात्मक ऊतक नहीं है।"
+        ],
+        "why": "Fig. 3.7 distinguishes dermal, ground and vascular regions so tissue structure can be related to position and function.",
+        "whyHi": "चित्र 3.7 त्वचीय, मूलभूत और संवहनी क्षेत्र अलग करता है जिससे ऊतक-संरचना को स्थिति और कार्य से जोड़ा जा सके।"
+      }
+    },
+    "3.19": {
+      "id": "c9_tissues_3_19_plant_tissue_systems",
+      "en": "Three tissue systems in plants",
+      "hi": "पादपों में तीन ऊतक-तंत्र",
+      "short": "Dermal, ground and vascular",
+      "concept": "Plant tissues cooperate in three tissue systems rather than working alone. The dermal tissue system forms the outer covering, protects inner parts and reduces water loss. The ground tissue system fills the body between dermal and conducting tissues and includes parenchyma, collenchyma and sclerenchyma. The vascular tissue system contains xylem and phloem for transport. Fig. 3.10 follows all three systems through leaf, stem and root. ¶ Pause and Ponder: coconut husk is hard because of lignified sclerenchyma, whereas coriander stalks bend through living collenchyma. A thick cuticle conserves water in a desert plant but would hinder gas exchange underwater. Dead xylem conduits form continuous pipes while living leaf cells and transpiration supply the pull; without stomata, both carbon dioxide entry and transpiration-driven water movement would be disrupted.",
+      "conceptHi": "पादप-ऊतक अकेले कार्य नहीं करते, बल्कि तीन ऊतक-तंत्रों में सहयोग करते हैं। त्वचीय ऊतक-तंत्र बाहरी आवरण बनाता है, भीतरी भागों की रक्षा करता है और जल-हानि घटाता है। मूलभूत ऊतक-तंत्र त्वचीय और संवहनी ऊतकों के बीच का मुख्य शरीर भरता है और इसमें पैरेन्काइमा, कोलेन्काइमा तथा स्क्लेरेन्काइमा होते हैं। संवहनी ऊतक-तंत्र में परिवहन के लिए जाइलम और फ्लोएम होते हैं। चित्र 3.10 पत्ती, तने और जड़ में तीनों तंत्र दिखाता है। ¶ विचार कीजिए: नारियल-भूसी लिग्निनयुक्त स्क्लेरेन्काइमा से कठोर है, जबकि धनिए का डंठल जीवित कोलेन्काइमा से मुड़ता है। मोटा क्यूटिकल मरुस्थल पादप का जल बचाता है पर जल के भीतर गैस-विनिमय रोक सकता है। मृत जाइलम नलिकाएँ निरंतर पाइप बनाती हैं और जीवित पत्ती-कोशिकाएँ तथा वाष्पोत्सर्जन खिंचाव देते हैं; रंध्र न हों तो कार्बन डाइऑक्साइड प्रवेश और वाष्पोत्सर्जन-चालित जल-गति दोनों बाधित होंगे।",
+      "fact": "Dermal, ground and vascular tissue systems integrate protection, support/storage and conduction across roots, stems and leaves.",
+      "factHi": "त्वचीय, मूलभूत और संवहनी ऊतक-तंत्र जड़, तने और पत्तियों में सुरक्षा, आधार/संचय तथा संवहन को एकीकृत करते हैं।",
+      "kind": "layers",
+      "terms": [
+        [
+          "Dermal tissue system",
+          "त्वचीय ऊतक-तंत्र",
+          "The epidermal outer system protecting plant organs and regulating exchange with the environment.",
+          "एपिडर्मल बाहरी तंत्र जो पादप-अंगों की रक्षा और वातावरण से विनिमय नियंत्रित करता है।"
+        ],
+        [
+          "Ground tissue system",
+          "मूलभूत ऊतक-तंत्र",
+          "The internal bulk between dermal and vascular tissues, built from simple permanent tissues.",
+          "त्वचीय और संवहनी ऊतकों के बीच सरल स्थायी ऊतकों से बना आंतरिक मुख्य भाग।"
+        ],
+        [
+          "Vascular tissue system",
+          "संवहनी ऊतक-तंत्र",
+          "The connected xylem–phloem network transporting water, minerals and organic food.",
+          "जल, खनिज और कार्बनिक भोजन ले जाने वाला जुड़ा जाइलम–फ्लोएम जाल।"
+        ],
+        [
+          "Cuticle and stomata",
+          "क्यूटिकल और रंध्र",
+          "Complementary epidermal features balancing waterproofing against necessary gas exchange.",
+          "जलरोधन और आवश्यक गैस-विनिमय में संतुलन रखने वाली पूरक एपिडर्मल विशेषताएँ।"
+        ],
+        [
+          "Organ-to-organ continuity",
+          "अंगों के बीच निरंतरता",
+          "The same tissue systems continue through leaf, stem and root with organ-specific arrangements.",
+          "समान ऊतक-तंत्र पत्ती, तने और जड़ में अंग-विशिष्ट व्यवस्था के साथ निरंतर रहते हैं।"
+        ]
+      ],
+      "points": [
+        "Dermal = protection and regulated exchange at the surface.",
+        "Ground = parenchyma, collenchyma and sclerenchyma between skin and veins.",
+        "Vascular = xylem plus phloem connecting roots, stems and leaves."
+      ],
+      "pointsHi": [
+        "त्वचीय = सतह पर सुरक्षा और नियंत्रित विनिमय।",
+        "मूलभूत = बाहरी आवरण और शिराओं के बीच तीनों सरल स्थायी ऊतक।",
+        "संवहनी = जड़, तने और पत्ती जोड़ने वाला जाइलम और फ्लोएम।"
+      ],
+      "figNote": "Fig. 3.10 maps epidermal, ground and vascular tissues in a leaf, stem cross-section and root cross-section.",
+      "figNoteHi": "चित्र 3.10 पत्ती, तने के काट और जड़ के काट में त्वचीय, मूलभूत तथा संवहनी ऊतक दिखाता है।",
+      "formula": [
+        "Plant = Dermal system + Ground system + Vascular system",
+        "TISSUE SYSTEMS · ऊतक-तंत्र",
+        "तीन तंत्रों का अंगों में समन्वित संगठन"
+      ],
+      "quiz": {
+        "q": "Which grouping correctly matches a plant tissue system with its components?",
+        "qHi": "कौन-सा युग्म पादप ऊतक-तंत्र और उसके घटकों का सही मिलान करता है?",
+        "correct": "Ground tissue system — parenchyma, collenchyma and sclerenchyma.",
+        "correctHi": "मूलभूत ऊतक-तंत्र — पैरेन्काइमा, कोलेन्काइमा और स्क्लेरेन्काइमा।",
+        "d1": [
+          "Vascular tissue system — epidermis and cuticle only.",
+          "संवहनी ऊतक-तंत्र — केवल एपिडर्मिस और क्यूटिकल।"
+        ],
+        "d2": [
+          "Dermal tissue system — xylem vessels and sieve tubes.",
+          "त्वचीय ऊतक-तंत्र — जाइलम वाहिकाएँ और चालनी नलिकाएँ।"
+        ],
+        "why": "Ground tissue fills the region between the dermal covering and vascular strands and is built from the three simple permanent tissues.",
+        "whyHi": "मूलभूत ऊतक त्वचीय आवरण और संवहन-पुलों के बीच का भाग भरता है तथा तीनों सरल स्थायी ऊतकों से बनता है।"
+      }
+    },
+    "3.20": {
+      "id": "c9_tissues_3_20_cork_bark",
+      "en": "Ready to Go Beyond: cork cambium and bark",
+      "hi": "आगे की ओर: कॉर्क केम्बियम और छाल",
+      "short": "Cork and bark",
+      "concept": "A young stem is protected by a single-layered epidermis. As some stems age, cells beneath the epidermis regain the ability to divide and behave as a lateral meristem called cork cambium. Its divisions produce compact cork cells toward the outside. ¶ Mature cork cells are dead and contain a waterproofing substance, making them impermeable to water and gases. These layers contribute to the protective bark of a tree. This is another example of changing cell fate: cells that were not dividing can dedifferentiate into a meristem, and their descendants then differentiate into specialised protective cork.",
+      "conceptHi": "युवा तने की रक्षा एकल-परती एपिडर्मिस करती है। कुछ तनों की आयु बढ़ने पर एपिडर्मिस के नीचे की कोशिकाएँ फिर विभाजन-क्षमता प्राप्त कर कॉर्क केम्बियम नामक पार्श्व विभज्योतक की तरह कार्य करने लगती हैं। इसके विभाजन से बाहर की ओर कसकर व्यवस्थित कॉर्क कोशिकाएँ बनती हैं। ¶ परिपक्व कॉर्क कोशिकाएँ मृत होती हैं और जलरोधी पदार्थ रखती हैं, जिससे वे जल और गैसों के लिए अभेद्य हो जाती हैं। ये परतें वृक्ष की सुरक्षात्मक छाल का भाग बनती हैं। यह कोशिका-भविष्य के बदलने का दूसरा उदाहरण है: अविभाजित कोशिकाएँ अविभेदित होकर विभज्योतक बन सकती हैं और उनकी संततियाँ फिर विशिष्ट सुरक्षात्मक कॉर्क में विभेदित होती हैं।",
+      "fact": "Cork cambium is a lateral meristem formed below the epidermis; its dead, compact, impermeable cork cells help form protective bark.",
+      "factHi": "कॉर्क केम्बियम एपिडर्मिस के नीचे बना पार्श्व विभज्योतक है; इसकी मृत, संघन और अभेद्य कॉर्क कोशिकाएँ सुरक्षात्मक छाल बनाने में सहायता करती हैं।",
+      "kind": "layers",
+      "terms": [
+        [
+          "Young epidermis",
+          "युवा एपिडर्मिस",
+          "The single outer protective layer present before extensive cork formation.",
+          "व्यापक कॉर्क निर्माण से पहले उपस्थित एकल बाहरी सुरक्षा-परत।"
+        ],
+        [
+          "Cork cambium",
+          "कॉर्क केम्बियम",
+          "A lateral meristem produced when cells below the epidermis resume division.",
+          "एपिडर्मिस के नीचे की कोशिकाओं के पुनः विभाजित होने से बना पार्श्व विभज्योतक।"
+        ],
+        [
+          "Cork cells",
+          "कॉर्क कोशिकाएँ",
+          "Dead, closely packed cells produced by cork cambium and impermeable to water and gases.",
+          "कॉर्क केम्बियम से बनी मृत, कसी हुई कोशिकाएँ जो जल और गैसों के लिए अभेद्य हैं।"
+        ],
+        [
+          "Tree bark",
+          "वृक्ष-छाल",
+          "The protective outer region of an older woody stem that includes cork layers.",
+          "पुराने काष्ठीय तने का सुरक्षात्मक बाहरी भाग जिसमें कॉर्क परतें सम्मिलित हैं।"
+        ]
+      ],
+      "points": [
+        "Cells below an ageing stem epidermis can resume division as cork cambium.",
+        "Cork cells are compact, dead at maturity and impermeable to water and gases.",
+        "Cork layers form part of the protective bark of an older tree."
+      ],
+      "pointsHi": [
+        "बढ़ती आयु के तने में एपिडर्मिस के नीचे की कोशिकाएँ कॉर्क केम्बियम बनाकर फिर विभाजित होती हैं।",
+        "कॉर्क कोशिकाएँ संघन, परिपक्वता पर मृत तथा जल और गैसों के लिए अभेद्य होती हैं।",
+        "कॉर्क परतें पुराने वृक्ष की सुरक्षात्मक छाल का भाग बनती हैं।"
+      ],
+      "figNote": "Use the trunk and stem-section plates to locate the outer bark relative to wood and vascular tissues.",
+      "figNoteHi": "तने और अनुप्रस्थ काट के चित्रों में काठ तथा संवहनी ऊतकों के सापेक्ष बाहरी छाल की स्थिति देखें।",
+      "formula": [
+        "Cells below epidermis → Cork cambium → Impermeable cork → Bark",
+        "SECONDARY PROTECTION · द्वितीयक सुरक्षा",
+        "पुराने तने में नया सुरक्षात्मक आवरण"
+      ],
+      "quiz": {
+        "q": "Why does cork provide effective protection in older stems?",
+        "qHi": "पुराने तनों में कॉर्क प्रभावी सुरक्षा क्यों देता है?",
+        "correct": "Its compact dead cells are impermeable to water and gases.",
+        "correctHi": "इसकी कसी हुई मृत कोशिकाएँ जल और गैसों के लिए अभेद्य होती हैं।",
+        "d1": [
+          "Its cells are large photosynthetic vacuoles filled with air.",
+          "इसकी कोशिकाएँ वायु से भरी बड़ी प्रकाश-संश्लेषी रिक्तिकाएँ हैं।"
+        ],
+        "d2": [
+          "It transports sugars through perforated sieve plates.",
+          "यह छिद्रदार चालनी-पट्टिकाओं से शर्करा ले जाता है।"
+        ],
+        "why": "Cork cambium produces densely arranged cork cells whose walls block uncontrolled movement of water and gases.",
+        "whyHi": "कॉर्क केम्बियम कसकर व्यवस्थित कॉर्क कोशिकाएँ बनाता है जिनकी भित्तियाँ जल और गैसों की अनियंत्रित गति रोकती हैं।"
+      }
+    },
+    "3.21": {
+      "id": "c9_tissues_3_21_anther_scientists",
+      "en": "Meet the Scientists: Guha Mukherjee and Maheshwari",
+      "hi": "वैज्ञानिकों से मिलिए: गुहा मुखर्जी और महेश्वरी",
+      "short": "Anther-culture pioneers",
+      "concept": "Sipra Guha Mukherjee, collaborating with S. C. Maheshwari, made a breakthrough in plant tissue culture. Their research produced a complete plant through anther culture: anthers were grown on an artificial nutrient medium under controlled laboratory conditions and their cells developed along a new developmental pathway. ¶ An anther is the pollen-bearing part of a stamen. Regenerating an entire plant from cultured anther tissue demonstrated the developmental potential of plant cells under suitably controlled nutrition and growth conditions. This pioneering work strengthened crop-improvement methods and advanced modern agriculture.",
+      "conceptHi": "सिप्रा गुहा मुखर्जी ने एस. सी. महेश्वरी के सहयोग से पादप ऊतक-संवर्धन में महत्त्वपूर्ण खोज की। उनके शोध में पुंकेसर-संवर्धन द्वारा सम्पूर्ण पादप बनाया गया: नियंत्रित प्रयोगशाला-परिस्थितियों में कृत्रिम पोषक माध्यम पर परागकोष उगाए गए और उनकी कोशिकाएँ नई विकासात्मक दिशा में बढ़ीं। ¶ परागकोष पुंकेसर का परागधारी भाग है। संवर्धित परागकोष ऊतक से पूरा पादप बनना दिखाता है कि उपयुक्त नियंत्रित पोषण और वृद्धि-दशाओं में पादप कोशिकाओं की विकास-क्षमता अपार होती है। इस अग्रणी कार्य ने फसल-सुधार की विधियों को मजबूत और आधुनिक कृषि को उन्नत किया।",
+      "fact": "Sipra Guha Mukherjee and S. C. Maheshwari regenerated a complete plant by anther culture on an artificial nutrient medium under controlled conditions.",
+      "factHi": "सिप्रा गुहा मुखर्जी और एस. सी. महेश्वरी ने नियंत्रित दशाओं में कृत्रिम पोषक माध्यम पर परागकोष-संवर्धन से सम्पूर्ण पादप बनाया।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Sipra Guha Mukherjee",
+          "सिप्रा गुहा मुखर्जी",
+          "The scientist whose collaboration established a breakthrough anther-culture method.",
+          "वह वैज्ञानिक जिनके सहयोग से परागकोष-संवर्धन की नई उपलब्धि स्थापित हुई।"
+        ],
+        [
+          "S. C. Maheshwari",
+          "एस. सी. महेश्वरी",
+          "The collaborator in the pioneering plant tissue-culture research.",
+          "अग्रणी पादप ऊतक-संवर्धन शोध में सहयोगी वैज्ञानिक।"
+        ],
+        [
+          "Anther culture",
+          "परागकोष-संवर्धन",
+          "Laboratory culture of the pollen-bearing anther to regenerate plantlets on nutrient medium.",
+          "पोषक माध्यम पर पादप-अंकुर पुनः बनाने के लिए परागधारी परागकोष का प्रयोगशाला-संवर्धन।"
+        ],
+        [
+          "Artificial nutrient medium",
+          "कृत्रिम पोषक माध्यम",
+          "A controlled supply of nutrients and growth factors supporting cells outside the intact plant.",
+          "सम्पूर्ण पादप से बाहर कोशिकाओं को पोषक और वृद्धि-कारक देने वाला नियंत्रित माध्यम।"
+        ],
+        [
+          "Crop improvement",
+          "फसल-सुधार",
+          "Agricultural application of controlled regeneration to develop improved plant varieties.",
+          "उन्नत पादप-किस्में विकसित करने के लिए नियंत्रित पुनर्जनन का कृषि-उपयोग।"
+        ]
+      ],
+      "points": [
+        "The scientists collaborated on plant tissue-culture research.",
+        "A complete plant was regenerated through anther culture in controlled laboratory conditions.",
+        "Their breakthrough contributed to crop improvement and modern agriculture."
+      ],
+      "pointsHi": [
+        "वैज्ञानिकों ने पादप ऊतक-संवर्धन शोध में सहयोग किया।",
+        "नियंत्रित प्रयोगशाला-दशाओं में परागकोष-संवर्धन से सम्पूर्ण पादप बना।",
+        "इस खोज ने फसल-सुधार और आधुनिक कृषि में योगदान दिया।"
+      ],
+      "figNote": "Portraits of Sipra Guha Mukherjee and S. C. Maheshwari from the Meet the Scientists feature.",
+      "figNoteHi": "वैज्ञानिकों से मिलिए खंड में सिप्रा गुहा मुखर्जी और एस. सी. महेश्वरी के चित्र।",
+      "formula": [
+        "Anther + nutrient medium + controlled conditions → Complete plant",
+        "ANTHER CULTURE · परागकोष-संवर्धन",
+        "नियंत्रित संवर्धन से सम्पूर्ण पादप की प्राप्ति"
+      ],
+      "quiz": {
+        "q": "What material was cultured by Guha Mukherjee and Maheshwari to obtain a complete plant?",
+        "qHi": "गुहा मुखर्जी और महेश्वरी ने सम्पूर्ण पादप पाने के लिए किस भाग का संवर्धन किया?",
+        "correct": "An anther on an artificial nutrient medium.",
+        "correctHi": "कृत्रिम पोषक माध्यम पर परागकोष।",
+        "d1": [
+          "A mature coconut shell in dry sand.",
+          "शुष्क बालु में परिपक्व नारियल-खोल।"
+        ],
+        "d2": [
+          "An isolated animal tendon in saline.",
+          "लवणीय विलयन में पृथक जन्तु कंडरा।"
+        ],
+        "why": "Their breakthrough used anther culture under controlled laboratory conditions to regenerate a whole plant.",
+        "whyHi": "उनकी खोज में नियंत्रित प्रयोगशाला-दशाओं में परागकोष-संवर्धन से सम्पूर्ण पादप पुनः बनाया गया।"
+      }
+    },
+    "3.22": {
+      "id": "c9_tissues_3_22_animal_tissues_intro",
+      "en": "Animal tissues: four specialised roles",
+      "hi": "जन्तु ऊतक: चार विशिष्ट भूमिकाएँ",
+      "short": "Four animal tissue types",
+      "concept": "Blink rapidly, clench and open your fist, take a deep breath and touch something warm or cold. These familiar actions recruit different animal tissues. Muscular tissue produces movement, nervous tissue detects and carries messages, thin epithelial lining allows oxygen to enter blood, and connective tissue holds and supports body structures. ¶ Animal tissues therefore fall into four main groups: epithelial, connective, muscular and nervous. Their cells and extracellular material differ because each structure is adapted to a particular function. Later spreads examine these four groups and then show how they cooperate in the musculoskeletal system.",
+      "conceptHi": "पलकें तेज़ी से झपकाइए, मुट्ठी बंद कर खोलिए, गहरी साँस लीजिए और किसी गर्म या ठंडी वस्तु को छुइए। इन परिचित क्रियाओं में भिन्न जन्तु ऊतक कार्य करते हैं। पेशी ऊतक गति देता है, तंत्रिका ऊतक संदेश ग्रहण और पहुँचाता है, पतली उपकला-अस्तर ऑक्सीजन को रक्त में प्रवेश देती है और संयोजी ऊतक शरीर-संरचनाओं को जोड़ता तथा थामता है। ¶ इसलिए जन्तु ऊतकों के चार मुख्य वर्ग हैं: उपकला, संयोजी, पेशी और तंत्रिका। इनकी कोशिकाएँ और बाह्य-कोशिकीय पदार्थ अलग होते हैं क्योंकि प्रत्येक संरचना किसी विशेष कार्य के अनुकूल है। आगे के प्रसंगों में इन चारों वर्गों और कंकाल-पेशी तंत्र में उनके सहयोग का अध्ययन है।",
+      "fact": "Epithelial, connective, muscular and nervous tissues perform covering/exchange, support/connection, movement and communication respectively.",
+      "factHi": "उपकला, संयोजी, पेशी और तंत्रिका ऊतक क्रमशः आवरण/विनिमय, आधार/संयोजन, गति और संचार करते हैं।",
+      "kind": "tree",
+      "terms": [
+        [
+          "Epithelial tissue",
+          "उपकला ऊतक",
+          "Closely packed covering and lining tissue involved in protection, exchange, secretion and absorption.",
+          "कसी कोशिकाओं का आवरण और अस्तर ऊतक जो सुरक्षा, विनिमय, स्रावण और अवशोषण करता है।"
+        ],
+        [
+          "Connective tissue",
+          "संयोजी ऊतक",
+          "Tissue with a characteristic matrix that connects, supports, transports or cushions other structures.",
+          "विशिष्ट आधात्री वाला ऊतक जो अन्य संरचनाओं को जोड़ता, थामता, परिवहित करता या गद्दी देता है।"
+        ],
+        [
+          "Muscular tissue",
+          "पेशी ऊतक",
+          "Contractile tissue that moves the skeleton or internal organs.",
+          "संकुचनशील ऊतक जो कंकाल या आंतरिक अंगों में गति कराता है।"
+        ],
+        [
+          "Nervous tissue",
+          "तंत्रिका ऊतक",
+          "Communication tissue made of neurons that receive, process and transmit signals.",
+          "तंत्रिका कोशिकाओं का संचार-ऊतक जो संकेत ग्रहण, संसाधन और प्रेषण करता है।"
+        ]
+      ],
+      "points": [
+        "Blinking and fist movement require muscle contractions directed by nerves.",
+        "Breathing moves air across thin epithelium for gas exchange into blood.",
+        "Blood and bone are both connective tissues despite very different matrices."
+      ],
+      "pointsHi": [
+        "पलक झपकना और मुट्ठी चलाने में तंत्रिकाओं के निर्देश से पेशी-संकुचन होता है।",
+        "श्वसन में वायु पतली उपकला के पार होकर रक्त में गैस-विनिमय करती है।",
+        "रक्त और अस्थि दोनों संयोजी ऊतक हैं, यद्यपि उनकी आधात्री बहुत भिन्न है।"
+      ],
+      "figNote": "Cycle the four source figures to preview epithelial, connective, muscular and nervous tissue structure.",
+      "figNoteHi": "चार मूल चित्रों में घूमकर उपकला, संयोजी, पेशी और तंत्रिका ऊतकों की संरचना देखें।",
+      "formula": [
+        "Animal tissues = Epithelial + Connective + Muscular + Nervous",
+        "FOUR ROLES · चार भूमिकाएँ",
+        "संरचना का विशिष्ट जन्तु-कार्य से संबंध"
+      ],
+      "quiz": {
+        "q": "Which tissue forms a thin lining that permits oxygen to enter the blood?",
+        "qHi": "कौन-सा ऊतक पतली अस्तर बनाकर ऑक्सीजन को रक्त में प्रवेश देता है?",
+        "correct": "Epithelial tissue.",
+        "correctHi": "उपकला ऊतक।",
+        "d1": [
+          "Skeletal muscular tissue.",
+          "कंकालीय पेशी ऊतक।"
+        ],
+        "d2": [
+          "Ligamentous connective tissue only.",
+          "केवल स्नायुबंधी संयोजी ऊतक।"
+        ],
+        "why": "Rapid diffusion across lung and capillary linings depends on thin, closely packed epithelial cells.",
+        "whyHi": "फेफड़ों और केशिकाओं की अस्तरों के पार तीव्र विसरण पतली, कसी उपकला कोशिकाओं पर निर्भर है।"
+      }
+    },
+    "3.24": {
+      "id": "c9_tissues_3_24_epithelial_table",
+      "en": "Table 3.2: Matching epithelial structure to function",
+      "hi": "तालिका 3.2: उपकला संरचना और कार्य का मिलान",
+      "short": "Five epithelial adaptations",
+      "concept": "Study Table 3.2 row by row with Fig. 3.11a–e. Exchange uses one layer of thin flat cells in blood vessels and lungs, giving a short diffusion path. Protection uses many tightly packed layers with flat outer cells in skin, mouth and oesophagus to resist friction, injury and microbes. Secretion uses specialised cuboidal or columnar cells in salivary and sweat glands and the stomach lining. ¶ Sensory epithelium contains receptor cells with hair-like cilia in nostrils, taste buds and the inner ear for smell, taste, sound and balance. Absorption uses one layer of tall pillar-like cells, often bearing hair-like projections, in the small intestine. The table demonstrates that cell shape, layering and surface specialisations are functional adaptations rather than decorative differences.",
+      "conceptHi": "तालिका 3.2 को चित्र 3.11 क–ङ के साथ पंक्ति-दर-पंक्ति पढ़िए। विनिमय के लिए रक्त-वाहिकाओं और फेफड़ों में पतली चपटी कोशिकाओं की एक परत होती है, जिससे विसरण-पथ छोटा रहता है। सुरक्षा के लिए त्वचा, मुख और ग्रासनली में कसी परतें होती हैं जिनकी बाहरी कोशिकाएँ चपटी होती हैं; ये घर्षण, चोट और रोगाणु रोकती हैं। स्रावण के लिए लार और स्वेद ग्रंथियों तथा आमाशय-अस्तर में विशिष्ट घनाकार या स्तंभाकार कोशिकाएँ होती हैं। ¶ संवेदी उपकला में नासिका, स्वाद-कलिकाओं और आंतरिक कर्ण में रोम-सदृश पक्ष्माभ वाली ग्राही कोशिकाएँ गंध, स्वाद, ध्वनि और संतुलन ग्रहण करती हैं। अवशोषण के लिए छोटी आँत में लंबी स्तंभ-सदृश कोशिकाओं की एक परत होती है, जिन पर प्रायः सूक्ष्म रोम-सदृश प्रवर्ध होते हैं। तालिका दिखाती है कि कोशिका-आकार, परतों की संख्या और सतही विशिष्टताएँ कार्यात्मक अनुकूलन हैं।",
+      "fact": "Thin single-layered epithelium speeds exchange, stratified epithelium protects, and specialised columnar, cuboidal or ciliated epithelia secrete, sense or absorb.",
+      "factHi": "पतली एकल-परती उपकला तीव्र विनिमय, बहुस्तरीय उपकला सुरक्षा, तथा विशिष्ट स्तंभाकार, घनाकार या पक्ष्माभ उपकलाएँ स्रावण, संवेदन या अवशोषण करती हैं।",
+      "kind": "table",
+      "terms": [
+        [
+          "Exchange epithelium",
+          "विनिमय उपकला",
+          "A single thin squamous layer in lungs and blood vessels that shortens the diffusion distance.",
+          "फेफड़ों और रक्त-वाहिकाओं में पतली शल्की कोशिकाओं की एकल परत जो विसरण-दूरी घटाती है।"
+        ],
+        [
+          "Protective epithelium",
+          "सुरक्षात्मक उपकला",
+          "Many tightly packed cell layers in skin, mouth and oesophagus resisting abrasion and microbes.",
+          "त्वचा, मुख और ग्रासनली में कसी बहुस्तरीय कोशिकाएँ जो घर्षण और रोगाणुओं का सामना करती हैं।"
+        ],
+        [
+          "Secretory epithelium",
+          "स्रावी उपकला",
+          "Cuboidal or columnar gland cells that produce and release mucus, enzymes, hormones, sweat or saliva.",
+          "घनाकार या स्तंभाकार ग्रंथि-कोशिकाएँ जो श्लेष्मा, एंजाइम, हार्मोन, स्वेद या लार बनाकर छोड़ती हैं।"
+        ],
+        [
+          "Sensory epithelium",
+          "संवेदी उपकला",
+          "Ciliated receptor cells in nostrils, taste buds and inner ear specialised for sensory detection.",
+          "नासिका, स्वाद-कलिका और आंतरिक कर्ण में संवेदन के लिए पक्ष्माभ ग्राही कोशिकाएँ।"
+        ],
+        [
+          "Absorptive epithelium",
+          "अवशोषी उपकला",
+          "A single layer of tall cells, often with surface projections, lining the small intestine for uptake.",
+          "छोटी आँत में अवशोषण के लिए लंबी कोशिकाओं की एकल परत, जिन पर प्रायः सतही प्रवर्ध होते हैं।"
+        ]
+      ],
+      "points": [
+        "Exchange: one thin flat cell layer in lungs and blood vessels.",
+        "Protection: many flat-cell layers in skin, mouth and oesophagus.",
+        "Secretion, sensation and absorption use specialised cells in glands, sense organs and intestine."
+      ],
+      "pointsHi": [
+        "विनिमय: फेफड़ों और रक्त-वाहिकाओं में पतली चपटी कोशिकाओं की एक परत।",
+        "सुरक्षा: त्वचा, मुख और ग्रासनली में चपटी कोशिकाओं की कई परतें।",
+        "स्रावण, संवेदन और अवशोषण ग्रंथियों, ज्ञानेन्द्रियों और आँत की विशिष्ट कोशिकाएँ करती हैं।"
+      ],
+      "figNote": "Read each Table 3.2 row beside the matching panel (a)–(e) in Fig. 3.11.",
+      "figNoteHi": "तालिका 3.2 की प्रत्येक पंक्ति को चित्र 3.11 के संबंधित भाग (a)–(e) के साथ पढ़ें।",
+      "formula": [
+        "Diffusion time rises with barrier thickness · Thin layer → Rapid exchange",
+        "STRUCTURE ↔ FUNCTION · संरचना ↔ कार्य",
+        "उपकला की मोटाई और आकार उसकी भूमिका से जुड़े हैं"
+      ],
+      "quiz": {
+        "q": "Why is protective epithelium many-layered whereas lung exchange epithelium is only one thin layer?",
+        "qHi": "सुरक्षात्मक उपकला बहुस्तरीय क्यों है जबकि फेफड़ों की विनिमय उपकला केवल एक पतली परत है?",
+        "correct": "Many layers resist wear and microbes, while one thin layer keeps the diffusion path short.",
+        "correctHi": "कई परतें घर्षण और रोगाणु रोकती हैं, जबकि एक पतली परत विसरण-पथ छोटा रखती है।",
+        "d1": [
+          "Many layers always make diffusion faster than one layer.",
+          "कई परतें सदैव एक परत से विसरण तेज़ करती हैं।"
+        ],
+        "d2": [
+          "The lung lining must prevent all movement of gases.",
+          "फेफड़ों की अस्तर को गैसों की सारी गति रोकनी होती है।"
+        ],
+        "why": "Protection requires a renewable barrier against damage, whereas efficient gas exchange requires minimal barrier thickness.",
+        "whyHi": "सुरक्षा के लिए क्षति सहने वाली नवीनीकृत परत चाहिए, जबकि दक्ष गैस-विनिमय के लिए न्यूनतम मोटाई चाहिए।"
+      }
+    },
+    "3.26": {
+      "id": "c9_tissues_3_26_blood_activity",
+      "en": "Activity 3.2: Blood in everyday experiences",
+      "hi": "गतिविधि 3.2: दैनिक अनुभवों में रक्त",
+      "short": "Table 3.3 investigation",
+      "concept": "Recall the three experiences in Table 3.3 and write your own observation and a question before comparing answers. A small skin cut releases red blood and then forms a clot: what stops the bleeding? A skin infection may become red, swollen and accompanied by fever: why does that happen? During running, breathing quickens and the face may redden: what changes in transport? ¶ Platelets plug and clot the injured site. Redness comes from haemoglobin, an iron-rich protein in red blood cells that live for about four months and are continually replaced. White blood cells gather at infected tissue, contributing to inflammation and sometimes pus. Exercise raises muscle oxygen demand, so breathing and blood flow increase; wider surface blood vessels can make the face look red.",
+      "conceptHi": "तालिका 3.3 के तीन अनुभव याद कीजिए और उत्तर देखने से पहले अपना अवलोकन तथा एक प्रश्न लिखिए। त्वचा पर छोटा कट लगने से लाल रक्त निकलता और फिर थक्का बनता है: रक्तस्राव कैसे रुकता है? त्वचा-संक्रमण में लालिमा, सूजन और कभी ज्वर क्यों होता है? दौड़ने पर साँस तेज़ और चेहरा लाल क्यों होता है? ¶ प्लेटलेट्स घाव पर जाकर थक्का बनाते हैं। लालिमा लाल रक्त कोशिकाओं की लोह-युक्त प्रोटीन हीमोग्लोबिन से है; इनका जीवनकाल लगभग चार माह है और ये नियमित बदलती रहती हैं। श्वेत रक्त कोशिकाएँ संक्रमित ऊतक में जमा होकर प्रदाह और कभी पूय बनाती हैं। व्यायाम में पेशियों को अधिक ऑक्सीजन चाहिए, इसलिए श्वसन और रक्त-प्रवाह बढ़ते हैं; सतही वाहिकाओं का फैलना चेहरे को लाल दिखा सकता है।",
+      "fact": "Clotting involves platelets, infection responses involve white blood cells, and faster exercise breathing meets increased muscle oxygen demand.",
+      "factHi": "थक्का बनाने में प्लेटलेट्स, संक्रमण-प्रतिक्रिया में श्वेत रक्त कोशिकाएँ और व्यायाम में तेज़ श्वसन पेशियों की बढ़ी ऑक्सीजन-माँग पूरी करता है।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Small cut and clot",
+          "छोटा कट और थक्का",
+          "An injury response in which platelets help seal the damaged vessel and limit blood loss.",
+          "चोट की प्रतिक्रिया जिसमें प्लेटलेट्स क्षतिग्रस्त वाहिका बंद कर रक्त-हानि घटाते हैं।"
+        ],
+        [
+          "Haemoglobin and RBCs",
+          "हीमोग्लोबिन और लाल रक्त कोशिकाएँ",
+          "Iron-rich red protein inside cells that transport oxygen and are replaced after roughly four months.",
+          "ऑक्सीजन ले जाने वाली कोशिकाओं में लोह-युक्त लाल प्रोटीन; कोशिकाएँ लगभग चार माह में बदलती हैं।"
+        ],
+        [
+          "WBC inflammation",
+          "श्वेत रक्त कोशिका प्रदाह",
+          "Accumulation of defensive cells at infection, producing redness, swelling and sometimes pus.",
+          "संक्रमण पर रक्षा-कोशिकाओं का जमाव जिससे लालिमा, सूजन और कभी पूय बनती है।"
+        ],
+        [
+          "Exercise oxygen demand",
+          "व्यायाम में ऑक्सीजन-माँग",
+          "Increased muscle need that drives faster breathing and greater blood flow.",
+          "पेशियों की बढ़ी आवश्यकता जो श्वसन और रक्त-प्रवाह तेज़ करती है।"
+        ],
+        [
+          "Observation and question",
+          "अवलोकन और प्रश्न",
+          "The learner’s own record made before comparing it with the supplied explanation.",
+          "दी गई व्याख्या से तुलना करने से पहले सीखने वाले का स्वयं का अभिलेख।"
+        ]
+      ],
+      "points": [
+        "Cut → bleeding followed by platelet-assisted clot formation.",
+        "Infection → WBC accumulation, redness, swelling and possible pus.",
+        "Running → higher oxygen demand, faster breathing and increased blood flow."
+      ],
+      "pointsHi": [
+        "कट → रक्तस्राव और फिर प्लेटलेट्स की सहायता से थक्का।",
+        "संक्रमण → श्वेत कोशिकाओं का जमाव, लालिमा, सूजन और संभावित पूय।",
+        "दौड़ → अधिक ऑक्सीजन-माँग, तेज़ श्वसन और बढ़ा रक्त-प्रवाह।"
+      ],
+      "figNote": "Table 3.3 leaves a question column for the learner; Fig. 3.12a identifies the blood components involved.",
+      "figNoteHi": "तालिका 3.3 में सीखने वाले के लिए प्रश्न-स्तंभ है; चित्र 3.12a संबंधित रक्त-घटक पहचानता है।",
+      "formula": [
+        "Exercise → ↑O₂ demand → ↑Breathing rate + ↑Blood flow",
+        "BODY RESPONSES · शारीरिक प्रतिक्रियाएँ",
+        "रक्त-घटक और परिवहन को दैनिक लक्षणों से जोड़ना"
+      ],
+      "quiz": {
+        "q": "Which explanation correctly links running to faster breathing and a reddened face?",
+        "qHi": "दौड़ने को तेज़ साँस और लाल चेहरे से कौन-सी व्याख्या सही जोड़ती है?",
+        "correct": "Muscles need more oxygen, so breathing and blood flow increase.",
+        "correctHi": "पेशियों को अधिक ऑक्सीजन चाहिए, इसलिए श्वसन और रक्त-प्रवाह बढ़ते हैं।",
+        "d1": [
+          "Platelets stop carrying oxygen only during exercise.",
+          "व्यायाम के दौरान प्लेटलेट्स ऑक्सीजन ले जाना बंद कर देते हैं।"
+        ],
+        "d2": [
+          "Red blood cells stop being replaced when a person runs.",
+          "दौड़ने पर लाल रक्त कोशिकाएँ बदलनी बंद हो जाती हैं।"
+        ],
+        "why": "Working muscles respire more rapidly and require increased oxygen delivery and carbon dioxide removal.",
+        "whyHi": "कार्यरत पेशियों में श्वसन तेज़ होता है और उन्हें अधिक ऑक्सीजन आपूर्ति तथा कार्बन डाइऑक्साइड हटाना आवश्यक होता है।"
+      }
+    },
+    "3.29": {
+      "id": "c9_tissues_3_29_connective_activity",
+      "en": "Activity 3.3: Feeling connective tissues at work",
+      "hi": "गतिविधि 3.3: कार्यरत संयोजी ऊतकों का अनुभव",
+      "short": "Table 3.4 body tests",
+      "concept": "Perform each gentle action in Table 3.4 without forcing a joint. Touch your elbow: the hard rigid structure is bone, whose calcium- and phosphorus-rich matrix gives strength, support and protection. Press and fold your ear or gently press your nose: flexible cartilage returns toward its shape and also cushions bone ends. Hold your forearm and wiggle your fingers: distant finger motion is accompanied by movement under forearm skin because tendons connect muscles to bones. ¶ While seated, raise your lower leg only as far as the knee comfortably allows. Ligaments connect bone to bone, stabilise the joint, limit excessive motion and help prevent dislocation. Record experience, mechanical function and identified tissue in four separate rows.",
+      "conceptHi": "तालिका 3.4 की प्रत्येक क्रिया धीरे और बिना संधि को ज़ोर दिए कीजिए। कोहनी छूने पर कठोर दृढ़ संरचना अस्थि है; कैल्शियम और फ़ॉस्फ़ोरस यौगिकों वाली इसकी आधात्री शक्ति, आधार और सुरक्षा देती है। कान मोड़िए या नाक धीरे दबाइए: लचीली उपास्थि अपना आकार फिर पाती है और अस्थि-सिरों को गद्दी भी देती है। अग्रबाहु पकड़कर उँगलियाँ हिलाइए: दूर की उँगलियों के साथ अग्रबाहु की त्वचा के नीचे गति इसलिए महसूस होती है क्योंकि कंडरा पेशियों को अस्थियों से जोड़ते हैं। ¶ कुर्सी पर बैठकर निचला पैर केवल घुटने की सहज सीमा तक उठाइए। स्नायुबंध अस्थि को अस्थि से जोड़कर संधि स्थिर रखते हैं, अत्यधिक गति रोकते हैं और विस्थापन से बचाते हैं। अनुभव, यांत्रिक कार्य और पहचाना ऊतक चार अलग पंक्तियों में लिखिए।",
+      "fact": "Bone feels rigid, cartilage flexible, tendons transmit muscle pull to bone, and ligaments stabilise bone-to-bone joints by limiting excessive movement.",
+      "factHi": "अस्थि कठोर, उपास्थि लचीली, कंडरा पेशी-खिंचाव अस्थि तक पहुँचाते हैं और स्नायुबंध अस्थि-संधि को स्थिर रखकर अत्यधिक गति रोकते हैं।",
+      "kind": "table",
+      "terms": [
+        [
+          "Elbow bone",
+          "कोहनी की अस्थि",
+          "Rigid support with a mineralised calcium- and phosphorus-containing matrix.",
+          "कैल्शियम और फ़ॉस्फ़ोरस युक्त खनिजीय आधात्री वाला दृढ़ आधार।"
+        ],
+        [
+          "Ear or nose cartilage",
+          "कान या नाक की उपास्थि",
+          "Flexible tissue with a softer jelly-like matrix that retains shape and cushions bone ends.",
+          "कोमल जेली-सी आधात्री वाला लचीला ऊतक जो आकार बनाए और अस्थि-सिरों को गद्दी देता है।"
+        ],
+        [
+          "Forearm tendon action",
+          "अग्रबाहु में कंडरा-क्रिया",
+          "Muscle contraction transmitted through a tendon to produce movement at a distant finger bone.",
+          "कंडरा द्वारा पेशी-संकुचन दूर की उँगली की अस्थि तक पहुँचकर गति कराता है।"
+        ],
+        [
+          "Knee ligament limit",
+          "घुटने में स्नायुबंध-सीमा",
+          "Bone-to-bone connection that stabilises the joint and prevents unsafe excursion.",
+          "अस्थि-से-अस्थि जोड़ जो संधि स्थिर और असुरक्षित गति से बचाए रखता है।"
+        ],
+        [
+          "Gentle investigation",
+          "सहज जाँच",
+          "A safe qualitative comparison using normal comfortable movement, never forced rotation.",
+          "सामान्य सहज गति से गुणात्मक तुलना, कभी बलपूर्वक घुमाव नहीं।"
+        ]
+      ],
+      "points": [
+        "Bone: hard matrix → strength, support and protection.",
+        "Cartilage: flexible matrix → shape retention and shock absorption.",
+        "Tendon joins muscle to bone — ligament joins bone to bone and limits motion."
+      ],
+      "pointsHi": [
+        "अस्थि: कठोर आधात्री → शक्ति, आधार और सुरक्षा।",
+        "उपास्थि: लचीली आधात्री → आकार बनाए रखना और झटका-अवशोषण।",
+        "कंडरा पेशी को अस्थि से और स्नायुबंध अस्थि को अस्थि से जोड़ता है।"
+      ],
+      "figNote": "Table 3.4 pairs four safe body actions with the tissues shown together in Fig. 3.12b–c.",
+      "figNoteHi": "तालिका 3.4 चार सुरक्षित शारीरिक क्रियाओं को चित्र 3.12b–c के ऊतकों से जोड़ती है।",
+      "formula": [
+        "Muscle → Tendon → Bone · Bone ↔ Ligament ↔ Bone",
+        "CONNECTIONS · संयोजन",
+        "कंडरा और स्नायुबंध के जोड़ अलग-अलग हैं"
+      ],
+      "quiz": {
+        "q": "While wiggling your fingers you feel movement in the forearm. Which connection explains it?",
+        "qHi": "उँगलियाँ हिलाते समय अग्रबाहु में गति महसूस होती है। कौन-सा जोड़ इसे समझाता है?",
+        "correct": "Tendons transmit force from forearm muscles to finger bones.",
+        "correctHi": "कंडरा अग्रबाहु पेशियों का बल उँगलियों की अस्थियों तक पहुँचाते हैं।",
+        "d1": [
+          "Ligaments carry nerve impulses from the fingers to the brain.",
+          "स्नायुबंध उँगलियों से मस्तिष्क तक तंत्रिका-संदेश ले जाते हैं।"
+        ],
+        "d2": [
+          "Cartilage contracts to pull the fingers toward the elbow.",
+          "उपास्थि संकुचित होकर उँगलियों को कोहनी की ओर खींचती है।"
+        ],
+        "why": "Many finger-moving muscles lie in the forearm, and their long tendons cross the wrist to attach to finger bones.",
+        "whyHi": "उँगलियाँ चलाने वाली कई पेशियाँ अग्रबाहु में होती हैं और उनकी लंबी कंडराएँ कलाई पारकर उँगली-अस्थियों से जुड़ती हैं।"
+      }
+    },
+    "3.33": {
+      "id": "c9_tissues_3_33_muscle_comparison",
+      "en": "Fig. 3.13: Comparing the three muscle tissues",
+      "hi": "चित्र 3.13: तीनों पेशी ऊतकों की तुलना",
+      "short": "Muscle structure and control",
+      "concept": "Place the three muscle types side by side. Skeletal muscle fibres are long, cylindrical, unbranched, multinucleate and strongly striated; attached to bones, they produce voluntary movements such as writing and lifting. Smooth muscle cells are spindle-shaped, have one nucleus and no striations; in organs such as the stomach and intestine they produce slow, sustained involuntary movements. ¶ Cardiac muscle occurs only in the heart. Its cylindrical fibres are branched, usually have a single nucleus and show faint striations. It contracts involuntarily, rhythmically and tirelessly throughout life. Thus “striated” does not mean “voluntary”: cardiac muscle is striated but involuntary, while smooth muscle is non-striated and involuntary.",
+      "conceptHi": "तीनों पेशी-प्रकारों को साथ रखकर तुलना कीजिए। कंकालीय पेशी-तंतु लंबे, बेलनाकार, अशाखित, बहुकेंद्रकीय और स्पष्ट धारीदार होते हैं; अस्थियों से जुड़े ये लेखन और उठाने जैसी ऐच्छिक गति कराते हैं। संरल पेशी कोशिकाएँ वर्तुलाकार या दोनों सिरों पर नुकीली, एक-केंद्रकीय और अधारीदार होती हैं; आमाशय और आँत जैसे अंगों में ये धीमी, निरंतर अनैच्छिक गति कराती हैं। ¶ हृदय पेशी केवल हृदय में होती है। इसके बेलनाकार तंतु शाखित, सामान्यतः एक-केंद्रकीय और हल्के धारीदार होते हैं। यह जीवनभर अनैच्छिक, लयबद्ध और अथक संकुचन करती है। अतः धारीदार का अर्थ ऐच्छिक नहीं है: हृदय पेशी धारीदार पर अनैच्छिक है, जबकि संरल पेशी अधारीदार और अनैच्छिक है।",
+      "fact": "Skeletal muscle is striated and voluntary, smooth muscle is spindle-shaped and non-striated, and branched cardiac muscle is faintly striated and rhythmically involuntary.",
+      "factHi": "कंकालीय पेशी धारीदार और ऐच्छिक, संरल पेशी वर्तुलाकार और अधारीदार, तथा शाखित हृदय पेशी हल्की धारीदार और लयबद्ध अनैच्छिक होती है।",
+      "kind": "layers",
+      "terms": [
+        [
+          "Skeletal fibres",
+          "कंकालीय तंतु",
+          "Long unbranched cylindrical multinucleate cells with clear light–dark striations and voluntary control.",
+          "स्पष्ट धारियों वाले लंबे अशाखित बेलनाकार बहुकेंद्रकीय कोशिकाएँ जो ऐच्छिक नियंत्रण में हैं।"
+        ],
+        [
+          "Smooth cells",
+          "संरल कोशिकाएँ",
+          "Single-nucleus spindle-shaped cells without striations that sustain slow organ movements.",
+          "धारी-रहित एक-केंद्रकीय वर्तुलाकार कोशिकाएँ जो अंगों में धीमी गति बनाए रखती हैं।"
+        ],
+        [
+          "Cardiac fibres",
+          "हृदय तंतु",
+          "Branched cylindrical striated cells specialised for continuous rhythmic heart contraction.",
+          "हृदय के सतत लयबद्ध संकुचन के लिए शाखित बेलनाकार धारीदार कोशिकाएँ।"
+        ],
+        [
+          "Voluntary control",
+          "ऐच्छिक नियंत्रण",
+          "Conscious direction characteristic of skeletal movements such as running and writing.",
+          "दौड़ने और लिखने जैसी कंकालीय गतियों का चेतन निर्देशन।"
+        ],
+        [
+          "Involuntary rhythm",
+          "अनैच्छिक लय",
+          "Automatic contraction of smooth organs and the heart without moment-to-moment conscious command.",
+          "आंतरिक अंगों और हृदय का क्षण-क्षण चेतन आदेश के बिना स्वचालित संकुचन।"
+        ]
+      ],
+      "points": [
+        "Skeletal: unbranched, multinucleate, striated and voluntary.",
+        "Smooth: spindle-shaped, one nucleus, non-striated and involuntary.",
+        "Cardiac: branched, faintly striated, involuntary and resistant to fatigue."
+      ],
+      "pointsHi": [
+        "कंकालीय: अशाखित, बहुकेंद्रकीय, धारीदार और ऐच्छिक।",
+        "संरल: वर्तुलाकार, एक केंद्रक, अधारीदार और अनैच्छिक।",
+        "हृदय: शाखित, हल्की धारीदार, अनैच्छिक और थकान-रोधी।"
+      ],
+      "figNote": "Fig. 3.13 links each fibre pattern with an arm, digestive organs or the heart.",
+      "figNoteHi": "चित्र 3.13 प्रत्येक तंतु-प्रकार को बाहु, पाचन-अंगों या हृदय से जोड़ता है।",
+      "formula": [
+        "Skeletal: voluntary + striated · Cardiac: involuntary + striated · Smooth: involuntary + non-striated",
+        "MUSCLE KEY · पेशी कुंजी",
+        "नियंत्रण और धारियों के आधार पर पहचान"
+      ],
+      "quiz": {
+        "q": "A tissue has branched cylindrical fibres with faint striations and contracts rhythmically without fatigue. What is it?",
+        "qHi": "किसी ऊतक के शाखित बेलनाकार तंतु हल्के धारीदार हैं और यह बिना थके लयबद्ध संकुचन करता है। यह क्या है?",
+        "correct": "Cardiac muscle.",
+        "correctHi": "हृदय पेशी।",
+        "d1": [
+          "Smooth muscle.",
+          "संरल पेशी।"
+        ],
+        "d2": [
+          "Skeletal muscle under voluntary control.",
+          "ऐच्छिक नियंत्रण वाली कंकालीय पेशी।"
+        ],
+        "why": "Only cardiac muscle combines branching, faint striations and tireless rhythmic involuntary contraction in the heart.",
+        "whyHi": "केवल हृदय पेशी में हृदय के भीतर शाखन, हल्की धारियाँ और अथक लयबद्ध अनैच्छिक संकुचन मिलते हैं।"
+      }
+    },
+    "3.36": {
+      "id": "c9_tissues_3_36_body_mass_activity",
+      "en": "Activity 3.4: Estimating bone and muscle mass",
+      "hi": "गतिविधि 3.4: अस्थि और पेशी द्रव्यमान का आकलन",
+      "short": "Body-composition calculation",
+      "concept": "Record your body mass from a weighing scale in kilograms. Using reliable health references for your age group, sex and relevant population range, choose approximate bone- and muscle-mass percentages rather than treating one number as universal. The chapter gives adult reference ranges of about 12–15% bone for adults, roughly 40–50% muscle for adult males and 30–40% for adult females; values vary with age, body composition and population. ¶ Multiply total body mass by each percentage divided by 100. Compare estimated bone and muscle masses with total mass and calculate a class average only from voluntarily shared or anonymised values. Discuss why individuals differ and why these estimates are educational approximations, not medical measurements.",
+      "conceptHi": "तौल-मशीन से अपना शरीर-द्रव्यमान किलोग्राम में लिखिए। अपनी आयु-वर्ग, लिंग और संबंधित जनसंख्या-परास के लिए विश्वसनीय स्वास्थ्य-स्रोतों से अस्थि और पेशी द्रव्यमान की अनुमानित प्रतिशतता चुनिए, एक संख्या को सार्वभौमिक न मानिए। पाठ्यपुस्तक में वयस्कों के लिए अस्थि लगभग 12–15%, वयस्क पुरुषों में पेशी लगभग 40–50% और वयस्क महिलाओं में 30–40% संदर्भ-परास दिया है; आयु, शरीर-संघटन और जनसंख्या से मान बदलते हैं। ¶ कुल शरीर-द्रव्यमान को प्रत्येक प्रतिशत ÷ 100 से गुणा कीजिए। आकलित द्रव्यमान की कुल द्रव्यमान से तुलना और स्वैच्छिक या गुमनाम आँकड़ों से कक्षा-औसत निकालिए। व्यक्तिगत अंतर और इस शैक्षिक आकलन की सीमा पर चर्चा कीजिए; यह चिकित्सकीय माप नहीं है।",
+      "fact": "Estimated tissue mass equals total body mass multiplied by the tissue percentage divided by 100, using an age-appropriate reference range.",
+      "factHi": "आकलित ऊतक-द्रव्यमान = कुल शरीर-द्रव्यमान × ऊतक प्रतिशत ÷ 100, जिसमें आयु-अनुकूल संदर्भ-परास लिया जाता है।",
+      "kind": "bars",
+      "terms": [
+        [
+          "Total body mass",
+          "कुल शरीर-द्रव्यमान",
+          "The kilogram scale reading used as the base of both percentage estimates.",
+          "किलोग्राम में तौल-माप जो दोनों प्रतिशत-आकलनों का आधार है।"
+        ],
+        [
+          "Bone percentage",
+          "अस्थि प्रतिशत",
+          "An adult reference of roughly 12–15% of body mass, varying among individuals.",
+          "वयस्क शरीर-द्रव्यमान का लगभग 12–15% संदर्भ, जो व्यक्तियों में बदलता है।"
+        ],
+        [
+          "Muscle percentage",
+          "पेशी प्रतिशत",
+          "A broad age- and sex-dependent reference range rather than one fixed fraction.",
+          "आयु और लिंग पर निर्भर विस्तृत संदर्भ-परास, कोई स्थिर भिन्न नहीं।"
+        ],
+        [
+          "Estimated mass",
+          "आकलित द्रव्यमान",
+          "Body mass multiplied by percentage/100, reported with the chosen assumptions.",
+          "शरीर-द्रव्यमान × प्रतिशत/100, जिसे चुनी गई मान्यताओं सहित लिखा जाता है।"
+        ],
+        [
+          "Class comparison",
+          "कक्षा-तुलना",
+          "Comparison of distributions and averages while recognising natural human variation.",
+          "मानवीय विविधता स्वीकारते हुए वितरण और औसत की तुलना।"
+        ]
+      ],
+      "points": [
+        "Use kilograms consistently and state the reference range selected.",
+        "Estimated mass = body mass × percentage ÷ 100.",
+        "Compare class patterns without presenting estimates as diagnosis."
+      ],
+      "pointsHi": [
+        "सभी मान किलोग्राम में रखें और चुना संदर्भ-परास स्पष्ट लिखें।",
+        "आकलित द्रव्यमान = शरीर-द्रव्यमान × प्रतिशत ÷ 100।",
+        "आकलन को निदान न बताते हुए कक्षा-रुझानों की तुलना करें।"
+      ],
+      "figNote": "Fig. 3.15 recalls the tissues being estimated; the numeric calculator applies Activity 3.4’s percentage formula.",
+      "figNoteHi": "चित्र 3.15 आकलित ऊतकों को दिखाता है; संख्यात्मक परिकलक गतिविधि 3.4 का प्रतिशत-सूत्र लागू करता है।",
+      "formula": [
+        "Tissue mass (kg) = Body mass (kg) × Tissue % ÷ 100",
+        "MASS ESTIMATE · द्रव्यमान-आकलन",
+        "प्रतिशत को द्रव्यमान में बदलने का सूत्र"
+      ],
+      "quiz": {
+        "q": "A learner uses a 50 kg body-mass value and a 14% bone estimate. What bone mass follows?",
+        "qHi": "एक विद्यार्थी 50 किग्रा शरीर-द्रव्यमान और 14% अस्थि-आकलन लेता है। अस्थि-द्रव्यमान क्या होगा?",
+        "correct": "7 kg, because 50 × 14 ÷ 100 = 7.",
+        "correctHi": "7 किग्रा, क्योंकि 50 × 14 ÷ 100 = 7।",
+        "d1": [
+          "64 kg, because the percentages are added to body mass.",
+          "64 किग्रा, क्योंकि प्रतिशत शरीर-द्रव्यमान में जोड़े जाते हैं।"
+        ],
+        "d2": [
+          "0.28 kg, because 14 is divided by 50.",
+          "0.28 किग्रा, क्योंकि 14 को 50 से भाग दिया जाता है।"
+        ],
+        "why": "Fourteen per cent means fourteen hundredths of the total, so 0.14 × 50 kg = 7 kg.",
+        "whyHi": "चौदह प्रतिशत का अर्थ कुल का चौदह सौवाँ भाग है, इसलिए 0.14 × 50 किग्रा = 7 किग्रा।"
+      }
+    },
+    "3.37": {
+      "id": "c9_tissues_3_37_movement_activity",
+      "en": "Activity 3.5: Mapping movements across body parts",
+      "hi": "गतिविधि 3.5: शरीर-भागों की गतियों का मानचित्रण",
+      "short": "Table 3.5 movement survey",
+      "concept": "Move each listed body part gently through its comfortable range and complete Table 3.5: elbow, shoulder, knee, neck, fingers, toes and wrist. For each, record whether complete rotation, partial rotation, bending, turning, side-raising, up–down movement or another motion is possible. The elbow row begins the comparison: no complete rotation, no partial rotation of the whole joint in a circle, but yes to bending. ¶ Do not confuse movement of a neighbouring joint with the joint being tested. For example, circular motion at the shoulder can make the whole arm trace a circle even though the elbow itself only hinges. Joints permit characteristic directions, but joints cannot move bones by themselves; muscles supply the pull.",
+      "conceptHi": "सूचीबद्ध शरीर-भागों को सहज परास में धीरे हिलाकर तालिका 3.5 पूर्ण कीजिए: कोहनी, कंधा, घुटना, गरदन, उँगलियाँ, पैर की उँगलियाँ और कलाई। प्रत्येक के लिए लिखिए कि पूर्ण घूर्णन, आंशिक घूर्णन, मोड़ना, घुमाना, बगल से उठाना, ऊपर-नीचे या अन्य गति संभव है या नहीं। कोहनी की पंक्ति तुलना शुरू करती है: पूर्ण घूर्णन नहीं, वृत्तीय आंशिक घूर्णन नहीं, पर मोड़ना हाँ। ¶ जाँची जा रही संधि और पास की संधि की गति में भ्रम न रखें। उदाहरणतः कंधे की वृत्तीय गति से पूरी बाहु वृत्त बना सकती है, जबकि कोहनी स्वयं केवल कब्जे की तरह चलती है। संधियाँ विशिष्ट दिशाएँ देती हैं, पर स्वयं अस्थियाँ नहीं हिलातीं; पेशियाँ खिंचाव देती हैं।",
+      "fact": "Different joints allow different directions and ranges of motion, but every skeletal movement still requires muscle force transmitted to bones.",
+      "factHi": "भिन्न संधियाँ भिन्न दिशाएँ और गति-परास देती हैं, परंतु प्रत्येक कंकालीय गति के लिए अस्थियों तक पहुँचाया गया पेशी-बल आवश्यक है।",
+      "kind": "table",
+      "terms": [
+        [
+          "Complete rotation",
+          "पूर्ण घूर्णन",
+          "A full circular excursion possible at multi-axial joints such as the shoulder.",
+          "कंधे जैसी बहु-अक्षीय संधियों पर संभव पूर्ण वृत्तीय गति।"
+        ],
+        [
+          "Partial rotation",
+          "आंशिक घूर्णन",
+          "Turning through less than a full circle where joint geometry permits it.",
+          "जहाँ संधि-संरचना अनुमति दे, पूर्ण वृत्त से कम कोण तक घूमना।"
+        ],
+        [
+          "Bending and straightening",
+          "मोड़ना और सीधा करना",
+          "Flexion and extension, the characteristic movement of a hinge joint.",
+          "नमन और प्रसारण, जो कब्जा संधि की विशिष्ट गति है।"
+        ],
+        [
+          "Turning and side-raising",
+          "घुमाना और बगल से उठाना",
+          "Additional movement directions recorded separately instead of forcing one yes/no category.",
+          "अतिरिक्त गति-दिशाएँ जिन्हें एक हाँ/नहीं श्रेणी में ठूँसने के बजाय अलग लिखा जाता है।"
+        ],
+        [
+          "Isolating the joint",
+          "संधि को अलग पहचानना",
+          "Attributing an observed motion to the joint that actually produces it.",
+          "देखी गई गति का श्रेय उसी संधि को देना जो वास्तव में उसे कराती है।"
+        ]
+      ],
+      "points": [
+        "Test seven body parts only within a comfortable, pain-free range.",
+        "Record each movement column independently in Table 3.5.",
+        "Whole-arm circles come from the shoulder, not rotation inside the elbow hinge."
+      ],
+      "pointsHi": [
+        "सातों भागों को केवल सहज, दर्द-रहित परास में परखें।",
+        "तालिका 3.5 के प्रत्येक गति-स्तंभ को स्वतंत्र रूप से भरें।",
+        "पूरी बाहु का वृत्त कंधे से बनता है, कोहनी के कब्जे के घूमने से नहीं।"
+      ],
+      "figNote": "Table 3.5 is completed from observation; Fig. 3.16 then explains the movement ranges through joint shapes.",
+      "figNoteHi": "तालिका 3.5 अवलोकन से पूरी होती है; फिर चित्र 3.16 संधि-आकारों से गति-परास समझाता है।",
+      "formula": [
+        "Movement at joint = Joint geometry + Muscle pull + Nervous control",
+        "MOVEMENT SURVEY · गति-सर्वेक्षण",
+        "संरचना गति-परास तय करती है, पेशी गति कराती है"
+      ],
+      "quiz": {
+        "q": "Your arm traces a large circle while your elbow stays straight. Which joint produces the circular motion?",
+        "qHi": "कोहनी सीधी रखते हुए बाहु बड़ा वृत्त बनाती है। वृत्तीय गति कौन-सी संधि कराती है?",
+        "correct": "The ball-and-socket shoulder joint.",
+        "correctHi": "कंधे की गोल-खल्ली संधि।",
+        "d1": [
+          "The elbow hinge joint.",
+          "कोहनी की कब्जा संधि।"
+        ],
+        "d2": [
+          "A fixed joint in the skull.",
+          "कपाल की अचल संधि।"
+        ],
+        "why": "The rounded upper-arm head rotates in the shoulder socket, allowing circular arm movement independently of elbow bending.",
+        "whyHi": "ऊपरी बाहु का गोल सिर कंधे की खल्ली में घूमता है, जिससे कोहनी मुड़े बिना वृत्तीय गति होती है।"
+      }
+    },
+    "3.38": {
+      "id": "c9_tissues_3_38_ball_socket",
+      "en": "Ball-and-socket joint: freedom in many directions",
+      "hi": "गोल-खल्ली संधि: अनेक दिशाओं में गति",
+      "short": "Shoulder joint",
+      "concept": "At the shoulder, the rounded head of the upper-arm bone fits into a shallow hollow in the shoulder girdle, forming a ball-and-socket joint. This shape permits the arm to move forwards and backwards, sideways away from and towards the body, and in circular combinations of those movements. ¶ The shoulder bones together with the collarbone form the shoulder girdle, connecting the arm to the main skeleton. Cartilage, ligaments and surrounding muscles support the joint while leaving a wide range of motion. The shallow socket favours mobility, so coordinated muscles and ligaments are essential for stability.",
+      "conceptHi": "कंधे में ऊपरी बाहु-अस्थि का गोल सिर कंधे-पिंजर की उथली खल्ली में बैठकर गोल-खल्ली संधि बनाता है। यह आकार बाहु को आगे-पीछे, शरीर से दूर और पास बगल में तथा इन गतियों के वृत्तीय संयोजन में चलने देता है। ¶ कंधे की अस्थियाँ और हँसुली मिलकर कंधा-पिंजर बनाती हैं, जो बाहु को मुख्य कंकाल से जोड़ता है। उपास्थि, स्नायुबंध और आसपास की पेशियाँ विस्तृत गति-परास बनाए रखते हुए संधि को आधार देते हैं। उथली खल्ली गतिशीलता बढ़ाती है, इसलिए स्थिरता के लिए पेशियों और स्नायुबंधों का समन्वय आवश्यक है।",
+      "fact": "The shoulder’s ball-and-socket geometry permits forward, backward, sideways and circular arm movements.",
+      "factHi": "कंधे की गोल-खल्ली संरचना बाहु की आगे, पीछे, बगल और वृत्तीय गतियों की अनुमति देती है।",
+      "kind": "machine",
+      "terms": [
+        [
+          "Ball: upper-arm head",
+          "गोल भाग: ऊपरी बाहु का सिर",
+          "The rounded bone end that turns and swings within the shoulder socket.",
+          "अस्थि का गोल सिरा जो कंधे की खल्ली में घूमता और झूलता है।"
+        ],
+        [
+          "Socket: shallow hollow",
+          "खल्ली: उथला गर्त",
+          "The receiving hollow of the shoulder girdle that allows multi-directional movement.",
+          "कंधे-पिंजर का गर्त जो बहु-दिशा गति देता है।"
+        ],
+        [
+          "Collarbone",
+          "हँसुली",
+          "The clavicle contributing to the shoulder girdle’s connection with the skeleton.",
+          "कंधा-पिंजर को कंकाल से जोड़ने में सहायक हँसुली अस्थि।"
+        ],
+        [
+          "Shoulder girdle",
+          "कंधा-पिंजर",
+          "The bony framework linking the upper limb to the axial skeleton.",
+          "ऊपरी बाहु को अक्षीय कंकाल से जोड़ने वाली अस्थि-रूपरेखा।"
+        ],
+        [
+          "Circular movement",
+          "वृत्तीय गति",
+          "A combination of angular movements made possible by the ball-and-socket shape.",
+          "गोल-खल्ली आकार से संभव कोणीय गतियों का संयोजन।"
+        ]
+      ],
+      "points": [
+        "A rounded upper-arm head sits in a shallow shoulder socket.",
+        "Forward, backward, sideways and circular arm movements are possible.",
+        "The collarbone and shoulder bones form the shoulder girdle."
+      ],
+      "pointsHi": [
+        "ऊपरी बाहु का गोल सिर कंधे की उथली खल्ली में बैठता है।",
+        "बाहु आगे, पीछे, बगल और वृत्त में चल सकती है।",
+        "हँसुली और कंधे की अस्थियाँ कंधा-पिंजर बनाती हैं।"
+      ],
+      "figNote": "Fig. 3.16 labels the ball-and-socket joint at the shoulder; Fig. 3.15 shows its surrounding tissues.",
+      "figNoteHi": "चित्र 3.16 कंधे की गोल-खल्ली संधि और चित्र 3.15 उसके आसपास के ऊतक दिखाते हैं।",
+      "formula": [
+        "Ball + Socket → Multi-directional and circular movement",
+        "BALL AND SOCKET · गोल-खल्ली संधि",
+        "गोल सिरे और खल्ली से विस्तृत गति-परास"
+      ],
+      "quiz": {
+        "q": "Why can the shoulder move the arm in circles but the elbow cannot?",
+        "qHi": "कंधा बाहु को वृत्त में क्यों घुमा सकता है पर कोहनी नहीं?",
+        "correct": "The shoulder has a rounded ball in a socket, whereas the elbow has hinge geometry.",
+        "correctHi": "कंधे में खल्ली के भीतर गोल सिरा है, जबकि कोहनी कब्जा-संरचना की है।",
+        "d1": [
+          "The elbow has no bones or muscles attached to it.",
+          "कोहनी से कोई अस्थि या पेशी नहीं जुड़ी है।"
+        ],
+        "d2": [
+          "The shoulder is a fixed joint with no ligaments.",
+          "कंधा स्नायुबंध-रहित अचल संधि है।"
+        ],
+        "why": "Joint range depends strongly on the shape of articulating bone ends; ball-and-socket geometry allows movement around several axes.",
+        "whyHi": "गति-परास जुड़ती अस्थि-सतहों के आकार पर निर्भर है; गोल-खल्ली संरचना कई अक्षों के चारों ओर गति देती है।"
+      }
+    },
+    "3.39": {
+      "id": "c9_tissues_3_24",
+      "en": "Hinge joint: bending in one main plane",
+      "hi": "कब्जा संधि: मुख्यतः एक तल में मोड़",
+      "short": "Elbow and knee hinge",
+      "concept": "The elbow bends and straightens mainly in one plane, like a door hinge, rather than rotating the forearm in every direction. A similar hinge arrangement occurs at the knee, allowing the lower leg to bend and straighten during walking, sitting and jumping. A small bone called the kneecap protects the front of the knee joint. ¶ Joint geometry sets the direction, but muscles still perform the work. One muscle group bends the joint while an opposing group straightens it, and tendons transmit each pull to bone. Ligaments hold the articulating bones together and resist movement outside the safe range. Do not force the knee or elbow sideways to test its limits.",
+      "conceptHi": "कोहनी दरवाज़े के कब्जे की तरह मुख्यतः एक तल में मुड़ती और सीधी होती है, अग्रबाहु को हर दिशा में नहीं घुमाती। घुटने में भी ऐसी कब्जा-व्यवस्था चलने, बैठने और कूदने में निचले पैर को मोड़ने और सीधा करने देती है। पटेलिका नामक छोटी अस्थि घुटने के अग्रभाग की रक्षा करती है। ¶ संधि-संरचना दिशा तय करती है, पर कार्य पेशियाँ करती हैं। एक पेशी-समूह संधि मोड़ता और विपरीत समूह सीधा करता है, तथा कंडरा खिंचाव अस्थि तक पहुँचाते हैं। स्नायुबंध अस्थियों को जोड़कर असुरक्षित दिशा की गति रोकते हैं। सीमा जाँचने के लिए घुटने या कोहनी को बगल में ज़ोर से न मोड़ें।",
+      "fact": "Elbow and knee hinge joints primarily flex and extend in one plane, and the kneecap protects the front of the knee.",
+      "factHi": "कोहनी और घुटने की कब्जा संधियाँ मुख्यतः एक तल में नमन और प्रसारण करती हैं, तथा पटेलिका घुटने के अग्रभाग की रक्षा करती है।",
+      "kind": "machine",
+      "terms": [
+        [
+          "Hinge axis",
+          "कब्जा-अक्ष",
+          "The principal axis about which the elbow or knee bends and straightens.",
+          "मुख्य अक्ष जिसके चारों ओर कोहनी या घुटना मुड़ता और सीधा होता है।"
+        ],
+        [
+          "Flexion",
+          "नमन",
+          "Bending that decreases the angle between the bones at a joint.",
+          "मोड़ने की गति जो संधि पर दो अस्थियों के बीच कोण घटाती है।"
+        ],
+        [
+          "Extension",
+          "प्रसारण",
+          "Straightening that increases the joint angle toward its resting alignment.",
+          "सीधा करने की गति जो संधि-कोण को सामान्य संरेखण की ओर बढ़ाती है।"
+        ],
+        [
+          "Kneecap",
+          "पटेलिका",
+          "The small protective bone at the front of the knee joint.",
+          "घुटने की संधि के सामने स्थित छोटी सुरक्षात्मक अस्थि।"
+        ],
+        [
+          "Stabilising ligaments",
+          "स्थिरकारी स्नायुबंध",
+          "Bone-to-bone bands that guide movement and restrain unsafe sideways displacement.",
+          "अस्थि-से-अस्थि बैंड जो गति निर्देशित और असुरक्षित बगली विस्थापन रोकते हैं।"
+        ]
+      ],
+      "points": [
+        "Elbow and knee chiefly bend and straighten in one direction.",
+        "Antagonistic muscles supply opposing pulls through tendons.",
+        "The kneecap protects the knee and ligaments restrain unsafe motion."
+      ],
+      "pointsHi": [
+        "कोहनी और घुटना मुख्यतः एक दिशा में मुड़ते और सीधे होते हैं।",
+        "प्रतिवर्ती पेशियाँ कंडरा द्वारा विपरीत खिंचाव देती हैं।",
+        "पटेलिका घुटने की रक्षा और स्नायुबंध असुरक्षित गति का नियंत्रण करते हैं।"
+      ],
+      "figNote": "Fig. 3.16 locates hinge joints; the knee plate shows bone, cartilage, tendon and ligament cooperation.",
+      "figNoteHi": "चित्र 3.16 कब्जा संधियाँ बताता है; घुटने का चित्र अस्थि, उपास्थि, कंडरा और स्नायुबंध का सहयोग दिखाता है।",
+      "formula": [
+        "Hinge joint → Flexion ↔ Extension in one main plane",
+        "HINGE JOINT · कब्जा संधि",
+        "दरवाज़े के कब्जे के समान दिशा-नियंत्रित गति"
+      ],
+      "quiz": {
+        "q": "Which movement best describes a hinge joint at the elbow?",
+        "qHi": "कोहनी की कब्जा संधि की गति को कौन-सा कथन सर्वोत्तम बताता है?",
+        "correct": "It primarily bends and straightens in one plane.",
+        "correctHi": "यह मुख्यतः एक तल में मुड़ती और सीधी होती है।",
+        "d1": [
+          "It permits the same free circular motion as the shoulder.",
+          "यह कंधे जैसी स्वतंत्र वृत्तीय गति देती है।"
+        ],
+        "d2": [
+          "It is completely immovable like a cranial suture.",
+          "यह कपाल की अचल सीवन की तरह पूर्णतः गतिहीन है।"
+        ],
+        "why": "A hinge joint’s articulating surfaces and stabilising ligaments favour flexion and extension around one principal axis.",
+        "whyHi": "कब्जा संधि की जुड़ी सतहें और स्थिरकारी स्नायुबंध एक मुख्य अक्ष के चारों ओर नमन-प्रसारण को प्राथमिकता देते हैं।"
+      }
+    },
+    "3.40": {
+      "id": "c9_tissues_3_40_pivot_joint",
+      "en": "Pivot joint: turning the head from side to side",
+      "hi": "धुरा संधि: सिर को दाएँ-बाएँ घुमाना",
+      "short": "Neck pivot",
+      "concept": "Shake your head gently to mean “no” and place a hand at the back of your neck to sense the movement. A pivot joint between the skull and the top of the backbone allows one bony part to turn around another, much as a doorknob rotates around its spindle. ¶ This pivot action turns the head to the left and right; it is different from nodding forwards or tilting toward a shoulder, which involve additional joint movement. Muscles in the neck provide the turning force while ligaments maintain alignment. Move only gently and within a comfortable range.",
+      "conceptHi": "धीरे से “नहीं” के अर्थ में सिर हिलाइए और गरदन के पीछे हाथ रखकर गति महसूस कीजिए। कपाल और रीढ़ के ऊपरी भाग के बीच धुरा संधि एक अस्थि-भाग को दूसरे के चारों ओर घुमाने देती है, जिस प्रकार दरवाज़े की मूठ अपनी धुरी पर घूमती है। ¶ इस धुरा-क्रिया से सिर दाएँ-बाएँ घूमता है; आगे हाँ में हिलाना या कंधे की ओर झुकाना अन्य संधि-गतियों से जुड़ा है। गरदन की पेशियाँ घुमाव-बल देती हैं और स्नायुबंध संरेखण बनाए रखते हैं। केवल सहज परास में धीरे गति करें।",
+      "fact": "The pivot joint between the skull and backbone allows side-to-side rotation of the head around a central bony axis.",
+      "factHi": "कपाल और रीढ़ के बीच धुरा संधि केंद्रीय अस्थि-अक्ष के चारों ओर सिर को दाएँ-बाएँ घुमाने देती है।",
+      "kind": "machine",
+      "terms": [
+        [
+          "Pivot axis",
+          "धुरा-अक्ष",
+          "The central bony axis around which rotation takes place at the top of the neck.",
+          "गरदन के शीर्ष पर वह केंद्रीय अस्थि-अक्ष जिसके चारों ओर घूर्णन होता है।"
+        ],
+        [
+          "Skull rotation",
+          "कपाल-घूर्णन",
+          "Turning the head left or right as in the gesture for “no”.",
+          "“नहीं” के संकेत की भाँति सिर को बाएँ या दाएँ घुमाना।"
+        ],
+        [
+          "Upper backbone",
+          "रीढ़ का ऊपरी भाग",
+          "The supporting vertebral region connected to the skull through the pivot joint.",
+          "धुरा संधि द्वारा कपाल से जुड़ा आधार देने वाला कशेरुक-भाग।"
+        ],
+        [
+          "Neck muscles and ligaments",
+          "गरदन की पेशियाँ और स्नायुबंध",
+          "Tissues that produce controlled rotation and keep the articulating bones aligned.",
+          "ऐसे ऊतक जो नियंत्रित घूर्णन कराते और जुड़ी अस्थियों को संरेखित रखते हैं।"
+        ]
+      ],
+      "points": [
+        "A pivot permits rotation around a longitudinal bony axis.",
+        "The skull–backbone pivot turns the head side to side.",
+        "Muscle force produces the turn — the joint alone cannot move bone."
+      ],
+      "pointsHi": [
+        "धुरा संधि अनुदैर्ध्य अस्थि-अक्ष के चारों ओर घूर्णन देती है।",
+        "कपाल–रीढ़ धुरा संधि सिर को दाएँ-बाएँ घुमाती है।",
+        "घुमाव पेशी-बल से होता है — संधि अकेले अस्थि नहीं हिला सकती।"
+      ],
+      "figNote": "Fig. 3.16 marks the pivot joint high in the neck between skull and vertebral column.",
+      "figNoteHi": "चित्र 3.16 कपाल और कशेरुक-स्तंभ के बीच गरदन के ऊपरी भाग में धुरा संधि दिखाता है।",
+      "formula": [
+        "Pivot = Rotation around one central axis",
+        "PIVOT JOINT · धुरा संधि",
+        "दरवाज़े की मूठ जैसी धुरी पर घूर्णन"
+      ],
+      "quiz": {
+        "q": "Which everyday motion most directly demonstrates the skull–neck pivot joint?",
+        "qHi": "कौन-सी दैनिक गति कपाल–गरदन की धुरा संधि को सीधे दर्शाती है?",
+        "correct": "Gently turning the head left and right to indicate “no”.",
+        "correctHi": "“नहीं” कहने के लिए सिर को धीरे दाएँ-बाएँ घुमाना।",
+        "d1": [
+          "Bending the elbow to lift a book.",
+          "पुस्तक उठाने के लिए कोहनी मोड़ना।"
+        ],
+        "d2": [
+          "Raising the arm in a full circle at the shoulder.",
+          "कंधे से बाहु को पूरा वृत्त में उठाना।"
+        ],
+        "why": "A pivot joint specialises in rotation around an axis, which is the principal action used to turn the head side to side.",
+        "whyHi": "धुरा संधि अक्ष के चारों ओर घूर्णन के लिए विशिष्ट है, जो सिर को दाएँ-बाएँ घुमाने की मुख्य क्रिया है।"
+      }
+    },
+    "3.41": {
+      "id": "c9_tissues_3_41_fixed_joints",
+      "en": "Fixed joints: a protective case for the brain",
+      "hi": "अचल संधियाँ: मस्तिष्क की सुरक्षात्मक पेटी",
+      "short": "Skull fixed joints",
+      "concept": "Most flat bones forming the cranium are locked together at fixed joints. At these junctions the bone edges meet firmly and do not permit visible sliding or bending in everyday movement. The resulting hard case protects the brain and supports and shelters delicate sensory structures of the eyes and ears. ¶ Immobility is the functional adaptation here, the opposite of the wide range at a shoulder. Not every skull-associated joint is fixed: the lower jaw has a movable joint for chewing and speech. It is specifically the joined flat bones of the protective cranial case that remain immovable.",
+      "conceptHi": "कपाल-पेटी बनाने वाली अधिकांश चपटी अस्थियाँ अचल संधियों से दृढ़ता से जुड़ी होती हैं। इन संयोगों पर अस्थि-किनारे इतने मजबूत मिलते हैं कि दैनिक गति में दृश्य सरकाव या मोड़ नहीं होता। इस कठोर पेटी से मस्तिष्क की रक्षा होती है और नेत्र तथा कर्ण की कोमल संवेदी संरचनाएँ आश्रय पाती हैं। ¶ यहाँ अचलता ही कार्यात्मक अनुकूलन है, जो कंधे की विस्तृत गति के विपरीत है। कपाल से जुड़ी हर संधि अचल नहीं है: चबाने और बोलने के लिए निचला जबड़ा चल संधि से जुड़ा है। सुरक्षात्मक कपाल-पेटी की जुड़ी चपटी अस्थियाँ ही अचल रहती हैं।",
+      "fact": "Fixed joints unite the flat bones of the cranium into an immovable protective case for the brain and delicate sense organs.",
+      "factHi": "अचल संधियाँ कपाल-पेटी की चपटी अस्थियों को जोड़कर मस्तिष्क और कोमल ज्ञानेन्द्रियों के लिए अगतिशील सुरक्षा-आवरण बनाती हैं।",
+      "kind": "layers",
+      "terms": [
+        [
+          "Flat cranial bones",
+          "कपाल की चपटी अस्थियाँ",
+          "Broad rigid plates forming the protective case around the brain.",
+          "मस्तिष्क के चारों ओर सुरक्षात्मक पेटी बनाने वाली चौड़ी दृढ़ अस्थि-पट्टिकाएँ।"
+        ],
+        [
+          "Fixed joint",
+          "अचल संधि",
+          "An immovable junction where adjacent cranial bone edges are firmly united.",
+          "अगतिशील संयोग जहाँ पास-पास की कपाल-अस्थियों के किनारे दृढ़ता से जुड़े हैं।"
+        ],
+        [
+          "Brain protection",
+          "मस्तिष्क-सुरक्षा",
+          "Mechanical shielding made possible by rigid, interlocking skull bones.",
+          "दृढ़ परस्पर जुड़ी कपाल-अस्थियों से मिलने वाली यांत्रिक सुरक्षा।"
+        ],
+        [
+          "Sensory protection",
+          "ज्ञानेन्द्रिय-सुरक्षा",
+          "Bony shelter and support for delicate structures associated with eyes and ears.",
+          "नेत्र और कर्ण से जुड़ी कोमल संरचनाओं के लिए अस्थि-आश्रय और आधार।"
+        ],
+        [
+          "Movable jaw exception",
+          "चल जबड़े का अपवाद",
+          "A reminder that the mandible moves for chewing even though cranial joints are fixed.",
+          "यह स्मरण कि कपाल-संधियाँ अचल होने पर भी निचला जबड़ा चबाने में चलता है।"
+        ]
+      ],
+      "points": [
+        "Cranial flat bones meet at fixed, immovable joints.",
+        "Rigidity protects the brain during ordinary body movement.",
+        "The lower jaw is movable — “all skull joints are fixed” is too broad."
+      ],
+      "pointsHi": [
+        "कपाल की चपटी अस्थियाँ अचल संधियों से जुड़ती हैं।",
+        "दृढ़ता सामान्य शारीरिक गति में मस्तिष्क की रक्षा करती है।",
+        "निचला जबड़ा चलता है — “सभी कपाल-संधियाँ अचल हैं” कथन अतिव्यापी है।"
+      ],
+      "figNote": "Fig. 3.16 labels a fixed joint in the skull, contrasting it with three movable joint types.",
+      "figNoteHi": "चित्र 3.16 कपाल में अचल संधि दिखाकर उसकी तुलना तीन चल संधि-प्रकारों से करता है।",
+      "formula": [
+        "Fixed joints → No movement → Stable protection",
+        "FIXED JOINTS · अचल संधियाँ",
+        "जहाँ गति नहीं, सुरक्षा प्राथमिक कार्य है"
+      ],
+      "quiz": {
+        "q": "What is the main functional advantage of fixed joints between cranial bones?",
+        "qHi": "कपाल-अस्थियों के बीच अचल संधियों का मुख्य कार्यात्मक लाभ क्या है?",
+        "correct": "They keep the bony case rigid so it protects the brain.",
+        "correctHi": "वे अस्थि-पेटी को दृढ़ रखती हैं जिससे मस्तिष्क सुरक्षित रहता है।",
+        "d1": [
+          "They rotate the skull in full circles during sleep.",
+          "वे सोते समय कपाल को पूरा वृत्त में घुमाती हैं।"
+        ],
+        "d2": [
+          "They contract rhythmically to pump blood.",
+          "वे रक्त पंप करने के लिए लयबद्ध संकुचित होती हैं।"
+        ],
+        "why": "Unlike movable limb joints, fixed cranial joints prioritise mechanical stability and organ protection over range of motion.",
+        "whyHi": "चल अंग-संधियों के विपरीत अचल कपाल-संधियाँ गति-परास के बजाय यांत्रिक स्थिरता और अंग-सुरक्षा को प्राथमिकता देती हैं।"
+      }
+    },
+    "3.42": {
+      "id": "c9_tissues_3_42_dance_joints",
+      "en": "Pause and Ponder: Joint movements in Indian dance",
+      "hi": "विचार कीजिए: भारतीय नृत्य में संधि-गतियाँ",
+      "short": "Classical and folk poses",
+      "concept": "Observe the classical and folk dance poses in Fig. 3.17 as living movement diagrams. A raised or circling arm uses the shoulder’s ball-and-socket joint; a bent elbow or knee uses a hinge joint; and a head turned toward a gesture uses the neck pivot. Wrist, finger, ankle, hip and trunk movements add further directions to the pose. ¶ For each dancer, choose one limb and separate the contributions of neighbouring joints instead of naming only “the arm” or “the leg”. Then compare two poses: which joints changed angle, which rotated, and which remained relatively fixed for support? This connects tissue coordination to India’s diverse movement traditions without forcing any unfamiliar posture.",
+      "conceptHi": "चित्र 3.17 के शास्त्रीय और लोकनृत्य मुद्राओं को जीवित गति-चित्रों की तरह देखिए। उठी या घूमती बाहु कंधे की गोल-खल्ली संधि, मुड़ी कोहनी या घुटना कब्जा संधि और मुद्रा की ओर घुमा सिर गरदन की धुरा संधि उपयोग करता है। कलाई, उँगली, टखना, कूल्हा और धड़ की गतियाँ और दिशाएँ जोड़ती हैं। ¶ किसी नर्तक का एक अंग चुनिए और केवल “बाहु” या “पैर” कहने के बजाय पास-पास की संधियों का योगदान अलग कीजिए। फिर दो मुद्राओं की तुलना कीजिए: किन संधियों का कोण बदला, कौन घूमी और आधार के लिए कौन अपेक्षाकृत स्थिर रही? इससे भारत की विविध गति-परंपराओं को ऊतक-समन्वय से जोड़ा जा सकता है, बिना अपरिचित मुद्रा को ज़ोर से करने के।",
+      "fact": "Indian classical and folk dance poses combine ball-and-socket mobility, hinge flexion, pivot rotation and stabilising tissues across several joints.",
+      "factHi": "भारतीय शास्त्रीय और लोकनृत्य मुद्राएँ कई संधियों में गोल-खल्ली गतिशीलता, कब्जा-नमन, धुरा-घूर्णन और स्थिरकारी ऊतकों को जोड़ती हैं।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Arm gesture",
+          "बाहु-मुद्रा",
+          "A coordinated combination of shoulder rotation, elbow angle and wrist/finger positioning.",
+          "कंधे के घूर्णन, कोहनी-कोण तथा कलाई और उँगलियों की स्थिति का समन्वित संयोजन।"
+        ],
+        [
+          "Bent-knee stance",
+          "घुटना-मुड़ी मुद्रा",
+          "Hip and ankle adjustments combined with flexion at the knee hinge.",
+          "घुटने के कब्जे के नमन के साथ कूल्हे और टखने का समायोजन।"
+        ],
+        [
+          "Head and gaze",
+          "सिर और दृष्टि",
+          "Neck movements including pivot rotation that direct attention within a dance gesture.",
+          "गरदन की गतियाँ, जिनमें धुरा-घूर्णन से नृत्य-मुद्रा में दृष्टि निर्देशित होती है।"
+        ],
+        [
+          "Supporting limb",
+          "आधार-देता अंग",
+          "Bones, muscles and ligaments maintaining balance while another body part moves.",
+          "दूसरे भाग के चलते समय अस्थि, पेशी और स्नायुबंध द्वारा संतुलन बनाए रखना।"
+        ],
+        [
+          "Movement comparison",
+          "गति-तुलना",
+          "A joint-by-joint analysis of angle, rotation and stability between two poses.",
+          "दो मुद्राओं के बीच कोण, घूर्णन और स्थिरता का संधि-दर-संधि विश्लेषण।"
+        ]
+      ],
+      "points": [
+        "Name the exact joint before naming its permitted movement.",
+        "Separate shoulder rotation from elbow flexion in an arm gesture.",
+        "Compare poses by changed angles, rotations and stable supporting joints."
+      ],
+      "pointsHi": [
+        "गति बताने से पहले सटीक संधि का नाम लें।",
+        "बाहु-मुद्रा में कंधे का घूर्णन और कोहनी का मोड़ अलग पहचानें।",
+        "बदले कोणों, घूर्णन और स्थिर आधार-संधियों से मुद्राओं की तुलना करें।"
+      ],
+      "figNote": "Fig. 3.17 presents classical and folk dance forms of India for the chapter’s joint-movement prompt.",
+      "figNoteHi": "चित्र 3.17 पाठ्यपुस्तक के संधि-गति प्रश्न के लिए भारत के शास्त्रीय और लोकनृत्य रूप दिखाता है।",
+      "formula": [
+        "Dance pose = Coordinated joint ranges + Muscle control + Balance",
+        "SCIENCE AND CULTURE · विज्ञान और संस्कृति",
+        "नृत्य-मुद्रा का कंकाल-पेशी विश्लेषण"
+      ],
+      "quiz": {
+        "q": "A dancer circles one arm while bending the opposite elbow. Which pair of joints is principally involved?",
+        "qHi": "नर्तक एक बाहु घुमाता और दूसरी कोहनी मोड़ता है। मुख्यतः कौन-सी संधि-जोड़ी कार्य करती है?",
+        "correct": "Shoulder ball-and-socket and elbow hinge.",
+        "correctHi": "कंधे की गोल-खल्ली और कोहनी की कब्जा संधि।",
+        "d1": [
+          "Two fixed cranial joints.",
+          "कपाल की दो अचल संधियाँ।"
+        ],
+        "d2": [
+          "Neck pivot and skull fixed joint only.",
+          "केवल गरदन की धुरा और कपाल की अचल संधि।"
+        ],
+        "why": "Circular arm movement is centred at the shoulder, whereas the opposite elbow changes angle by hinge flexion.",
+        "whyHi": "बाहु की वृत्तीय गति का केंद्र कंधा है, जबकि दूसरी कोहनी कब्जा-नमन से कोण बदलती है।"
+      }
+    },
+    "3.43": {
+      "id": "c9_tissues_3_43_bone_marrow",
+      "en": "Ready to Go Beyond: Bone-marrow stem cells",
+      "hi": "आगे की ओर: अस्थि-मज्जा की स्टेम कोशिकाएँ",
+      "short": "Stem-cell renewal",
+      "concept": "Bone marrow contains special stem cells that can divide and produce new cells, including the precursors that renew blood-cell populations. This continuing differentiation replaces cells with limited lifespans, such as red blood cells that circulate for about four months. Unlike a totipotent plant cell used to regenerate a whole plant, bone-marrow blood-forming stem cells have a more restricted range of specialised fates. ¶ In a bone-marrow transplant, stem cells from a suitable healthy donor are given under specialist medical care to patients with blood cancers such as leukaemia or inherited blood disorders such as thalassaemia. The transplanted cells can rebuild a functioning blood-forming system. Treatment suitability and risks are clinical decisions, not classroom experiments.",
+      "conceptHi": "अस्थि-मज्जा में विशेष स्टेम कोशिकाएँ होती हैं जो विभाजित होकर नई कोशिकाएँ बनाती हैं, जिनमें रक्त-कोशिकाओं के समूहों का नवीनीकरण करने वाली पूर्ववर्ती कोशिकाएँ हैं। यह सतत विभेदन सीमित आयु वाली कोशिकाओं को बदलता है, जैसे लगभग चार माह चलने वाली लाल रक्त कोशिकाएँ। सम्पूर्ण पादप बनाने वाली पूर्णक्षम पादप कोशिका के विपरीत रक्त-निर्माण करने वाली अस्थि-मज्जा स्टेम कोशिकाओं की विशिष्ट दिशाएँ अधिक सीमित होती हैं। ¶ अस्थि-मज्जा प्रत्यारोपण में विशेषज्ञ चिकित्सकीय देखरेख में उपयुक्त स्वस्थ दाता की स्टेम कोशिकाएँ ल्यूकेमिया जैसे रक्त-कैंसर या थैलेसीमिया जैसे आनुवंशिक रक्त-विकार वाले रोगियों को दी जाती हैं। प्रत्यारोपित कोशिकाएँ कार्यशील रक्त-निर्माण तंत्र फिर बना सकती हैं। उपचार की उपयुक्तता और जोखिम नैदानिक निर्णय हैं, कक्षा-प्रयोग नहीं।",
+      "fact": "Bone-marrow stem cells renew specialised blood cells and can be transplanted under medical care to treat disorders such as leukaemia and thalassaemia.",
+      "factHi": "अस्थि-मज्जा स्टेम कोशिकाएँ विशिष्ट रक्त-कोशिकाओं का नवीनीकरण करती हैं और ल्यूकेमिया तथा थैलेसीमिया जैसे विकारों के उपचार में चिकित्सकीय देखरेख में प्रत्यारोपित की जा सकती हैं।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Bone marrow",
+          "अस्थि-मज्जा",
+          "The tissue inside certain bones that houses blood-forming stem cells.",
+          "कुछ अस्थियों के भीतर का ऊतक जहाँ रक्त-निर्माणी स्टेम कोशिकाएँ रहती हैं।"
+        ],
+        [
+          "Stem-cell division",
+          "स्टेम कोशिका-विभाजन",
+          "Cell division that maintains stem cells while generating precursors for differentiation.",
+          "ऐसा विभाजन जो स्टेम कोशिकाएँ बनाए रखते हुए विभेदन की पूर्ववर्ती कोशिकाएँ बनाता है।"
+        ],
+        [
+          "Blood-cell renewal",
+          "रक्त-कोशिका नवीनीकरण",
+          "Replacement of circulating blood cells as older cells reach the end of their lifespan.",
+          "पुरानी कोशिकाओं की आयु पूरी होने पर संचरित रक्त-कोशिकाओं का प्रतिस्थापन।"
+        ],
+        [
+          "Bone-marrow transplant",
+          "अस्थि-मज्जा प्रत्यारोपण",
+          "Transfer of healthy blood-forming stem cells to re-establish blood production in a patient.",
+          "रोगी में रक्त-निर्माण फिर स्थापित करने के लिए स्वस्थ रक्त-निर्माणी स्टेम कोशिकाओं का स्थानांतरण।"
+        ],
+        [
+          "Leukaemia and thalassaemia",
+          "ल्यूकेमिया और थैलेसीमिया",
+          "Examples of serious blood cancers or inherited blood disorders for which transplantation may be considered.",
+          "गंभीर रक्त-कैंसर या आनुवंशिक रक्त-विकारों के उदाहरण जिनमें प्रत्यारोपण विचारित हो सकता है।"
+        ]
+      ],
+      "points": [
+        "Stem cells divide and differentiate to renew blood-cell populations.",
+        "Donor stem cells can rebuild blood formation after transplantation.",
+        "Plant totipotency and restricted animal stem-cell potency are not identical."
+      ],
+      "pointsHi": [
+        "स्टेम कोशिकाएँ विभाजित और विभेदित होकर रक्त-कोशिकाओं का नवीनीकरण करती हैं।",
+        "दाता की स्टेम कोशिकाएँ प्रत्यारोपण के बाद रक्त-निर्माण पुनः स्थापित कर सकती हैं।",
+        "पादप पूर्णक्षमता और सीमित जन्तु स्टेम-क्षमता समान नहीं हैं।"
+      ],
+      "figNote": "Use the blood plates to connect marrow stem-cell differentiation with circulating RBCs, WBCs and platelets.",
+      "figNoteHi": "रक्त-चित्रों से अस्थि-मज्जा स्टेम-विभेदन को संचरित लाल, श्वेत कोशिकाओं और प्लेटलेट्स से जोड़ें।",
+      "formula": [
+        "Marrow stem cell → Division + Differentiation → New blood cells",
+        "STEM CELLS · स्टेम कोशिकाएँ",
+        "सीमित आयु वाली रक्त-कोशिकाओं का सतत नवीनीकरण"
+      ],
+      "quiz": {
+        "q": "Why can bone-marrow stem-cell transplantation help some patients with leukaemia or thalassaemia?",
+        "qHi": "ल्यूकेमिया या थैलेसीमिया के कुछ रोगियों को अस्थि-मज्जा स्टेम-प्रत्यारोपण कैसे सहायता कर सकता है?",
+        "correct": "Healthy donor stem cells can establish renewed blood-cell production.",
+        "correctHi": "स्वस्थ दाता की स्टेम कोशिकाएँ नवीनीकृत रक्त-कोशिका उत्पादन स्थापित कर सकती हैं।",
+        "d1": [
+          "The cells become xylem vessels that carry water in bones.",
+          "कोशिकाएँ अस्थियों में जल ले जाने वाली जाइलम वाहिकाएँ बनती हैं।"
+        ],
+        "d2": [
+          "A transplanted ligament directly becomes a neuron.",
+          "प्रत्यारोपित स्नायुबंध सीधे तंत्रिका कोशिका बन जाता है।"
+        ],
+        "why": "Blood-forming stem cells divide and differentiate into replacement blood-cell lineages, restoring haematopoiesis in suitable clinical cases.",
+        "whyHi": "रक्त-निर्माणी स्टेम कोशिकाएँ विभाजित और विभेदित होकर नई रक्त-कोशिका-श्रेणियाँ बनाती हैं और उपयुक्त नैदानिक दशाओं में रक्त-निर्माण बहाल करती हैं।"
+      }
+    },
+    "3.44": {
+      "id": "c9_tissues_3_44_skeletal_framework",
+      "en": "Skeletal system: spine, cartilage discs and rib cage",
+      "hi": "कंकाल तंत्र: रीढ़, उपास्थि-चक्रिकाएँ और वक्ष-पिंजर",
+      "short": "Support and breathing",
+      "concept": "The skeletal system is a strong framework that supports the body and protects delicate organs. Its major components include the skull, vertebral column and rib cage. The vertebral column or spine is a flexible series of small vertebrae extending from the skull base; it supports upright posture and surrounds the spinal cord. Cartilage discs between vertebrae cushion loads and permit safe bending and twisting. ¶ Twelve pairs of ribs attach to the spine at the back and, through flexible cartilage and the breastbone or sternum in front, form the rib cage around heart and lungs. This cage is protective but not rigidly sealed: during breathing it expands and contracts, changing chest volume so air moves into and out of the lungs. Rib injury can therefore make breathing painful.",
+      "conceptHi": "कंकाल तंत्र शरीर को आधार देने और कोमल अंगों की रक्षा करने वाली दृढ़ रूपरेखा है। इसके प्रमुख भाग कपाल, कशेरुक-स्तंभ और वक्ष-पिंजर हैं। कपाल के आधार से छोटी कशेरुकाओं की लचीली श्रृंखला रीढ़ बनती है; यह सीधी मुद्रा को आधार देती और मेरुदंड को घेरती है। कशेरुकाओं के बीच उपास्थि-चक्रिकाएँ भार का गद्दी-कार्य और सुरक्षित मोड़-घुमाव देती हैं। ¶ पसलियों के 12 जोड़े पीछे रीढ़ से और आगे लचीली उपास्थि तथा उरोस्थि से जुड़कर हृदय और फेफड़ों के चारों ओर वक्ष-पिंजर बनाते हैं। यह पिंजर सुरक्षात्मक पर बंद कठोर बक्सा नहीं है: श्वसन में फैलता और सिकुड़ता है, जिससे वक्ष-आयतन बदलकर वायु फेफड़ों में आती और बाहर जाती है। इसलिए पसली की चोट से साँस लेना दर्दनाक हो सकता है।",
+      "fact": "Cartilage discs make the vertebral column flexible, while cartilage-linked ribs let the protective rib cage change chest volume during breathing.",
+      "factHi": "उपास्थि-चक्रिकाएँ कशेरुक-स्तंभ को लचीला बनाती हैं, जबकि उपास्थि से जुड़ी पसलियाँ श्वसन में सुरक्षात्मक वक्ष-पिंजर का आयतन बदलने देती हैं।",
+      "kind": "layers",
+      "terms": [
+        [
+          "Vertebral column",
+          "कशेरुक-स्तंभ",
+          "A flexible stack of vertebrae supporting upright posture and protecting the spinal cord.",
+          "कशेरुकाओं का लचीला स्तंभ जो सीधी मुद्रा थामता और मेरुदंड की रक्षा करता है।"
+        ],
+        [
+          "Cartilage disc",
+          "उपास्थि-चक्रिका",
+          "A cushioning flexible pad between adjacent vertebrae that permits bending and twisting.",
+          "पास की कशेरुकाओं के बीच लचीली गद्दी जो मोड़ और घुमाव देती है।"
+        ],
+        [
+          "Twelve rib pairs",
+          "पसलियों के 12 जोड़े",
+          "Curved bones forming the protective cage around the heart and lungs.",
+          "हृदय और फेफड़ों के चारों ओर सुरक्षात्मक पिंजर बनाने वाली वक्र अस्थियाँ।"
+        ],
+        [
+          "Sternum and costal cartilage",
+          "उरोस्थि और पर्शुका-उपास्थि",
+          "The anterior breastbone connection whose flexibility permits respiratory cage movement.",
+          "अग्र उरोस्थि-संयोग जिसकी लचीली उपास्थि श्वसन-गति संभव बनाती है।"
+        ],
+        [
+          "Chest-volume change",
+          "वक्ष-आयतन परिवर्तन",
+          "Expansion and contraction of the thoracic space that drives air movement in breathing.",
+          "वक्ष-गुहा का फैलना और सिकुड़ना जिससे श्वसन में वायु-प्रवाह होता है।"
+        ]
+      ],
+      "points": [
+        "Vertebrae support the body while cartilage discs cushion and permit motion.",
+        "Twelve rib pairs protect the heart and lungs.",
+        "Flexible rib connections let chest volume rise and fall during breathing."
+      ],
+      "pointsHi": [
+        "कशेरुकाएँ शरीर थामती हैं और उपास्थि-चक्रिकाएँ गद्दी तथा गति देती हैं।",
+        "पसलियों के 12 जोड़े हृदय और फेफड़ों की रक्षा करते हैं।",
+        "पसलियों के लचीले जोड़ श्वसन में वक्ष-आयतन बढ़ाते-घटाते हैं।"
+      ],
+      "figNote": "Locate the skull, spine and rib cage in the musculoskeletal and skeleton plates; connect flexible joints to breathing.",
+      "figNoteHi": "कंकाल-पेशी और कंकाल चित्रों में कपाल, रीढ़ और वक्ष-पिंजर पहचानें; लचीले जोड़ों को श्वसन से जोड़ें।",
+      "formula": [
+        "Inhalation: chest volume ↑ → air in · Exhalation: chest volume ↓ → air out",
+        "BREATHING MECHANICS · श्वसन-यांत्रिकी",
+        "वक्ष-पिंजर की गति और वायु-प्रवाह का संबंध"
+      ],
+      "quiz": {
+        "q": "Why can the rib cage protect the heart and lungs and still allow breathing?",
+        "qHi": "वक्ष-पिंजर हृदय-फेफड़ों की रक्षा करते हुए श्वसन कैसे संभव करता है?",
+        "correct": "Flexible cartilage connections let the rib cage expand and contract to change chest volume.",
+        "correctHi": "लचीली उपास्थि-जोड़ वक्ष-पिंजर को फैलने-सिकुड़ने और आयतन बदलने देते हैं।",
+        "d1": [
+          "All ribs dissolve temporarily whenever a person inhales.",
+          "साँस लेते समय सभी पसलियाँ अस्थायी रूप से घुल जाती हैं।"
+        ],
+        "d2": [
+          "The lungs pull air in without any change in chest space.",
+          "वक्ष-स्थान बदले बिना फेफड़े स्वयं वायु खींचते हैं।"
+        ],
+        "why": "Bone supplies protection while cartilage and muscular movement provide enough flexibility for cyclical thoracic volume changes.",
+        "whyHi": "अस्थि सुरक्षा देती है जबकि उपास्थि और पेशी-गति वक्ष-आयतन के चक्रीय परिवर्तन के लिए आवश्यक लचीलापन देती है।"
+      }
+    },
+    "3.45": {
+      "id": "c9_tissues_3_25",
+      "en": "Surya Namaskar, posture and tissue care",
+      "hi": "सूर्य नमस्कार, मुद्रा और ऊतक-देखभाल",
+      "short": "Yoga and healthy movement",
+      "concept": "Yoga, described in ancient Indian texts, brings together physical postures, breathing and meditation. Research links suitable regular practice with improved flexibility, posture and breathing, reduced stress and help in preventing lifestyle diseases. International Yoga Day is observed every year on 21 June to promote health and well-being. Fig. 3.18 shows the twelve linked positions of Surya Namaskar, which mobilise several joints while muscles alternately support, lengthen and contract. ¶ Daily tissue care also depends on aligned posture, balanced nutrition and regular exercise. Bones need mineral and protein support, muscles need activity and repair nutrients, and joints benefit from controlled movement rather than prolonged stiffness. Practise within a comfortable range, with guidance when needed, and never force a painful position.",
+      "conceptHi": "प्राचीन भारतीय ग्रंथों में वर्णित योग में शारीरिक आसन, श्वसन और ध्यान आते हैं। शोध बताता है कि उपयुक्त नियमित अभ्यास से लचीलापन, मुद्रा और श्वसन सुधरते हैं, तनाव घटता है और जीवनशैली-जनित रोगों की रोकथाम में सहायता मिलती है। स्वास्थ्य और कल्याण को बढ़ावा देने के लिए हर वर्ष 21 जून को अंतरराष्ट्रीय योग दिवस मनाया जाता है। चित्र 3.18 में सूर्य नमस्कार की बारह जुड़ी मुद्राएँ हैं, जिनमें कई संधियाँ चलती हैं और पेशियाँ आधार, विस्तार तथा संकुचन करती हैं। ¶ दैनिक ऊतक-देखभाल में संरेखित मुद्रा, संतुलित पोषण और नियमित व्यायाम भी आवश्यक हैं। अस्थियों को खनिज और प्रोटीन, पेशियों को गतिविधि और मरम्मत-पोषण तथा संधियों को अकड़न के बजाय नियंत्रित गति चाहिए। सहज परास में, आवश्यकता हो तो मार्गदर्शन से अभ्यास करें और दर्दनाक मुद्रा को बल से न करें।",
+      "fact": "Correct posture, nutrition, regular exercise and suitable yoga strengthen bones and muscles while maintaining joint flexibility and breathing health.",
+      "factHi": "सही मुद्रा, पोषण, नियमित व्यायाम और उपयुक्त योग अस्थियों-पेशियों को मजबूत तथा संधि-लचीलापन और श्वसन-स्वास्थ्य बनाए रखते हैं।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Twelve Surya Namaskar poses",
+          "सूर्य नमस्कार की 12 मुद्राएँ",
+          "A linked sequence moving the spine, shoulders, hips, knees and ankles through controlled positions.",
+          "रीढ़, कंधे, कूल्हे, घुटने और टखनों को नियंत्रित मुद्राओं में चलाने वाला क्रम।"
+        ],
+        [
+          "Posture",
+          "मुद्रा",
+          "Body alignment that distributes loads efficiently across bones, discs, muscles and ligaments.",
+          "शारीरिक संरेखण जो अस्थियों, चक्रिकाओं, पेशियों और स्नायुबंधों पर भार दक्षतापूर्वक बाँटता है।"
+        ],
+        [
+          "Balanced nutrition",
+          "संतुलित पोषण",
+          "Adequate energy, protein, minerals and vitamins needed for bone, muscle and connective-tissue maintenance.",
+          "अस्थि, पेशी और संयोजी ऊतक के रखरखाव के लिए ऊर्जा, प्रोटीन, खनिज और विटामिन।"
+        ],
+        [
+          "Breathing and meditation",
+          "श्वसन और ध्यान",
+          "Yoga components supporting controlled breathing, awareness and stress reduction.",
+          "नियंत्रित श्वसन, सजगता और तनाव-न्यूनीकरण में सहायक योग-घटक।"
+        ],
+        [
+          "International Yoga Day",
+          "अंतरराष्ट्रीय योग दिवस",
+          "The annual 21 June observance promoting yoga’s role in health and well-being.",
+          "स्वास्थ्य और कल्याण में योग की भूमिका के लिए 21 जून का वार्षिक उत्सव।"
+        ]
+      ],
+      "points": [
+        "Fig. 3.18 sequences all twelve Surya Namaskar positions.",
+        "International Yoga Day is observed annually on 21 June.",
+        "Posture, nutrition and safe regular movement complement yoga practice."
+      ],
+      "pointsHi": [
+        "चित्र 3.18 सूर्य नमस्कार की बारहों मुद्राओं का क्रम दिखाता है।",
+        "अंतरराष्ट्रीय योग दिवस प्रतिवर्ष 21 जून को मनाया जाता है।",
+        "मुद्रा, पोषण और सुरक्षित नियमित गतिविधि योग-अभ्यास की पूरक हैं।"
+      ],
+      "figNote": "Fig. 3.18 numbers poses 1–12; the care plates add posture alignment and nutrient sources.",
+      "figNoteHi": "चित्र 3.18 मुद्राओं 1–12 को क्रमांकित करता है; देखभाल-चित्र मुद्रा-संरेखण और पोषक स्रोत जोड़ते हैं।",
+      "formula": [
+        "Tissue health = Movement + Alignment + Nutrition + Recovery",
+        "CARE IN ACTION · देखभाल",
+        "हड्डी, पेशी और संधि के लिए संयुक्त दैनिक आदतें"
+      ],
+      "quiz": {
+        "q": "On which date is International Yoga Day observed, and what does Fig. 3.18 illustrate?",
+        "qHi": "अंतरराष्ट्रीय योग दिवस कब मनाया जाता है और चित्र 3.18 क्या दिखाता है?",
+        "correct": "21 June; the twelve poses of Surya Namaskar.",
+        "correctHi": "21 जून; सूर्य नमस्कार की बारह मुद्राएँ।",
+        "d1": [
+          "5 June; the layers of a tree trunk.",
+          "5 जून; वृक्ष-तने की परतें।"
+        ],
+        "d2": [
+          "2 October; the parts of a neuron.",
+          "2 अक्टूबर; तंत्रिका कोशिका के भाग।"
+        ],
+        "why": "The chapter links International Yoga Day on 21 June with yoga’s health benefits and illustrates Surya Namaskar’s twelve-pose sequence.",
+        "whyHi": "पाठ्यपुस्तक 21 जून के अंतरराष्ट्रीय योग दिवस को योग के स्वास्थ्य-लाभों से जोड़ती है और सूर्य नमस्कार का 12-मुद्रा क्रम दिखाती है।"
+      }
+    },
+    "3.47": {
+      "id": "c9_tissues_3_47_culture_table",
+      "en": "Table 3.6: Testing light, air and nutrient medium",
+      "hi": "तालिका 3.6: प्रकाश, वायु और पोषक माध्यम की जाँच",
+      "short": "Tissue-culture variables",
+      "concept": "Steward varied culture conditions to ask what carrot phloem cells need for growth. In Row 1, light was present but air absent on a solid nutrient medium, and fresh weight decreased. In Row 2, both light and air were present in a liquid nutrient medium, and fresh weight increased by 20%. In Row 3, air was present but light absent in a liquid nutrient medium, and fresh weight again decreased. ¶ The only successful combination here is light + air + liquid nutrients, so these conditions together favoured the highest biomass. Rows 1 and 3 both say “reduced”, so the table alone cannot rank which of those two was lowest. Carrot cells retain totipotency, but culturing animal cells would not automatically give the same whole-organism result. Commercial applications include rapid clonal propagation, disease-free planting material, conservation of useful varieties and production of plant chemicals.",
+      "conceptHi": "स्टीवर्ड ने यह जानने के लिए दशाएँ बदलीं कि गाजर की फ्लोएम कोशिकाओं की वृद्धि के लिए क्या चाहिए। पंक्ति 1 में ठोस पोषक माध्यम पर प्रकाश उपस्थित पर वायु अनुपस्थित थी और ताज़ा भार घटा। पंक्ति 2 में द्रव पोषक माध्यम में प्रकाश और वायु दोनों उपस्थित थे और ताज़ा भार 20% बढ़ा। पंक्ति 3 में द्रव पोषक माध्यम में वायु उपस्थित पर प्रकाश अनुपस्थित था और ताज़ा भार फिर घटा। ¶ यहाँ केवल प्रकाश + वायु + द्रव पोषक संयोजन सफल हुआ, अतः इन दशाओं ने उच्चतम जैवभार दिया। पंक्ति 1 और 3 दोनों में “कमी” लिखा है, इसलिए केवल तालिका से न्यूनतम कौन था यह क्रम नहीं तय किया जा सकता। गाजर की कोशिकाएँ पूर्णक्षम हैं, पर जन्तु कोशिकाओं से स्वतः वही सम्पूर्ण-जीव परिणाम नहीं मिलेगा। व्यावसायिक उपयोगों में तीव्र क्लोनल प्रवर्धन, रोगमुक्त रोपण-सामग्री, उपयोगी किस्मों का संरक्षण और पादप-रसायनों का उत्पादन हैं।",
+      "fact": "Carrot-cell fresh weight rose 20% only with light, air and liquid nutrients together, while solid/no-air and no-light treatments reduced growth.",
+      "factHi": "गाजर-कोशिकाओं का ताज़ा भार केवल प्रकाश, वायु और द्रव पोषक के संयोजन में 20% बढ़ा, जबकि ठोस/वायु-रहित और प्रकाश-रहित उपचारों में वृद्धि घटी।",
+      "kind": "table",
+      "terms": [
+        [
+          "Light present, air absent",
+          "प्रकाश उपस्थित, वायु अनुपस्थित",
+          "Solid medium plus nutrients produced a reduction in fresh weight.",
+          "पोषक युक्त ठोस माध्यम में ताज़े भार में कमी आई।"
+        ],
+        [
+          "Light and air present",
+          "प्रकाश और वायु उपस्थित",
+          "Liquid medium plus nutrients produced the observed 20% fresh-weight increase.",
+          "पोषक युक्त द्रव माध्यम में ताज़े भार में 20% वृद्धि हुई।"
+        ],
+        [
+          "Light absent, air present",
+          "प्रकाश अनुपस्थित, वायु उपस्थित",
+          "Liquid medium plus nutrients still produced reduced fresh weight without light.",
+          "पोषक युक्त द्रव माध्यम में भी प्रकाश के बिना ताज़ा भार घटा।"
+        ],
+        [
+          "Fresh-weight change",
+          "ताज़े भार में परिवर्तन",
+          "The biomass response used to compare culture treatments.",
+          "संवर्धन-उपचारों की तुलना के लिए उपयोग की गई जैवभार-प्रतिक्रिया।"
+        ],
+        [
+          "Totipotency and application",
+          "पूर्णक्षमता और उपयोग",
+          "The developmental capacity and its uses in propagation, crop improvement and phytochemicals.",
+          "प्रवर्धन, फसल-सुधार और पादप-रसायनों में विकास-क्षमता तथा उसके उपयोग।"
+        ]
+      ],
+      "points": [
+        "Light + no air + solid nutrients → reduced fresh weight.",
+        "Light + air + liquid nutrients → 20% increase in fresh weight.",
+        "No light + air + liquid nutrients → reduced fresh weight."
+      ],
+      "pointsHi": [
+        "प्रकाश + वायु नहीं + ठोस पोषक → ताज़ा भार घटा।",
+        "प्रकाश + वायु + द्रव पोषक → ताज़ा भार में 20% वृद्धि।",
+        "प्रकाश नहीं + वायु + द्रव पोषक → ताज़ा भार घटा।"
+      ],
+      "figNote": "Table 3.6 compares three culture combinations beside the regeneration sequence of Fig. 3.19.",
+      "figNoteHi": "तालिका 3.6 चित्र 3.19 के पुनर्जनन-क्रम के साथ तीन संवर्धन-संयोजनों की तुलना करती है।",
+      "formula": [
+        "Highest growth here = Light ✓ + Air ✓ + Liquid nutrients",
+        "CONTROLLED CULTURE · नियंत्रित संवर्धन",
+        "तालिका के भीतर सफल दशाओं का संयोजन"
+      ],
+      "quiz": {
+        "q": "Which conclusion is justified by Table 3.6 without adding an unstated measurement?",
+        "qHi": "तालिका 3.6 से बिना अकथित माप जोड़े कौन-सा निष्कर्ष उचित है?",
+        "correct": "Light, air and liquid nutrients together gave the observed 20% biomass increase.",
+        "correctHi": "प्रकाश, वायु और द्रव पोषक के संयोजन ने देखी गई 20% जैवभार-वृद्धि दी।",
+        "d1": [
+          "Light is unnecessary whenever the medium is liquid.",
+          "द्रव माध्यम होने पर प्रकाश कभी आवश्यक नहीं है।"
+        ],
+        "d2": [
+          "Row 1 certainly produced less biomass than Row 3.",
+          "पंक्ति 1 ने निश्चित रूप से पंक्ति 3 से कम जैवभार दिया।"
+        ],
+        "why": "Only Row 2 reports an increase; Rows 1 and 3 both report a reduction without numbers that would rank them.",
+        "whyHi": "केवल पंक्ति 2 में वृद्धि दर्ज है; पंक्ति 1 और 3 दोनों में संख्या-रहित कमी है, जिससे उनकी क्रम-तुलना नहीं होती।"
+      }
+    },
+    "3.49": {
+      "id": "c9_tissues_3_49_at_a_glance",
+      "en": "At a Glance: How tissues work together",
+      "hi": "एक नज़र में: ऊतक कैसे मिलकर कार्य करते हैं",
+      "short": "Chapter synthesis",
+      "concept": "Tissues are groups of cells specialised for shared functions, and different tissues coordinate to perform life processes. Plant tissues are meristematic when they retain division capacity and permanent after differentiation. Functionally they protect, support or conduct. Simple permanent tissues—parenchyma, collenchyma and sclerenchyma—each contain one cell type, whereas complex xylem and phloem combine several cell types to transport water/minerals and food respectively. ¶ Animal tissues comprise epithelial, connective, muscular and nervous groups. Epithelium covers and lines, connective tissue links and supports through diverse matrices, muscle generates voluntary and involuntary movement, and neurons receive and transmit impulses for coordination. ¶ In the musculoskeletal system, muscles pull bones at joints while tendons, ligaments and cartilage guide and stabilise movement under nervous control. The skeletal framework supports the body and protects organs. Across both kingdoms, the central principle is structure adapted to function and cooperation across levels of organisation.",
+      "conceptHi": "ऊतक साझा कार्यों के लिए विशिष्ट कोशिकाओं के समूह हैं और भिन्न ऊतक समन्वय से जैविक क्रियाएँ करते हैं। विभाजन-क्षमता रखने वाले पादप ऊतक विभज्योतक और विभेदन के बाद स्थायी कहलाते हैं। कार्यानुसार वे सुरक्षा, आधार या संवहन करते हैं। सरल स्थायी ऊतकों—पैरेन्काइमा, कोलेन्काइमा और स्क्लेरेन्काइमा—में एक कोशिका-प्रकार होता है, जबकि जटिल जाइलम और फ्लोएम कई कोशिका-प्रकारों से क्रमशः जल/खनिज और भोजन ले जाते हैं। ¶ जन्तु ऊतक उपकला, संयोजी, पेशी और तंत्रिका हैं। उपकला ढकती-अस्तरित करती है, संयोजी ऊतक भिन्न आधात्रियों से जोड़ता-थामता है, पेशी ऐच्छिक-अनैच्छिक गति देती है और तंत्रिका कोशिकाएँ संचार से समन्वय करती हैं। ¶ कंकाल-पेशी तंत्र में तंत्रिका नियंत्रण के अधीन पेशियाँ संधियों पर अस्थियाँ खींचती हैं, जबकि कंडरा, स्नायुबंध और उपास्थि गति को मार्ग तथा स्थिरता देते हैं। कंकाल शरीर थामता और अंग बचाता है। दोनों जगतों में मूल सिद्धांत कार्य के अनुकूल संरचना और संगठन-स्तरों का सहयोग है।",
+      "fact": "Across plants and animals, specialised cells form tissues whose structures suit their functions and whose cooperation sustains organs and organ systems.",
+      "factHi": "पादप और जन्तु दोनों में विशिष्ट कोशिकाएँ ऐसे ऊतक बनाती हैं जिनकी संरचना कार्य-अनुकूल और जिनका सहयोग अंग तथा अंग-तंत्र चलाता है।",
+      "kind": "tree",
+      "terms": [
+        [
+          "Meristem to permanent",
+          "विभज्योतक से स्थायी",
+          "Plant classification based on whether cells retain division or have differentiated.",
+          "कोशिकाओं का विभाजन-क्षमता रखना या विभेदित होना, जिससे पादप-वर्गीकरण होता है।"
+        ],
+        [
+          "Simple and complex",
+          "सरल और जटिल",
+          "One cell type in simple permanent tissues versus cooperating cell types in vascular tissues.",
+          "सरल स्थायी में एक कोशिका-प्रकार और संवहनी में सहयोग करते कई प्रकार।"
+        ],
+        [
+          "Four animal groups",
+          "चार जन्तु वर्ग",
+          "Epithelial, connective, muscular and nervous tissues cover the principal animal roles.",
+          "उपकला, संयोजी, पेशी और तंत्रिका प्रमुख जन्तु-भूमिकाएँ करते हैं।"
+        ],
+        [
+          "Coordinated movement",
+          "समन्वित गति",
+          "Bones, joints, cartilage, tendons, ligaments and muscles acting under nervous control.",
+          "तंत्रिका नियंत्रण में अस्थि, संधि, उपास्थि, कंडरा, स्नायुबंध और पेशियों की क्रिया।"
+        ],
+        [
+          "Structure fits function",
+          "संरचना कार्य-अनुकूल",
+          "The unifying explanation for thin exchange surfaces, rigid bone, lignified fibres and elongate neurons.",
+          "पतली विनिमय-सतह, दृढ़ अस्थि, लिग्निनयुक्त तंतु और लंबी तंत्रिका कोशिका का एकीकृत स्पष्टीकरण।"
+        ]
+      ],
+      "points": [
+        "Plant: meristematic/permanent — simple/complex — dermal/ground/vascular.",
+        "Animal: epithelial, connective, muscular and nervous tissues.",
+        "Movement needs musculoskeletal cooperation directed by nervous tissue."
+      ],
+      "pointsHi": [
+        "पादप: विभज्योतक/स्थायी — सरल/जटिल — त्वचीय/मूलभूत/संवहनी।",
+        "जन्तु: उपकला, संयोजी, पेशी और तंत्रिका ऊतक।",
+        "गति के लिए तंत्रिका निर्देशित कंकाल-पेशी सहयोग आवश्यक है।"
+      ],
+      "figNote": "Cycle the plant-system, connective-tissue and muscle plates to review structure–function links across the chapter.",
+      "figNoteHi": "पूरे अध्याय के संरचना–कार्य संबंधों के लिए पादप-तंत्र, संयोजी और पेशी चित्र देखें।",
+      "formula": [
+        "Cells → Tissues → Organs → Systems · Structure ↔ Function",
+        "AT A GLANCE · एक नज़र में",
+        "विशिष्टीकरण और सहयोग से जीवन-प्रक्रियाएँ"
+      ],
+      "quiz": {
+        "q": "Which statement best unifies the chapter’s plant and animal examples?",
+        "qHi": "पादप और जन्तु के उदाहरणों को कौन-सा कथन सर्वोत्तम जोड़ता है?",
+        "correct": "Cell and tissue structures are adapted to functions, and different tissues coordinate in organs.",
+        "correctHi": "कोशिका और ऊतक-संरचनाएँ कार्यों के अनुकूल होती हैं और अंगों में भिन्न ऊतक समन्वय करते हैं।",
+        "d1": [
+          "Every tissue performs only one task and never interacts with another tissue.",
+          "प्रत्येक ऊतक केवल एक कार्य करता है और दूसरे ऊतक से कभी संपर्क नहीं करता।"
+        ],
+        "d2": [
+          "All plant and animal tissues consist of identical dead cells.",
+          "सभी पादप और जन्तु ऊतक समान मृत कोशिकाओं से बने हैं।"
+        ],
+        "why": "Examples from xylem to epithelium and from collenchyma to cardiac muscle all relate specialised structure to coordinated function.",
+        "whyHi": "जाइलम से उपकला और कोलेन्काइमा से हृदय पेशी तक सभी उदाहरण विशिष्ट संरचना को समन्वित कार्य से जोड़ते हैं।"
+      }
+    },
+    "3.50": {
+      "id": "c9_tissues_3_50_exercises_1_3",
+      "en": "Revise, Reflect, Refine: Questions 1–3",
+      "hi": "दोहराएँ, चिंतन करें, सुधारें: प्रश्न 1–3",
+      "short": "Core concept MCQs",
+      "concept": "1. Meristematic tissues divide repeatedly. Which cell property permits this? (i) Thick protective walls, (ii) large nutrient-storing vacuoles, (iii) thin walls, dense cytoplasm and a large prominent nucleus, or (iv) complete functional differentiation. ¶ 2. If food cannot move from leaves to roots, which tissue is malfunctioning? (i) Xylem, (ii) phloem, (iii) epidermis, or (iv) sclerenchyma. ¶ 3. Why is epithelium lining internal exchange organs usually only one or a few cells thick? (i) Efficient food storage, (ii) maximum strength, (iii) quick exchange of materials, or (iv) reduced friction. Attempt all three before checking the reasoning bullets below.",
+      "conceptHi": "1. विभज्योतक बारंबार विभाजित होते हैं। कौन-सा कोशिकीय गुण इसे संभव करता है? (i) मोटी सुरक्षात्मक भित्ति, (ii) पोषक संचयी बड़ी रिक्तिका, (iii) पतली भित्ति, सघन कोशिकाद्रव्य और बड़ा स्पष्ट केंद्रक, या (iv) पूर्ण कार्यात्मक विभेदन। ¶ 2. पत्तियों से जड़ों तक भोजन का परिवहन रुक जाए तो कौन-सा ऊतक खराब कार्य कर रहा है? (i) जाइलम, (ii) फ्लोएम, (iii) एपिडर्मिस, या (iv) स्क्लेरेन्काइमा। ¶ 3. आंतरिक विनिमय-अंगों की उपकला प्रायः एक या कुछ ही कोशिकाओं की मोटी क्यों होती है? (i) दक्ष भोजन-संचय, (ii) अधिकतम शक्ति, (iii) पदार्थों का त्वरित विनिमय, या (iv) घर्षण कम करना। नीचे दिए तर्क देखने से पहले तीनों हल कीजिए।",
+      "fact": "The answers are 1(iii), 2(ii) and 3(iii): division-ready cytoplasm/nucleus, phloem food transport and a short epithelial diffusion path respectively.",
+      "factHi": "उत्तर 1(iii), 2(ii) और 3(iii) हैं: विभाजन-योग्य कोशिकाद्रव्य/केंद्रक, फ्लोएम भोजन-परिवहन और उपकला का छोटा विसरण-पथ।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Division-ready cell",
+          "विभाजन-योग्य कोशिका",
+          "Thin wall, dense cytoplasm and prominent nucleus support repeated meristematic division.",
+          "पतली भित्ति, सघन कोशिकाद्रव्य और स्पष्ट केंद्रक बारंबार विभज्योतक-विभाजन साध्य करते हैं।"
+        ],
+        [
+          "Phloem malfunction",
+          "फ्लोएम खराबी",
+          "Failure of the tissue that translocates organic food from source leaves toward roots and other sinks.",
+          "स्रोत पत्तियों से जड़ों और अन्य सिंकों तक कार्बनिक भोजन ले जाने वाले ऊतक की विफलता।"
+        ],
+        [
+          "Thin exchange barrier",
+          "पतली विनिमय-परत",
+          "A short path across epithelial cells accelerates diffusion of gases, nutrients or other substances.",
+          "उपकला कोशिकाओं के पार छोटा पथ गैसों, पोषकों या अन्य पदार्थों का विसरण तेज़ करता है।"
+        ],
+        [
+          "Eliminate by function",
+          "कार्य से विकल्प हटाना",
+          "Reject distractors whose structures suit storage, rigidity or transport of a different material.",
+          "उन विकल्पों को हटाएँ जिनकी संरचना संचय, दृढ़ता या किसी अन्य पदार्थ के परिवहन की है।"
+        ]
+      ],
+      "points": [
+        "Q1 → (iii): thin walls, dense cytoplasm and a large prominent nucleus.",
+        "Q2 → (ii): phloem carries food from leaves toward roots.",
+        "Q3 → (iii): a thin lining allows rapid exchange across it."
+      ],
+      "pointsHi": [
+        "प्रश्न 1 → (iii): पतली भित्ति, सघन कोशिकाद्रव्य और बड़ा स्पष्ट केंद्रक।",
+        "प्रश्न 2 → (ii): फ्लोएम पत्तियों से जड़ों की ओर भोजन ले जाता है।",
+        "प्रश्न 3 → (iii): पतली अस्तर के पार तीव्र विनिमय संभव होता है।"
+      ],
+      "figNote": "Use the simple-permanent, vascular and epithelial plates as visual evidence for the three distractor sets.",
+      "figNoteHi": "तीनों प्रश्नों के विकल्पों की जाँच के लिए सरल स्थायी, संवहनी और उपकला चित्रों को प्रमाण की तरह देखें।",
+      "formula": [
+        "Q1 = (iii) · Q2 = (ii) · Q3 = (iii)",
+        "SELF-CHECK · स्व-जाँच",
+        "उत्तर के साथ संरचना-कार्य कारण भी लिखें"
+      ],
+      "quiz": {
+        "q": "Which pairing of tissue and primary role is correct?",
+        "qHi": "ऊतक और मुख्य कार्य का कौन-सा युग्म सही है?",
+        "correct": "Phloem — transport of organic food from leaves to other plant parts.",
+        "correctHi": "फ्लोएम — पत्तियों से पादप के अन्य भागों तक कार्बनिक भोजन का परिवहन।",
+        "d1": [
+          "Xylem — transmission of nerve impulses to muscles.",
+          "जाइलम — पेशियों तक तंत्रिका-आवेग का संचरण।"
+        ],
+        "d2": [
+          "Epidermis — rhythmic contraction of the heart.",
+          "एपिडर्मिस — हृदय का लयबद्ध संकुचन।"
+        ],
+        "why": "Phloem sieve tubes, supported by companion cells, distribute organic food from sources to sinks.",
+        "whyHi": "सहचर कोशिकाओं से समर्थित फ्लोएम चालनी-नलिकाएँ स्रोत से सिंक तक कार्बनिक भोजन बाँटती हैं।"
+      }
+    },
+    "3.51": {
+      "id": "c9_tissues_3_51_exercises_4_5",
+      "en": "Exercises 4–5: Two jumps and the hinge joint",
+      "hi": "अभ्यास 4–5: दो प्रकार की छलाँग और कब्जा संधि",
+      "short": "Jump comparison",
+      "concept": "4. Compare a small straight-leg jump, keeping knees and ankles stiff, with a normal jump in which knees and ankles bend naturally as in Fig. 3.21. Record how ankle, knee and hip positions differ before take-off and during landing. Use only a comfortable low jump on a safe surface. ¶ 5. Which joint type is involved when you bend your knees and ankles? Choose (i) ball and socket, (ii) hinge, or (iii) pivot. In a normal jump the ankles, knees and hips flex before push-off and again on landing, helping muscles control force and absorb impact. Keeping knees stiff removes an important hinge contribution and changes the load path, so the comparison concerns coordination rather than repeating a stiff jump forcefully.",
+      "conceptHi": "4. चित्र 3.21 की भाँति घुटने और टखने अकड़ाए रखकर की गई छोटी सीधे-पैर छलाँग की तुलना घुटने-टखने स्वाभाविक मोड़कर की गई सामान्य छलाँग से कीजिए। उड़ान से पहले और उतरते समय टखने, घुटने और कूल्हे की स्थिति में अंतर लिखिए। सुरक्षित सतह पर केवल सहज नीची छलाँग लगाइए। ¶ 5. घुटने और टखने मोड़ने में कौन-सी संधि-प्रकार है? (i) गोल-खल्ली, (ii) कब्जा, या (iii) धुरा चुनिए। सामान्य छलाँग में धक्के से पहले और उतरते समय टखने, घुटने और कूल्हे मुड़ते हैं, जिससे पेशियाँ बल नियंत्रित और झटका अवशोषित करती हैं। घुटना अकड़ाने से महत्त्वपूर्ण कब्जा-योगदान हटता और भार-मार्ग बदलता है, इसलिए तुलना समन्वय की है, ज़ोर से सीधे-पैर कूदने की आवश्यकता नहीं।",
+      "fact": "Normal jumping uses flexion at ankle, knee and hip, and knee/ankle bending is dominated by hinge-joint action rather than pivot rotation.",
+      "factHi": "सामान्य छलाँग में टखने, घुटने और कूल्हे मुड़ते हैं, तथा घुटने/टखने की मुख्य मोड़-गति कब्जा संधि से होती है, धुरा-घूर्णन से नहीं।",
+      "kind": "machine",
+      "terms": [
+        [
+          "Straight-leg jump",
+          "सीधे-पैर छलाँग",
+          "A comparison movement with little knee flexion and a noticeably altered landing strategy.",
+          "ऐसी तुलना-गति जिसमें घुटने का नमन बहुत कम और उतरने की रणनीति बदली होती है।"
+        ],
+        [
+          "Normal jump preparation",
+          "सामान्य छलाँग की तैयारी",
+          "Coordinated ankle, knee and hip flexion before extension propels the body.",
+          "उड़ान भरने वाले प्रसारण से पहले टखने, घुटने और कूल्हे का समन्वित नमन।"
+        ],
+        [
+          "Landing flexion",
+          "उतरते समय नमन",
+          "Repeated bending that lets muscles lengthen under control and dissipate impact over time.",
+          "पुनः मोड़ जिससे पेशियाँ नियंत्रित रूप से लंबी होकर झटके को अधिक समय में शामिल करती हैं।"
+        ],
+        [
+          "Knee and ankle hinge",
+          "घुटने और टखने का कब्जा",
+          "Predominantly one-plane bending and straightening used in the jump cycle.",
+          "छलाँग-चक्र में मुख्यतः एक तल का मोड़ और प्रसारण।"
+        ]
+      ],
+      "points": [
+        "Q4: normal jumping shows greater ankle, knee and hip flexion, especially on landing.",
+        "Q5 → (ii): hinge joints provide the principal bending action at knees and ankles.",
+        "Use a gentle low comparison — do not practise forceful stiff-legged landings."
+      ],
+      "pointsHi": [
+        "प्रश्न 4: सामान्य छलाँग में टखने, घुटने और कूल्हे अधिक मुड़ते हैं, विशेषकर उतरते समय।",
+        "प्रश्न 5 → (ii): घुटने और टखने मोड़ने का मुख्य कार्य कब्जा संधियाँ करती हैं।",
+        "धीमी नीची तुलना करें — ज़ोर से अकड़े पैर उतरने का अभ्यास न करें।"
+      ],
+      "figNote": "Fig. 3.21 contrasts the straight-leg and natural bent-joint jumps; Fig. 3.16 reviews joint types.",
+      "figNoteHi": "चित्र 3.21 सीधे-पैर और स्वाभाविक मुड़ी संधि की छलाँग की तुलना करता है; चित्र 3.16 संधि-प्रकार दोहराता है।",
+      "formula": [
+        "Normal landing: Ankle + Knee + Hip flexion → Longer impact absorption",
+        "JUMP ANALYSIS · छलाँग-विश्लेषण",
+        "संधि-नमन से पेशी-नियंत्रित भार-प्रबंधन"
+      ],
+      "quiz": {
+        "q": "Why does a normal bent-knee landing differ mechanically from a stiff-knee landing?",
+        "qHi": "मुड़े घुटने से उतरना अकड़े घुटने से यांत्रिक रूप में भिन्न क्यों है?",
+        "correct": "Ankle, knee and hip flexion lets muscles control motion and absorb impact over a longer movement.",
+        "correctHi": "टखने, घुटने और कूल्हे का मोड़ पेशियों को अधिक गति-पथ में गति नियंत्रित और झटका शामिल करने देता है।",
+        "d1": [
+          "Hinge joints become fixed joints permanently after landing.",
+          "उतरने के बाद कब्जा संधियाँ स्थायी रूप से अचल हो जाती हैं।"
+        ],
+        "d2": [
+          "The shoulder replaces the knee as the main lower-limb hinge.",
+          "कंधा निचले अंग के मुख्य कब्जे के रूप में घुटने की जगह लेता है।"
+        ],
+        "why": "Controlled flexion increases the displacement and time over which muscles manage the body’s downward momentum.",
+        "whyHi": "नियंत्रित नमन उस विस्थापन और समय को बढ़ाता है जिसमें पेशियाँ शरीर के नीचे की ओर संवेग को प्रबंधित करती हैं।"
+      }
+    },
+    "3.52": {
+      "id": "c9_tissues_3_52_assertion_reason",
+      "en": "Exercise 6: Assertion–Reason across four tissues",
+      "hi": "अभ्यास 6: चार ऊतकों पर अभिकथन–कारण",
+      "short": "Assertion–Reason A–D",
+      "concept": "Use the code for A–D: (i) both A and R true and R explains A; (ii) both true but R does not explain A; (iii) A true, R false; (iv) A false, R true. ¶ A. A: Epithelium suits lung gas exchange. R: It has many layers of tall cells that slow diffusion. B. A: Cardiac muscle contracts continuously without fatigue. R: Its cells have many mitochondria and an abundant blood supply. ¶ C. A: Tendons connect bone to bone and allow joint movement. R: Tendons are tough connective tissue transmitting force from muscle to bone. D. A: Hinge-joint movement occurs mainly in one plane. R: Its bone ends are shaped to slide in all directions.",
+      "conceptHi": "A–D के लिए कूट लें: (i) A और R दोनों सत्य तथा R, A की सही व्याख्या है; (ii) दोनों सत्य पर R, A की व्याख्या नहीं; (iii) A सत्य, R असत्य; (iv) A असत्य, R सत्य। ¶ A. A: उपकला फेफड़ों के गैस-विनिमय के लिए उपयुक्त है। R: इसमें लंबी कोशिकाओं की कई परतें विसरण धीमा करती हैं। B. A: हृदय पेशी बिना थके सतत संकुचित होती है। R: इसकी कोशिकाओं में बहुत माइटोकॉन्ड्रिया और प्रचुर रक्त-आपूर्ति है। ¶ C. A: कंडरा अस्थि को अस्थि से जोड़कर संधि-गति कराते हैं। R: कंडरा पेशी से अस्थि तक बल पहुँचाने वाला दृढ़ संयोजी ऊतक है। D. A: कब्जा संधि की गति मुख्यतः एक तल में होती है। R: इसकी अस्थि-सतहें सभी दिशाओं में सरकने के लिए बनी हैं।",
+      "fact": "The assertion–reason answers are A(iii), B(i), C(iv) and D(iii); each hinges on testing truth first and causal explanation second.",
+      "factHi": "अभिकथन–कारण के उत्तर A(iii), B(i), C(iv) और D(iii) हैं; पहले सत्यता और फिर कारण-संबंध जाँचना आवश्यक है।",
+      "kind": "flow",
+      "terms": [
+        [
+          "A: thin exchange layer",
+          "A: पतली विनिमय-परत",
+          "The assertion is true, but the reason is false because thick tall layers would impede diffusion.",
+          "अभिकथन सत्य है, पर कारण असत्य है क्योंकि मोटी लंबी परतें विसरण में बाधा डालेंगी।"
+        ],
+        [
+          "B: aerobic cardiac supply",
+          "B: हृदय की वायवीय आपूर्ति",
+          "Both statements are true and abundant mitochondria plus blood supply explain sustained contraction.",
+          "दोनों कथन सत्य हैं और माइटोकॉन्ड्रिया तथा रक्त-आपूर्ति सतत संकुचन समझाते हैं।"
+        ],
+        [
+          "C: tendon versus ligament",
+          "C: कंडरा बनाम स्नायुबंध",
+          "The assertion is false because ligaments join bones; the tendon reason itself is true.",
+          "अभिकथन असत्य है क्योंकि अस्थियाँ स्नायुबंध जोड़ते हैं; कंडरा का कारण-कथन सत्य है।"
+        ],
+        [
+          "D: one-plane hinge",
+          "D: एक-तलीय कब्जा",
+          "The assertion is true, while all-direction sliding describes a different joint geometry and is false.",
+          "अभिकथन सत्य है, जबकि सभी दिशाओं में सरकना भिन्न संधि-संरचना है और असत्य है।"
+        ]
+      ],
+      "points": [
+        "A → (iii): thin epithelium speeds diffusion — many tall layers would slow it.",
+        "B → (i): mitochondria and blood supply explain fatigue-resistant aerobic work.",
+        "C → (iv) and D → (iii): distinguish attachments and joint geometry before judging reasons."
+      ],
+      "pointsHi": [
+        "A → (iii): पतली उपकला विसरण तेज़ करती है — कई लंबी परतें धीमा करेंगी।",
+        "B → (i): माइटोकॉन्ड्रिया और रक्त-आपूर्ति अथक वायवीय कार्य समझाते हैं।",
+        "C → (iv) और D → (iii): कारण देखने से पहले जोड़ और संधि-संरचना अलग करें।"
+      ],
+      "figNote": "Match each case to the epithelial, muscle, connective-tissue and joint plates before selecting the code.",
+      "figNoteHi": "कूट चुनने से पहले प्रत्येक स्थिति को उपकला, पेशी, संयोजी और संधि चित्र से मिलाएँ।",
+      "formula": [
+        "A = (iii) · B = (i) · C = (iv) · D = (iii)",
+        "ASSERTION–REASON · अभिकथन–कारण",
+        "पहले A/R की सत्यता, फिर R से A की व्याख्या"
+      ],
+      "quiz": {
+        "q": "For Case C, why is option (iv) correct?",
+        "qHi": "स्थिति C में विकल्प (iv) सही क्यों है?",
+        "correct": "The assertion is false because tendons join muscle to bone, while the reason correctly describes tendon force transmission.",
+        "correctHi": "अभिकथन असत्य है क्योंकि कंडरा पेशी को अस्थि से जोड़ता है, जबकि कारण कंडरा के बल-पारेषण का सही वर्णन है।",
+        "d1": [
+          "Both statements are false because tendons are epithelial tissue.",
+          "दोनों कथन असत्य हैं क्योंकि कंडरा उपकला ऊतक है।"
+        ],
+        "d2": [
+          "The assertion is true because ligaments join muscles to bones.",
+          "अभिकथन सत्य है क्योंकि स्नायुबंध पेशियों को अस्थियों से जोड़ते हैं।"
+        ],
+        "why": "Bone-to-bone connection belongs to ligaments, not tendons; tough tendon tissue transmitting muscle force to bone is accurate.",
+        "whyHi": "अस्थि-से-अस्थि जोड़ स्नायुबंध का है, कंडरा का नहीं; पेशी से अस्थि तक बल पहुँचाने वाला दृढ़ कंडरा-ऊतक कथन सही है।"
+      }
+    },
+    "3.53": {
+      "id": "c9_tissues_3_53_teak_graph",
+      "en": "Exercise 7: Teak age, trunk diameter and annual rings",
+      "hi": "अभ्यास 7: सागौन की आयु, तने का व्यास और वार्षिक वलय",
+      "short": "Table 3.7 graph analysis",
+      "concept": "Plot Table 3.7 with tree age in years on the x-axis. Use the y-axis for DBH—diameter at breast height in centimetres—and also plot annual-ring count with a clear legend or secondary scale. The (age, DBH, rings) rows are (5, 4, 5), (10, 8, 10), (20, 24, 20), (25, 28, 25), (30, 32, 30) and (40, 40, 40). ¶ Interpret the curve rather than merely joining dots: DBH increases throughout, rapidly between Years 10 and 20, then more slowly per year. Ring count equals age in this idealised dataset, assuming one ring per year, but DBH does not maintain one fixed ratio to ring count. The lateral meristem—vascular cambium in a woody dicot stem—adds new conducting tissue around the circumference and is responsible for increasing girth.",
+      "conceptHi": "तालिका 3.7 में x-अक्ष पर वर्षों में वृक्ष-आयु अंकित कीजिए। y-अक्ष पर सेंटीमीटर में डीबीएच अर्थात छाती-ऊँचाई का व्यास और स्पष्ट कुंजी या द्वितीयक स्केल से वार्षिक-वलय संख्या दर्शाइए। (आयु, डीबीएच, वलय) पंक्तियाँ (5, 4, 5), (10, 8, 10), (20, 24, 20), (25, 28, 25), (30, 32, 30) और (40, 40, 40) हैं। ¶ केवल बिंदु न जोड़ें, वक्र की व्याख्या करें: डीबीएच लगातार बढ़ता है, वर्ष 10 और 20 के बीच तेज़ और फिर प्रति वर्ष धीमा। इस आदर्श आँकड़े में प्रति वर्ष एक वलय की मान्यता से वलय-संख्या आयु के बराबर है, पर डीबीएच और वलय-संख्या का अनुपात स्थिर नहीं है। पार्श्व विभज्योतक—काष्ठीय द्विबीजपत्री तने में संवहन-केम्बियम—परिधि पर नया संवहनी ऊतक जोड़कर मोटाई बढ़ाता है।",
+      "fact": "In Table 3.7, annual-ring count rises one-to-one with age while DBH rises nonlinearly; lateral vascular cambium produces stem girth.",
+      "factHi": "तालिका 3.7 में वार्षिक-वलय संख्या आयु के साथ एक-अनुपात में बढ़ती है जबकि डीबीएच अरैखिक रूप से बढ़ता है; पार्श्व संवहन-केम्बियम मोटाई बढ़ाता है।",
+      "kind": "graph",
+      "terms": [
+        [
+          "Age on x-axis",
+          "x-अक्ष पर आयु",
+          "The independent time variable from 5 to 40 years.",
+          "5 से 40 वर्ष तक का स्वतंत्र समय-चर।"
+        ],
+        [
+          "DBH in centimetres",
+          "सेंटीमीटर में डीबीएच",
+          "Diameter at breast height, the standard trunk-width measurement plotted against age.",
+          "छाती-ऊँचाई का व्यास, जिसे आयु के सापेक्ष मानक तना-मोटाई माप के रूप में अंकित किया जाता है।"
+        ],
+        [
+          "Annual-ring count",
+          "वार्षिक-वलय संख्या",
+          "A count of seasonal growth increments, equal to age in this simplified table.",
+          "मौसमी वृद्धि-वेत्थों की संख्या, जो इस सरलीकृत तालिका में आयु के बराबर है।"
+        ],
+        [
+          "Growth-rate comparison",
+          "वृद्धि-दर तुलना",
+          "Change in DBH per year reveals faster and slower intervals that totals alone hide.",
+          "प्रतिवर्ष डीबीएच परिवर्तन तेज़ और धीमे अंतराल दिखाता है जो कुल मान छिपा देते हैं।"
+        ],
+        [
+          "Vascular cambium",
+          "संवहन-केम्बियम",
+          "The lateral meristem producing secondary xylem inward and secondary phloem outward.",
+          "भीतर द्वितीयक जाइलम और बाहर द्वितीयक फ्लोएम बनाने वाला पार्श्व विभज्योतक।"
+        ]
+      ],
+      "points": [
+        "Q7(i): DBH rises with age, with the fastest interval gain from 10 to 20 years.",
+        "Q7(ii): rings match years in this dataset, but diameter grows at a varying rate.",
+        "Q7(iii): lateral meristem or vascular cambium forms a circumferential cylinder in the stem."
+      ],
+      "pointsHi": [
+        "प्रश्न 7(i): आयु के साथ डीबीएच बढ़ता है, 10–20 वर्ष के अंतराल में सबसे तेज़ वृद्धि।",
+        "प्रश्न 7(ii): इस आँकड़े में वलय वर्षों के बराबर हैं, पर व्यास परिवर्तनशील दर से बढ़ता है।",
+        "प्रश्न 7(iii): तने की परिधि में बेलनाकार पार्श्व विभज्योतक या संवहन-केम्बियम होता है।"
+      ],
+      "figNote": "Table 3.7 supplies all six coordinate triples; Fig. 3.4 connects ring count with lateral growth.",
+      "figNoteHi": "तालिका 3.7 छहों निर्देशांक-त्रिक देती है; चित्र 3.4 वलय-संख्या को पार्श्व वृद्धि से जोड़ता है।",
+      "formula": [
+        "Mean DBH growth rate = ΔDBH (cm) ÷ Δage (years)",
+        "DATA GRAPH · आँकड़ा-आलेख",
+        "आयु, व्यास और वलय-संख्या अलग चर हैं"
+      ],
+      "quiz": {
+        "q": "Which statement best interprets the teak dataset?",
+        "qHi": "सागौन के आँकड़ों की सर्वोत्तम व्याख्या कौन-सा कथन करता है?",
+        "correct": "Age and ring count match, while trunk diameter increases at rates that differ between intervals.",
+        "correctHi": "आयु और वलय-संख्या समान हैं, जबकि तने का व्यास अलग अंतरालों में भिन्न दर से बढ़ता है।",
+        "d1": [
+          "DBH decreases whenever a new annual ring forms.",
+          "नया वार्षिक वलय बनने पर डीबीएच घटता है।"
+        ],
+        "d2": [
+          "Apical meristem at the shoot tip directly forms every concentric wood ring.",
+          "प्ररोहाग्र का शीर्षस्थ विभज्योतक सीधे प्रत्येक संकेन्द्रित काठ-वलय बनाता है।"
+        ],
+        "why": "Rings equal the listed ages, whereas DBH gains 16 cm from 10–20 years and 8 cm from 30–40 years, showing unequal rates.",
+        "whyHi": "वलय दी गई आयु के बराबर हैं, जबकि डीबीएच 10–20 वर्ष में 16 सेमी और 30–40 वर्ष में 8 सेमी बढ़ता है, अर्थात दर असमान है।"
+      }
+    },
+    "3.54": {
+      "id": "c9_tissues_3_54_debarking",
+      "en": "Exercise 8: What elephant debarking damages",
+      "hi": "अभ्यास 8: हाथी द्वारा छाल उतारने से क्षति",
+      "short": "Bark, phloem and xylem",
+      "concept": "An elephant severely strips bark from a nutrient-rich tree trunk as in Fig. 3.22. (i) Which tree functions are immediately hampered? Bark protects the trunk, and the inner-bark phloem transports organic food, so protection and downward food translocation are threatened. (ii) If damage continues deeper into the trunk, xylem and the vascular cambium can be injured next. ¶ (iii) Severe damage beneath bark interrupts water/mineral conduction and may weaken support. A complete ring of phloem removal—girdling—can starve roots even while leaves initially look green. (iv) State your assumptions: was the strip partial or a full circumference, did it reach xylem, and can the tree bridge or recover the wound? A narrow partial wound may leave functional transport paths, whereas a deep complete girdle is far more damaging.",
+      "conceptHi": "चित्र 3.22 में हाथी पोषक-समृद्ध वृक्ष की छाल बुरी तरह उतारता है। (i) कौन-से कार्य तुरंत बाधित होते हैं? छाल तने की रक्षा करती है और भीतरी छाल का फ्लोएम कार्बनिक भोजन ले जाता है, इसलिए सुरक्षा और भोजन का अधो-परिवहन खतरे में है। (ii) क्षति गहरी होने पर अगला जाइलम और संवहन-केम्बियम घायल हो सकते हैं। ¶ (iii) छाल के नीचे गंभीर क्षति से जल/खनिज संवहन रुकता और आधार कमज़ोर हो सकता है। पूरी परिधि से फ्लोएम हटना अर्थात गिर्डलिंग जड़ों को भोजनहीन कर सकती है, भले पत्तियाँ आरंभ में हरी दिखें। (iv) मान्यताएँ लिखें: छाल कुछ भाग से उतरी या पूरी परिधि से, क्षति जाइलम तक पहुँची या नहीं, और वृक्ष घाव भर सकता है या नहीं? संकरा आंशिक घाव परिवहन-मार्ग बचा सकता है, जबकि गहरी पूर्ण गिर्डलिंग अधिक हानिकारक है।",
+      "fact": "Debarking removes protection and can interrupt phloem food transport; deeper girdling injures xylem and cambium, threatening water conduction, growth and survival.",
+      "factHi": "छाल उतारने से सुरक्षा हटती और फ्लोएम भोजन-परिवहन रुक सकता है; गहरी गिर्डलिंग से जाइलम और केम्बियम घायल होकर जल-संवहन, वृद्धि और जीवन खतरे में आते हैं।",
+      "kind": "layers",
+      "terms": [
+        [
+          "Protective bark loss",
+          "सुरक्षात्मक छाल की हानि",
+          "Exposure of inner tissues to desiccation, mechanical injury and pathogens.",
+          "भीतरी ऊतकों का निर्जलीकरण, यांत्रिक चोट और रोगाणुओं के सामने खुलना।"
+        ],
+        [
+          "Inner-bark phloem",
+          "भीतरी छाल का फ्लोएम",
+          "Living food-conducting tissue whose removal interrupts source-to-root translocation.",
+          "जीवित भोजन-संवहनी ऊतक जिसके हटने से स्रोत से जड़ तक परिवहन रुकता है।"
+        ],
+        [
+          "Vascular cambium wound",
+          "संवहन-केम्बियम क्षति",
+          "Damage to the lateral growth layer reduces the capacity to replace vascular tissues.",
+          "पार्श्व वृद्धि-परत की क्षति संवहनी ऊतकों के प्रतिस्थापन को घटाती है।"
+        ],
+        [
+          "Deeper xylem damage",
+          "गहरी जाइलम-क्षति",
+          "Interrupted water/mineral columns and possible loss of woody mechanical support.",
+          "जल/खनिज स्तंभों का टूटना और काष्ठीय यांत्रिक आधार की संभावित हानि।"
+        ],
+        [
+          "Partial versus complete girdle",
+          "आंशिक बनाम पूर्ण गिर्डलिंग",
+          "The key assumption controlling whether alternate intact transport routes remain.",
+          "मुख्य मान्यता जो तय करती है कि वैकल्पिक अछूते परिवहन-मार्ग बचे हैं या नहीं।"
+        ]
+      ],
+      "points": [
+        "Q8(i): protection and phloem-mediated food transport are affected first.",
+        "Q8(ii–iii): deeper injury reaches cambium/xylem, disrupting renewal, water transport and support.",
+        "Q8(iv): wound width, circumference, depth and recovery conditions change the prediction."
+      ],
+      "pointsHi": [
+        "प्रश्न 8(i): पहले सुरक्षा और फ्लोएम-चालित भोजन-परिवहन प्रभावित होते हैं।",
+        "प्रश्न 8(ii–iii): गहरी क्षति केम्बियम/जाइलम तक पहुँचकर नवीनीकरण, जल-परिवहन और आधार बाधित करती है।",
+        "प्रश्न 8(iv): घाव की चौड़ाई, परिधि, गहराई और पुनर्प्राप्ति-दशाएँ निष्कर्ष बदलती हैं।"
+      ],
+      "figNote": "Fig. 3.22 documents elephant debarking; Fig. 3.9 distinguishes the vascular tissues beneath bark.",
+      "figNoteHi": "चित्र 3.22 हाथी से छाल उतरना दिखाता है; चित्र 3.9 छाल के नीचे के संवहनी ऊतक अलग करता है।",
+      "formula": [
+        "Full phloem girdle → Roots lose sugar supply · Xylem girdle → Crown loses water",
+        "GIRDLING MODEL · गिर्डलिंग-मॉडल",
+        "फ्लोएम और जाइलम की क्षति के परिणाम अलग हैं"
+      ],
+      "quiz": {
+        "q": "Why can a complete bark girdle eventually kill roots even if the wood still carries water upward?",
+        "qHi": "काठ अब भी जल ऊपर ले जा रहा हो, फिर भी पूर्ण छाल-गिर्डलिंग अंततः जड़ों को क्यों मार सकती है?",
+        "correct": "Removing inner-bark phloem cuts off the sugar supply from leaves to roots.",
+        "correctHi": "भीतरी छाल का फ्लोएम हटने से पत्तियों से जड़ों तक शर्करा-आपूर्ति टूट जाती है।",
+        "d1": [
+          "Cork cells normally pump sugar upward through vessels.",
+          "कॉर्क कोशिकाएँ सामान्यतः वाहिकाओं से शर्करा ऊपर पंप करती हैं।"
+        ],
+        "d2": [
+          "Stomata move from leaves into the exposed trunk.",
+          "रंध्र पत्तियों से खुले तने में चले जाते हैं।"
+        ],
+        "why": "Roots depend on phloem-delivered organic food for respiration and growth; intact xylem alone cannot supply that energy source.",
+        "whyHi": "जड़ों को श्वसन और वृद्धि के लिए फ्लोएम से आने वाले कार्बनिक भोजन की आवश्यकता है; अछूता जाइलम अकेले यह ऊर्जा-स्रोत नहीं दे सकता।"
+      }
+    },
+    "3.55": {
+      "id": "c9_tissues_3_55_exercises_9_11",
+      "en": "Exercises 9–11: Flexibility, nodes and complex tissues",
+      "hi": "अभ्यास 9–11: लचीलापन, पर्व और जटिल ऊतक",
+      "short": "Applying plant anatomy",
+      "concept": "9. Aamrapali’s young mango sapling bends in monsoon wind without breaking. Collenchyma provides living, pectin-reinforced flexible support. If it were replaced by rigid lignified sclerenchyma, the young stem would resist bending, could restrict expansion and might snap under the same gust. ¶ 10. Sohan’s sugarcane cutting B sprouts while A does not in Fig. 3.23. B retains nodes bearing buds/intercalary meristematic regions, whereas node-free A lacks those regeneration sites. Sprouting and subsequent shoot/root growth after weeks are the effect measures. Keep variety, cutting length and maturity, water, soil, light, temperature and replication alike for a fair test. ¶ 11. Rohan says a tissue is a group of similar cells with a shared function; Rajiv notes that complex tissues differ. Both can be reconciled: simple tissue uses one similar cell type, while complex xylem or phloem uses several different cell types cooperating in one overall conducting function.",
+      "conceptHi": "9. आम्रपाली का युवा आम का पौधा मानसूनी हवा में मुड़कर नहीं टूटता। जीवित, पेक्टिन-दृढ़ कोलेन्काइमा लचीला आधार देता है। इसके स्थान पर कठोर लिग्निनयुक्त स्क्लेरेन्काइमा हो तो युवा तना मुड़ने का विरोध करेगा, विस्तार सीमित हो सकता है और वही झोंका आने पर टूट सकता है। ¶ 10. चित्र 3.23 में सोहन की गन्ना-कलम बी अंकुरित होती है, ए नहीं। बी में कलिका/अंतर्वेशी विभज्योतक वाले पर्व हैं, जबकि पर्व-रहित ए में पुनर्जनन-स्थल नहीं हैं। कुछ सप्ताह बाद अंकुरण और प्ररोह/मूल-वृद्धि प्रभाव की माप है। निष्पक्ष जाँच के लिए किस्म, कलम की लंबाई-परिपक्वता, जल, मृदा, प्रकाश, ताप और दोहराव समान रखें। ¶ 11. रोहन ऊतक को साझा कार्य करती समान कोशिकाओं का समूह कहता है; राजीव जटिल ऊतक में अंतर बताता है। दोनों को जोड़ा जा सकता है: सरल ऊतक में एक समान कोशिका-प्रकार, जबकि जटिल जाइलम या फ्लोएम में कई भिन्न कोशिकाएँ एक समग्र संवहन-कार्य में सहयोग करती हैं।",
+      "fact": "Collenchyma bends without lignified rigidity, sugarcane regeneration requires nodes, and complex tissues unite different cell types in a shared transport task.",
+      "factHi": "कोलेन्काइमा लिग्निनयुक्त कठोरता के बिना मुड़ता है, गन्ना-पुनर्जनन के लिए पर्व चाहिए, और जटिल ऊतक साझा परिवहन-कार्य में भिन्न कोशिका-प्रकार जोड़ते हैं।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Flexible mango support",
+          "आम का लचीला आधार",
+          "Living collenchyma reinforces corners while allowing wind-induced bending and continued growth.",
+          "जीवित कोलेन्काइमा कोनों को मजबूत करते हुए हवा में मुड़ने और वृद्धि जारी रखने देता है।"
+        ],
+        [
+          "Node-bearing cutting B",
+          "पर्व-युक्त कलम बी",
+          "A sugarcane segment retaining regenerative buds and meristematic tissue capable of sprouting.",
+          "गन्ने का वह खंड जिसमें अंकुरण करने योग्य कलिकाएँ और विभज्योतक ऊतक सुरक्षित हैं।"
+        ],
+        [
+          "Node-free cutting A",
+          "पर्व-रहित कलम ए",
+          "The comparison segment lacking nodes and therefore unable to sprout in the described trial.",
+          "तुलना-खंड जिसमें पर्व नहीं हैं और जो वर्णित परीक्षण में अंकुरित नहीं होता।"
+        ],
+        [
+          "Fair-test controls",
+          "निष्पक्ष जाँच के नियंत्रण",
+          "Environmental and cutting variables held constant so node presence explains the outcome.",
+          "वातावरण और कलम-चर समान रखे जाते हैं ताकि परिणाम का कारण पर्व की उपस्थिति हो।"
+        ],
+        [
+          "Complex-tissue definition",
+          "जटिल ऊतक-परिभाषा",
+          "Several structurally distinct cell types coordinating one overarching function such as conduction.",
+          "संवहन जैसे एक समग्र कार्य में समन्वित कई संरचनात्मक रूप से भिन्न कोशिका-प्रकार।"
+        ]
+      ],
+      "points": [
+        "Q9: collenchyma bends — sclerenchyma substitution makes support rigid and potentially brittle.",
+        "Q10: B has nodes — measure sprouting/growth while controlling all other cutting conditions.",
+        "Q11: simple = one cell type — complex = different cell types serving a shared function."
+      ],
+      "pointsHi": [
+        "प्रश्न 9: कोलेन्काइमा मुड़ता है — स्क्लेरेन्काइमा रखने से आधार कठोर और भंगुर हो सकता है।",
+        "प्रश्न 10: बी में पर्व हैं — अन्य दशाएँ समान रखकर अंकुरण/वृद्धि मापें।",
+        "प्रश्न 11: सरल = एक कोशिका-प्रकार — जटिल = साझा कार्य में भिन्न कोशिका-प्रकार।"
+      ],
+      "figNote": "Fig. 3.23 contrasts sugarcane cuttings A and B; the collenchyma and vascular plates support Questions 9 and 11.",
+      "figNoteHi": "चित्र 3.23 गन्ना-कलमों ए और बी की तुलना करता है; कोलेन्काइमा और संवहनी चित्र प्रश्न 9 व 11 को सहारा देते हैं।",
+      "formula": [
+        "Node present + Meristem/bud viable → Cutting can sprout",
+        "REGENERATION TEST · पुनर्जनन-जाँच",
+        "पर्व की उपस्थिति और नियंत्रित दशाओं से कारण-निष्कर्ष"
+      ],
+      "quiz": {
+        "q": "In Sohan’s sugarcane experiment, what structural difference best explains why B sprouted and A did not?",
+        "qHi": "सोहन के गन्ना-प्रयोग में कौन-सा संरचनात्मक अंतर बी के अंकुरित और ए के न होने की सर्वोत्तम व्याख्या करता है?",
+        "correct": "B retained nodes with regenerative tissue, whereas A lacked nodes.",
+        "correctHi": "बी में पुनर्जननी ऊतक वाले पर्व थे, जबकि ए में पर्व नहीं थे।",
+        "d1": [
+          "B contained only dead sclerenchyma and no living cells.",
+          "बी में केवल मृत स्क्लेरेन्काइमा था और जीवित कोशिकाएँ नहीं थीं।"
+        ],
+        "d2": [
+          "A had too many apical meristems to form roots.",
+          "ए में जड़ें बनाने से रोकने के लिए बहुत अधिक शीर्षस्थ विभज्योतक थे।"
+        ],
+        "why": "Nodes carry the buds and intercalary meristematic regions needed for new shoots in stem cuttings.",
+        "whyHi": "तना-कलमों में नए प्ररोह के लिए आवश्यक कलिकाएँ और अंतर्वेशी विभज्योतक क्षेत्र पर्वों पर होते हैं।"
+      }
+    },
+    "3.56": {
+      "id": "c9_tissues_3_56_exercises_12_15",
+      "en": "Exercises 12–15: Challenging over-simple statements",
+      "hi": "अभ्यास 12–15: अत्यंत सरल कथनों की जाँच",
+      "short": "Critical tissue reasoning",
+      "concept": "12. Coconut-husk mats are tough because sclerenchyma has thick lignified walls and usually dead, narrow-lumened fibres. Living thin-walled parenchyma with intercellular spaces suits storage or photosynthesis, not high tensile reinforcement. ¶ 13. Vibha claims meristems occur only at root and shoot apices. She omits lateral meristems that increase girth and intercalary meristems near nodes/internode bases. Neha could ask: “How does a tree trunk thicken, and how does mown grass regrow?” ¶ 14. For equal-sized typical cells, a mature plant cell generally has the larger central vacuole for turgor and storage; an animal cell usually has smaller temporary vacuoles. State assumptions: equal total volume, a mature non-meristematic plant cell and typical animal cell, because meristematic plant cells generally lack large vacuoles. ¶ 15. Test “each plant tissue performs only one function” with counterexamples: xylem conducts water and strengthens, parenchyma stores, photosynthesises or provides buoyancy, and epidermis protects while also exchanging gases or absorbing through root hairs. Ask which cell types, organs and conditions were compared and what evidence supports each claimed function.",
+      "conceptHi": "12. नारियल-भूसी की चटाइयाँ मजबूत हैं क्योंकि स्क्लेरेन्काइमा की मोटी लिग्निनयुक्त भित्तियाँ और प्रायः मृत, संकरे ल्यूमेन वाले तंतु होते हैं। अंतःकोशिकीय स्थान वाली जीवित पतली-भित्ति पैरेन्काइमा संचय या प्रकाश-संश्लेषण के लिए है, उच्च तन्य दृढ़ता के लिए नहीं। ¶ 13. विभा कहती है कि विभज्योतक केवल मूल और प्ररोह शीर्षों पर होते हैं। वह मोटाई बढ़ाने वाले पार्श्व और पर्व/अंतःपर्व आधार के अंतर्वेशी विभज्योतक भूलती है। नेहा पूछ सकती है: “वृक्ष का तना मोटा कैसे होता है और कटी घास फिर कैसे उगती है?” ¶ 14. समान आमाप की सामान्य कोशिकाओं में परिपक्व पादप कोशिका की केंद्रीय रिक्तिका सामान्यतः बड़ी होती है, जो उभरा-दाब और संचय करती है; जन्तु कोशिका की रिक्तिकाएँ छोटी और अस्थायी होती हैं। मान्यताएँ लिखें: कुल आयतन समान, पादप कोशिका परिपक्व और अविभज्योतक तथा जन्तु कोशिका सामान्य है, क्योंकि विभज्योतक में बड़ी रिक्तिका नहीं होती। ¶ 15. “प्रत्येक पादप ऊतक केवल एक कार्य करता है” की जाँच प्रत्युदाहरणों से करें: जाइलम जल-संवहन और दृढ़ता, पैरेन्काइमा संचय/प्रकाश-संश्लेषण/प्लवन, एपिडर्मिस सुरक्षा के साथ गैस-विनिमय या मूलरोम से अवशोषण करती है। पूछें कि किन कोशिकाओं, अंगों और दशाओं की तुलना हुई तथा प्रत्येक कार्य का प्रमाण क्या है।",
+      "fact": "Counterexamples refine tissue rules: sclerenchyma reinforces, lateral/intercalary meristems exist beyond tips, vacuole claims need maturity assumptions, and many tissues are multifunctional.",
+      "factHi": "प्रत्युदाहरण ऊतक-नियम सुधारते हैं: स्क्लेरेन्काइमा दृढ़ता देता है, शीर्षों के बाहर भी पार्श्व/अंतर्वेशी विभज्योतक हैं, रिक्तिका-कथन को परिपक्वता-मान्यता चाहिए और अनेक ऊतक बहुकार्यक हैं।",
+      "kind": "tree",
+      "terms": [
+        [
+          "Lignified husk fibre",
+          "लिग्निनयुक्त भूसी-तंतु",
+          "Thick-walled dead sclerenchyma suited to tough mats, unlike thin-walled living parenchyma.",
+          "मजबूत चटाई के लिए मोटी-भित्ति मृत स्क्लेरेन्काइमा, जीवित पतली-भित्ति पैरेन्काइमा के विपरीत।"
+        ],
+        [
+          "Beyond the apices",
+          "शीर्षों के बाहर",
+          "Lateral and intercalary meristems disprove an apex-only location rule.",
+          "पार्श्व और अंतर्वेशी विभज्योतक केवल-शीर्ष स्थान के नियम को गलत सिद्ध करते हैं।"
+        ],
+        [
+          "Vacuole assumptions",
+          "रिक्तिका-मान्यताएँ",
+          "Cell maturity, type and equal total volume are required before comparing vacuole size.",
+          "रिक्तिका-आकार तुलना से पहले कोशिका-परिपक्वता, प्रकार और समान कुल आयतन आवश्यक हैं।"
+        ],
+        [
+          "Multifunctional xylem",
+          "बहुकार्यक जाइलम",
+          "A complex tissue that both transports water/minerals and mechanically strengthens the plant.",
+          "जटिल ऊतक जो जल/खनिज परिवहन के साथ पादप को यांत्रिक दृढ़ता भी देता है।"
+        ],
+        [
+          "Multifunctional parenchyma",
+          "बहुकार्यक पैरेन्काइमा",
+          "A simple tissue whose specialisations store food, photosynthesise or form buoyant air spaces.",
+          "सरल ऊतक जिसकी विशिष्टताएँ भोजन-संचय, प्रकाश-संश्लेषण या प्लवी वायु-स्थान बनाती हैं।"
+        ]
+      ],
+      "points": [
+        "Q12: lignified sclerenchyma gives tensile strength — thin living parenchyma does not.",
+        "Q13–14: include lateral/intercalary meristems and state cell-maturity assumptions.",
+        "Q15: xylem, parenchyma and epidermis each provide counterexamples to a one-function rule."
+      ],
+      "pointsHi": [
+        "प्रश्न 12: लिग्निनयुक्त स्क्लेरेन्काइमा तन्य शक्ति देता है — पतली जीवित पैरेन्काइमा नहीं।",
+        "प्रश्न 13–14: पार्श्व/अंतर्वेशी विभज्योतक लें और कोशिका-परिपक्वता मान्यताएँ बताएँ।",
+        "प्रश्न 15: जाइलम, पैरेन्काइमा और एपिडर्मिस एक-कार्य नियम के प्रत्युदाहरण हैं।"
+      ],
+      "figNote": "Use the simple-permanent, node and plant/animal-cell plates to test each generalisation against visible evidence.",
+      "figNoteHi": "प्रत्येक सामान्यीकरण की दृश्य प्रमाण से जाँच के लिए सरल स्थायी, पर्व और पादप/जन्तु कोशिका चित्र लें।",
+      "formula": [
+        "Claim + Assumptions + Counterexample → Stronger scientific explanation",
+        "CRITICAL REASONING · आलोचनात्मक तर्क",
+        "नियम को परिस्थिति और प्रमाण के साथ लिखें"
+      ],
+      "quiz": {
+        "q": "Which example most directly disproves “each plant tissue performs only one specific function”?",
+        "qHi": "“प्रत्येक पादप ऊतक केवल एक विशिष्ट कार्य करता है” को कौन-सा उदाहरण सीधे गलत सिद्ध करता है?",
+        "correct": "Xylem transports water and also strengthens the plant body.",
+        "correctHi": "जाइलम जल परिवहित करता है और पादप-शरीर को दृढ़ता भी देता है।",
+        "d1": [
+          "Sclerenchyma walls contain lignin.",
+          "स्क्लेरेन्काइमा भित्तियों में लिग्निन होता है।"
+        ],
+        "d2": [
+          "Root hairs arise from epidermal cells.",
+          "मूलरोम एपिडर्मल कोशिकाओं से निकलते हैं।"
+        ],
+        "why": "One named tissue performing two established roles—conduction and mechanical support—is a direct counterexample to an exclusive single-function claim.",
+        "whyHi": "एक ही ऊतक के दो स्थापित कार्य—संवहन और यांत्रिक आधार—केवल-एक-कार्य दावे का सीधा प्रत्युदाहरण है।"
+      }
+    },
+    "3.57": {
+      "id": "c9_tissues_3_57_journey_body_garden",
+      "en": "The Journey Beyond: Tendons, activity and gardening",
+      "hi": "आगे की यात्रा: कंडरा, गतिविधि और बागवानी",
+      "short": "Field and body inquiry",
+      "concept": "Ask a doctor how ligament rupture, cartilage injury and bone fracture differ in the tissue damaged, symptoms, healing and rehabilitation, and how balanced nutrition, safe training and suitable lifestyle reduce risk. Then sit with feet flat and place fingers at the back of an ankle just above the heel as in Fig. 3.24. Point the toes down and up gently to feel the strong Achilles tendon move; explore other superficial tendons without pressing painfully. ¶ Reflect on a familiar practice such as yoga or kabaddi: which bones, muscles and joints does it strengthen or mobilise? In gardening, connect pruning with node branching, grafting with close contact between compatible cambial tissues, irrigation with xylem supply and cell turgor, and crop rotation with soil nutrients and root health. Record how each practice supports meristematic, conducting or supporting tissues.",
+      "conceptHi": "चिकित्सक से पूछिए कि स्नायुबंध-क्षति, उपास्थि-क्षति और अस्थि-भंजन में क्षतिग्रस्त ऊतक, लक्षण, उपचार और पुनर्वास कैसे भिन्न हैं तथा संतुलित पोषण, सुरक्षित प्रशिक्षण और जीवनशैली जोखिम कैसे घटाते हैं। फिर पैर समतल रखकर बैठिए और चित्र 3.24 की भाँति एड़ी के ठीक ऊपर टखने के पीछे उँगलियाँ रखिए। पंजे को धीरे नीचे-ऊपर कर मजबूत एकिलीज़ कंडरा की गति महसूस कीजिए; दर्दनाक दबाव बिना अन्य सतही कंडराएँ देखिए। ¶ योग या कबड्डी जैसे परिचित अभ्यास पर विचार कीजिए: कौन-सी अस्थियाँ, पेशियाँ और संधियाँ मजबूत या गतिशील होती हैं? बागवानी में छँटाई को पर्व-शाखन, ग्राफ्टिंग को सुसंगत केम्बियम-ऊतकों का संपर्क, सिंचाई को जाइलम-आपूर्ति और कोशिका-उभरा तथा शस्य-चक्र को मृदा-पोषक और मूल-स्वास्थ्य से जोड़िए। लिखिए कि प्रत्येक विधि विभज्योतक, संवहनी या आधार-ऊतक की कैसे सहायता करती है।",
+      "fact": "Journey Beyond connects clinical tissue injuries, palpable tendon action, physical practice and gardening methods to specific tissue structures and functions.",
+      "factHi": "आगे की यात्रा नैदानिक ऊतक-क्षतियों, स्पर्शनीय कंडरा-गति, शारीरिक अभ्यास और बागवानी-विधियों को विशिष्ट ऊतक-संरचना और कार्यों से जोड़ती है।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Injury comparison",
+          "चोट-तुलना",
+          "Distinguish ligament, cartilage and bone damage through professional clinical knowledge.",
+          "विशेषज्ञ नैदानिक ज्ञान से स्नायुबंध, उपास्थि और अस्थि-क्षति में अंतर करें।"
+        ],
+        [
+          "Achilles tendon palpation",
+          "एकिलीज़ कंडरा-स्पर्श",
+          "Gentle toe pointing reveals tendon movement above the heel as calf muscles act.",
+          "पंजे की सहज गति से पिंडली-पेशियों के कार्य में एड़ी के ऊपर कंडरा-गति दिखती है।"
+        ],
+        [
+          "Yoga or kabaddi",
+          "योग या कबड्डी",
+          "A familiar physical practice analysed for bone loading, muscle fitness and joint mobility.",
+          "अस्थि-भार, पेशी-स्वास्थ्य और संधि-गतिशीलता के लिए परिचित शारीरिक अभ्यास का विश्लेषण।"
+        ],
+        [
+          "Pruning and grafting",
+          "छँटाई और ग्राफ्टिंग",
+          "Pruning redirects growth through nodes, while grafting requires compatible living cambial contact.",
+          "छँटाई पर्वों से वृद्धि की दिशा बदलती है और ग्राफ्टिंग में सुसंगत जीवित केम्बियम-संपर्क चाहिए।"
+        ],
+        [
+          "Irrigation and crop rotation",
+          "सिंचाई और शस्य-चक्र",
+          "Water sustains xylem transport and turgor, while rotation supports soil and root functioning.",
+          "जल जाइलम-परिवहन और उभरा-दाब बनाए रखता है, जबकि शस्य-चक्र मृदा और मूल-कार्य सहारा देता है।"
+        ]
+      ],
+      "points": [
+        "Compare ligament, cartilage and bone injuries with a qualified doctor.",
+        "Feel ankle tendon movement gently during toe pointing — never force a painful joint.",
+        "Link pruning, grafting, irrigation and rotation to named plant tissues."
+      ],
+      "pointsHi": [
+        "योग्य चिकित्सक से स्नायुबंध, उपास्थि और अस्थि-चोट की तुलना करें।",
+        "पंजे की सहज गति में टखने की कंडरा महसूस करें — दर्दनाक संधि को ज़ोर न दें।",
+        "छँटाई, ग्राफ्टिंग, सिंचाई और शस्य-चक्र को नामित पादप-ऊतकों से जोड़ें।"
+      ],
+      "figNote": "Fig. 3.24 locates the Achilles tendon; the musculoskeletal and sunflower plates guide the body and garden inquiries.",
+      "figNoteHi": "चित्र 3.24 एकिलीज़ कंडरा बताता है; कंकाल-पेशी और सूरजमुखी चित्र शरीर तथा उद्यान जाँच का मार्गदर्शन करते हैं।",
+      "formula": [
+        "Healthy practice → Appropriate load + Recovery + Nutrition + Tissue care",
+        "JOURNEY BEYOND · आगे की यात्रा",
+        "दैनिक जीवन और खेती में ऊतक-विज्ञान"
+      ],
+      "quiz": {
+        "q": "Why is compatible cambial contact important when grafting two plant parts?",
+        "qHi": "ग्राफ्टिंग में दो पादप-भागों के सुसंगत केम्बियम का संपर्क क्यों महत्त्वपूर्ण है?",
+        "correct": "Their living meristematic layers must unite and regenerate continuous vascular tissues across the graft.",
+        "correctHi": "उनकी जीवित विभज्योतक परतों को जुड़कर ग्राफ्ट के पार निरंतर संवहनी ऊतक फिर बनाने होते हैं।",
+        "d1": [
+          "Dead cork alone must transport all food between the parts.",
+          "केवल मृत कॉर्क को दोनों भागों के बीच सारा भोजन ले जाना होता है।"
+        ],
+        "d2": [
+          "The graft succeeds only when every apical meristem is removed forever.",
+          "ग्राफ्ट तभी सफल होता है जब हर शीर्षस्थ विभज्योतक सदैव के लिए हटा दिया जाए।"
+        ],
+        "why": "A successful graft reconnects living growth and conducting tissues so water and nutrients can cross the junction.",
+        "whyHi": "सफल ग्राफ्ट जीवित वृद्धि और संवहनी ऊतकों को फिर जोड़ता है ताकि जल और पोषक संयोग पार कर सकें।"
+      }
+    },
+    "3.58": {
+      "id": "c9_tissues_3_58_journey_leaves_dance",
+      "en": "The Journey Beyond: Leaves, tribal dance and the next quest",
+      "hi": "आगे की यात्रा: पत्तियाँ, जनजातीय नृत्य और अगली खोज",
+      "short": "Community research and quest",
+      "concept": "Turn a nature walk into a tissue-adaptation study. Compare leaves from dry, very moist and aquatic habitats for cuticle, stomata, thickness, hairs and air spaces. Consult knowledgeable community elders about leaves that stay fresh, repel water or deter insects, and document traditional uses such as plates, cooling wraps or repellents respectfully, distinguishing observed use from untested medical claims. ¶ Study tribal dance forms from different regions, learn at least five steps with proper cultural guidance, record the joint movements and create a dance or drama that teaches joint types at the school annual function. ¶ The Quest Continues: could a complete animal be obtained from one animal cell as in carrot culture? Discuss the difference between nuclear genetic completeness and the developmental state of a differentiated animal cell, possible benefits for research and conservation, and technical, welfare and ethical challenges. Treat this as an open inquiry supported by evidence, not a claim that ordinary animal cell culture already regenerates whole animals.",
+      "conceptHi": "प्रकृति-भ्रमण को ऊतक-अनुकूलन अध्ययन बनाइए। शुष्क, अत्यधिक आर्द्र और जलीय आवास की पत्तियों में क्यूटिकल, रंध्र, मोटाई, रोम और वायु-स्थान की तुलना कीजिए। समुदाय के जानकार बुज़ुर्गों से उन पत्तियों के बारे में पूछिए जो देर तक ताज़ी रहें, जल या कीट भगाएँ, और पत्तल, शीतल पट्टी या कीट-नाशी जैसे पारंपरिक उपयोग सम्मानपूर्वक लिखिए; देखे उपयोग और अपरीक्षित चिकित्सकीय दावे अलग रखिए। ¶ विभिन्न क्षेत्रों के जनजातीय नृत्यों का अध्ययन कर उचित सांस्कृतिक मार्गदर्शन से कम-से-कम पाँच मुद्राएँ सीखिए, संधि-गतियाँ लिखिए और विद्यालय के वार्षिकोत्सव में संधि-प्रकार सिखाने वाला नृत्य या नाटक बनाइए। ¶ खोज जारी है: क्या गाजर-संवर्धन की तरह एक जन्तु कोशिका से सम्पूर्ण जन्तु बन सकता है? केंद्रक में पूर्ण आनुवंशिक सामग्री और विभेदित जन्तु कोशिका की विकास-अवस्था का अंतर, शोध व संरक्षण के संभावित लाभ तथा तकनीकी, कल्याण और नैतिक चुनौतियों पर चर्चा कीजिए। इसे प्रमाण-आधारित खुली खोज मानिए, यह दावा नहीं कि सामान्य जन्तु-कोशिका संवर्धन से अभी सम्पूर्ण जन्तु बन जाता है।",
+      "fact": "The final inquiry links leaf-tissue adaptations and indigenous knowledge, joint education through tribal dance, and an open evidence-based question about animal-cell developmental potential.",
+      "factHi": "अंतिम जाँच पत्ती-ऊतक अनुकूलन और पारंपरिक ज्ञान, जनजातीय नृत्य से संधि-शिक्षा तथा जन्तु-कोशिका विकास-क्षमता पर खुले प्रमाण-आधारित प्रश्न को जोड़ती है।",
+      "kind": "flow",
+      "terms": [
+        [
+          "Habitat leaf survey",
+          "आवासीय पत्ती-सर्वेक्षण",
+          "Compare dermal and ground-tissue adaptations across desert, wet and aquatic leaves.",
+          "मरुस्थलीय, आर्द्र और जलीय पत्तियों में त्वचीय तथा मूलभूत ऊतक-अनुकूलन की तुलना।"
+        ],
+        [
+          "Community leaf knowledge",
+          "सामुदायिक पत्ती-ज्ञान",
+          "Document traditional material uses and ecological knowledge with attribution and careful evidence boundaries.",
+          "श्रेय और स्पष्ट प्रमाण-सीमा के साथ पारंपरिक भौतिक उपयोग तथा पारिस्थितिक ज्ञान का अभिलेखन।"
+        ],
+        [
+          "Tribal dance project",
+          "जनजातीय नृत्य-परियोजना",
+          "Learn steps respectfully and map each movement to the joints and tissues that produce it.",
+          "सम्मानपूर्वक नृत्य-मुद्राएँ सीखकर प्रत्येक गति का मानचित्रण करने वाली संधियों और ऊतकों से करें।"
+        ],
+        [
+          "Animal-cell quest",
+          "जन्तु-कोशिका खोज",
+          "An open comparison of genome content, cellular potency, reprogramming, ethics and animal welfare.",
+          "जीनोम-सामग्री, कोशिका-क्षमता, पुनःक्रमण, नैतिकता और जन्तु-कल्याण की खुली तुलना।"
+        ],
+        [
+          "Evidence and limits",
+          "प्रमाण और सीमाएँ",
+          "Separate direct observation, community testimony, inference and unanswered research questions.",
+          "प्रत्यक्ष अवलोकन, सामुदायिक अनुभव, अनुमान और अनुत्तरित शोध-प्रश्नों को अलग करना।"
+        ]
+      ],
+      "points": [
+        "Compare leaf adaptations across contrasting habitats and record traditional uses respectfully.",
+        "Learn five guided tribal dance steps and turn their joint mechanics into a school presentation.",
+        "Discuss whole-animal regeneration as an open scientific and ethical question."
+      ],
+      "pointsHi": [
+        "भिन्न आवासों की पत्ती-अनुकूलन तुलना और पारंपरिक उपयोगों का सम्मानपूर्वक अभिलेख करें।",
+        "मार्गदर्शित पाँच जनजातीय नृत्य-मुद्राएँ सीखकर संधि-यांत्रिकी पर विद्यालय-प्रस्तुति दें।",
+        "सम्पूर्ण जन्तु-पुनर्जनन को खुला वैज्ञानिक और नैतिक प्रश्न मानकर चर्चा करें।"
+      ],
+      "figNote": "Fig. 3.25 shows tribal dance; use the leaf and carrot plates to connect habitat inquiry and the final totipotency quest.",
+      "figNoteHi": "चित्र 3.25 जनजातीय नृत्य दिखाता है; आवास-जाँच और अंतिम पूर्णक्षमता-खोज के लिए पत्ती तथा गाजर चित्र लें।",
+      "formula": [
+        "Observation → Question → Evidence → Responsible conclusion",
+        "THE QUEST CONTINUES · खोज जारी है",
+        "विज्ञान, समुदाय-ज्ञान और नैतिकता के साथ आगे की जाँच"
+      ],
+      "quiz": {
+        "q": "Which approach best handles the final question about making a whole animal from one animal cell?",
+        "qHi": "एक जन्तु कोशिका से सम्पूर्ण जन्तु बनने के अंतिम प्रश्न का सर्वोत्तम उपागम कौन-सा है?",
+        "correct": "Treat it as an open inquiry comparing developmental potential, evidence, benefits and ethical challenges.",
+        "correctHi": "इसे विकास-क्षमता, प्रमाण, लाभ और नैतिक चुनौतियों की तुलना करने वाली खुली जाँच मानना।",
+        "d1": [
+          "Assume every ordinary animal cell already grows into an adult in sugar medium.",
+          "मान लेना कि हर सामान्य जन्तु कोशिका शर्करा-माध्यम में पहले से वयस्क बन जाती है।"
+        ],
+        "d2": [
+          "Reject all research questions because plant cells and animal cells have identical walls.",
+          "सभी शोध-प्रश्न अस्वीकार करना क्योंकि पादप और जन्तु कोशिकाओं की भित्तियाँ समान हैं।"
+        ],
+        "why": "Animal developmental potency is constrained and context-dependent, so the chapter invites evidence-based discussion rather than an unsupported yes/no shortcut.",
+        "whyHi": "जन्तु विकास-क्षमता सीमित और संदर्भ-निर्भर है, इसलिए पाठ्यपुस्तक अनुमानित हाँ/नहीं के बजाय प्रमाण-आधारित चर्चा आमंत्रित करती है।"
+      }
+    }
+  }
+}

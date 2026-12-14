@@ -1,0 +1,4115 @@
+{
+  "schema": "eduverse.chapter-pack/v2",
+  "version": "2.0.0",
+  "id": "c9_tissues",
+  "class": "IX",
+  "subject": "biology",
+  "engine": "bio",
+  "title_en": "Tissues in Action",
+  "title_hi": "ऊतक: क्रिया में",
+  "sections": [
+    {
+      "id": "3.1",
+      "title_en": "What a tissue is",
+      "title_hi": "ऊतक क्या है",
+      "spread": 0,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.2",
+      "title_en": "Why plant and animal tissues differ",
+      "title_hi": "पादप और जन्तु ऊतक भिन्न क्यों हैं",
+      "spread": 1,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.3",
+      "title_en": "Levels of organisation in organisms",
+      "title_hi": "जीवों में संगठन के स्तर",
+      "spread": 2,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.4",
+      "title_en": "Meristematic tissues",
+      "title_hi": "विभज्योतक ऊतक",
+      "spread": 3,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.5",
+      "title_en": "Apical meristem: growth in length",
+      "title_hi": "शीर्षस्थ विभज्योतक: लंबाई में वृद्धि",
+      "spread": 4,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.6",
+      "title_en": "Lateral meristem: growth in girth",
+      "title_hi": "पार्श्व विभज्योतक: मोटाई में वृद्धि",
+      "spread": 5,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.7",
+      "title_en": "Intercalary meristem: regrowth after cutting",
+      "title_hi": "अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि",
+      "spread": 6,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.8",
+      "title_en": "Epidermis: the protective tissue",
+      "title_hi": "एपिडर्मिस: सुरक्षात्मक ऊतक",
+      "spread": 7,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.9",
+      "title_en": "Parenchyma",
+      "title_hi": "पैरेन्काइमा",
+      "spread": 8,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.10",
+      "title_en": "Collenchyma",
+      "title_hi": "कोलेन्काइमा",
+      "spread": 9,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.11",
+      "title_en": "Sclerenchyma",
+      "title_hi": "स्क्लेरेन्काइमा",
+      "spread": 10,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.12",
+      "title_en": "Tissue systems in plants",
+      "title_hi": "पादपों में ऊतक-तंत्र",
+      "spread": 11,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.13",
+      "title_en": "Xylem: water transport",
+      "title_hi": "जाइलम: जल परिवहन",
+      "spread": 12,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.14",
+      "title_en": "Phloem: food transport",
+      "title_hi": "फ्लोएम: भोजन परिवहन",
+      "spread": 13,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.15",
+      "title_en": "Epithelial tissue",
+      "title_hi": "उपकला ऊतक",
+      "spread": 14,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.16",
+      "title_en": "Connective tissue: blood",
+      "title_hi": "संयोजी ऊतक: रक्त",
+      "spread": 15,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.17",
+      "title_en": "Connective tissue: bone and cartilage",
+      "title_hi": "संयोजी ऊतक: अस्थि और उपास्थि",
+      "spread": 16,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.18",
+      "title_en": "Connective tissue: tendon and ligament",
+      "title_hi": "संयोजी ऊतक: कंडरा और स्नायुबंध",
+      "spread": 17,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.19",
+      "title_en": "Muscular tissue: skeletal",
+      "title_hi": "पेशी ऊतक: कंकाल",
+      "spread": 18,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.20",
+      "title_en": "Muscular tissue: smooth",
+      "title_hi": "पेशी ऊतक: चिकनी",
+      "spread": 19,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.21",
+      "title_en": "Muscular tissue: cardiac",
+      "title_hi": "पेशी ऊतक: हृदय",
+      "spread": 20,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.22",
+      "title_en": "Nervous tissue",
+      "title_hi": "तंत्रिका ऊतक",
+      "spread": 21,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.23",
+      "title_en": "The musculoskeletal system",
+      "title_hi": "कंकाल-पेशी तंत्र",
+      "spread": 22,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.24",
+      "title_en": "Types of joints",
+      "title_hi": "संधियों के प्रकार",
+      "spread": 23,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.25",
+      "title_en": "Skeletal system and its care",
+      "title_hi": "कंकाल तंत्र और उसकी देखभाल",
+      "spread": 24,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.26",
+      "title_en": "Totipotency: one cell makes a whole plant",
+      "title_hi": "पूर्णक्षमता: एक कोशिका से पूरा पौधा",
+      "spread": 25,
+      "color": "#4f9c6b"
+    },
+    {
+      "id": "3.27",
+      "title_en": "Crown gall disease and its use",
+      "title_hi": "क्राउन गैल रोग और उसका उपयोग",
+      "spread": 26,
+      "color": "#4f9c6b"
+    }
+  ],
+  "3d_blocks": [
+    {
+      "id": "c9_tissues::0",
+      "sceneId": "c9_tissues::0",
+      "spread": 0,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "What a tissue is",
+      "title_hi": "ऊतक क्या है",
+      "spec": {
+        "id": "c9_tissues::0::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "What a tissue is",
+        "title_hi": "ऊतक क्या है",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_1__p0",
+            "kind": "capsule",
+            "label_en": "Cell",
+            "label_hi": "कोशिका",
+            "position": [
+              0.8,
+              0,
+              -0.6
+            ],
+            "radius": 0.25,
+            "color": 3117016,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_1__p1",
+            "kind": "sphere",
+            "label_en": "Tissue",
+            "label_hi": "ऊतक",
+            "position": [
+              0,
+              0.66,
+              -0.3
+            ],
+            "radius": 0.25,
+            "color": 1351802,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_1__p2",
+            "kind": "torus",
+            "label_en": "Organ",
+            "label_hi": "अंग",
+            "position": [
+              -1.4,
+              0,
+              0
+            ],
+            "radius": 0.35,
+            "color": 14721066,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_1__p3",
+            "kind": "box",
+            "label_en": "System",
+            "label_hi": "अंग-तंत्र",
+            "position": [
+              0,
+              -0.48,
+              0.3
+            ],
+            "radius": 0.3,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::1",
+      "sceneId": "c9_tissues::1",
+      "spread": 1,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Why plant and animal tissues differ",
+      "title_hi": "पादप और जन्तु ऊतक भिन्न क्यों हैं",
+      "spec": {
+        "id": "c9_tissues::1::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Why plant and animal tissues differ",
+        "title_hi": "पादप और जन्तु ऊतक भिन्न क्यों हैं",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_2__p0",
+            "kind": "sphere",
+            "label_en": "Plant cell",
+            "label_hi": "पादप कोशिका",
+            "position": [
+              0.8,
+              0,
+              -0.6
+            ],
+            "radius": 0.25,
+            "color": 1351802,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_2__p1",
+            "kind": "torus",
+            "label_en": "Cell wall",
+            "label_hi": "कोशिका भित्ति",
+            "position": [
+              0,
+              0.66,
+              -0.3
+            ],
+            "radius": 0.35,
+            "color": 14721066,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_2__p2",
+            "kind": "box",
+            "label_en": "Animal cell",
+            "label_hi": "जन्तु कोशिका",
+            "position": [
+              -1.4,
+              0,
+              0
+            ],
+            "radius": 0.3,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_2__p3",
+            "kind": "cylinder",
+            "label_en": "Movement",
+            "label_hi": "गति",
+            "position": [
+              0,
+              -0.48,
+              0.3
+            ],
+            "radius": 0.22,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::2",
+      "sceneId": "c9_tissues::2",
+      "spread": 2,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Levels of organisation in organisms",
+      "title_hi": "जीवों में संगठन के स्तर",
+      "spec": {
+        "id": "c9_tissues::2::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Levels of organisation in organisms",
+        "title_hi": "जीवों में संगठन के स्तर",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_3__p0",
+            "kind": "torus",
+            "label_en": "Cell",
+            "label_hi": "कोशिका",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.35,
+            "color": 14721066,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_3__p1",
+            "kind": "box",
+            "label_en": "Tissue",
+            "label_hi": "ऊतक",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.3,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_3__p2",
+            "kind": "cylinder",
+            "label_en": "Organ",
+            "label_hi": "अंग",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.22,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_3__p3",
+            "kind": "cone",
+            "label_en": "System",
+            "label_hi": "अंग-तंत्र",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.28,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_3__p4",
+            "kind": "lathe",
+            "label_en": "Organism",
+            "label_hi": "जीव",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::3",
+      "sceneId": "c9_tissues::3",
+      "spread": 3,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Meristematic tissues",
+      "title_hi": "विभज्योतक ऊतक",
+      "spec": {
+        "id": "c9_tissues::3::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Meristematic tissues",
+        "title_hi": "विभज्योतक ऊतक",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_4__p0",
+            "kind": "box",
+            "label_en": "Meristem",
+            "label_hi": "विभज्योतक",
+            "position": [
+              0.8,
+              0,
+              -0.6
+            ],
+            "radius": 0.3,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_4__p1",
+            "kind": "cylinder",
+            "label_en": "Apical",
+            "label_hi": "शीर्षस्थ",
+            "position": [
+              0,
+              0.66,
+              -0.3
+            ],
+            "radius": 0.22,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_4__p2",
+            "kind": "cone",
+            "label_en": "Intercalary",
+            "label_hi": "अंतर्वेशी",
+            "position": [
+              -1.4,
+              0,
+              0
+            ],
+            "radius": 0.28,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_4__p3",
+            "kind": "lathe",
+            "label_en": "Lateral",
+            "label_hi": "पार्श्व",
+            "position": [
+              0,
+              -0.48,
+              0.3
+            ],
+            "radius": 0.25,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::4",
+      "sceneId": "c9_tissues::4",
+      "spread": 4,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Apical meristem: growth in length",
+      "title_hi": "शीर्षस्थ विभज्योतक: लंबाई में वृद्धि",
+      "spec": {
+        "id": "c9_tissues::4::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Apical meristem: growth in length",
+        "title_hi": "शीर्षस्थ विभज्योतक: लंबाई में वृद्धि",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_5__p0",
+            "kind": "cylinder",
+            "label_en": "Onion bulb",
+            "label_hi": "प्याज-कन्द",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.22,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_5__p1",
+            "kind": "cone",
+            "label_en": "Root",
+            "label_hi": "जड़",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.28,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_5__p2",
+            "kind": "lathe",
+            "label_en": "Root tip",
+            "label_hi": "मूल शीर्ष",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_5__p3",
+            "kind": "tube",
+            "label_en": "Shoot tip",
+            "label_hi": "प्ररोह शीर्ष",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.22,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_5__p4",
+            "kind": "layer",
+            "label_en": "Length",
+            "label_hi": "लंबाई",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.3,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::5",
+      "sceneId": "c9_tissues::5",
+      "spread": 5,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Lateral meristem: growth in girth",
+      "title_hi": "पार्श्व विभज्योतक: मोटाई में वृद्धि",
+      "spec": {
+        "id": "c9_tissues::5::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Lateral meristem: growth in girth",
+        "title_hi": "पार्श्व विभज्योतक: मोटाई में वृद्धि",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_6__p0",
+            "kind": "cone",
+            "label_en": "Ring",
+            "label_hi": "वलय",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.28,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_6__p1",
+            "kind": "lathe",
+            "label_en": "Circumference",
+            "label_hi": "परिधि",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_6__p2",
+            "kind": "tube",
+            "label_en": "Girth",
+            "label_hi": "मोटाई",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.22,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_6__p3",
+            "kind": "layer",
+            "label_en": "Annual ring",
+            "label_hi": "वार्षिक वलय",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.3,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_6__p4",
+            "kind": "membrane",
+            "label_en": "Age",
+            "label_hi": "आयु",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.35,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::6",
+      "sceneId": "c9_tissues::6",
+      "spread": 6,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Intercalary meristem: regrowth after cutting",
+      "title_hi": "अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि",
+      "spec": {
+        "id": "c9_tissues::6::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Intercalary meristem: regrowth after cutting",
+        "title_hi": "अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_7__p0",
+            "kind": "lathe",
+            "label_en": "Node",
+            "label_hi": "पर्व",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_7__p1",
+            "kind": "tube",
+            "label_en": "Internode",
+            "label_hi": "अंतःपर्व",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.22,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_7__p2",
+            "kind": "layer",
+            "label_en": "Cut tip",
+            "label_hi": "कटा शीर्ष",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.3,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_7__p3",
+            "kind": "membrane",
+            "label_en": "Regrowth",
+            "label_hi": "पुनर्वृद्धि",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.35,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_7__p4",
+            "kind": "organelle",
+            "label_en": "Bushy",
+            "label_hi": "झाड़ीदार",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::7",
+      "sceneId": "c9_tissues::7",
+      "spread": 7,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Epidermis: the protective tissue",
+      "title_hi": "एपिडर्मिस: सुरक्षात्मक ऊतक",
+      "spec": {
+        "id": "c9_tissues::7::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Epidermis: the protective tissue",
+        "title_hi": "एपिडर्मिस: सुरक्षात्मक ऊतक",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_8__p0",
+            "kind": "tube",
+            "label_en": "Epidermis",
+            "label_hi": "एपिडर्मिस",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.22,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_8__p1",
+            "kind": "layer",
+            "label_en": "Cuticle",
+            "label_hi": "क्यूटिकल",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.3,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_8__p2",
+            "kind": "membrane",
+            "label_en": "Root hair",
+            "label_hi": "मूलरोम",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.35,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_8__p3",
+            "kind": "organelle",
+            "label_en": "Stomata",
+            "label_hi": "रंध्र",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_8__p4",
+            "kind": "fiber",
+            "label_en": "Pull",
+            "label_hi": "वाष्पोत्सर्जन खिंचाव",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::8",
+      "sceneId": "c9_tissues::8",
+      "spread": 8,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Parenchyma",
+      "title_hi": "पैरेन्काइमा",
+      "spec": {
+        "id": "c9_tissues::8::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Parenchyma",
+        "title_hi": "पैरेन्काइमा",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_9__p0",
+            "kind": "layer",
+            "label_en": "Parenchyma",
+            "label_hi": "पैरेन्काइमा",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.3,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_9__p1",
+            "kind": "membrane",
+            "label_en": "Thin wall",
+            "label_hi": "पतली भित्ति",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.35,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_9__p2",
+            "kind": "organelle",
+            "label_en": "Chloroplast",
+            "label_hi": "क्लोरोप्लास्ट",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_9__p3",
+            "kind": "fiber",
+            "label_en": "Starch",
+            "label_hi": "स्टार्च",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_9__p4",
+            "kind": "vessel",
+            "label_en": "Air space",
+            "label_hi": "वायु-रिक्त स्थान",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 16112010,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::9",
+      "sceneId": "c9_tissues::9",
+      "spread": 9,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Collenchyma",
+      "title_hi": "कोलेन्काइमा",
+      "spec": {
+        "id": "c9_tissues::9::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Collenchyma",
+        "title_hi": "कोलेन्काइमा",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_10__p0",
+            "kind": "membrane",
+            "label_en": "Collenchyma",
+            "label_hi": "कोलेन्काइमा",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.35,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_10__p1",
+            "kind": "organelle",
+            "label_en": "Pectin",
+            "label_hi": "पेक्टिन",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_10__p2",
+            "kind": "fiber",
+            "label_en": "Thick corner",
+            "label_hi": "मोटा कोना",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_10__p3",
+            "kind": "vessel",
+            "label_en": "Flexibility",
+            "label_hi": "लचीलापन",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 16112010,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_10__p4",
+            "kind": "crossSection",
+            "label_en": "Support",
+            "label_hi": "आधार",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 14264650,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::10",
+      "sceneId": "c9_tissues::10",
+      "spread": 10,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Sclerenchyma",
+      "title_hi": "स्क्लेरेन्काइमा",
+      "spec": {
+        "id": "c9_tissues::10::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Sclerenchyma",
+        "title_hi": "स्क्लेरेन्काइमा",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_11__p0",
+            "kind": "organelle",
+            "label_en": "Sclerenchyma",
+            "label_hi": "स्क्लेरेन्काइमा",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_11__p1",
+            "kind": "fiber",
+            "label_en": "Lignin",
+            "label_hi": "लिग्निन",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_11__p2",
+            "kind": "vessel",
+            "label_en": "Thick wall",
+            "label_hi": "मोटी भित्ति",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 16112010,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_11__p3",
+            "kind": "crossSection",
+            "label_en": "Fibre",
+            "label_hi": "तंतु",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 14264650,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_11__p4",
+            "kind": "label",
+            "label_en": "Strength",
+            "label_hi": "यांत्रिक शक्ति",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.15,
+            "color": 15127459,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::11",
+      "sceneId": "c9_tissues::11",
+      "spread": 11,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Tissue systems in plants",
+      "title_hi": "पादपों में ऊतक-तंत्र",
+      "spec": {
+        "id": "c9_tissues::11::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Tissue systems in plants",
+        "title_hi": "पादपों में ऊतक-तंत्र",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_12__p0",
+            "kind": "fiber",
+            "label_en": "Dermal",
+            "label_hi": "त्वचीय ऊतक-तंत्र",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_12__p1",
+            "kind": "vessel",
+            "label_en": "Ground",
+            "label_hi": "मूलभूत ऊतक-तंत्र",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 16112010,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_12__p2",
+            "kind": "crossSection",
+            "label_en": "Vascular",
+            "label_hi": "संवहनी ऊतक-तंत्र",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 14264650,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_12__p3",
+            "kind": "label",
+            "label_en": "Xylem",
+            "label_hi": "जाइलम",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.15,
+            "color": 15127459,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_12__p4",
+            "kind": "capsule",
+            "label_en": "Phloem",
+            "label_hi": "फ्लोएम",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 15921896,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::12",
+      "sceneId": "c9_tissues::12",
+      "spread": 12,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Xylem: water transport",
+      "title_hi": "जाइलम: जल परिवहन",
+      "spec": {
+        "id": "c9_tissues::12::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Xylem: water transport",
+        "title_hi": "जाइलम: जल परिवहन",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_13__p0",
+            "kind": "vessel",
+            "label_en": "Root",
+            "label_hi": "जड़",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 16112010,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_13__p1",
+            "kind": "crossSection",
+            "label_en": "Xylem",
+            "label_hi": "जाइलम",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 14264650,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_13__p2",
+            "kind": "label",
+            "label_en": "Tracheid",
+            "label_hi": "ट्रैकिड",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.15,
+            "color": 15127459,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_13__p3",
+            "kind": "capsule",
+            "label_en": "Vessel",
+            "label_hi": "वाहिका",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 15921896,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_13__p4",
+            "kind": "sphere",
+            "label_en": "Leaf",
+            "label_hi": "पत्ती",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 3117016,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::13",
+      "sceneId": "c9_tissues::13",
+      "spread": 13,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Phloem: food transport",
+      "title_hi": "फ्लोएम: भोजन परिवहन",
+      "spec": {
+        "id": "c9_tissues::13::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Phloem: food transport",
+        "title_hi": "फ्लोएम: भोजन परिवहन",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_14__p0",
+            "kind": "crossSection",
+            "label_en": "Leaf",
+            "label_hi": "स्रोत पत्ती",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 14264650,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_14__p1",
+            "kind": "label",
+            "label_en": "Sieve tube",
+            "label_hi": "चालनी नलिका",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.15,
+            "color": 15127459,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_14__p2",
+            "kind": "capsule",
+            "label_en": "Companion cell",
+            "label_hi": "सहचर कोशिका",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 15921896,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_14__p3",
+            "kind": "sphere",
+            "label_en": "Stem",
+            "label_hi": "तना",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 3117016,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_14__p4",
+            "kind": "torus",
+            "label_en": "Sink",
+            "label_hi": "सिंक",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.35,
+            "color": 1351802,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::14",
+      "sceneId": "c9_tissues::14",
+      "spread": 14,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Epithelial tissue",
+      "title_hi": "उपकला ऊतक",
+      "spec": {
+        "id": "c9_tissues::14::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Epithelial tissue",
+        "title_hi": "उपकला ऊतक",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_15__p0",
+            "kind": "label",
+            "label_en": "Exchange",
+            "label_hi": "पदार्थ-विनिमय",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.15,
+            "color": 15127459,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_15__p1",
+            "kind": "capsule",
+            "label_en": "Protection",
+            "label_hi": "सुरक्षा",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 15921896,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_15__p2",
+            "kind": "sphere",
+            "label_en": "Secretion",
+            "label_hi": "स्रावण",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 3117016,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_15__p3",
+            "kind": "torus",
+            "label_en": "Sensory",
+            "label_hi": "संवेदी उपकला",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.35,
+            "color": 1351802,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_15__p4",
+            "kind": "box",
+            "label_en": "Absorption",
+            "label_hi": "अवशोषण",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.3,
+            "color": 14721066,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::15",
+      "sceneId": "c9_tissues::15",
+      "spread": 15,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Connective tissue: blood",
+      "title_hi": "संयोजी ऊतक: रक्त",
+      "spec": {
+        "id": "c9_tissues::15::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Connective tissue: blood",
+        "title_hi": "संयोजी ऊतक: रक्त",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_16__p0",
+            "kind": "capsule",
+            "label_en": "Plasma",
+            "label_hi": "प्लाज़्मा",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 15921896,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_16__p1",
+            "kind": "sphere",
+            "label_en": "RBC",
+            "label_hi": "लाल रक्त कोशिका",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 3117016,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_16__p2",
+            "kind": "torus",
+            "label_en": "WBC",
+            "label_hi": "श्वेत रक्त कोशिका",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.35,
+            "color": 1351802,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_16__p3",
+            "kind": "box",
+            "label_en": "Platelet",
+            "label_hi": "प्लेटलेट",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.3,
+            "color": 14721066,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_16__p4",
+            "kind": "cylinder",
+            "label_en": "Clotting",
+            "label_hi": "रक्त का थक्का जमना",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.22,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::16",
+      "sceneId": "c9_tissues::16",
+      "spread": 16,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Connective tissue: bone and cartilage",
+      "title_hi": "संयोजी ऊतक: अस्थि और उपास्थि",
+      "spec": {
+        "id": "c9_tissues::16::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Connective tissue: bone and cartilage",
+        "title_hi": "संयोजी ऊतक: अस्थि और उपास्थि",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_17__p0",
+            "kind": "sphere",
+            "label_en": "Bone",
+            "label_hi": "अस्थि",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 3117016,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_17__p1",
+            "kind": "torus",
+            "label_en": "Hard matrix",
+            "label_hi": "कठोर आधात्री",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.35,
+            "color": 1351802,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_17__p2",
+            "kind": "box",
+            "label_en": "Calcium",
+            "label_hi": "कैल्शियम",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.3,
+            "color": 14721066,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_17__p3",
+            "kind": "cylinder",
+            "label_en": "Cartilage",
+            "label_hi": "उपास्थि",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.22,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_17__p4",
+            "kind": "cone",
+            "label_en": "Cushion",
+            "label_hi": "गद्दी",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.28,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::17",
+      "sceneId": "c9_tissues::17",
+      "spread": 17,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Connective tissue: tendon and ligament",
+      "title_hi": "संयोजी ऊतक: कंडरा और स्नायुबंध",
+      "spec": {
+        "id": "c9_tissues::17::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Connective tissue: tendon and ligament",
+        "title_hi": "संयोजी ऊतक: कंडरा और स्नायुबंध",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_18__p0",
+            "kind": "torus",
+            "label_en": "Tendon",
+            "label_hi": "कंडरा",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.35,
+            "color": 1351802,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_18__p1",
+            "kind": "box",
+            "label_en": "Muscle",
+            "label_hi": "पेशी",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.3,
+            "color": 14721066,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_18__p2",
+            "kind": "cylinder",
+            "label_en": "Bone",
+            "label_hi": "अस्थि",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.22,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_18__p3",
+            "kind": "cone",
+            "label_en": "Ligament",
+            "label_hi": "स्नायुबंध",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.28,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_18__p4",
+            "kind": "lathe",
+            "label_en": "Collagen",
+            "label_hi": "कोलेजन",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::18",
+      "sceneId": "c9_tissues::18",
+      "spread": 18,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Muscular tissue: skeletal",
+      "title_hi": "पेशी ऊतक: कंकाल",
+      "spec": {
+        "id": "c9_tissues::18::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Muscular tissue: skeletal",
+        "title_hi": "पेशी ऊतक: कंकाल",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_19__p0",
+            "kind": "box",
+            "label_en": "Skeletal",
+            "label_hi": "कंकाल पेशी",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.3,
+            "color": 14721066,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_19__p1",
+            "kind": "cylinder",
+            "label_en": "Striated",
+            "label_hi": "रेखित",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.22,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_19__p2",
+            "kind": "cone",
+            "label_en": "Voluntary",
+            "label_hi": "ऐच्छिक",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.28,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_19__p3",
+            "kind": "lathe",
+            "label_en": "Multinucleate",
+            "label_hi": "बहुकेंद्रकीय",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_19__p4",
+            "kind": "tube",
+            "label_en": "Skeleton",
+            "label_hi": "कंकाल",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.22,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::19",
+      "sceneId": "c9_tissues::19",
+      "spread": 19,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Muscular tissue: smooth",
+      "title_hi": "पेशी ऊतक: चिकनी",
+      "spec": {
+        "id": "c9_tissues::19::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Muscular tissue: smooth",
+        "title_hi": "पेशी ऊतक: चिकनी",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_20__p0",
+            "kind": "cylinder",
+            "label_en": "Smooth",
+            "label_hi": "चिकनी पेशी",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.22,
+            "color": 10467791,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_20__p1",
+            "kind": "cone",
+            "label_en": "Involuntary",
+            "label_hi": "अनैच्छिक",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.28,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_20__p2",
+            "kind": "lathe",
+            "label_en": "Spindle",
+            "label_hi": "वर्काकार कोशिका",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_20__p3",
+            "kind": "tube",
+            "label_en": "Single nucleus",
+            "label_hi": "एक केंद्रक",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.22,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_20__p4",
+            "kind": "layer",
+            "label_en": "Digestion",
+            "label_hi": "पाचन",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.3,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::20",
+      "sceneId": "c9_tissues::20",
+      "spread": 20,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Muscular tissue: cardiac",
+      "title_hi": "पेशी ऊतक: हृदय",
+      "spec": {
+        "id": "c9_tissues::20::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Muscular tissue: cardiac",
+        "title_hi": "पेशी ऊतक: हृदय",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_21__p0",
+            "kind": "cone",
+            "label_en": "Cardiac",
+            "label_hi": "हृदय पेशी",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.28,
+            "color": 16751467,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_21__p1",
+            "kind": "lathe",
+            "label_en": "Heart",
+            "label_hi": "हृदय",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_21__p2",
+            "kind": "tube",
+            "label_en": "Involuntary",
+            "label_hi": "अनैच्छिक",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.22,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_21__p3",
+            "kind": "layer",
+            "label_en": "Branched",
+            "label_hi": "शाखित",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.3,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_21__p4",
+            "kind": "membrane",
+            "label_en": "Intercalated disc",
+            "label_hi": "इंटरकैलेटेड डिस्क",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.35,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::21",
+      "sceneId": "c9_tissues::21",
+      "spread": 21,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Nervous tissue",
+      "title_hi": "तंत्रिका ऊतक",
+      "spec": {
+        "id": "c9_tissues::21::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Nervous tissue",
+        "title_hi": "तंत्रिका ऊतक",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_22__p0",
+            "kind": "lathe",
+            "label_en": "Neuron",
+            "label_hi": "न्यूरॉन",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 16762813,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_22__p1",
+            "kind": "tube",
+            "label_en": "Cell body",
+            "label_hi": "कोशिका-काय",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.22,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_22__p2",
+            "kind": "layer",
+            "label_en": "Dendrite",
+            "label_hi": "डेन्ड्राइट",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.3,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_22__p3",
+            "kind": "membrane",
+            "label_en": "Axon",
+            "label_hi": "ऐक्सॉन",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.35,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_22__p4",
+            "kind": "organelle",
+            "label_en": "Terminal",
+            "label_hi": "ऐक्सॉन-अग्र",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::22",
+      "sceneId": "c9_tissues::22",
+      "spread": 22,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "The musculoskeletal system",
+      "title_hi": "कंकाल-पेशी तंत्र",
+      "spec": {
+        "id": "c9_tissues::22::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "The musculoskeletal system",
+        "title_hi": "कंकाल-पेशी तंत्र",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_23__p0",
+            "kind": "tube",
+            "label_en": "Bone",
+            "label_hi": "अस्थि",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.22,
+            "color": 12575696,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_23__p1",
+            "kind": "layer",
+            "label_en": "Joint",
+            "label_hi": "संधि",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.3,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_23__p2",
+            "kind": "membrane",
+            "label_en": "Muscle",
+            "label_hi": "पेशी",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.35,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_23__p3",
+            "kind": "organelle",
+            "label_en": "Tendon",
+            "label_hi": "कंडरा",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_23__p4",
+            "kind": "fiber",
+            "label_en": "Lever",
+            "label_hi": "उत्तोलक",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::23",
+      "sceneId": "c9_tissues::23",
+      "spread": 23,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Types of joints",
+      "title_hi": "संधियों के प्रकार",
+      "spec": {
+        "id": "c9_tissues::23::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Types of joints",
+        "title_hi": "संधियों के प्रकार",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_24__p0",
+            "kind": "layer",
+            "label_en": "Ball-socket",
+            "label_hi": "गोल-खल्ली संधि",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.3,
+            "color": 8315064,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_24__p1",
+            "kind": "membrane",
+            "label_en": "Hinge",
+            "label_hi": "कब्जा संधि",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.35,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_24__p2",
+            "kind": "organelle",
+            "label_en": "Pivot",
+            "label_hi": "धुरा संधि",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_24__p3",
+            "kind": "fiber",
+            "label_en": "Fixed",
+            "label_hi": "अचल संधि",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_24__p4",
+            "kind": "vessel",
+            "label_en": "Kneecap",
+            "label_hi": "पटेलिका",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::24",
+      "sceneId": "c9_tissues::24",
+      "spread": 24,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Skeletal system and its care",
+      "title_hi": "कंकाल तंत्र और उसकी देखभाल",
+      "spec": {
+        "id": "c9_tissues::24::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Skeletal system and its care",
+        "title_hi": "कंकाल तंत्र और उसकी देखभाल",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_25__p0",
+            "kind": "membrane",
+            "label_en": "Skull",
+            "label_hi": "कपाल",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.35,
+            "color": 4904703,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_25__p1",
+            "kind": "organelle",
+            "label_en": "Spine",
+            "label_hi": "मेरुदंड",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_25__p2",
+            "kind": "fiber",
+            "label_en": "Vertebra",
+            "label_hi": "कशेरुका",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_25__p3",
+            "kind": "vessel",
+            "label_en": "Cartilage disc",
+            "label_hi": "उपास्थि-चक्रिका",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_25__p4",
+            "kind": "crossSection",
+            "label_en": "Rib cage",
+            "label_hi": "वक्ष-पिंजर",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 16112010,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::25",
+      "sceneId": "c9_tissues::25",
+      "spread": 25,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Totipotency: one cell makes a whole plant",
+      "title_hi": "पूर्णक्षमता: एक कोशिका से पूरा पौधा",
+      "spec": {
+        "id": "c9_tissues::25::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Totipotency: one cell makes a whole plant",
+        "title_hi": "पूर्णक्षमता: एक कोशिका से पूरा पौधा",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_26__p0",
+            "kind": "organelle",
+            "label_en": "Phloem cell",
+            "label_hi": "फ्लोएम कोशिका",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 16751498,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_26__p1",
+            "kind": "fiber",
+            "label_en": "Dedifferentiation",
+            "label_hi": "अविभेदन",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_26__p2",
+            "kind": "vessel",
+            "label_en": "Mass",
+            "label_hi": "कोशिका-समुदाय",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_26__p3",
+            "kind": "crossSection",
+            "label_en": "Redifferentiation",
+            "label_hi": "पुनर्विभेदन",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.25,
+            "color": 16112010,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_26__p4",
+            "kind": "label",
+            "label_en": "Plant",
+            "label_hi": "सम्पूर्ण पादप",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.15,
+            "color": 14264650,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_tissues::26",
+      "sceneId": "c9_tissues::26",
+      "spread": 26,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Crown gall disease and its use",
+      "title_hi": "क्राउन गैल रोग और उसका उपयोग",
+      "spec": {
+        "id": "c9_tissues::26::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Crown gall disease and its use",
+        "title_hi": "क्राउन गैल रोग और उसका उपयोग",
+        "captions": {
+          "en": "Data-driven 3D figure",
+          "hi": "आँकड़ा-आधारित त्रिविम आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_tissues_3_27__p0",
+            "kind": "fiber",
+            "label_en": "Bacterium",
+            "label_hi": "एग्रोबैक्टीरियम जीवाणु",
+            "position": [
+              0.8,
+              0,
+              -0.75
+            ],
+            "radius": 0.25,
+            "color": 11581632,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_27__p1",
+            "kind": "vessel",
+            "label_en": "Tumour",
+            "label_hi": "गाँठ",
+            "position": [
+              0.34,
+              0.628,
+              -0.45
+            ],
+            "radius": 0.25,
+            "color": 10111762,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_27__p2",
+            "kind": "crossSection",
+            "label_en": "Gene",
+            "label_hi": "जीन",
+            "position": [
+              -1.133,
+              0.494,
+              -0.15
+            ],
+            "radius": 0.25,
+            "color": 16112010,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_27__p3",
+            "kind": "label",
+            "label_en": "Transfer",
+            "label_hi": "जीन-स्थानांतरण",
+            "position": [
+              -0.647,
+              -0.282,
+              0.15
+            ],
+            "radius": 0.15,
+            "color": 14264650,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_tissues_3_27__p4",
+            "kind": "capsule",
+            "label_en": "Plant",
+            "label_hi": "रूपांतरित पादप",
+            "position": [
+              0.34,
+              -0.628,
+              0.45
+            ],
+            "radius": 0.25,
+            "color": 15127459,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q_0",
+      "q_en": "Which statement is correct about What a tissue is?",
+      "q_hi": "'ऊतक क्या है' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Plants and animals have identical tissues because both are multicellular.",
+        "A tissue is a group of similar cells performing one shared function.",
+        "Division of labour decreases as cells group into organ systems."
+      ],
+      "options_hi": [
+        "पादप और जन्तु दोनों बहुकोशिकीय हैं, इसलिए उनके सभी ऊतक समान होते हैं।",
+        "समान संरचना वाली कोशिकाएँ मिलकर एक साझा कार्य करती हैं, तब वे ऊतक कहलाती हैं।",
+        "कोशिकाओं के अंग-तंत्र बनाने पर श्रम-विभाजन घट जाता है।"
+      ],
+      "a": 1,
+      "why_en": "A tissue is a group of similar cells performing one shared function.",
+      "why_hi": "समान संरचना वाली कोशिकाएँ मिलकर एक साझा कार्य करती हैं, तब वे ऊतक कहलाती हैं।"
+    },
+    {
+      "id": "q_1",
+      "q_en": "Which statement is correct about Why plant and animal tissues differ?",
+      "q_hi": "'पादप और जन्तु ऊतक भिन्न क्यों हैं' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Animal cells have rigid cellulose walls that prevent them from changing shape.",
+        "Plant tissues are mainly adapted for locomotion because plants move from place to place.",
+        "Plant cells have rigid walls and make their own food, so plant tissues suit support; animal cells lack walls and move, so their tissues suit movement and digestion."
+      ],
+      "options_hi": [
+        "जन्तु कोशिकाओं में दृढ़ सेलूलोज़ भित्ति होती है जो उनका आकार बदलने से रोकती है।",
+        "पादप एक स्थान से दूसरे स्थान पर चलते हैं, इसलिए उनके ऊतक मुख्य रूप से गमन के लिए बने हैं।",
+        "पादप कोशिकाओं की दृढ़ भित्ति और स्वयं-भोजन के कारण उनके ऊतक आधार के लिए, जबकि भित्ति-रहित गतिशील जन्तुओं के ऊतक गति और पाचन के लिए अनुकूल हैं।"
+      ],
+      "a": 2,
+      "why_en": "Plant cells have rigid walls and make their own food, so plant tissues suit support; animal cells lack walls and move, so their tissues suit movement and digestion.",
+      "why_hi": "पादप कोशिकाओं की दृढ़ भित्ति और स्वयं-भोजन के कारण उनके ऊतक आधार के लिए, जबकि भित्ति-रहित गतिशील जन्तुओं के ऊतक गति और पाचन के लिए अनुकूल हैं।"
+    },
+    {
+      "id": "q_2",
+      "q_en": "Which statement is correct about Levels of organisation in organisms?",
+      "q_hi": "'जीवों में संगठन के स्तर' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Division of labour increases from cell level to organ-system level.",
+        "Every organ is made of only one kind of tissue.",
+        "Unicellular organisms possess several organ systems."
+      ],
+      "options_hi": [
+        "कोशिका स्तर से अंग-तंत्र स्तर तक जाने पर श्रम-विभाजन बढ़ता है।",
+        "प्रत्येक अंग केवल एक प्रकार के ऊतक से बना होता है।",
+        "एककोशिकीय जीवों में अनेक अंग-तंत्र पाए जाते हैं।"
+      ],
+      "a": 0,
+      "why_en": "Division of labour increases from cell level to organ-system level.",
+      "why_hi": "कोशिका स्तर से अंग-तंत्र स्तर तक जाने पर श्रम-विभाजन बढ़ता है।"
+    },
+    {
+      "id": "q_3",
+      "q_en": "Which statement is correct about Meristematic tissues?",
+      "q_hi": "'विभज्योतक ऊतक' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Meristematic cells have thick lignified walls and are dead at maturity.",
+        "All permanent tissue cells divide continuously throughout the plant's life.",
+        "Meristematic cells are small, thin-walled, densely packed and keep dividing."
+      ],
+      "options_hi": [
+        "विभज्योतक कोशिकाओं की भित्तियाँ मोटी और लिग्निन-युक्त होती हैं तथा वे परिपक्वता पर मृत हो जाती हैं।",
+        "स्थायी ऊतक की सभी कोशिकाएँ पादप के सम्पूर्ण जीवनकाल में निरंतर विभाजित होती रहती हैं।",
+        "विभज्योतक कोशिकाएँ छोटी, पतली भित्ति वाली और कसकर जुड़ी होती हैं तथा निरंतर विभाजित होती हैं।"
+      ],
+      "a": 2,
+      "why_en": "Meristematic cells are small, thin-walled, densely packed and keep dividing.",
+      "why_hi": "विभज्योतक कोशिकाएँ छोटी, पतली भित्ति वाली और कसकर जुड़ी होती हैं तथा निरंतर विभाजित होती हैं।"
+    },
+    {
+      "id": "q_4",
+      "q_en": "Which statement is correct about Apical meristem: growth in length?",
+      "q_hi": "'शीर्षस्थ विभज्योतक: लंबाई में वृद्धि' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Roots grow from their tips, where apical meristem cells divide continuously.",
+        "Cutting off root tips makes those roots grow faster and longer.",
+        "Apical meristem forms a ring around the circumference of a woody stem."
+      ],
+      "options_hi": [
+        "जड़ें अपने शीर्षों से बढ़ती हैं, जहाँ शीर्षस्थ विभज्योतक की कोशिकाएँ निरंतर विभाजित होती हैं।",
+        "मूल शीर्ष काट देने से उन जड़ों की वृद्धि तेज़ हो जाती है और वे अधिक लंबी होती हैं।",
+        "शीर्षस्थ विभज्योतक काष्ठीय तने की परिधि के चारों ओर एक वलय बनाता है।"
+      ],
+      "a": 0,
+      "why_en": "Roots grow from their tips, where apical meristem cells divide continuously.",
+      "why_hi": "जड़ें अपने शीर्षों से बढ़ती हैं, जहाँ शीर्षस्थ विभज्योतक की कोशिकाएँ निरंतर विभाजित होती हैं।"
+    },
+    {
+      "id": "q_5",
+      "q_en": "Which statement is correct about Lateral meristem: growth in girth?",
+      "q_hi": "'पार्श्व विभज्योतक: मोटाई में वृद्धि' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "A narrow annual ring always records a year of especially favourable growth.",
+        "The lateral meristem is a ring of dividing cells that increases a dicot stem's girth.",
+        "Lateral meristem occurs only at the tips of roots and shoots."
+      ],
+      "options_hi": [
+        "संकरा वार्षिक वलय सदैव अत्यंत अनुकूल वृद्धि वाले वर्ष का प्रमाण होता है।",
+        "पार्श्व विभज्योतक विभाजित कोशिकाओं का वलय है जो द्विबीजपत्री तने की मोटाई बढ़ाता है।",
+        "पार्श्व विभज्योतक केवल मूल और प्ररोह के शीर्षों पर पाया जाता है।"
+      ],
+      "a": 1,
+      "why_en": "The lateral meristem is a ring of dividing cells that increases a dicot stem's girth.",
+      "why_hi": "पार्श्व विभज्योतक विभाजित कोशिकाओं का वलय है जो द्विबीजपत्री तने की मोटाई बढ़ाता है।"
+    },
+    {
+      "id": "q_6",
+      "q_en": "Which statement is correct about Intercalary meristem: regrowth after cutting?",
+      "q_hi": "'अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Intercalary meristem near the nodes and internode bases helps plants regrow after cutting.",
+        "New branches arise from internodes and never from nodes.",
+        "Grass stops growing permanently after its upper parts are mowed."
+      ],
+      "options_hi": [
+        "पर्वों और अंतःपर्व के आधार के निकट स्थित अंतर्वेशी विभज्योतक कटने के बाद पादप की पुनर्वृद्धि कराता है।",
+        "नई शाखाएँ अंतःपर्वों से निकलती हैं, पर्वों से कभी नहीं।",
+        "घास के ऊपरी भाग काट देने पर वह सदैव के लिए बढ़ना बंद कर देती है।"
+      ],
+      "a": 0,
+      "why_en": "Intercalary meristem near the nodes and internode bases helps plants regrow after cutting.",
+      "why_hi": "पर्वों और अंतःपर्व के आधार के निकट स्थित अंतर्वेशी विभज्योतक कटने के बाद पादप की पुनर्वृद्धि कराता है।"
+    },
+    {
+      "id": "q_7",
+      "q_en": "Which statement is correct about Epidermis: the protective tissue?",
+      "q_hi": "'एपिडर्मिस: सुरक्षात्मक ऊतक' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Root hairs and stomata are both found only on leaf epidermis.",
+        "The epidermis is a single protective layer of flat cells whose waxy cuticle reduces water loss.",
+        "The cuticle is a porous layer that allows unrestricted water loss."
+      ],
+      "options_hi": [
+        "मूलरोम और रंध्र दोनों केवल पत्तियों की एपिडर्मिस पर पाए जाते हैं।",
+        "एपिडर्मिस चपटी कोशिकाओं की एकल सुरक्षात्मक परत है जिसकी मोमी क्यूटिकल जल-हानि घटाती है।",
+        "क्यूटिकल एक छिद्रदार परत है जो बिना किसी रोक के जल-हानि होने देती है।"
+      ],
+      "a": 1,
+      "why_en": "The epidermis is a single protective layer of flat cells whose waxy cuticle reduces water loss.",
+      "why_hi": "एपिडर्मिस चपटी कोशिकाओं की एकल सुरक्षात्मक परत है जिसकी मोमी क्यूटिकल जल-हानि घटाती है।"
+    },
+    {
+      "id": "q_8",
+      "q_en": "Which statement is correct about Parenchyma?",
+      "q_hi": "'पैरेन्काइमा' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Mature parenchyma cells are dead and have thick lignified walls.",
+        "Aquatic parenchyma eliminates air spaces so the plant sinks.",
+        "Parenchyma consists of living, thin-walled, loosely packed cells that store food or photosynthesise."
+      ],
+      "options_hi": [
+        "परिपक्व पैरेन्काइमा कोशिकाएँ मृत होती हैं और उनकी भित्तियाँ मोटी तथा लिग्निन-युक्त होती हैं।",
+        "जलीय पादपों का पैरेन्काइमा वायु-रिक्त स्थान समाप्त कर देता है जिससे पादप डूब जाता है।",
+        "पैरेन्काइमा जीवित, पतली भित्ति वाली और ढीले जुड़ी कोशिकाओं से बना होता है जो भोजन संचय या प्रकाश-संश्लेषण करता है।"
+      ],
+      "a": 2,
+      "why_en": "Parenchyma consists of living, thin-walled, loosely packed cells that store food or photosynthesise.",
+      "why_hi": "पैरेन्काइमा जीवित, पतली भित्ति वाली और ढीले जुड़ी कोशिकाओं से बना होता है जो भोजन संचय या प्रकाश-संश्लेषण करता है।"
+    },
+    {
+      "id": "q_9",
+      "q_en": "Which statement is correct about Collenchyma?",
+      "q_hi": "'कोलेन्काइमा' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Collenchyma cells are dead at maturity because their walls are heavily lignified.",
+        "Collenchyma cells are living and have pectin-thickened corners that provide flexible support.",
+        "Collenchyma makes young stems rigid and unable to bend."
+      ],
+      "options_hi": [
+        "कोलेन्काइमा कोशिकाएँ परिपक्वता पर मृत हो जाती हैं क्योंकि उनकी भित्तियों में अधिक लिग्निन होता है।",
+        "कोलेन्काइमा की जीवित कोशिकाओं के कोनों पर पेक्टिन जमा होता है, जिससे उन्हें लचीला आधार मिलता है।",
+        "कोलेन्काइमा युवा तनों को इतना कठोर बनाता है कि वे मुड़ नहीं सकते।"
+      ],
+      "a": 1,
+      "why_en": "Collenchyma cells are living and have pectin-thickened corners that provide flexible support.",
+      "why_hi": "कोलेन्काइमा की जीवित कोशिकाओं के कोनों पर पेक्टिन जमा होता है, जिससे उन्हें लचीला आधार मिलता है।"
+    },
+    {
+      "id": "q_10",
+      "q_en": "Which statement is correct about Sclerenchyma?",
+      "q_hi": "'स्क्लेरेन्काइमा' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Sclerenchyma cells have thick lignified walls and are mostly dead at maturity, providing mechanical strength.",
+        "Sclerenchyma is a living tissue with thin, flexible, unlignified walls.",
+        "Coconut husk is hard because it is made entirely of parenchyma."
+      ],
+      "options_hi": [
+        "स्क्लेरेन्काइमा कोशिकाओं की भित्तियाँ मोटी और लिग्निन-युक्त होती हैं तथा अधिकांश कोशिकाएँ परिपक्वता पर मृत होकर यांत्रिक शक्ति देती हैं।",
+        "स्क्लेरेन्काइमा जीवित कोशिकाओं का ऊतक है जिनकी भित्तियाँ पतली, लचीली और लिग्निन-रहित होती हैं।",
+        "नारियल की भूसी केवल पैरेन्काइमा से बनी होने के कारण कठोर होती है।"
+      ],
+      "a": 0,
+      "why_en": "Sclerenchyma cells have thick lignified walls and are mostly dead at maturity, providing mechanical strength.",
+      "why_hi": "स्क्लेरेन्काइमा कोशिकाओं की भित्तियाँ मोटी और लिग्निन-युक्त होती हैं तथा अधिकांश कोशिकाएँ परिपक्वता पर मृत होकर यांत्रिक शक्ति देती हैं।"
+    },
+    {
+      "id": "q_11",
+      "q_en": "Which statement is correct about Tissue systems in plants?",
+      "q_hi": "'पादपों में ऊतक-तंत्र' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "The vascular tissue system consists of the epidermis and its cuticle.",
+        "Xylem and phloem together form the ground tissue system.",
+        "Plants have three tissue systems: dermal, ground and vascular."
+      ],
+      "options_hi": [
+        "संवहनी ऊतक-तंत्र एपिडर्मिस और उसकी क्यूटिकल से बना होता है।",
+        "जाइलम और फ्लोएम मिलकर मूलभूत ऊतक-तंत्र बनाते हैं।",
+        "पादपों में तीन ऊतक-तंत्र होते हैं: त्वचीय, मूलभूत और संवहनी।"
+      ],
+      "a": 2,
+      "why_en": "Plants have three tissue systems: dermal, ground and vascular.",
+      "why_hi": "पादपों में तीन ऊतक-तंत्र होते हैं: त्वचीय, मूलभूत और संवहनी।"
+    },
+    {
+      "id": "q_12",
+      "q_en": "Which statement is correct about Xylem: water transport?",
+      "q_hi": "'जाइलम: जल परिवहन' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "All xylem components are living cells that transport food in both directions.",
+        "Xylem normally carries water downward from leaves to roots only.",
+        "Xylem transports water and minerals upward from roots to leaves through tracheids and vessels."
+      ],
+      "options_hi": [
+        "जाइलम के सभी घटक जीवित कोशिकाएँ हैं जो भोजन का दोनों दिशाओं में परिवहन करती हैं।",
+        "जाइलम सामान्यतः केवल पत्तियों से जड़ों की ओर नीचे जल ले जाता है।",
+        "जाइलम ट्रैकिड और वाहिकाओं द्वारा जड़ों से पत्तियों तक जल तथा खनिजों का ऊपर की ओर परिवहन करता है।"
+      ],
+      "a": 2,
+      "why_en": "Xylem transports water and minerals upward from roots to leaves through tracheids and vessels.",
+      "why_hi": "जाइलम ट्रैकिड और वाहिकाओं द्वारा जड़ों से पत्तियों तक जल तथा खनिजों का ऊपर की ओर परिवहन करता है।"
+    },
+    {
+      "id": "q_13",
+      "q_en": "Which statement is correct about Phloem: food transport?",
+      "q_hi": "'फ्लोएम: भोजन परिवहन' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "All phloem cells are dead at maturity and conduct only water upward.",
+        "Phloem is mostly living tissue whose sieve tubes and companion cells transport food from source to sink.",
+        "Sieve tubes transport food without any functional support from companion cells."
+      ],
+      "options_hi": [
+        "फ्लोएम की सभी कोशिकाएँ परिपक्वता पर मृत होती हैं और केवल जल को ऊपर पहुँचाती हैं।",
+        "फ्लोएम अधिकांशतः जीवित ऊतक है जिसकी चालनी नलिकाएँ और सहचर कोशिकाएँ स्रोत से सिंक तक भोजन पहुँचाती हैं।",
+        "चालनी नलिकाएँ सहचर कोशिकाओं की किसी कार्यात्मक सहायता के बिना भोजन परिवहन करती हैं।"
+      ],
+      "a": 1,
+      "why_en": "Phloem is mostly living tissue whose sieve tubes and companion cells transport food from source to sink.",
+      "why_hi": "फ्लोएम अधिकांशतः जीवित ऊतक है जिसकी चालनी नलिकाएँ और सहचर कोशिकाएँ स्रोत से सिंक तक भोजन पहुँचाती हैं।"
+    },
+    {
+      "id": "q_14",
+      "q_en": "Which statement is correct about Epithelial tissue?",
+      "q_hi": "'उपकला ऊतक' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Epithelial tissue covers the body and lines organs with tightly packed cells resting on a basement membrane.",
+        "Every epithelial tissue is many cells thick, regardless of its function.",
+        "Sensory epithelium is the tall absorbing epithelium of the small intestine."
+      ],
+      "options_hi": [
+        "उपकला ऊतक शरीर को ढकता और अंगों को अस्तरित करता है; इसकी कसकर जुड़ी कोशिकाएँ आधार-झिल्ली पर स्थित होती हैं।",
+        "कार्य से कोई अंतर नहीं पड़ता; प्रत्येक उपकला ऊतक अनेक कोशिका-परतों का बना होता है।",
+        "संवेदी उपकला छोटी आँत में पाई जाने वाली लंबी अवशोषी उपकला होती है।"
+      ],
+      "a": 0,
+      "why_en": "Epithelial tissue covers the body and lines organs with tightly packed cells resting on a basement membrane.",
+      "why_hi": "उपकला ऊतक शरीर को ढकता और अंगों को अस्तरित करता है; इसकी कसकर जुड़ी कोशिकाएँ आधार-झिल्ली पर स्थित होती हैं।"
+    },
+    {
+      "id": "q_15",
+      "q_en": "Which statement is correct about Connective tissue: blood?",
+      "q_hi": "'संयोजी ऊतक: रक्त' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Blood is a fluid connective tissue whose plasma transports dissolved substances and whose cells and platelets perform specialised roles.",
+        "Red blood cells primarily fight infection and collect to form pus.",
+        "Platelets carry most of the body's oxygen using haemoglobin."
+      ],
+      "options_hi": [
+        "रक्त तरल संयोजी ऊतक है जिसका प्लाज़्मा घुले पदार्थ ले जाता है और जिसकी कोशिकाएँ तथा प्लेटलेट्स विशिष्ट कार्य करती हैं।",
+        "लाल रक्त कोशिकाओं का मुख्य कार्य संक्रमण से लड़ना और एकत्र होकर पूय बनाना है।",
+        "प्लेटलेट्स हीमोग्लोबिन की सहायता से शरीर की अधिकांश ऑक्सीजन परिवहित करती हैं।"
+      ],
+      "a": 0,
+      "why_en": "Blood is a fluid connective tissue whose plasma transports dissolved substances and whose cells and platelets perform specialised roles.",
+      "why_hi": "रक्त तरल संयोजी ऊतक है जिसका प्लाज़्मा घुले पदार्थ ले जाता है और जिसकी कोशिकाएँ तथा प्लेटलेट्स विशिष्ट कार्य करती हैं।"
+    },
+    {
+      "id": "q_16",
+      "q_en": "Which statement is correct about Connective tissue: bone and cartilage?",
+      "q_hi": "'संयोजी ऊतक: अस्थि और उपास्थि' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Cartilage has a harder, more mineralised matrix than bone.",
+        "Bone cells float freely because bone has no solid matrix.",
+        "Bone has a hard calcium- and phosphorus-rich matrix, whereas cartilage has a softer flexible matrix that cushions bone ends."
+      ],
+      "options_hi": [
+        "उपास्थि का आधात्री अस्थि की अपेक्षा अधिक कठोर और खनिज-युक्त होता है।",
+        "अस्थि में ठोस आधात्री नहीं होता, इसलिए उसकी कोशिकाएँ स्वतंत्र रूप से तैरती हैं।",
+        "अस्थि का आधात्री कैल्शियम और फॉस्फोरस युक्त कठोर होता है, जबकि उपास्थि का कोमल लचीला आधात्री अस्थि-सिरों को गद्दी देता है।"
+      ],
+      "a": 2,
+      "why_en": "Bone has a hard calcium- and phosphorus-rich matrix, whereas cartilage has a softer flexible matrix that cushions bone ends.",
+      "why_hi": "अस्थि का आधात्री कैल्शियम और फॉस्फोरस युक्त कठोर होता है, जबकि उपास्थि का कोमल लचीला आधात्री अस्थि-सिरों को गद्दी देता है।"
+    },
+    {
+      "id": "q_17",
+      "q_en": "Which statement is correct about Connective tissue: tendon and ligament?",
+      "q_hi": "'संयोजी ऊतक: कंडरा और स्नायुबंध' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "A ligament connects a contracting muscle directly to a bone.",
+        "A tendon connects muscle to bone, while a ligament connects bone to bone and stabilises a joint.",
+        "Tendons and ligaments are fluid tissues with a plasma matrix."
+      ],
+      "options_hi": [
+        "स्नायुबंध संकुचित होने वाली पेशी को सीधे अस्थि से जोड़ता है।",
+        "कंडरा पेशी को अस्थि से जोड़ता है, जबकि स्नायुबंध अस्थि को अस्थि से जोड़कर संधि को स्थिर रखता है।",
+        "कंडरा और स्नायुबंध प्लाज़्मा आधात्री वाले तरल ऊतक हैं।"
+      ],
+      "a": 1,
+      "why_en": "A tendon connects muscle to bone, while a ligament connects bone to bone and stabilises a joint.",
+      "why_hi": "कंडरा पेशी को अस्थि से जोड़ता है, जबकि स्नायुबंध अस्थि को अस्थि से जोड़कर संधि को स्थिर रखता है।"
+    },
+    {
+      "id": "q_18",
+      "q_en": "Which statement is correct about Muscular tissue: skeletal?",
+      "q_hi": "'पेशी ऊतक: कंकाल' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Skeletal muscle has short, branched, uninucleate fibres and works without conscious control.",
+        "Skeletal muscle is found only in the wall of the heart.",
+        "Skeletal muscle is voluntary, striated and made of long, unbranched, multinucleate fibres attached to the skeleton."
+      ],
+      "options_hi": [
+        "कंकाल पेशी के रेशे छोटे, शाखित और एक-केंद्रकीय होते हैं तथा यह चेतन नियंत्रण के बिना कार्य करती है।",
+        "कंकाल पेशी केवल हृदय की भित्ति में पाई जाती है।",
+        "कंकाल पेशी ऐच्छिक और रेखित होती है तथा कंकाल से जुड़े लंबे, अशाखित, बहुकेंद्रकीय रेशों से बनी होती है।"
+      ],
+      "a": 2,
+      "why_en": "Skeletal muscle is voluntary, striated and made of long, unbranched, multinucleate fibres attached to the skeleton.",
+      "why_hi": "कंकाल पेशी ऐच्छिक और रेखित होती है तथा कंकाल से जुड़े लंबे, अशाखित, बहुकेंद्रकीय रेशों से बनी होती है।"
+    },
+    {
+      "id": "q_19",
+      "q_en": "Which statement is correct about Muscular tissue: smooth?",
+      "q_hi": "'पेशी ऊतक: चिकनी' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Smooth muscle is voluntary and has strongly striated multinucleate fibres.",
+        "Smooth muscle is involuntary, unstriated and made of spindle-shaped cells with one nucleus each.",
+        "Smooth muscle attaches directly to bones to produce running movements."
+      ],
+      "options_hi": [
+        "चिकनी पेशी ऐच्छिक होती है और इसके बहुकेंद्रकीय रेशों पर स्पष्ट रेखाएँ होती हैं।",
+        "चिकनी पेशी अनैच्छिक और अरेखित होती है तथा एक-केंद्रकीय वर्काकार कोशिकाओं से बनी होती है।",
+        "चिकनी पेशी दौड़ने की गति कराने के लिए सीधे अस्थियों से जुड़ी होती है।"
+      ],
+      "a": 1,
+      "why_en": "Smooth muscle is involuntary, unstriated and made of spindle-shaped cells with one nucleus each.",
+      "why_hi": "चिकनी पेशी अनैच्छिक और अरेखित होती है तथा एक-केंद्रकीय वर्काकार कोशिकाओं से बनी होती है।"
+    },
+    {
+      "id": "q_20",
+      "q_en": "Which statement is correct about Muscular tissue: cardiac?",
+      "q_hi": "'पेशी ऊतक: हृदय' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Cardiac muscle occurs only in the heart and has branched, involuntary, rhythmic fibres joined by intercalated discs.",
+        "Cardiac muscle is voluntary, so a person can start and stop each heartbeat at will.",
+        "Cardiac muscle is unbranched and lacks specialised junctions between fibres."
+      ],
+      "options_hi": [
+        "हृदय पेशी केवल हृदय में होती है और इसके शाखित, अनैच्छिक, लयबद्ध रेशे इंटरकैलेटेड डिस्क से जुड़े रहते हैं।",
+        "हृदय पेशी ऐच्छिक होती है, इसलिए व्यक्ति इच्छा से प्रत्येक हृदय-स्पंदन शुरू और रोक सकता है।",
+        "हृदय-पेशी रेशे अशाखित होते हैं और उनके बीच कोई विशेष संयोजन नहीं होता।"
+      ],
+      "a": 0,
+      "why_en": "Cardiac muscle occurs only in the heart and has branched, involuntary, rhythmic fibres joined by intercalated discs.",
+      "why_hi": "हृदय पेशी केवल हृदय में होती है और इसके शाखित, अनैच्छिक, लयबद्ध रेशे इंटरकैलेटेड डिस्क से जुड़े रहते हैं।"
+    },
+    {
+      "id": "q_21",
+      "q_en": "Which statement is correct about Nervous tissue?",
+      "q_hi": "'तंत्रिका ऊतक' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Dendrites carry messages away from the cell body and form the long axon terminals.",
+        "A neuron has a cell body, signal-receiving dendrites and a long axon that carries messages away.",
+        "Nervous tissue is made of contractile muscle fibres rather than neurons."
+      ],
+      "options_hi": [
+        "डेन्ड्राइट संदेश कोशिका-काय से बाहर ले जाते हैं और लंबे ऐक्सॉन-अग्र बनाते हैं।",
+        "न्यूरॉन में कोशिका-काय, संकेत ग्रहण करने वाले डेन्ड्राइट और संदेश को आगे ले जाने वाला लंबा ऐक्सॉन होता है।",
+        "तंत्रिका ऊतक न्यूरॉनों के बजाय संकुचनशील पेशी-रेशों से बना होता है।"
+      ],
+      "a": 1,
+      "why_en": "A neuron has a cell body, signal-receiving dendrites and a long axon that carries messages away.",
+      "why_hi": "न्यूरॉन में कोशिका-काय, संकेत ग्रहण करने वाले डेन्ड्राइट और संदेश को आगे ले जाने वाला लंबा ऐक्सॉन होता है।"
+    },
+    {
+      "id": "q_22",
+      "q_en": "Which statement is correct about The musculoskeletal system?",
+      "q_hi": "'कंकाल-पेशी तंत्र' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Under nervous control, muscles pull bones through tendons to produce movement at joints.",
+        "A joint moves bones by itself without any muscle force.",
+        "The skeleton makes up more than half of an adult's body weight."
+      ],
+      "options_hi": [
+        "तंत्रिका नियंत्रण में पेशियाँ कंडरा के माध्यम से अस्थियों को खींचकर संधियों पर गति उत्पन्न करती हैं।",
+        "संधि बिना किसी पेशी-बल के स्वयं अस्थियों को हिला देती है।",
+        "वयस्क के शरीर-भार का आधे से अधिक भाग कंकाल होता है।"
+      ],
+      "a": 0,
+      "why_en": "Under nervous control, muscles pull bones through tendons to produce movement at joints.",
+      "why_hi": "तंत्रिका नियंत्रण में पेशियाँ कंडरा के माध्यम से अस्थियों को खींचकर संधियों पर गति उत्पन्न करती हैं।"
+    },
+    {
+      "id": "q_23",
+      "q_en": "Which statement is correct about Types of joints?",
+      "q_hi": "'संधियों के प्रकार' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Every type of joint allows free movement in every direction.",
+        "Fixed skull joints allow large movements that cushion the brain.",
+        "The shoulder is a ball-and-socket joint, the elbow and knee are hinge joints, and the neck has a pivot joint."
+      ],
+      "options_hi": [
+        "प्रत्येक प्रकार की संधि हर दिशा में मुक्त गति की अनुमति देती है।",
+        "कपाल की अचल संधियाँ बड़ी गतियाँ कराकर मस्तिष्क को गद्दी देती हैं।",
+        "कंधा गोल-खल्ली संधि है, कोहनी और घुटना कब्जा संधियाँ हैं तथा गरदन में धुरा संधि होती है।"
+      ],
+      "a": 2,
+      "why_en": "The shoulder is a ball-and-socket joint, the elbow and knee are hinge joints, and the neck has a pivot joint.",
+      "why_hi": "कंधा गोल-खल्ली संधि है, कोहनी और घुटना कब्जा संधियाँ हैं तथा गरदन में धुरा संधि होती है।"
+    },
+    {
+      "id": "q_24",
+      "q_en": "Which statement is correct about Skeletal system and its care?",
+      "q_hi": "'कंकाल तंत्र और उसकी देखभाल' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Cartilage discs cushion the vertebrae, and the flexible rib cage expands and contracts during breathing.",
+        "The rib cage is one rigid bone that cannot move during breathing.",
+        "Cartilage discs remove spinal flexibility so the vertebrae never move."
+      ],
+      "options_hi": [
+        "उपास्थि-चक्रिकाएँ कशेरुकाओं को गद्दी देती हैं और लचीला वक्ष-पिंजर श्वसन के समय फैलता तथा सिकुड़ता है।",
+        "वक्ष-पिंजर एक कठोर अस्थि है जो श्वसन के समय बिल्कुल गति नहीं कर सकता।",
+        "उपास्थि-चक्रिकाएँ मेरुदंड की लचीलापन समाप्त कर देती हैं जिससे कशेरुकाएँ कभी गति नहीं करतीं।"
+      ],
+      "a": 0,
+      "why_en": "Cartilage discs cushion the vertebrae, and the flexible rib cage expands and contracts during breathing.",
+      "why_hi": "उपास्थि-चक्रिकाएँ कशेरुकाओं को गद्दी देती हैं और लचीला वक्ष-पिंजर श्वसन के समय फैलता तथा सिकुड़ता है।"
+    },
+    {
+      "id": "q_25",
+      "q_en": "Which statement is correct about Totipotency: one cell makes a whole plant?",
+      "q_hi": "'पूर्णक्षमता: एक कोशिका से पूरा पौधा' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Totipotency means that a mature plant cell permanently loses the ability to divide.",
+        "Steward regenerated carrot plants by keeping phloem cells in plain water without nutrients.",
+        "A single carrot phloem cell can dedifferentiate, divide and redifferentiate to regenerate a complete plant."
+      ],
+      "options_hi": [
+        "पूर्णक्षमता का अर्थ है कि परिपक्व पादप कोशिका विभाजन की क्षमता सदैव के लिए खो देती है।",
+        "स्टीवर्ड ने बिना पोषक तत्वों के साधारण जल में फ्लोएम कोशिकाएँ रखकर गाजर के पादप उगाए।",
+        "गाजर के फ्लोएम की एकल कोशिका अविभेदन, विभाजन और पुनर्विभेदन करके सम्पूर्ण पादप पुनः विकसित कर सकती है।"
+      ],
+      "a": 2,
+      "why_en": "A single carrot phloem cell can dedifferentiate, divide and redifferentiate to regenerate a complete plant.",
+      "why_hi": "गाजर के फ्लोएम की एकल कोशिका अविभेदन, विभाजन और पुनर्विभेदन करके सम्पूर्ण पादप पुनः विकसित कर सकती है।"
+    },
+    {
+      "id": "q_26",
+      "q_en": "Which statement is correct about Crown gall disease and its use?",
+      "q_hi": "'क्राउन गैल रोग और उसका उपयोग' के बारे में कौन-सा कथन सही है?",
+      "options_en": [
+        "Crown gall swellings result from slow, carefully controlled cell division.",
+        "Crown gall is caused by Agrobacterium tumefaciens, whose natural gene transfer is used in plant genetic engineering.",
+        "Agrobacterium cannot transfer genetic material into plant cells."
+      ],
+      "options_hi": [
+        "क्राउन गैल की गाँठें धीमे और सावधानीपूर्वक नियंत्रित कोशिका-विभाजन से बनती हैं।",
+        "क्राउन गैल एग्रोबैक्टीरियम ट्यूमेफेशिएंस से होता है, जिसके प्राकृतिक जीन-स्थानांतरण का उपयोग पादप आनुवंशिक अभियांत्रिकी में होता है।",
+        "एग्रोबैक्टीरियम पादप कोशिकाओं में आनुवंशिक पदार्थ स्थानांतरित नहीं कर सकता।"
+      ],
+      "a": 1,
+      "why_en": "Crown gall is caused by Agrobacterium tumefaciens, whose natural gene transfer is used in plant genetic engineering.",
+      "why_hi": "क्राउन गैल एग्रोबैक्टीरियम ट्यूमेफेशिएंस से होता है, जिसके प्राकृतिक जीन-स्थानांतरण का उपयोग पादप आनुवंशिक अभियांत्रिकी में होता है।"
+    }
+  ],
+  "bilingual_captions": {
+    "c9_tissues_3_1__p0": {
+      "title_en": "Cell",
+      "title_hi": "कोशिका",
+      "definition_en": "The basic living unit that specialises before joining similar cells in a tissue.",
+      "definition_hi": "मूल जीवित इकाई जो विशिष्ट होकर समान कोशिकाओं के साथ ऊतक बनाती है।"
+    },
+    "c9_tissues_3_1__p1": {
+      "title_en": "Tissue",
+      "title_hi": "ऊतक",
+      "definition_en": "A cooperating group of structurally similar cells that performs one shared function.",
+      "definition_hi": "संरचना में समान कोशिकाओं का सहयोगी समूह जो एक साझा कार्य करता है।"
+    },
+    "c9_tissues_3_1__p2": {
+      "title_en": "Organ",
+      "title_hi": "अंग",
+      "definition_en": "A distinct body part formed by different tissues working together, such as a leaf or heart.",
+      "definition_hi": "भिन्न ऊतकों के सहयोग से बना विशिष्ट शरीर-भाग, जैसे पत्ती या हृदय।"
+    },
+    "c9_tissues_3_1__p3": {
+      "title_en": "System",
+      "title_hi": "अंग-तंत्र",
+      "definition_en": "Several organs coordinating one major function, such as digestion or transport.",
+      "definition_hi": "एक प्रमुख कार्य के लिए समन्वित होने वाले अनेक अंग, जैसे पाचन या परिवहन तंत्र।"
+    },
+    "c9_tissues_3_2__p0": {
+      "title_en": "Plant cell",
+      "title_hi": "पादप कोशिका",
+      "definition_en": "A photosynthetic cell with a rigid cellulose wall suited to support and storage.",
+      "definition_hi": "दृढ़ सेलूलोज़ भित्ति वाली प्रकाश-संश्लेषी कोशिका जो आधार और संचय के लिए उपयुक्त है।"
+    },
+    "c9_tissues_3_2__p1": {
+      "title_en": "Cell wall",
+      "title_hi": "कोशिका भित्ति",
+      "definition_en": "The non-living rigid layer outside a plant cell membrane that gives shape and protection.",
+      "definition_hi": "पादप कोशिका-झिल्ली के बाहर स्थित निर्जीव दृढ़ परत जो आकार और सुरक्षा देती है।"
+    },
+    "c9_tissues_3_2__p2": {
+      "title_en": "Animal cell",
+      "title_hi": "जन्तु कोशिका",
+      "definition_en": "A flexible cell without a cellulose wall, suited to contraction, conduction or secretion.",
+      "definition_hi": "सेलूलोज़ भित्ति रहित लचीली कोशिका जो संकुचन, संचार या स्रावण के लिए उपयुक्त है।"
+    },
+    "c9_tissues_3_2__p3": {
+      "title_en": "Movement",
+      "title_hi": "गति",
+      "definition_en": "A change in position or shape produced especially by contractile animal tissues.",
+      "definition_hi": "मुख्यतः जन्तुओं की संकुचनशील ऊतक कोशिकाओं द्वारा उत्पन्न स्थान या आकार का परिवर्तन।"
+    },
+    "c9_tissues_3_3__p0": {
+      "title_en": "Cell",
+      "title_hi": "कोशिका",
+      "definition_en": "The lowest organisational level; one cell performs every life process in an amoeba.",
+      "definition_hi": "संगठन का मूल स्तर; अमीबा में एक ही कोशिका सभी जैविक क्रियाएँ करती है।"
+    },
+    "c9_tissues_3_3__p1": {
+      "title_en": "Tissue",
+      "title_hi": "ऊतक",
+      "definition_en": "The organisational level at which similar cells share one specialised task.",
+      "definition_hi": "वह संगठन-स्तर जिस पर समान कोशिकाएँ एक विशिष्ट कार्य साझा करती हैं।"
+    },
+    "c9_tissues_3_3__p2": {
+      "title_en": "Organ",
+      "title_hi": "अंग",
+      "definition_en": "The level formed when two or more tissue types cooperate in one body structure.",
+      "definition_hi": "वह स्तर जिसमें दो या अधिक ऊतक-प्रकार एक शरीर-संरचना में मिलकर कार्य करते हैं।"
+    },
+    "c9_tissues_3_3__p3": {
+      "title_en": "System",
+      "title_hi": "अंग-तंत्र",
+      "definition_en": "The level at which related organs coordinate a body-wide function.",
+      "definition_hi": "वह स्तर जिस पर संबंधित अंग पूरे शरीर के किसी कार्य को समन्वित करते हैं।"
+    },
+    "c9_tissues_3_3__p4": {
+      "title_en": "Organism",
+      "title_hi": "जीव",
+      "definition_en": "The complete individual formed by all organ systems functioning together.",
+      "definition_hi": "सभी अंग-तंत्रों के संयुक्त कार्य से बना सम्पूर्ण जीवित व्यक्ति।"
+    },
+    "c9_tissues_3_4__p0": {
+      "title_en": "Meristem",
+      "title_hi": "विभज्योतक",
+      "definition_en": "Undifferentiated plant tissue whose small, thin-walled cells divide actively.",
+      "definition_hi": "अविभेदित पादप ऊतक जिसकी छोटी, पतली भित्ति वाली कोशिकाएँ सक्रिय रूप से विभाजित होती हैं।"
+    },
+    "c9_tissues_3_4__p1": {
+      "title_en": "Apical",
+      "title_hi": "शीर्षस्थ",
+      "definition_en": "The meristem at root and shoot tips that adds cells for primary growth in length.",
+      "definition_hi": "मूल और प्ररोह शीर्षों का विभज्योतक जो लंबाई की प्राथमिक वृद्धि के लिए कोशिकाएँ जोड़ता है।"
+    },
+    "c9_tissues_3_4__p2": {
+      "title_en": "Intercalary",
+      "title_hi": "अंतर्वेशी",
+      "definition_en": "The meristem near nodes or internode bases that supports regrowth and internode elongation.",
+      "definition_hi": "पर्व या अंतःपर्व के आधार के निकट स्थित विभज्योतक जो पुनर्वृद्धि और अंतःपर्व-विस्तार कराता है।"
+    },
+    "c9_tissues_3_4__p3": {
+      "title_en": "Lateral",
+      "title_hi": "पार्श्व",
+      "definition_en": "The cylindrical meristem along the sides of stems and roots that increases girth.",
+      "definition_hi": "तने और जड़ के पार्श्व में स्थित बेलनाकार विभज्योतक जो मोटाई बढ़ाता है।"
+    },
+    "c9_tissues_3_5__p0": {
+      "title_en": "Onion bulb",
+      "title_hi": "प्याज-कन्द",
+      "definition_en": "The modified underground stem whose adventitious roots demonstrate tip growth in water.",
+      "definition_hi": "रूपांतरित भूमिगत तना जिसकी अपस्थानिक जड़ें जल में शीर्ष-वृद्धि दिखाती हैं।"
+    },
+    "c9_tissues_3_5__p1": {
+      "title_en": "Root",
+      "title_hi": "जड़",
+      "definition_en": "The underground organ that anchors the bulb and absorbs water and dissolved minerals.",
+      "definition_hi": "भूमिगत अंग जो कन्द को स्थिर रखता और जल तथा घुले खनिज अवशोषित करता है।"
+    },
+    "c9_tissues_3_5__p2": {
+      "title_en": "Root tip",
+      "title_hi": "मूल शीर्ष",
+      "definition_en": "The terminal root region containing apical meristem protected by a root cap.",
+      "definition_hi": "जड़ का अग्र भाग जिसमें मूलगोप द्वारा सुरक्षित शीर्षस्थ विभज्योतक होता है।"
+    },
+    "c9_tissues_3_5__p3": {
+      "title_en": "Shoot tip",
+      "title_hi": "प्ररोह शीर्ष",
+      "definition_en": "The terminal bud region whose apical meristem produces new shoot cells.",
+      "definition_hi": "अग्र कलिका का भाग जिसका शीर्षस्थ विभज्योतक प्ररोह की नई कोशिकाएँ बनाता है।"
+    },
+    "c9_tissues_3_5__p4": {
+      "title_en": "Length",
+      "title_hi": "लंबाई",
+      "definition_en": "The longitudinal extension produced as tip cells divide and newly formed cells elongate.",
+      "definition_hi": "शीर्ष-कोशिकाओं के विभाजन और नई कोशिकाओं के विस्तार से होने वाली अनुदैर्ध्य वृद्धि।"
+    },
+    "c9_tissues_3_6__p0": {
+      "title_en": "Ring",
+      "title_hi": "वलय",
+      "definition_en": "A concentric layer of lateral meristem and the new tissue it forms around a stem.",
+      "definition_hi": "तने के चारों ओर पार्श्व विभज्योतक और उससे बने नए ऊतक की संकेन्द्रित परत।"
+    },
+    "c9_tissues_3_6__p1": {
+      "title_en": "Circumference",
+      "title_hi": "परिधि",
+      "definition_en": "The distance around the stem cross-section along which lateral meristem is arranged.",
+      "definition_hi": "तने के अनुप्रस्थ काट के चारों ओर की दूरी जिसके अनुदिश पार्श्व विभज्योतक व्यवस्थित होता है।"
+    },
+    "c9_tissues_3_6__p2": {
+      "title_en": "Girth",
+      "title_hi": "मोटाई",
+      "definition_en": "The stem's thickness, increased when lateral meristem adds cells inward and outward.",
+      "definition_hi": "तने की चौड़ाई, जो पार्श्व विभज्योतक के भीतर और बाहर कोशिकाएँ जोड़ने से बढ़ती है।"
+    },
+    "c9_tissues_3_6__p3": {
+      "title_en": "Annual ring",
+      "title_hi": "वार्षिक वलय",
+      "definition_en": "A visible wood band recording one season's early and late xylem growth.",
+      "definition_hi": "काठ की दृश्य परत जो एक मौसम की प्रारंभिक और उत्तर जाइलम-वृद्धि दर्शाती है।"
+    },
+    "c9_tissues_3_6__p4": {
+      "title_en": "Age",
+      "title_hi": "आयु",
+      "definition_en": "The approximate number of years a woody stem has grown, inferred from annual rings.",
+      "definition_hi": "वार्षिक वलयों से अनुमानित काष्ठीय तने की वृद्धि के वर्षों की संख्या।"
+    },
+    "c9_tissues_3_7__p0": {
+      "title_en": "Node",
+      "title_hi": "पर्व",
+      "definition_en": "The stem point bearing a leaf or bud from which a new branch can develop.",
+      "definition_hi": "तने का वह बिंदु जहाँ पत्ती या कलिका होती है और जहाँ से नई शाखा विकसित हो सकती है।"
+    },
+    "c9_tissues_3_7__p1": {
+      "title_en": "Internode",
+      "title_hi": "अंतःपर्व",
+      "definition_en": "The stem segment between two consecutive nodes, with meristem near its base in grasses.",
+      "definition_hi": "दो क्रमागत पर्वों के बीच का तना-खंड जिसके आधार के निकट घासों में विभज्योतक होता है।"
+    },
+    "c9_tissues_3_7__p2": {
+      "title_en": "Cut tip",
+      "title_hi": "कटा शीर्ष",
+      "definition_en": "The removed shoot apex; its loss can release lateral buds to form branches.",
+      "definition_hi": "हटाया गया प्ररोह-शीर्ष; इसके हटने से पार्श्व कलिकाएँ शाखाएँ बना सकती हैं।"
+    },
+    "c9_tissues_3_7__p3": {
+      "title_en": "Regrowth",
+      "title_hi": "पुनर्वृद्धि",
+      "definition_en": "Fresh growth after cutting or grazing, driven by surviving meristematic regions.",
+      "definition_hi": "कटने या चरने के बाद सुरक्षित विभज्योतक क्षेत्रों से होने वाली नई वृद्धि।"
+    },
+    "c9_tissues_3_7__p4": {
+      "title_en": "Bushy",
+      "title_hi": "झाड़ीदार",
+      "definition_en": "The densely branched form of a repeatedly trimmed hedge.",
+      "definition_hi": "बार-बार काटी गई बाड़ का घनी शाखाओं वाला रूप।"
+    },
+    "c9_tissues_3_8__p0": {
+      "title_en": "Epidermis",
+      "title_hi": "एपिडर्मिस",
+      "definition_en": "The single outermost layer of flat cells covering and protecting plant organs.",
+      "definition_hi": "पादप अंगों को ढकने और उनकी रक्षा करने वाली चपटी कोशिकाओं की सबसे बाहरी एकल परत।"
+    },
+    "c9_tissues_3_8__p1": {
+      "title_en": "Cuticle",
+      "title_hi": "क्यूटिकल",
+      "definition_en": "The waterproof waxy cutin coating on aerial epidermis that restricts evaporation.",
+      "definition_hi": "वायवीय एपिडर्मिस पर क्यूटिन का जलरोधी मोमी आवरण जो वाष्पीकरण घटाता है।"
+    },
+    "c9_tissues_3_8__p2": {
+      "title_en": "Root hair",
+      "title_hi": "मूलरोम",
+      "definition_en": "A slender epidermal outgrowth that enlarges the root's absorptive surface.",
+      "definition_hi": "एपिडर्मल कोशिका का पतला प्रवर्ध जो जड़ का अवशोषी पृष्ठ-क्षेत्र बढ़ाता है।"
+    },
+    "c9_tissues_3_8__p3": {
+      "title_en": "Stomata",
+      "title_hi": "रंध्र",
+      "definition_en": "Adjustable epidermal pores, mainly in leaves, for gas exchange and water-vapour loss.",
+      "definition_hi": "मुख्यतः पत्तियों की एपिडर्मिस के नियंत्रित छिद्र जो गैस-विनिमय और जल-वाष्प हानि कराते हैं।"
+    },
+    "c9_tissues_3_8__p4": {
+      "title_en": "Pull",
+      "title_hi": "वाष्पोत्सर्जन खिंचाव",
+      "definition_en": "The upward tension generated by transpiration that helps draw xylem water toward leaves.",
+      "definition_hi": "वाष्पोत्सर्जन से बना ऊपर की ओर खिंचाव जो जाइलम के जल को पत्तियों तक खींचने में सहायता करता है।"
+    },
+    "c9_tissues_3_9__p0": {
+      "title_en": "Parenchyma",
+      "title_hi": "पैरेन्काइमा",
+      "definition_en": "A living simple permanent tissue specialised for storage, photosynthesis and basic support.",
+      "definition_hi": "संचय, प्रकाश-संश्लेषण और सामान्य आधार के लिए विशिष्ट जीवित सरल स्थायी ऊतक।"
+    },
+    "c9_tissues_3_9__p1": {
+      "title_en": "Thin wall",
+      "title_hi": "पतली भित्ति",
+      "definition_en": "The mainly cellulose, flexible wall that permits exchange and growth in parenchyma cells.",
+      "definition_hi": "मुख्यतः सेलूलोज़ की लचीली भित्ति जो पैरेन्काइमा कोशिकाओं में विनिमय और वृद्धि देती है।"
+    },
+    "c9_tissues_3_9__p2": {
+      "title_en": "Chloroplast",
+      "title_hi": "क्लोरोप्लास्ट",
+      "definition_en": "The chlorophyll-containing organelle that converts light energy into food in green parenchyma.",
+      "definition_hi": "क्लोरोफिल युक्त कोशिकांग जो हरे पैरेन्काइमा में प्रकाश-ऊर्जा से भोजन बनाता है।"
+    },
+    "c9_tissues_3_9__p3": {
+      "title_en": "Starch",
+      "title_hi": "स्टार्च",
+      "definition_en": "The insoluble storage carbohydrate deposited in parenchyma cells of roots, stems and fruits.",
+      "definition_hi": "अघुलनशील संचय कार्बोहाइड्रेट जो जड़, तने और फलों की पैरेन्काइमा कोशिकाओं में जमा होता है।"
+    },
+    "c9_tissues_3_9__p4": {
+      "title_en": "Air space",
+      "title_hi": "वायु-रिक्त स्थान",
+      "definition_en": "A large intercellular air cavity in aquatic parenchyma that provides buoyancy and gas diffusion.",
+      "definition_hi": "जलीय पैरेन्काइमा की बड़ी अंतःकोशिकीय वायु-गुहा जो प्लवन और गैस-विसरण देती है।"
+    },
+    "c9_tissues_3_10__p0": {
+      "title_en": "Collenchyma",
+      "title_hi": "कोलेन्काइमा",
+      "definition_en": "A living simple permanent tissue providing flexible mechanical support to growing plant parts.",
+      "definition_hi": "बढ़ते पादप-भागों को लचीला यांत्रिक आधार देने वाला जीवित सरल स्थायी ऊतक।"
+    },
+    "c9_tissues_3_10__p1": {
+      "title_en": "Pectin",
+      "title_hi": "पेक्टिन",
+      "definition_en": "The wall polysaccharide deposited unevenly at collenchyma cell corners.",
+      "definition_hi": "वह भित्ति-पॉलीसैकेराइड जो कोलेन्काइमा कोशिकाओं के कोनों पर असमान रूप से जमा होता है।"
+    },
+    "c9_tissues_3_10__p2": {
+      "title_en": "Thick corner",
+      "title_hi": "मोटा कोना",
+      "definition_en": "The reinforced cell-wall junction that strengthens collenchyma without making it rigid.",
+      "definition_hi": "कोशिका-भित्तियों का मज़बूत संयोग-कोना जो कोलेन्काइमा को कठोर किए बिना शक्ति देता है।"
+    },
+    "c9_tissues_3_10__p3": {
+      "title_en": "Flexibility",
+      "title_hi": "लचीलापन",
+      "definition_en": "The capacity of living collenchyma to bend and stretch as stems and petioles move.",
+      "definition_hi": "जीवित कोलेन्काइमा की तने और पर्णवृंत की गति के साथ मुड़ने तथा खिंचने की क्षमता।"
+    },
+    "c9_tissues_3_10__p4": {
+      "title_en": "Support",
+      "title_hi": "आधार",
+      "definition_en": "The mechanical resistance that holds young stems and leaf veins upright yet bendable.",
+      "definition_hi": "वह यांत्रिक सहारा जो युवा तनों और पर्ण-शिराओं को सीधा परंतु मुड़ने योग्य रखता है।"
+    },
+    "c9_tissues_3_11__p0": {
+      "title_en": "Sclerenchyma",
+      "title_hi": "स्क्लेरेन्काइमा",
+      "definition_en": "A strengthening simple permanent tissue whose mature cells usually have thick, lignified walls.",
+      "definition_hi": "शक्ति देने वाला सरल स्थायी ऊतक जिसकी परिपक्व कोशिकाओं की भित्तियाँ सामान्यतः मोटी और लिग्निन-युक्त होती हैं।"
+    },
+    "c9_tissues_3_11__p1": {
+      "title_en": "Lignin",
+      "title_hi": "लिग्निन",
+      "definition_en": "A complex wall polymer that makes sclerenchyma and wood stiff and resistant to compression.",
+      "definition_hi": "जटिल भित्ति-बहुलक जो स्क्लेरेन्काइमा और लकड़ी को कठोर तथा दाब-प्रतिरोधी बनाता है।"
+    },
+    "c9_tissues_3_11__p2": {
+      "title_en": "Thick wall",
+      "title_hi": "मोटी भित्ति",
+      "definition_en": "The heavily thickened secondary wall that remains functional for support after the cell dies.",
+      "definition_hi": "अत्यधिक मोटी द्वितीयक भित्ति जो कोशिका की मृत्यु के बाद भी आधार का कार्य करती है।"
+    },
+    "c9_tissues_3_11__p3": {
+      "title_en": "Fibre",
+      "title_hi": "तंतु",
+      "definition_en": "A long, narrow, pointed sclerenchyma cell that provides tensile strength in bundles.",
+      "definition_hi": "लंबी, संकरी, नुकीली स्क्लेरेन्काइमा कोशिका जो बंडलों में तनन-शक्ति देती है।"
+    },
+    "c9_tissues_3_11__p4": {
+      "title_en": "Strength",
+      "title_hi": "यांत्रिक शक्ति",
+      "definition_en": "The ability of lignified cells and fibres to resist bending, pulling and crushing.",
+      "definition_hi": "लिग्निन-युक्त कोशिकाओं और तंतुओं की मोड़, खिंचाव और दबाव सहने की क्षमता।"
+    },
+    "c9_tissues_3_12__p0": {
+      "title_en": "Dermal",
+      "title_hi": "त्वचीय ऊतक-तंत्र",
+      "definition_en": "The outer tissue system that covers the plant and controls protection and water loss.",
+      "definition_hi": "बाहरी ऊतक-तंत्र जो पादप को ढकता तथा सुरक्षा और जल-हानि का नियंत्रण करता है।"
+    },
+    "c9_tissues_3_12__p1": {
+      "title_en": "Ground",
+      "title_hi": "मूलभूत ऊतक-तंत्र",
+      "definition_en": "The tissue system between epidermis and vascular bundles that stores food, supports and photosynthesises.",
+      "definition_hi": "एपिडर्मिस और संवहन-पुलों के बीच का ऊतक-तंत्र जो संचय, आधार और प्रकाश-संश्लेषण करता है।"
+    },
+    "c9_tissues_3_12__p2": {
+      "title_en": "Vascular",
+      "title_hi": "संवहनी ऊतक-तंत्र",
+      "definition_en": "The internal conducting system that links roots, stems and leaves through continuous transport strands.",
+      "definition_hi": "आंतरिक संवहन तंत्र जो निरंतर परिवहन-रज्जुओं द्वारा जड़, तने और पत्तियों को जोड़ता है।"
+    },
+    "c9_tissues_3_12__p3": {
+      "title_en": "Xylem",
+      "title_hi": "जाइलम",
+      "definition_en": "The vascular component that conducts water and minerals upward and strengthens the plant.",
+      "definition_hi": "संवहनी घटक जो जल और खनिज ऊपर पहुँचाता तथा पादप को मज़बूती देता है।"
+    },
+    "c9_tissues_3_12__p4": {
+      "title_en": "Phloem",
+      "title_hi": "फ्लोएम",
+      "definition_en": "The vascular component that translocates organic food from sources to sinks.",
+      "definition_hi": "संवहनी घटक जो कार्बनिक भोजन का स्रोत से सिंक तक स्थानांतरण करता है।"
+    },
+    "c9_tissues_3_13__p0": {
+      "title_en": "Root",
+      "title_hi": "जड़",
+      "definition_en": "The entry organ from which water and dissolved soil minerals enter the xylem pathway.",
+      "definition_hi": "वह अंग जिससे जल और घुले मृदा-खनिज जाइलम-मार्ग में प्रवेश करते हैं।"
+    },
+    "c9_tissues_3_13__p1": {
+      "title_en": "Xylem",
+      "title_hi": "जाइलम",
+      "definition_en": "The complex conducting tissue forming a continuous water pathway through the plant.",
+      "definition_hi": "जटिल संवहनी ऊतक जो पूरे पादप में निरंतर जल-मार्ग बनाता है।"
+    },
+    "c9_tissues_3_13__p2": {
+      "title_en": "Tracheid",
+      "title_hi": "ट्रैकिड",
+      "definition_en": "A long, tapering dead xylem cell with lignified pitted walls for conduction and support.",
+      "definition_hi": "लंबी, नुकीली मृत जाइलम कोशिका जिसकी लिग्निन-युक्त छिद्रदार भित्ति संवहन और आधार देती है।"
+    },
+    "c9_tissues_3_13__p3": {
+      "title_en": "Vessel",
+      "title_hi": "वाहिका",
+      "definition_en": "A wide xylem tube made of end-to-end dead cells whose end walls are perforated or lost.",
+      "definition_hi": "सिरे-से-सिरे जुड़ी मृत कोशिकाओं की चौड़ी जाइलम नली जिनकी अग्र-भित्तियाँ छिद्रदार या अनुपस्थित होती हैं।"
+    },
+    "c9_tissues_3_13__p4": {
+      "title_en": "Leaf",
+      "title_hi": "पत्ती",
+      "definition_en": "The photosynthetic organ where xylem delivers water and transpiration removes water vapour.",
+      "definition_hi": "प्रकाश-संश्लेषी अंग जहाँ जाइलम जल पहुँचाता है और वाष्पोत्सर्जन से जल-वाष्प निकलती है।"
+    },
+    "c9_tissues_3_14__p0": {
+      "title_en": "Leaf",
+      "title_hi": "स्रोत पत्ती",
+      "definition_en": "The source organ that loads sugars made by photosynthesis into phloem.",
+      "definition_hi": "स्रोत अंग जो प्रकाश-संश्लेषण से बनी शर्करा को फ्लोएम में भरता है।"
+    },
+    "c9_tissues_3_14__p1": {
+      "title_en": "Sieve tube",
+      "title_hi": "चालनी नलिका",
+      "definition_en": "A living food-conducting column whose cells connect through perforated sieve plates.",
+      "definition_hi": "जीवित भोजन-संवहन श्रृंखला जिसकी कोशिकाएँ छिद्रदार चालनी-पट्टिकाओं से जुड़ती हैं।"
+    },
+    "c9_tissues_3_14__p2": {
+      "title_en": "Companion cell",
+      "title_hi": "सहचर कोशिका",
+      "definition_en": "A nucleus-containing living cell that supports a sieve-tube element and regulates sugar transfer.",
+      "definition_hi": "केंद्रक युक्त जीवित कोशिका जो चालनी-नलिका घटक की सहायता और शर्करा स्थानांतरण नियंत्रित करती है।"
+    },
+    "c9_tissues_3_14__p3": {
+      "title_en": "Stem",
+      "title_hi": "तना",
+      "definition_en": "The transport axis carrying phloem sap between leaves and growing or storage regions.",
+      "definition_hi": "परिवहन-अक्ष जो पत्तियों और वृद्धि या संचय क्षेत्रों के बीच फ्लोएम-रस ले जाता है।"
+    },
+    "c9_tissues_3_14__p4": {
+      "title_en": "Sink",
+      "title_hi": "सिंक",
+      "definition_en": "Any region that consumes or stores phloem food, such as a root, fruit or young leaf.",
+      "definition_hi": "फ्लोएम के भोजन को उपयोग या संचित करने वाला क्षेत्र, जैसे जड़, फल या नवीन पत्ती।"
+    },
+    "c9_tissues_3_15__p0": {
+      "title_en": "Exchange",
+      "title_hi": "पदार्थ-विनिमय",
+      "definition_en": "Rapid diffusion across thin squamous epithelium in alveoli and blood capillaries.",
+      "definition_hi": "वायुकोशों और रक्त-केशिकाओं की पतली शल्की उपकला के आर-पार तीव्र विसरण।"
+    },
+    "c9_tissues_3_15__p1": {
+      "title_en": "Protection",
+      "title_hi": "सुरक्षा",
+      "definition_en": "A barrier against abrasion, pathogens and water loss provided by stratified epithelium.",
+      "definition_hi": "बहुस्तरीय उपकला द्वारा घर्षण, रोगाणुओं और जल-हानि के विरुद्ध बनाई गई रक्षा-परत।"
+    },
+    "c9_tissues_3_15__p2": {
+      "title_en": "Secretion",
+      "title_hi": "स्रावण",
+      "definition_en": "Release of useful substances by cuboidal or columnar epithelial cells arranged in glands.",
+      "definition_hi": "ग्रंथियों में व्यवस्थित घनाकार या स्तंभाकार उपकला कोशिकाओं द्वारा उपयोगी पदार्थों का स्राव।"
+    },
+    "c9_tissues_3_15__p3": {
+      "title_en": "Sensory",
+      "title_hi": "संवेदी उपकला",
+      "definition_en": "Ciliated epithelial cells specialised to detect stimuli such as odour molecules.",
+      "definition_hi": "गंध के अणुओं जैसे उद्दीपन पहचानने के लिए विशिष्ट पक्ष्माभयुक्त उपकला कोशिकाएँ।"
+    },
+    "c9_tissues_3_15__p4": {
+      "title_en": "Absorption",
+      "title_hi": "अवशोषण",
+      "definition_en": "Uptake of digested nutrients across the tall columnar epithelium lining the small intestine.",
+      "definition_hi": "छोटी आँत को अस्तरित करने वाली लंबी स्तंभाकार उपकला से पचे पोषक तत्वों का अवशोषण।"
+    },
+    "c9_tissues_3_16__p0": {
+      "title_en": "Plasma",
+      "title_hi": "प्लाज़्मा",
+      "definition_en": "The pale liquid matrix of blood that carries dissolved nutrients, wastes, hormones and cells.",
+      "definition_hi": "रक्त का पीला तरल आधात्री जो घुले पोषक तत्व, अपशिष्ट, हार्मोन और कोशिकाएँ परिवहित करता है।"
+    },
+    "c9_tissues_3_16__p1": {
+      "title_en": "RBC",
+      "title_hi": "लाल रक्त कोशिका",
+      "definition_en": "A haemoglobin-rich blood cell specialised to transport oxygen from lungs to tissues.",
+      "definition_hi": "हीमोग्लोबिन-समृद्ध रक्त कोशिका जो फेफड़ों से ऊतकों तक ऑक्सीजन पहुँचाती है।"
+    },
+    "c9_tissues_3_16__p2": {
+      "title_en": "WBC",
+      "title_hi": "श्वेत रक्त कोशिका",
+      "definition_en": "A defensive blood cell that engulfs pathogens or produces immune responses.",
+      "definition_hi": "रक्षात्मक रक्त कोशिका जो रोगाणुओं को निगलती या प्रतिरक्षा-प्रतिक्रिया करती है।"
+    },
+    "c9_tissues_3_16__p3": {
+      "title_en": "Platelet",
+      "title_hi": "प्लेटलेट",
+      "definition_en": "A tiny cytoplasmic fragment that gathers at a vessel injury and initiates clotting.",
+      "definition_hi": "कोशिकाद्रव्य का सूक्ष्म खंड जो वाहिका-क्षति पर एकत्र होकर थक्का बनाना शुरू करता है।"
+    },
+    "c9_tissues_3_16__p4": {
+      "title_en": "Clotting",
+      "title_hi": "रक्त का थक्का जमना",
+      "definition_en": "The sealing of a damaged vessel by a fibrin mesh that traps blood cells and limits bleeding.",
+      "definition_hi": "क्षतिग्रस्त वाहिका को फाइब्रिन-जाल से बंद करना जो रक्त कोशिकाओं को रोककर रक्तस्राव घटाता है।"
+    },
+    "c9_tissues_3_17__p0": {
+      "title_en": "Bone",
+      "title_hi": "अस्थि",
+      "definition_en": "A rigid living connective tissue that supports the body and protects delicate organs.",
+      "definition_hi": "दृढ़ जीवित संयोजी ऊतक जो शरीर को आधार और कोमल अंगों को सुरक्षा देता है।"
+    },
+    "c9_tissues_3_17__p1": {
+      "title_en": "Hard matrix",
+      "title_hi": "कठोर आधात्री",
+      "definition_en": "The mineralised non-living material around bone cells that resists compression.",
+      "definition_hi": "अस्थि कोशिकाओं के चारों ओर का खनिज-युक्त निर्जीव पदार्थ जो दाब का विरोध करता है।"
+    },
+    "c9_tissues_3_17__p2": {
+      "title_en": "Calcium",
+      "title_hi": "कैल्शियम",
+      "definition_en": "A mineral component of bone salts that gives the matrix hardness and strength.",
+      "definition_hi": "अस्थि-लवणों का खनिज घटक जो आधात्री को कठोरता और शक्ति देता है।"
+    },
+    "c9_tissues_3_17__p3": {
+      "title_en": "Cartilage",
+      "title_hi": "उपास्थि",
+      "definition_en": "A firm but flexible connective tissue with cells embedded in a softer gel-like matrix.",
+      "definition_hi": "दृढ़ परंतु लचीला संयोजी ऊतक जिसकी कोशिकाएँ कोमल जेल-सदृश आधात्री में धँसी होती हैं।"
+    },
+    "c9_tissues_3_17__p4": {
+      "title_en": "Cushion",
+      "title_hi": "गद्दी",
+      "definition_en": "The smooth cartilage layer that reduces friction and absorbs stress at bone ends.",
+      "definition_hi": "उपास्थि की चिकनी परत जो अस्थि-सिरों पर घर्षण और झटके का प्रभाव घटाती है।"
+    },
+    "c9_tissues_3_18__p0": {
+      "title_en": "Tendon",
+      "title_hi": "कंडरा",
+      "definition_en": "A dense collagenous band that transmits a muscle's pull to its attached bone.",
+      "definition_hi": "घना कोलेजन-पट्ट जो पेशी के खिंचाव को उससे जुड़ी अस्थि तक पहुँचाता है।"
+    },
+    "c9_tissues_3_18__p1": {
+      "title_en": "Muscle",
+      "title_hi": "पेशी",
+      "definition_en": "The contractile tissue that generates the pulling force carried by a tendon.",
+      "definition_hi": "संकुचनशील ऊतक जो वह खींचने वाला बल उत्पन्न करता है जिसे कंडरा आगे पहुँचाता है।"
+    },
+    "c9_tissues_3_18__p2": {
+      "title_en": "Bone",
+      "title_hi": "अस्थि",
+      "definition_en": "The rigid lever moved when a tendon transmits force from a contracting muscle.",
+      "definition_hi": "दृढ़ उत्तोलक जो संकुचित पेशी से कंडरा द्वारा बल मिलने पर गति करता है।"
+    },
+    "c9_tissues_3_18__p3": {
+      "title_en": "Ligament",
+      "title_hi": "स्नायुबंध",
+      "definition_en": "A strong elastic connective band joining two bones and limiting excessive joint movement.",
+      "definition_hi": "मज़बूत प्रत्यास्थ संयोजी पट्ट जो दो अस्थियों को जोड़कर संधि की अत्यधिक गति रोकता है।"
+    },
+    "c9_tissues_3_18__p4": {
+      "title_en": "Collagen",
+      "title_hi": "कोलेजन",
+      "definition_en": "The high-tensile-strength fibrous protein densely packed in tendons and ligaments.",
+      "definition_hi": "उच्च तनन-शक्ति वाला रेशेदार प्रोटीन जो कंडरा और स्नायुबंध में कसकर संगठित होता है।"
+    },
+    "c9_tissues_3_19__p0": {
+      "title_en": "Skeletal",
+      "title_hi": "कंकाल पेशी",
+      "definition_en": "The voluntary muscle type attached to bones for posture and body movement.",
+      "definition_hi": "मुद्रा और शरीर-गति के लिए अस्थियों से जुड़ी ऐच्छिक पेशी का प्रकार।"
+    },
+    "c9_tissues_3_19__p1": {
+      "title_en": "Striated",
+      "title_hi": "रेखित",
+      "definition_en": "Marked by alternating light and dark bands produced by ordered contractile proteins.",
+      "definition_hi": "व्यवस्थित संकुचनशील प्रोटीनों से बनी हल्की और गहरी क्रमिक पट्टियों वाला।"
+    },
+    "c9_tissues_3_19__p2": {
+      "title_en": "Voluntary",
+      "title_hi": "ऐच्छिक",
+      "definition_en": "Controlled consciously through motor nerves, as when lifting a hand or walking.",
+      "definition_hi": "चेतन नियंत्रण से गामक तंत्रिकाओं द्वारा संचालित, जैसे हाथ उठाना या चलना।"
+    },
+    "c9_tissues_3_19__p3": {
+      "title_en": "Multinucleate",
+      "title_hi": "बहुकेंद्रकीय",
+      "definition_en": "Containing many nuclei in one long cylindrical muscle fibre.",
+      "definition_hi": "एक लंबे बेलनाकार पेशी-रेशे में अनेक केंद्रक रखने वाला।"
+    },
+    "c9_tissues_3_19__p4": {
+      "title_en": "Skeleton",
+      "title_hi": "कंकाल",
+      "definition_en": "The bony framework to which skeletal muscles attach through tendons.",
+      "definition_hi": "अस्थियों की रूपरेखा जिससे कंकाल पेशियाँ कंडरा द्वारा जुड़ती हैं।"
+    },
+    "c9_tissues_3_20__p0": {
+      "title_en": "Smooth",
+      "title_hi": "चिकनी पेशी",
+      "definition_en": "The unstriated involuntary muscle forming slow-contracting sheets in hollow organs.",
+      "definition_hi": "अरेखित अनैच्छिक पेशी जो खोखले अंगों में धीरे संकुचित होने वाली परतें बनाती है।"
+    },
+    "c9_tissues_3_20__p1": {
+      "title_en": "Involuntary",
+      "title_hi": "अनैच्छिक",
+      "definition_en": "Operating automatically under autonomic and hormonal control rather than conscious choice.",
+      "definition_hi": "चेतन इच्छा के बजाय स्वायत्त तंत्रिका और हार्मोन नियंत्रण में स्वतः कार्य करने वाला।"
+    },
+    "c9_tissues_3_20__p2": {
+      "title_en": "Spindle",
+      "title_hi": "वर्काकार कोशिका",
+      "definition_en": "A smooth-muscle cell that is broad in the middle and tapered at both ends.",
+      "definition_hi": "चिकनी-पेशी कोशिका जो बीच से चौड़ी और दोनों सिरों की ओर पतली होती है।"
+    },
+    "c9_tissues_3_20__p3": {
+      "title_en": "Single nucleus",
+      "title_hi": "एक केंद्रक",
+      "definition_en": "The one centrally placed nucleus present in each uninucleate smooth-muscle cell.",
+      "definition_hi": "प्रत्येक एक-केंद्रकीय चिकनी-पेशी कोशिका के मध्य में स्थित एकमात्र केंद्रक।"
+    },
+    "c9_tissues_3_20__p4": {
+      "title_en": "Digestion",
+      "title_hi": "पाचन",
+      "definition_en": "The process aided when intestinal smooth muscle mixes food and propels it forward.",
+      "definition_hi": "वह प्रक्रिया जिसमें आँत की चिकनी पेशी भोजन मिलाकर उसे आगे बढ़ाने में सहायता करती है।"
+    },
+    "c9_tissues_3_21__p0": {
+      "title_en": "Cardiac",
+      "title_hi": "हृदय पेशी",
+      "definition_en": "The specialised striated muscle found only in the wall of the heart.",
+      "definition_hi": "केवल हृदय-भित्ति में पाई जाने वाली विशिष्ट रेखित पेशी।"
+    },
+    "c9_tissues_3_21__p1": {
+      "title_en": "Heart",
+      "title_hi": "हृदय",
+      "definition_en": "The muscular pump whose rhythmic contractions drive blood through vessels.",
+      "definition_hi": "पेशीय पंप जिसके लयबद्ध संकुचन वाहिकाओं में रक्त प्रवाहित करते हैं।"
+    },
+    "c9_tissues_3_21__p2": {
+      "title_en": "Involuntary",
+      "title_hi": "अनैच्छिक",
+      "definition_en": "Beating continuously without conscious initiation of each contraction.",
+      "definition_hi": "प्रत्येक संकुचन को चेतन रूप से शुरू किए बिना निरंतर धड़कने वाला।"
+    },
+    "c9_tissues_3_21__p3": {
+      "title_en": "Branched",
+      "title_hi": "शाखित",
+      "definition_en": "Connected in a branching network of short cylindrical fibres that contract together.",
+      "definition_hi": "छोटे बेलनाकार रेशों का शाखित जाल जो एक साथ संकुचित होता है।"
+    },
+    "c9_tissues_3_21__p4": {
+      "title_en": "Intercalated disc",
+      "title_hi": "इंटरकैलेटेड डिस्क",
+      "definition_en": "A specialised junction coupling adjacent cardiac cells so electrical excitation spreads rapidly.",
+      "definition_hi": "विशेष संयोजन जो पास की हृदय कोशिकाओं को जोड़कर विद्युत उत्तेजना शीघ्र फैलाता है।"
+    },
+    "c9_tissues_3_22__p0": {
+      "title_en": "Neuron",
+      "title_hi": "न्यूरॉन",
+      "definition_en": "The structural and functional nerve-cell unit that receives, integrates and transmits impulses.",
+      "definition_hi": "तंत्रिका कोशिका की संरचनात्मक और कार्यात्मक इकाई जो आवेग ग्रहण, समाकलन और संचार करती है।"
+    },
+    "c9_tissues_3_22__p1": {
+      "title_en": "Cell body",
+      "title_hi": "कोशिका-काय",
+      "definition_en": "The neuron's metabolic centre containing the nucleus and most cytoplasmic organelles.",
+      "definition_hi": "न्यूरॉन का उपापचयी केंद्र जिसमें केंद्रक और अधिकांश कोशिकाद्रव्यीय अंगक होते हैं।"
+    },
+    "c9_tissues_3_22__p2": {
+      "title_en": "Dendrite",
+      "title_hi": "डेन्ड्राइट",
+      "definition_en": "A short branched process that receives signals and conducts them toward the cell body.",
+      "definition_hi": "छोटा शाखित प्रवर्ध जो संकेत ग्रहण करके उन्हें कोशिका-काय की ओर पहुँचाता है।"
+    },
+    "c9_tissues_3_22__p3": {
+      "title_en": "Axon",
+      "title_hi": "ऐक्सॉन",
+      "definition_en": "The long single process that conducts nerve impulses away from the cell body.",
+      "definition_hi": "लंबा एकल प्रवर्ध जो तंत्रिका-आवेगों को कोशिका-काय से दूर ले जाता है।"
+    },
+    "c9_tissues_3_22__p4": {
+      "title_en": "Terminal",
+      "title_hi": "ऐक्सॉन-अग्र",
+      "definition_en": "The branched axon ending that passes a signal to another neuron, muscle or gland.",
+      "definition_hi": "ऐक्सॉन का शाखित अग्र भाग जो संकेत दूसरे न्यूरॉन, पेशी या ग्रंथि तक पहुँचाता है।"
+    },
+    "c9_tissues_3_23__p0": {
+      "title_en": "Bone",
+      "title_hi": "अस्थि",
+      "definition_en": "A rigid body lever that transmits force and supports body weight during movement.",
+      "definition_hi": "दृढ़ शरीर-उत्तोलक जो गति के समय बल स्थानांतरित और शरीर-भार सहारा देता है।"
+    },
+    "c9_tissues_3_23__p1": {
+      "title_en": "Joint",
+      "title_hi": "संधि",
+      "definition_en": "The movable junction acting as the fulcrum around which a bone turns.",
+      "definition_hi": "गतिशील संयोग-स्थल जो आलंब की तरह कार्य करता है और जिसके चारों ओर अस्थि घूमती है।"
+    },
+    "c9_tissues_3_23__p2": {
+      "title_en": "Muscle",
+      "title_hi": "पेशी",
+      "definition_en": "The contractile tissue supplying effort to move a bone around a joint.",
+      "definition_hi": "संकुचनशील ऊतक जो संधि के चारों ओर अस्थि हिलाने के लिए बल लगाती है।"
+    },
+    "c9_tissues_3_23__p3": {
+      "title_en": "Tendon",
+      "title_hi": "कंडरा",
+      "definition_en": "The inextensible link that anchors muscle to bone and transfers contractile force.",
+      "definition_hi": "अदीर्घ्य संयोजक जो पेशी को अस्थि से बाँधकर संकुचन-बल पहुँचाता है।"
+    },
+    "c9_tissues_3_23__p4": {
+      "title_en": "Lever",
+      "title_hi": "उत्तोलक",
+      "definition_en": "The mechanical arrangement in which bone, joint fulcrum and muscle effort produce movement.",
+      "definition_hi": "यांत्रिक व्यवस्था जिसमें अस्थि, संधि-आलंब और पेशी-बल मिलकर गति उत्पन्न करते हैं।"
+    },
+    "c9_tissues_3_24__p0": {
+      "title_en": "Ball-socket",
+      "title_hi": "गोल-खल्ली संधि",
+      "definition_en": "A rounded bone head moving within a cup-like socket, allowing multiaxial shoulder movement.",
+      "definition_hi": "खल्ली-सदृश गुहा में घूमता गोल अस्थि-सिरा जो कंधे को बहुअक्षीय गति देता है।"
+    },
+    "c9_tissues_3_24__p1": {
+      "title_en": "Hinge",
+      "title_hi": "कब्जा संधि",
+      "definition_en": "A joint such as the elbow that flexes and extends mainly in one plane.",
+      "definition_hi": "कोहनी जैसी संधि जो मुख्यतः एक तल में मुड़ती और सीधी होती है।"
+    },
+    "c9_tissues_3_24__p2": {
+      "title_en": "Pivot",
+      "title_hi": "धुरा संधि",
+      "definition_en": "A rotating joint between the upper neck vertebrae that turns the head from side to side.",
+      "definition_hi": "ऊपरी ग्रीवा-कशेरुकाओं के बीच घूर्णी संधि जो सिर को दाएँ-बाएँ घुमाती है।"
+    },
+    "c9_tissues_3_24__p3": {
+      "title_en": "Fixed",
+      "title_hi": "अचल संधि",
+      "definition_en": "An immovable fibrous junction, such as a skull suture, that firmly holds bones together.",
+      "definition_hi": "अगतिशील तंतुमय संयोग, जैसे कपाल-सीवन, जो अस्थियों को दृढ़तापूर्वक जोड़े रखता है।"
+    },
+    "c9_tissues_3_24__p4": {
+      "title_en": "Kneecap",
+      "title_hi": "पटेलिका",
+      "definition_en": "The patella, a sesamoid bone protecting the knee and improving the thigh muscle's leverage.",
+      "definition_hi": "पटेलिका नामक अस्थि जो घुटने की रक्षा और जाँघ-पेशी के उत्तोलन में सुधार करती है।"
+    },
+    "c9_tissues_3_25__p0": {
+      "title_en": "Skull",
+      "title_hi": "कपाल",
+      "definition_en": "The cranial and facial bones that enclose the brain and shape the face.",
+      "definition_hi": "कपालीय और अनुमुख अस्थियाँ जो मस्तिष्क को घेरती और मुख का आकार बनाती हैं।"
+    },
+    "c9_tissues_3_25__p1": {
+      "title_en": "Spine",
+      "title_hi": "मेरुदंड",
+      "definition_en": "The flexible axial column supporting the trunk and protecting the spinal cord.",
+      "definition_hi": "लचीला अक्षीय स्तंभ जो धड़ को आधार और मेरुरज्जु को सुरक्षा देता है।"
+    },
+    "c9_tissues_3_25__p2": {
+      "title_en": "Vertebra",
+      "title_hi": "कशेरुका",
+      "definition_en": "One repeating bone of the vertebral column surrounding the spinal canal.",
+      "definition_hi": "कशेरुक-स्तंभ की एक अस्थि जो मेरुरज्जु-नाल को घेरती है।"
+    },
+    "c9_tissues_3_25__p3": {
+      "title_en": "Cartilage disc",
+      "title_hi": "उपास्थि-चक्रिका",
+      "definition_en": "The compressible pad between adjacent vertebrae that absorbs shock and permits bending.",
+      "definition_hi": "पास की कशेरुकाओं के बीच दबने योग्य गद्दी जो झटका सोखकर मुड़ने देती है।"
+    },
+    "c9_tissues_3_25__p4": {
+      "title_en": "Rib cage",
+      "title_hi": "वक्ष-पिंजर",
+      "definition_en": "The flexible bony enclosure of ribs and sternum that protects thoracic organs during breathing.",
+      "definition_hi": "पसलियों और उरोस्थि का लचीला अस्थि-पिंजर जो श्वसन के दौरान वक्षीय अंगों की रक्षा करता है।"
+    },
+    "c9_tissues_3_26__p0": {
+      "title_en": "Phloem cell",
+      "title_hi": "फ्लोएम कोशिका",
+      "definition_en": "The mature carrot cell used by Steward to demonstrate regeneration from a single cell.",
+      "definition_hi": "गाजर की परिपक्व कोशिका जिससे स्टीवर्ड ने एकल कोशिका से पुनर्योजन दिखाया।"
+    },
+    "c9_tissues_3_26__p1": {
+      "title_en": "Dedifferentiation",
+      "title_hi": "अविभेदन",
+      "definition_en": "The return of a specialised cell to an actively dividing, less differentiated state.",
+      "definition_hi": "विशिष्ट कोशिका का सक्रिय विभाजित होने वाली कम विभेदित अवस्था में लौटना।"
+    },
+    "c9_tissues_3_26__p2": {
+      "title_en": "Mass",
+      "title_hi": "कोशिका-समुदाय",
+      "definition_en": "The mass of undifferentiated cultured cells produced by repeated division before organ formation.",
+      "definition_hi": "अंग-निर्माण से पहले बार-बार विभाजन से बना अविभेदित संवर्धित कोशिकाओं का समुदाय।"
+    },
+    "c9_tissues_3_26__p3": {
+      "title_en": "Redifferentiation",
+      "title_hi": "पुनर्विभेदन",
+      "definition_en": "Specialisation of cultured cells again into root, shoot and other organised tissues.",
+      "definition_hi": "संवर्धित कोशिकाओं का जड़, प्ररोह और अन्य संगठित ऊतकों में फिर से विशिष्ट होना।"
+    },
+    "c9_tissues_3_26__p4": {
+      "title_en": "Plant",
+      "title_hi": "सम्पूर्ण पादप",
+      "definition_en": "The complete regenerated carrot plant bearing organised roots, stems and leaves.",
+      "definition_hi": "पुनर्योजित सम्पूर्ण गाजर का पादप जिसमें संगठित जड़, तने और पत्तियाँ हों।"
+    },
+    "c9_tissues_3_27__p0": {
+      "title_en": "Bacterium",
+      "title_hi": "एग्रोबैक्टीरियम जीवाणु",
+      "definition_en": "Agrobacterium tumefaciens, the soil bacterium that transfers tumour-inducing DNA into wounded plants.",
+      "definition_hi": "एग्रोबैक्टीरियम ट्यूमेफेशिएंस, मृदा-जीवाणु जो घायल पादपों में गाँठ-जनक डीएनए स्थानांतरित करता है।"
+    },
+    "c9_tissues_3_27__p1": {
+      "title_en": "Tumour",
+      "title_hi": "गाँठ",
+      "definition_en": "An uncontrolled gall of proliferating plant cells formed after bacterial transformation.",
+      "definition_hi": "जीवाणु-रूपांतरण के बाद अनियंत्रित रूप से विभाजित पादप कोशिकाओं की बनी गाँठ।"
+    },
+    "c9_tissues_3_27__p2": {
+      "title_en": "Gene",
+      "title_hi": "जीन",
+      "definition_en": "A DNA segment carrying hereditary information that can alter a plant cell's traits.",
+      "definition_hi": "आनुवंशिक सूचना रखने वाला डीएनए खंड जो पादप कोशिका के लक्षण बदल सकता है।"
+    },
+    "c9_tissues_3_27__p3": {
+      "title_en": "Transfer",
+      "title_hi": "जीन-स्थानांतरण",
+      "definition_en": "Movement and integration of bacterial DNA into a plant cell's genetic material.",
+      "definition_hi": "जीवाणु डीएनए का पादप कोशिका के आनुवंशिक पदार्थ में स्थानांतरण और समाकलन।"
+    },
+    "c9_tissues_3_27__p4": {
+      "title_en": "Plant",
+      "title_hi": "रूपांतरित पादप",
+      "definition_en": "A genetically engineered plant expressing an introduced useful gene, such as disease resistance.",
+      "definition_hi": "आनुवंशिक रूप से अभियांत्रित पादप जो रोग-प्रतिरोध जैसे प्रविष्ट उपयोगी जीन की अभिव्यक्ति करता है।"
+    }
+  },
+  "generated_by": "EduVerse · CBSE 2026-27 · Tissues in Action · Copyright / Developer : Paras Pranav · Science Review : Mrs. Deep Shikha — TGT Bio",
+  "credit": "Copyright / Developer : Paras Pranav"
+}

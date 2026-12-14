@@ -1,0 +1,590 @@
+{
+  "2.1": [
+    [
+      "Cell",
+      "कोशिका",
+      "The smallest living unit able to carry out all life processes.",
+      "सभी जीवन-प्रक्रियाएँ करने वाली सबसे छोटी जीवित इकाई।"
+    ],
+    [
+      "Unit",
+      "इकाई",
+      "Cells are the basic structural and functional units of every organism.",
+      "कोशिकाएँ प्रत्येक जीव की मूल संरचनात्मक और कार्यात्मक इकाइयाँ हैं।"
+    ],
+    [
+      "Organism",
+      "जीव",
+      "An organism may be unicellular or built from many cooperating cells.",
+      "जीव एककोशिकीय हो सकता है या अनेक सहयोगी कोशिकाओं से बना हो सकता है।"
+    ],
+    [
+      "Cytology",
+      "कोशिकाविज्ञान",
+      "The branch of biology that studies cells and their components.",
+      "जीवविज्ञान की वह शाखा जो कोशिकाओं और उनके अंगों का अध्ययन करती है।"
+    ]
+  ],
+  "2.2": [
+    [
+      "Cork",
+      "कॉर्क",
+      "Hooke examined a thin slice of dead cork tissue in 1665.",
+      "हुक ने 1665 में मृत कॉर्क ऊतक की एक पतली परत देखी।"
+    ],
+    [
+      "Lens",
+      "लेंस",
+      "Hooke used a microscope he had built to enlarge the cork slice.",
+      "हुक ने कॉर्क की परत बड़ी देखने के लिए स्वयं बनाया सूक्ष्मदर्शी लगाया।"
+    ],
+    [
+      "Boxes",
+      "बक्से-जैसे कक्ष",
+      "The empty cellulose walls looked like tiny box-like compartments.",
+      "खाली सेलूलोज़ भित्तियाँ छोटे बक्से-जैसे कक्ष दिखाई दीं।"
+    ],
+    [
+      "Cell name",
+      "कोशिका नाम",
+      "Hooke named the compartments cells after Latin cellula, a small room.",
+      "हुक ने लैटिन cellula अर्थात छोटे कमरे से इन कक्षों को कोशिका कहा।"
+    ]
+  ],
+  "2.3": [
+    [
+      "Lens",
+      "आवर्धक लेंस",
+      "A curved magnifying lens forms an enlarged image of a tiny object.",
+      "वक्र आवर्धक लेंस किसी सूक्ष्म वस्तु का बड़ा प्रतिबिंब बनाता है।"
+    ],
+    [
+      "Simple",
+      "साधारण सूक्ष्मदर्शी",
+      "A simple microscope uses one lens; Leeuwenhoek reached about 250×.",
+      "साधारण सूक्ष्मदर्शी एक लेंस रखता है; ल्यूवेनहॉक लगभग 250× तक पहुँचे।"
+    ],
+    [
+      "Compound",
+      "संयुक्त सूक्ष्मदर्शी",
+      "A compound microscope aligns an objective lens and an eyepiece.",
+      "संयुक्त सूक्ष्मदर्शी में अभिदृश्यक और नेत्रिका एक अक्ष पर होते हैं।"
+    ],
+    [
+      "Magnify",
+      "आवर्धन",
+      "Total magnification equals objective magnification multiplied by eyepiece magnification.",
+      "कुल आवर्धन = अभिदृश्यक आवर्धन × नेत्रिका आवर्धन।"
+    ]
+  ],
+  "2.4": [
+    [
+      "Cells",
+      "कोशिकाएँ",
+      "Living cells usually look like tiny transparent compartments.",
+      "जीवित कोशिकाएँ प्रायः छोटे पारदर्शी कक्षों जैसी दिखती हैं।"
+    ],
+    [
+      "Shapes",
+      "आकृतियाँ",
+      "Spherical, polygonal, spindle and other shapes suit different cell functions.",
+      "गोल, बहुभुजीय, तकले-आकार और अन्य आकृतियाँ भिन्न कार्यों के अनुकूल होती हैं।"
+    ],
+    [
+      "Mount",
+      "आरोपण",
+      "A thin specimen such as onion peel is mounted in water on a slide.",
+      "प्याज़ की पपड़ी जैसे पतले नमूने को स्लाइड पर जल में रखा जाता है।"
+    ],
+    [
+      "Stain",
+      "रंजक",
+      "A stain increases contrast so the nucleus and boundaries are easier to see.",
+      "रंजक कंट्रास्ट बढ़ाता है जिससे केन्द्रक और सीमाएँ स्पष्ट दिखती हैं।"
+    ]
+  ],
+  "2.5": [
+    [
+      "Cell",
+      "कोशिका",
+      "All plants and animals are composed of cells and cell products.",
+      "सभी पादप और जन्तु कोशिकाओं तथा कोशिका-उत्पादों से बने हैं।"
+    ],
+    [
+      "Theory",
+      "कोशिका सिद्धांत",
+      "Schleiden and Schwann stated that organisms are made of cells.",
+      "श्लीडेन और श्वान ने बताया कि जीव कोशिकाओं से बने हैं।"
+    ],
+    [
+      "Pre-existing",
+      "पूर्ववर्ती कोशिका",
+      "Virchow added that every new cell arises from a pre-existing cell.",
+      "विर्चो ने जोड़ा कि प्रत्येक नई कोशिका पूर्ववर्ती कोशिका से बनती है।"
+    ],
+    [
+      "Virus",
+      "विषाणु",
+      "A virus is not a cell; it multiplies only inside a living host cell.",
+      "विषाणु कोशिका नहीं है; वह केवल जीवित पोषक कोशिका के भीतर गुणन करता है।"
+    ]
+  ],
+  "2.6": [
+    [
+      "Wall",
+      "कोशिका भित्ति",
+      "A plant cell has a rigid cellulose wall outside its membrane; an animal cell does not.",
+      "पादप कोशिका की झिल्ली के बाहर दृढ़ सेलूलोज़ भित्ति होती है; जन्तु कोशिका में नहीं।"
+    ],
+    [
+      "Membrane",
+      "कोशिका झिल्ली",
+      "Both cell types have a living selectively permeable boundary.",
+      "दोनों प्रकार की कोशिकाओं में जीवित चयनात्मक पारगम्य सीमा होती है।"
+    ],
+    [
+      "Nucleus",
+      "केन्द्रक",
+      "Both plant and animal cells keep their genetic material in a nucleus.",
+      "पादप और जन्तु दोनों कोशिकाएँ आनुवंशिक पदार्थ केन्द्रक में रखती हैं।"
+    ],
+    [
+      "Chloroplast",
+      "हरितलवक",
+      "Green plastids enable plant cells to photosynthesise.",
+      "हरे प्लास्टिड पादप कोशिकाओं को प्रकाश-संश्लेषण करने देते हैं।"
+    ],
+    [
+      "Vacuole",
+      "रिक्तिका",
+      "A mature plant cell usually has one large central vacuole.",
+      "परिपक्व पादप कोशिका में सामान्यतः एक बड़ी केंद्रीय रिक्तिका होती है।"
+    ]
+  ],
+  "2.7": [
+    [
+      "Zygote",
+      "युग्मज",
+      "Every multicellular organism begins life as one diploid zygote.",
+      "प्रत्येक बहुकोशिकीय जीव का जीवन एक द्विगुणित युग्मज से शुरू होता है।"
+    ],
+    [
+      "Size",
+      "आकार",
+      "Cells range from about 0.1 μm Mycoplasma to nerve cells nearly a metre long.",
+      "कोशिकाएँ लगभग 0.1 μm माइकोप्लाज़्मा से लगभग एक मीटर लंबी तंत्रिका कोशिका तक होती हैं।"
+    ],
+    [
+      "Shape",
+      "आकृति",
+      "Cell shape varies with function, from compact spheres to branched neurons.",
+      "कार्य के अनुसार आकृति गोल कोशिकाओं से शाखित तंत्रिका कोशिकाओं तक बदलती है।"
+    ],
+    [
+      "Lifespan",
+      "जीवनकाल",
+      "Each cell has its own lifespan within the life of the organism.",
+      "जीव के जीवनकाल के भीतर प्रत्येक कोशिका का अपना जीवनकाल होता है।"
+    ]
+  ],
+  "2.8": [
+    [
+      "Membrane",
+      "कोशिका झिल्ली",
+      "The flexible plasma membrane is the animal cell's only outer boundary.",
+      "लचीली प्लाज़्मा झिल्ली जन्तु कोशिका की एकमात्र बाहरी सीमा है।"
+    ],
+    [
+      "Nucleus",
+      "केन्द्रक",
+      "The nucleus directs cellular activities and carries chromosomes.",
+      "केन्द्रक कोशिकीय क्रियाएँ निर्देशित करता है और गुणसूत्र रखता है।"
+    ],
+    [
+      "Mitochondria",
+      "माइटोकॉन्ड्रिया",
+      "Mitochondria release usable energy from food through respiration.",
+      "माइटोकॉन्ड्रिया श्वसन द्वारा भोजन से उपयोगी ऊर्जा मुक्त करते हैं।"
+    ],
+    [
+      "ER",
+      "अंतर्द्रव्यी जालिका",
+      "The endoplasmic reticulum makes and transports proteins and lipids.",
+      "अंतर्द्रव्यी जालिका प्रोटीन और वसा बनाती तथा परिवहित करती है।"
+    ]
+  ],
+  "2.9": [
+    [
+      "Wall",
+      "कोशिका भित्ति",
+      "Cellulose walls resist internal water pressure and give a fixed shape.",
+      "सेलूलोज़ भित्ति आंतरिक जल-दाब सहती है और निश्चित आकार देती है।"
+    ],
+    [
+      "Vacuole",
+      "केंद्रीय रिक्तिका",
+      "Cell sap in the central vacuole helps maintain turgor pressure.",
+      "केंद्रीय रिक्तिका का कोशिका रस उभरा-दाब बनाए रखने में मदद करता है।"
+    ],
+    [
+      "Chloroplast",
+      "हरितलवक",
+      "Chlorophyll-containing plastids capture light energy to make sugar.",
+      "क्लोरोफिल युक्त प्लास्टिड शर्करा बनाने के लिए प्रकाश-ऊर्जा ग्रहण करते हैं।"
+    ],
+    [
+      "Protoplasm",
+      "जीवद्रव्य",
+      "The living contents carry out metabolism, growth and reproduction.",
+      "जीवित अंतःसामग्री उपापचय, वृद्धि और जनन सम्पन्न करती है।"
+    ]
+  ],
+  "2.10": [
+    [
+      "Cell",
+      "कोशिका",
+      "Cellular organisation can be prokaryotic or eukaryotic.",
+      "कोशिकीय संगठन प्रोकैरियोटिक या यूकैरियोटिक हो सकता है।"
+    ],
+    [
+      "Prokaryote",
+      "प्रोकैरियोट",
+      "Bacteria lack a nuclear membrane and membrane-bound organelles.",
+      "जीवाणुओं में केन्द्रक झिल्ली और झिल्ली-बद्ध अंगक नहीं होते।"
+    ],
+    [
+      "Eukaryote",
+      "यूकैरियोट",
+      "Plants and animals have a true nucleus and membrane-bound organelles.",
+      "पादपों और जन्तुओं में सच्चा केन्द्रक और झिल्ली-बद्ध अंगक होते हैं।"
+    ],
+    [
+      "Nucleus",
+      "केन्द्रक",
+      "A nuclear envelope separates eukaryotic DNA from the cytoplasm.",
+      "केन्द्रक आवरण यूकैरियोटिक DNA को कोशिकाद्रव्य से अलग रखता है।"
+    ]
+  ],
+  "2.11": [
+    [
+      "Outside",
+      "बाहरी विलयन",
+      "Water moves toward the side with the higher effective solute concentration.",
+      "जल अधिक प्रभावी विलेय-सांद्रता वाली ओर गति करता है।"
+    ],
+    [
+      "Lipid bilayer",
+      "लिपिड द्विपरत",
+      "The membrane's lipid bilayer forms a flexible selectively permeable barrier.",
+      "झिल्ली की लिपिड द्विपरत लचीली चयनात्मक पारगम्य रोक बनाती है।"
+    ],
+    [
+      "Channel",
+      "प्रोटीन चैनल",
+      "Membrane proteins help selected substances cross the boundary.",
+      "झिल्ली प्रोटीन चुने हुए पदार्थों को सीमा पार करने में मदद करते हैं।"
+    ],
+    [
+      "Inside",
+      "कोशिकाद्रव्य",
+      "Osmosis changes cell water content and therefore cell volume or turgor.",
+      "परासरण कोशिका की जल-मात्रा और इसलिए आयतन या उभरा बदलता है।"
+    ]
+  ],
+  "2.12": [
+    [
+      "Wall",
+      "कोशिका भित्ति",
+      "The non-living cellulose wall is freely permeable and gives rigidity.",
+      "निर्जीव सेलूलोज़ भित्ति सर्वपारगम्य है और दृढ़ता देती है।"
+    ],
+    [
+      "Membrane",
+      "प्लाज़्मा झिल्ली",
+      "Unlike the wall, the living plasma membrane controls exchange.",
+      "भित्ति के विपरीत जीवित प्लाज़्मा झिल्ली पदार्थ-आदान-प्रदान नियंत्रित करती है।"
+    ],
+    [
+      "Cytoplasm",
+      "कोशिकाद्रव्य",
+      "In a concentrated external solution the cytoplasm shrinks during plasmolysis.",
+      "गाढ़े बाहरी विलयन में प्लाज़्मोलाइसिस के दौरान कोशिकाद्रव्य सिकुड़ता है।"
+    ],
+    [
+      "Vacuole",
+      "रिक्तिका",
+      "The large sap-filled vacuole stores water and solutes and supports turgor.",
+      "रस से भरी बड़ी रिक्तिका जल और विलेय संचित कर उभरा बनाए रखती है।"
+    ]
+  ],
+  "2.13": [
+    [
+      "Nucleus",
+      "केन्द्रक",
+      "Robert Brown described the nucleus, the cell's control centre, in 1831.",
+      "रॉबर्ट ब्राउन ने 1831 में कोशिका के नियंत्रण-केंद्र केन्द्रक का वर्णन किया।"
+    ],
+    [
+      "Nuclear membrane",
+      "केन्द्रक झिल्ली",
+      "A porous double membrane encloses the nucleus and regulates exchange.",
+      "छिद्रयुक्त दोहरी झिल्ली केन्द्रक को घेरती और आदान-प्रदान नियंत्रित करती है।"
+    ],
+    [
+      "Chromosome",
+      "गुणसूत्र",
+      "Chromatin condenses into visible chromosomes before cell division.",
+      "कोशिका विभाजन से पहले क्रोमैटिन संघनित होकर दृश्य गुणसूत्र बनाता है।"
+    ],
+    [
+      "DNA",
+      "DNA",
+      "DNA carries hereditary information in genes along each chromosome.",
+      "DNA प्रत्येक गुणसूत्र पर जीनों में आनुवंशिक सूचना रखता है।"
+    ]
+  ],
+  "2.14": [
+    [
+      "Light",
+      "प्रकाश",
+      "Chlorophyll absorbs light energy for photosynthesis.",
+      "क्लोरोफिल प्रकाश-संश्लेषण के लिए प्रकाश-ऊर्जा अवशोषित करता है।"
+    ],
+    [
+      "Chloroplast",
+      "हरितलवक",
+      "Chloroplasts convert carbon dioxide and water into sugar using light.",
+      "हरितलवक प्रकाश से कार्बन डाइऑक्साइड और जल को शर्करा में बदलते हैं।"
+    ],
+    [
+      "Sugar",
+      "शर्करा",
+      "Photosynthetic sugar stores chemical energy and supplies carbon skeletons.",
+      "प्रकाश-संश्लेषी शर्करा रासायनिक ऊर्जा और कार्बन ढाँचा देती है।"
+    ],
+    [
+      "Mitochondrion",
+      "माइटोकॉन्ड्रियन",
+      "Folded inner membranes support aerobic respiration in both plant and animal cells.",
+      "मुड़ी भीतरी झिल्ली पादप और जन्तु दोनों कोशिकाओं में वायवीय श्वसन कराती है।"
+    ],
+    [
+      "ATP",
+      "ATP",
+      "Mitochondria transfer energy from food into ATP for cellular work.",
+      "माइटोकॉन्ड्रिया कोशिकीय कार्य के लिए भोजन की ऊर्जा ATP में स्थानांतरित करते हैं।"
+    ]
+  ],
+  "2.15": [
+    [
+      "Rough ER",
+      "रुक्ष अंतर्द्रव्यी जालिका",
+      "Ribosome-studded ER synthesises and folds many transport and secreted proteins.",
+      "राइबोसोमयुक्त ER अनेक परिवहन और स्रावी प्रोटीन बनाती तथा मोड़ती है।"
+    ],
+    [
+      "Transport vesicle",
+      "परिवहन थैली",
+      "A membrane vesicle buds from ER and carries cargo to the Golgi.",
+      "झिल्लीदार थैली ER से निकलकर सामग्री गॉल्जी तक ले जाती है।"
+    ],
+    [
+      "Golgi cisternae",
+      "गॉल्जी पेटिकाएँ",
+      "Flattened Golgi sacs modify, sort and package ER products.",
+      "चपटी गॉल्जी थैलियाँ ER उत्पादों को संशोधित, छाँटती और पैक करती हैं।"
+    ],
+    [
+      "Secretory vesicle",
+      "स्रावी थैली",
+      "Secretory vesicles fuse with the plasma membrane to release cargo or add membrane components.",
+      "स्रावी थैलियाँ प्लाज़्मा झिल्ली से जुड़कर सामग्री बाहर छोड़ती या झिल्ली-घटक जोड़ती हैं।"
+    ],
+    [
+      "Lysosome",
+      "लाइसोसोम",
+      "Membrane-bound digestive enzymes break down worn organelles and foreign material.",
+      "झिल्ली-बद्ध पाचक एंजाइम जीर्ण अंगकों और बाहरी पदार्थ को पचाते हैं।"
+    ]
+  ],
+  "2.16": [
+    [
+      "Parent",
+      "जनक कोशिका",
+      "A parent cell prepares to divide for growth, repair or reproduction.",
+      "जनक कोशिका वृद्धि, मरम्मत या जनन के लिए विभाजन की तैयारी करती है।"
+    ],
+    [
+      "Replication",
+      "प्रतिकृतिकरण",
+      "DNA replicates before division so each daughter receives genetic material.",
+      "विभाजन से पहले DNA की प्रतिलिपि बनती है ताकि प्रत्येक संतति को आनुवंशिक पदार्थ मिले।"
+    ],
+    [
+      "Daughter",
+      "संतति कोशिका",
+      "Mitosis forms two genetically equivalent daughter cells from one parent.",
+      "समसूत्री एक जनक से दो आनुवंशिक रूप से समतुल्य संतति कोशिकाएँ बनाती है।"
+    ],
+    [
+      "Set",
+      "गुणसूत्र समुच्चय",
+      "Mitotic daughters retain the parent cell's chromosome number.",
+      "समसूत्री संतति कोशिकाएँ जनक की गुणसूत्र संख्या बनाए रखती हैं।"
+    ]
+  ],
+  "2.17": [
+    [
+      "Parent",
+      "जनक कोशिका",
+      "A diploid body cell enters mitosis after copying its DNA.",
+      "द्विगुणित देह कोशिका DNA की प्रतिलिपि बनाकर समसूत्री में प्रवेश करती है।"
+    ],
+    [
+      "Prophase",
+      "प्रोफेज़",
+      "Chromatin condenses and the mitotic spindle begins to organise.",
+      "क्रोमैटिन संघनित होता है और समसूत्री तर्कु संगठित होने लगता है।"
+    ],
+    [
+      "Metaphase",
+      "मेटाफेज़",
+      "Duplicated chromosomes align at the cell's equatorial plane.",
+      "द्विगुणित गुणसूत्र कोशिका के मध्य तल पर पंक्तिबद्ध होते हैं।"
+    ],
+    [
+      "Anaphase",
+      "एनाफेज़",
+      "Sister chromatids separate and move toward opposite poles.",
+      "समान क्रोमैटिड अलग होकर विपरीत ध्रुवों की ओर चलते हैं।"
+    ],
+    [
+      "Daughter",
+      "दो संतति कोशिकाएँ",
+      "Cytokinesis yields two daughter cells with the same diploid chromosome set.",
+      "कोशिकाद्रव्य-विभाजन से समान द्विगुणित समुच्चय वाली दो संतति कोशिकाएँ बनती हैं।"
+    ]
+  ],
+  "2.18": [
+    [
+      "Parent",
+      "जनक जनन कोशिका",
+      "A diploid germ-line cell copies its DNA once before meiosis.",
+      "द्विगुणित जनन-वंश कोशिका अर्धसूत्री से पहले एक बार DNA की प्रतिलिपि बनाती है।"
+    ],
+    [
+      "Homologous",
+      "समजात गुणसूत्र",
+      "Maternal and paternal homologues pair during prophase I.",
+      "मातृ और पितृ समजात गुणसूत्र प्रोफेज़ I में युग्मित होते हैं।"
+    ],
+    [
+      "Crossover",
+      "क्रॉसओवर",
+      "Homologous chromosomes exchange corresponding segments and create new allele combinations.",
+      "समजात गुणसूत्र संगत खंड बदलकर नए ऐलील संयोजन बनाते हैं।"
+    ],
+    [
+      "Haploid",
+      "अर्धगुणित",
+      "Two divisions without a second DNA replication halve the chromosome number.",
+      "दूसरे DNA प्रतिकृतिकरण के बिना दो विभाजन गुणसूत्र संख्या आधी करते हैं।"
+    ],
+    [
+      "Gamete",
+      "युग्मक",
+      "Meiosis forms four haploid daughter cells; in animals these become gametes or their precursors.",
+      "अर्धसूत्री चार अर्धगुणित संतति कोशिकाएँ बनाती है; जन्तुओं में ये युग्मक या उनके पूर्ववर्ती बनती हैं।"
+    ]
+  ],
+  "2.19": [
+    [
+      "Parent",
+      "द्विगुणित जनक",
+      "Body cells carry two chromosome sets, one originally from each parent.",
+      "देह कोशिकाओं में दो गुणसूत्र समुच्चय होते हैं, मूलतः प्रत्येक जनक से एक।"
+    ],
+    [
+      "Homologous",
+      "समजात युग्म",
+      "Homologous chromosomes carry corresponding genes but may carry different alleles.",
+      "समजात गुणसूत्रों पर संगत जीन होते हैं पर ऐलील भिन्न हो सकते हैं।"
+    ],
+    [
+      "Crossover",
+      "आनुवंशिक विविधता",
+      "Meiotic recombination and independent assortment vary haploid combinations.",
+      "अर्धसूत्री पुनर्संयोजन और स्वतंत्र अपव्यूहन अर्धगुणित संयोजनों में विविधता लाते हैं।"
+    ],
+    [
+      "Haploid",
+      "अर्धगुणित युग्मक",
+      "Meiosis reduces 2n to n so fertilisation will not double the chromosome number.",
+      "अर्धसूत्री 2n को n करती है ताकि निषेचन से संख्या दोगुनी न हो।"
+    ],
+    [
+      "Gamete",
+      "निषेचन और युग्मज",
+      "Fusion of n egg and n sperm restores the species-specific 2n zygote.",
+      "n अंडाणु और n शुक्राणु के मिलन से जाति-विशिष्ट 2n युग्मज पुनः बनता है।"
+    ]
+  ],
+  "2.20": [
+    [
+      "Carbohydrate",
+      "कार्बोहाइड्रेट",
+      "Sugars and starch provide readily mobilised or stored chemical energy.",
+      "शर्करा और स्टार्च तुरंत उपलब्ध या संचित रासायनिक ऊर्जा देते हैं।"
+    ],
+    [
+      "Protein",
+      "प्रोटीन",
+      "Proteins act as enzymes, structural components, receptors and transporters.",
+      "प्रोटीन एंजाइम, संरचनात्मक भाग, ग्राही और वाहक के रूप में कार्य करते हैं।"
+    ],
+    [
+      "Lipid",
+      "लिपिड",
+      "Lipids build membranes and provide concentrated long-term energy stores.",
+      "लिपिड झिल्लियाँ बनाते और दीर्घकालीन सांद्रित ऊर्जा भंडार देते हैं।"
+    ],
+    [
+      "Nucleic acid",
+      "न्यूक्लिक अम्ल",
+      "DNA stores hereditary instructions and RNA helps express them.",
+      "DNA आनुवंशिक निर्देश रखता है और RNA उनके अभिव्यक्त होने में मदद करता है।"
+    ]
+  ],
+  "2.21": [
+    [
+      "Normal division",
+      "सामान्य विभाजन",
+      "Healthy tissues balance cell production with cell loss and available space.",
+      "स्वस्थ ऊतक कोशिका-उत्पादन को कोशिका-क्षय और उपलब्ध स्थान से संतुलित रखते हैं।"
+    ],
+    [
+      "Checkpoint",
+      "जाँच-बिंदु",
+      "Cell-cycle checkpoints pause division when growth signals or DNA are unsuitable.",
+      "वृद्धि संकेत या DNA अनुपयुक्त होने पर कोशिका-चक्र जाँच-बिंदु विभाजन रोकते हैं।"
+    ],
+    [
+      "Mutation",
+      "उत्परिवर्तन",
+      "Accumulated DNA changes can disable checkpoint and repair controls.",
+      "संचित DNA परिवर्तन जाँच-बिंदु और मरम्मत नियंत्रण निष्क्रिय कर सकते हैं।"
+    ],
+    [
+      "Tumour",
+      "ट्यूमर",
+      "Uncontrolled division can produce an abnormal mass of cells called a tumour.",
+      "अनियंत्रित विभाजन से कोशिकाओं का असामान्य पुंज, ट्यूमर, बन सकता है।"
+    ],
+    [
+      "Therapy",
+      "उपचार",
+      "Clinical care may combine surgery, radiotherapy and chemotherapy.",
+      "चिकित्सकीय देखभाल में शल्य चिकित्सा, विकिरण चिकित्सा और कीमोथेरेपी संयुक्त हो सकती हैं।"
+    ]
+  ]
+}

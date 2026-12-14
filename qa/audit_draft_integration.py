@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Audit every runtime draft mapping, rollout row, label entry, and 2D asset.
 
-Checks:
-- All 288 rollout rows in ROLLOUT_STATUS.csv across all 33 chapters
-- Exact chapter-qualified section keys & supplemental image order vs EVRASTER
-- All 288 runtime JPEGs in assets/2d/<chapter>/*.jpg (1408x768 verified)
-- Exact 296-key / 681-hotspot parity with src/label_data.json
-- All unique runtime-mapped shared WebPs, including ZIP and local HTTP byte parity
-- Optional eduverse-publish.zip and local HTTP (:8080) byte-for-byte parity
+Checks two deliberately different scopes:
+- Preserved legacy snapshot: all 288 ROLLOUT_STATUS.csv rows across 33 chapters,
+  exact legacy EVRASTER keys/order, 296 composite 1408x768 JPEGs and 681 hotspots.
+- Active reader: all 404 realistic WebP plates across 327 plated sections + 18 explicit visual policies,
+  decoded against plateMeta, plus optional ZIP and local HTTP byte parity.
+ROLLOUT_STATUS.csv is a human historical snapshot (26 curated Carbon/Light
+sections and 31 expanded Tissues sections are intentionally outside its 288
+rows); it is never treated as the active runtime section universe.
 """
 from pathlib import Path
 import argparse
@@ -15,11 +16,15 @@ import csv
 import hashlib
 import json
 import struct
+import sys
 import urllib.error
 import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from plate_formats import ALLOWED_EXTENSIONS, image_size
+
 BASE = ROOT if (ROOT / "ROLLOUT_STATUS.csv").exists() else (ROOT.parent / "eduverse_2d_assets")
 TOPIC_AUDIT = (ROOT / "eduverse_topic_audit") if (ROOT / "eduverse_topic_audit").exists() else (ROOT.parent / "eduverse_topic_audit")
 parser = argparse.ArgumentParser(description=__doc__)
@@ -87,16 +92,31 @@ assert len(refs) == len(set(refs)) == 296
 assert set(short_keys) == set(label_data.keys()), "Mismatch between EVRASTER assets and label_data.json"
 
 realistic = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
-webp_refs = set()
-for sections in realistic["assets"].values():
-    for files in sections.values():
+realistic_refs = set()
+realistic_sections = set()
+plate_meta = realistic.get("plateMeta") or {}
+for chapter, sections in realistic["assets"].items():
+    for section, files in sections.items():
+        assert files, f"Empty active plate list: {chapter}/{section}"
+        realistic_sections.add((chapter, section))
         for name in files:
             path = Path(name)
-            assert len(path.parts) == 2 and path.parts[0] == "rx" and path.suffix == ".webp" and path.as_posix() == name, name
+            assert (len(path.parts) == 2 and path.parts[0] == "rx" and
+                    path.suffix.lower() in ALLOWED_EXTENSIONS and path.as_posix() == name), name
             ref = "assets/2d/" + name
-            assert (ROOT / ref).is_file() and not (ROOT / ref).is_symlink(), ref
-            webp_refs.add(ref)
-assert webp_refs, "No mapped shared WebPs"
+            f = ROOT / ref
+            assert f.is_file() and not f.is_symlink(), ref
+            kind, width, height = image_size(f.read_bytes(), name)
+            meta = plate_meta.get(name) or {}
+            assert (meta.get("format"), meta.get("width"), meta.get("height")) == (kind, width, height), name
+            realistic_refs.add(ref)
+policy_universe = {(w, sec) for w, rows in (realistic.get("sectionVisualPolicy") or {}).items() for sec in rows}
+realistic_universe = realistic_sections | policy_universe
+assert len(realistic["assets"]) == 33 and len(realistic_universe) == 345 and len(realistic_sections) == 327
+assert len(realistic_refs) == 404, f"Expected 404 active plates, got {len(realistic_refs)}"
+assert keys <= realistic_universe, "Legacy snapshot contains a section absent from the active/policy register"
+outside_snapshot = len(realistic_universe - keys)
+assert outside_snapshot == 57, f"Expected 26 curated + 31 expanded sections outside snapshot, got {outside_snapshot}"
 
 zpath = args.zip
 if args.require_zip:
@@ -106,15 +126,23 @@ if zpath.exists():
         assert z.testzip() is None
         names = z.namelist()
         assert len(names) == len(set(names)), "Duplicate ZIP entries"
-        assert set(refs) == {n for n in names if n.startswith("assets/2d/") and n.endswith(".jpg")}, "ZIP JPEG set mismatch"
-        missing = webp_refs - set(names)
-        assert not missing, f"ZIP missing {len(missing)} mapped WebPs: {sorted(missing)[:5]}"
+        assert set(refs) == {n for n in names if n.startswith("assets/2d/") and n.endswith(".jpg") and not n.startswith("assets/2d/rx/")}, "ZIP legacy JPEG set mismatch"
+        missing = realistic_refs - set(names)
+        assert not missing, f"ZIP missing {len(missing)} active plates: {sorted(missing)[:5]}"
         assert z.read("index.html") == (ROOT / "index.html").read_bytes()
         if (ROOT / "publish/index.html").exists():
             assert z.read("index.html") == (ROOT / "publish/index.html").read_bytes()
         assert z.read("review/ROLLOUT_STATUS.csv") == (BASE / "ROLLOUT_STATUS.csv").read_bytes()
         assert z.read("review/CONCEPT_TRACKER_FIRST_PASS.csv") == (TOPIC_AUDIT / "CONCEPT_TRACKER_FIRST_PASS.csv").read_bytes()
-        for ref in set(refs) | webp_refs:
+        review_evidence = {
+            "review/PLATE_APPROVAL.md": ROOT / "docs/PLATE_APPROVAL.md",
+            "review/plate_approval.json": ROOT / "src/plate_approval.json",
+            "review/tissues/license_verification.json": ROOT / "authoring/tissues_source/license_verification.json",
+            "review/tissues/asset_sources.json": ROOT / "authoring/tissues_source/asset_sources.json",
+        }
+        for target, source in review_evidence.items():
+            assert target in names and z.read(target) == source.read_bytes(), f"ZIP review evidence mismatch: {target}"
+        for ref in set(refs) | realistic_refs:
             assert z.read(ref) == (ROOT / ref).read_bytes(), f"ZIP content mismatch: {ref}"
 
 http_checked = False
@@ -125,14 +153,16 @@ if not args.no_http:
         root_bytes = None
     if root_bytes is not None:
         assert root_bytes == (ROOT / "index.html").read_bytes()
-        for ref in sorted(set(refs) | webp_refs):
+        for ref in sorted(set(refs) | realistic_refs):
             assert urllib.request.urlopen("http://127.0.0.1:8080/" + ref, timeout=5).read() == (ROOT / ref).read_bytes(), ref
         http_checked = True
 
 print(
-    f"PASS: {len(keys)} mapped spreads in {len(assets)} chapters; "
-    f"{len(refs)} 1408x768 JPEGs; {sum(len(v) for v in label_data.values())} bilingual hotspots; {len(webp_refs)} unique mapped WebPs; "
-    f"ZIP={'verified (JPEGs + mapped WebPs)' if zpath.exists() else 'skipped'}; "
+    f"PASS audit_draft_integration: legacy snapshot {len(keys)} spreads / {len(assets)} chapters · "
+    f"{len(refs)} 1408x768 JPEGs · {sum(len(v) for v in label_data.values())} hotspots · "
+    f"{outside_snapshot} active sections intentionally outside snapshot (26 curated + 31 expanded Tissues); "
+    f"active reader {len(realistic_refs)} native-format plates / {len(realistic_sections)} plated + {len(realistic_universe-realistic_sections)} hold/text sections; "
+    f"ZIP={'verified (legacy JPEGs + active plates)' if zpath.exists() else 'skipped'}; "
     f"HTTP(:8080)={'verified' if http_checked else 'skipped'}."
 )
 print("Index SHA-256:", hashlib.sha256((ROOT / "index.html").read_bytes()).hexdigest())

@@ -1,0 +1,1798 @@
+{
+  "3.1": [
+    [
+      "Cell",
+      "कोशिका",
+      "The basic living unit that specialises before joining similar cells in a tissue.",
+      "मूल जीवित इकाई जो विशिष्ट होकर समान कोशिकाओं के साथ ऊतक बनाती है।"
+    ],
+    [
+      "Tissue",
+      "ऊतक",
+      "A cooperating group of structurally similar cells that performs one shared function.",
+      "संरचना में समान कोशिकाओं का सहयोगी समूह जो एक साझा कार्य करता है।"
+    ],
+    [
+      "Organ",
+      "अंग",
+      "A distinct body part formed by different tissues working together, such as a leaf or heart.",
+      "भिन्न ऊतकों के सहयोग से बना विशिष्ट शरीर-भाग, जैसे पत्ती या हृदय।"
+    ],
+    [
+      "System",
+      "अंग-तंत्र",
+      "Several organs coordinating one major function, such as digestion or transport.",
+      "एक प्रमुख कार्य के लिए समन्वित होने वाले अनेक अंग, जैसे पाचन या परिवहन तंत्र।"
+    ]
+  ],
+  "3.2": [
+    [
+      "Plant cell",
+      "पादप कोशिका",
+      "A photosynthetic cell with a rigid cellulose wall suited to support and storage.",
+      "दृढ़ सेलूलोज़ भित्ति वाली प्रकाश-संश्लेषी कोशिका जो आधार और संचय के लिए उपयुक्त है।"
+    ],
+    [
+      "Cell wall",
+      "कोशिका भित्ति",
+      "The non-living rigid layer outside a plant cell membrane that gives shape and protection.",
+      "पादप कोशिका-झिल्ली के बाहर स्थित निर्जीव दृढ़ परत जो आकार और सुरक्षा देती है।"
+    ],
+    [
+      "Animal cell",
+      "जन्तु कोशिका",
+      "A flexible cell without a cellulose wall, suited to contraction, conduction or secretion.",
+      "सेलूलोज़ भित्ति रहित लचीली कोशिका जो संकुचन, संचार या स्रावण के लिए उपयुक्त है।"
+    ],
+    [
+      "Movement",
+      "गति",
+      "A change in position or shape produced especially by contractile animal tissues.",
+      "मुख्यतः जन्तुओं की संकुचनशील ऊतक कोशिकाओं द्वारा उत्पन्न स्थान या आकार का परिवर्तन।"
+    ]
+  ],
+  "3.3": [
+    [
+      "Cell",
+      "कोशिका",
+      "The lowest organisational level; one cell performs every life process in an amoeba.",
+      "संगठन का मूल स्तर; अमीबा में एक ही कोशिका सभी जैविक क्रियाएँ करती है।"
+    ],
+    [
+      "Tissue",
+      "ऊतक",
+      "The organisational level at which similar cells share one specialised task.",
+      "वह संगठन-स्तर जिस पर समान कोशिकाएँ एक विशिष्ट कार्य साझा करती हैं।"
+    ],
+    [
+      "Organ",
+      "अंग",
+      "The level formed when two or more tissue types cooperate in one body structure.",
+      "वह स्तर जिसमें दो या अधिक ऊतक-प्रकार एक शरीर-संरचना में मिलकर कार्य करते हैं।"
+    ],
+    [
+      "System",
+      "अंग-तंत्र",
+      "The level at which related organs coordinate a body-wide function.",
+      "वह स्तर जिस पर संबंधित अंग पूरे शरीर के किसी कार्य को समन्वित करते हैं।"
+    ],
+    [
+      "Organism",
+      "जीव",
+      "The complete individual formed by all organ systems functioning together.",
+      "सभी अंग-तंत्रों के संयुक्त कार्य से बना सम्पूर्ण जीवित व्यक्ति।"
+    ]
+  ],
+  "3.4": [
+    [
+      "Meristem",
+      "विभज्योतक",
+      "Undifferentiated plant tissue whose small, thin-walled cells divide actively.",
+      "अविभेदित पादप ऊतक जिसकी छोटी, पतली भित्ति वाली कोशिकाएँ सक्रिय रूप से विभाजित होती हैं।"
+    ],
+    [
+      "Apical",
+      "शीर्षस्थ",
+      "The meristem at root and shoot tips that adds cells for primary growth in length.",
+      "मूल और प्ररोह शीर्षों का विभज्योतक जो लंबाई की प्राथमिक वृद्धि के लिए कोशिकाएँ जोड़ता है।"
+    ],
+    [
+      "Intercalary",
+      "अंतर्वेशी",
+      "The meristem near nodes or internode bases that supports regrowth and internode elongation.",
+      "पर्व या अंतःपर्व के आधार के निकट स्थित विभज्योतक जो पुनर्वृद्धि और अंतःपर्व-विस्तार कराता है।"
+    ],
+    [
+      "Lateral",
+      "पार्श्व",
+      "The cylindrical meristem along the sides of stems and roots that increases girth.",
+      "तने और जड़ के पार्श्व में स्थित बेलनाकार विभज्योतक जो मोटाई बढ़ाता है।"
+    ]
+  ],
+  "3.5": [
+    [
+      "Jar A: intact tips",
+      "जार ए: अछूते शीर्ष",
+      "The comparison bulb whose apical meristems remain present throughout the investigation.",
+      "तुलना-कन्द जिसके शीर्षस्थ विभज्योतक पूरी जाँच में सुरक्षित रहते हैं।"
+    ],
+    [
+      "Jar B: cut tips",
+      "जार बी: कटे शीर्ष",
+      "The experimental bulb whose terminal 1 cm of each root is removed on Day 3.",
+      "प्रयोग-कन्द जिसकी प्रत्येक जड़ का अग्रभाग तीसरे दिन हटाया जाता है।"
+    ],
+    [
+      "Independent variable",
+      "स्वतंत्र चर",
+      "The one deliberate difference between jars: whether the root tips are cut or left intact.",
+      "दोनों जारों में जानबूझकर किया गया एकमात्र अंतर: मूल शीर्ष कटे हैं या अछूते हैं।"
+    ],
+    [
+      "Root length",
+      "मूल लंबाई",
+      "The dependent measurement in centimetres from the base of the bulb on each observation day.",
+      "प्रत्येक अवलोकन-दिन कन्द के आधार से सेंटीमीटर में मापा जाने वाला निर्भर माप।"
+    ],
+    [
+      "Fair comparison",
+      "निष्पक्ष तुलना",
+      "Water, bulb condition and environment are kept alike so the tip treatment explains the difference.",
+      "जल, कन्द की दशा और वातावरण समान रखे जाते हैं ताकि अंतर का कारण शीर्ष-उपचार ही हो।"
+    ]
+  ],
+  "3.6": [
+    [
+      "Plant morphology",
+      "पादप आकारिकी",
+      "The branch of botany that studies the external form and arrangement of plant parts.",
+      "वनस्पतिशास्त्र की शाखा जो पादप-भागों के बाहरी रूप और व्यवस्था का अध्ययन करती है।"
+    ],
+    [
+      "Plant anatomy",
+      "पादप शारीरिकी",
+      "The branch that studies the internal arrangement of cells and tissues in plant organs.",
+      "वह शाखा जो पादप-अंगों में कोशिकाओं और ऊतकों की आंतरिक व्यवस्था का अध्ययन करती है।"
+    ],
+    [
+      "Western Ghats",
+      "पश्चिमी घाट",
+      "The biologically rich mountain region whose forests are described in Hasuru Honnu.",
+      "जैव-विविधता से समृद्ध पर्वत-क्षेत्र जिसके वनों का हसुरु होन्नु में वर्णन है।"
+    ],
+    [
+      "Hasuru Honnu",
+      "हसुरु होन्नु",
+      "Swamy’s Kannada work combining a forest excursion, science, satire, folklore and conservation.",
+      "स्वामी की कन्नड़ रचना जिसमें वन-यात्रा, विज्ञान, व्यंग्य, लोककथा और संरक्षण मिलते हैं।"
+    ],
+    [
+      "Sahitya Akademi Award",
+      "साहित्य अकादमी पुरस्कार",
+      "The literary honour received by Hasuru Honnu in 1978.",
+      "1978 में हसुरु होन्नु को प्राप्त साहित्यिक सम्मान।"
+    ]
+  ],
+  "3.7": [
+    [
+      "Horizontal axis: days",
+      "क्षैतिज अक्ष: दिन",
+      "The time variable plotted from Day 1 through Day 7.",
+      "दिन 1 से दिन 7 तक अंकित समय-चर।"
+    ],
+    [
+      "Vertical axis: root length",
+      "ऊर्ध्व अक्ष: मूल लंबाई",
+      "The measured length in centimetres from the base of the bulb.",
+      "कन्द के आधार से सेंटीमीटर में मापी गई लंबाई।"
+    ],
+    [
+      "Rising Jar A line",
+      "जार ए की बढ़ती रेखा",
+      "Positive slope across all seven days shows continued elongation with intact meristems.",
+      "सातों दिनों की धनात्मक ढाल अछूते विभज्योतक के साथ सतत दीर्घीकरण दिखाती है।"
+    ],
+    [
+      "Flat Jar B line",
+      "जार बी की समतल रेखा",
+      "Zero slope after Day 3 shows no further length increase once tips are removed.",
+      "दिन 3 के बाद शून्य ढाल शीर्ष हटने पर लंबाई में आगे वृद्धि न होना दिखाती है।"
+    ],
+    [
+      "Divergence after treatment",
+      "उपचार के बाद अंतर",
+      "The separation between curves is the evidence linked to cutting the tips.",
+      "दोनों वक्रों के बीच अलगाव शीर्ष काटने से जुड़ा प्रमाण है।"
+    ]
+  ],
+  "3.8": [
+    [
+      "Shoot apical meristem",
+      "प्ररोह शीर्षस्थ विभज्योतक",
+      "Actively dividing cells at the shoot apex that produce primary growth in stem length.",
+      "प्ररोहाग्र की सक्रिय विभाजित कोशिकाएँ जो तने की लंबाई में प्राथमिक वृद्धि कराती हैं।"
+    ],
+    [
+      "Young shoot",
+      "युवा प्ररोह",
+      "The aerial axis bearing young leaves and elongating from its tip.",
+      "युवा पत्तियाँ धारण करने वाला वायवीय अक्ष जो अपने शीर्ष से लंबा होता है।"
+    ],
+    [
+      "Root apical meristem",
+      "मूल शीर्षस्थ विभज्योतक",
+      "Actively dividing cells near the root tip responsible for growth in root length.",
+      "मूलाग्र के निकट सक्रिय विभाजित कोशिकाएँ जो जड़ की लंबाई बढ़ाती हैं।"
+    ],
+    [
+      "Soil zone",
+      "मृदा-क्षेत्र",
+      "The medium through which the lengthening root grows while anchoring the sapling.",
+      "वह माध्यम जिसमें लंबी होती जड़ बढ़ती है और पौधे को थामती है।"
+    ]
+  ],
+  "3.9": [
+    [
+      "Ring",
+      "वलय",
+      "A concentric layer of lateral meristem and the new tissue it forms around a stem.",
+      "तने के चारों ओर पार्श्व विभज्योतक और उससे बने नए ऊतक की संकेन्द्रित परत।"
+    ],
+    [
+      "Circumference",
+      "परिधि",
+      "The distance around the stem cross-section along which lateral meristem is arranged.",
+      "तने के अनुप्रस्थ काट के चारों ओर की दूरी जिसके अनुदिश पार्श्व विभज्योतक व्यवस्थित होता है।"
+    ],
+    [
+      "Girth",
+      "मोटाई",
+      "The stem's thickness, increased when lateral meristem adds cells inward and outward.",
+      "तने की चौड़ाई, जो पार्श्व विभज्योतक के भीतर और बाहर कोशिकाएँ जोड़ने से बढ़ती है।"
+    ],
+    [
+      "Annual ring",
+      "वार्षिक वलय",
+      "A visible wood band recording one season's early and late xylem growth.",
+      "काठ की दृश्य परत जो एक मौसम की प्रारंभिक और उत्तर जाइलम-वृद्धि दर्शाती है।"
+    ],
+    [
+      "Age",
+      "आयु",
+      "The approximate number of years a woody stem has grown, inferred from annual rings.",
+      "वार्षिक वलयों से अनुमानित काष्ठीय तने की वृद्धि के वर्षों की संख्या।"
+    ]
+  ],
+  "3.10": [
+    [
+      "Node",
+      "पर्व",
+      "The stem point bearing a leaf or bud from which a new branch can develop.",
+      "तने का वह बिंदु जहाँ पत्ती या कलिका होती है और जहाँ से नई शाखा विकसित हो सकती है।"
+    ],
+    [
+      "Internode",
+      "अंतःपर्व",
+      "The stem segment between two consecutive nodes, with meristem near its base in grasses.",
+      "दो क्रमागत पर्वों के बीच का तना-खंड जिसके आधार के निकट घासों में विभज्योतक होता है।"
+    ],
+    [
+      "Cut tip",
+      "कटा शीर्ष",
+      "The removed shoot apex; its loss can release lateral buds to form branches.",
+      "हटाया गया प्ररोह-शीर्ष; इसके हटने से पार्श्व कलिकाएँ शाखाएँ बना सकती हैं।"
+    ],
+    [
+      "Regrowth",
+      "पुनर्वृद्धि",
+      "Fresh growth after cutting or grazing, driven by surviving meristematic regions.",
+      "कटने या चरने के बाद सुरक्षित विभज्योतक क्षेत्रों से होने वाली नई वृद्धि।"
+    ],
+    [
+      "Bushy",
+      "झाड़ीदार",
+      "The densely branched form of a repeatedly trimmed hedge.",
+      "बार-बार काटी गई बाड़ का घनी शाखाओं वाला रूप।"
+    ]
+  ],
+  "3.11": [
+    [
+      "Meristematic cell",
+      "विभज्योतक कोशिका",
+      "A small thin-walled cell with dense cytoplasm and a large nucleus that can divide repeatedly.",
+      "घना कोशिकाद्रव्य और बड़ा केंद्रक रखने वाली छोटी पतली-भित्ति की कोशिका जो बारंबार विभाजित होती है।"
+    ],
+    [
+      "Retained division",
+      "विभाजन-क्षमता बनी रहना",
+      "Some daughter cells remain meristematic and sustain the growth zone.",
+      "कुछ संतति कोशिकाएँ विभज्योतक बनी रहकर वृद्धि-क्षेत्र को चालू रखती हैं।"
+    ],
+    [
+      "Differentiation",
+      "विभेदन",
+      "Loss of division capacity accompanied by specialised structure and function.",
+      "विशिष्ट संरचना और कार्य के साथ विभाजन-क्षमता का समाप्त होना।"
+    ],
+    [
+      "Permanent tissue",
+      "स्थायी ऊतक",
+      "A tissue whose differentiated cells perform specialised roles such as storage, support or conduction.",
+      "ऐसा ऊतक जिसकी विभेदित कोशिकाएँ संचय, आधार या संवहन जैसी विशिष्ट भूमिका करती हैं।"
+    ],
+    [
+      "Living or dead at maturity",
+      "परिपक्वता पर जीवित या मृत",
+      "Maturity state depends on tissue type: parenchyma lives while most sclerenchyma is dead.",
+      "परिपक्व अवस्था ऊतक पर निर्भर है: पैरेन्काइमा जीवित और अधिकांश स्क्लेरेन्काइमा मृत होता है।"
+    ]
+  ],
+  "3.12": [
+    [
+      "Cuticle and epidermis",
+      "क्यूटिकल और एपिडर्मिस",
+      "The outer protective boundary that limits injury and water loss.",
+      "बाहरी सुरक्षात्मक सीमा जो चोट और जल-हानि घटाती है।"
+    ],
+    [
+      "Ground tissue",
+      "मूलभूत ऊतक",
+      "Parenchyma, collenchyma and sclerenchyma occupying the regions between dermal and vascular tissues.",
+      "त्वचीय और संवहनी ऊतकों के बीच स्थित पैरेन्काइमा, कोलेन्काइमा और स्क्लेरेन्काइमा।"
+    ],
+    [
+      "Vascular bundle",
+      "संवहन-पुल",
+      "An organised strand containing xylem and phloem for long-distance transport.",
+      "दूर-परिवहन के लिए जाइलम और फ्लोएम से बना संगठित पुल।"
+    ],
+    [
+      "Phloem outside",
+      "बाहर की ओर फ्लोएम",
+      "The food-conducting portion positioned toward the outside of a sunflower vascular bundle.",
+      "सूरजमुखी के संवहन-पुल में बाहर की ओर स्थित भोजन-संवहनी भाग।"
+    ],
+    [
+      "Xylem inside",
+      "भीतर की ओर जाइलम",
+      "The water-conducting and strengthening portion positioned toward the stem interior.",
+      "तने के भीतर की ओर स्थित जल-संवहनी और दृढ़ता देने वाला भाग।"
+    ]
+  ],
+  "3.13": [
+    [
+      "Epidermis",
+      "एपिडर्मिस",
+      "The single outermost layer of flat cells covering and protecting plant organs.",
+      "पादप अंगों को ढकने और उनकी रक्षा करने वाली चपटी कोशिकाओं की सबसे बाहरी एकल परत।"
+    ],
+    [
+      "Cuticle",
+      "क्यूटिकल",
+      "The waterproof waxy cutin coating on aerial epidermis that restricts evaporation.",
+      "वायवीय एपिडर्मिस पर क्यूटिन का जलरोधी मोमी आवरण जो वाष्पीकरण घटाता है।"
+    ],
+    [
+      "Root hair",
+      "मूलरोम",
+      "A slender epidermal outgrowth that enlarges the root's absorptive surface.",
+      "एपिडर्मल कोशिका का पतला प्रवर्ध जो जड़ का अवशोषी पृष्ठ-क्षेत्र बढ़ाता है।"
+    ],
+    [
+      "Stomata",
+      "रंध्र",
+      "Adjustable epidermal pores, mainly in leaves, for gas exchange and water-vapour loss.",
+      "मुख्यतः पत्तियों की एपिडर्मिस के नियंत्रित छिद्र जो गैस-विनिमय और जल-वाष्प हानि कराते हैं।"
+    ],
+    [
+      "Pull",
+      "वाष्पोत्सर्जन खिंचाव",
+      "The upward tension generated by transpiration that helps draw xylem water toward leaves.",
+      "वाष्पोत्सर्जन से बना ऊपर की ओर खिंचाव जो जाइलम के जल को पत्तियों तक खींचने में सहायता करता है।"
+    ]
+  ],
+  "3.14": [
+    [
+      "Parenchyma",
+      "पैरेन्काइमा",
+      "A living simple permanent tissue specialised for storage, photosynthesis and basic support.",
+      "संचय, प्रकाश-संश्लेषण और सामान्य आधार के लिए विशिष्ट जीवित सरल स्थायी ऊतक।"
+    ],
+    [
+      "Thin wall",
+      "पतली भित्ति",
+      "The mainly cellulose, flexible wall that permits exchange and growth in parenchyma cells.",
+      "मुख्यतः सेलूलोज़ की लचीली भित्ति जो पैरेन्काइमा कोशिकाओं में विनिमय और वृद्धि देती है।"
+    ],
+    [
+      "Chloroplast",
+      "क्लोरोप्लास्ट",
+      "The chlorophyll-containing organelle that converts light energy into food in green parenchyma.",
+      "क्लोरोफिल युक्त कोशिकांग जो हरे पैरेन्काइमा में प्रकाश-ऊर्जा से भोजन बनाता है।"
+    ],
+    [
+      "Starch",
+      "स्टार्च",
+      "The insoluble storage carbohydrate deposited in parenchyma cells of roots, stems and fruits.",
+      "अघुलनशील संचय कार्बोहाइड्रेट जो जड़, तने और फलों की पैरेन्काइमा कोशिकाओं में जमा होता है।"
+    ],
+    [
+      "Air space",
+      "वायु-रिक्त स्थान",
+      "A large intercellular air cavity in aquatic parenchyma that provides buoyancy and gas diffusion.",
+      "जलीय पैरेन्काइमा की बड़ी अंतःकोशिकीय वायु-गुहा जो प्लवन और गैस-विसरण देती है।"
+    ]
+  ],
+  "3.15": [
+    [
+      "Collenchyma",
+      "कोलेन्काइमा",
+      "A living simple permanent tissue providing flexible mechanical support to growing plant parts.",
+      "बढ़ते पादप-भागों को लचीला यांत्रिक आधार देने वाला जीवित सरल स्थायी ऊतक।"
+    ],
+    [
+      "Pectin",
+      "पेक्टिन",
+      "The wall polysaccharide deposited unevenly at collenchyma cell corners.",
+      "वह भित्ति-पॉलीसैकेराइड जो कोलेन्काइमा कोशिकाओं के कोनों पर असमान रूप से जमा होता है।"
+    ],
+    [
+      "Thick corner",
+      "मोटा कोना",
+      "The reinforced cell-wall junction that strengthens collenchyma without making it rigid.",
+      "कोशिका-भित्तियों का मज़बूत संयोग-कोना जो कोलेन्काइमा को कठोर किए बिना शक्ति देता है।"
+    ],
+    [
+      "Flexibility",
+      "लचीलापन",
+      "The capacity of living collenchyma to bend and stretch as stems and petioles move.",
+      "जीवित कोलेन्काइमा की तने और पर्णवृंत की गति के साथ मुड़ने तथा खिंचने की क्षमता।"
+    ],
+    [
+      "Support",
+      "आधार",
+      "The mechanical resistance that holds young stems and leaf veins upright yet bendable.",
+      "वह यांत्रिक सहारा जो युवा तनों और पर्ण-शिराओं को सीधा परंतु मुड़ने योग्य रखता है।"
+    ]
+  ],
+  "3.16": [
+    [
+      "Sclerenchyma",
+      "स्क्लेरेन्काइमा",
+      "A strengthening simple permanent tissue whose mature cells usually have thick, lignified walls.",
+      "शक्ति देने वाला सरल स्थायी ऊतक जिसकी परिपक्व कोशिकाओं की भित्तियाँ सामान्यतः मोटी और लिग्निन-युक्त होती हैं।"
+    ],
+    [
+      "Lignin",
+      "लिग्निन",
+      "A complex wall polymer that makes sclerenchyma and wood stiff and resistant to compression.",
+      "जटिल भित्ति-बहुलक जो स्क्लेरेन्काइमा और लकड़ी को कठोर तथा दाब-प्रतिरोधी बनाता है।"
+    ],
+    [
+      "Thick wall",
+      "मोटी भित्ति",
+      "The heavily thickened secondary wall that remains functional for support after the cell dies.",
+      "अत्यधिक मोटी द्वितीयक भित्ति जो कोशिका की मृत्यु के बाद भी आधार का कार्य करती है।"
+    ],
+    [
+      "Fibre",
+      "तंतु",
+      "A long, narrow, pointed sclerenchyma cell that provides tensile strength in bundles.",
+      "लंबी, संकरी, नुकीली स्क्लेरेन्काइमा कोशिका जो बंडलों में तनन-शक्ति देती है।"
+    ],
+    [
+      "Strength",
+      "यांत्रिक शक्ति",
+      "The ability of lignified cells and fibres to resist bending, pulling and crushing.",
+      "लिग्निन-युक्त कोशिकाओं और तंतुओं की मोड़, खिंचाव और दबाव सहने की क्षमता।"
+    ]
+  ],
+  "3.17": [
+    [
+      "Root",
+      "जड़",
+      "The entry organ from which water and dissolved soil minerals enter the xylem pathway.",
+      "वह अंग जिससे जल और घुले मृदा-खनिज जाइलम-मार्ग में प्रवेश करते हैं।"
+    ],
+    [
+      "Xylem",
+      "जाइलम",
+      "The complex conducting tissue forming a continuous water pathway through the plant.",
+      "जटिल संवहनी ऊतक जो पूरे पादप में निरंतर जल-मार्ग बनाता है।"
+    ],
+    [
+      "Tracheid",
+      "ट्रैकिड",
+      "A long, tapering dead xylem cell with lignified pitted walls for conduction and support.",
+      "लंबी, नुकीली मृत जाइलम कोशिका जिसकी लिग्निन-युक्त छिद्रदार भित्ति संवहन और आधार देती है।"
+    ],
+    [
+      "Vessel",
+      "वाहिका",
+      "A wide xylem tube made of end-to-end dead cells whose end walls are perforated or lost.",
+      "सिरे-से-सिरे जुड़ी मृत कोशिकाओं की चौड़ी जाइलम नली जिनकी अग्र-भित्तियाँ छिद्रदार या अनुपस्थित होती हैं।"
+    ],
+    [
+      "Leaf",
+      "पत्ती",
+      "The photosynthetic organ where xylem delivers water and transpiration removes water vapour.",
+      "प्रकाश-संश्लेषी अंग जहाँ जाइलम जल पहुँचाता है और वाष्पोत्सर्जन से जल-वाष्प निकलती है।"
+    ]
+  ],
+  "3.18": [
+    [
+      "Leaf",
+      "स्रोत पत्ती",
+      "The source organ that loads sugars made by photosynthesis into phloem.",
+      "स्रोत अंग जो प्रकाश-संश्लेषण से बनी शर्करा को फ्लोएम में भरता है।"
+    ],
+    [
+      "Sieve tube",
+      "चालनी नलिका",
+      "A living food-conducting column whose cells connect through perforated sieve plates.",
+      "जीवित भोजन-संवहन श्रृंखला जिसकी कोशिकाएँ छिद्रदार चालनी-पट्टिकाओं से जुड़ती हैं।"
+    ],
+    [
+      "Companion cell",
+      "सहचर कोशिका",
+      "A nucleus-containing living cell that supports a sieve-tube element and regulates sugar transfer.",
+      "केंद्रक युक्त जीवित कोशिका जो चालनी-नलिका घटक की सहायता और शर्करा स्थानांतरण नियंत्रित करती है।"
+    ],
+    [
+      "Stem",
+      "तना",
+      "The transport axis carrying phloem sap between leaves and growing or storage regions.",
+      "परिवहन-अक्ष जो पत्तियों और वृद्धि या संचय क्षेत्रों के बीच फ्लोएम-रस ले जाता है।"
+    ],
+    [
+      "Sink",
+      "सिंक",
+      "Any region that consumes or stores phloem food, such as a root, fruit or young leaf.",
+      "फ्लोएम के भोजन को उपयोग या संचित करने वाला क्षेत्र, जैसे जड़, फल या नवीन पत्ती।"
+    ]
+  ],
+  "3.19": [
+    [
+      "Dermal tissue system",
+      "त्वचीय ऊतक-तंत्र",
+      "The epidermal outer system protecting plant organs and regulating exchange with the environment.",
+      "एपिडर्मल बाहरी तंत्र जो पादप-अंगों की रक्षा और वातावरण से विनिमय नियंत्रित करता है।"
+    ],
+    [
+      "Ground tissue system",
+      "मूलभूत ऊतक-तंत्र",
+      "The internal bulk between dermal and vascular tissues, built from simple permanent tissues.",
+      "त्वचीय और संवहनी ऊतकों के बीच सरल स्थायी ऊतकों से बना आंतरिक मुख्य भाग।"
+    ],
+    [
+      "Vascular tissue system",
+      "संवहनी ऊतक-तंत्र",
+      "The connected xylem–phloem network transporting water, minerals and organic food.",
+      "जल, खनिज और कार्बनिक भोजन ले जाने वाला जुड़ा जाइलम–फ्लोएम जाल।"
+    ],
+    [
+      "Cuticle and stomata",
+      "क्यूटिकल और रंध्र",
+      "Complementary epidermal features balancing waterproofing against necessary gas exchange.",
+      "जलरोधन और आवश्यक गैस-विनिमय में संतुलन रखने वाली पूरक एपिडर्मल विशेषताएँ।"
+    ],
+    [
+      "Organ-to-organ continuity",
+      "अंगों के बीच निरंतरता",
+      "The same tissue systems continue through leaf, stem and root with organ-specific arrangements.",
+      "समान ऊतक-तंत्र पत्ती, तने और जड़ में अंग-विशिष्ट व्यवस्था के साथ निरंतर रहते हैं।"
+    ]
+  ],
+  "3.20": [
+    [
+      "Young epidermis",
+      "युवा एपिडर्मिस",
+      "The single outer protective layer present before extensive cork formation.",
+      "व्यापक कॉर्क निर्माण से पहले उपस्थित एकल बाहरी सुरक्षा-परत।"
+    ],
+    [
+      "Cork cambium",
+      "कॉर्क केम्बियम",
+      "A lateral meristem produced when cells below the epidermis resume division.",
+      "एपिडर्मिस के नीचे की कोशिकाओं के पुनः विभाजित होने से बना पार्श्व विभज्योतक।"
+    ],
+    [
+      "Cork cells",
+      "कॉर्क कोशिकाएँ",
+      "Dead, closely packed cells produced by cork cambium and impermeable to water and gases.",
+      "कॉर्क केम्बियम से बनी मृत, कसी हुई कोशिकाएँ जो जल और गैसों के लिए अभेद्य हैं।"
+    ],
+    [
+      "Tree bark",
+      "वृक्ष-छाल",
+      "The protective outer region of an older woody stem that includes cork layers.",
+      "पुराने काष्ठीय तने का सुरक्षात्मक बाहरी भाग जिसमें कॉर्क परतें सम्मिलित हैं।"
+    ]
+  ],
+  "3.21": [
+    [
+      "Sipra Guha Mukherjee",
+      "सिप्रा गुहा मुखर्जी",
+      "The scientist whose collaboration established a breakthrough anther-culture method.",
+      "वह वैज्ञानिक जिनके सहयोग से परागकोष-संवर्धन की नई उपलब्धि स्थापित हुई।"
+    ],
+    [
+      "S. C. Maheshwari",
+      "एस. सी. महेश्वरी",
+      "The collaborator in the pioneering plant tissue-culture research.",
+      "अग्रणी पादप ऊतक-संवर्धन शोध में सहयोगी वैज्ञानिक।"
+    ],
+    [
+      "Anther culture",
+      "परागकोष-संवर्धन",
+      "Laboratory culture of the pollen-bearing anther to regenerate plantlets on nutrient medium.",
+      "पोषक माध्यम पर पादप-अंकुर पुनः बनाने के लिए परागधारी परागकोष का प्रयोगशाला-संवर्धन।"
+    ],
+    [
+      "Artificial nutrient medium",
+      "कृत्रिम पोषक माध्यम",
+      "A controlled supply of nutrients and growth factors supporting cells outside the intact plant.",
+      "सम्पूर्ण पादप से बाहर कोशिकाओं को पोषक और वृद्धि-कारक देने वाला नियंत्रित माध्यम।"
+    ],
+    [
+      "Crop improvement",
+      "फसल-सुधार",
+      "Agricultural application of controlled regeneration to develop improved plant varieties.",
+      "उन्नत पादप-किस्में विकसित करने के लिए नियंत्रित पुनर्जनन का कृषि-उपयोग।"
+    ]
+  ],
+  "3.22": [
+    [
+      "Epithelial tissue",
+      "उपकला ऊतक",
+      "Closely packed covering and lining tissue involved in protection, exchange, secretion and absorption.",
+      "कसी कोशिकाओं का आवरण और अस्तर ऊतक जो सुरक्षा, विनिमय, स्रावण और अवशोषण करता है।"
+    ],
+    [
+      "Connective tissue",
+      "संयोजी ऊतक",
+      "Tissue with a characteristic matrix that connects, supports, transports or cushions other structures.",
+      "विशिष्ट आधात्री वाला ऊतक जो अन्य संरचनाओं को जोड़ता, थामता, परिवहित करता या गद्दी देता है।"
+    ],
+    [
+      "Muscular tissue",
+      "पेशी ऊतक",
+      "Contractile tissue that moves the skeleton or internal organs.",
+      "संकुचनशील ऊतक जो कंकाल या आंतरिक अंगों में गति कराता है।"
+    ],
+    [
+      "Nervous tissue",
+      "तंत्रिका ऊतक",
+      "Communication tissue made of neurons that receive, process and transmit signals.",
+      "तंत्रिका कोशिकाओं का संचार-ऊतक जो संकेत ग्रहण, संसाधन और प्रेषण करता है।"
+    ]
+  ],
+  "3.23": [
+    [
+      "Exchange",
+      "पदार्थ-विनिमय",
+      "Rapid diffusion across thin squamous epithelium in alveoli and blood capillaries.",
+      "वायुकोशों और रक्त-केशिकाओं की पतली शल्की उपकला के आर-पार तीव्र विसरण।"
+    ],
+    [
+      "Protection",
+      "सुरक्षा",
+      "A barrier against abrasion, pathogens and water loss provided by stratified epithelium.",
+      "बहुस्तरीय उपकला द्वारा घर्षण, रोगाणुओं और जल-हानि के विरुद्ध बनाई गई रक्षा-परत।"
+    ],
+    [
+      "Secretion",
+      "स्रावण",
+      "Release of useful substances by cuboidal or columnar epithelial cells arranged in glands.",
+      "ग्रंथियों में व्यवस्थित घनाकार या स्तंभाकार उपकला कोशिकाओं द्वारा उपयोगी पदार्थों का स्राव।"
+    ],
+    [
+      "Sensory",
+      "संवेदी उपकला",
+      "Ciliated epithelial cells specialised to detect stimuli such as odour molecules.",
+      "गंध के अणुओं जैसे उद्दीपन पहचानने के लिए विशिष्ट पक्ष्माभयुक्त उपकला कोशिकाएँ।"
+    ],
+    [
+      "Absorption",
+      "अवशोषण",
+      "Uptake of digested nutrients across the tall columnar epithelium lining the small intestine.",
+      "छोटी आँत को अस्तरित करने वाली लंबी स्तंभाकार उपकला से पचे पोषक तत्वों का अवशोषण।"
+    ]
+  ],
+  "3.24": [
+    [
+      "Exchange epithelium",
+      "विनिमय उपकला",
+      "A single thin squamous layer in lungs and blood vessels that shortens the diffusion distance.",
+      "फेफड़ों और रक्त-वाहिकाओं में पतली शल्की कोशिकाओं की एकल परत जो विसरण-दूरी घटाती है।"
+    ],
+    [
+      "Protective epithelium",
+      "सुरक्षात्मक उपकला",
+      "Many tightly packed cell layers in skin, mouth and oesophagus resisting abrasion and microbes.",
+      "त्वचा, मुख और ग्रासनली में कसी बहुस्तरीय कोशिकाएँ जो घर्षण और रोगाणुओं का सामना करती हैं।"
+    ],
+    [
+      "Secretory epithelium",
+      "स्रावी उपकला",
+      "Cuboidal or columnar gland cells that produce and release mucus, enzymes, hormones, sweat or saliva.",
+      "घनाकार या स्तंभाकार ग्रंथि-कोशिकाएँ जो श्लेष्मा, एंजाइम, हार्मोन, स्वेद या लार बनाकर छोड़ती हैं।"
+    ],
+    [
+      "Sensory epithelium",
+      "संवेदी उपकला",
+      "Ciliated receptor cells in nostrils, taste buds and inner ear specialised for sensory detection.",
+      "नासिका, स्वाद-कलिका और आंतरिक कर्ण में संवेदन के लिए पक्ष्माभ ग्राही कोशिकाएँ।"
+    ],
+    [
+      "Absorptive epithelium",
+      "अवशोषी उपकला",
+      "A single layer of tall cells, often with surface projections, lining the small intestine for uptake.",
+      "छोटी आँत में अवशोषण के लिए लंबी कोशिकाओं की एकल परत, जिन पर प्रायः सतही प्रवर्ध होते हैं।"
+    ]
+  ],
+  "3.25": [
+    [
+      "Plasma",
+      "प्लाज़्मा",
+      "The pale liquid matrix of blood that carries dissolved nutrients, wastes, hormones and cells.",
+      "रक्त का पीला तरल आधात्री जो घुले पोषक तत्व, अपशिष्ट, हार्मोन और कोशिकाएँ परिवहित करता है।"
+    ],
+    [
+      "RBC",
+      "लाल रक्त कोशिका",
+      "A haemoglobin-rich blood cell specialised to transport oxygen from lungs to tissues.",
+      "हीमोग्लोबिन-समृद्ध रक्त कोशिका जो फेफड़ों से ऊतकों तक ऑक्सीजन पहुँचाती है।"
+    ],
+    [
+      "WBC",
+      "श्वेत रक्त कोशिका",
+      "A defensive blood cell that engulfs pathogens or produces immune responses.",
+      "रक्षात्मक रक्त कोशिका जो रोगाणुओं को निगलती या प्रतिरक्षा-प्रतिक्रिया करती है।"
+    ],
+    [
+      "Platelet",
+      "प्लेटलेट",
+      "A tiny cytoplasmic fragment that gathers at a vessel injury and initiates clotting.",
+      "कोशिकाद्रव्य का सूक्ष्म खंड जो वाहिका-क्षति पर एकत्र होकर थक्का बनाना शुरू करता है।"
+    ],
+    [
+      "Clotting",
+      "रक्त का थक्का जमना",
+      "The sealing of a damaged vessel by a fibrin mesh that traps blood cells and limits bleeding.",
+      "क्षतिग्रस्त वाहिका को फाइब्रिन-जाल से बंद करना जो रक्त कोशिकाओं को रोककर रक्तस्राव घटाता है।"
+    ]
+  ],
+  "3.26": [
+    [
+      "Small cut and clot",
+      "छोटा कट और थक्का",
+      "An injury response in which platelets help seal the damaged vessel and limit blood loss.",
+      "चोट की प्रतिक्रिया जिसमें प्लेटलेट्स क्षतिग्रस्त वाहिका बंद कर रक्त-हानि घटाते हैं।"
+    ],
+    [
+      "Haemoglobin and RBCs",
+      "हीमोग्लोबिन और लाल रक्त कोशिकाएँ",
+      "Iron-rich red protein inside cells that transport oxygen and are replaced after roughly four months.",
+      "ऑक्सीजन ले जाने वाली कोशिकाओं में लोह-युक्त लाल प्रोटीन; कोशिकाएँ लगभग चार माह में बदलती हैं।"
+    ],
+    [
+      "WBC inflammation",
+      "श्वेत रक्त कोशिका प्रदाह",
+      "Accumulation of defensive cells at infection, producing redness, swelling and sometimes pus.",
+      "संक्रमण पर रक्षा-कोशिकाओं का जमाव जिससे लालिमा, सूजन और कभी पूय बनती है।"
+    ],
+    [
+      "Exercise oxygen demand",
+      "व्यायाम में ऑक्सीजन-माँग",
+      "Increased muscle need that drives faster breathing and greater blood flow.",
+      "पेशियों की बढ़ी आवश्यकता जो श्वसन और रक्त-प्रवाह तेज़ करती है।"
+    ],
+    [
+      "Observation and question",
+      "अवलोकन और प्रश्न",
+      "The learner’s own record made before comparing it with the supplied explanation.",
+      "दी गई व्याख्या से तुलना करने से पहले सीखने वाले का स्वयं का अभिलेख।"
+    ]
+  ],
+  "3.27": [
+    [
+      "Bone",
+      "अस्थि",
+      "A rigid living connective tissue that supports the body and protects delicate organs.",
+      "दृढ़ जीवित संयोजी ऊतक जो शरीर को आधार और कोमल अंगों को सुरक्षा देता है।"
+    ],
+    [
+      "Hard matrix",
+      "कठोर आधात्री",
+      "The mineralised non-living material around bone cells that resists compression.",
+      "अस्थि कोशिकाओं के चारों ओर का खनिज-युक्त निर्जीव पदार्थ जो दाब का विरोध करता है।"
+    ],
+    [
+      "Calcium",
+      "कैल्शियम",
+      "A mineral component of bone salts that gives the matrix hardness and strength.",
+      "अस्थि-लवणों का खनिज घटक जो आधात्री को कठोरता और शक्ति देता है।"
+    ],
+    [
+      "Cartilage",
+      "उपास्थि",
+      "A firm but flexible connective tissue with cells embedded in a softer gel-like matrix.",
+      "दृढ़ परंतु लचीला संयोजी ऊतक जिसकी कोशिकाएँ कोमल जेल-सदृश आधात्री में धँसी होती हैं।"
+    ],
+    [
+      "Cushion",
+      "गद्दी",
+      "The smooth cartilage layer that reduces friction and absorbs stress at bone ends.",
+      "उपास्थि की चिकनी परत जो अस्थि-सिरों पर घर्षण और झटके का प्रभाव घटाती है।"
+    ]
+  ],
+  "3.28": [
+    [
+      "Tendon",
+      "कंडरा",
+      "A dense collagenous band that transmits a muscle's pull to its attached bone.",
+      "घना कोलेजन-पट्ट जो पेशी के खिंचाव को उससे जुड़ी अस्थि तक पहुँचाता है।"
+    ],
+    [
+      "Muscle",
+      "पेशी",
+      "The contractile tissue that generates the pulling force carried by a tendon.",
+      "संकुचनशील ऊतक जो वह खींचने वाला बल उत्पन्न करता है जिसे कंडरा आगे पहुँचाता है।"
+    ],
+    [
+      "Bone",
+      "अस्थि",
+      "The rigid lever moved when a tendon transmits force from a contracting muscle.",
+      "दृढ़ उत्तोलक जो संकुचित पेशी से कंडरा द्वारा बल मिलने पर गति करता है।"
+    ],
+    [
+      "Ligament",
+      "स्नायुबंध",
+      "A strong elastic connective band joining two bones and limiting excessive joint movement.",
+      "मज़बूत प्रत्यास्थ संयोजी पट्ट जो दो अस्थियों को जोड़कर संधि की अत्यधिक गति रोकता है।"
+    ],
+    [
+      "Collagen",
+      "कोलेजन",
+      "The high-tensile-strength fibrous protein densely packed in tendons and ligaments.",
+      "उच्च तनन-शक्ति वाला रेशेदार प्रोटीन जो कंडरा और स्नायुबंध में कसकर संगठित होता है।"
+    ]
+  ],
+  "3.29": [
+    [
+      "Elbow bone",
+      "कोहनी की अस्थि",
+      "Rigid support with a mineralised calcium- and phosphorus-containing matrix.",
+      "कैल्शियम और फ़ॉस्फ़ोरस युक्त खनिजीय आधात्री वाला दृढ़ आधार।"
+    ],
+    [
+      "Ear or nose cartilage",
+      "कान या नाक की उपास्थि",
+      "Flexible tissue with a softer jelly-like matrix that retains shape and cushions bone ends.",
+      "कोमल जेली-सी आधात्री वाला लचीला ऊतक जो आकार बनाए और अस्थि-सिरों को गद्दी देता है।"
+    ],
+    [
+      "Forearm tendon action",
+      "अग्रबाहु में कंडरा-क्रिया",
+      "Muscle contraction transmitted through a tendon to produce movement at a distant finger bone.",
+      "कंडरा द्वारा पेशी-संकुचन दूर की उँगली की अस्थि तक पहुँचकर गति कराता है।"
+    ],
+    [
+      "Knee ligament limit",
+      "घुटने में स्नायुबंध-सीमा",
+      "Bone-to-bone connection that stabilises the joint and prevents unsafe excursion.",
+      "अस्थि-से-अस्थि जोड़ जो संधि स्थिर और असुरक्षित गति से बचाए रखता है।"
+    ],
+    [
+      "Gentle investigation",
+      "सहज जाँच",
+      "A safe qualitative comparison using normal comfortable movement, never forced rotation.",
+      "सामान्य सहज गति से गुणात्मक तुलना, कभी बलपूर्वक घुमाव नहीं।"
+    ]
+  ],
+  "3.30": [
+    [
+      "Skeletal",
+      "कंकाल पेशी",
+      "The voluntary muscle type attached to bones for posture and body movement.",
+      "मुद्रा और शरीर-गति के लिए अस्थियों से जुड़ी ऐच्छिक पेशी का प्रकार।"
+    ],
+    [
+      "Striated",
+      "रेखित",
+      "Marked by alternating light and dark bands produced by ordered contractile proteins.",
+      "व्यवस्थित संकुचनशील प्रोटीनों से बनी हल्की और गहरी क्रमिक पट्टियों वाला।"
+    ],
+    [
+      "Voluntary",
+      "ऐच्छिक",
+      "Controlled consciously through motor nerves, as when lifting a hand or walking.",
+      "चेतन नियंत्रण से गामक तंत्रिकाओं द्वारा संचालित, जैसे हाथ उठाना या चलना।"
+    ],
+    [
+      "Multinucleate",
+      "बहुकेंद्रकीय",
+      "Containing many nuclei in one long cylindrical muscle fibre.",
+      "एक लंबे बेलनाकार पेशी-रेशे में अनेक केंद्रक रखने वाला।"
+    ],
+    [
+      "Skeleton",
+      "कंकाल",
+      "The bony framework to which skeletal muscles attach through tendons.",
+      "अस्थियों की रूपरेखा जिससे कंकाल पेशियाँ कंडरा द्वारा जुड़ती हैं।"
+    ]
+  ],
+  "3.31": [
+    [
+      "Smooth",
+      "चिकनी पेशी",
+      "The unstriated involuntary muscle forming slow-contracting sheets in hollow organs.",
+      "अरेखित अनैच्छिक पेशी जो खोखले अंगों में धीरे संकुचित होने वाली परतें बनाती है।"
+    ],
+    [
+      "Involuntary",
+      "अनैच्छिक",
+      "Operating automatically under autonomic and hormonal control rather than conscious choice.",
+      "चेतन इच्छा के बजाय स्वायत्त तंत्रिका और हार्मोन नियंत्रण में स्वतः कार्य करने वाला।"
+    ],
+    [
+      "Spindle",
+      "वर्काकार कोशिका",
+      "A smooth-muscle cell that is broad in the middle and tapered at both ends.",
+      "चिकनी-पेशी कोशिका जो बीच से चौड़ी और दोनों सिरों की ओर पतली होती है।"
+    ],
+    [
+      "Single nucleus",
+      "एक केंद्रक",
+      "The one centrally placed nucleus present in each uninucleate smooth-muscle cell.",
+      "प्रत्येक एक-केंद्रकीय चिकनी-पेशी कोशिका के मध्य में स्थित एकमात्र केंद्रक।"
+    ],
+    [
+      "Digestion",
+      "पाचन",
+      "The process aided when intestinal smooth muscle mixes food and propels it forward.",
+      "वह प्रक्रिया जिसमें आँत की चिकनी पेशी भोजन मिलाकर उसे आगे बढ़ाने में सहायता करती है।"
+    ]
+  ],
+  "3.32": [
+    [
+      "Cardiac",
+      "हृदय पेशी",
+      "The specialised striated muscle found only in the wall of the heart.",
+      "केवल हृदय-भित्ति में पाई जाने वाली विशिष्ट रेखित पेशी।"
+    ],
+    [
+      "Heart",
+      "हृदय",
+      "The muscular pump whose rhythmic contractions drive blood through vessels.",
+      "पेशीय पंप जिसके लयबद्ध संकुचन वाहिकाओं में रक्त प्रवाहित करते हैं।"
+    ],
+    [
+      "Involuntary",
+      "अनैच्छिक",
+      "Beating continuously without conscious initiation of each contraction.",
+      "प्रत्येक संकुचन को चेतन रूप से शुरू किए बिना निरंतर धड़कने वाला।"
+    ],
+    [
+      "Branched",
+      "शाखित",
+      "Connected in a branching network of short cylindrical fibres that contract together.",
+      "छोटे बेलनाकार रेशों का शाखित जाल जो एक साथ संकुचित होता है।"
+    ],
+    [
+      "Intercalated disc",
+      "इंटरकैलेटेड डिस्क",
+      "A specialised junction coupling adjacent cardiac cells so electrical excitation spreads rapidly.",
+      "विशेष संयोजन जो पास की हृदय कोशिकाओं को जोड़कर विद्युत उत्तेजना शीघ्र फैलाता है।"
+    ]
+  ],
+  "3.33": [
+    [
+      "Skeletal fibres",
+      "कंकालीय तंतु",
+      "Long unbranched cylindrical multinucleate cells with clear light–dark striations and voluntary control.",
+      "स्पष्ट धारियों वाले लंबे अशाखित बेलनाकार बहुकेंद्रकीय कोशिकाएँ जो ऐच्छिक नियंत्रण में हैं।"
+    ],
+    [
+      "Smooth cells",
+      "संरल कोशिकाएँ",
+      "Single-nucleus spindle-shaped cells without striations that sustain slow organ movements.",
+      "धारी-रहित एक-केंद्रकीय वर्तुलाकार कोशिकाएँ जो अंगों में धीमी गति बनाए रखती हैं।"
+    ],
+    [
+      "Cardiac fibres",
+      "हृदय तंतु",
+      "Branched cylindrical striated cells specialised for continuous rhythmic heart contraction.",
+      "हृदय के सतत लयबद्ध संकुचन के लिए शाखित बेलनाकार धारीदार कोशिकाएँ।"
+    ],
+    [
+      "Voluntary control",
+      "ऐच्छिक नियंत्रण",
+      "Conscious direction characteristic of skeletal movements such as running and writing.",
+      "दौड़ने और लिखने जैसी कंकालीय गतियों का चेतन निर्देशन।"
+    ],
+    [
+      "Involuntary rhythm",
+      "अनैच्छिक लय",
+      "Automatic contraction of smooth organs and the heart without moment-to-moment conscious command.",
+      "आंतरिक अंगों और हृदय का क्षण-क्षण चेतन आदेश के बिना स्वचालित संकुचन।"
+    ]
+  ],
+  "3.34": [
+    [
+      "Neuron",
+      "न्यूरॉन",
+      "The structural and functional nerve-cell unit that receives, integrates and transmits impulses.",
+      "तंत्रिका कोशिका की संरचनात्मक और कार्यात्मक इकाई जो आवेग ग्रहण, समाकलन और संचार करती है।"
+    ],
+    [
+      "Cell body",
+      "कोशिका-काय",
+      "The neuron's metabolic centre containing the nucleus and most cytoplasmic organelles.",
+      "न्यूरॉन का उपापचयी केंद्र जिसमें केंद्रक और अधिकांश कोशिकाद्रव्यीय अंगक होते हैं।"
+    ],
+    [
+      "Dendrite",
+      "डेन्ड्राइट",
+      "A short branched process that receives signals and conducts them toward the cell body.",
+      "छोटा शाखित प्रवर्ध जो संकेत ग्रहण करके उन्हें कोशिका-काय की ओर पहुँचाता है।"
+    ],
+    [
+      "Axon",
+      "ऐक्सॉन",
+      "The long single process that conducts nerve impulses away from the cell body.",
+      "लंबा एकल प्रवर्ध जो तंत्रिका-आवेगों को कोशिका-काय से दूर ले जाता है।"
+    ],
+    [
+      "Terminal",
+      "ऐक्सॉन-अग्र",
+      "The branched axon ending that passes a signal to another neuron, muscle or gland.",
+      "ऐक्सॉन का शाखित अग्र भाग जो संकेत दूसरे न्यूरॉन, पेशी या ग्रंथि तक पहुँचाता है।"
+    ]
+  ],
+  "3.35": [
+    [
+      "Bone",
+      "अस्थि",
+      "A rigid body lever that transmits force and supports body weight during movement.",
+      "दृढ़ शरीर-उत्तोलक जो गति के समय बल स्थानांतरित और शरीर-भार सहारा देता है।"
+    ],
+    [
+      "Joint",
+      "संधि",
+      "The movable junction acting as the fulcrum around which a bone turns.",
+      "गतिशील संयोग-स्थल जो आलंब की तरह कार्य करता है और जिसके चारों ओर अस्थि घूमती है।"
+    ],
+    [
+      "Muscle",
+      "पेशी",
+      "The contractile tissue supplying effort to move a bone around a joint.",
+      "संकुचनशील ऊतक जो संधि के चारों ओर अस्थि हिलाने के लिए बल लगाती है।"
+    ],
+    [
+      "Tendon",
+      "कंडरा",
+      "The inextensible link that anchors muscle to bone and transfers contractile force.",
+      "अदीर्घ्य संयोजक जो पेशी को अस्थि से बाँधकर संकुचन-बल पहुँचाता है।"
+    ],
+    [
+      "Lever",
+      "उत्तोलक",
+      "The mechanical arrangement in which bone, joint fulcrum and muscle effort produce movement.",
+      "यांत्रिक व्यवस्था जिसमें अस्थि, संधि-आलंब और पेशी-बल मिलकर गति उत्पन्न करते हैं।"
+    ]
+  ],
+  "3.36": [
+    [
+      "Total body mass",
+      "कुल शरीर-द्रव्यमान",
+      "The kilogram scale reading used as the base of both percentage estimates.",
+      "किलोग्राम में तौल-माप जो दोनों प्रतिशत-आकलनों का आधार है।"
+    ],
+    [
+      "Bone percentage",
+      "अस्थि प्रतिशत",
+      "An adult reference of roughly 12–15% of body mass, varying among individuals.",
+      "वयस्क शरीर-द्रव्यमान का लगभग 12–15% संदर्भ, जो व्यक्तियों में बदलता है।"
+    ],
+    [
+      "Muscle percentage",
+      "पेशी प्रतिशत",
+      "A broad age- and sex-dependent reference range rather than one fixed fraction.",
+      "आयु और लिंग पर निर्भर विस्तृत संदर्भ-परास, कोई स्थिर भिन्न नहीं।"
+    ],
+    [
+      "Estimated mass",
+      "आकलित द्रव्यमान",
+      "Body mass multiplied by percentage/100, reported with the chosen assumptions.",
+      "शरीर-द्रव्यमान × प्रतिशत/100, जिसे चुनी गई मान्यताओं सहित लिखा जाता है।"
+    ],
+    [
+      "Class comparison",
+      "कक्षा-तुलना",
+      "Comparison of distributions and averages while recognising natural human variation.",
+      "मानवीय विविधता स्वीकारते हुए वितरण और औसत की तुलना।"
+    ]
+  ],
+  "3.37": [
+    [
+      "Complete rotation",
+      "पूर्ण घूर्णन",
+      "A full circular excursion possible at multi-axial joints such as the shoulder.",
+      "कंधे जैसी बहु-अक्षीय संधियों पर संभव पूर्ण वृत्तीय गति।"
+    ],
+    [
+      "Partial rotation",
+      "आंशिक घूर्णन",
+      "Turning through less than a full circle where joint geometry permits it.",
+      "जहाँ संधि-संरचना अनुमति दे, पूर्ण वृत्त से कम कोण तक घूमना।"
+    ],
+    [
+      "Bending and straightening",
+      "मोड़ना और सीधा करना",
+      "Flexion and extension, the characteristic movement of a hinge joint.",
+      "नमन और प्रसारण, जो कब्जा संधि की विशिष्ट गति है।"
+    ],
+    [
+      "Turning and side-raising",
+      "घुमाना और बगल से उठाना",
+      "Additional movement directions recorded separately instead of forcing one yes/no category.",
+      "अतिरिक्त गति-दिशाएँ जिन्हें एक हाँ/नहीं श्रेणी में ठूँसने के बजाय अलग लिखा जाता है।"
+    ],
+    [
+      "Isolating the joint",
+      "संधि को अलग पहचानना",
+      "Attributing an observed motion to the joint that actually produces it.",
+      "देखी गई गति का श्रेय उसी संधि को देना जो वास्तव में उसे कराती है।"
+    ]
+  ],
+  "3.38": [
+    [
+      "Ball: upper-arm head",
+      "गोल भाग: ऊपरी बाहु का सिर",
+      "The rounded bone end that turns and swings within the shoulder socket.",
+      "अस्थि का गोल सिरा जो कंधे की खल्ली में घूमता और झूलता है।"
+    ],
+    [
+      "Socket: shallow hollow",
+      "खल्ली: उथला गर्त",
+      "The receiving hollow of the shoulder girdle that allows multi-directional movement.",
+      "कंधे-पिंजर का गर्त जो बहु-दिशा गति देता है।"
+    ],
+    [
+      "Collarbone",
+      "हँसुली",
+      "The clavicle contributing to the shoulder girdle’s connection with the skeleton.",
+      "कंधा-पिंजर को कंकाल से जोड़ने में सहायक हँसुली अस्थि।"
+    ],
+    [
+      "Shoulder girdle",
+      "कंधा-पिंजर",
+      "The bony framework linking the upper limb to the axial skeleton.",
+      "ऊपरी बाहु को अक्षीय कंकाल से जोड़ने वाली अस्थि-रूपरेखा।"
+    ],
+    [
+      "Circular movement",
+      "वृत्तीय गति",
+      "A combination of angular movements made possible by the ball-and-socket shape.",
+      "गोल-खल्ली आकार से संभव कोणीय गतियों का संयोजन।"
+    ]
+  ],
+  "3.39": [
+    [
+      "Hinge axis",
+      "कब्जा-अक्ष",
+      "The principal axis about which the elbow or knee bends and straightens.",
+      "मुख्य अक्ष जिसके चारों ओर कोहनी या घुटना मुड़ता और सीधा होता है।"
+    ],
+    [
+      "Flexion",
+      "नमन",
+      "Bending that decreases the angle between the bones at a joint.",
+      "मोड़ने की गति जो संधि पर दो अस्थियों के बीच कोण घटाती है।"
+    ],
+    [
+      "Extension",
+      "प्रसारण",
+      "Straightening that increases the joint angle toward its resting alignment.",
+      "सीधा करने की गति जो संधि-कोण को सामान्य संरेखण की ओर बढ़ाती है।"
+    ],
+    [
+      "Kneecap",
+      "पटेलिका",
+      "The small protective bone at the front of the knee joint.",
+      "घुटने की संधि के सामने स्थित छोटी सुरक्षात्मक अस्थि।"
+    ],
+    [
+      "Stabilising ligaments",
+      "स्थिरकारी स्नायुबंध",
+      "Bone-to-bone bands that guide movement and restrain unsafe sideways displacement.",
+      "अस्थि-से-अस्थि बैंड जो गति निर्देशित और असुरक्षित बगली विस्थापन रोकते हैं।"
+    ]
+  ],
+  "3.40": [
+    [
+      "Pivot axis",
+      "धुरा-अक्ष",
+      "The central bony axis around which rotation takes place at the top of the neck.",
+      "गरदन के शीर्ष पर वह केंद्रीय अस्थि-अक्ष जिसके चारों ओर घूर्णन होता है।"
+    ],
+    [
+      "Skull rotation",
+      "कपाल-घूर्णन",
+      "Turning the head left or right as in the gesture for “no”.",
+      "“नहीं” के संकेत की भाँति सिर को बाएँ या दाएँ घुमाना।"
+    ],
+    [
+      "Upper backbone",
+      "रीढ़ का ऊपरी भाग",
+      "The supporting vertebral region connected to the skull through the pivot joint.",
+      "धुरा संधि द्वारा कपाल से जुड़ा आधार देने वाला कशेरुक-भाग।"
+    ],
+    [
+      "Neck muscles and ligaments",
+      "गरदन की पेशियाँ और स्नायुबंध",
+      "Tissues that produce controlled rotation and keep the articulating bones aligned.",
+      "ऐसे ऊतक जो नियंत्रित घूर्णन कराते और जुड़ी अस्थियों को संरेखित रखते हैं।"
+    ]
+  ],
+  "3.41": [
+    [
+      "Flat cranial bones",
+      "कपाल की चपटी अस्थियाँ",
+      "Broad rigid plates forming the protective case around the brain.",
+      "मस्तिष्क के चारों ओर सुरक्षात्मक पेटी बनाने वाली चौड़ी दृढ़ अस्थि-पट्टिकाएँ।"
+    ],
+    [
+      "Fixed joint",
+      "अचल संधि",
+      "An immovable junction where adjacent cranial bone edges are firmly united.",
+      "अगतिशील संयोग जहाँ पास-पास की कपाल-अस्थियों के किनारे दृढ़ता से जुड़े हैं।"
+    ],
+    [
+      "Brain protection",
+      "मस्तिष्क-सुरक्षा",
+      "Mechanical shielding made possible by rigid, interlocking skull bones.",
+      "दृढ़ परस्पर जुड़ी कपाल-अस्थियों से मिलने वाली यांत्रिक सुरक्षा।"
+    ],
+    [
+      "Sensory protection",
+      "ज्ञानेन्द्रिय-सुरक्षा",
+      "Bony shelter and support for delicate structures associated with eyes and ears.",
+      "नेत्र और कर्ण से जुड़ी कोमल संरचनाओं के लिए अस्थि-आश्रय और आधार।"
+    ],
+    [
+      "Movable jaw exception",
+      "चल जबड़े का अपवाद",
+      "A reminder that the mandible moves for chewing even though cranial joints are fixed.",
+      "यह स्मरण कि कपाल-संधियाँ अचल होने पर भी निचला जबड़ा चबाने में चलता है।"
+    ]
+  ],
+  "3.42": [
+    [
+      "Arm gesture",
+      "बाहु-मुद्रा",
+      "A coordinated combination of shoulder rotation, elbow angle and wrist/finger positioning.",
+      "कंधे के घूर्णन, कोहनी-कोण तथा कलाई और उँगलियों की स्थिति का समन्वित संयोजन।"
+    ],
+    [
+      "Bent-knee stance",
+      "घुटना-मुड़ी मुद्रा",
+      "Hip and ankle adjustments combined with flexion at the knee hinge.",
+      "घुटने के कब्जे के नमन के साथ कूल्हे और टखने का समायोजन।"
+    ],
+    [
+      "Head and gaze",
+      "सिर और दृष्टि",
+      "Neck movements including pivot rotation that direct attention within a dance gesture.",
+      "गरदन की गतियाँ, जिनमें धुरा-घूर्णन से नृत्य-मुद्रा में दृष्टि निर्देशित होती है।"
+    ],
+    [
+      "Supporting limb",
+      "आधार-देता अंग",
+      "Bones, muscles and ligaments maintaining balance while another body part moves.",
+      "दूसरे भाग के चलते समय अस्थि, पेशी और स्नायुबंध द्वारा संतुलन बनाए रखना।"
+    ],
+    [
+      "Movement comparison",
+      "गति-तुलना",
+      "A joint-by-joint analysis of angle, rotation and stability between two poses.",
+      "दो मुद्राओं के बीच कोण, घूर्णन और स्थिरता का संधि-दर-संधि विश्लेषण।"
+    ]
+  ],
+  "3.43": [
+    [
+      "Bone marrow",
+      "अस्थि-मज्जा",
+      "The tissue inside certain bones that houses blood-forming stem cells.",
+      "कुछ अस्थियों के भीतर का ऊतक जहाँ रक्त-निर्माणी स्टेम कोशिकाएँ रहती हैं।"
+    ],
+    [
+      "Stem-cell division",
+      "स्टेम कोशिका-विभाजन",
+      "Cell division that maintains stem cells while generating precursors for differentiation.",
+      "ऐसा विभाजन जो स्टेम कोशिकाएँ बनाए रखते हुए विभेदन की पूर्ववर्ती कोशिकाएँ बनाता है।"
+    ],
+    [
+      "Blood-cell renewal",
+      "रक्त-कोशिका नवीनीकरण",
+      "Replacement of circulating blood cells as older cells reach the end of their lifespan.",
+      "पुरानी कोशिकाओं की आयु पूरी होने पर संचरित रक्त-कोशिकाओं का प्रतिस्थापन।"
+    ],
+    [
+      "Bone-marrow transplant",
+      "अस्थि-मज्जा प्रत्यारोपण",
+      "Transfer of healthy blood-forming stem cells to re-establish blood production in a patient.",
+      "रोगी में रक्त-निर्माण फिर स्थापित करने के लिए स्वस्थ रक्त-निर्माणी स्टेम कोशिकाओं का स्थानांतरण।"
+    ],
+    [
+      "Leukaemia and thalassaemia",
+      "ल्यूकेमिया और थैलेसीमिया",
+      "Examples of serious blood cancers or inherited blood disorders for which transplantation may be considered.",
+      "गंभीर रक्त-कैंसर या आनुवंशिक रक्त-विकारों के उदाहरण जिनमें प्रत्यारोपण विचारित हो सकता है।"
+    ]
+  ],
+  "3.44": [
+    [
+      "Vertebral column",
+      "कशेरुक-स्तंभ",
+      "A flexible stack of vertebrae supporting upright posture and protecting the spinal cord.",
+      "कशेरुकाओं का लचीला स्तंभ जो सीधी मुद्रा थामता और मेरुदंड की रक्षा करता है।"
+    ],
+    [
+      "Cartilage disc",
+      "उपास्थि-चक्रिका",
+      "A cushioning flexible pad between adjacent vertebrae that permits bending and twisting.",
+      "पास की कशेरुकाओं के बीच लचीली गद्दी जो मोड़ और घुमाव देती है।"
+    ],
+    [
+      "Twelve rib pairs",
+      "पसलियों के 12 जोड़े",
+      "Curved bones forming the protective cage around the heart and lungs.",
+      "हृदय और फेफड़ों के चारों ओर सुरक्षात्मक पिंजर बनाने वाली वक्र अस्थियाँ।"
+    ],
+    [
+      "Sternum and costal cartilage",
+      "उरोस्थि और पर्शुका-उपास्थि",
+      "The anterior breastbone connection whose flexibility permits respiratory cage movement.",
+      "अग्र उरोस्थि-संयोग जिसकी लचीली उपास्थि श्वसन-गति संभव बनाती है।"
+    ],
+    [
+      "Chest-volume change",
+      "वक्ष-आयतन परिवर्तन",
+      "Expansion and contraction of the thoracic space that drives air movement in breathing.",
+      "वक्ष-गुहा का फैलना और सिकुड़ना जिससे श्वसन में वायु-प्रवाह होता है।"
+    ]
+  ],
+  "3.45": [
+    [
+      "Twelve Surya Namaskar poses",
+      "सूर्य नमस्कार की 12 मुद्राएँ",
+      "A linked sequence moving the spine, shoulders, hips, knees and ankles through controlled positions.",
+      "रीढ़, कंधे, कूल्हे, घुटने और टखनों को नियंत्रित मुद्राओं में चलाने वाला क्रम।"
+    ],
+    [
+      "Posture",
+      "मुद्रा",
+      "Body alignment that distributes loads efficiently across bones, discs, muscles and ligaments.",
+      "शारीरिक संरेखण जो अस्थियों, चक्रिकाओं, पेशियों और स्नायुबंधों पर भार दक्षतापूर्वक बाँटता है।"
+    ],
+    [
+      "Balanced nutrition",
+      "संतुलित पोषण",
+      "Adequate energy, protein, minerals and vitamins needed for bone, muscle and connective-tissue maintenance.",
+      "अस्थि, पेशी और संयोजी ऊतक के रखरखाव के लिए ऊर्जा, प्रोटीन, खनिज और विटामिन।"
+    ],
+    [
+      "Breathing and meditation",
+      "श्वसन और ध्यान",
+      "Yoga components supporting controlled breathing, awareness and stress reduction.",
+      "नियंत्रित श्वसन, सजगता और तनाव-न्यूनीकरण में सहायक योग-घटक।"
+    ],
+    [
+      "International Yoga Day",
+      "अंतरराष्ट्रीय योग दिवस",
+      "The annual 21 June observance promoting yoga’s role in health and well-being.",
+      "स्वास्थ्य और कल्याण में योग की भूमिका के लिए 21 जून का वार्षिक उत्सव।"
+    ]
+  ],
+  "3.46": [
+    [
+      "Phloem cell",
+      "फ्लोएम कोशिका",
+      "The mature carrot cell used by Steward to demonstrate regeneration from a single cell.",
+      "गाजर की परिपक्व कोशिका जिससे स्टीवर्ड ने एकल कोशिका से पुनर्योजन दिखाया।"
+    ],
+    [
+      "Dedifferentiation",
+      "अविभेदन",
+      "The return of a specialised cell to an actively dividing, less differentiated state.",
+      "विशिष्ट कोशिका का सक्रिय विभाजित होने वाली कम विभेदित अवस्था में लौटना।"
+    ],
+    [
+      "Mass",
+      "कोशिका-समुदाय",
+      "The mass of undifferentiated cultured cells produced by repeated division before organ formation.",
+      "अंग-निर्माण से पहले बार-बार विभाजन से बना अविभेदित संवर्धित कोशिकाओं का समुदाय।"
+    ],
+    [
+      "Redifferentiation",
+      "पुनर्विभेदन",
+      "Specialisation of cultured cells again into root, shoot and other organised tissues.",
+      "संवर्धित कोशिकाओं का जड़, प्ररोह और अन्य संगठित ऊतकों में फिर से विशिष्ट होना।"
+    ],
+    [
+      "Plant",
+      "सम्पूर्ण पादप",
+      "The complete regenerated carrot plant bearing organised roots, stems and leaves.",
+      "पुनर्योजित सम्पूर्ण गाजर का पादप जिसमें संगठित जड़, तने और पत्तियाँ हों।"
+    ]
+  ],
+  "3.47": [
+    [
+      "Light present, air absent",
+      "प्रकाश उपस्थित, वायु अनुपस्थित",
+      "Solid medium plus nutrients produced a reduction in fresh weight.",
+      "पोषक युक्त ठोस माध्यम में ताज़े भार में कमी आई।"
+    ],
+    [
+      "Light and air present",
+      "प्रकाश और वायु उपस्थित",
+      "Liquid medium plus nutrients produced the observed 20% fresh-weight increase.",
+      "पोषक युक्त द्रव माध्यम में ताज़े भार में 20% वृद्धि हुई।"
+    ],
+    [
+      "Light absent, air present",
+      "प्रकाश अनुपस्थित, वायु उपस्थित",
+      "Liquid medium plus nutrients still produced reduced fresh weight without light.",
+      "पोषक युक्त द्रव माध्यम में भी प्रकाश के बिना ताज़ा भार घटा।"
+    ],
+    [
+      "Fresh-weight change",
+      "ताज़े भार में परिवर्तन",
+      "The biomass response used to compare culture treatments.",
+      "संवर्धन-उपचारों की तुलना के लिए उपयोग की गई जैवभार-प्रतिक्रिया।"
+    ],
+    [
+      "Totipotency and application",
+      "पूर्णक्षमता और उपयोग",
+      "The developmental capacity and its uses in propagation, crop improvement and phytochemicals.",
+      "प्रवर्धन, फसल-सुधार और पादप-रसायनों में विकास-क्षमता तथा उसके उपयोग।"
+    ]
+  ],
+  "3.48": [
+    [
+      "Bacterium",
+      "एग्रोबैक्टीरियम जीवाणु",
+      "Agrobacterium tumefaciens, the soil bacterium that transfers tumour-inducing DNA into wounded plants.",
+      "एग्रोबैक्टीरियम ट्यूमेफेशिएंस, मृदा-जीवाणु जो घायल पादपों में गाँठ-जनक डीएनए स्थानांतरित करता है।"
+    ],
+    [
+      "Tumour",
+      "गाँठ",
+      "An uncontrolled gall of proliferating plant cells formed after bacterial transformation.",
+      "जीवाणु-रूपांतरण के बाद अनियंत्रित रूप से विभाजित पादप कोशिकाओं की बनी गाँठ।"
+    ],
+    [
+      "Gene",
+      "जीन",
+      "A DNA segment carrying hereditary information that can alter a plant cell's traits.",
+      "आनुवंशिक सूचना रखने वाला डीएनए खंड जो पादप कोशिका के लक्षण बदल सकता है।"
+    ],
+    [
+      "Transfer",
+      "जीन-स्थानांतरण",
+      "Movement and integration of bacterial DNA into a plant cell's genetic material.",
+      "जीवाणु डीएनए का पादप कोशिका के आनुवंशिक पदार्थ में स्थानांतरण और समाकलन।"
+    ],
+    [
+      "Plant",
+      "रूपांतरित पादप",
+      "A genetically engineered plant expressing an introduced useful gene, such as disease resistance.",
+      "आनुवंशिक रूप से अभियांत्रित पादप जो रोग-प्रतिरोध जैसे प्रविष्ट उपयोगी जीन की अभिव्यक्ति करता है।"
+    ]
+  ],
+  "3.49": [
+    [
+      "Meristem to permanent",
+      "विभज्योतक से स्थायी",
+      "Plant classification based on whether cells retain division or have differentiated.",
+      "कोशिकाओं का विभाजन-क्षमता रखना या विभेदित होना, जिससे पादप-वर्गीकरण होता है।"
+    ],
+    [
+      "Simple and complex",
+      "सरल और जटिल",
+      "One cell type in simple permanent tissues versus cooperating cell types in vascular tissues.",
+      "सरल स्थायी में एक कोशिका-प्रकार और संवहनी में सहयोग करते कई प्रकार।"
+    ],
+    [
+      "Four animal groups",
+      "चार जन्तु वर्ग",
+      "Epithelial, connective, muscular and nervous tissues cover the principal animal roles.",
+      "उपकला, संयोजी, पेशी और तंत्रिका प्रमुख जन्तु-भूमिकाएँ करते हैं।"
+    ],
+    [
+      "Coordinated movement",
+      "समन्वित गति",
+      "Bones, joints, cartilage, tendons, ligaments and muscles acting under nervous control.",
+      "तंत्रिका नियंत्रण में अस्थि, संधि, उपास्थि, कंडरा, स्नायुबंध और पेशियों की क्रिया।"
+    ],
+    [
+      "Structure fits function",
+      "संरचना कार्य-अनुकूल",
+      "The unifying explanation for thin exchange surfaces, rigid bone, lignified fibres and elongate neurons.",
+      "पतली विनिमय-सतह, दृढ़ अस्थि, लिग्निनयुक्त तंतु और लंबी तंत्रिका कोशिका का एकीकृत स्पष्टीकरण।"
+    ]
+  ],
+  "3.50": [
+    [
+      "Division-ready cell",
+      "विभाजन-योग्य कोशिका",
+      "Thin wall, dense cytoplasm and prominent nucleus support repeated meristematic division.",
+      "पतली भित्ति, सघन कोशिकाद्रव्य और स्पष्ट केंद्रक बारंबार विभज्योतक-विभाजन साध्य करते हैं।"
+    ],
+    [
+      "Phloem malfunction",
+      "फ्लोएम खराबी",
+      "Failure of the tissue that translocates organic food from source leaves toward roots and other sinks.",
+      "स्रोत पत्तियों से जड़ों और अन्य सिंकों तक कार्बनिक भोजन ले जाने वाले ऊतक की विफलता।"
+    ],
+    [
+      "Thin exchange barrier",
+      "पतली विनिमय-परत",
+      "A short path across epithelial cells accelerates diffusion of gases, nutrients or other substances.",
+      "उपकला कोशिकाओं के पार छोटा पथ गैसों, पोषकों या अन्य पदार्थों का विसरण तेज़ करता है।"
+    ],
+    [
+      "Eliminate by function",
+      "कार्य से विकल्प हटाना",
+      "Reject distractors whose structures suit storage, rigidity or transport of a different material.",
+      "उन विकल्पों को हटाएँ जिनकी संरचना संचय, दृढ़ता या किसी अन्य पदार्थ के परिवहन की है।"
+    ]
+  ],
+  "3.51": [
+    [
+      "Straight-leg jump",
+      "सीधे-पैर छलाँग",
+      "A comparison movement with little knee flexion and a noticeably altered landing strategy.",
+      "ऐसी तुलना-गति जिसमें घुटने का नमन बहुत कम और उतरने की रणनीति बदली होती है।"
+    ],
+    [
+      "Normal jump preparation",
+      "सामान्य छलाँग की तैयारी",
+      "Coordinated ankle, knee and hip flexion before extension propels the body.",
+      "उड़ान भरने वाले प्रसारण से पहले टखने, घुटने और कूल्हे का समन्वित नमन।"
+    ],
+    [
+      "Landing flexion",
+      "उतरते समय नमन",
+      "Repeated bending that lets muscles lengthen under control and dissipate impact over time.",
+      "पुनः मोड़ जिससे पेशियाँ नियंत्रित रूप से लंबी होकर झटके को अधिक समय में शामिल करती हैं।"
+    ],
+    [
+      "Knee and ankle hinge",
+      "घुटने और टखने का कब्जा",
+      "Predominantly one-plane bending and straightening used in the jump cycle.",
+      "छलाँग-चक्र में मुख्यतः एक तल का मोड़ और प्रसारण।"
+    ]
+  ],
+  "3.52": [
+    [
+      "A: thin exchange layer",
+      "A: पतली विनिमय-परत",
+      "The assertion is true, but the reason is false because thick tall layers would impede diffusion.",
+      "अभिकथन सत्य है, पर कारण असत्य है क्योंकि मोटी लंबी परतें विसरण में बाधा डालेंगी।"
+    ],
+    [
+      "B: aerobic cardiac supply",
+      "B: हृदय की वायवीय आपूर्ति",
+      "Both statements are true and abundant mitochondria plus blood supply explain sustained contraction.",
+      "दोनों कथन सत्य हैं और माइटोकॉन्ड्रिया तथा रक्त-आपूर्ति सतत संकुचन समझाते हैं।"
+    ],
+    [
+      "C: tendon versus ligament",
+      "C: कंडरा बनाम स्नायुबंध",
+      "The assertion is false because ligaments join bones; the tendon reason itself is true.",
+      "अभिकथन असत्य है क्योंकि अस्थियाँ स्नायुबंध जोड़ते हैं; कंडरा का कारण-कथन सत्य है।"
+    ],
+    [
+      "D: one-plane hinge",
+      "D: एक-तलीय कब्जा",
+      "The assertion is true, while all-direction sliding describes a different joint geometry and is false.",
+      "अभिकथन सत्य है, जबकि सभी दिशाओं में सरकना भिन्न संधि-संरचना है और असत्य है।"
+    ]
+  ],
+  "3.53": [
+    [
+      "Age on x-axis",
+      "x-अक्ष पर आयु",
+      "The independent time variable from 5 to 40 years.",
+      "5 से 40 वर्ष तक का स्वतंत्र समय-चर।"
+    ],
+    [
+      "DBH in centimetres",
+      "सेंटीमीटर में डीबीएच",
+      "Diameter at breast height, the standard trunk-width measurement plotted against age.",
+      "छाती-ऊँचाई का व्यास, जिसे आयु के सापेक्ष मानक तना-मोटाई माप के रूप में अंकित किया जाता है।"
+    ],
+    [
+      "Annual-ring count",
+      "वार्षिक-वलय संख्या",
+      "A count of seasonal growth increments, equal to age in this simplified table.",
+      "मौसमी वृद्धि-वेत्थों की संख्या, जो इस सरलीकृत तालिका में आयु के बराबर है।"
+    ],
+    [
+      "Growth-rate comparison",
+      "वृद्धि-दर तुलना",
+      "Change in DBH per year reveals faster and slower intervals that totals alone hide.",
+      "प्रतिवर्ष डीबीएच परिवर्तन तेज़ और धीमे अंतराल दिखाता है जो कुल मान छिपा देते हैं।"
+    ],
+    [
+      "Vascular cambium",
+      "संवहन-केम्बियम",
+      "The lateral meristem producing secondary xylem inward and secondary phloem outward.",
+      "भीतर द्वितीयक जाइलम और बाहर द्वितीयक फ्लोएम बनाने वाला पार्श्व विभज्योतक।"
+    ]
+  ],
+  "3.54": [
+    [
+      "Protective bark loss",
+      "सुरक्षात्मक छाल की हानि",
+      "Exposure of inner tissues to desiccation, mechanical injury and pathogens.",
+      "भीतरी ऊतकों का निर्जलीकरण, यांत्रिक चोट और रोगाणुओं के सामने खुलना।"
+    ],
+    [
+      "Inner-bark phloem",
+      "भीतरी छाल का फ्लोएम",
+      "Living food-conducting tissue whose removal interrupts source-to-root translocation.",
+      "जीवित भोजन-संवहनी ऊतक जिसके हटने से स्रोत से जड़ तक परिवहन रुकता है।"
+    ],
+    [
+      "Vascular cambium wound",
+      "संवहन-केम्बियम क्षति",
+      "Damage to the lateral growth layer reduces the capacity to replace vascular tissues.",
+      "पार्श्व वृद्धि-परत की क्षति संवहनी ऊतकों के प्रतिस्थापन को घटाती है।"
+    ],
+    [
+      "Deeper xylem damage",
+      "गहरी जाइलम-क्षति",
+      "Interrupted water/mineral columns and possible loss of woody mechanical support.",
+      "जल/खनिज स्तंभों का टूटना और काष्ठीय यांत्रिक आधार की संभावित हानि।"
+    ],
+    [
+      "Partial versus complete girdle",
+      "आंशिक बनाम पूर्ण गिर्डलिंग",
+      "The key assumption controlling whether alternate intact transport routes remain.",
+      "मुख्य मान्यता जो तय करती है कि वैकल्पिक अछूते परिवहन-मार्ग बचे हैं या नहीं।"
+    ]
+  ],
+  "3.55": [
+    [
+      "Flexible mango support",
+      "आम का लचीला आधार",
+      "Living collenchyma reinforces corners while allowing wind-induced bending and continued growth.",
+      "जीवित कोलेन्काइमा कोनों को मजबूत करते हुए हवा में मुड़ने और वृद्धि जारी रखने देता है।"
+    ],
+    [
+      "Node-bearing cutting B",
+      "पर्व-युक्त कलम बी",
+      "A sugarcane segment retaining regenerative buds and meristematic tissue capable of sprouting.",
+      "गन्ने का वह खंड जिसमें अंकुरण करने योग्य कलिकाएँ और विभज्योतक ऊतक सुरक्षित हैं।"
+    ],
+    [
+      "Node-free cutting A",
+      "पर्व-रहित कलम ए",
+      "The comparison segment lacking nodes and therefore unable to sprout in the described trial.",
+      "तुलना-खंड जिसमें पर्व नहीं हैं और जो वर्णित परीक्षण में अंकुरित नहीं होता।"
+    ],
+    [
+      "Fair-test controls",
+      "निष्पक्ष जाँच के नियंत्रण",
+      "Environmental and cutting variables held constant so node presence explains the outcome.",
+      "वातावरण और कलम-चर समान रखे जाते हैं ताकि परिणाम का कारण पर्व की उपस्थिति हो।"
+    ],
+    [
+      "Complex-tissue definition",
+      "जटिल ऊतक-परिभाषा",
+      "Several structurally distinct cell types coordinating one overarching function such as conduction.",
+      "संवहन जैसे एक समग्र कार्य में समन्वित कई संरचनात्मक रूप से भिन्न कोशिका-प्रकार।"
+    ]
+  ],
+  "3.56": [
+    [
+      "Lignified husk fibre",
+      "लिग्निनयुक्त भूसी-तंतु",
+      "Thick-walled dead sclerenchyma suited to tough mats, unlike thin-walled living parenchyma.",
+      "मजबूत चटाई के लिए मोटी-भित्ति मृत स्क्लेरेन्काइमा, जीवित पतली-भित्ति पैरेन्काइमा के विपरीत।"
+    ],
+    [
+      "Beyond the apices",
+      "शीर्षों के बाहर",
+      "Lateral and intercalary meristems disprove an apex-only location rule.",
+      "पार्श्व और अंतर्वेशी विभज्योतक केवल-शीर्ष स्थान के नियम को गलत सिद्ध करते हैं।"
+    ],
+    [
+      "Vacuole assumptions",
+      "रिक्तिका-मान्यताएँ",
+      "Cell maturity, type and equal total volume are required before comparing vacuole size.",
+      "रिक्तिका-आकार तुलना से पहले कोशिका-परिपक्वता, प्रकार और समान कुल आयतन आवश्यक हैं।"
+    ],
+    [
+      "Multifunctional xylem",
+      "बहुकार्यक जाइलम",
+      "A complex tissue that both transports water/minerals and mechanically strengthens the plant.",
+      "जटिल ऊतक जो जल/खनिज परिवहन के साथ पादप को यांत्रिक दृढ़ता भी देता है।"
+    ],
+    [
+      "Multifunctional parenchyma",
+      "बहुकार्यक पैरेन्काइमा",
+      "A simple tissue whose specialisations store food, photosynthesise or form buoyant air spaces.",
+      "सरल ऊतक जिसकी विशिष्टताएँ भोजन-संचय, प्रकाश-संश्लेषण या प्लवी वायु-स्थान बनाती हैं।"
+    ]
+  ],
+  "3.57": [
+    [
+      "Injury comparison",
+      "चोट-तुलना",
+      "Distinguish ligament, cartilage and bone damage through professional clinical knowledge.",
+      "विशेषज्ञ नैदानिक ज्ञान से स्नायुबंध, उपास्थि और अस्थि-क्षति में अंतर करें।"
+    ],
+    [
+      "Achilles tendon palpation",
+      "एकिलीज़ कंडरा-स्पर्श",
+      "Gentle toe pointing reveals tendon movement above the heel as calf muscles act.",
+      "पंजे की सहज गति से पिंडली-पेशियों के कार्य में एड़ी के ऊपर कंडरा-गति दिखती है।"
+    ],
+    [
+      "Yoga or kabaddi",
+      "योग या कबड्डी",
+      "A familiar physical practice analysed for bone loading, muscle fitness and joint mobility.",
+      "अस्थि-भार, पेशी-स्वास्थ्य और संधि-गतिशीलता के लिए परिचित शारीरिक अभ्यास का विश्लेषण।"
+    ],
+    [
+      "Pruning and grafting",
+      "छँटाई और ग्राफ्टिंग",
+      "Pruning redirects growth through nodes, while grafting requires compatible living cambial contact.",
+      "छँटाई पर्वों से वृद्धि की दिशा बदलती है और ग्राफ्टिंग में सुसंगत जीवित केम्बियम-संपर्क चाहिए।"
+    ],
+    [
+      "Irrigation and crop rotation",
+      "सिंचाई और शस्य-चक्र",
+      "Water sustains xylem transport and turgor, while rotation supports soil and root functioning.",
+      "जल जाइलम-परिवहन और उभरा-दाब बनाए रखता है, जबकि शस्य-चक्र मृदा और मूल-कार्य सहारा देता है।"
+    ]
+  ],
+  "3.58": [
+    [
+      "Habitat leaf survey",
+      "आवासीय पत्ती-सर्वेक्षण",
+      "Compare dermal and ground-tissue adaptations across desert, wet and aquatic leaves.",
+      "मरुस्थलीय, आर्द्र और जलीय पत्तियों में त्वचीय तथा मूलभूत ऊतक-अनुकूलन की तुलना।"
+    ],
+    [
+      "Community leaf knowledge",
+      "सामुदायिक पत्ती-ज्ञान",
+      "Document traditional material uses and ecological knowledge with attribution and careful evidence boundaries.",
+      "श्रेय और स्पष्ट प्रमाण-सीमा के साथ पारंपरिक भौतिक उपयोग तथा पारिस्थितिक ज्ञान का अभिलेखन।"
+    ],
+    [
+      "Tribal dance project",
+      "जनजातीय नृत्य-परियोजना",
+      "Learn steps respectfully and map each movement to the joints and tissues that produce it.",
+      "सम्मानपूर्वक नृत्य-मुद्राएँ सीखकर प्रत्येक गति का मानचित्रण करने वाली संधियों और ऊतकों से करें।"
+    ],
+    [
+      "Animal-cell quest",
+      "जन्तु-कोशिका खोज",
+      "An open comparison of genome content, cellular potency, reprogramming, ethics and animal welfare.",
+      "जीनोम-सामग्री, कोशिका-क्षमता, पुनःक्रमण, नैतिकता और जन्तु-कल्याण की खुली तुलना।"
+    ],
+    [
+      "Evidence and limits",
+      "प्रमाण और सीमाएँ",
+      "Separate direct observation, community testimony, inference and unanswered research questions.",
+      "प्रत्यक्ष अवलोकन, सामुदायिक अनुभव, अनुमान और अनुत्तरित शोध-प्रश्नों को अलग करना।"
+    ]
+  ]
+}

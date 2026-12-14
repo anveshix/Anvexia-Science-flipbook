@@ -7,19 +7,19 @@
 
 ---
 
-**Anvexia** is an offline-first, self-contained bilingual (**English + हिंदी**) interactive science platform built for **CBSE / NCERT Class IX & X Science** (33 chapters · 266 spreads · 274 high-resolution `1408 × 768` 2D scientific plates · 580 bilingual MCQs) with clean architectural scalability to **Class XI & XII** Physics, Chemistry, and Biology.
+**Anvexia** is an offline-first, self-contained bilingual (**English + हिंदी**) interactive science platform built for **CBSE / NCERT Class IX & X Science** (33 chapters · 345 searchable spreads · 443 active realistic plates stored once in native WebP/PNG/JPEG formats · 296 preserved composite fallbacks · 618 bilingual MCQs) with clean architectural scalability to **Class XI & XII** Physics, Chemistry, and Biology.
 
 ## Core Pillars
 
 1. **📖 2D Flipbooks (`StPageFlip`)**: Tactile hardcover two-page illustrated Science Flipbooks with corner-peel physics, dynamic spine shadows, clickable bilingual diagram hotspots (`EVLABEL`), and instant jump-to-3D synchronization.
 2. **🧊 3D Models (`Three.js r187`)**: Interactive 3D apparatus, molecules, ray-optics benches, circuits, and procedural biological organs rising directly from the textbook page on a single shared WebGL renderer.
 3. **⚗️ Interactive Experiments (`Temml` + `TWEEN` + `canvas-confetti`)**: Guided **Predict → Try → Observe → Explain → Stamp** discovery loop with native W3C MathML equation typesetting, live numerical readouts, invariant checks, and celebratory mastery feedback.
-4. **अ/A Hindi–English Learning (`EVDICT` + `MiniSearch`)**: Side-by-side `EN + हिंदी`, pure `हिंदी` (embedded Noto Sans Devanagari), and `English` modes plus instant offline bilingual search (`Ctrl+K` / `⌘K`) across all 266 spreads, formulas, and key terms.
+4. **अ/A Hindi–English Learning (`EVDICT` + `MiniSearch`)**: Side-by-side `EN + हिंदी`, pure `हिंदी` (embedded Noto Sans Devanagari), and `English` modes plus instant offline bilingual search (`Ctrl+K` / `⌘K`) across all 345 spreads, formulas, and key terms.
 5. **✦ Higher Classes Studio (Class XI & XII Ready)**: Engine-level support for `Classes IX, X, XI, XII` (`EVENGINE` + deterministic offline Chapter Compiler) with instant PCM/PCB Class XI–XII starter blueprints.
 
 ## Open-Source Stack & Architecture
 
-All runtime libraries are vendored and bundled offline into `index.html` (`< 5.0 MB` strict initial payload budget, **zero** external CDN/network requests, strict SHA-256 script CSP):
+All runtime libraries are vendored and bundled offline into `index.html` (`< 7.6 MB` strict initial payload budget, **zero** external CDN/network requests, strict SHA-256 script CSP):
 
 | Package | Version | License | Role in Anvexia |
 | --- | --- | --- | --- |
@@ -36,10 +36,11 @@ All runtime libraries are vendored and bundled offline into `index.html` (`< 5.0
 
 | Path | Description |
 | --- | --- |
-| `index.html`, `.nojekyll` | Self-contained offline single-file runtime bundle (`~4.80 MB`, strict 61-hash script CSP, zero external URLs). |
+| `index.html`, `.nojekyll` | Self-contained offline single-file runtime bundle (`~7.07 MB`, strict 63-hash script CSP, zero external URLs). |
 | `src/` | Modular sources (`body.html`, `styles.css`, `spec.js`, `dictionary.js`, `app.js`, `sciverse.js`, `world.js`, `blocks.js`, `engines/*`, `chapters_generated.js`, `label_data.json`, etc.). |
 | `vendor/` | Vendored offline bundles & fonts (`three.min.js`, `sciverse-libs.min.js`, `sciverse-libs.css`, `qrcode.js`, `unzlib.min.js`, `devanagari.woff2`, `temml.woff2`, `THIRD_PARTY_LICENSES.txt`). |
-| `assets/2d/<33 chapters>/` | **274** deterministic `1408 × 768` scientific 2D plates aligned to **516** bilingual clickable hotspots. |
+| `assets/2d/<33 chapters>/` | **296** preserved `1408 × 768` composite fallback JPEGs aligned to **681** legacy bilingual hotspots; `ROLLOUT_STATUS.csv` remains their historical 288-row snapshot. |
+| `assets/2d/rx/` | **443** active plates (407 WebP, 16 PNG, 20 JPEG), each stored once at native dimensions, plus 7 hash-locked byte-preserved retirements excluded from the reader. |
 | `authoring/` | `syllabus_ix.txt`, `syllabus_x.txt`, `coverage.json`, and 29 EVPACK v2 bilingual chapter packs (`authoring/packs/*.json`). |
 | `tools/` | `vendor_libs.mjs`, `build_2d_plates.mjs`, `build_chapters.py`, `build_clickable_labels.py`, `sync_2d_assets.py`, `csp.py`. |
 | `qa/` | Automated verification suites: `syllabus_smoke.js`, `label_geometry.js`, `sciverse_smoke.js`, `audit_draft_integration.py`, `csp_hashes.json`. |
@@ -48,27 +49,29 @@ All runtime libraries are vendored and bundled offline into `index.html` (`< 5.0
 
 | Concern | Source of truth | How it reaches the app |
 | --- | --- | --- |
-| Realistic plates, condition views & local drafts (278 WebP, each stored once) | `anveshix/ifinite-horizon` (main) → `public/2d/**/images`, `public/2d/conditions` + `assets/va-2d.js`, `conditions.js`; 73 in-repo plates → `tools/plates_73/`; local AI drafts → `src/local_illustrations.json` | `python3 tools/import_realistic_plates.py <ifinite-horizon checkout>` → shared store `assets/2d/rx/` + `src/realistic_plates.json` (chapters reference `rx/<id>.webp`; credits in `CREDITS.md`). Local drafts remain subject to review. |
-| Generated composite plates (274 JPEG) | `node tools/build_2d_plates.mjs` (never overwrites manifest originals) | kept as the **next image (↻)** after the realistic plate |
+| Realistic plates, condition views, local drafts & canonical Tissues plates (443 active, each stored once) | `anveshix/ifinite-horizon` (main) → `public/2d/**/images`, `public/2d/conditions` + `assets/va-2d.js`, `conditions.js`; 73 in-repo plates → `tools/plates_73/`; local AI drafts → `src/local_illustrations.json` | `src/realistic_plates.json` → shared store `assets/2d/rx/` (native `rx/<id>.(webp|png|jpg)`; all 443 credits in `CREDITS.md`). Existing registers are authoritative: `python3 tools/import_realistic_plates.py <checkout> --check` verifies upstream parity and refuses unreviewed byte/label/placement drift without writing. `tools/migrate_tissues_plates.py` owns the 36-plate / 175-pin Tissues register. |
+| Generated composite fallbacks (296 JPEG) | `node tools/build_2d_plates.mjs` (never overwrites manifest originals) | preserved as 3D-book cycle fallbacks on their 288 legacy sections; flipbooks show only realistic `rx/` plates |
 | Bilingual hotspots | `src/label_data.json` + `realistic_plates.json` labels | merged and compressed by `build.py` |
 | 3D book | `src/world.js` | the realistic plate is painted **into the page texture**, so it turns with the paper; the HTML overlay adds sharp pixels and clickable labels when the page is still |
 | 2D flipbook | `src/sciverse.js` (StPageFlip) | concept (left) + plate (right) per section; images pre-decoded before page turns |
 
-**Modes:** 3D by default · automatic 2D flipbook when WebGL is unavailable · force with `?mode=2d` / `?mode=3d` · `?far=1` opens Far-read.
+**Modes:** 2D flipbook by default · explicit `?mode=3d` enables the interactive 3D book (with 2D fallback if WebGL is unavailable) · `?mode=2d` forces 2D · `?far=1` opens Far-read.
 
-**QA:** `npm run qa` runs 5 suites, including `qa/realistic_plates.py` and label geometry for every hotspot (desktop + mobile).
+**Review & rights:** all 443 active plates pass technical QA and carry provenance. Owner approval is retained for 407 byte-identical plates; the 36 canonical Tissues plates have pixel-overlay QA but remain **PENDING owner approval**, teacher/subject review remains separate, and **owner distribution clearance is REQUIRED** before public distribution of Hariom/Litmus/NCERT-derived native imagery. See `docs/PLATE_APPROVAL.md`.
+
+**QA:** `npm run qa` runs the syllabus, native-register, plate, coverage, importer, approval, geometry, flipbook, simulation and archive gates. Install Playwright/Chromium and set `QA_REQUIRE_BROWSER=1` to make browser checks mandatory rather than skipped.
 
 ## Quick Start & Commands
 
 ```bash
 # Install build & authoring dependencies
-npm install
+npm install --legacy-peer-deps
 
 # Bundle vendored libraries + rebuild index.html & CSP headers
 npm run build
 python3 make_publish.py --headers-only
 
-# Run all 4 automated QA suites (3D scenes, 2D hotspot geometry, CSP & SciVerse smoke, asset parity)
+# Run the full automated QA gate (browser checks require Playwright/Chromium)
 npm run qa
 
 # Start local preview server on http://0.0.0.0:8080

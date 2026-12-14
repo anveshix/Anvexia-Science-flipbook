@@ -111,13 +111,31 @@ const EVSIMS = (() => {
     diffusion_diffusion_and_interminglin: { label: () => BI("Diffusion Lab", "प्रसार प्रयोग"), mount: b => matterLab("diffusion", b) },
     plot_evaporation_and_cooling: { label: () => BI("Evaporation & Cooling", "वाष्पोत्सर्जन व शीतलन"), mount: b => matterLab("evaporation", b) },
     race_states_of_matter_compared: { label: () => BI("States Compared", "अवस्थाएँ तुलना"), mount: b => matterLab("compare", b) },
-    /* runtime aliases: chapters_generated overwrites WORLDS.c9_cell with the
-       numbered spread ids, so the launcher matches on those (slug keys above
-       stay for the spec-world variant) */
-    c9_cell_2_2: { label: () => BI("Cell Explorer", "कोशिका अन्वेषक"), mount: b => cellLab("cell", b) },
-    c9_cell_2_4: { label: () => BI("Osmosis Lab", "परासरण प्रयोग"), mount: b => cellLab("osmosis", b) },
-    c9_cell_2_7: { label: () => BI("Photosynthesis Lab", "प्रकाश संश्लेषण प्रयोग"), mount: b => cellLab("photosynthesis", b) },
-    c9_tissues_3_5: { label: () => BI("Xylem & Phloem Transport", "जाइलम-फ्लोएम परिवहन"), mount: transportLab },
+    /* Class IX Cell — current NCERT §§2.1–2.21 source order. These IDs were
+       originally attached to an older 11-topic order; keep the semantic
+       section/label/initial-state oracle in qa/sims_lab.js beside this map. */
+    c9_cell_2_1: { label: () => BI("Cell: Unit of Life", "कोशिका: जीवन की इकाई"), mount: b => tissueLab("levels", b) },
+    c9_cell_2_2: { label: () => BI("Discovery of the Cell", "कोशिका की खोज"), mount: b => cellLab("discovery", b) },
+    c9_cell_2_3: { label: () => BI("Microscope & Magnification", "सूक्ष्मदर्शी व आवर्धन"), mount: b => cellTopicLab("microscope", b) },
+    c9_cell_2_4: { label: () => BI("How Cells Appear", "कोशिकाएँ कैसी दिखती हैं"), mount: b => cellTopicLab("appearance", b, 1) },
+    c9_cell_2_5: { label: () => BI("Cell Theory Timeline", "कोशिका सिद्धांत समयरेखा"), mount: b => cellLab("theory", b) },
+    c9_cell_2_6: { label: () => BI("Plant vs Animal Cell", "पादप बनाम जन्तु कोशिका"), mount: b => cellLab("cell", b, { cellType: "p", organelle: "chloroplast" }) },
+    c9_cell_2_7: { label: () => BI("Cell Size, Shape & Diversity", "कोशिका आकार, आकृति व विविधता"), mount: b => cellTopicLab("diversity", b, 6) },
+    c9_cell_2_8: { label: () => BI("Animal Cell Structure", "जन्तु कोशिका संरचना"), mount: b => cellLab("cell", b, { cellType: "a", organelle: "membrane" }) },
+    c9_cell_2_9: { label: () => BI("Plant Cell Structure", "पादप कोशिका संरचना"), mount: b => cellLab("cell", b, { cellType: "p", organelle: "wall" }) },
+    c9_cell_2_10: { label: () => BI("Prokaryotic & Eukaryotic Cells", "प्रोकैरियोटिक व यूकैरियोटिक कोशिकाएँ"), mount: b => cellLab("prokaryote", b) },
+    c9_cell_2_11: { label: () => BI("Plasma Membrane & Osmosis", "जीवद्रव्य झिल्ली व परासरण"), mount: b => cellLab("osmosis", b) },
+    c9_cell_2_12: { label: () => BI("Cell Wall & Vacuoles", "कोशिका भित्ति व रिक्तिकाएँ"), mount: b => cellLab("wall", b) },
+    c9_cell_2_13: { label: () => BI("Nucleus & Chromosomes", "केन्द्रक व गुणसूत्र"), mount: b => cellLab("organelles", b, { value: 0 }) },
+    c9_cell_2_14: { label: () => BI("Mitochondria & Chloroplast", "माइटोकॉन्ड्रिया व हरितलवक"), mount: b => cellLab("cell", b, { cellType: "p", organelle: "mitochondria" }) },
+    c9_cell_2_15: { label: () => BI("ER, Golgi & Lysosomes", "अंतर्द्रव्यी जालिका, गॉल्जी व लाइसोसोम"), mount: b => cellLab("organelles", b, { value: 2 }) },
+    c9_cell_2_16: { label: () => BI("Cell Cycle & Division", "कोशिका चक्र व विभाजन"), mount: b => bioLab("division", b, { stage: 0 }) },
+    c9_cell_2_17: { label: () => BI("Mitosis: Growth & Repair", "समसूत्री: वृद्धि व मरम्मत"), mount: b => bioLab("division", b, { kind: "mitosis", stage: 1 }) },
+    c9_cell_2_18: { label: () => BI("Meiosis: Reduction Division", "अर्धसूत्री: न्यूनकरण विभाजन"), mount: b => bioLab("division", b, { kind: "meiosis", stage: 1 }) },
+    c9_cell_2_19: { label: () => BI("Why Meiosis: n → 2n", "अर्धसूत्री की आवश्यकता: n → 2n"), mount: b => cellTopicLab("ploidy", b) },
+    c9_cell_2_20: { label: () => BI("Biomolecules & Cell Functions", "जैव-अणु व कोशिका कार्य"), mount: b => cellLab("biomolecules", b) },
+    c9_cell_2_21: { label: () => BI("Checkpoints, Division & Cancer", "जाँच-बिंदु, विभाजन व कैंसर"), mount: b => cellTopicLab("cancer", b) },
+    c9_tissues_3_13: { label: () => BI("Xylem Water Transport", "जाइलम जल-परिवहन"), mount: b => transportLab(b, "x") },
     c9_motion_4_2: { label: () => BI("Distance & Displacement", "दूरी व विस्थापन"), mount: b => motionLab("walker", b) },
     c9_motion_4_6: { label: () => BI("Distance–Time Graph", "दूरी–समय आलेख"), mount: b => motionLab("dt", b) },
     c9_motion_4_7: { label: () => BI("Velocity–Time Graph", "वेग–समय आलेख"), mount: b => motionLab("vt", b) },
@@ -140,7 +158,6 @@ const EVSIMS = (() => {
     c9_sound_10_6: { label: () => BI("Wave Characteristics", "तरंग विशेषताएँ"), mount: b => soundLab("wave", b) },
     c9_sound_10_6_3: { label: () => BI("Speed of Sound", "ध्वनि की चाल"), mount: b => soundLab("speed", b) },
     c9_sound_10_7_1: { label: () => BI("Echo & Distance", "प्रतिध्वनि व दूरी"), mount: b => soundLab("echo", b) },
-    c9_cell_2_9: { label: () => BI("Mitosis vs Meiosis", "माइटोसिस बनाम माइओसिस"), mount: b => bioLab("division", b) },
     c9_reproduction9_11_2_1: { label: () => BI("Meiosis & Variation", "माइओसिस व भिन्नता"), mount: b => bioLab("variation", b) },
     c9_reproduction9_11_2_3: { label: () => BI("Self vs Cross Pollination", "स्व-बनाम आलोक परागण"), mount: b => bioLab("pollination", b) },
     c9_diversity_12_7: { label: () => BI("Taxonomic Hierarchy", "वर्गीकरण पदानुक्रम"), mount: b => earthLab("taxonomy", b) },
@@ -210,7 +227,7 @@ const EVSIMS = (() => {
     /* Batch25 — c9_exploration: last zero-lab chapter (variables/evidence) */
     c9_exploration_1_4: { label: () => BI("Variables & Evidence", "चर व प्रमाण"), mount: b => explLab("variables", b) },
     /* Batch26 — thin-chapter fills: tissue explorer, five kingdoms, repro reuses */
-    c9_tissues_3_1: { label: () => BI("Tissue Explorer", "ऊतक अन्वेषक"), mount: b => tissueLab("types", b) },
+    c9_tissues_3_1: { label: () => BI("From Cell to Tissue", "कोशिका से ऊतक तक"), mount: b => tissueLab("levels", b) },
     c9_diversity_12_2: { label: () => BI("Five Kingdoms", "पाँच राज्य"), mount: b => kingdomLab("five", b) },
     c9_reproduction9_11_1: { label: () => BI("Asexual Reproduction", "अलैंगिक जनन"), mount: b => bioLab("fission", b) },
     c9_reproduction9_11_1_1: { label: () => BI("Vegetative in Agriculture", "कृषि में कायिक"), mount: b => bioLab("veg", b) },
@@ -223,9 +240,10 @@ const EVSIMS = (() => {
     bondorder_single_double_and_triple_b: { label: () => BI("Single, Double, Triple", "एक, दो, तिगुना बंधन"), mount: b => carbonLab("bondorder", b) },
     c10_eye_10_4: { label: () => BI("Hypermetropia", "निकटदृष्टि दोष"), mount: b => eyeLab("hyper", b) },
     covalent_carbon_shares_it_does_not_: { label: () => BI("Carbon Shares Electrons", "कार्बन इलेक्ट्रॉन साझा"), mount: b => atomLab("covalent", b) },
-    c9_tissues_3_7: { label: () => BI("Epithelial Tissue", "उपकला ऊतक"), mount: b => tissueLab("types", b, "epi") },
-    c9_tissues_3_8: { label: () => BI("Connective Tissue", "संयोजी ऊतक"), mount: b => tissueLab("types", b, "con") },
-    c9_tissues_3_9_parenchyma: { label: () => BI("Muscular & Nervous", "पेशी व स्नायु"), mount: b => tissueLab("types", b, "mus") },
+    c9_tissues_3_15: { label: () => BI("Epithelial Tissue", "उपकला ऊतक"), mount: b => tissueLab("types", b, "epi") },
+    c9_tissues_3_16_blood: { label: () => BI("Connective Tissue: Blood", "संयोजी ऊतक: रक्त"), mount: b => tissueLab("types", b, "con") },
+    c9_tissues_3_19_skeletal_muscle: { label: () => BI("Muscular Tissue", "पेशी ऊतक"), mount: b => tissueLab("types", b, "mus") },
+    c9_tissues_3_22: { label: () => BI("Nervous Tissue", "तंत्रिका ऊतक"), mount: b => tissueLab("types", b, "nerv") },
     c9_diversity_12_6: { label: () => BI("Binomial Nomenclature", "द्विपदीय नामकरण"), mount: b => earthLab("taxonomy", b) },
     c9_diversity_12_8: { label: () => BI("Viruses", "विषाणु"), mount: b => healthLab("pathogen", b) },
     c10_eye_10_6: { label: () => BI("Dispersion & Spectrum", "वर्ण-विक्षेपण व वर्णक्रम"), mount: b => eyeLab("prism", b) },
@@ -262,9 +280,10 @@ const EVSIMS = (() => {
     c9_diversity_12_3: { label: () => BI("Monera, Protista, Fungi", "\u092e\u094b\u0928\u0947\u0930\u093e, \u092a\u094d\u0930\u094b\u091f\u093f\u0938\u094d\u0924\u093e, \u092b\u0902\u091c\u093e\u0907"), mount: b => kingdomLab("five", b, "monera") },
     c9_diversity_12_4: { label: () => BI("Major Plant Divisions", "\u092a\u094c\u0927\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "plantae") },
     c9_diversity_12_5: { label: () => BI("Major Animal Divisions", "\u091c\u0902\u0935\u0930\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "animalia") },
-    c9_tissues_3_3: { label: () => BI("Meristematic Tissue", "\u092e\u0930\u093f\u0938\u094d\u091f\u0947\u092e \u090a\u0924\u0915"), mount: b => tissueLab("types", b, "meri") },
-    c9_tissues_3_6: { label: () => BI("Phloem \u00b7 Food Transport", "\u092b\u0932\u094b\u090f\u092e \u00b7 \u0916\u093e\u0926\u0928 \u092a\u0930\u093f\u0935\u0939\u0928"), mount: transportLab },
-    c9_tissues_3_10_collenchyma: { label: () => BI("Musculoskeletal Care", "\u0915\u0902\u0915\u093e\u0932-\u092a\u0947\u0936\u0940 \u0938\u0902\u092d\u093e\u0932"), mount: b => tissueLab("types", b, "mus") },
+    c9_tissues_3_3: { label: () => BI("Levels of Organisation", "संगठन के स्तर"), mount: b => tissueLab("levels", b) },
+    c9_tissues_3_4: { label: () => BI("Meristematic Tissue", "विभज्योतक ऊतक"), mount: b => tissueLab("types", b, "meri") },
+    c9_tissues_3_14: { label: () => BI("Phloem · Food Transport", "फ्लोएम · भोजन परिवहन"), mount: b => transportLab(b, "p") },
+    c9_tissues_3_10_collenchyma: { label: () => BI("Collenchyma: Flexible Support", "कोलेन्काइमा: लचीला आधार"), mount: b => tissueLab("types", b, "collen") },
     /* Batch31 — formula/corrosion/structure/plant + atomic/metals/eye fills */
     c9_atomic_foundations_9_1: { label: () => BI("Conservation of Mass", "\u0926\u094d\u0930\u0935\u094d\u092f\u092e\u093e\u0928 \u0938\u0902\u0930\u0915\u094d\u0937\u0923"), mount: b => pureLab("balance", b) },
     c9_atomic_foundations_9_2: { label: () => BI("Constant Proportions", "\u0938\u094d\u0925\u093f\u0930 \u0905\u0902\u0939\u093e\u0928 \u0905\u0928\u0941\u092a\u093e\u0924"), mount: b => chemLab("formula", b) },
@@ -274,7 +293,7 @@ const EVSIMS = (() => {
     c9_atomic_foundations_9_6: { label: () => BI("Ionic vs Covalent Properties", "\u0906\u092f\u0928\u093f\u0915 \u092c\u0928\u093e\u092e \u0938\u0939\u0938\u0902\u092f\u094b\u091c\u093f\u0915 \u0917\u0941\u0923"), mount: b => atomLab("ionic", b) },
     c9_atomic_foundations_9_7: { label: () => BI("Molecular Mass", "\u090a\u0923\u0941 \u092d\u093e\u0930"), mount: b => chemLab("formula", b) },
     c9_atomic_foundations_9_8: { label: () => BI("Formula Unit Mass", "\u0938\u0942\u0924\u094d\u0930 \u0907\u0908\u0908 \u092d\u093e\u0930"), mount: b => chemLab("formula", b) },
-    c9_tissues_3_4: { label: () => BI("Simple Permanent Plant Tissues", "\u0938\u093e\u0927\u093e\u0930\u0928 \u0938\u094d\u0925\u093e\u092f\u0940 \u092a\u093e\u0926\u092a \u090a\u0924\u0915"), mount: b => tissueLab("types", b, "plant") },
+    c9_tissues_3_9_parenchyma: { label: () => BI("Simple Permanent Plant Tissues", "सरल स्थायी पादप ऊतक"), mount: b => tissueLab("types", b, "plant") },
     c10_metals_3_2: { label: () => BI("Chemical Properties", "\u0930\u093e\u0938\u093e\u092f\u0928\u093f\u0915 \u0917\u0941\u0923"), mount: b => chemLab("reactivity", b) },
     c10_metals_3_7: { label: () => BI("Corrosion & Prevention", "\u091c\u0902\u0917 \u0935 \u0930\u094b\u0915\u0902"), mount: b => chemLab("corrosion", b) },
     c10_metals_3_8: { label: () => BI("Alloys & Their Uses", "\u092e\u093f\u0936\u094d\u0930\u0927 \u0935 \u0909\u092a\u092f\u094b\u0917"), mount: b => mixLab("masspct", b) },
@@ -342,7 +361,6 @@ const EVSIMS = (() => {
     c9_motion_4_4: { label: () => BI("Velocity & Uniform Velocity", "वेग व एकसमान वेग"), mount: b => motionLab("accel", b) },
     c9_motion_4_5: { label: () => BI("Acceleration & Retardation", "त्वरण व मंदन"), mount: b => motionLab("accel", b) },
     c9_motion_4_8: { label: () => BI("Kinematic Equations (Graphical)", "गतिसमीकरण (आलेखीय)"), mount: b => motionLab("accel", b) },
-    c9_cell_2_11: { label: () => BI("Cell Division & Cancer", "कोशिका विभाजन व कैंसर"), mount: b => bioLab("division", b) },
     c10_acids_2_6: { label: () => BI("pH in Everyday Life", "दैनिक जीवन में pH"), mount: b => chemLab("ph", b) },
     c10_electricity_11_1: { label: () => BI("Current & Potential Difference", "धारा व विभव अंतर"), mount: ohmsLaw },
     c10_env_13_7: { label: () => BI("Reduce, Reuse, Recycle", "कम करें, पुनः उपयोग, पुनर्चक्रित"), mount: b => srcLab("threeR", b) },
@@ -365,11 +383,7 @@ const EVSIMS = (() => {
     slab_rectangular_glass_slab_lat: { label: () => BI("Glass Slab · Lateral Shift", "काँच की प्लेट · पार्श्व विस्थापन"), mount: b => opticLab("slab", b) },
     lens_spherical_lenses_convergin: { label: () => BI("Spherical Lenses · Converging & Diverging", "गोलीय लेंस · अभिसारी व अपसारी"), mount: b => opticLab("lenses", b) },
     c9_earth_13_1: { label: () => BI("Earth as an Interconnected System", "पृथ्वी — परस्पर जुड़ी प्रणाली"), mount: b => envLab("ecosystem", b) },
-    /* Batch37 — organelles/prokaryote/wall/power/symbols + electricity FULL */
-    c9_cell_2_3: { label: () => BI("Prokaryotic & Eukaryotic Cells", "प्रोकैरियोटिक व यूकैरियोटिक कोशिकाएँ"), mount: b => cellLab("prokaryote", b) },
-    c9_cell_2_5: { label: () => BI("Cell Wall & Vacuoles", "कोशिका भित्ति व रंध्रक"), mount: b => cellLab("wall", b) },
-    c9_cell_2_6: { label: () => BI("Nucleus & Chromosomes", "केंद्रक व क्रोमोसोम"), mount: b => cellLab("organelles", b) },
-    c9_cell_2_8: { label: () => BI("ER, Golgi & Lysosomes", "ER, Golgi व लाइसोसोम"), mount: b => cellLab("organelles", b) },
+    /* Batch37 — electricity FULL */
     c10_electricity_11_2: { label: () => BI("Circuit Symbols & Diagrams", "परिपथ चिह्न व आरेख"), mount: b => circuitLab("symbols", b) },
     c10_electricity_11_8: { label: () => BI("Electric Power & Energy", "विद्युत शक्ति व ऊर्जा"), mount: b => circuitLab("power", b) },
     c10_electricity_11_9: { label: () => BI("Domestic Circuits & Safety", "घरेलू परिपथ व सुरक्षा"), mount: b => circuitLab("symbols", b) },
@@ -388,11 +402,10 @@ const EVSIMS = (() => {
     c9_atom_8_2: { label: () => BI("Journey Through Atomic Models", "परमाणु मॉडल यात्रा"), mount: b => atomLab("models", b) },
     c9_atom_8_2_1: { label: () => BI("Thomson's Model of an Atom", "थॉमसन का परमाणु मॉडल"), mount: b => atomLab("models", b) },
     c9_atomic_foundations_9_3: { label: () => BI("Dalton's Atomic Theory", "डाल्टन का परमाणु सिद्धांत"), mount: b => atomLab("models", b) },
-    /* Batch39 — discovery/biomolecules/levels/care/newlands/forests/metals + FULL fills */
-    c9_cell_2_1: { label: () => BI("Discovery of the Cell", "कोशिका की खोज"), mount: b => cellLab("discovery", b) },
-    c9_cell_2_10: { label: () => BI("Biomolecules & Cell Functions", "जैव-अणु व कोशिका कार्य"), mount: b => cellLab("biomolecules", b) },
-    c9_tissues_3_2_plant_vs_animal_tissues: { label: () => BI("Levels of Organisation", "संगठन के स्तर"), mount: b => tissueLab("levels", b) },
-    c9_tissues_3_11_sclerenchyma: { label: () => BI("Injury, Posture & Exercise", "चोट, मुद्रा व व्यायाम"), mount: b => tissueLab("care", b) },
+    /* Batch39 — levels/care/newlands/forests/metals + FULL fills */
+    c9_tissues_3_2_plant_vs_animal_tissues: { label: () => BI("Cell Wall & Flexibility", "कोशिका भित्ति और लचीलापन"), mount: b => cellLab("wall", b) },
+    c9_tissues_3_11_sclerenchyma: { label: () => BI("Sclerenchyma: Mechanical Strength", "स्क्लेरेन्काइमा: यांत्रिक शक्ति"), mount: b => tissueLab("types", b, "scleren") },
+    c9_tissues_3_25: { label: () => BI("Injury, Posture & Exercise", "चोट, मुद्रा व व्यायाम"), mount: b => tissueLab("care", b) },
     c10_periodic_P_2: { label: () => BI("Newlands' Law of Octaves", "न्यूलैंड्स का आवर्ती आठक नियम"), mount: b => periodLab("newlands", b) },
     c10_sustainable_M_2: { label: () => BI("Forest & Wildlife Conservation", "वन व वन्यजीव संरक्षण"), mount: b => envLab("forests", b) },
     c10_metals_3_1: { label: () => BI("Physical Properties: Metals & Non-metals", "भौतिक गुण: धातु व अधातु"), mount: b => chemLab("metals", b) },
@@ -2310,12 +2323,14 @@ const EVSIMS = (() => {
       '<p class="sim-hint">' + hint + '</p>' +
       '<div class="sim-controls"></div>' +
       '<div class="sim-seg" role="group" aria-label="Tissue · ऊतक">' +
-      '<button type="button" data-tt="meri" aria-pressed="true">' + BI("Meristematic", "मरिस्टेम") + '</button>' +
+      '<button type="button" data-tt="meri" aria-pressed="true">' + BI("Meristematic", "विभज्योतक") + '</button>' +
       '<button type="button" data-tt="epi" aria-pressed="false">' + BI("Epithelial", "उपकला") + '</button>' +
       '<button type="button" data-tt="con" aria-pressed="false">' + BI("Connective", "संयोजी") + '</button>' +
       '<button type="button" data-tt="mus" aria-pressed="false">' + BI("Muscular", "पेशी") + '</button>' +
-      '<button type="button" data-tt="nerv" aria-pressed="false">' + BI("Nervous", "स्नायु") + '</button>' +
-      '<button type="button" data-tt="plant" aria-pressed="false">' + BI("Plant simple", "पादप साधारण") + '</button></div>' +
+      '<button type="button" data-tt="nerv" aria-pressed="false">' + BI("Nervous", "तंत्रिका") + '</button>' +
+      '<button type="button" data-tt="plant" aria-pressed="false">' + BI("Plant simple", "पादप सरल") + '</button>' +
+      '<button type="button" data-tt="collen" aria-pressed="false">' + BI("Collenchyma", "कोलेन्काइमा") + '</button>' +
+      '<button type="button" data-tt="scleren" aria-pressed="false">' + BI("Sclerenchyma", "स्क्लेरेन्काइमा") + '</button></div>' +
       '<div class="sim-reads">' +
       '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
       '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
@@ -2341,19 +2356,25 @@ const EVSIMS = (() => {
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
     let ttKind = init || "meri";
     const T = {
-      meri: [BI("Growing tips — root & shoot", "वृद्धि सिरे — जड़ व कली"),
-             BI("Divides continuously", "निरंतर विभाजित"), "small cells, thin walls, no vacuoles"],
-      epi: [BI("Skin, gut lining, glands", "त्वचा, आँत आवरण, ग्रंथियाँ"),
-            BI("Protection + secretion", "संरक्षण + स्राव"), "tightly packed cells cover surfaces"],
-      con: [BI("Blood, bone, cartilage, tendon", "रक्त, हड्डी, उपास्थि, स्नायुबंधन"),
-            BI("Support + transport", "सहारा + परिवहन"), "cells in matrix — varied jobs"],
+      meri: [BI("Growing tips — root & shoot", "वृद्धि-शीर्ष — जड़ व प्ररोह"),
+             BI("Divides continuously", "निरंतर विभाजन"), BI("small cells · thin walls · virtually no vacuoles", "छोटी कोशिकाएँ · पतली भित्ति · रिक्तिका लगभग नहीं")],
+      epi: [BI("Skin, gut lining, glands", "त्वचा, आँत-आस्तर, ग्रंथियाँ"),
+            BI("Protection + secretion", "सुरक्षा + स्रावण"), BI("tightly packed cells cover surfaces", "कसकर जुड़ी कोशिकाएँ सतहों को ढकती हैं")],
+      con: [BI("Blood, bone, cartilage, tendon", "रक्त, अस्थि, उपास्थि, कंडरा"),
+            BI("Support + transport", "आधार + परिवहन"), BI("cells embedded in a non-living matrix", "निर्जीव आधात्री में स्थित कोशिकाएँ")],
       mus: [BI("Skeletal, cardiac, smooth", "कंकाल, हृदय, चिकनी"),
-            BI("Contraction & movement", "संकुचन व गति"), "elongated fibres that shorten"],
+            BI("Contraction & movement", "संकुचन व गति"), BI("elongated cells specialised to shorten", "छोटी होने के लिए विशिष्ट लंबी कोशिकाएँ")],
       nerv: [BI("Brain, spinal cord, nerves", "मस्तिष्क, मेरुरज्जु, तंत्रिकाएँ"),
-             BI("Fast signalling", "तेज़ संकेत"), "neuron: dendrite → axon → synapse"],
+             BI("Fast signalling", "शीघ्र संकेतन"), BI("neuron: dendrite → cell body → axon", "न्यूरॉन: डेन्ड्राइट → कोशिका-काय → ऐक्सॉन")],
       plant: [BI("Parenchyma · Collenchyma · Sclerenchyma", "पैरेन्काइमा · कोलेन्काइमा · स्क्लेरेन्काइमा"),
-              BI("storage · flexibility · support", "भंडारण · लचक · सहारा"),
-              "thin walls / thick corners / lignified walls"]
+              BI("storage · flexibility · strength", "संचय · लचीलापन · शक्ति"),
+              BI("thin walls / thick corners / lignified walls", "पतली भित्ति / मोटे कोने / लिग्निन-युक्त भित्ति")],
+      collen: [BI("Stem cortex · petioles · leaf veins", "तने का वल्कुट · पर्णवृंत · पर्ण-शिराएँ"),
+               BI("Living flexible support", "जीवित लचीला आधार"),
+               BI("pectin thickens cell corners unevenly", "पेक्टिन कोशिकाओं के कोनों को असमान रूप से मोटा करता है")],
+      scleren: [BI("Stems · leaf veins · hard seed coats", "तने · पर्ण-शिराएँ · कठोर बीज-आवरण"),
+                BI("Rigid mechanical strength", "कठोर यांत्रिक शक्ति"),
+                BI("thick lignified walls · usually dead at maturity", "मोटी लिग्निन-युक्त भित्ति · सामान्यतः परिपक्वता पर मृत")]
     };
     function fit() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -2393,7 +2414,9 @@ const EVSIMS = (() => {
           rd[1].textContent = BI(EX[k], EX_HI[k]);
           if (la) la.textContent = BI("Level", "स्तर");
           if (lb) lb.textContent = BI("Example", "उदाहरण");
-          if (eq2) eq2.textContent = " → " + BI(LVL[Math.max(0, k - 1)], LVL_HI[Math.max(0, k - 1)]) + " → " + BI(LVL[k], LVL_HI[k]);
+          if (eq2) eq2.textContent = k === 0
+            ? BI("Cell — the starting structural unit", "कोशिका — प्रारंभिक संरचनात्मक इकाई")
+            : BI(LVL[k - 1], LVL_HI[k - 1]) + " → " + BI(LVL[k], LVL_HI[k]);
           if (na) na.textContent = BI("each level adds organisation",
                                       "हर स्तर संगठन जोड़ता");
         } else {
@@ -2412,7 +2435,7 @@ const EVSIMS = (() => {
           rd[1].textContent = BI(TIP[k], TIP_HI[k]);
           if (la) la.textContent = BI("Habit", "आदत");
           if (lb) lb.textContent = BI("Tissue effect", "ऊतक प्रभाव");
-          if (eq2) eq2.textContent = HAB[k] + " → " + BI("healthy tissue", "स्वस्थ ऊतक");
+          if (eq2) eq2.textContent = BI(HAB[k], HAB_HI[k]) + " → " + BI("healthy tissue", "स्वस्थ ऊतक");
           if (na) na.textContent = BI("prevention beats treatment",
                                       "रोकथाम उपचार से बेहतर");
         }
@@ -2423,12 +2446,14 @@ const EVSIMS = (() => {
       labA.textContent = BI("Location", "स्थान");
       labB.textContent = BI("Function", "कार्य");
       eq.textContent = T[ttKind][2];
-      chip.textContent = ttKind === "meri" ? BI("only plant tissue that keeps dividing", "पौधे का एकमात्र ऊतक जो बँटता रहता")
-        : ttKind === "epi" ? BI("covers every surface in sheets", "हर सतह को परत में ढकता")
-        : ttKind === "con" ? BI("matrix does the heavy lifting", "मैट्रिक्स मुख्य काम करती")
-        : ttKind === "mus" ? BI("three kinds — one purpose: shorten", "तीन प्रकार — एक उद्देश्य: संकुचन")
-                            : ttKind === "plant" ? BI("three permanent plant tissues in one", "एक में तीन स्थायी पादप ऊतक")
-        : BI("fastest network in the body", "शरीर का सबसे तेज़ जाल");
+      chip.textContent = ttKind === "meri" ? BI("plant regions specialised for continuous division", "निरंतर विभाजन के लिए विशिष्ट पादप-क्षेत्र")
+        : ttKind === "epi" ? BI("covers surfaces in continuous sheets", "सतहों को निरंतर परतों में ढकता")
+        : ttKind === "con" ? BI("the matrix determines mechanical properties", "आधात्री यांत्रिक गुण तय करता है")
+        : ttKind === "mus" ? BI("three kinds — one shared property: contraction", "तीन प्रकार — एक साझा गुण: संकुचन")
+        : ttKind === "plant" ? BI("compare all three simple permanent tissues", "तीनों सरल स्थायी ऊतकों की तुलना")
+        : ttKind === "collen" ? BI("living cells bend and stretch as the organ grows", "जीवित कोशिकाएँ अंग बढ़ने पर मुड़ और खिंच सकती हैं")
+        : ttKind === "scleren" ? BI("walls keep supporting after the cell dies", "कोशिका की मृत्यु के बाद भी भित्ति आधार देती है")
+        : BI("rapid directional communication", "शीघ्र दिशात्मक संचार");
     }
     function draw() {
       c.clearRect(0, 0, LW, LH);
@@ -2450,10 +2475,10 @@ const EVSIMS = (() => {
           c.fillStyle = "#0a1826"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
           c.fillText(String(n + 1), x2, 205);
           c.fillStyle = n === k ? "#ffd166" : "#9fc3dd";
-          c.font = "700 13px Arial,sans-serif";
+          c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif";
           c.fillText(BI(LVL[n], LVL_HI[n]), x2, 250);
         }
-        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,'Noto Sans Devanagari Embedded',sans-serif";
         c.fillText(BI("levels of organisation", "संगठन के स्तर"), 320, 330);
         return;
       }
@@ -2572,6 +2597,30 @@ const EVSIMS = (() => {
         }
         c.fillStyle = "#9fc3dd";
         c.fillText(BI("striated fibres · contraction wave", "पट्टिबद्ध रेशे · संकुचन तरंग"), 320, 370);
+      } else if (ttKind === "collen") {
+        /* Living cells: dark reinforced corners and a visible nucleus. */
+        for (let r2 = 0; r2 < 3; r2++) for (let q = 0; q < 5; q++) {
+          const x2 = 150 + q * 85, y2 = 125 + r2 * 72;
+          c.fillStyle = "rgba(139,195,74,.22)"; c.fillRect(x2 - 34, y2 - 27, 68, 54);
+          c.strokeStyle = "#8bc34a"; c.lineWidth = 3; c.strokeRect(x2 - 34, y2 - 27, 68, 54);
+          c.fillStyle = "#ffd166";
+          [[-34,-27],[34,-27],[-34,27],[34,27]].forEach(pt => {
+            c.beginPath(); c.arc(x2 + pt[0], y2 + pt[1], 7, 0, Math.PI * 2); c.fill();
+          });
+          c.fillStyle = "#173b35"; c.beginPath(); c.arc(x2, y2, 10, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("living nuclei · pectin-thickened corners", "जीवित केंद्रक · पेक्टिन से मोटे कोने"), 320, 365);
+      } else if (ttKind === "scleren") {
+        /* Thick lignified fibres with narrow empty lumens and no living nuclei. */
+        for (let f2 = 0; f2 < 6; f2++) {
+          const y2 = 105 + f2 * 42;
+          c.fillStyle = "rgba(141,110,99,.65)"; c.fillRect(115, y2, 410, 24);
+          c.strokeStyle = "#d7a86e"; c.lineWidth = 7; c.strokeRect(115, y2, 410, 24);
+          c.fillStyle = "#0a1826"; c.fillRect(135, y2 + 8, 370, 8);
+        }
+        c.fillStyle = "#9fc3dd";
+        c.fillText(BI("thick lignified wall · narrow empty lumen", "मोटी लिग्निन-भित्ति · संकरा खाली ल्यूमेन"), 320, 365);
       } else if (ttKind === "plant") {
         /* three plant tissue columns by wall thickness */
         const cols = [
@@ -2617,8 +2666,6 @@ const EVSIMS = (() => {
         c.fillStyle = "#9fc3dd";
         c.fillText(BI("signal: dendrite → soma → axon", "संकेत: दंतिका → कोशिका → अक्षीय"), 320, 370);
       }
-      c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-      c.fillText(ttKind, 320, 392);
     }
     const rgCtl = ctlHost.querySelector('input[type="range"]');
     if (rgCtl) rgCtl.addEventListener("input", update);
@@ -7996,9 +8043,12 @@ const EVSIMS = (() => {
      Reproduction labs — batch 10: mitosis vs meiosis stages,
      crossing-over variation, self/cross pollination.
      ============================================================ */
-  function bioLab(mode, body) {
+  function bioLab(mode, body, options) {
+    const opts = options || {};
+    const initialDivision = opts.kind === "meiosis" ? "meiosis" : "mitosis";
+    const initialStage = Math.max(0, Math.min(4, Number.isFinite(+opts.stage) ? +opts.stage : 1));
     const STAGES = ["Interphase", "Prophase", "Metaphase", "Anaphase", "Telophase"];
-    const STAGES_HI = ["अंतर्याम", "प्रोफेज़", "मेटाफेज़", "अनाफेज़", "टेलोफेज़"];
+    const STAGES_HI = ["इंटरफेज़", "प्रोफेज़", "मेटाफेज़", "अनाफेज़", "टेलोफेज़"];
     const hint = {
       division: BI("One division or two — watch the chromosomes line up and split.",
                    "एक विभाजन या दो — गुणसूत्रों की कतार और विभाजन देखें।"),
@@ -8034,10 +8084,10 @@ const EVSIMS = (() => {
       '<input type="range" min="0" max="4" step="1" value="0"><output>Natural selection</output></label>';
     if (mode === "division") controls =
       '<div class="sim-seg" role="group" aria-label="Division type · विभाजन प्रकार">' +
-      '<button type="button" data-dv="mitosis" aria-pressed="true">' + BI("Mitosis", "माइटोसिस") + '</button>' +
-      '<button type="button" data-dv="meiosis" aria-pressed="false">' + BI("Meiosis", "माइओसिस") + '</button></div>' +
+      '<button type="button" data-dv="mitosis" aria-pressed="' + (initialDivision === "mitosis") + '">' + BI("Mitosis", "समसूत्री") + '</button>' +
+      '<button type="button" data-dv="meiosis" aria-pressed="' + (initialDivision === "meiosis") + '">' + BI("Meiosis", "अर्धसूत्री") + '</button></div>' +
       '<label class="sim-ctl"><span>' + BI("Stage", "चरण") + '</span>' +
-      '<input type="range" min="0" max="4" step="1" value="1"><output>Prophase</output></label>';
+      '<input type="range" min="0" max="4" step="1" value="' + initialStage + '"><output>Prophase</output></label>';
     if (mode === "variation") controls =
       '<label class="sim-ctl"><span>' + BI("Crossing-over events", "क्रॉसओवर घटनाएँ") + '</span>' +
       '<input type="range" min="0" max="4" step="1" value="0"><output>0</output></label>';
@@ -8062,7 +8112,9 @@ const EVSIMS = (() => {
       '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
       '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
       '<div class="sim-eq"></div><div class="sim-nature"></div>' +
-      '<p class="sim-cap">' + BI("NCERT reproduction · प्रजनन", "प्रजनन") + '</p>' +
+      '<p class="sim-cap">' + (mode === "division"
+        ? BI("Cell cycle · DNA copies before chromosomes separate", "कोशिका चक्र · गुणसूत्र अलग होने से पहले DNA की प्रतिलिपि बनती है")
+        : BI("NCERT reproduction · प्रजनन", "प्रजनन")) + '</p>' +
       '</div>';
     const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
     const ranges = [...body.querySelectorAll('input[type="range"]')];
@@ -8076,7 +8128,7 @@ const EVSIMS = (() => {
     const vgSegs = [...body.querySelectorAll("[data-vg]")];
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
-    let divKind = "mitosis", poKind = "self", fiKind = "binary", vgKind = "cutting";
+    let divKind = initialDivision, poKind = "self", fiKind = "binary", vgKind = "cutting";
 
     function update() {
       if (mode === "human") {
@@ -8232,18 +8284,18 @@ const EVSIMS = (() => {
         return;
       }
       if (mode === "division") {
-        const st = +ranges[0].value;
-        outs[0].textContent = BI(STAGES[st], STAGES_HI[st]);
-        const mei = divKind === "meiosis";
-        reads[0].textContent = BI(STAGES[st], STAGES_HI[st]);
-        reads[1].textContent = mei ? BI("4 cells · n", "4 कोशिकाएँ · n")
-                                   : BI("2 cells · 2n", "2 कोशिकाएँ · 2n");
-        labA.textContent = BI("Stage", "चरण");
-        labB.textContent = BI("Outcome", "परिणाम");
-        eq.textContent = mei ? BI("2 divisions → haploid gametes", "2 विभाजन → युग्मज अल्पपद")
-                             : BI("1 division → diploid clones", "1 विभाजन → द्विपद क्लोन");
-        chip.textContent = mei ? BI("crossing over → variation", "क्रॉसओवर → भिन्नता")
-                               : BI("growth and repair — identical cells", "वृद्धि व मरम्मत — समान कोशिकाएँ");
+        const st = +ranges[0].value, mei = divKind === "meiosis";
+        const stageText = BI(STAGES[st] + (mei ? " I" : ""), STAGES_HI[st] + (mei ? " I" : ""));
+        outs[0].textContent = stageText;
+        reads[0].textContent = stageText;
+        reads[1].textContent = mei ? BI("→ 4 haploid cells · n", "→ 4 अर्धगुणित कोशिकाएँ · n")
+                                   : BI("→ 2 daughter cells · 2n", "→ 2 संतति कोशिकाएँ · 2n");
+        labA.textContent = mei ? BI("Meiosis I stage", "अर्धसूत्री I चरण") : BI("Current stage", "वर्तमान चरण");
+        labB.textContent = BI("Completed division", "पूर्ण विभाजन");
+        eq.textContent = mei ? BI("2 consecutive divisions → 4 haploid (n) cells", "2 क्रमिक विभाजन → 4 अर्धगुणित (n) कोशिकाएँ")
+                             : BI("1 division → 2 diploid (2n) daughter cells", "1 विभाजन → 2 द्विगुणित (2n) संतति कोशिकाएँ");
+        chip.textContent = mei ? BI("reduction division halves the chromosome number", "न्यूनकरण विभाजन गुणसूत्र संख्या आधी करता है")
+                               : BI("growth and repair — chromosome number stays unchanged", "वृद्धि व मरम्मत — गुणसूत्र संख्या अपरिवर्तित");
       } else if (mode === "variation") {
         const ev = +ranges[0].value;
         outs[0].textContent = ev;
@@ -8309,6 +8361,15 @@ const EVSIMS = (() => {
         c.beginPath(); c.moveTo(-14, -12); c.lineTo(0, 0); c.lineTo(-14, 12); c.stroke();
         c.beginPath(); c.moveTo(14, -12); c.lineTo(0, 0); c.lineTo(14, 12); c.stroke();
       }
+      c.restore();
+    }
+    function drawChromatid(x2, y2, dir, col, scale) {
+      /* One V-shaped chromatid: its centromere leads toward the pole and its
+         arms trail. dir is -1 for the left pole and +1 for the right. */
+      const s = scale || 1, c = ctx;
+      c.save(); c.strokeStyle = col; c.lineWidth = 6 * s; c.lineCap = "round";
+      c.beginPath(); c.moveTo(x2 - dir * 13 * s, y2 - 10 * s);
+      c.lineTo(x2, y2); c.lineTo(x2 - dir * 13 * s, y2 + 10 * s); c.stroke();
       c.restore();
     }
     function draw() {
@@ -8655,59 +8716,107 @@ const EVSIMS = (() => {
       }
       if (mode === "division") {
         const st = +ranges[0].value, mei = divKind === "meiosis";
-        /* cell outline(s) */
-        const twoCells = st >= 4;
-        const fourCells = mei && st >= 4;
-        if (fourCells) {
-          [[190, 150], [450, 150], [190, 300], [450, 300]].forEach(p2 => {
-            neon(c, () => c.arc(p2[0], p2[1], 58, 0, Math.PI * 2), "#7fd0ef", 3);
-          });
-        } else if (twoCells) {
-          [[230, 210], [430, 210]].forEach(p2 => {
-            neon(c, () => c.arc(p2[0], p2[1], 84, 0, Math.PI * 2), "#7fd0ef", 3);
-          });
+        const twoCells = st === 4;
+        const centres = twoCells ? [[225, 210], [415, 210]] : [[320, 210]];
+        /* Cell outline(s). Telophase I has TWO haploid cells; meiosis II, not
+           Telophase I, produces the final four gametes. */
+        if (twoCells) {
+          centres.forEach(p2 => neon(c, () => c.arc(p2[0], p2[1], 84, 0, Math.PI * 2), "#7fd0ef", 3));
         } else {
-          neon(c, () => c.ellipse(320, 210, 170, 120, 0, 0, Math.PI * 2), "#7fd0ef", 3);
+          neon(c, () => c.ellipse(320, 210, 180, 122, 0, 0, Math.PI * 2), "#7fd0ef", 3);
         }
-        /* chromosomes per stage */
         const cols = ["#ff8a5c", "#7fd0ef", "#ffd166", "#4fd1a5"];
-        const spots = fourCells
-          ? [[190, 150], [450, 150], [190, 300], [450, 300]]
-          : twoCells ? [[230, 210], [430, 210]] : [[320, 210]];
-        spots.forEach((sp, si) => {
-          const n = fourCells ? 2 : 4;
-          for (let i = 0; i < n; i++) {
-            const a2 = (i / n) * Math.PI * 2 + pulse * 0.3;
-            let ox2 = sp[0] + Math.cos(a2) * (st === 0 ? 40 : 34);
-            let oy2 = sp[1] + Math.sin(a2) * (st === 0 ? 30 : 26);
-            if (!twoCells && !fourCells && st === 2) {
-              /* aligned at equator */
-              ox2 = 320 + (i - 1.5) * 36; oy2 = 210;
-            } else if (!twoCells && !fourCells && st === 3) {
-              ox2 = 320 + (i < 2 ? -70 : 70) + (i % 2) * 14; oy2 = 210 + (i % 2) * 26 - 13;
-            } else if (twoCells && st === 4) {
-              ox2 = sp[0] + (i % 2 ? 16 : -16); oy2 = sp[1] + (i < 2 ? -14 : 14);
-            }
-            if (st === 0) { c.globalAlpha = 0.4; }
-            drawChromosome(ox2, oy2, a2, cols[i % 4], st >= 3 && !fourCells);
-            c.globalAlpha = 1;
-          }
-        });
-        /* spindle fibres at metaphase/anaphase */
-        if (st === 2 || st === 3) {
-          c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 1.5;
-          c.shadowColor = "rgba(255,255,255,.5)";
-          c.shadowBlur = 6;
-          for (let i = 0; i < 4; i++) {
-            c.beginPath(); c.moveTo(160, 150 + i * 40); c.lineTo(320 + (i - 1.5) * 36, 210); c.stroke();
-            c.beginPath(); c.moveTo(480, 150 + i * 40); c.lineTo(320 + (i - 1.5) * 36, 210); c.stroke();
-          }
-          c.shadowBlur = 0;
+        const poles = [[140, 210], [500, 210]];
+        function fibre(x1, y1, x2, y2) {
+          c.save(); c.strokeStyle = "rgba(190,225,245,.48)"; c.lineWidth = 1.6;
+          c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore();
         }
-        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,sans-serif"; c.textAlign = "center";
-        c.fillText(mei ? BI("meiosis I & II →4 haploid cells", "माइओसिस I व II →4 अल्पपद कोशिकाएँ")
-                       : BI("one clean division →2 identical cells", "एक स्वच्छ विभाजन →2 समान कोशिकाएँ"),
-                   320, 380);
+        c.textAlign = "center";
+        if (st === 0) {
+          /* Interphase: chromatin is decondensed; DNA has replicated by the
+             end of S phase, before visible mitotic/meiotic chromosomes form. */
+          c.fillStyle = "rgba(28,63,94,.6)";
+          c.beginPath(); c.arc(320, 210, 82, 0, Math.PI * 2); c.fill();
+          neon(c, () => c.arc(320, 210, 82, 0, Math.PI * 2), "#ffd166", 2.5);
+          for (let i = 0; i < 5; i++) {
+            const yy = 166 + i * 22;
+            neon(c, () => {
+              c.moveTo(268, yy); c.bezierCurveTo(292, yy - 22, 315, yy + 22, 340, yy);
+              c.bezierCurveTo(355, yy - 14, 366, yy + 8, 372, yy);
+            }, cols[i % 4], 2.5);
+          }
+        } else if (twoCells) {
+          centres.forEach((sp, si) => {
+            c.save(); c.strokeStyle = "rgba(255,209,102,.5)"; c.lineWidth = 1.8;
+            c.setLineDash([5, 4]); c.beginPath(); c.arc(sp[0], sp[1], 58, 0, Math.PI * 2); c.stroke();
+            c.restore();
+            if (mei) {
+              /* One duplicated chromosome from each homologous pair: n = 2. */
+              const set = si === 0 ? [0, 2] : [1, 3];
+              set.forEach((ci, j) => drawChromosome(sp[0] + (j ? 17 : -17), sp[1], Math.PI / 2, cols[ci], false));
+            } else {
+              /* Each daughter receives one chromatid from every chromosome. */
+              for (let j = 0; j < 4; j++) {
+                drawChromatid(sp[0] + (j % 2 ? 17 : -17), sp[1] + (j < 2 ? -19 : 19), si === 0 ? -1 : 1, cols[j], .8);
+              }
+            }
+          });
+        } else if (mei) {
+          /* Two homologous pairs (2n = 4). Maternal and paternal homologues of
+             each pair share a row; homologues, not sister chromatids, separate. */
+          poles.forEach(p2 => orb(c, p2[0], p2[1], 6, "#9fc3dd", false));
+          const rows = [165, 255];
+          for (let i = 0; i < 4; i++) {
+            const pair = Math.floor(i / 2), side = i % 2;
+            let x2, y2 = rows[pair];
+            if (st === 1) {
+              x2 = 300 + (side ? 20 : -20);
+              y2 += side ? 7 : -7;
+            } else if (st === 2) {
+              x2 = 320 + (side ? 30 : -30);
+              const pole = poles[side]; fibre(pole[0], pole[1], x2, y2);
+            } else {
+              x2 = 320 + (side ? 92 : -92);
+              const pole = poles[side]; fibre(pole[0], pole[1], x2, y2);
+            }
+            /* Still an X in Anaphase I: sister chromatids remain attached. */
+            drawChromosome(x2, y2, 0, cols[i], false);
+          }
+          if (st === 1) {
+            /* A small chiasma mark on each bivalent reinforces pairing. */
+            rows.forEach(yy => orb(c, 300, yy, 4, "#ffffff", false));
+          }
+        } else {
+          /* Mitosis: individual duplicated chromosomes align on the metaphase
+             plate; sister chromatids separate at Anaphase. */
+          poles.forEach(p2 => orb(c, p2[0], p2[1], 6, "#9fc3dd", false));
+          for (let i = 0; i < 4; i++) {
+            if (st === 1) {
+              drawChromosome(280 + (i % 2) * 80, 160 + Math.floor(i / 2) * 100, 0, cols[i], false);
+            } else if (st === 2) {
+              const y2 = 125 + i * 57;
+              fibre(poles[0][0], poles[0][1], 320, y2);
+              fibre(poles[1][0], poles[1][1], 320, y2);
+              drawChromosome(320, y2, 0, cols[i], false);
+            } else {
+              const y2 = 125 + i * 57;
+              fibre(poles[0][0], poles[0][1], 238, y2);
+              fibre(poles[1][0], poles[1][1], 402, y2);
+              drawChromatid(238, y2, -1, cols[i], 1);
+              drawChromatid(402, y2, 1, cols[i], 1);
+            }
+          }
+        }
+        c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(BI(STAGES[st] + (mei ? " I" : ""), STAGES_HI[st] + (mei ? " I" : "")), 320, 72);
+        const notesEn = mei
+          ? ["DNA replicates before meiosis I", "homologues pair → bivalents", "bivalents align at the equator", "homologues separate; chromatids stay joined", "2 haploid (n) cells; meiosis II → 4 cells"]
+          : ["DNA replicates in S phase", "duplicated chromosomes condense", "chromosomes align at the equator", "sister chromatids move to opposite poles", "2 equivalent diploid (2n) daughter cells"];
+        const notesHi = mei
+          ? ["अर्धसूत्री I से पहले DNA प्रतिकृति", "समजात गुणसूत्र युग्मित → द्वियुग्मक", "द्वियुग्मक विषुवत् रेखा पर", "समजात गुणसूत्र अलग; क्रोमैटिड जुड़े", "2 अर्धगुणित (n) कोशिकाएँ; अर्धसूत्री II → 4"]
+          : ["S अवस्था में DNA प्रतिकृति", "प्रतिकृत गुणसूत्र संघनित होते हैं", "गुणसूत्र विषुवत् रेखा पर", "भगिनी क्रोमैटिड विपरीत ध्रुवों को", "2 समान द्विगुणित (2n) संतति कोशिकाएँ"];
+        c.fillStyle = "#5b7893"; c.font = "600 13px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(BI(notesEn[st], notesHi[st]), 320, 380);
       } else if (mode === "variation") {
         const ev = +ranges[0].value;
         /* homologous pair */
@@ -10979,15 +11088,15 @@ const EVSIMS = (() => {
   }
 
   /* ============================================================
-     Transport lab — batch 3 (c9_tissues 3_5): xylem lifts water
-     one way; phloem moves food source → sink.
+     Vascular transport (c9_tissues §3.13–3.14): xylem carries water
+     upward; phloem carries food from a source to a sink in either direction.
      ============================================================ */
-  function transportLab(body) {
+  function transportLab(body, initialVessel) {
     body.innerHTML =
       '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Vascular transport · संवहन ऊतक परिवहन"></canvas></div>' +
       '<div class="sim-panel">' +
-      '<p class="sim-hint">' + BI("Xylem lifts water up; phloem moves food both ways.",
-                                  "जाइलम जल ऊपर उठाता है; फ्लोएम भोजन दोनों ओर चलाता है।") + '</p>' +
+      '<p class="sim-hint">' + BI("Xylem lifts water; phloem moves food from source to sink in either direction. Rates are illustrative.",
+                                  "जाइलम जल ऊपर ले जाता है; फ्लोएम स्रोत से सिंक तक किसी भी दिशा में भोजन पहुँचाता है। चाल के मान सांकेतिक हैं।") + '</p>' +
       '<div class="sim-seg" role="group" aria-label="Vessel type · वाहिका प्रकार">' +
       '<button type="button" data-v="x" aria-pressed="true">' + BI("Xylem", "जाइलम") + '</button>' +
       '<button type="button" data-v="p" aria-pressed="false">' + BI("Phloem", "फ्लोएम") + '</button></div>' +
@@ -11009,27 +11118,32 @@ const EVSIMS = (() => {
     const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now(), pulse = 0;
-    let vessel = "x", drive = 40;
+    let vessel = initialVessel === "p" ? "p" : "x", drive = 40;
     const parts = [];
     for (let i = 0; i < 26; i++) parts.push({ t: i / 26, lane: i % 2 });
 
-    function speed() { return (2 + drive * 0.32); } /* cm/s readout, deterministic */
+    /* Separate illustrative scales: xylem commonly runs metres per hour or
+       faster, whereas phloem translocation is typically well below 1 mm/s.
+       Both models go to zero with zero driving process; neither is presented
+       as a universal constant. */
+    function speed() { return vessel === "x" ? drive * 0.12 : drive * 0.0005; } /* cm/s */
     function update() {
       drive = +range.value;
       out.textContent = drive;
       const up = vessel === "x";
       drvLab.textContent = up ? BI("Transpiration pull (stomata)", "वाष्पोत्सर्जन खिंचाव (रंध्र)")
                               : BI("Sugar loading at source", "स्रोत पर शर्करा भारण");
-      reads[0].textContent = up ? BI("root → leaf", "जड़ → पत्ती") : BI("source ⇄ sink", "स्रोत ⇄ सिंक");
-      reads[1].textContent = speed().toFixed(1) + " cm/s";
+      reads[0].textContent = up ? BI("root → leaf", "जड़ → पत्ती")
+                                : BI("source → sink (either direction)", "स्रोत → सिंक (कोई भी दिशा)");
+      reads[1].textContent = speed().toFixed(up ? 1 : 3) + " cm/s";
       labA.textContent = BI("Direction", "दिशा");
-      labB.textContent = BI("Flow speed", "प्रवाह चाल");
+      labB.textContent = BI("Model sap speed", "प्रतिरूप रस-चाल");
       eq.textContent = up ? BI("transpiration pull → cohesive water column",
                                "वाष्पोत्सर्जन खिंचाव → सजात जल स्तंभ")
                           : BI("pressure flow: sugars loaded, then unloaded",
                                "दाब प्रवाह: शर्करा चढ़ती, फिर उतरती");
-      chip.textContent = up ? BI("xylem: dead tubes, one-way up", "जाइलम: मृत नलियाँ, एकदिशा ऊपर")
-                            : BI("phloem: living sieve tubes, two-way", "फ्लोएम: जीवित छिद्र नलियाँ, द्विदिशा");
+      chip.textContent = up ? BI("xylem: dead tubes · schematic rate varies", "जाइलम: मृत नलियाँ · चाल परिस्थिति पर निर्भर")
+                            : BI("phloem: living tubes · source–sink sets direction", "फ्लोएम: जीवित नलियाँ · दिशा स्रोत-सिंक तय करते हैं");
     }
     function draw() {
       const c = ctx;
@@ -11102,7 +11216,7 @@ const EVSIMS = (() => {
     }
     function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      pulse += dt * (0.4 + drive * 0.01);
+      pulse += dt * (vessel === "x" ? 0.4 + drive * 0.01 : 0.12 + drive * 0.002);
       draw();
       raf = requestAnimationFrame(frame);
     }
@@ -11112,6 +11226,7 @@ const EVSIMS = (() => {
       update();
     }));
     range.addEventListener("input", update);
+    segs.forEach(s2 => s2.setAttribute("aria-pressed", String(s2.dataset.v === vessel)));
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();
     raf = requestAnimationFrame(frame);
@@ -11122,38 +11237,465 @@ const EVSIMS = (() => {
   }
 
   /* ============================================================
-     Cell labs — batch 2 (c9_cell): osmosis · photosynthesis ·
+     Cell foundations added after the NCERT source-order expansion:
+     §2.3 magnification, §2.4 mounts/appearance, §2.7 diversity,
+     §2.19 chromosome-number restoration and §2.21 checkpoints.
+     These modes replace unrelated legacy aliases, not generic labels
+     wrapped around the wrong model.
+     ============================================================ */
+  function cellTopicLab(mode, body, initial) {
+    const SAMPLES = [
+      { kind: "cork", en: "Cork (Hooke)", hi: "कोर्क (हुक)",
+        sizeEn: "Dead tissue · microscopic", sizeHi: "मृत ऊतक · सूक्ष्म",
+        shapeEn: "Polygonal honeycomb", shapeHi: "बहुभुजीय छत्ता",
+        jobEn: "empty cellulose walls remain", jobHi: "केवल खाली सेलूलोज़ भित्तियाँ शेष" },
+      { kind: "onion", en: "Onion peel", hi: "प्याज़ की पपड़ी",
+        sizeEn: "≈100–400 μm", sizeHi: "≈100–400 μm",
+        shapeEn: "Regular rectangles", shapeHi: "नियमित आयतें",
+        jobEn: "a thin protective epidermal sheet", jobHi: "पतली सुरक्षात्मक बाह्यत्वचा परत" },
+      { kind: "cheek", en: "Human cheek cell", hi: "मानव गाल की कोशिका",
+        sizeEn: "≈50–60 μm", sizeHi: "≈50–60 μm",
+        shapeEn: "Flat, irregular oval", shapeHi: "सपाट, अनियमित अंडाकार",
+        jobEn: "a flexible epithelial boundary", jobHi: "लचीली उपकला सीमा" },
+      { kind: "amoeba", en: "Amoeba", hi: "अमीबा",
+        sizeEn: "≈200–600 μm", sizeHi: "≈200–600 μm",
+        shapeEn: "Changing, irregular", shapeHi: "बदलती, अनियमित",
+        jobEn: "one cell performs every life process", jobHi: "एक कोशिका सभी जीवन-प्रक्रियाएँ करती है" },
+      { kind: "muscle", en: "Muscle cell", hi: "पेशी कोशिका",
+        sizeEn: "Elongated fibre", sizeHi: "लंबा तंतु",
+        shapeEn: "Spindle / cylindrical", shapeHi: "तकले-आकार / बेलनाकार",
+        jobEn: "long form shortens to produce movement", jobHi: "लंबी आकृति सिकुड़कर गति बनाती है" },
+      { kind: "nerve", en: "Nerve cell", hi: "तंत्रिका कोशिका",
+        sizeEn: "up to nearly 1 m", sizeHi: "लगभग 1 मीटर तक",
+        shapeEn: "Stellate + long axon", shapeHi: "तारकीय + लंबा ऐक्सॉन",
+        jobEn: "one cell carries signals over a long distance", jobHi: "एक कोशिका दूर तक संकेत पहुँचाती है" },
+      { kind: "mycoplasma", en: "Mycoplasma", hi: "माइकोप्लाज़्मा",
+        sizeEn: "≈0.1 μm", sizeHi: "≈0.1 μm",
+        shapeEn: "Minute, variable", shapeHi: "अत्यल्प, परिवर्तनशील",
+        jobEn: "among the smallest independent cells", jobHi: "सबसे छोटी स्वतंत्र कोशिकाओं में" },
+      { kind: "zygote", en: "Zygote", hi: "युग्मज",
+        sizeEn: "one diploid cell (2n)", sizeHi: "एक द्विगुणित कोशिका (2n)",
+        shapeEn: "Spherical", shapeHi: "गोलाकार",
+        jobEn: "mitosis and differentiation build the body", jobHi: "समसूत्री व विशिष्टीकरण से शरीर बनता है" }
+    ];
+    const isMount = mode === "appearance";
+    const isDiversity = mode === "diversity";
+    const maxSample = isMount ? 5 : 7;
+    const sampleStart = Math.max(0, Math.min(maxSample,
+      Number.isFinite(+initial) ? +initial : (isMount ? 1 : 6)));
+    const hint = {
+      microscope: BI("A simple microscope uses one lens; a compound microscope multiplies objective × eyepiece. Magnification enlarges — resolution separates.",
+                     "साधारण सूक्ष्मदर्शी में एक लेंस होता है; संयुक्त सूक्ष्मदर्शी में अभिदृश्यक × नेत्रिका गुणा होते हैं। आवर्धन बड़ा करता है — विभेदन अलग दिखाता है।"),
+      appearance: BI("Compare cork and living mounts. Choose onion or cheek, then add stain to make the nucleus stand out.",
+                     "कोर्क और जीवित माउंट की तुलना करें। प्याज़ या गाल चुनें, फिर रंजक से केन्द्रक स्पष्ट करें।"),
+      diversity: BI("From Mycoplasma to a nerve cell — compare scale and see how each shape suits its work.",
+                    "माइकोप्लाज़्मा से तंत्रिका कोशिका तक — आकार की तुलना करें और कार्य के अनुकूल आकृति देखें।"),
+      ploidy: BI("Meiosis halves 2n to n; fertilisation restores 2n. Change species and follow one generation.",
+                 "अर्धसूत्री 2n को n करती है; निषेचन 2n पुनः स्थापित करता है। जाति बदलें और एक पीढ़ी का क्रम देखें।"),
+      cancer: BI("Normal animal cells stop at contact. Damage the checkpoint and advance division rounds.",
+                 "सामान्य जन्तु कोशिकाएँ संपर्क पर रुकती हैं। जाँच-बिंदु क्षतिग्रस्त करें और विभाजन चरण बढ़ाएँ।")
+    }[mode];
+    const cap = {
+      microscope: BI("Compound light microscope · resolution ≈0.2 μm; electron microscopes reveal nanometre detail",
+                     "संयुक्त प्रकाश सूक्ष्मदर्शी · विभेदन ≈0.2 μm; इलेक्ट्रॉन सूक्ष्मदर्शी नैनोमीटर विवरण दिखाता है"),
+      appearance: BI("Temporary mount · stain increases contrast; cork retains only dead cell walls",
+                     "अस्थायी माउंट · रंजक कंट्रास्ट बढ़ाता है; कोर्क में केवल मृत भित्तियाँ रहती हैं"),
+      diversity: BI("Cell dimensions are schematic · all cells share a basic living organisation",
+                    "कोशिका माप योजनाबद्ध हैं · सभी कोशिकाओं का मूल जीवित संगठन साझा है"),
+      ploidy: BI("Representative chromosome sets · body cells 2n → gametes n → zygote 2n",
+                 "प्रतिनिधि गुणसूत्र समुच्चय · देह कोशिका 2n → युग्मक n → युग्मज 2n"),
+      cancer: BI("Educational checkpoint model — not a diagnosis · plant-cell growth control differs",
+                 "शैक्षिक जाँच-बिंदु प्रतिरूप — निदान नहीं · पादप-कोशिका वृद्धि नियंत्रण भिन्न है")
+    }[mode];
+    let controls = "";
+    if (mode === "microscope") controls =
+      '<label class="sim-ctl"><span>' + BI("Objective lens", "अभिदृश्यक लेंस") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="2"><output>40×</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Eyepiece lens", "नेत्रिका लेंस") + '</span>' +
+      '<input type="range" min="5" max="10" step="5" value="10"><output>10×</output></label>';
+    if (isMount || isDiversity) {
+      controls = '<label class="sim-ctl"><span>' + BI("Cell example", "कोशिका उदाहरण") + '</span>' +
+        '<input type="range" min="0" max="' + maxSample + '" step="1" value="' + sampleStart + '"><output></output></label>';
+      if (isMount) controls +=
+        '<div class="sim-seg" role="group" aria-label="Stain · रंजक">' +
+        '<button type="button" data-stain="off" aria-pressed="true">' + BI("Unstained", "बिना रंजक") + '</button>' +
+        '<button type="button" data-stain="on" aria-pressed="false">' + BI("Stained", "रंजित") + '</button></div>';
+    }
+    if (mode === "ploidy") controls =
+      '<label class="sim-ctl"><span>' + BI("Species", "जाति") + '</span>' +
+      '<input type="range" min="0" max="3" step="1" value="3"><output>Human</output></label>' +
+      '<label class="sim-ctl"><span>' + BI("Generation stage", "पीढ़ी चरण") + '</span>' +
+      '<input type="range" min="0" max="4" step="1" value="0"><output>Body cell</output></label>';
+    if (mode === "cancer") controls =
+      '<div class="sim-seg" role="group" aria-label="Checkpoint · जाँच-बिंदु">' +
+      '<button type="button" data-checkpoint="working" aria-pressed="true">' + BI("Checkpoint working", "जाँच-बिंदु सक्रिय") + '</button>' +
+      '<button type="button" data-checkpoint="damaged" aria-pressed="false">' + BI("Checkpoint damaged", "जाँच-बिंदु क्षतिग्रस्त") + '</button></div>' +
+      '<label class="sim-ctl"><span>' + BI("Division rounds", "विभाजन चरण") + '</span>' +
+      '<input type="range" min="0" max="5" step="1" value="4"><output>4</output></label>';
+    body.innerHTML =
+      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="' +
+      BI("Cell topic model", "कोशिका विषय प्रतिरूप") + '"></canvas></div>' +
+      '<div class="sim-panel"><p class="sim-hint">' + hint + '</p>' + controls +
+      '<div class="sim-reads">' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
+      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
+      '<div class="sim-eq"></div><div class="sim-nature"></div>' +
+      '<p class="sim-cap">' + cap + '</p></div>';
+
+    const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
+    const ranges = [...body.querySelectorAll('input[type="range"]')];
+    const outs = ranges.map(r => r.nextElementSibling);
+    const reads = body.querySelectorAll(".sim-read b");
+    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
+    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
+    const stainBtns = [...body.querySelectorAll("[data-stain]")];
+    const checkpointBtns = [...body.querySelectorAll("[data-checkpoint]")];
+    const LW = 640, LH = 400;
+    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
+    let stained = false, checkpoint = "working";
+
+    function nucleus(x, y, r, strong) {
+      ctx.globalAlpha = strong ? 1 : 0.2;
+      orb(ctx, x, y, r, "#ffd166", false);
+      ctx.globalAlpha = 1;
+    }
+    function chromosomePair(x, y, both) {
+      ctx.lineWidth = 5; ctx.lineCap = "round";
+      ctx.strokeStyle = "#ff8a5c";
+      ctx.beginPath(); ctx.moveTo(x - 9, y - 16); ctx.lineTo(x + 9, y + 16); ctx.stroke();
+      if (both) {
+        ctx.strokeStyle = "#7fd0ef";
+        ctx.beginPath(); ctx.moveTo(x + 23, y - 16); ctx.lineTo(x + 5, y + 16); ctx.stroke();
+      }
+    }
+    function update() {
+      if (mode === "microscope") {
+        const objectives = [4, 10, 40, 100];
+        const objective = objectives[+ranges[0].value], eyepiece = +ranges[1].value;
+        const total = objective * eyepiece;
+        outs[0].textContent = objective + "×";
+        outs[1].textContent = eyepiece + "×";
+        reads[0].textContent = total + "×";
+        reads[1].textContent = "≈0.2 μm";
+        labA.textContent = BI("Total magnification", "कुल आवर्धन");
+        labB.textContent = BI("Best light resolution", "श्रेष्ठ प्रकाश विभेदन");
+        eq.textContent = "M = " + objective + " × " + eyepiece + " = " + total + "×";
+        chip.textContent = total === 400
+          ? BI("10× eyepiece × 40× objective — the textbook 400× example", "10× नेत्रिका × 40× अभिदृश्यक — पाठ्यपुस्तक का 400× उदाहरण")
+          : BI("More magnification cannot reveal detail below the light-resolution limit; electrons resolve much finer detail",
+               "अधिक आवर्धन प्रकाश-विभेदन सीमा से छोटा विवरण नहीं दिखा सकता; इलेक्ट्रॉन अत्यंत सूक्ष्म विवरण दिखाते हैं");
+        return;
+      }
+      if (isMount || isDiversity) {
+        const k = +ranges[0].value, s = SAMPLES[k];
+        const mountWithNucleus = k === 1 || k === 2;
+        outs[0].textContent = BI(s.en, s.hi);
+        stainBtns.forEach(b => { b.disabled = !mountWithNucleus; });
+        if (isDiversity) {
+          reads[0].textContent = BI(s.sizeEn, s.sizeHi);
+          reads[1].textContent = BI(s.shapeEn, s.shapeHi);
+          labA.textContent = BI("Size / organisation", "आकार / संगठन");
+          labB.textContent = BI("Shape", "आकृति");
+          eq.textContent = BI(s.en, s.hi) + " → " + BI(s.jobEn, s.jobHi);
+          chip.textContent = k === 6
+            ? BI("Below the light-microscope limit — electron microscopy is needed", "प्रकाश-सूक्ष्मदर्शी सीमा से छोटा — इलेक्ट्रॉन सूक्ष्मदर्शी आवश्यक")
+            : k === 7 ? BI("Every multicellular body begins as one zygote", "प्रत्येक बहुकोशिकीय शरीर एक युग्मज से शुरू होता है")
+            : BI("Different sizes and shapes, the same basic cell plan", "भिन्न आकार और आकृतियाँ, मूल कोशिका योजना एक");
+          return;
+        }
+        if (k === 0) {
+          reads[0].textContent = BI("Empty honeycomb walls", "खाली छत्ते-जैसी भित्तियाँ");
+          reads[1].textContent = BI("Dead cork — no living contents", "मृत कोर्क — जीवित अंतःसामग्री नहीं");
+          labA.textContent = BI("Visible compartments", "दिखते कक्ष");
+          labB.textContent = BI("Interpretation", "व्याख्या");
+          eq.textContent = BI("cork → cellulose walls only", "कोर्क → केवल सेलूलोज़ भित्तियाँ");
+          chip.textContent = BI("Hooke named the compartments; he did not see living protoplasm", "हुक ने कक्षों का नाम दिया; उन्होंने जीवित जीवद्रव्य नहीं देखा");
+        } else if (mountWithNucleus) {
+          reads[0].textContent = BI(s.shapeEn, s.shapeHi);
+          reads[1].textContent = stained ? BI("Boundary + darker nucleus", "सीमा + गहरा केन्द्रक")
+                                        : BI("Transparent contents; faint nucleus", "पारदर्शी अंतःसामग्री; धुंधला केन्द्रक");
+          labA.textContent = BI("Cell appearance", "कोशिका की छवि");
+          labB.textContent = stained ? BI("Stained mount", "रंजित माउंट") : BI("Unstained mount", "बिना रंजक माउंट");
+          eq.textContent = BI(s.en, s.hi) + " → " + BI("boundary + cytoplasm + nucleus", "सीमा + कोशिकाद्रव्य + केन्द्रक");
+          chip.textContent = stained ? BI("Stain adds contrast; it does not create cell structures", "रंजक कंट्रास्ट बढ़ाता है; कोशिका संरचनाएँ बनाता नहीं")
+                                    : BI("Most living cells are transparent — stain improves visibility", "अधिकांश जीवित कोशिकाएँ पारदर्शी हैं — रंजक दृश्यता बढ़ाता है");
+        } else {
+          reads[0].textContent = BI(s.shapeEn, s.shapeHi);
+          reads[1].textContent = BI(s.sizeEn, s.sizeHi);
+          labA.textContent = BI("Cell shape", "कोशिका आकृति");
+          labB.textContent = BI("Scale", "माप");
+          eq.textContent = BI(s.en, s.hi) + " → " + BI(s.jobEn, s.jobHi);
+          chip.textContent = BI("Cells vary in shape because their work differs", "कार्य भिन्न होने से कोशिकाओं की आकृतियाँ भिन्न हैं");
+        }
+        return;
+      }
+      if (mode === "ploidy") {
+        const species = [
+          { en: "Fruit fly", hi: "फल-मक्खी", d: 8 },
+          { en: "Onion", hi: "प्याज़", d: 16 },
+          { en: "Maize", hi: "मक्का", d: 20 },
+          { en: "Human", hi: "मनुष्य", d: 46 }
+        ][+ranges[0].value];
+        const stage = +ranges[1].value, n = species.d / 2;
+        const stages = [
+          BI("Body cell (2n)", "देह कोशिका (2n)"), BI("Meiosis", "अर्धसूत्री"),
+          BI("Gametes (n)", "युग्मक (n)"), BI("Fertilisation", "निषेचन"), BI("Zygote (2n)", "युग्मज (2n)")
+        ];
+        outs[0].textContent = BI(species.en, species.hi);
+        outs[1].textContent = stages[stage];
+        reads[0].textContent = stage === 1 ? species.d + " → " + n
+          : stage === 2 ? "n = " + n : stage === 3 ? n + " + " + n : "2n = " + species.d;
+        reads[1].textContent = species.d + " → " + n + " → " + species.d;
+        labA.textContent = BI("Selected stage", "चयनित चरण");
+        labB.textContent = BI("Across generations", "पीढ़ियों में");
+        eq.textContent = "2n = " + species.d + " → n = " + n + "; " + n + " + " + n + " → 2n = " + species.d;
+        chip.textContent = stage === 2
+          ? BI("Meiosis prevents chromosome number doubling every generation", "अर्धसूत्री हर पीढ़ी में गुणसूत्र संख्या दोगुनी होने से रोकती है")
+          : stage >= 3 ? BI("One haploid set from each parent restores the diploid zygote", "प्रत्येक जनक से एक अर्धगुणित समुच्चय मिलकर द्विगुणित युग्मज बनाता है")
+          : BI("Chromosome sets stay constant within a species across generations", "जाति में पीढ़ियों तक गुणसूत्र समुच्चय स्थिर रहते हैं");
+        return;
+      }
+      if (mode === "cancer") {
+        const round = +ranges[0].value, damaged = checkpoint === "damaged";
+        const rawCount = Math.pow(2, round), count = damaged ? rawCount : Math.min(8, rawCount);
+        outs[0].textContent = BI("Round ", "चरण ") + round;
+        reads[0].textContent = damaged ? BI("Ignores contact signal", "संपर्क संकेत अनदेखा")
+                                      : (round >= 3 ? BI("Stopped at contact", "संपर्क पर रुकी") : BI("Controlled division", "नियंत्रित विभाजन"));
+        reads[1].textContent = BI(count + " cells (model)", count + " कोशिकाएँ (प्रतिरूप)");
+        labA.textContent = BI("Division behaviour", "विभाजन व्यवहार");
+        labB.textContent = BI("Patch population", "क्षेत्र की कोशिका-संख्या");
+        eq.textContent = damaged ? BI("checkpoint damaged → division continues → abnormal mass", "जाँच-बिंदु क्षतिग्रस्त → विभाजन जारी → असामान्य पुंज")
+                                 : BI("growth + space → divide; neighbour contact → stop", "वृद्धि + स्थान → विभाजन; पड़ोसी संपर्क → विराम");
+        chip.textContent = !damaged ? BI("Contact inhibition maintains an orderly cell layer", "संपर्क-निरोध क्रमबद्ध कोशिका परत बनाए रखता है")
+          : round < 3 ? BI("Checkpoint damage comes before visible overgrowth", "दिखने वाली अतिवृद्धि से पहले जाँच-बिंदु क्षतिग्रस्त होता है")
+          : round === 5 ? BI("Uncontrolled mass; malignant cells may break away and spread", "अनियंत्रित पुंज; कैंसर कोशिकाएँ अलग होकर फैल सकती हैं")
+          : BI("Uncontrolled division forms an abnormal cell mass (tumour model)", "अनियंत्रित विभाजन असामान्य कोशिका पुंज बनाता है (ट्यूमर प्रतिरूप)");
+      }
+    }
+    function drawSample(k) {
+      const c = ctx, s = SAMPLES[k];
+      c.textAlign = "center";
+      if (s.kind === "cork") {
+        for (let row = 0; row < 3; row++) for (let col = 0; col < 5; col++) {
+          const x = 180 + col * 70 + (row % 2) * 35, y = 135 + row * 62;
+          c.strokeStyle = "#b48a5a"; c.lineWidth = 5; c.beginPath();
+          for (let a = 0; a < 6; a++) {
+            const ang = Math.PI / 3 * a, px = x + Math.cos(ang) * 36, py = y + Math.sin(ang) * 32;
+            a ? c.lineTo(px, py) : c.moveTo(px, py);
+          }
+          c.closePath(); c.stroke();
+        }
+      } else if (s.kind === "onion") {
+        for (let row = 0; row < 3; row++) for (let col = 0; col < 4; col++) {
+          const x = 160 + col * 82, y = 120 + row * 62;
+          c.fillStyle = "rgba(79,209,165,.08)"; c.fillRect(x, y, 80, 60);
+          c.strokeStyle = "#8fb7a0"; c.lineWidth = 3; c.strokeRect(x, y, 80, 60);
+          nucleus(x + 52, y + 30, 8, stained);
+        }
+      } else if (s.kind === "cheek") {
+        [[220,150,.2],[390,140,-.25],[300,240,.4],[450,250,-.15],[170,270,-.35]].forEach(p => {
+          c.fillStyle = "rgba(127,208,239,.10)"; c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
+          c.beginPath(); c.ellipse(p[0], p[1], 62, 38, p[2], 0, Math.PI * 2); c.fill(); c.stroke();
+          nucleus(p[0] + 5, p[1], 10, stained);
+        });
+      } else if (s.kind === "amoeba") {
+        c.fillStyle = "rgba(127,208,239,.16)"; c.strokeStyle = "#7fd0ef"; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(180,220); c.bezierCurveTo(130,130,250,90,300,145);
+        c.bezierCurveTo(360,85,450,135,420,200); c.bezierCurveTo(510,235,430,320,345,275);
+        c.bezierCurveTo(270,340,150,300,180,220); c.fill(); c.stroke();
+        orb(c, 305, 205, 25, "#ffd166");
+        orb(c, 380, 220, 17, "#4fd1a5", false); orb(c, 245, 250, 13, "#4fd1a5", false);
+      } else if (s.kind === "muscle") {
+        for (let n = 0; n < 3; n++) {
+          const y = 145 + n * 65;
+          neon(c, () => { c.moveTo(110,y); c.quadraticCurveTo(320,y-38,530,y); c.quadraticCurveTo(320,y+38,110,y); }, n === 1 ? "#ff8a5c" : "#c76c85", 3);
+          for (let x = 175; x < 480; x += 42) {
+            c.strokeStyle = "rgba(255,255,255,.28)"; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(x,y-13); c.lineTo(x,y+13); c.stroke();
+          }
+        }
+      } else if (s.kind === "nerve") {
+        orb(c, 180, 205, 42, "#c792ea"); nucleus(180, 205, 12, true);
+        for (let n = 0; n < 7; n++) {
+          const a = n / 7 * Math.PI * 2;
+          neon(c, () => { c.moveTo(180+Math.cos(a)*35,205+Math.sin(a)*35); c.lineTo(180+Math.cos(a)*92,205+Math.sin(a)*78); }, "#c792ea", 2.5);
+        }
+        neon(c, () => { c.moveTo(220,205); c.lineTo(545,205); }, "#ffd166", 4);
+        for (let x = 260; x < 510; x += 55) orb(c, x, 205, 13, "#7fd0ef", false);
+        c.strokeStyle = "#ffffff"; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(405,185); c.lineTo(420,225); c.moveTo(420,185); c.lineTo(435,225); c.stroke();
+      } else if (s.kind === "mycoplasma") {
+        c.strokeStyle = "#41607c"; c.lineWidth = 4; c.beginPath(); c.arc(320,205,145,0,Math.PI*2); c.stroke();
+        [[270,180,25],[355,155,19],[345,250,28],[255,255,17]].forEach(p => {
+          c.fillStyle = "rgba(79,209,165,.25)"; c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
+          c.beginPath(); c.ellipse(p[0],p[1],p[2],p[2]*.72,.4,0,Math.PI*2); c.fill(); c.stroke();
+        });
+      } else if (s.kind === "zygote") {
+        orb(c, 155, 210, 62, "#7fd0ef"); c.fillStyle = "#0a1826"; c.font = "700 18px Arial,sans-serif"; c.fillText("2n",155,216);
+        neon(c, () => { c.moveTo(230,210); c.lineTo(330,210); }, "#4fd1a5", 4);
+        [[420,155],[420,265],[520,155],[520,265]].forEach((p,i) => { if (i < 2 || pulse % 2 > 1) orb(c,p[0],p[1],34,"#4fd1a5"); });
+        c.fillStyle = "#9fc3dd"; c.font = "700 14px Arial,sans-serif";
+        c.fillText("1 → 2 → 4", 430, 345);
+      }
+        c.fillStyle = "#ffd166"; c.font = "700 17px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(BI(s.en, s.hi), 320, 68);
+    }
+    function draw() {
+      const c = ctx;
+      c.clearRect(0, 0, LW, LH); sceneBG(c, LW, LH);
+      if (mode === "microscope") {
+        const objective = [4,10,40,100][+ranges[0].value], total = objective * +ranges[1].value;
+        c.strokeStyle = "#41607c"; c.lineWidth = 12; c.lineCap = "round";
+        c.beginPath(); c.moveTo(220,330); c.lineTo(220,150); c.quadraticCurveTo(220,95,285,95); c.stroke();
+        c.fillStyle = "#29435b"; c.fillRect(140,330,180,18); c.fillRect(145,245,160,14);
+        c.fillStyle = "#7fd0ef"; c.fillRect(270,65,36,80); c.fillRect(276,155,24,45);
+        c.fillStyle = "#ffd166"; c.fillRect(175,236,105,5);
+        orb(c, 225, 295, 25, "#ffd166");
+        neon(c, () => { c.moveTo(225,275); c.lineTo(287,195); c.lineTo(287,140); }, "#ffd166", 2.5);
+        c.strokeStyle = "#5b87a8"; c.lineWidth = 3; c.beginPath(); c.arc(485,200,95,0,Math.PI*2); c.stroke();
+        const gap = Math.min(70, 12 + total / 16);
+        orb(c, 485-gap/2, 200, 12, "#4fd1a5"); orb(c, 485+gap/2, 200, 12, "#4fd1a5");
+        c.fillStyle = "#ffd166"; c.font = "700 18px Arial,sans-serif"; c.textAlign = "center"; c.fillText(total + "×",485,325);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.fillText(objective + "×",288,222); c.fillText(+ranges[1].value + "×",288,58);
+        return;
+      }
+      if (isMount || isDiversity) { drawSample(+ranges[0].value); return; }
+      if (mode === "ploidy") {
+        const diploid = [8,16,20,46][+ranges[0].value], haploid = diploid / 2, stage = +ranges[1].value;
+        const short = ["2n", BI("Meiosis", "अर्धसूत्री"), "n", "n + n", "2n"];
+        c.textAlign = "center";
+        c.strokeStyle = "#41607c"; c.lineWidth = 3; c.beginPath(); c.moveTo(80,85); c.lineTo(560,85); c.stroke();
+        short.forEach((t,i) => {
+          const x = 80 + i * 120;
+          orb(c,x,85,i===stage?11:7,i===stage?"#ffd166":"#5b7893",false);
+          c.fillStyle = i===stage?"#ffd166":"#9fc3dd"; c.font = "700 12px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.fillText(t,x,58);
+        });
+        if (stage === 0 || stage === 4) {
+          neon(c, () => c.arc(320,225,88,0,Math.PI*2), "#7fd0ef", 4);
+          chromosomePair(285,210,true); chromosomePair(350,250,true);
+          c.fillStyle = "#ffd166"; c.font = "700 20px Arial,sans-serif"; c.fillText("2n = " + diploid,320,345);
+        } else if (stage === 1) {
+          neon(c, () => c.arc(150,220,65,0,Math.PI*2), "#7fd0ef", 4);
+          chromosomePair(130,210,true); chromosomePair(165,235,true);
+          neon(c, () => { c.moveTo(230,220); c.lineTo(315,220); }, "#4fd1a5", 4);
+          [[405,170],[520,170],[405,275],[520,275]].forEach(p => {
+            neon(c, () => c.arc(p[0],p[1],40,0,Math.PI*2), "#4fd1a5", 3);
+            c.fillStyle = "#4fd1a5"; c.font = "700 14px Arial,sans-serif"; c.fillText("n",p[0],p[1]+5);
+          });
+        } else if (stage === 2) {
+          [220,420].forEach((x,i) => {
+            neon(c, () => c.arc(x,220,68,0,Math.PI*2), i ? "#7fd0ef" : "#ff8a5c", 4);
+            chromosomePair(x-5,220,false);
+            c.fillStyle = "#ffffff"; c.font = "700 16px Arial,sans-serif"; c.fillText("n = " + haploid,x,325);
+          });
+        } else {
+          orb(c,170,220,52,"#ff8a5c"); orb(c,470,220,52,"#7fd0ef");
+          neon(c, () => { c.moveTo(225,220); c.lineTo(290,220); c.moveTo(415,220); c.lineTo(350,220); }, "#4fd1a5", 4);
+          c.fillStyle = "#ffd166"; c.font = "700 22px Arial,sans-serif"; c.fillText(haploid + " + " + haploid,320,230);
+          c.fillStyle = "#9fc3dd"; c.font = "700 15px Arial,sans-serif"; c.fillText("→ 2n = " + diploid,320,315);
+        }
+        return;
+      }
+      if (mode === "cancer") {
+        const round = +ranges[0].value, damaged = checkpoint === "damaged";
+        const count = damaged ? Math.pow(2,round) : Math.min(8,Math.pow(2,round));
+        c.fillStyle = "#29435b"; c.fillRect(80,305,480,18);
+        for (let i = 0; i < count; i++) {
+          const cols = Math.min(8,count), row = Math.floor(i/8), inRow = Math.min(8,count-row*8);
+          const x = 320 - (inRow-1)*26 + (i%8)*52 + (row%2)*8;
+          const y = 275 - row*45;
+          const abnormal = damaged && round >= 3;
+          orb(c,x,y,21,abnormal?"#d4594f":damaged?"#e0a02a":"#4fd1a5");
+          nucleus(x,y,6,true);
+        }
+        if (damaged && round === 5) {
+          c.strokeStyle = "#ff8a5c"; c.setLineDash([5,5]); c.lineWidth = 2;
+          c.beginPath(); c.moveTo(430,145); c.quadraticCurveTo(520,80,555,105); c.stroke(); c.setLineDash([]);
+          orb(c,558,108,16,"#d4594f");
+        }
+      }
+    }
+    function fit() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
+      if (bw > 0 && bh > 0) {
+        scale = Math.min(bw / LW, bh / LH);
+        cv.style.width = (LW * scale) + "px"; cv.style.height = (LH * scale) + "px";
+        cv.width = Math.round(LW * scale * dpr); cv.height = Math.round(LH * scale * dpr);
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        draw();
+      }
+    }
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; pulse += dt;
+      draw(); raf = requestAnimationFrame(frame);
+    }
+    ranges.forEach(r => r.addEventListener("input", update));
+    stainBtns.forEach(b => b.addEventListener("click", () => {
+      stained = b.dataset.stain === "on";
+      stainBtns.forEach(t => t.setAttribute("aria-pressed", String(t === b)));
+      update();
+    }));
+    checkpointBtns.forEach(b => b.addEventListener("click", () => {
+      checkpoint = b.dataset.checkpoint;
+      checkpointBtns.forEach(t => t.setAttribute("aria-pressed", String(t === b)));
+      update();
+    }));
+    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
+    update(); fit(); raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf); ro.disconnect();
+      ranges.forEach(r => r.removeEventListener("input", update));
+    };
+  }
+
+  /* ============================================================
+     Cell labs — batch 2 (c9_cell): osmosis ·
      organelle explorer. One shared cellLab(mode, body).
      ============================================================ */
-  function cellLab(mode, body) {
+  /* Photosynthesis has one canonical model in lifeLab (batch 15); the old
+     unregistered Cell alias was retired when §2.6 became plant-cell structure. */
+  function cellLab(mode, body, options) {
+    const opts = options || {};
+    const orgStart = Math.max(0, Math.min(4, Number.isFinite(+opts.value) ? +opts.value : 0));
     const hint = {
       osmosis: BI("Solute outside decides which way water crosses the membrane.",
-                  "बाहरी घनत्व तय करता है कि पानी झिल्ली से किस ओर जाएगा।"),
-      photosynthesis: BI("Light, carbon dioxide and water — turn them up and watch the rate.",
-                         "प्रकाश, कार्बन डाइऑक्साइड और जल — बढ़ाएँ और दर देखें।"),
+                  "बाहरी विलेय-सांद्रता तय करती है कि जल झिल्ली से किस ओर जाएगा।"),
       cell: BI("Pick an organelle — see where it lives and what it does.",
                "अंगक चुनें — कहाँ है और क्या करता है, देखें।"),
       organelles: BI("Nucleus commands; ER and Golgi ship; lysosome cleans up.",
                      "केंद्रक चलाता; ER व Golgi भेजते; लाइसोसोम साफ़ करता।"),
-      prokaryote: BI("No true nucleus within — that splits life in two.",
-                     "भीतर असली केंद्रक नहीं — यही जीवन को दो करता।"),
+      prokaryote: BI("A nucleoid or a membrane-bound nucleus separates two cell plans.",
+                     "न्यूक्लियॉइड या झिल्ली-बद्ध केन्द्रक — कोशिका संगठन की दो योजनाएँ।"),
       wall: BI("Wall holds the shape; the vacuole holds the water.",
-               "भित्ति आकार रखती; रंध्रक जल रखता।"),
-      discovery: BI("One cork cell under Hooke's lens — then the floodgates.",
-                    "हुक के लेंस में एक कोर्क कोशिका — फिर खुला द्वार।"),
+               "भित्ति आकार रखती है; रिक्तिका जल रखती है।"),
+      discovery: BI("Trace the evidence from Hooke's cork cells to living cells.",
+                    "हुक की कोर्क कोशिकाओं से जीवित कोशिकाओं तक प्रमाणों का क्रम देखें।"),
+      theory: BI("Trace Schleiden, Schwann and Virchow — the three statements of cell theory.",
+                 "श्लीडन, श्वान और विर्चो — कोशिका सिद्धांत के तीनों कथनों का क्रम देखें।"),
       biomolecules: BI("Carbs fuel, proteins build, lipids store, nucleic acids code.",
                        "कार्ब ऊर्जा, प्रोटीन निर्माण, लिपिड भंडार, न्यूक्लिक अनुक्रम।")
     }[mode];
+    const cap = {
+      osmosis: BI("Selectively permeable membrane · water moves by osmosis", "चयनात्मक पारगम्य झिल्ली · जल परासरण से चलता है"),
+      cell: BI("Plant and animal cells · select a structure to inspect", "पादप व जन्तु कोशिकाएँ · किसी संरचना को चुनकर देखें"),
+      organelles: BI("Cell organelles · structure supports specialised work", "कोशिकांग · संरचना विशिष्ट कार्यों का आधार है"),
+      prokaryote: BI("Nucleoid versus membrane-bound nucleus · cell organisation", "न्यूक्लियॉइड बनाम झिल्ली-बद्ध केन्द्रक · कोशिका संगठन"),
+      wall: BI("Cellulose wall and tonoplast-bound vacuole · support and turgor", "सेलूलोज़ भित्ति व रिक्तिका-झिल्ली · आधार और तनाव"),
+      discovery: BI("Microscopy evidence · from dead cork walls to living cells", "सूक्ष्मदर्शी प्रमाण · मृत कोर्क भित्तियों से जीवित कोशिकाओं तक"),
+      theory: BI("Cell theory · plants and animals are cellular; viruses are not cells", "कोशिका सिद्धांत · पादप व जन्तु कोशिकाओं से बने हैं; विषाणु कोशिका नहीं हैं"),
+      biomolecules: BI("Biomolecules · energy, structure, catalysis and heredity", "जैव-अणु · ऊर्जा, संरचना, उत्प्रेरण और आनुवंशिकता")
+    }[mode];
     let controls = "";
-    if (mode === "discovery") controls =
+    if (mode === "discovery" || mode === "theory") controls =
       '<label class="sim-ctl"><span>' + BI("Year", "वर्ष") + '</span>' +
-      '<input type="range" min="0" max="4" step="1" value="0"><output>Hooke1665</output></label>';
+      '<input type="range" min="0" max="5" step="1" value="' + (mode === "theory" ? 3 : 0) + '"><output>1665</output></label>';
     if (mode === "biomolecules") controls =
       '<label class="sim-ctl"><span>' + BI("Molecule class", "अणु वर्ग") + '</span>' +
       '<input type="range" min="0" max="3" step="1" value="0"><output>Carbohydrates</output></label>';
     if (mode === "organelles") controls =
       '<label class="sim-ctl"><span>' + BI("Organelle", "अंगक") + '</span>' +
-      '<input type="range" min="0" max="4" step="1" value="0"><output>Nucleus</output></label>';
+      '<input type="range" min="0" max="4" step="1" value="' + orgStart + '"><output>Nucleus</output></label>';
     if (mode === "prokaryote") controls =
       '<label class="sim-ctl"><span>' + BI("Cell kind", "कोशिका प्रकार") + '</span>' +
       '<input type="range" min="0" max="1" step="1" value="0"><output>Prokaryote</output></label>';
@@ -11161,18 +11703,11 @@ const EVSIMS = (() => {
       '<label class="sim-ctl"><span>' + BI("Cell kind", "कोशिका प्रकार") + '</span>' +
       '<input type="range" min="0" max="1" step="1" value="0"><output>Plant</output></label>';
     if (mode === "osmosis") controls =
-      '<label class="sim-ctl"><span>' + BI("Solute outside", "बाहरी द्रव्य") + '</span>' +
+      '<label class="sim-ctl"><span>' + BI("Solute outside", "बाहरी विलेय") + '</span>' +
       '<input type="range" min="0" max="20" step="1" value="10"><output>10 %</output></label>' +
       '<div class="sim-seg" role="group" aria-label="Cell type · कोशिका प्रकार">' +
-      '<button type="button" data-cell="a" aria-pressed="true">' + BI("Animal cell", "जीव कोशिका") + '</button>' +
+      '<button type="button" data-cell="a" aria-pressed="true">' + BI("Animal cell", "जन्तु कोशिका") + '</button>' +
       '<button type="button" data-cell="p" aria-pressed="false">' + BI("Plant cell", "पादप कोशिका") + '</button></div>';
-    if (mode === "photosynthesis") controls =
-      '<label class="sim-ctl"><span>' + BI("Light intensity", "प्रकाती") + '</span>' +
-      '<input type="range" min="0" max="100" step="1" value="50"><output>50</output></label>' +
-      '<label class="sim-ctl"><span>' + BI("Carbon dioxide", "कार्बन डाइऑक्साइड") + '</span>' +
-      '<input type="range" min="0" max="100" step="1" value="50"><output>50</output></label>' +
-      '<label class="sim-ctl"><span>' + BI("Water", "जल") + '</span>' +
-      '<input type="range" min="0" max="100" step="1" value="50"><output>50</output></label>';
     /* organelle buttons for the explorer */
     const ORG = [
       { id: "nucleus", en: "Nucleus", hi: "केंद्रक", a: 1, p: 1, x: 300, y: 150,
@@ -11181,7 +11716,7 @@ const EVSIMS = (() => {
         fEn: "Gatekeeper — controls what enters and leaves", fHi: "द्वारपाल — आने-जाने पर नियंत्रण" },
       { id: "cytoplasm", en: "Cytoplasm", hi: "कोशिकाद्रव्य", a: 1, p: 1, x: 430, y: 300,
         fEn: "Jelly where most reactions happen", fHi: "जेली जहाँ अधिकांश अभिक्रियाएँ होती हैं" },
-      { id: "mitochondria", en: "Mitochondria", hi: "सूत्रक", a: 1, p: 1, x: 200, y: 330,
+      { id: "mitochondria", en: "Mitochondria", hi: "माइटोकॉन्ड्रिया", a: 1, p: 1, x: 210, y: 300,
         fEn: "Powerhouse — releases energy from food", fHi: "ऊर्जा गृह — भोजन से ऊर्जा मुक्त करता है" },
       { id: "ribosome", en: "Ribosomes", hi: "राइबोसोम", a: 1, p: 1, x: 390, y: 200,
         fEn: "Protein factories", fHi: "प्रोटीन कारखाने" },
@@ -11196,7 +11731,7 @@ const EVSIMS = (() => {
     ];
     if (mode === "cell") controls =
       '<div class="sim-seg" role="group" aria-label="Cell type · कोशिका प्रकार">' +
-      '<button type="button" data-cell="a" aria-pressed="true">' + BI("Animal", "जीव") + '</button>' +
+      '<button type="button" data-cell="a" aria-pressed="true">' + BI("Animal", "जन्तु") + '</button>' +
       '<button type="button" data-cell="p" aria-pressed="false">' + BI("Plant", "पादप") + '</button></div>' +
       '<div class="sim-seg sim-orgs" role="group" aria-label="Organelles · अंगक"></div>';
     body.innerHTML =
@@ -11207,7 +11742,7 @@ const EVSIMS = (() => {
       '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
       '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
       '<div class="sim-eq"></div><div class="sim-nature"></div>' +
-      '<p class="sim-cap">' + BI("Semi-permeable membrane · अर्ध-पारगम्य झिल्ली", "अर्ध-पारगम्य झिल्ली") + '</p>' +
+      '<p class="sim-cap">' + cap + '</p>' +
       '</div>';
 
     const cv = body.querySelector(".sim-canvas"), ctx = cv.getContext("2d");
@@ -11220,17 +11755,15 @@ const EVSIMS = (() => {
     const segs = [...body.querySelectorAll("[data-cell]")];
     const LW = 640, LH = 400;
     let scale = 1, raf = 0, last = performance.now();
-    let ext = 10, cellType = "a", sel = ORG[0];
-    let vol = 1, L = 50, C = 50, W = 50, glucose = 0, bubbles = 0, bT = 0, pulse = 0;
+    let ext = 10;
+    let cellType = opts.cellType === "p" ? "p" : "a";
+    let sel = ORG.find(o => o.id === opts.organelle && (cellType === "a" ? o.a : o.p)) || ORG[0];
+    let vol = 1, pulse = 0;
     let flowDir = 0; /* -1 out, 0 balanced, +1 in */
 
     function stateOf(v, type) {
       if (type === "p") return v > 1.02 ? "Turgid" : v < 0.9 ? "Plasmolysed" : "Flaccid";
       return v > 1.3 ? "Swollen" : v < 0.85 ? "Shrivelled" : "Normal";
-    }
-    function rate() {
-      if (L <= 0 || C <= 0 || W <= 0) return 0;
-      return Math.round(100 * Math.pow(L / 100, 0.6) * Math.pow(C / 100, 0.5) * Math.pow(W / 100, 0.5));
     }
     function buildOrgs() {
       if (!orgBox) return;
@@ -11253,38 +11786,45 @@ const EVSIMS = (() => {
       }
     }
     function update() {
-      if (mode === "discovery") {
+      if (mode === "discovery" || mode === "theory") {
         const WHO = ["Robert Hooke", "Antonie van Leeuwenhoek", "Robert Brown",
-                     "Matthias Schleiden", "Rudolf Virchow"];
+                     "Matthias Schleiden", "Theodor Schwann", "Rudolf Virchow"];
         const WHO_HI = ["रॉबर्ट हुक", "एंटोनी वैन ल्यूवेनहोक", "रॉबर्ट ब्राउन",
-                        "मैथियास श्लीडन", "रुडोल्फ़ विर्चो"];
-        const FOUND = ["cork cells — first cell seen", "free-swimming cells in pond water",
-                       "nucleus named in plant cells", "all plants are made of cells",
-                       "all cells come from cells"];
-        const FOUND_HI = ["कोर्क कोशिकाएँ — पहली कोशिका दृश्य", "तालाब के जल में तैरती कोशिकाएँ",
-                          "पादप कोशिका में केंद्रक नामित", "सभी पादप कोशिकाओं से बने",
-                          "सभी कोशिकाएँ कोशिका से"];
-        const YEARS = ["1665", "1674", "1831", "1838", "1858"];
+                        "मैथियास श्लीडन", "थियोडोर श्वान", "रुडोल्फ़ विर्चो"];
+        const FOUND = ["box-like compartments in dead cork — named cells",
+                       "living free-swimming cells in pond water",
+                       "nucleus described in plant cells",
+                       "all plants are made of cells",
+                       "all animals are made of cells",
+                       "every cell arises from a pre-existing cell"];
+        const FOUND_HI = ["मृत कोर्क के बक्से-जैसे कक्ष — नाम दिया कोशिका",
+                          "तालाब के जल में तैरती जीवित कोशिकाएँ",
+                          "पादप कोशिकाओं में केन्द्रक का वर्णन",
+                          "सभी पादप कोशिकाओं से बने हैं",
+                          "सभी जन्तु कोशिकाओं से बने हैं",
+                          "प्रत्येक कोशिका पूर्व-वर्ती कोशिका से बनती है"];
+        const YEARS = ["1665", "1674", "1831", "1838", "1839", "1858"];
         const k = +ranges[0].value;
         outs[0].textContent = YEARS[k];
         reads[0].textContent = BI(WHO[k], WHO_HI[k]);
         reads[1].textContent = BI(FOUND[k], FOUND_HI[k]);
         labA.textContent = BI("Scientist", "वैज्ञानिक");
         labB.textContent = BI("Contribution", "योगदान");
-        eq.textContent = YEARS[k] + " · " + WHO[k];
-        chip.textContent = k === 4 ? BI("cell theory complete — the central principle of biology",
-                                        "कोशिका सिद्धांत पूर्ण — जीव विज्ञान का मूल सिद्धांत")
-          : BI("observation → question → evidence",
-               "अवलोकन → प्रश्न → प्रमाण");
+        eq.textContent = YEARS[k] + " · " + BI(WHO[k], WHO_HI[k]);
+        chip.textContent = k === 5 ? BI("cells are units of structure, function and heredity — omnis cellula-e-cellula",
+                                        "कोशिका संरचना, कार्य व आनुवंशिकता की इकाई — ओम्निस सेल्युला-ए-सेल्युला")
+          : (mode === "theory" && (k === 3 || k === 4)) ? BI("Schleiden + Schwann → plants and animals are cellular",
+                                                            "श्लीडन + श्वान → पादप व जन्तु कोशिकाओं से बने हैं")
+          : BI("observation → question → evidence", "अवलोकन → प्रश्न → प्रमाण");
         return;
       }
       if (mode === "biomolecules") {
         const CLS = ["Carbohydrates", "Proteins", "Lipids", "Nucleic acids"];
         const CLS_HI = ["कार्बोहाइड्रेट", "प्रोटीन", "लिपिड", "न्यूक्लिक अम्ल"];
         const MONO = ["monosaccharides (glucose)", "amino acids", "fatty acids + glycerol",
-                      "nucleotides (A,T,G,C)"];
+                      "nucleotides (A, T/U, G, C)"];
         const MONO_HI = ["मोनोसैकेराइड (ग्लूकोज़)", "अमीनो अम्ल", "वसा अम्ल + ग्लिसरॉल",
-                         "न्यूक्लियोटाइड (A,T,G,C)"];
+                         "न्यूक्लियोटाइड (A, T/U, G, C)"];
         const USE = ["instant energy — ATP fuel", "growth & repair — enzymes",
                      "long-term storage — membranes", "heredity — the code of life"];
         const USE_HI = ["तत्काल ऊर्जा — ATP ईंधन", "वृद्धि व मरम्मत — एंज़ाइम",
@@ -11293,24 +11833,24 @@ const EVSIMS = (() => {
         outs[0].textContent = BI(CLS[k], CLS_HI[k]);
         reads[0].textContent = BI(MONO[k], MONO_HI[k]);
         reads[1].textContent = BI(USE[k], USE_HI[k]);
-        labA.textContent = BI("Building block", "निर्माण खंड");
+        labA.textContent = BI("Components / building block", "घटक / निर्माण खंड");
         labB.textContent = BI("Cell job", "कोशिका कार्य");
-        eq.textContent = CLS[k] + " → " + MONO[k];
+        eq.textContent = BI(CLS[k], CLS_HI[k]) + " → " + BI(MONO[k], MONO_HI[k]);
         chip.textContent = BI("4 classes run the whole cell",
                              "4 वर्ग पूरी कोशिका चलाते");
         return;
       }
       if (mode === "organelles") {
         const NAMES = ["Nucleus", "Chromosomes", "Endoplasmic reticulum", "Golgi apparatus", "Lysosome"];
-        const NAMES_HI = ["केंद्रक", "क्रोमोसोम", "एंडोप्लाज़्मिक रेटिकुलम", "गॉल्जी यंत्र", "लाइसोसोम"];
+        const NAMES_HI = ["केन्द्रक", "गुणसूत्र", "अंतर्द्रव्यी जालिका", "गॉल्जीकाय", "लाइसोसोम"];
         const FUNC = ["DNA control centre — growth & reproduction",
                       "DNA packs — carry genes",
-                      "Highway — makes & ships proteins",
+                      "Membrane network — makes & moves proteins and lipids",
                       "Packs & labels — packages products",
                       "Recycling crew — digests waste"];
         const FUNC_HI = ["DNA नियंत्रण केंद्र — वृद्धि व जनन",
                          "DNA पैक — जीन ले जाते",
-                         "राजमार्ग — प्रोटीन बनाता व भेजता",
+                         "झिल्ली जाल — प्रोटीन व लिपिड बनाता व भेजता है",
                          "पैक व लेबल — उत्पाद पैक करता",
                          "पुनर्चक्र दल — अपशिष्ट पचाता"];
         const WHERE = ["centre of cell", "inside nucleus", "near nucleus",
@@ -11323,8 +11863,9 @@ const EVSIMS = (() => {
         reads[1].textContent = BI(WHERE[k], whereHI[k]);
         labA.textContent = BI("Job", "कार्य");
         labB.textContent = BI("Where", "कहाँ");
-        eq.textContent = NAMES[k] + " · " + (k === 0 ? "control" : k === 1 ? "heredity"
-          : k === 2 ? "transport" : k === 3 ? "packaging" : "digestion");
+        const ROLE = ["control", "heredity", "synthesis + transport", "packaging", "digestion"];
+        const ROLE_HI = ["नियंत्रण", "आनुवंशिकता", "संश्लेषण + परिवहन", "पैकेजिंग", "पाचन"];
+        eq.textContent = BI(NAMES[k], NAMES_HI[k]) + " · " + BI(ROLE[k], ROLE_HI[k]);
         chip.textContent = k === 0 ? BI("brain of the cell", "कोशिका का मस्तिष्क")
           : k === 1 ? BI("visible only when the cell divides", "केवल विभाजन पर दिखते")
           : k === 2 ? BI("rough ER has ribosomes — smooth ER makes lipids",
@@ -11335,38 +11876,38 @@ const EVSIMS = (() => {
       }
       if (mode === "prokaryote") {
         const pro = +ranges[0].value === 0;
-        outs[0].textContent = pro ? "Prokaryote" : "Eukaryote";
+        outs[0].textContent = pro ? BI("Prokaryote", "प्रोकैरियोट") : BI("Eukaryote", "यूकैरियोट");
         reads[0].textContent = pro ? BI("no membrane-bound nucleus", "झिल्ली-बद्ध केंद्रक नहीं")
                                    : BI("true nucleus with membrane", "झिल्ली वाला असली केंद्र");
-        reads[1].textContent = pro ? BI("bacteria · ~1–5 µm · naked DNA",
-                                        "बैक्टीरिया · ~1–5 µm · नंगा DNA")
-                                   : BI("plants, animals · larger · organelles",
-                                        "पादप, जीव · बड़ी · अंगक");
-        labA.textContent = BI("Nucleus", "केंद्रक");
-        labB.textContent = BI("Who", "कौन");
-        eq.textContent = pro ? "prokaryote = no true nucleus (nucleoid)"
-                             : "eukaryote = membrane-bound organelles";
-        chip.textContent = pro ? BI("bacteria & archaea — the ancient line",
-                                    "बैक्टीरिया व प्राचीन रेखा")
-                               : BI("everything else — cells with compartments",
-                                    "बाकी सब — कक्षों वाली कोशिकाएँ");
+        reads[1].textContent = pro ? BI("bacteria · 1–10 µm · nucleoid + plasmids",
+                                        "बैक्टीरिया · 1–10 µm · न्यूक्लियॉइड + प्लाज़्मिड")
+                                   : BI("protists, fungi, plants, animals · organelles",
+                                        "प्रोटिस्ट, कवक, पादप, जन्तु · झिल्ली-बद्ध अंगक");
+        labA.textContent = BI("Nucleus", "केन्द्रक");
+        labB.textContent = BI("Examples & organisation", "उदाहरण व संगठन");
+        eq.textContent = pro ? BI("prokaryote = no nuclear membrane; nucleoid", "प्रोकैरियोट = केन्द्रक झिल्ली नहीं; न्यूक्लियॉइड")
+                             : BI("eukaryote = membrane-bound nucleus + organelles", "यूकैरियोट = झिल्ली-बद्ध केन्द्रक + अंगक");
+        chip.textContent = pro ? BI("bacteria & archaea — prokaryotic domains",
+                                    "जीवाणु व आर्किया — प्रोकैरियोटिक समूह")
+                               : BI("membrane-bound nucleus + specialised organelles",
+                                    "झिल्ली-बद्ध केन्द्रक + विशिष्ट अंगक");
         return;
       }
       if (mode === "wall") {
         const plant = +ranges[0].value === 0;
-        outs[0].textContent = plant ? "Plant" : "Animal";
+        outs[0].textContent = plant ? BI("Plant", "पादप") : BI("Animal", "जन्तु");
         reads[0].textContent = plant ? BI("cellulose wall — rigid", "सेलूलोज़ भित्ति — कठोर")
                                      : BI("no wall — membrane only", "भित्ति नहीं — केवल झिल्ली");
-        reads[1].textContent = plant ? BI("one large central vacuole", "एक बड़ा केंद्रीय रंध्रक")
-                                     : BI("small, many vacuoles", "छोटे, अनेक रंध्रक");
+        reads[1].textContent = plant ? BI("one large central vacuole", "एक बड़ी केंद्रीय रिक्तिका")
+                                     : BI("small, temporary vacuoles", "छोटी, अस्थायी रिक्तिकाएँ");
         labA.textContent = BI("Cell wall", "कोशिका भित्ति");
-        labB.textContent = BI("Vacuole", "रंध्रक");
-        eq.textContent = plant ? "wall: cellulose · vacuole: turgor pressure"
-                               : "shape flexible · vacuoles food & waste";
+        labB.textContent = BI("Vacuole", "रिक्तिका");
+        eq.textContent = plant ? BI("wall: cellulose · vacuole: turgor pressure", "भित्ति: सेलूलोज़ · रिक्तिका: रिक्तिका-दाब")
+                               : BI("flexible shape · vacuoles store food & waste", "लचीला आकार · रिक्तिकाएँ भोजन व अपशिष्ट रखती हैं");
         chip.textContent = plant ? BI("wall + turgor keep the plant upright",
                                       "भित्ति + तनाव पादप को सीधा रखते")
                                  : BI("animal cells bend and move instead",
-                                      "जीव कोशिकाएँ मुड़ती व चलती हैं");
+                                      "जन्तु कोशिकाएँ मुड़ती व चलती हैं");
         return;
       }
       if (mode === "osmosis") {
@@ -11379,34 +11920,21 @@ const EVSIMS = (() => {
           : flowDir < 0 ? BI("← out of cell", "← बाहर") : BI("balanced", "संतुलित");
         reads[1].textContent = Math.round(vol * 100) + "%";
         labA.textContent = BI("Water flow", "जल प्रवाह");
-        labB.textContent = BI("Cell volume", "कोशिका आयतन");
-        eq.textContent = BI("water → higher solute side", "जल → अधिक द्रव्य वाली ओर");
+        labB.textContent = cellType === "p" ? BI("Vacuole volume (model)", "रिक्तिका आयतन (प्रतिरूप)")
+                                             : BI("Cell volume (model)", "कोशिका आयतन (प्रतिरूप)");
+        eq.textContent = BI("water → higher solute side", "जल → अधिक विलेय-सांद्रता वाली ओर");
         const st = stateOf(vol, cellType);
-        chip.textContent = BI(st, { Turgid: "तन्वित", Plasmolysed: "अपक्षयित", Flaccid: "शिथिल",
-          Swollen: "सूजी", Shrivelled: "सिकुड़ी", Normal: "सामान्य" }[st] || st);
-      } else if (mode === "photosynthesis") {
-        L = +ranges[0].value; C = +ranges[1].value; W = +ranges[2].value;
-        outs[0].textContent = L; outs[1].textContent = C; outs[2].textContent = W;
-        const r = rate();
-        glucose += r * 0.004;
-        reads[0].textContent = r + "%";
-        reads[1].textContent = glucose.toFixed(1) + " mg";
-        labA.textContent = BI("Rate", "दर");
-        labB.textContent = BI("Glucose", "ग्लूकोज़");
-        eq.textContent = BI("CO₂ + H₂O →(light) glucose + O₂", "CO₂ + H₂O →(प्रकाश) ग्लूकोज़ + O₂");
-        chip.textContent = r === 0 ? BI("no light, CO₂ or water — no photosynthesis",
-                                       "प्रकाश/CO₂/जल नहीं — प्रकाश संश्लेषण नहीं")
-                                   : BI("chloroplast traps light → energy stored",
-                                       "हरितलवक प्रकाश पकड़ता है → ऊर्जा संचित");
+        chip.textContent = BI(st, { Turgid: "उभरा-युक्त", Plasmolysed: "जीवद्रव्य-संकुचित", Flaccid: "शिथिल",
+          Swollen: "सूजी हुई", Shrivelled: "सिकुड़ी हुई", Normal: "सामान्य" }[st] || st);
       } else {
         reads[0].textContent = BI(sel.en, sel.hi);
-        reads[1].textContent = cellType === "p" ? BI("Plant cell", "पादप कोशिका") : BI("Animal cell", "जीव कोशिका");
+        reads[1].textContent = cellType === "p" ? BI("Plant cell", "पादप कोशिका") : BI("Animal cell", "जन्तु कोशिका");
         labA.textContent = BI("Organelle", "अंगक");
         labB.textContent = BI("Cell type", "कोशिका प्रकार");
         eq.textContent = BI(sel.fEn, sel.fHi);
         chip.textContent = (cellType === "p" ? (sel.p ? BI("present in plant cell", "पादप कोशिका में")
                                                        : BI("absent", "अनुपस्थित"))
-                                             : (sel.a ? BI("present in animal cell", "जीव कोशिका में")
+                                             : (sel.a ? BI("present in animal cell", "जन्तु कोशिका में")
                                                       : BI("absent", "अनुपस्थित")));
       }
     }
@@ -11447,34 +11975,38 @@ const EVSIMS = (() => {
       const c = ctx;
       c.clearRect(0, 0, LW, LH);
       sceneBG(c, LW, LH);
-      if (mode === "discovery") {
-        const WHO = ["Hooke", "Leeuwenhoek", "Brown", "Schleiden", "Virchow"];
-        const YEARS = ["1665", "1674", "1831", "1838", "1858"];
+      if (mode === "discovery" || mode === "theory") {
+        const WHO = ["Hooke", "Leeuwenhoek", "Brown", "Schleiden", "Schwann", "Virchow"];
+        const WHO_HI = ["हुक", "ल्यूवेनहॉक", "ब्राउन", "श्लीडेन", "श्वान", "विर्चो"];
+        const YEARS = ["1665", "1674", "1831", "1838", "1839", "1858"];
         const k = +ranges[0].value;
         c.strokeStyle = "#41607c"; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(70, 210); c.lineTo(570, 210); c.stroke();
-        for (let n = 0; n < 5; n++) {
-          const x2 = 70 + n * 125;
+        c.beginPath(); c.moveTo(60, 210); c.lineTo(580, 210); c.stroke();
+        for (let n = 0; n < 6; n++) {
+          const x2 = 60 + n * 104;
           c.fillStyle = n === k ? "#ffd166" : "#5b7893";
           c.beginPath(); c.arc(x2, 210, n === k ? 14 : 9, 0, Math.PI * 2); c.fill();
           c.fillStyle = n === k ? "#ffd166" : "#9fc3dd";
-          c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
+          c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "center";
           c.fillText(YEARS[n], x2, 180);
-          c.fillStyle = "#5b7893"; c.font = "600 11px Arial,sans-serif";
-          c.fillText(WHO[n], x2, 250);
+          c.fillStyle = "#5b7893"; c.font = "600 11px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+          c.fillText(BI(WHO[n], WHO_HI[n]), x2, 250);
         }
         c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
         c.beginPath(); c.moveTo(300, 120); c.lineTo(340, 60); c.stroke();
         c.beginPath(); c.arc(300, 130, 26, Math.PI, 0); c.stroke();
         c.fillStyle = "#4fd1a5";
         c.beginPath(); c.arc(300, 165, 8, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-        c.fillText(BI("cell theory timeline", "कोशिका सिद्धांत समयरेखा"), 320, 330);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(mode === "theory" ? BI("cell theory timeline", "कोशिका सिद्धांत समयरेखा")
+                                     : BI("cell discovery timeline", "कोशिका की खोज समयरेखा"), 320, 330);
         return;
       }
       if (mode === "biomolecules") {
         const CLS = ["Carbs", "Proteins", "Lipids", "Nucleic acids"];
-        const SHAPES = ["hexagon chain", "folded chain", "bilayer tail", "double helix"];
+        const CLS_HI = ["कार्बोहाइड्रेट", "प्रोटीन", "लिपिड", "न्यूक्लिक अम्ल"];
+        const SHAPES = ["hexagon chain", "folded chain", "bilayer", "double helix"];
+        const SHAPES_HI = ["षट्कोण शृंखला", "मुड़ी शृंखला", "द्विपरत", "द्विकुंडलिनी"];
         const k = +ranges[0].value;
         c.textAlign = "center";
         if (k === 0) {
@@ -11531,10 +12063,10 @@ const EVSIMS = (() => {
           }
           c.stroke();
         }
-        c.fillStyle = "#9fc3dd"; c.font = "700 18px Arial,sans-serif";
-        c.fillText(CLS[k], 320, 330);
-        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-        c.fillText(SHAPES[k], 320, 356);
+        c.fillStyle = "#9fc3dd"; c.font = "700 18px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(BI(CLS[k], CLS_HI[k]), 320, 330);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(BI(SHAPES[k], SHAPES_HI[k]), 320, 356);
         return;
       }
       if (mode === "organelles") {
@@ -11544,17 +12076,15 @@ const EVSIMS = (() => {
         c.beginPath(); c.ellipse(320, 220, 240, 150, 0, 0, Math.PI * 2); c.stroke();
         c.fillStyle = "rgba(79,209,165,.08)";
         c.beginPath(); c.ellipse(320, 220, 240, 150, 0, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
-        c.fillText("cytoplasm", 320, 360);
+        c.textAlign = "center";
         const HL = "#ffd166";
         if (k === 0) {
           /* nucleus */
           c.fillStyle = "rgba(255,209,102,.25)"; c.strokeStyle = HL; c.lineWidth = 4;
           c.beginPath(); c.arc(320, 220, 70, 0, Math.PI * 2); c.fill(); c.stroke();
-          c.fillStyle = HL; c.font = "700 14px Arial,sans-serif";
-          c.fillText("nucleus", 320, 225);
           c.fillStyle = "#7fd0ef"; c.beginPath(); c.arc(340, 205, 14, 0, Math.PI * 2); c.fill();
-          c.fillStyle = "#0a1826"; c.font = "700 10px Arial,sans-serif"; c.fillText("nucleolus", 340, 209);
+          c.fillStyle = HL; c.font = "700 14px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+          c.fillText(BI("nucleus · nucleolus", "केन्द्रक · केन्द्रिका"), 320, 315);
         } else if (k === 1) {
           /* chromosomes inside nucleus */
           c.strokeStyle = "rgba(159,195,221,.5)"; c.lineWidth = 3;
@@ -11564,8 +12094,8 @@ const EVSIMS = (() => {
             c.beginPath(); c.moveTo(pt[0] - 14, pt[1] - 16); c.lineTo(pt[0] + 14, pt[1] + 16); c.stroke();
             c.beginPath(); c.moveTo(pt[0] + 14, pt[1] - 16); c.lineTo(pt[0] - 14, pt[1] + 16); c.stroke();
           });
-          c.fillStyle = HL; c.font = "700 13px Arial,sans-serif";
-          c.fillText("chromosomes (X packs of DNA)", 320, 130);
+          c.fillStyle = HL; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+          c.fillText(BI("duplicated chromosomes · DNA + proteins", "प्रतिकृत गुणसूत्र · DNA + प्रोटीन"), 320, 130);
         } else if (k === 2) {
           /* ER folded near nucleus */
           c.strokeStyle = HL; c.lineWidth = 4;
@@ -11581,8 +12111,8 @@ const EVSIMS = (() => {
             c.arc(320 + Math.cos(a2) * 106, 220 + Math.sin(a2) * 106, 4, 0, Math.PI * 2);
             c.fill();
           }
-          c.fillStyle = HL; c.font = "700 13px Arial,sans-serif";
-          c.fillText("ER · dots = ribosomes", 320, 80);
+          c.fillStyle = HL; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+          c.fillText(BI("ER · dots = ribosomes", "अंतर्द्रव्यी जालिका · बिंदु = राइबोसोम"), 320, 80);
         } else if (k === 3) {
           /* Golgi stacks */
           for (let st = 0; st < 5; st++) {
@@ -11596,19 +12126,19 @@ const EVSIMS = (() => {
           [[420, 190], [435, 215], [415, 240]].forEach(v => {
             c.beginPath(); c.arc(v[0], v[1], 8, 0, Math.PI * 2); c.fill();
           });
-          c.fillStyle = HL; c.font = "700 13px Arial,sans-serif";
-          c.fillText("Golgi stacks → vesicles ship out", 320, 150);
+          c.fillStyle = HL; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+          c.fillText(BI("Golgi stacks → vesicles ship out", "गॉल्जी ढेर → पुटिकाएँ पदार्थ ले जाती हैं"), 320, 150);
         } else {
           /* lysosomes */
           c.fillStyle = "rgba(239,83,80,.3)"; c.strokeStyle = HL; c.lineWidth = 3;
           [[260, 190], [360, 180], [300, 260], [380, 255]].forEach(v => {
             c.beginPath(); c.arc(v[0], v[1], 26, 0, Math.PI * 2); c.fill(); c.stroke();
           });
-          c.fillStyle = HL; c.font = "700 13px Arial,sans-serif";
-          c.fillText("lysosomes — digestive enzymes inside", 320, 120);
+          c.fillStyle = HL; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+          c.fillText(BI("lysosomes — digestive enzymes inside", "लाइसोसोम — भीतर पाचक एंज़ाइम"), 320, 120);
         }
-        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-        c.fillText(BI("cell organelle tour", "कोशिका अंगक भ्रमण"), 320, 385);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(BI("background = cytoplasm", "पृष्ठभूमि = कोशिकाद्रव्य"), 320, 395);
         return;
       }
       if (mode === "prokaryote") {
@@ -11636,10 +12166,10 @@ const EVSIMS = (() => {
           /* plasmid */
           c.strokeStyle = "#7fd0ef"; c.lineWidth = 3;
           c.beginPath(); c.arc(430, 260, 16, 0, Math.PI * 2); c.stroke();
-          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
-          c.fillText("nucleoid — no nucleus", 320, 130);
-          c.fillStyle = "#7fd0ef"; c.fillText("plasmid", 430, 300);
-          c.fillStyle = "#ef5350"; c.fillText("ribosomes", 210, 320);
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "center";
+          c.fillText(BI("nucleoid — no nuclear membrane", "न्यूक्लियॉइड — केन्द्रक झिल्ली नहीं"), 320, 130);
+          c.fillStyle = "#7fd0ef"; c.fillText(BI("plasmid", "प्लाज़्मिड"), 430, 300);
+          c.fillStyle = "#ef5350"; c.fillText(BI("ribosomes", "राइबोसोम"), 210, 320);
         } else {
           /* eukaryotic cell with compartments */
           c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
@@ -11658,13 +12188,13 @@ const EVSIMS = (() => {
           for (let r2 = 0; r2 < 3; r2++) {
             c.beginPath(); c.arc(380, 170, 24 + r2 * 9, 0.3, 2.6); c.stroke();
           }
-          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
-          c.fillText("membrane-bound nucleus + organelles", 320, 120);
-          c.fillStyle = "#ffd166"; c.fillText("nucleus", 300, 215);
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "center";
+          c.fillText(BI("membrane-bound nucleus + organelles", "झिल्ली-बद्ध केन्द्रक + अंगक"), 320, 120);
+          c.fillStyle = "#ffd166"; c.fillText(BI("nucleus", "केन्द्रक"), 300, 215);
         }
-        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-        c.fillText(pro ? BI("prokaryote — compartment-free", "प्रोकैरियोट — कक्षा-रहित")
-                       : BI("eukaryote — compartmented", "यूकैरियोट — कक्षों वाला"), 320, 385);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(pro ? BI("prokaryote — nucleoid, no nuclear membrane", "प्रोकैरियोट — न्यूक्लियॉइड, केन्द्रक झिल्ली नहीं")
+                       : BI("eukaryote — membrane-bound nucleus + organelles", "यूकैरियोट — झिल्ली-बद्ध केन्द्रक व अंगक"), 320, 385);
         return;
       }
       if (mode === "wall") {
@@ -11681,10 +12211,10 @@ const EVSIMS = (() => {
           /* nucleus squeezed to side */
           c.fillStyle = "rgba(255,209,102,.4)"; c.strokeStyle = "#ffd166"; c.lineWidth = 3;
           c.beginPath(); c.arc(195, 300, 26, 0, Math.PI * 2); c.fill(); c.stroke();
-          c.fillStyle = "#43a047"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
-          c.fillText("cellulose wall", 320, 90);
-          c.fillStyle = "#7fd0ef"; c.fillText("large central vacuole", 320, 228);
-          c.fillStyle = "#ffd166"; c.fillText("nucleus", 195, 345);
+          c.fillStyle = "#43a047"; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "center";
+          c.fillText(BI("cellulose wall", "सेलूलोज़ भित्ति"), 320, 90);
+          c.fillStyle = "#7fd0ef"; c.fillText(BI("large central vacuole", "बड़ी केंद्रीय रिक्तिका"), 320, 228);
+          c.fillStyle = "#ffd166"; c.fillText(BI("nucleus", "केन्द्रक"), 195, 345);
         } else {
           /* rounded animal cell, no wall, small vacuoles */
           c.strokeStyle = "#7fd0ef"; c.lineWidth = 5;
@@ -11698,14 +12228,14 @@ const EVSIMS = (() => {
           [[400, 170, 14], [420, 250, 10], [370, 300, 12]].forEach(v => {
             c.beginPath(); c.arc(v[0], v[1], v[2], 0, Math.PI * 2); c.fill();
           });
-          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "center";
-          c.fillText("no wall — flexible membrane", 320, 95);
-          c.fillStyle = "#7fd0ef"; c.fillText("small vacuoles", 405, 335);
-          c.fillStyle = "#ffd166"; c.fillText("nucleus", 280, 205);
+          c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "center";
+          c.fillText(BI("no wall — flexible membrane", "भित्ति नहीं — लचीली झिल्ली"), 320, 95);
+          c.fillStyle = "#7fd0ef"; c.fillText(BI("small vacuoles", "छोटी रिक्तिकाएँ"), 405, 335);
+          c.fillStyle = "#ffd166"; c.fillText(BI("nucleus", "केन्द्रक"), 280, 205);
         }
-        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-        c.fillText(plant ? BI("plant cell — wall + vacuole", "पादप कोशिका — भित्ति + रंध्रक")
-                         : BI("animal cell — no wall", "जीव कोशिका — भित्ति नहीं"), 320, 385);
+        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+        c.fillText(plant ? BI("plant cell — wall + vacuole", "पादप कोशिका — भित्ति + रिक्तिका")
+                         : BI("animal cell — no wall", "जन्तु कोशिका — भित्ति नहीं"), 320, 385);
         return;
       }
       if (mode === "osmosis") {
@@ -11715,8 +12245,8 @@ const EVSIMS = (() => {
         /* solution tint by concentration */
         c.fillStyle = "rgba(255,209,102," + (0.05 + ext * 0.02) + ")";
         c.fillRect(91, 120, 308, 229);
-        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
-        c.fillText(ext + "% " + BI("solute outside", "द्रव्य बाहर"), 96, 108);
+        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "left";
+        c.fillText(ext + "% " + BI("solute outside", "विलेय बाहर"), 96, 108);
         /* the cell, scaled by volume */
         const plant = cellType === "p";
         drawCell(245, 235, plant ? 200 : 175, plant ? 170 : 150, plant, vol);
@@ -11732,44 +12262,8 @@ const EVSIMS = (() => {
         }
         if (dir === 0) { c.textAlign = "center"; c.fillText(BI("equilibrium", "संतुलन"), 245, 375); }
         c.textAlign = "left"; c.fillStyle = "#9fc3dd";
-        c.fillText(BI("internal ≈12% solute", "आंतरिक ≈12% द्रव्य"), 420, 90);
-      } else if (mode === "photosynthesis") {
-        /* sun with rays ∝ L */
-        c.fillStyle = "#ffd166";
-        c.globalAlpha = 0.25 + (L / 100) * 0.75;
-        c.beginPath(); c.arc(80, 70, 34, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = "#ffd166"; c.lineWidth = 3;
-        for (let i = 0; i < 8; i++) {
-          const a2 = (i / 8) * Math.PI * 2;
-          c.beginPath(); c.moveTo(80 + Math.cos(a2) * 42, 70 + Math.sin(a2) * 42);
-          c.lineTo(80 + Math.cos(a2) * (48 + 14 * L / 100), 70 + Math.sin(a2) * (48 + 14 * L / 100)); c.stroke();
-        }
-        c.globalAlpha = 1;
-        /* leaf + chloroplast */
-        c.fillStyle = "#1f5138"; c.strokeStyle = "#4fd1a5"; c.lineWidth = 3;
-        c.beginPath(); c.ellipse(330, 230, 150, 95, -0.25, 0, Math.PI * 2); c.fill(); c.stroke();
-        c.fillStyle = "#4fd1a5";
-        [[-60, -20], [10, 25], [70, -35], [-20, -55]].forEach(g2 => {
-          c.beginPath(); c.ellipse(330 + g2[0], 230 + g2[1], 17, 9, 0.5, 0, Math.PI * 2); c.fill();
-        });
-        /* CO2 in from left ∝ C */
-        c.fillStyle = "rgba(159,195,221,.9)"; c.font = "600 12px Arial,sans-serif"; c.textAlign = "center";
-        for (let i = 0; i < Math.round(C / 12); i++) {
-          const t2 = ((pulse * 0.4 + i * 0.37) % 1);
-          c.fillText("CO₂", 60 + t2 * 180, 330 - ((i * 47) % 90));
-        }
-        /* O2 bubbles out ∝ rate */
-        const r = rate();
-        c.fillStyle = "rgba(127,208,239,.9)";
-        for (let i = 0; i < Math.round(r / 10); i++) {
-          const t2 = ((pulse * 0.5 + i * 0.29) % 1);
-          c.beginPath(); c.arc(470 + ((i * 31) % 70), 340 - t2 * 240, 5, 0, Math.PI * 2); c.fill();
-        }
-        c.textAlign = "left"; c.fillStyle = "#9fc3dd";
-        c.fillText("O₂ " + BI("out", "बाहर"), 470, 372);
-        c.fillText("H₂O ↑", 40, 372);
-        c.fillStyle = "#ffd166";
-        c.fillText(glucose.toFixed(1) + " mg " + BI("glucose", "ग्लूकोज़"), 250, 372);
+        c.fillText(BI("inside cell", "कोशिका के भीतर"), 420, 78);
+        c.fillText("≈12% " + BI("solute", "विलेय"), 420, 98);
       } else {
         /* organelle explorer: draw selected cell, highlight selection */
         const plant = cellType === "p";
@@ -11783,8 +12277,10 @@ const EVSIMS = (() => {
           c.fillRect(200, 120, 260, 170);
         } else {
           neon(c, () => c.ellipse(320, 200, 250, 155, 0, 0, Math.PI * 2), "#7fd0ef", 3.5);
-          c.fillStyle = "rgba(120,190,255,.10)";
-          c.beginPath(); c.ellipse(360, 250, 90, 60, 0, 0, Math.PI * 2); c.fill();
+          /* Animal cells have small vacuoles, not the large central plant
+             vacuole. Keep the vesicle inside the selection ring below. */
+          c.fillStyle = "rgba(120,190,255,.14)"; c.strokeStyle = "rgba(127,208,239,.45)"; c.lineWidth = 1.5;
+          c.beginPath(); c.ellipse(360, 250, 34, 22, 0, 0, Math.PI * 2); c.fill(); c.stroke();
         }
         /* nucleus — shaded sphere + glowing nucleolus */
         orb(c, 300, 150, 46, "#1c3f5e");
@@ -11792,7 +12288,7 @@ const EVSIMS = (() => {
         c.beginPath(); c.arc(300, 150, 46, 0, Math.PI * 2); c.stroke();
         orb(c, 300, 150, 15, "#ffd166");
         /* mitochondria — neon capsules */
-        neon(c, () => { [[200, 330], [390, 200]].forEach(m2 => {
+        neon(c, () => { [[210, 300], [500, 200]].forEach(m2 => {
           c.moveTo(m2[0] + 34, m2[1]);
           c.ellipse(m2[0], m2[1], 34, 15, 0.5, 0, Math.PI * 2);
         }); }, "#ff8a5c", 3.5);
@@ -11812,15 +12308,20 @@ const EVSIMS = (() => {
             c.beginPath(); c.ellipse(ch2[0], ch2[1], 20, 11, 0.6, 0, Math.PI * 2); c.stroke();
           });
         }
-        /* selection ring on the chosen organelle */
-        const ox = sel.x, oy = sel.y;
+        /* selection ring on the chosen structure; boundary points sit on the
+           actual membrane/wall rather than floating inside the cytoplasm. */
+        const ox = sel.id === "membrane" ? 72
+          : sel.id === "wall" ? 62 : sel.id === "vacuole" ? (plant ? 330 : 360) : sel.x;
+        const oy = sel.id === "membrane" ? (plant ? 240 : 200)
+          : sel.id === "wall" ? 200 : sel.id === "vacuole" ? (plant ? 205 : 250) : sel.y;
         c.strokeStyle = "#ffffff"; c.lineWidth = 2.5;
         c.setLineDash([6, 5]);
         c.beginPath(); c.arc(ox, oy, 40 + Math.sin(pulse * 4) * 4, 0, Math.PI * 2); c.stroke();
         c.setLineDash([]);
-        c.fillStyle = "#ffffff"; c.font = "700 14px Arial,sans-serif"; c.textAlign = "center";
-        c.fillText(BI(sel.en, sel.hi), ox, oy - 52);
-        c.textAlign = "left"; c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
+        c.fillStyle = "#ffffff"; c.font = "700 14px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "center";
+        const selectedLabel = BI(sel.en, sel.hi), labelHalf = c.measureText(selectedLabel).width / 2;
+        c.fillText(selectedLabel, Math.max(labelHalf + 12, Math.min(LW - labelHalf - 12, ox)), Math.max(24, oy - 52));
+        c.textAlign = "left"; c.fillStyle = "#5b7893"; c.font = "600 12px Arial,'Noto Sans Devanagari Embedded',sans-serif";
         c.fillText(BI("click a name in the panel", "पैनल में नाम पर क्लिक करें"), 16, 385);
       }
     }
@@ -11839,7 +12340,6 @@ const EVSIMS = (() => {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       pulse += dt;
       if (mode === "osmosis") update();
-      if (mode === "photosynthesis") update();
       draw();
       raf = requestAnimationFrame(frame);
     }
@@ -11849,6 +12349,7 @@ const EVSIMS = (() => {
       segs.forEach(t2 => t2.setAttribute("aria-pressed", String(t2 === s2)));
       buildOrgs(); update();
     }));
+    segs.forEach(s2 => s2.setAttribute("aria-pressed", String(s2.dataset.cell === cellType)));
     buildOrgs();
     const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
     update(); fit();

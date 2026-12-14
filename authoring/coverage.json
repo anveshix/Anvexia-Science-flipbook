@@ -224,69 +224,351 @@
         },
         {
           "id": "3.2",
+          "en": "Why plant and animal tissues differ",
+          "hi": "पादप और जन्तु ऊतक भिन्न क्यों हैं",
+          "status": "assessed"
+        },
+        {
+          "id": "3.3",
           "en": "Levels of organisation in organisms",
           "hi": "जीवों में संगठन के स्तर",
           "status": "assessed"
         },
         {
-          "id": "3.3",
+          "id": "3.4",
           "en": "Meristematic tissues",
           "hi": "विभज्योतक ऊतक",
           "status": "assessed"
         },
         {
-          "id": "3.4",
-          "en": "Simple permanent plant tissues",
-          "hi": "सरल स्थायी पादप ऊतक",
+          "id": "3.5",
+          "en": "Activity 3.1: Testing where onion roots grow",
+          "hi": "गतिविधि 3.1: प्याज की जड़ें कहाँ से बढ़ती हैं",
           "status": "assessed"
         },
         {
-          "id": "3.5",
+          "id": "3.6",
+          "en": "Meet a Scientist: B. G. L. Swamy",
+          "hi": "वैज्ञानिक से मिलिए: बी. जी. एल. स्वामी",
+          "status": "assessed"
+        },
+        {
+          "id": "3.7",
+          "en": "Reading the onion-root table and graph",
+          "hi": "प्याज-मूल की तालिका और आलेख पढ़ना",
+          "status": "assessed"
+        },
+        {
+          "id": "3.8",
+          "en": "Apical meristems in a sapling",
+          "hi": "पौधे में शीर्षस्थ विभज्योतक",
+          "status": "assessed"
+        },
+        {
+          "id": "3.9",
+          "en": "Lateral meristem: growth in girth",
+          "hi": "पार्श्व विभज्योतक: मोटाई में वृद्धि",
+          "status": "assessed"
+        },
+        {
+          "id": "3.10",
+          "en": "Intercalary meristem: regrowth after cutting",
+          "hi": "अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि",
+          "status": "assessed"
+        },
+        {
+          "id": "3.11",
+          "en": "From meristem to permanent tissue: differentiation",
+          "hi": "विभज्योतक से स्थायी ऊतक: विभेदन",
+          "status": "assessed"
+        },
+        {
+          "id": "3.12",
+          "en": "Permanent tissues in a sunflower stem",
+          "hi": "सूरजमुखी के तने में स्थायी ऊतक",
+          "status": "assessed"
+        },
+        {
+          "id": "3.13",
+          "en": "Epidermis: the protective tissue",
+          "hi": "एपिडर्मिस: सुरक्षात्मक ऊतक",
+          "status": "assessed"
+        },
+        {
+          "id": "3.14",
+          "en": "Parenchyma",
+          "hi": "पैरेन्काइमा",
+          "status": "assessed"
+        },
+        {
+          "id": "3.15",
+          "en": "Collenchyma",
+          "hi": "कोलेन्काइमा",
+          "status": "assessed"
+        },
+        {
+          "id": "3.16",
+          "en": "Sclerenchyma",
+          "hi": "स्क्लेरेन्काइमा",
+          "status": "assessed"
+        },
+        {
+          "id": "3.17",
           "en": "Xylem: water transport",
           "hi": "जाइलम: जल परिवहन",
           "status": "assessed"
         },
         {
-          "id": "3.6",
+          "id": "3.18",
           "en": "Phloem: food transport",
           "hi": "फ्लोएम: भोजन परिवहन",
           "status": "assessed"
         },
         {
-          "id": "3.7",
+          "id": "3.19",
+          "en": "Three tissue systems in plants",
+          "hi": "पादपों में तीन ऊतक-तंत्र",
+          "status": "assessed"
+        },
+        {
+          "id": "3.20",
+          "en": "Ready to Go Beyond: cork cambium and bark",
+          "hi": "आगे की ओर: कॉर्क केम्बियम और छाल",
+          "status": "assessed"
+        },
+        {
+          "id": "3.21",
+          "en": "Meet the Scientists: Guha Mukherjee and Maheshwari",
+          "hi": "वैज्ञानिकों से मिलिए: गुहा मुखर्जी और महेश्वरी",
+          "status": "assessed"
+        },
+        {
+          "id": "3.22",
+          "en": "Animal tissues: four specialised roles",
+          "hi": "जन्तु ऊतक: चार विशिष्ट भूमिकाएँ",
+          "status": "assessed"
+        },
+        {
+          "id": "3.23",
           "en": "Epithelial tissue",
           "hi": "उपकला ऊतक",
           "status": "assessed"
         },
         {
-          "id": "3.8",
-          "en": "Connective tissue",
-          "hi": "संयोजी ऊतक",
+          "id": "3.24",
+          "en": "Table 3.2: Matching epithelial structure to function",
+          "hi": "तालिका 3.2: उपकला संरचना और कार्य का मिलान",
           "status": "assessed"
         },
         {
-          "id": "3.9",
-          "en": "Muscular and nervous tissue",
-          "hi": "पेशी और तंत्रिका ऊतक",
+          "id": "3.25",
+          "en": "Connective tissue: blood",
+          "hi": "संयोजी ऊतक: रक्त",
           "status": "assessed"
         },
         {
-          "id": "3.10",
-          "en": "Musculoskeletal system and its care",
-          "hi": "कंकाल-पेशी तंत्र और उसकी देखभाल",
+          "id": "3.26",
+          "en": "Activity 3.2: Blood in everyday experiences",
+          "hi": "गतिविधि 3.2: दैनिक अनुभवों में रक्त",
           "status": "assessed"
         },
         {
-          "id": "3.11",
-          "en": "Injury, posture, nutrition and exercise",
-          "hi": "चोट, मुद्रा, पोषण और व्यायाम",
+          "id": "3.27",
+          "en": "Connective tissue: bone and cartilage",
+          "hi": "संयोजी ऊतक: अस्थि और उपास्थि",
+          "status": "assessed"
+        },
+        {
+          "id": "3.28",
+          "en": "Connective tissue: tendon and ligament",
+          "hi": "संयोजी ऊतक: कंडरा और स्नायुबंध",
+          "status": "assessed"
+        },
+        {
+          "id": "3.29",
+          "en": "Activity 3.3: Feeling connective tissues at work",
+          "hi": "गतिविधि 3.3: कार्यरत संयोजी ऊतकों का अनुभव",
+          "status": "assessed"
+        },
+        {
+          "id": "3.30",
+          "en": "Muscular tissue: skeletal",
+          "hi": "पेशी ऊतक: कंकाल",
+          "status": "assessed"
+        },
+        {
+          "id": "3.31",
+          "en": "Muscular tissue: smooth",
+          "hi": "पेशी ऊतक: चिकनी",
+          "status": "assessed"
+        },
+        {
+          "id": "3.32",
+          "en": "Muscular tissue: cardiac",
+          "hi": "पेशी ऊतक: हृदय",
+          "status": "assessed"
+        },
+        {
+          "id": "3.33",
+          "en": "Fig. 3.13: Comparing the three muscle tissues",
+          "hi": "चित्र 3.13: तीनों पेशी ऊतकों की तुलना",
+          "status": "assessed"
+        },
+        {
+          "id": "3.34",
+          "en": "Nervous tissue",
+          "hi": "तंत्रिका ऊतक",
+          "status": "assessed"
+        },
+        {
+          "id": "3.35",
+          "en": "The musculoskeletal system",
+          "hi": "कंकाल-पेशी तंत्र",
+          "status": "assessed"
+        },
+        {
+          "id": "3.36",
+          "en": "Activity 3.4: Estimating bone and muscle mass",
+          "hi": "गतिविधि 3.4: अस्थि और पेशी द्रव्यमान का आकलन",
+          "status": "assessed"
+        },
+        {
+          "id": "3.37",
+          "en": "Activity 3.5: Mapping movements across body parts",
+          "hi": "गतिविधि 3.5: शरीर-भागों की गतियों का मानचित्रण",
+          "status": "assessed"
+        },
+        {
+          "id": "3.38",
+          "en": "Ball-and-socket joint: freedom in many directions",
+          "hi": "गोल-खल्ली संधि: अनेक दिशाओं में गति",
+          "status": "assessed"
+        },
+        {
+          "id": "3.39",
+          "en": "Hinge joint: bending in one main plane",
+          "hi": "कब्जा संधि: मुख्यतः एक तल में मोड़",
+          "status": "assessed"
+        },
+        {
+          "id": "3.40",
+          "en": "Pivot joint: turning the head from side to side",
+          "hi": "धुरा संधि: सिर को दाएँ-बाएँ घुमाना",
+          "status": "assessed"
+        },
+        {
+          "id": "3.41",
+          "en": "Fixed joints: a protective case for the brain",
+          "hi": "अचल संधियाँ: मस्तिष्क की सुरक्षात्मक पेटी",
+          "status": "assessed"
+        },
+        {
+          "id": "3.42",
+          "en": "Pause and Ponder: Joint movements in Indian dance",
+          "hi": "विचार कीजिए: भारतीय नृत्य में संधि-गतियाँ",
+          "status": "assessed"
+        },
+        {
+          "id": "3.43",
+          "en": "Ready to Go Beyond: Bone-marrow stem cells",
+          "hi": "आगे की ओर: अस्थि-मज्जा की स्टेम कोशिकाएँ",
+          "status": "assessed"
+        },
+        {
+          "id": "3.44",
+          "en": "Skeletal system: spine, cartilage discs and rib cage",
+          "hi": "कंकाल तंत्र: रीढ़, उपास्थि-चक्रिकाएँ और वक्ष-पिंजर",
+          "status": "assessed"
+        },
+        {
+          "id": "3.45",
+          "en": "Surya Namaskar, posture and tissue care",
+          "hi": "सूर्य नमस्कार, मुद्रा और ऊतक-देखभाल",
+          "status": "assessed"
+        },
+        {
+          "id": "3.46",
+          "en": "Totipotency: one cell makes a whole plant",
+          "hi": "पूर्णक्षमता: एक कोशिका से पूरा पौधा",
+          "status": "assessed"
+        },
+        {
+          "id": "3.47",
+          "en": "Table 3.6: Testing light, air and nutrient medium",
+          "hi": "तालिका 3.6: प्रकाश, वायु और पोषक माध्यम की जाँच",
+          "status": "assessed"
+        },
+        {
+          "id": "3.48",
+          "en": "Crown gall disease and its use",
+          "hi": "क्राउन गैल रोग और उसका उपयोग",
+          "status": "assessed"
+        },
+        {
+          "id": "3.49",
+          "en": "At a Glance: How tissues work together",
+          "hi": "एक नज़र में: ऊतक कैसे मिलकर कार्य करते हैं",
+          "status": "assessed"
+        },
+        {
+          "id": "3.50",
+          "en": "Revise, Reflect, Refine: Questions 1–3",
+          "hi": "दोहराएँ, चिंतन करें, सुधारें: प्रश्न 1–3",
+          "status": "assessed"
+        },
+        {
+          "id": "3.51",
+          "en": "Exercises 4–5: Two jumps and the hinge joint",
+          "hi": "अभ्यास 4–5: दो प्रकार की छलाँग और कब्जा संधि",
+          "status": "assessed"
+        },
+        {
+          "id": "3.52",
+          "en": "Exercise 6: Assertion–Reason across four tissues",
+          "hi": "अभ्यास 6: चार ऊतकों पर अभिकथन–कारण",
+          "status": "assessed"
+        },
+        {
+          "id": "3.53",
+          "en": "Exercise 7: Teak age, trunk diameter and annual rings",
+          "hi": "अभ्यास 7: सागौन की आयु, तने का व्यास और वार्षिक वलय",
+          "status": "assessed"
+        },
+        {
+          "id": "3.54",
+          "en": "Exercise 8: What elephant debarking damages",
+          "hi": "अभ्यास 8: हाथी द्वारा छाल उतारने से क्षति",
+          "status": "assessed"
+        },
+        {
+          "id": "3.55",
+          "en": "Exercises 9–11: Flexibility, nodes and complex tissues",
+          "hi": "अभ्यास 9–11: लचीलापन, पर्व और जटिल ऊतक",
+          "status": "assessed"
+        },
+        {
+          "id": "3.56",
+          "en": "Exercises 12–15: Challenging over-simple statements",
+          "hi": "अभ्यास 12–15: अत्यंत सरल कथनों की जाँच",
+          "status": "assessed"
+        },
+        {
+          "id": "3.57",
+          "en": "The Journey Beyond: Tendons, activity and gardening",
+          "hi": "आगे की यात्रा: कंडरा, गतिविधि और बागवानी",
+          "status": "assessed"
+        },
+        {
+          "id": "3.58",
+          "en": "The Journey Beyond: Leaves, tribal dance and the next quest",
+          "hi": "आगे की यात्रा: पत्तियाँ, जनजातीय नृत्य और अगली खोज",
           "status": "assessed"
         }
       ]
     },
     "c9_motion": {
       "cls": "IX",
-      "title": "Describing Motion Around Us",
+      "title": "Describing मोटीon Around Us",
       "source": "NCERT Exploration IX · Ch 4 · pp 48-71",
       "sections": [
         {
@@ -414,7 +696,7 @@
     },
     "c9_forces": {
       "cls": "IX",
-      "title": "How Forces Affect Motion",
+      "title": "How Forces Affect मोटीon",
       "source": "NCERT Exploration IX · Ch 6 · pp 94-115",
       "sections": [
         {
@@ -1781,8 +2063,8 @@
   },
   "totals": {
     "packs": 27,
-    "spreads": 259,
-    "assessed": 243,
+    "spreads": 306,
+    "assessed": 290,
     "formative": 8,
     "archive": 8
   }

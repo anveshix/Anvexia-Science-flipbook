@@ -1,0 +1,37 @@
+{
+  "schema": "anvexia/tissues-source-rights/v1",
+  "verifiedAt": "2026-12-14",
+  "publicationStatus": "OWNER_DISTRIBUTION_CLEARANCE_REQUIRED",
+  "notes": [
+    "Technical verification, source attribution and rights clearance are separate gates.",
+    "NCERT Exploration Grade 9 Science Chapter 3 text and textbook imagery remain attributable to NCERT; an extraction repository's code licence does not relicense NCERT content.",
+    "Do not describe the native Tissues PNG/JPEG set as CC-licensed or public domain."
+  ],
+  "sources": [
+    {
+      "id": "ncert-iesc103",
+      "work": "NCERT Exploration, Grade 9 Science, Chapter 3: Tissues in Action, printed pages 28-47",
+      "rightsholder": "National Council of Educational Research and Training (NCERT)",
+      "localEvidence": "authoring/tissues_source/pdf_verification.json",
+      "rightsStatus": "NCERT textbook source; redistribution permission/terms must be confirmed before public asset distribution"
+    },
+    {
+      "id": "hariom-extraction-mirror",
+      "repo": "Hariomkr147/Group-2-DS-and-AI-Lab-Project",
+      "branch": "main",
+      "repositoryLicenseApi": "Apache-2.0 (LICENSE)",
+      "readmeLicenseScope": "Code: Apache License 2.0; no separate open licence is granted for extracted NCERT textbook images.",
+      "filesUsed": 20,
+      "rightsStatus": "Attribute the extraction mirror and NCERT; confirm NCERT image redistribution terms"
+    },
+    {
+      "id": "litmus-diagram-mirror",
+      "repo": "hms2186/Litmus",
+      "branch": "main",
+      "repositoryLicenseApi": null,
+      "readmeContentAndCredits": "States that curriculum text and diagrams are based on NCERT textbooks, NCERT materials are NCERT property, and users should check that publishing/distribution is permitted.",
+      "filesUsed": 16,
+      "rightsStatus": "No repository licence detected; all-rights-reserved default plus NCERT-derived content; owner distribution clearance required"
+    }
+  ]
+}

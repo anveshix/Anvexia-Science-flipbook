@@ -34,17 +34,27 @@ const options = {
     await host.locator('img').waitFor({ state: 'visible' });
     await page.locator('[data-svf-zoom="0"]').click();
     assert(await page.locator('.evzoom').isVisible());
-    /* labels are pins + a figure key; click a key entry to open its note */
+    /* Labels are opt-in: enable external arrows + figure key, then open a note. */
+    const zoomLabels = page.locator('.evzoom [data-ev-labels]');
+    if (await zoomLabels.getAttribute('aria-pressed') !== 'true') await zoomLabels.click();
     await page.locator('.evzoom .ev-key-item').first().click();
     assert(await page.locator('.evzoom .ev-label-pop').isVisible());
     await page.locator('.evzoom-close').click();
-    const before = await host.locator('img').getAttribute('src');
-    await page.locator('[data-svf-cycle="0"]').click();
-    await page.waitForFunction(old => document.querySelector('.svf-plate-host[data-svf-sp="0"] img').getAttribute('src') !== old, before);
-    assert.notEqual(await host.locator('img').getAttribute('src'), before);
-    const selected = await host.locator('img').getAttribute('src');
+    // Expanded Cell 2.1 has one curated realistic plate, so no cycle control
+    // should be offered. Cell 2.3 (index 2) has two and exercises the contract.
+    assert.equal(await page.locator('[data-svf-cycle="0"]').count(), 0, 'single-plate spread rendered a cycle control');
+    await page.evaluate(() => SCIVERSE.openFlipbook('c9_cell', 2));
+    await page.waitForFunction(() => document.querySelector('#svFlipCounter').textContent.includes('2.3'));
+    const cycleHost = page.locator('.svf-plate-host[data-svf-sp="2"]');
+    const before = await cycleHost.locator('img').getAttribute('src');
+    await page.locator('[data-svf-cycle="2"]').click();
+    await page.waitForFunction(old => document.querySelector('.svf-plate-host[data-svf-sp="2"] img').getAttribute('src') !== old, before);
+    assert.notEqual(await cycleHost.locator('img').getAttribute('src'), before);
+    const selected = await cycleHost.locator('img').getAttribute('src');
     await page.locator('#svFlipLangBtn').click();
-    assert.equal(await page.locator('.svf-plate-host[data-svf-sp="0"] img').getAttribute('src'), selected, 'same chapter lost its image selection on language rebuild');
+    assert.equal(await cycleHost.locator('img').getAttribute('src'), selected, 'same chapter lost its image selection on language rebuild');
+    for (let i = 0; i < 3 && await page.evaluate(() => EV.lang) !== 'both'; i++) await page.locator('#svFlipLangBtn').click();
+    assert.equal(await page.evaluate(() => EV.lang), 'both');
     // A fresh chapter should start with its own first image, not inherit
     // another chapter's supplement index.
     await page.locator('#svFlipChapter').selectOption('c10_carbon');
@@ -88,7 +98,7 @@ const options = {
     // the extracted archive. openFlipbook is used for coverage, not as a claim
     // that every navigation path has been manually exercised.
     const chapters = await page.evaluate(() => CATALOGUE_ALL.map(c => [c.id, getWorld(c.id).spreads.length]));
-    let views = 0;
+    let views = 0, platedViews = 0, holdViews = 0, textOnlyViews = 0;
     for (const [id, count] of chapters) {
       for (let i = 0; i < count; i++) {
         await page.evaluate(([id, i]) => SCIVERSE.openFlipbook(id, i), [id, i]);
@@ -101,20 +111,34 @@ const options = {
         assert.equal(headings.section, headings.expected, `${id} spread ${i}: section heading`);
         assert(headings.figure?.includes(headings.expected) && !/[§$�]/.test(headings.figure), `${id} spread ${i}: figure heading ${headings.figure}`);
         assert(headings.counter.startsWith(headings.expected + ' ·'), `${id} spread ${i}: counter ${headings.counter}`);
-        const image = await page.evaluate(async i => {
+        const image = await page.evaluate(async ([id, i]) => {
           const img = document.querySelector(`.svf-plate-host[data-svf-sp="${i}"] img`);
-          if (!img) return { error: 'no image element' };
+          const section = getWorld(id).spreads[i].section, policy = EVRASTER.policyFor(id, section);
+          const fallback = document.querySelector(`.svf-right-page[data-spread="${i}"] .svf-plate-fallback`);
+          if (!img) {
+            if (fallback && (policy?.status === 'ORIGINAL_REQUIRED_HOLD' || policy?.status === 'TEXT_OR_EXERCISE_NO_PLATE'))
+              return { policyOnly: true, status: policy.status, fallbackStatus: fallback.dataset.visualStatus,
+                substituteControls: fallback.parentElement.querySelectorAll('[data-ev-labels],.svf-zoom').length };
+            return { error: 'no image element or explicit visual policy', section, policy };
+          }
           try { await img.decode(); } catch (e) { return { error: e.message, src: img.src }; }
           return { src: img.getAttribute('src'), width: img.naturalWidth, height: img.naturalHeight,
             missing: img.closest('.svf-plate-wrap').classList.contains('svf-missing') };
-        }, i);
-        assert(!image.error && image.width > 0 && image.height > 0 && !image.missing && image.src.includes('/rx/'),
-          `${id} spread index ${i}: ${JSON.stringify(image)}`);
+        }, [id, i]);
+        if (image.policyOnly) {
+          assert.equal(image.status, image.fallbackStatus, `${id} spread ${i}: fallback/policy status mismatch`);
+          assert.equal(image.substituteControls, 0, `${id} spread ${i}: policy-only spread exposes substitute controls`);
+          if (image.status === 'ORIGINAL_REQUIRED_HOLD') holdViews++; else textOnlyViews++;
+        } else {
+          assert(!image.error && image.width > 0 && image.height > 0 && !image.missing && image.src.includes('/rx/'),
+            `${id} spread index ${i}: ${JSON.stringify(image)}`);
+          platedViews++;
+        }
         views++;
       }
     }
-    assert.equal(views, 276);
-    console.log(`Checked Chromium ${browser.version()}: 33 chapters / ${views} first-view WebPs decoded from extracted package; navigation, zoom, hotspot, image cycle, prediction and EN/HI controls exercised`);
+    assert.equal(views, 345); assert.equal(platedViews, 327); assert.equal(holdViews, 13); assert.equal(textOnlyViews, 5);
+    console.log(`Checked Chromium ${browser.version()}: 33 chapters / ${platedViews} native plates + ${holdViews} original-art holds + ${textOnlyViews} text-led views (${views} total); navigation, zoom, opt-in labels, image cycle, prediction and EN/HI controls exercised`);
     if (errors.length || badResponses.length || external.size) {
       console.error('FAIL publish_browser_smoke:', JSON.stringify({ errors, badResponses, external: [...external] }, null, 2));
       process.exitCode = 1;

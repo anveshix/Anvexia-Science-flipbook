@@ -357,7 +357,7 @@ function renderMeters() {
     <div class="meter-label">${esc(r.label)}</div><div class="meter-value" data-rv="${i}">${esc(r.value)}<small>${esc(r.unit)}</small></div></div>`).join("");
   const sliders = ctrls.map(c => `
     <div class="ctrl"><label for="c_${esc(c.id)}">${esc(c.label)} <b id="cv_${esc(c.id)}">${esc(st.params[c.id])}</b> ${esc(c.unit)}</label>
-    <input type="range" id="c_${esc(c.id)}" min="${c.min}" max="${c.max}" step="${(c.max - c.min) / 100}" value="${st.params[c.id]}" data-cid="${esc(c.id)}"></div>`).join("");
+    <input type="range" id="c_${esc(c.id)}" min="${c.min}" max="${c.max}" step="${c.step || (c.max - c.min) / 100}" value="${st.params[c.id]}" data-cid="${esc(c.id)}"></div>`).join("");
   const ch = sp.challenge;
   const chText = ch ? BI(ch.text, ch.textHi) : uiTxt("ui.challengeDefault");
   const done = ch ? checkChallenge(sp, model, pg) : (st.touched.size >= 2 && pg.locked);
@@ -487,7 +487,9 @@ function renderPrecision(model, sp) {
       `<text x="670" y="515" text-anchor="middle" class="pl">${esc(model.name || model.product || model.allotrope || uiTxt("ui.carbonChain"))}</text>`;
   } else if (type === "atlas") {
     /* Same declarative spec as the 3D pop-up, drawn as an accessible 2D plate. */
-    const fig = sp.scene.fig || {}, L = (fig.labels || []).slice(0, 8), n = Math.max(1, L.length);
+    const fig = sp.scene.fig || {};
+    const L = (typeof atlasFigLabels === "function" ? atlasFigLabels(sp, true) : (fig.labels || [])).slice(0, 8);
+    const n = Math.max(1, L.length);
     const cyc = ["#4ad6ff", "#7ee0b8", "#ffc46b", "#5d8ad6", "#a878c8", "#ff9b8a"];
     let parts = "";
     L.forEach((lab, i) => {
@@ -551,131 +553,206 @@ function setPlateView(v) {
 }
 /* Approved local realistic raster plate. This is an HTML image
    layered over the 2D page: never sample file:// pixels into the WebGL canvas. */
-/* Image label information: authored positions, no guessed hotspots.
-   The artwork is never covered by a label: every entry becomes a small
-   numbered pin on its subject plus a numbered line in a figure key that sits
-   in the empty space under the plate. Pin and key line open the same note. */
+/* Image label information: authored native-pixel anchors, never guessed
+   hotspots. Complete labels and notes stay outside artwork; only SVG leader
+   lines, tiny target dots and arrow tips enter it. Plates open clean. */
 const EV_LABEL_DATA=__EV_LABEL_DATA__;
+const EV_PLATE_META=__EV_PLATE_META__;
 const EVLABEL=(()=>{
-  const active=new WeakMap(); const live=new Set(); let serial=0;
-  /* Labels are OPTIONAL (reader request): every plate opens as a clean image
-     with no pins and no key. The per-figure "Labels" toggle reveals the
-     numbered pins and the bilingual figure key; tapping a pin or key line
-     opens the name + description — always in the key panel outside the
-     artwork, never over it. The choice persists across figures. */
-  let on=false; try{on=localStorage.getItem('evLabelsOn')==='1'}catch(e){}
-  function apply(host){const it=active.get(host);if(!it)return;if(!on)it.closeInfo();it.layer.hidden=!on;it.key.hidden=!on}
-  function syncToggles(){document.querySelectorAll('[data-ev-labels]').forEach(b=>{b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)})}
-  function setEnabled(v){on=!!v;try{localStorage.setItem('evLabelsOn',on?'1':'0')}catch(e){}live.forEach(apply);syncToggles()}
-  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-ev-labels]');if(b){setEnabled(!on)}});
+  const active=new WeakMap(),live=new Set();let serial=0,on=false;
+  try{on=localStorage.getItem('evLabelsOn')==='1'}catch(e){}
+  /* STANDING VISUAL CONTRACT: artwork opens clean. When requested, complete
+     bilingual labels live in a single horizontal gutter OUTSIDE the artwork;
+     non-interactive SVG arrows connect visible gutter labels to native-pixel
+     anchors. No word chips, numbered pins or note popups are mounted on art. */
+  function has(key){
+    const file=String(key||'').split('|')[0],meta=EV_PLATE_META[file];
+    return !!(EV_LABEL_DATA[key]&&EV_LABEL_DATA[key].length&&!(meta&&meta.prelabeled));
+  }
+  function syncToggles(){document.querySelectorAll('[data-ev-labels]').forEach(b=>{const scope=b.closest('.svf-page,.evzoom-dialog,.ai-draft-plate');let available=true;if(scope){const h=scope.querySelector('[data-ev-plate]');if(h){const wid=h.dataset.svfSp!=null&&EV.world?EV.world.id:'';const k=wid?EVPLATE_KEY(wid,h.dataset.evPlate):h.dataset.evPlate;available=has(k)}}b.hidden=!available;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)})}
+  function refit(host){const page=host&&host.closest&&host.closest('.svf-page');if(page&&typeof SCIVERSE!=='undefined'&&SCIVERSE.refitPage)SCIVERSE.refitPage(page)}
+  function apply(host){
+    const it=active.get(host);if(!it)return;
+    if(!on)it.closeInfo(false);
+    it.svg.toggleAttribute('hidden',!on);it.key.hidden=!on;host.classList.toggle('ev-labels-on',on);
+    it.size();refit(host);
+  }
+  function setEnabled(v){on=!!v;try{localStorage.setItem('evLabelsOn',on?'1':'0')}catch(e){}[...live].forEach(apply);syncToggles()}
+  document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-ev-labels]');if(b&&!b.hidden)setEnabled(!on)});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncToggles);else syncToggles();
-  function destroy(host){const old=host&&active.get(host);if(!old)return;old.ro.disconnect();if(old.layer)old.layer.remove();if(old.key&&old.key.parentNode)old.key.remove();active.delete(host);live.delete(host)}
+  function destroy(host){
+    const old=host&&active.get(host);if(!old)return;
+    old.alive=false;old.ro.disconnect();if(old.scrollRO)old.scrollRO.disconnect();
+    old.svg.remove();old.key.remove();if(old.rails)old.rails.forEach(r=>r.remove());host.classList.remove('ev-labels-on','ev-side-callouts');
+    active.delete(host);live.delete(host);
+  }
+  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+  function commonRoot(a,b){
+    if(a.contains(b))return a;if(b.contains(a))return b;
+    const ancestors=new Set();for(let n=a;n;n=n.parentElement)ancestors.add(n);
+    for(let n=b;n;n=n.parentElement)if(ancestors.has(n))return n;
+    return a;
+  }
+  /* Untransformed local layout coordinates are essential on the 3D draft page:
+     DOMRects include its matrix3d perspective, while the SVG inherits it. */
+  function localRect(el,root){
+    if(!el||el===root)return{x:0,y:0,w:root.clientWidth,h:root.clientHeight};
+    let x=el.offsetLeft||0,y=el.offsetTop||0,node=el.offsetParent,guard=0;
+    while(node&&node!==root&&guard++<30){x+=(node.offsetLeft||0);y+=(node.offsetTop||0);node=node.offsetParent}
+    if(node===root){
+      for(let p=el.parentElement;p&&p!==root;p=p.parentElement){x-=p.scrollLeft||0;y-=p.scrollTop||0}
+      x-=root.scrollLeft||0;y-=root.scrollTop||0;return{x,y,w:el.offsetWidth,h:el.offsetHeight}
+    }
+    const er=el.getBoundingClientRect(),rr=root.getBoundingClientRect(),sx=rr.width/(root.clientWidth||rr.width||1),sy=rr.height/(root.clientHeight||rr.height||1);
+    return{x:(er.left-rr.left)/(sx||1),y:(er.top-rr.top)/(sy||1),w:er.width/(sx||1),h:er.height/(sy||1)};
+  }
   function render(host,key,opts){
-    opts=opts||{};
-    if(!host)return; destroy(host);
-    const specs=EV_LABEL_DATA[key]; const img=host.querySelector('img');
-    if(!specs||!img)return;
-    const layer=document.createElement('div');layer.className='ev-label-layer';
-    const keyEl=document.createElement('div');keyEl.className='ev-label-key';
-    keyEl.setAttribute('role','group');keyEl.setAttribute('aria-label',BI('Figure key','चित्र कुंजी'));
-    /* STANDING RULE (class IX/X viewers): the description never overlays the
-       artwork — pins stay on the picture, the note always opens in the figure
-       key panel outside the image (zoom, flipbook and draft plates alike). */
+    opts=opts||{};if(!host)return;destroy(host);
+    if(!has(key))return;
+    const specs=EV_LABEL_DATA[key],img=host.querySelector('img');if(!img)return;
+    const file=String(key).split('|')[0];
+    if(typeof EVRASTER!=='undefined'&&EVRASTER.applyImage)EVRASTER.applyImage(host,img,file);
+    const meta=typeof EVRASTER!=='undefined'&&EVRASTER.metaFor?EVRASTER.metaFor(file,img):{width:1408,height:768,labelWidth:1408,labelHeight:768};
+    const labelW=meta.labelWidth||meta.width||1408,labelH=meta.labelHeight||meta.height||768;
+    /* Sorting both the gutter and targets by x prevents leader crossings. */
+    const ordered=specs.map((spec,index)=>({spec,index})).sort((a,b)=>{
+      const ax=a.spec.anchor_x!=null?a.spec.anchor_x:a.spec.x+a.spec.w/2,bx=b.spec.anchor_x!=null?b.spec.anchor_x:b.spec.x+b.spec.w/2;
+      return ax-bx||a.index-b.index;
+    });
+    const keyEl=document.createElement('div');keyEl.className='ev-label-key';keyEl.setAttribute('role','group');keyEl.setAttribute('aria-label',BI('External figure labels with arrows','तीरों सहित चित्र के बाहरी लेबल'));
+    const track=document.createElement('div');track.className='ev-key-track';keyEl.append(track);
+    const sideCapable=host.classList.contains('evzoom-picture');
+    const rails=sideCapable?['left','right'].map(side=>{const r=document.createElement('div');r.className='ev-callout-rail ev-rail-'+side;r.hidden=true;r.setAttribute('aria-label',BI(side+' figure labels',side==='left'?'बाएँ चित्र लेबल':'दाएँ चित्र लेबल'));return r}):[];
     const info=document.createElement('div');info.className='ev-label-pop';info.id='evLabelInfo'+(++serial);info.hidden=true;info.setAttribute('role','region');info.setAttribute('aria-live','polite');info.tabIndex=0;
     const heading=document.createElement('strong'),body=document.createElement('span'),close=document.createElement('button');
     close.type='button';close.className='ev-label-close';close.textContent='×';close.setAttribute('aria-label',BI('Close information','जानकारी बंद करें'));
-    info.append(heading,body,close);
-    let selected=null;
-    function closeInfo(){info.hidden=true;if(selected){selected.setAttribute('aria-expanded','false');selected=null}}
-    close.addEventListener('click',e=>{e.stopPropagation();const prior=selected;closeInfo();if(prior)prior.focus({preventScroll:true})});
-    info.addEventListener('click',e=>e.stopPropagation());
-    function show(spec,pin,item){
-      if(selected===pin&&!info.hidden){closeInfo();return}
-      closeInfo();selected=pin;
-      pin.setAttribute('aria-expanded','true');item.setAttribute('aria-expanded','true');
-      heading.textContent=BI(spec.en,spec.hi);body.textContent=BI(spec.info_en,spec.info_hi);
-      info.hidden=false;
-      if(info.scrollIntoView)info.scrollIntoView({block:'nearest'});
-    }
-    /* pins sit on the authored anchor (or the centre of the authored box) */
-    const pts=specs.map(spec=>({x:spec.anchor_x!=null?spec.anchor_x:spec.x+spec.w/2,y:spec.anchor_y!=null?spec.anchor_y:spec.y+spec.h/2}));
-    /* two labels may name the same spot: nudge the pins apart so both numbers stay readable */
-    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
-      let dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y,d=Math.hypot(dx,dy);
-      if(d<30){if(d<0.01){dx=0;dy=1;d=1}const push=(30-d)/2;pts[i].x-=dx/d*push;pts[i].y-=dy/d*push;pts[j].x+=dx/d*push;pts[j].y+=dy/d*push}
-    }
-    pts.forEach(p=>{p.x=Math.max(0,Math.min(1408,p.x));p.y=Math.max(0,Math.min(768,p.y))});
-    specs.forEach((spec,i)=>{
-      const pin=document.createElement('button');pin.type='button';pin.className='ev-label-pin';pin.dataset.labelIndex=String(i);
-      pin.innerHTML='<b>'+(i+1)+'</b>';
-      pin.style.left=(pts[i].x/1408*100)+'%';pin.style.top=(pts[i].y/768*100)+'%';
+    info.append(heading,body,close);keyEl.append(info);
+    const keyHost=opts.keyHost||host;
+    if(opts.keyBefore&&opts.keyBefore.parentNode===keyHost)keyHost.insertBefore(keyEl,opts.keyBefore);else keyHost.append(keyEl);
+    const root=commonRoot(host,keyEl);root.classList.add('ev-callout-root');
+    const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+    svg.classList.add('ev-leader-layer');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+    const defs=document.createElementNS(NS,'defs'),marker=document.createElementNS(NS,'marker'),tip=document.createElementNS(NS,'path');
+    const markerId='evArrow'+(++serial);marker.setAttribute('id',markerId);marker.setAttribute('viewBox','0 0 10 10');marker.setAttribute('refX','8.5');marker.setAttribute('refY','5');marker.setAttribute('markerWidth','6');marker.setAttribute('markerHeight','6');marker.setAttribute('orient','auto-start-reverse');marker.setAttribute('markerUnits','strokeWidth');
+    tip.setAttribute('d','M 0 1 L 9 5 L 0 9 z');marker.append(tip);defs.append(marker);svg.append(defs);root.append(svg);
+    let selected=null,alive=true,scrollFrame=0,sideMode=false,leader=null,lockedLeader=null;
+    const entries=ordered.map(({spec},i)=>{
+      const ax=spec.anchor_x!=null?spec.anchor_x:spec.x+spec.w/2,ay=spec.anchor_y!=null?spec.anchor_y:spec.y+spec.h/2;
       const item=document.createElement('button');item.type='button';item.className='ev-key-item';item.dataset.labelIndex=String(i);
-      const n=document.createElement('b');n.textContent=String(i+1);
+      const n=document.createElement('b');n.textContent=String(i+1);n.setAttribute('aria-hidden','true');
       const en=document.createElement('span');en.className='ev-key-en';en.textContent=spec.en||'';
       const hi=document.createElement('span');hi.className='ev-key-hi';hi.textContent=spec.hi||'';
-      item.append(n,en,hi);
-      [pin,item].forEach(el=>{el.setAttribute('aria-label',BI(spec.en,spec.hi)+' · '+BI('more information','और जानकारी'));el.setAttribute('aria-controls',info.id);el.setAttribute('aria-expanded','false')});
-      pin.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
-      item.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
-      layer.append(pin);keyEl.append(item);
-
-      /* Expanded zoom labels: name + brief description visible directly on the image.
-         Shown when the host has the evzoom-picture class (image enlarge mode). */
-      if(host.classList.contains('evzoom-picture')){
-        const chip=document.createElement('button');chip.type='button';chip.className='ev-label-chip';chip.dataset.labelIndex=String(i);
-        chip.setAttribute('aria-label',BI(spec.en,spec.hi));
-        chip.setAttribute('aria-expanded','false');
-        const chipHead=document.createElement('strong');chipHead.textContent=(i+1)+'. '+(spec.en||'');
-        const chipHi=document.createElement('span');chipHi.className='chip-hi';chipHi.textContent=spec.hi||'';
-        const chipDesc=document.createElement('span');chipDesc.className='chip-desc';
-        // Brief description: first sentence or truncated info
-        const descEn=(spec.info_en||'').split(/(?<=[.!?])\s/)[0];
-        const descHi=(spec.info_hi||'').split(/(?<=[।.!?])\s/)[0];
-        chipDesc.textContent=BI(descEn,descHi);
-        chip.append(chipHead,chipHi,chipDesc);
-        // Position chip near the pin, alternating top/bottom to avoid overlap
-        const isTop=i%2===0;
-        chip.classList.add(isTop?'top':'bottom');
-        const chipX=(pts[i].x/1408*100);
-        const chipY=isTop?(pts[i].y/768*100)-8:(pts[i].y/768*100)+8;
-        chip.style.left='calc('+chipX+'% - 110px)';
-        chip.style.top=isTop?(chipY-3)+'%':(chipY+2)+'%';
-        chip.style.transform='translateY('+(isTop?'-100%':'0')+')';
-        chip.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
-        chip.addEventListener('mouseenter',()=>pin.classList.add('ev-pin-active'));
-        chip.addEventListener('mouseleave',()=>pin.classList.remove('ev-pin-active'));
-        layer.append(chip);
-      }
+      item.append(n,en,hi);item.setAttribute('aria-label',BI(spec.en,spec.hi)+' · '+BI('show arrow and more information','तीर और अधिक जानकारी दिखाएँ'));item.setAttribute('aria-controls',info.id);item.setAttribute('aria-expanded','false');
+      const group=document.createElementNS(NS,'g'),halo=document.createElementNS(NS,'path'),line=document.createElementNS(NS,'path'),dot=document.createElementNS(NS,'circle');
+      group.classList.add('ev-leader');group.dataset.labelIndex=String(i);halo.classList.add('ev-leader-halo');line.classList.add('ev-leader-path');line.setAttribute('marker-end',`url(#${markerId})`);dot.classList.add('ev-leader-target');dot.setAttribute('r','2.2');
+      group.append(halo,line,dot);svg.append(group);track.append(item);
+      const entry={spec,item,group,halo,line,dot,point:{x:clamp(ax/labelW,0,1),y:clamp(ay/labelH,0,1)}};
+      item.addEventListener('click',e=>{e.stopPropagation();lockedLeader=entry;setLeader(entry);show(entry)});
+      item.addEventListener('mouseenter',()=>{group.classList.add('hover');if(!sideMode){setLeader(entry);size()}});
+      item.addEventListener('mouseleave',()=>{group.classList.remove('hover');if(!sideMode){setLeader(lockedLeader||entries[0]);size()}});
+      item.addEventListener('focus',()=>{group.classList.add('hover');if(!sideMode){setLeader(entry);size()}});
+      item.addEventListener('blur',()=>group.classList.remove('hover'));
+      return entry;
     });
-    keyEl.append(info);
-    host.append(layer);
-    const keyHost=opts.keyHost||host;
-    if(opts.keyBefore&&opts.keyBefore.parentNode===keyHost) keyHost.insertBefore(keyEl,opts.keyBefore);
-    else keyHost.append(keyEl);
-    function size(){
-      const hr=host.getBoundingClientRect(),br=img.getBoundingClientRect();
-      if(!br.width||!br.height)return;
-      const ar=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:1408/768;
-      const iw=Math.min(br.width,br.height*ar),ih=iw/ar;
-      layer.style.width=iw+'px';layer.style.height=ih+'px';
-      layer.style.left=(br.left-hr.left+(br.width-iw)/2)+'px';
-      layer.style.top=(br.top-hr.top+(br.height-ih)/2)+'px';
-      // Larger pins in zoom mode for visibility from distance
-      const isZoom=host.classList.contains('evzoom-picture');
-      const pin=isZoom?Math.max(26,Math.min(36,iw/30)):Math.max(14,Math.min(23,iw/28));
-      layer.style.setProperty('--ev-pin',pin.toFixed(1)+'px');
-      layer.style.setProperty('--ev-pin-font',Math.max(10,Math.min(16,pin*0.52)).toFixed(1)+'px');
-      layer.classList.toggle('ev-compact',iw<560);
+    rails.forEach(r=>host.append(r));
+    function language(){
+      entries.forEach(entry=>{
+        entry.item.querySelector('.ev-key-en').hidden=EV.lang==='hi';
+        entry.item.querySelector('.ev-key-hi').hidden=EV.lang==='en';
+        entry.item.setAttribute('aria-label',BI(entry.spec.en,entry.spec.hi)+' · '+BI('show arrow and more information','तीर और अधिक जानकारी दिखाएँ'));
+      });
+      rails.forEach((r,k)=>r.setAttribute('aria-label',BI(k?'right figure labels':'left figure labels',k?'दाएँ चित्र लेबल':'बाएँ चित्र लेबल')));
+      if(selected){heading.textContent=BI(selected.spec.en,selected.spec.hi);body.textContent=BI(selected.spec.info_en,selected.spec.info_hi)}
     }
-    const ro=new ResizeObserver(size);ro.observe(host);
+    function setLeader(entry){leader=entry||null;entries.forEach(e=>e.group.classList.toggle('leader-now',e===leader))}
+    function closeInfo(resize=true){
+      info.hidden=true;if(selected){selected.item.setAttribute('aria-expanded','false');selected.group.classList.remove('active')}selected=null;
+      if(resize)size();
+    }
+    close.addEventListener('click',e=>{e.stopPropagation();const prior=selected;closeInfo();if(prior)prior.item.focus({preventScroll:true})});
+    info.addEventListener('click',e=>e.stopPropagation());
+    function show(entry){
+      if(selected===entry&&!info.hidden){closeInfo();return}
+      closeInfo(false);selected=entry;lockedLeader=entry;setLeader(entry);entry.item.setAttribute('aria-expanded','true');entry.group.classList.add('active');
+      heading.textContent=BI(entry.spec.en,entry.spec.hi);body.textContent=BI(entry.spec.info_en,entry.spec.info_hi);info.hidden=false;
+      const desired=entry.item.offsetLeft-(track.clientWidth-entry.item.offsetWidth)/2;track.scrollLeft=Math.max(0,desired);
+      size();refit(host);if(info.scrollIntoView)info.scrollIntoView({block:'nearest'});
+    }
+    function size(){
+      if(!alive)return;
+      const visible=on;svg.toggleAttribute('hidden',!visible);keyEl.hidden=!visible;
+      if(!visible)return;
+      const wantSide=sideCapable&&host.clientWidth>=860&&host.clientHeight>=500;
+      if(wantSide!==sideMode){
+        sideMode=wantSide;host.classList.toggle('ev-side-callouts',sideMode);track.hidden=sideMode;
+        if(sideMode){
+          rails.forEach(r=>{r.hidden=false});
+          ['left','right'].forEach((side,k)=>entries.filter(e=>(e.point.x<.5?'left':'right')===side).sort((a,b)=>a.point.y-b.point.y).forEach(e=>rails[k].append(e.item)));
+        }else{
+          rails.forEach(r=>{r.hidden=true});entries.forEach(e=>{e.item.style.cssText='';track.append(e.item)});
+          if(selected&&!info.hidden){const desired=selected.item.offsetLeft-(track.clientWidth-selected.item.offsetWidth)/2;track.scrollLeft=Math.max(0,desired);setLeader(selected)}
+        }
+      }
+      if(!leader)lockedLeader=entries[0],setLeader(entries[0]);
+      const rw=root.clientWidth,rh=root.scrollHeight||root.clientHeight;if(!(rw>0&&rh>0))return;
+      svg.setAttribute('viewBox',`0 0 ${rw} ${rh}`);svg.style.width=rw+'px';svg.style.height=rh+'px';
+      const br=localRect(img,root),pw=meta.width||img.naturalWidth||1408,ph=meta.height||img.naturalHeight||768,ar=pw/ph;
+      const iw=Math.min(br.w,br.h*ar),ih=iw/ar;if(!(iw>0&&ih>0))return;
+      const art={x:br.x+(br.w-iw)/2,y:br.y+(br.h-ih)/2,w:iw,h:ih};
+      host.style.setProperty('--ev-art-ratio',String(ar));
+      keyEl.style.width=sideMode?'100%':Math.max(140,Math.min(iw,keyHost.clientWidth||iw)).toFixed(1)+'px';
+      keyEl.style.marginInline='auto';keyEl.style.alignSelf='center';
+      const tr=localRect(track,root);
+      if(sideMode){
+        /* Place each side-gutter label at its target's height, then relax only
+           enough to prevent button overlap. This keeps leaders short and level. */
+        rails.forEach((rail,k)=>{
+          const rr=localRect(rail,root),list=entries.filter(e=>(e.point.x<.5?'left':'right')===(k===0?'left':'right')).sort((a,b)=>a.point.y-b.point.y);
+          let cursor=rr.y+4;const placed=[];
+          list.forEach(entry=>{const h=entry.item.offsetHeight||48,desired=art.y+entry.point.y*art.h-h/2,top=Math.max(desired,cursor);placed.push({entry,h,top});cursor=top+h+6});
+          const overflow=Math.max(0,cursor-(rr.y+rr.h));if(overflow>0){placed.forEach(p=>p.top-=overflow);cursor=rr.y+4;placed.forEach(p=>{p.top=Math.max(p.top,cursor);cursor=p.top+p.h+6})}
+          placed.forEach(({entry,top})=>{Object.assign(entry.item.style,{position:'absolute',left:'2px',width:'calc(100% - 4px)',top:(top-rr.y).toFixed(1)+'px'})});
+        });
+      }
+      const metrics=entries.map(entry=>{
+        const ir=localRect(entry.item,root),cx=ir.x+ir.w/2,cy=ir.y+ir.h/2;
+        let visiblePart,inside;
+        if(sideMode){
+          const rail=entry.point.x<.5?rails[0]:rails[1],rr=localRect(rail,root);
+          visiblePart=Math.max(0,Math.min(ir.y+ir.h,rr.y+rr.h)-Math.max(ir.y,rr.y));inside=cy>=rr.y-1&&cy<=rr.y+rr.h+1;
+        }else{
+          visiblePart=Math.max(0,Math.min(ir.x+ir.w,tr.x+tr.w)-Math.max(ir.x,tr.x));inside=cx>=tr.x-1&&cx<=tr.x+tr.w+1;
+        }
+        return{entry,ir,cx,canShow:visiblePart>=Math.min(44,(sideMode?ir.h:ir.w)*.45)&&inside};
+      });
+      if(!sideMode){
+        if(selected&&!info.hidden){const chosen=metrics.find(m=>m.entry===selected);if(chosen&&chosen.canShow)setLeader(selected);else closeInfo(false)}
+        const current=metrics.find(m=>m.entry===leader&&m.canShow)||metrics.find(m=>m.canShow);if(current)setLeader(current.entry)
+      }
+      metrics.forEach(({entry,ir,cx,canShow})=>{
+        const showLine=canShow&&(sideMode||entry===leader);
+        entry.group.style.display=showLine?'':'none';entry.item.dataset.arrowVisible=showLine?'true':'false';
+        if(!showLine)return;
+        /* All current surfaces put the gutter below art. Support side/above
+           gutters too so future layouts retain the same no-overlay invariant. */
+        let sx=cx,sy=ir.y;
+        if(ir.y+ir.h<=art.y)sy=ir.y+ir.h;
+        else if(ir.x>=art.x+art.w){sx=ir.x;sy=ir.y+ir.h/2}
+        else if(ir.x+ir.w<=art.x){sx=ir.x+ir.w;sy=ir.y+ir.h/2}
+        const tx=art.x+entry.point.x*art.w,ty=art.y+entry.point.y*art.h,d=`M ${sx.toFixed(2)} ${sy.toFixed(2)} L ${tx.toFixed(2)} ${ty.toFixed(2)}`;
+        entry.halo.setAttribute('d',d);entry.line.setAttribute('d',d);entry.dot.setAttribute('cx',tx.toFixed(2));entry.dot.setAttribute('cy',ty.toFixed(2));
+      });
+    }
+    track.addEventListener('scroll',()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;size()})},{passive:true});
+    const ro=new ResizeObserver(size);ro.observe(root);ro.observe(host);ro.observe(img);ro.observe(keyEl);
     if(img.parentElement&&img.parentElement!==host)ro.observe(img.parentElement);
-    img.addEventListener('load',size,{once:true});size();
-    active.set(host,{ro,layer,key:keyEl,info,closeInfo});
-    live.add(host);
-    apply(host); syncToggles();
+    img.addEventListener('load',size,{once:true});
+    const entry={ro,svg,key:keyEl,rails,info,closeInfo,size,language,get alive(){return alive},set alive(v){alive=v}};
+    active.set(host,entry);live.add(host);language();apply(host);syncToggles();
   }
-  function closeOpen(host){const item=host&&active.get(host);if(!item)return false;const p=item.info;if(!p||p.hidden)return false;item.closeInfo();return true}
-  return {render,destroy,closeOpen,setEnabled,isEnabled:()=>on,syncToggles,has:key=>!!EV_LABEL_DATA[key]};
+  function closeOpen(host){const item=host&&active.get(host);if(!item||item.info.hidden)return false;item.closeInfo();return true}
+  function onLang(){[...live].forEach(host=>{const item=active.get(host);if(item){item.language();item.size()}});document.querySelectorAll('[data-ev-labels]').forEach(b=>b.textContent=BI('Labels','लेबल'));document.querySelectorAll('.ev-label-close').forEach(b=>b.setAttribute('aria-label',BI('Close information','जानकारी बंद करें')))}
+  return{render,destroy,closeOpen,setEnabled,onLang,isEnabled:()=>on,syncToggles,has};
 })();
 /* The 3D draft plate carries its figure key between the picture and the
    footer, so the artwork keeps its full size. */
@@ -1631,6 +1708,49 @@ const EVRASTER = (() => {
   /* Realistic plates imported from anveshix/ifinite-horizon (tools/import_realistic_plates.py):
      shown FIRST for each mapped section; the generated composite stays as the next image. */
   const realistic = __EV_REALISTIC_ASSETS__;
+  const visualPolicy = __EV_VISUAL_POLICY__;
+  /* Verified source-pixel geometry is independent of authored label space.
+     Legacy plates default to 1408x768 in both; native plates may be portrait,
+     strip, table, PNG or JPEG. Registered dimensions win over a reused DOM
+     image's current naturalWidth (important while cycling and in QA). */
+  function metaFor(file,img){
+    const key=String(file||'').split('|')[0],raw=EV_PLATE_META[key]||null;
+    const nw=img&&img.naturalWidth||0,nh=img&&img.naturalHeight||0;
+    const width=raw&&raw.width||nw||1408,height=raw&&raw.height||nh||768;
+    return {
+      width,height,
+      labelWidth:raw&&raw.labelWidth||(!raw&&nw?nw:width)||1408,
+      labelHeight:raw&&raw.labelHeight||(!raw&&nh?nh:height)||768,
+      format:raw&&raw.format||'',
+      background:raw&&raw.background||'dark',
+      prelabeled:!!(raw&&raw.prelabeled),allowUpscale:!(raw&&raw.allowUpscale===false),
+      labelMode:raw&&raw.labelMode||'external-arrows-v1',qualityClass:raw&&raw.qualityClass||'',
+      genuine8K:!!(raw&&raw.genuine8K),subject:raw&&raw.subject||''
+    };
+  }
+  function hostStyle(file,maxHeight){
+    const m=metaFor(file),limit=Math.max(120,+maxHeight||340);
+    const fitWidth=Math.max(1,Math.round(limit*m.width/m.height));
+    return `--ev-plate-ratio:${m.width}/${m.height};--ev-plate-width:${fitWidth}px;aspect-ratio:${m.width}/${m.height}`;
+  }
+  function applyImage(host,img,file,opts){
+    opts=opts||{};
+    const m=metaFor(file,img),paper=m.background==='paper';
+    if(img){
+      img.width=m.width;img.height=m.height;
+      if(img.dataset)img.dataset.evPlate=String(file||'');
+      if(img.classList)img.classList.toggle('ev-plate-paper',paper);
+    }
+    if(host){
+      if(host.dataset)host.dataset.evPlate=String(file||'');
+      if(host.classList)host.classList.toggle('ev-plate-paper',paper);
+      if(opts.maxHeight&&host.style)host.style.cssText=hostStyle(file,opts.maxHeight);
+      if(host.dataset){host.dataset.evPrelabeled=m.prelabeled?'true':'false';if(m.allowUpscale)delete host.dataset.evUpscaleBlocked;else host.dataset.evUpscaleBlocked='true'}
+      if(host.classList)host.classList.toggle('ev-plate-prelabeled',m.prelabeled);
+      [host,img].forEach(node=>{if(!node||!node.style)return;if(m.allowUpscale){node.style.removeProperty('--ev-native-w');node.style.removeProperty('--ev-native-h')}else{node.style.setProperty('--ev-native-w',m.width+'px');node.style.setProperty('--ev-native-h',m.height+'px')}});
+    }
+    return m;
+  }
   Object.keys(realistic).forEach(wid => {
     const g = assets[wid] || (assets[wid] = {});
     Object.keys(realistic[wid]).forEach(sec => {
@@ -1648,6 +1768,7 @@ const EVRASTER = (() => {
     return g ? g.filter(f => String(f).indexOf("rx/") === 0) : [];
   }
   function has(world, sp) { return !!(world && sp && filesFor(world.id, sp.section).length); }
+  function policyFor(wid,sec){return visualPolicy[wid]&&visualPolicy[wid][sec]||null}
   function validContext() {
     return enabled && EV.view === 'book' && EV.world && has(EV.world,EV.world.spreads[WORLD.index]) &&
       WORLD.plate2d && !WORLD.turning && !EV.precision && !EV.ultra;
@@ -1658,6 +1779,7 @@ const EVRASTER = (() => {
     ready=false; if(el) el.hidden=true;
     EVLABEL.destroy(document.querySelector('.ai-draft-visual'));
     const file=currentFiles[imageIndex]; if(!file || !img) return;
+    const draftLabels=$('aiDraftLabels');if(draftLabels)draftLabels.hidden=!EVLABEL.has(EVPLATE_KEY(EV.world.id,file));
     const views={
       '7-09-lever.jpg':['First-class lever','प्रथम श्रेणी उत्तोलक'],
       '7-09-second-class-supplement.jpg':['Second-class lever','द्वितीय श्रेणी उत्तोलक'],
@@ -1896,6 +2018,7 @@ const EVRASTER = (() => {
     };
     const note=(EV.world.id==='c9_atom' || EV.world.id==='c9_atomic_foundations' || EV.world.id==='c9_sound' || EV.world.id==='c9_reproduction9' || EV.world.id==='c9_diversity' || EV.world.id==='c9_earth' || EV.world.id==='c10_reactions' || EV.world.id==='c10_acids' || EV.world.id==='c10_metals' || EV.world.id==='c10_life' || EV.world.id==='c10_heredity' || EV.world.id==='c10_env' || EV.world.id==='c10_control' || EV.world.id==='c10_sources' || EV.world.id==='c10_sustainable' || EV.world.id==='c9_exploration' || EV.world.id==='c9_matter' || EV.world.id==='c10_repro' || EV.world.id==='c10_carbon' || EV.world.id==='c10_periodic' || EV.world.id==='c10_light' || EV.world.id==='c10_eye' || EV.world.id==='c10_electricity' || EV.world.id==='c10_magnetism' || EV.world.id==='c9_pure' || EV.world.id==='c9_atoms' || EV.world.id==='c9_disease') && atomNotes[file];
     $('aiDraftTitle').textContent=description; img.alt=description+(note ? ' — '+BI(note[0],note[1]) : '');
+    applyImage(document.querySelector('.ai-draft-visual'),img,file);
     const src=EVPLATE_SRC(EV.world.id,file), probe=new Image();
     const failed = () => {
       if(number!==token || !validContext()) return;
@@ -1979,7 +2102,7 @@ const EVRASTER = (() => {
     const k = Object.keys(g)[0]; const f = k ? filesFor(wid, k) : [];
     return f.length ? EVPLATE_SRC(wid, f[0]) : '';
   }
-  return {frame,toggle,install,zoomSource,has,filesFor,fileFor,firstThumb,activate,deactivate,next,pageCounter,get multiple(){return currentFiles.length>1;},get enabled(){return enabled;},isVisible(){const el=$('aiDraftPlate');return !!el && !el.hidden;}};
+  return {frame,toggle,install,zoomSource,has,policyFor,filesFor,fileFor,firstThumb,metaFor,hostStyle,applyImage,activate,deactivate,next,pageCounter,get multiple(){return currentFiles.length>1;},get enabled(){return enabled;},isVisible(){const el=$('aiDraftPlate');return !!el && !el.hidden;}};
 })();
 window.EVRASTER = EVRASTER;
 
@@ -2006,9 +2129,9 @@ const EVZOOM = (() => {
     overlay.innerHTML = `<section class="evzoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><div class="evzoom-head"><h2 id="zoomTitle" data-i18n="zoom.title"></h2>${snapshot.kind === "draft2d" && EVLABEL.has(snapshot.key) ? `<button type="button" class="evzoom-labels" data-ev-labels aria-pressed="false">${esc(BI("Labels","लेबल"))}</button>` : ""}${snapshot.kind === "draft2d" && EVRASTER.multiple ? `<button type="button" class="evzoom-next" data-i18n-aria="draft.next" data-i18n-title="draft.next">${esc(EVRASTER.pageCounter())} ›</button>` : ""}<button type="button" class="evzoom-close" data-i18n-aria="ui.close" data-i18n-title="ui.close">×</button></div><div class="evzoom-content"><img class="evzoom-image" alt=""></div>${snapshot.kind === "draft2d" ? `<p class="evzoom-caption" aria-live="polite"></p>` : ""}<p class="evzoom-note" data-i18n="${snapshot.kind === "draft2d" ? "draft.labels" : "zoom.snapshot"}" ${snapshot.kind !== "3d" && snapshot.kind !== "draft2d" ? "hidden" : ""}></p></section>`;
     const image = overlay.querySelector("img");
     if (snapshot.svg) { snapshot.svg.classList.add("evzoom-image"); image.replaceWith(snapshot.svg); }
-    else { image.src = snapshot.src; image.alt = snapshot.alt || uiTxt("zoom.title"); if(snapshot.kind === "draft2d"){const host=document.createElement("div");host.className="evzoom-picture";image.replaceWith(host);host.append(image);} }
+    else { image.src = snapshot.src; image.alt = snapshot.alt || uiTxt("zoom.title"); if(snapshot.kind === "draft2d"){const host=document.createElement("div");host.className="evzoom-picture";image.replaceWith(host);host.append(image);EVRASTER.applyImage(host,image,String(snapshot.key||'').split('|')[0]);} }
     const caption=overlay.querySelector(".evzoom-caption"); if(caption) { caption.textContent=snapshot.alt || ""; caption.tabIndex=0; }
-    if(snapshot.kind === "draft2d"){const hint=document.createElement("p");hint.className="ev-label-hint";hint.hidden=!EVLABEL.has(snapshot.key);hint.textContent=BI("Tap Labels for the numbered figure key, then a number for its note.","क्रमांकित कुंजी के लिए लेबल दबाएँ, फिर किसी नंबर पर टैप कर नोट पढ़ें।");caption.before(hint);}
+    if(snapshot.kind === "draft2d"){const hint=document.createElement("p");hint.className="ev-label-hint";hint.hidden=!EVLABEL.has(snapshot.key);hint.textContent=BI("Tap Labels for external arrows, then a label for its note.","बाहरी तीरों के लिए लेबल दबाएँ, फिर नोट पढ़ने के लिए किसी लेबल पर टैप करें।");caption.before(hint);}
     document.body.appendChild(overlay);
     if(snapshot.kind === "draft2d") EVLABEL.render(overlay.querySelector(".evzoom-picture"),snapshot.key);
     EVDICT.apply(overlay, EV.lang);
@@ -2033,6 +2156,7 @@ const EVZOOM = (() => {
     const data=EVRASTER.zoomSource(true), image=overlay.querySelector(".evzoom-image"), next=overlay.querySelector(".evzoom-next");
     if (!data || !image) return;
     image.src=data.src; image.alt=data.alt;
+    EVRASTER.applyImage(overlay.querySelector(".evzoom-picture"),image,String(data.key||'').split('|')[0]);
     EVLABEL.render(overlay.querySelector(".evzoom-picture"),data.key);
     const hint=overlay.querySelector(".ev-label-hint"); if(hint) hint.hidden=!EVLABEL.has(data.key);
     const caption=overlay.querySelector(".evzoom-caption"); if(caption) caption.textContent=data.alt;
@@ -2044,6 +2168,7 @@ const EVZOOM = (() => {
     overlay = document.createElement("div"); overlay.className = "evzoom"; overlay.dataset.kind = "draft2d";
     overlay.innerHTML = `<section class="evzoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><div class="evzoom-head"><h2 id="zoomTitle">${esc(alt || uiTxt("zoom.title"))}</h2>${key && EVLABEL.has(key) ? `<button type="button" class="evzoom-labels" data-ev-labels aria-pressed="false">${esc(BI("Labels","लेबल"))}</button>` : ""}<button type="button" class="evzoom-close" aria-label="Close">×</button></div><div class="evzoom-content"><div class="evzoom-picture"><img class="evzoom-image" alt="${esc(alt || "")}"></div></div><p class="evzoom-caption" tabindex="0">${esc(alt || "")}</p></section>`;
     overlay.querySelector("img").src = src;
+    EVRASTER.applyImage(overlay.querySelector(".evzoom-picture"),overlay.querySelector("img"),String(key||'').split('|')[0]);
     document.body.appendChild(overlay);
     if (key) EVLABEL.render(overlay.querySelector(".evzoom-picture"), key);
     overlay.querySelector(".evzoom-close").onclick = close;
@@ -2084,6 +2209,11 @@ function renderPageBar() {
   const bp = $("btnPrev"), bn = $("btnNext");
   if (bp) bp.onclick = () => WORLD.startTurn(-1);
   if (bn) bn.onclick = () => WORLD.startTurn(1);
+  const dotStrip=$("pageBar")&&$("pageBar").querySelector(".pdots"),activeDot=dotStrip&&dotStrip.querySelector(".pdot.on");
+  if(dotStrip&&activeDot)requestAnimationFrame(()=>{
+    if(!activeDot.isConnected)return;const sr=dotStrip.getBoundingClientRect(),ar=activeDot.getBoundingClientRect();
+    if(ar.left<sr.left||ar.right>sr.right)dotStrip.scrollLeft+=(ar.left+ar.right-sr.left-sr.right)/2;
+  });
   renderSectionSelect();
 }
 function toggleDemo() {
@@ -2611,6 +2741,7 @@ function setLanguage(mode) {
   if (typeof EVBIND !== "undefined") EVBIND.setLang(mode);
   if (typeof O3LAB !== "undefined") O3LAB.setLang(mode);
   if (typeof EVPROJ !== "undefined") EVPROJ.onLang(mode);
+  if (typeof EVLABEL !== "undefined" && EVLABEL.onLang) EVLABEL.onLang(mode);
   if (typeof EVLAZY !== "undefined") EVLAZY.onLang(mode);
   if (EV.view !== "world" && EV.view !== "book") { html($("screenInner"), renderScreen(EV.view)); rebindScreen(); }
   if (typeof EVDICT !== "undefined") EVDICT.apply(document, mode);

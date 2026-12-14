@@ -111,7 +111,20 @@ const EVPACK = (function () {
       else if (!(s.title_en || s.en || s.title)) p.push('sections[' + i + '] missing English title');
     });
     arr(json.quiz).forEach((q, i) => {
-      if (!isObj(q) || !(q.q_en || q.q)) p.push('quiz[' + i + '] missing question');
+      if (!isObj(q) || !(q.q_en || q.q)) {
+        p.push('quiz[' + i + '] missing question');
+        return;
+      }
+      const parallel = Array.isArray(json.quizHi) && isObj(json.quizHi[i]) ? json.quizHi[i] : null;
+      const en = q.options_en !== undefined ? q.options_en : q.options;
+      const hi = q.options_hi !== undefined ? q.options_hi : (parallel ? parallel.options : q.options);
+      const validOptions = o => Array.isArray(o) && o.length >= 2 && o.every(x => typeof x === 'string' && x.trim().length > 0);
+      if (!validOptions(en)) p.push('quiz[' + i + '] options_en must be a non-empty string array');
+      if (!validOptions(hi)) p.push('quiz[' + i + '] options_hi must be a non-empty string array');
+      if (validOptions(en) && validOptions(hi) && en.length !== hi.length)
+        p.push('quiz[' + i + '] English/Hindi option counts differ');
+      if (!Number.isInteger(q.a) || !validOptions(en) || q.a < 0 || q.a >= en.length)
+        p.push('quiz[' + i + '] answer index is outside options_en');
     });
     Object.keys(isObj(json.bilingual_captions) ? json.bilingual_captions : {}).forEach(k => {
       const c = json.bilingual_captions[k];
@@ -191,16 +204,30 @@ const EVPACK = (function () {
       };
     });
 
-    const quiz = arr(raw.quiz).map((q, i) => ({
-      id: str(q.id, 'q_' + i),
-      q_en: str(q.q_en || q.q || q.en, 'Question ' + (i + 1)),
-      q_hi: str(q.q_hi || q.hi || (raw.quizHi && raw.quizHi[i] && raw.quizHi[i].q), str(q.q_en || q.q, 'Question ' + (i + 1))),
-      options_en: arr(q.options_en || q.options).map(String),
-      options_hi: arr(q.options_hi || (raw.quizHi && raw.quizHi[i] && raw.quizHi[i].options) || q.options).map(String),
-      a: Math.max(0, Math.floor(num(q.a, 0))),
-      why_en: str(q.why_en || q.why, ''),
-      why_hi: str(q.why_hi || (raw.quizHi && raw.quizHi[i] && raw.quizHi[i].why), str(q.why_en || q.why, ''))
-    }));
+    const quiz = arr(raw.quiz).map((q, i) => {
+      const parallel = Array.isArray(raw.quizHi) && isObj(raw.quizHi[i]) ? raw.quizHi[i] : null;
+      const enRaw = q.options_en !== undefined ? q.options_en : q.options;
+      const hiRaw = q.options_hi !== undefined ? q.options_hi : (parallel ? parallel.options : q.options);
+      const checkedOptions = (value, field) => {
+        if (!Array.isArray(value) || value.length < 2 || value.some(x => typeof x !== 'string' || !x.trim()))
+          throw new TypeError('quiz[' + i + '].' + field + ' must be a non-empty string array');
+        return value.map(x => x.trim());
+      };
+      const optionsEn = checkedOptions(enRaw, 'options_en');
+      const optionsHi = checkedOptions(hiRaw, 'options_hi');
+      if (optionsEn.length !== optionsHi.length)
+        throw new TypeError('quiz[' + i + '] English/Hindi option counts differ');
+      return {
+        id: str(q.id, 'q_' + i),
+        q_en: str(q.q_en || q.q || q.en, 'Question ' + (i + 1)),
+        q_hi: str(q.q_hi || q.hi || (parallel && parallel.q), str(q.q_en || q.q, 'Question ' + (i + 1))),
+        options_en: optionsEn,
+        options_hi: optionsHi,
+        a: Math.min(optionsEn.length - 1, Math.max(0, Math.floor(num(q.a, 0)))),
+        why_en: str(q.why_en || q.why, ''),
+        why_hi: str(q.why_hi || (parallel && parallel.why), str(q.why_en || q.why, ''))
+      };
+    });
 
     const captionsSrc = isObj(raw.bilingual_captions) ? raw.bilingual_captions : {};
     const captions = {};
@@ -345,7 +372,7 @@ const EVPACK = (function () {
       };
     }));
 
-    const quiz = w.spreads.slice(0, 20).map((sp, i) => {
+    const quiz = w.spreads.map((sp, i) => {
       const pe = sp.predict || {}, ph = sp.predictHi || {};
       return {
         id: 'q_' + i,
@@ -450,7 +477,7 @@ const EVPACK = (function () {
       dictionaryKeys: Object.keys(UI_TEXT),
       canonicalDictionary: (typeof EVDICT !== 'undefined') ? EVDICT.health() : null,
       deferred: {},
-      prompt5: 'tools/generate_chapter_pack.py + 29 inert EVPACK v2 JSON packs + EVLAZY on-demand parse',
+      prompt5: 'tools/audit_chapter_packs.py + 29 inert EVPACK v2 JSON packs + EVLAZY on-demand parse',
       research: RESEARCH.slice()
     };
   }

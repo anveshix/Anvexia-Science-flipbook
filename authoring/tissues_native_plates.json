@@ -1,0 +1,1775 @@
+{
+  "schema": "anvexia/tissues-native-plates/v1",
+  "canonical": true,
+  "coordinatePolicy": "Anchors are authored as fractions of the byte-preserved image and compiled into its native pixel label space. Diagnostic overlays never replace shipped bytes.",
+  "authoringPolicy": "Canonical reviewed register. Do not overwrite it from the superseded 173-pin /tmp draft; edit reviewed fractional anchors here and rerun qa/tissues_native_register.py plus tools/migrate_tissues_plates.py.",
+  "technicalReview": {
+    "status": "PIXEL_OVERLAY_QA_REVIEWED",
+    "pinCount": 175,
+    "platesSha256": "e76775061fad51946ba782996e342f9799f5fd5cf5a169582e8d30565e67abf3",
+    "teacherApproval": "PENDING",
+    "rightsClearance": "OWNER_DISTRIBUTION_CLEARANCE_REQUIRED"
+  },
+  "plates": {
+    "rx/c9_tissues_ch3_opener.jpg": {
+      "title_en": "Chapter 3 opener",
+      "title_hi": "अध्याय 3 प्रारंभ-चित्र",
+      "study": {
+        "en": "Chapter 3 opener · From body organisation to tissue culture · This is a conceptual montage, not one literal experiment. On the left, an athlete and linked anatomical views introduce coordination among cells, tissues, organs and systems in movement. On the right, a researcher works with sterile culture vessels at a laminar-flow cabinet while a young plant grows nearby, anticipating totipotency and tissue culture. Use the two halves to frame the chapter’s question: how do specialised tissue structures support organism-level functions?",
+        "hi": "अध्याय 3 प्रारंभ-चित्र · शारीरिक संगठन से ऊतक-संवर्धन तक · यह एक वास्तविक प्रयोग नहीं, प्रतीकात्मक संयोजन है। बाईं ओर खिलाड़ी और जुड़े शारीरिक दृश्य गति के लिए कोशिकाओं, ऊतकों, अंगों और तंत्रों के समन्वय से परिचय देते हैं। दाईं ओर शोधकर्ता बाँझ-प्रवाह कक्ष में संवर्धन पात्रों के साथ काम कर रहा है और पास का पौधा पूर्णक्षमता व ऊतक-संवर्धन का संकेत देता है। दोनों भागों से अध्याय का प्रश्न समझिए: विशिष्ट ऊतक-संरचनाएँ पूरे जीव के कार्यों को कैसे संभव बनाती हैं?"
+      },
+      "pins": [
+        {
+          "en": "Locomotor anatomy",
+          "hi": "गमन शारीरिकी",
+          "anchor": [
+            0.15,
+            0.5
+          ]
+        },
+        {
+          "en": "Levels of organisation",
+          "hi": "संगठन के स्तर",
+          "anchor": [
+            0.35,
+            0.45
+          ]
+        },
+        {
+          "en": "Sterile culture work",
+          "hi": "बाँझ संवर्धन कार्य",
+          "anchor": [
+            0.63,
+            0.43
+          ]
+        },
+        {
+          "en": "Culture vessels",
+          "hi": "संवर्धन पात्र",
+          "anchor": [
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "en": "Soil-grown plant",
+          "hi": "मिट्टी में उगा पौधा",
+          "anchor": [
+            0.8,
+            0.83
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_1_onion_root_setup.png": {
+      "title_en": "Fig. 3.1",
+      "title_hi": "चित्र 3.1",
+      "study": {
+        "en": "Fig. 3.1 · Onion-root growth setup · Two onion bulbs rest with their bases touching water in jars A and B. Grow and measure both on Days 1–3; only on Day 3 cut about 1 cm from every root tip in Jar B, leaving Jar A intact, then continue measuring through Day 7. The picture contrasts the resulting longer A and shorter B roots. Keeping other conditions alike makes tip removal the deliberate difference that tests where new root length is added.",
+        "hi": "चित्र 3.1 · प्याज-मूल वृद्धि व्यवस्था · दो प्याज के बल्ब अपने आधार से जार ए और बी के जल को छूते हैं। दोनों को पहले से तीसरे दिन तक बढ़ने दें और मापें; केवल तीसरे दिन जार बी की प्रत्येक जड़ का अग्रभाग लगभग 1 सेमी काटें, जार ए को यथावत रखें और सातवें दिन तक माप जारी रखें। चित्र परिणामस्वरूप लंबी ए और छोटी बी जड़ों की तुलना करता है। अन्य दशाएँ समान रखने से अग्रभाग हटाना ही जानबूझकर किया अंतर रहता है, जो नई लंबाई कहाँ जुड़ती है, इसकी जाँच करता है।"
+      },
+      "pins": [
+        {
+          "en": "Jar A bulb",
+          "hi": "जार ए का बल्ब",
+          "anchor": [
+            0.29,
+            0.14
+          ]
+        },
+        {
+          "en": "Intact Jar A roots",
+          "hi": "जार ए की अछूती जड़ें",
+          "anchor": [
+            0.29,
+            0.48
+          ]
+        },
+        {
+          "en": "Jar B bulb",
+          "hi": "जार बी का बल्ब",
+          "anchor": [
+            0.7,
+            0.14
+          ]
+        },
+        {
+          "en": "Tip-cut Jar B roots",
+          "hi": "जार बी की अग्र-कटी जड़ें",
+          "anchor": [
+            0.7,
+            0.35
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_scientist_bgl_swamy.jpg": {
+      "title_en": "B. G. L. Swamy",
+      "title_hi": "बी. जी. एल. स्वामी",
+      "study": {
+        "en": "Meet a Scientist · B. G. L. Swamy · Bengaluru Gundappa Lakshminarayana Swamy (1918–1980) studied plant anatomy and helped connect microscopic tissue structure with how plants grow and function. His career also shows that scientific work can coexist with literature and art. Use the onion-root investigation alongside this portrait: measurements become biological knowledge when careful observations are interpreted in terms of cells, tissues and organisation.",
+        "hi": "वैज्ञानिक से मिलिए · बी. जी. एल. स्वामी · बेंगलुरु गुंडप्पा लक्ष्मीनारायण स्वामी (1918–1980) ने पादप शारीरिकी का अध्ययन किया और सूक्ष्म ऊतक-संरचना को पौधों की वृद्धि व कार्यप्रणाली से जोड़ने में योगदान दिया। उनका जीवन यह भी दिखाता है कि वैज्ञानिक कार्य साहित्य और कला के साथ चल सकता है। इस चित्र के साथ प्याज-मूल जाँच पढ़िए: सावधानीपूर्वक अवलोकनों की व्याख्या कोशिकाओं, ऊतकों और संगठन से होने पर माप जैविक ज्ञान बनते हैं।"
+      },
+      "pins": [
+        {
+          "en": "B. G. L. Swamy",
+          "hi": "बी. जी. एल. स्वामी",
+          "anchor": [
+            0.5,
+            0.4
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_table3_1_root_growth.jpg": {
+      "title_en": "Table 3.1",
+      "title_hi": "तालिका 3.1",
+      "study": {
+        "en": "Table 3.1 · Blank onion-root observation grid · Record root length in centimetres from the base of the bulb for experimental jars A and B on days 1 to 7. The table is intentionally empty so learners enter their own measurements; the printed day-7 comparison appears separately in Fig. 3.2. Use the same root and measurement convention each day, calculate daily change, and keep the two rows comparable before plotting both datasets on one pair of axes.",
+        "hi": "तालिका 3.1 · खाली प्याज-मूल अवलोकन तालिका · प्रयोगात्मक जार ए और बी के लिए पहले से सातवें दिन तक बल्ब के आधार से मूल की लंबाई सेमी में लिखिए। तालिका जानबूझकर खाली है ताकि सीखने वाले अपने माप भरें; छपी सातवें दिन की तुलना अलग से चित्र 3.2 में दी गई है। हर दिन उसी जड़ और मापन-विधि का प्रयोग करें, दैनिक परिवर्तन निकालें और दोनों आँकड़ा-समूहों को एक ही अक्ष-युग्म पर बनाने से पहले दोनों पंक्तियों की तुलनीयता जाँचें।"
+      },
+      "pins": [
+        {
+          "en": "Experimental jars",
+          "hi": "प्रयोगात्मक जार",
+          "anchor": [
+            0.07,
+            0.24
+          ]
+        },
+        {
+          "en": "Observation days",
+          "hi": "अवलोकन के दिन",
+          "anchor": [
+            0.5,
+            0.373
+          ]
+        },
+        {
+          "en": "Jar A entries",
+          "hi": "जार ए के माप",
+          "anchor": [
+            0.48,
+            0.62
+          ]
+        },
+        {
+          "en": "Jar B entries",
+          "hi": "जार बी के माप",
+          "anchor": [
+            0.48,
+            0.864
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_2_onion_root_graph.jpg": {
+      "title_en": "Fig. 3.2",
+      "title_hi": "चित्र 3.2",
+      "study": {
+        "en": "Fig. 3.2 · Root-growth graph · The horizontal axis gives days and the vertical axis gives root length in centimetres. Both jars rise almost together through Day 3. After Jar B’s root tips are cut on Day 3, its curve becomes nearly horizontal below 2 cm, while intact Jar A rises to about 5.7 cm on Day 7. A flat segment means no further measured elongation, not root death. Compare slopes before and after the single treatment to locate the active growth zone at the tip.",
+        "hi": "चित्र 3.2 · मूल-वृद्धि आलेख · क्षैतिज अक्ष दिन और ऊर्ध्वाधर अक्ष सेमी में मूल की लंबाई देता है। तीसरे दिन तक दोनों जार लगभग साथ बढ़ते हैं। तीसरे दिन जार बी के मूलाग्र काटने के बाद उसका वक्र 2 सेमी से नीचे लगभग समतल हो जाता है, जबकि अछूता जार ए सातवें दिन लगभग 5.7 सेमी तक पहुँचता है। समतल खंड मापी गई लंबाई में आगे वृद्धि न होना दिखाता है, जड़ की मृत्यु नहीं। एकमात्र उपचार से पहले और बाद की ढालों की तुलना से सक्रिय वर्धन क्षेत्र मूलाग्र पर स्थित माना जा सकता है।"
+      },
+      "pins": [
+        {
+          "en": "Time in days",
+          "hi": "दिनों में समय",
+          "anchor": [
+            0.53,
+            0.95
+          ]
+        },
+        {
+          "en": "Root length axis",
+          "hi": "मूल-लंबाई अक्ष",
+          "anchor": [
+            0.045,
+            0.48
+          ]
+        },
+        {
+          "en": "Jar A curve",
+          "hi": "जार ए का वक्र",
+          "anchor": [
+            0.6,
+            0.42
+          ]
+        },
+        {
+          "en": "Jar B plateau",
+          "hi": "जार बी का समतल भाग",
+          "anchor": [
+            0.7,
+            0.66
+          ]
+        },
+        {
+          "en": "Day 3 divergence",
+          "hi": "तीसरे दिन का अंतर",
+          "anchor": [
+            0.4,
+            0.62
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_3_apical_meristem.png": {
+      "title_en": "Fig. 3.3",
+      "title_hi": "चित्र 3.3",
+      "study": {
+        "en": "Fig. 3.3 · Apical meristems · The sapling marks the shoot tip and root tip as sites of apical meristem. Cells here divide repeatedly, adding cells at both ends of the plant body and increasing its length. The labels are positional guides, not a microscopic section: follow each arrow to the terminal growing region. These meristems remain active through much of the plant’s life, unlike mature permanent tissues whose cells have differentiated.",
+        "hi": "चित्र 3.3 · शीर्षस्थ विभज्योतक · पौधे में प्ररोहाग्र और मूलाग्र शीर्षस्थ विभज्योतक के स्थान के रूप में अंकित हैं। यहाँ की कोशिकाएँ बार-बार विभाजित होकर पादप-काय के दोनों सिरों पर नई कोशिकाएँ जोड़ती हैं और लंबाई बढ़ाती हैं। नाम सूक्ष्म काट नहीं, स्थान-संकेतक हैं; प्रत्येक तीर को अंतिम वर्धमान भाग तक देखिए। परिपक्व स्थायी ऊतकों की विभेदित कोशिकाओं के विपरीत ये विभज्योतक पौधे के अधिकांश जीवनकाल में सक्रिय रहते हैं।"
+      },
+      "pins": [
+        {
+          "en": "Shoot apical meristem",
+          "hi": "प्ररोह शीर्षस्थ विभज्योतक",
+          "anchor": [
+            0.5,
+            0.24
+          ]
+        },
+        {
+          "en": "Root apical meristem",
+          "hi": "मूल शीर्षस्थ विभज्योतक",
+          "anchor": [
+            0.48,
+            0.7
+          ]
+        },
+        {
+          "en": "Young leaves",
+          "hi": "युवा पत्तियाँ",
+          "anchor": [
+            0.34,
+            0.13
+          ]
+        },
+        {
+          "en": "Soil around root",
+          "hi": "मूल के चारों ओर मिट्टी",
+          "anchor": [
+            0.67,
+            0.66
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_4_annual_rings.png": {
+      "title_en": "Fig. 3.4",
+      "title_hi": "चित्र 3.4",
+      "study": {
+        "en": "Fig. 3.4 · Annual rings and lateral growth · The stem cross-section shows concentric rings produced as the vascular cambium adds secondary xylem toward the inside. Differences in seasonal growth make alternating bands visible. Counting rings can estimate age in trees that form one clear ring each year, although false or missing rings can mislead. This lateral meristem increases girth; it is distinct from apical meristems that increase length.",
+        "hi": "चित्र 3.4 · वार्षिक वलय और पार्श्व वृद्धि · तने की अनुप्रस्थ काट में संकेंद्रित वलय दिखते हैं, जो संवहनी केम्बियम द्वारा भीतर की ओर द्वितीयक दारू जुड़ने से बनते हैं। मौसमी वृद्धि के अंतर से वैकल्पिक पट्टियाँ दिखाई देती हैं। जिन वृक्षों में हर वर्ष एक स्पष्ट वलय बनता है, उनमें गिनती से आयु का अनुमान लगाया जा सकता है, परंतु मिथ्या या अनुपस्थित वलय भ्रम पैदा कर सकते हैं। यह पार्श्व विभज्योतक मोटाई बढ़ाता है, जबकि शीर्षस्थ विभज्योतक लंबाई बढ़ाता है।"
+      },
+      "pins": [
+        {
+          "en": "Annual growth rings",
+          "hi": "वार्षिक वृद्धि वलय",
+          "anchor": [
+            0.61,
+            0.34
+          ]
+        },
+        {
+          "en": "Outer bark",
+          "hi": "बाहरी छाल",
+          "anchor": [
+            0.18,
+            0.43
+          ]
+        },
+        {
+          "en": "Central pith",
+          "hi": "केंद्रीय गूदा",
+          "anchor": [
+            0.5,
+            0.43
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_5_new_branches.png": {
+      "title_en": "Fig. 3.5",
+      "title_hi": "चित्र 3.5",
+      "study": {
+        "en": "Fig. 3.5 · New branches arising at stem nodes · After the young shoot tip is cut, extension from that apex stops, but new branches can emerge from nodes along the stem. A node is the point where a leaf or branch arises; the segment between two nodes is an internode. Follow the two leaders to the fresh shoots near the cut stem. Intercalary meristem just above a node or at an internode base helps such shoots and grass regrow after cutting.",
+        "hi": "चित्र 3.5 · तने के पर्वों से नई शाखाएँ · युवा प्ररोहाग्र कटने पर उस शीर्ष से दीर्घीकरण रुक जाता है, परंतु तने के पर्वों से नई शाखाएँ निकल सकती हैं। पर्व तने का वह बिंदु है जहाँ पत्ती या शाखा निकलती है; दो पर्वों के बीच का भाग पर्वांतर है। दोनों निर्देश-रेखाओं से कटे तने के पास की नई शाखाएँ देखिए। पर्व के ठीक ऊपर या पर्वांतर के आधार का अंतर्वेशी विभज्योतक ऐसी शाखाओं और कटी घास की पुनर्वृद्धि में सहायता करता है।"
+      },
+      "pins": [
+        {
+          "en": "Cut shoot tip",
+          "hi": "कटा प्ररोहाग्र",
+          "anchor": [
+            0.3,
+            0.18
+          ]
+        },
+        {
+          "en": "Upper new branch",
+          "hi": "ऊपरी नई शाखा",
+          "anchor": [
+            0.54,
+            0.24
+          ]
+        },
+        {
+          "en": "Lower new branch",
+          "hi": "निचली नई शाखा",
+          "anchor": [
+            0.26,
+            0.28
+          ]
+        },
+        {
+          "en": "Stem node",
+          "hi": "तने का पर्व",
+          "anchor": [
+            0.48,
+            0.38
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_6_lawn_mowing.jpg": {
+      "title_en": "Fig. 3.6",
+      "title_hi": "चित्र 3.6",
+      "study": {
+        "en": "Fig. 3.6 · Lawn mowing and regrowth · Grass keeps growing after its upper blades are cut because intercalary meristems remain at the bases of leaves and internodes, above the level reached by the mower. Their cells divide and elongate the cut shoot again. This is different from apical growth at a root or shoot tip. Repeated mowing removes exposed blade tissue but leaves the protected basal growth zones able to regenerate the lawn.",
+        "hi": "चित्र 3.6 · लॉन कटाई और पुनर्वृद्धि · घास के ऊपरी पत्ते कटने के बाद भी वह बढ़ती रहती है, क्योंकि पत्तियों और पर्वांतरों के आधारों पर अंतर्वेशी विभज्योतक बचे रहते हैं और घास काटने की मशीन उन तक नहीं पहुँचती। उनकी कोशिकाएँ विभाजित होकर कटे प्ररोह को फिर लंबा करती हैं। यह मूलाग्र या प्ररोहाग्र की शीर्षस्थ वृद्धि से भिन्न है। बार-बार कटाई बाहरी पत्ते हटाती है, पर सुरक्षित आधारी वर्धन क्षेत्र पुनर्वृद्धि करते रहते हैं।"
+      },
+      "pins": [
+        {
+          "en": "Lawn mower",
+          "hi": "लॉन काटने की मशीन",
+          "anchor": [
+            0.73,
+            0.64
+          ]
+        },
+        {
+          "en": "Cut lawn surface",
+          "hi": "कटी लॉन सतह",
+          "anchor": [
+            0.5,
+            0.86
+          ]
+        },
+        {
+          "en": "Basal grass regrowth zone",
+          "hi": "घास का आधारी पुनर्वृद्धि क्षेत्र",
+          "anchor": [
+            0.8,
+            0.82
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_7_sunflower_stem.png": {
+      "title_en": "Fig. 3.7",
+      "title_hi": "चित्र 3.7",
+      "study": {
+        "en": "Fig. 3.7 · Permanent tissues in a sunflower stem · The transverse section places epidermis at the outside, ground tissues between it and the vascular region, and vascular bundles within the stem. Trace the labelled parts from surface to centre instead of memorising isolated colours. Permanent tissues arise when meristem-derived cells differentiate; living and dead mature cells can both occur, so maturity alone never decides whether a tissue is living.",
+        "hi": "चित्र 3.7 · सूरजमुखी के तने में स्थायी ऊतक · अनुप्रस्थ काट में बाहरी सतह पर एपिडर्मिस, उसके और संवहन क्षेत्र के बीच भूम्य ऊतक तथा तने के भीतर संवहन बंडल स्थित हैं। अलग-अलग रंग रटने के बजाय अंकित भागों को सतह से केंद्र तक देखिए। विभज्योतक से बनी कोशिकाओं के विभेदित होने पर स्थायी ऊतक बनते हैं। परिपक्व ऊतक में जीवित और मृत दोनों तरह की कोशिकाएँ हो सकती हैं, इसलिए परिपक्वता अकेली जीवित होने का निर्णायक नहीं है।"
+      },
+      "pins": [
+        {
+          "en": "Epidermis",
+          "hi": "एपिडर्मिस",
+          "anchor": [
+            0.31,
+            0.13
+          ]
+        },
+        {
+          "en": "Cuticle",
+          "hi": "क्यूटिकल",
+          "anchor": [
+            0.27,
+            0.16
+          ]
+        },
+        {
+          "en": "Collenchyma",
+          "hi": "कोलेन्काइमा",
+          "anchor": [
+            0.57,
+            0.11
+          ]
+        },
+        {
+          "en": "Parenchyma",
+          "hi": "पैरेन्काइमा",
+          "anchor": [
+            0.56,
+            0.15
+          ]
+        },
+        {
+          "en": "Vascular bundle",
+          "hi": "संवहन बंडल",
+          "anchor": [
+            0.48,
+            0.36
+          ]
+        },
+        {
+          "en": "Ground tissue",
+          "hi": "भूम्य ऊतक",
+          "anchor": [
+            0.61,
+            0.51
+          ]
+        },
+        {
+          "en": "Stem cross-section",
+          "hi": "तने की अनुप्रस्थ काट",
+          "anchor": [
+            0.67,
+            0.72
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_8_simple_permanent.png": {
+      "title_en": "Fig. 3.8",
+      "title_hi": "चित्र 3.8",
+      "study": {
+        "en": "Fig. 3.8 · Three simple permanent tissues · Panel (a) shows thin-walled parenchyma with visible intercellular spaces and living contents. Panel (b) shows collenchyma with unevenly thickened corners and little intercellular space. Panel (c) shows thick, lignified sclerenchyma walls and a narrow lumen; its cells are dead at maturity. Compare wall thickness and spaces first, then connect each structure with support, storage or flexibility.",
+        "hi": "चित्र 3.8 · तीन सरल स्थायी ऊतक · खंड (क) में पतली भित्तियों, बड़े अंतःकोशिकीय रिक्त स्थानों और जीवित अंतर्वस्तु वाला पैरेन्काइमा है। खंड (ख) में कोनों पर असमान रूप से मोटी भित्तियों और बहुत कम रिक्त स्थान वाला कोलेन्काइमा है। खंड (ग) में लिग्निन युक्त मोटी स्क्लेरेन्काइमा भित्तियाँ और संकीर्ण केंद्रकुल दिखते हैं; परिपक्वता पर इसकी कोशिकाएँ मृत होती हैं। पहले भित्ति-मोटाई और रिक्त स्थानों की तुलना करें, फिर संरचना को आधार, संचय या लचीलेपन से जोड़ें।"
+      },
+      "pins": [
+        {
+          "en": "Parenchyma",
+          "hi": "पैरेन्काइमा",
+          "anchor": [
+            0.18,
+            0.45
+          ]
+        },
+        {
+          "en": "Thin parenchyma wall",
+          "hi": "पतली पैरेन्काइमा भित्ति",
+          "anchor": [
+            0.11,
+            0.28
+          ]
+        },
+        {
+          "en": "Collenchyma",
+          "hi": "कोलेन्काइमा",
+          "anchor": [
+            0.5,
+            0.45
+          ]
+        },
+        {
+          "en": "Uneven corner thickening",
+          "hi": "कोनों पर असमान मोटाई",
+          "anchor": [
+            0.44,
+            0.29
+          ]
+        },
+        {
+          "en": "Sclerenchyma",
+          "hi": "स्क्लेरेन्काइमा",
+          "anchor": [
+            0.82,
+            0.45
+          ]
+        },
+        {
+          "en": "Lignified wall",
+          "hi": "लिग्निन युक्त भित्ति",
+          "anchor": [
+            0.76,
+            0.3
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_9_vascular_tissue.png": {
+      "title_en": "Fig. 3.9",
+      "title_hi": "चित्र 3.9",
+      "study": {
+        "en": "Fig. 3.9 · Xylem and phloem components · Xylem includes dead tracheids and vessels for water conduction, living xylem parenchyma and supportive fibres. Phloem includes living sieve tubes and companion cells, phloem parenchyma and phloem fibres that are dead at maturity. Read each four-part organisation by function: conducting cells form routes, parenchyma supports living processes, and fibres strengthen the tissue.",
+        "hi": "चित्र 3.9 · दारू और फ्लोएम के घटक · दारू में जल संवहन के लिए मृत वाहिकाएँ व नलिकाएँ, जीवित दारू मृदूतक और आधार देने वाले तंतु होते हैं। फ्लोएम में जीवित चालिनी नलिकाएँ व सहचर कोशिकाएँ, फ्लोएम मृदूतक तथा परिपक्वता पर मृत फ्लोएम तंतु होते हैं। प्रत्येक समूह को कार्य से पढ़िए: संवहन कोशिकाएँ मार्ग बनाती हैं, मृदूतक जीवन-प्रक्रियाओं में सहायता करता है और तंतु ऊतक को सामर्थ्य देते हैं। केवल ‘स्थायी’ होने से कोशिका जीवित या मृत नहीं मानी जा सकती।"
+      },
+      "pins": [
+        {
+          "en": "Xylem fibre",
+          "hi": "दारू तंतु",
+          "anchor": [
+            0.22,
+            0.23
+          ]
+        },
+        {
+          "en": "Tracheid",
+          "hi": "वाहिका",
+          "anchor": [
+            0.26,
+            0.36
+          ]
+        },
+        {
+          "en": "Xylem parenchyma",
+          "hi": "दारू मृदूतक",
+          "anchor": [
+            0.2,
+            0.48
+          ]
+        },
+        {
+          "en": "Vessel",
+          "hi": "दारू नलिका",
+          "anchor": [
+            0.3,
+            0.62
+          ]
+        },
+        {
+          "en": "Phloem parenchyma",
+          "hi": "फ्लोएम मृदूतक",
+          "anchor": [
+            0.73,
+            0.12
+          ]
+        },
+        {
+          "en": "Sieve tube",
+          "hi": "चालिनी नलिका",
+          "anchor": [
+            0.72,
+            0.28
+          ]
+        },
+        {
+          "en": "Sieve pore",
+          "hi": "चालिनी छिद्र",
+          "anchor": [
+            0.74,
+            0.39
+          ]
+        },
+        {
+          "en": "Companion cell",
+          "hi": "सहचर कोशिका",
+          "anchor": [
+            0.79,
+            0.6
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_10_tissue_systems.png": {
+      "title_en": "Fig. 3.10",
+      "title_hi": "चित्र 3.10",
+      "study": {
+        "en": "Fig. 3.10 · Three plant tissue systems · The plant diagram groups tissues by continuity and role rather than by one organ alone. The dermal system covers and protects surfaces; the ground system fills much of the body and supports photosynthesis and storage; the vascular system forms a connected xylem–phloem transport network through root, stem and leaf. Follow one system across organs to see how differentiated tissues cooperate at whole-plant level.",
+        "hi": "चित्र 3.10 · पादप के तीन ऊतक-तंत्र · यह आकृति ऊतकों को किसी एक अंग के बजाय निरंतरता और कार्य के आधार पर समूहित करती है। अधित्वचीय तंत्र सतहों को ढककर सुरक्षा देता है; भूम्य तंत्र काय के बड़े भाग को भरकर प्रकाश-संश्लेषण व संचय में सहायता करता है; संवहनी तंत्र मूल, तने और पत्ती में जुड़ा दारू–फ्लोएम परिवहन जाल बनाता है। किसी एक तंत्र को अंगों के पार देखकर समझिए कि विभेदित ऊतक पूरे पौधे में कैसे सहयोग करते हैं।"
+      },
+      "pins": [
+        {
+          "en": "Leaf epidermal tissue",
+          "hi": "पत्ती का अधित्वचीय ऊतक",
+          "anchor": [
+            0.83,
+            0.17
+          ]
+        },
+        {
+          "en": "Leaf xylem",
+          "hi": "पत्ती का दारू",
+          "anchor": [
+            0.72,
+            0.15
+          ]
+        },
+        {
+          "en": "Stem ground tissue",
+          "hi": "तने का भूम्य ऊतक",
+          "anchor": [
+            0.68,
+            0.34
+          ]
+        },
+        {
+          "en": "Stem phloem",
+          "hi": "तने का फ्लोएम",
+          "anchor": [
+            0.79,
+            0.4
+          ]
+        },
+        {
+          "en": "Stem xylem",
+          "hi": "तने का दारू",
+          "anchor": [
+            0.77,
+            0.46
+          ]
+        },
+        {
+          "en": "Root epidermal tissue",
+          "hi": "मूल का अधित्वचीय ऊतक",
+          "anchor": [
+            0.65,
+            0.61
+          ]
+        },
+        {
+          "en": "Root xylem",
+          "hi": "मूल का दारू",
+          "anchor": [
+            0.73,
+            0.73
+          ]
+        },
+        {
+          "en": "Root phloem",
+          "hi": "मूल का फ्लोएम",
+          "anchor": [
+            0.77,
+            0.74
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_scientists_anther_culture.jpg": {
+      "title_en": "Pioneers of anther culture",
+      "title_hi": "परागकोष-संवर्धन के अग्रदूत",
+      "study": {
+        "en": "Meet the Scientists · Anther culture · Sipra Guha-Mukherjee and Satish Chandra Maheshwari demonstrated haploid plant production from cultured anthers in Datura. The portrait panel is paired with their experimental achievement: pollen-derived cells can be redirected under suitable nutrient and growth conditions to form plantlets. Their work connected plant tissue culture with genetics and crop improvement and became an important milestone in Indian plant biotechnology.",
+        "hi": "वैज्ञानिकों से मिलिए · परागकोष संवर्धन · सिप्रा गुहा-मुखर्जी और सतीश चंद्र माहेश्वरी ने धतूरे के संवर्धित परागकोषों से अगुणित पौधे बनाने का प्रदर्शन किया। चित्र-पट्टी उनकी इस प्रायोगिक उपलब्धि के साथ पढ़िए: उपयुक्त पोषक और वृद्धि-दशाओं में पराग से बनी कोशिकाओं का विकास-मार्ग बदलकर उनसे पौधिकाएँ बनाई जा सकती हैं। इस कार्य ने पादप ऊतक-संवर्धन को आनुवंशिकी और फसल-सुधार से जोड़ा तथा भारतीय पादप जैव-प्रौद्योगिकी में महत्त्वपूर्ण पड़ाव बना।"
+      },
+      "pins": [
+        {
+          "en": "Sipra Guha-Mukherjee",
+          "hi": "सिप्रा गुहा-मुखर्जी",
+          "anchor": [
+            0.28,
+            0.48
+          ]
+        },
+        {
+          "en": "S. C. Maheshwari",
+          "hi": "एस. सी. माहेश्वरी",
+          "anchor": [
+            0.72,
+            0.48
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_11_epithelial_types.png": {
+      "title_en": "Fig. 3.11",
+      "title_hi": "चित्र 3.11",
+      "study": {
+        "en": "Fig. 3.11 · Five functional epithelial forms · Panel (a) shows a single layer of thin, flat cells for rapid exchange. Panel (b) shows many tightly packed layers for protection. Panel (c) shows cuboidal or columnar secretory cells. Panel (d) shows specialised receptor cells with hair-like cilia for smell, taste, sound and balance. Panel (e) shows tall pillar-like cells, often with surface projections, for absorption in the small intestine. Read alongside Table 3.2 rather than treating every ciliated-looking surface as the same tissue.",
+        "hi": "चित्र 3.11 · उपकला के पाँच कार्यात्मक रूप · खंड (क) में तीव्र विनिमय के लिए पतली, चपटी कोशिकाओं की एक परत है। खंड (ख) में सुरक्षा के लिए कसी हुई अनेक परतें हैं। खंड (ग) में घनाकार या स्तंभाकार स्रावी कोशिकाएँ हैं। खंड (घ) में गंध, स्वाद, ध्वनि और संतुलन के लिए केशिकायुक्त विशिष्ट ग्राही कोशिकाएँ हैं। खंड (ङ) में छोटी आँत में अवशोषण के लिए लंबी स्तंभनुमा, प्रायः सतही प्रवर्ध वाली कोशिकाएँ हैं। तालिका 3.2 के साथ पढ़िए; केशिकाओं जैसी हर सतह एक ही ऊतक नहीं होती।"
+      },
+      "pins": [
+        {
+          "en": "(a) Exchange epithelium",
+          "hi": "(क) विनिमय उपकला",
+          "anchor": [
+            0.17,
+            0.15
+          ]
+        },
+        {
+          "en": "(b) Protective epithelium",
+          "hi": "(ख) सुरक्षात्मक उपकला",
+          "anchor": [
+            0.17,
+            0.34
+          ]
+        },
+        {
+          "en": "(c) Secretory epithelium",
+          "hi": "(ग) स्रावी उपकला",
+          "anchor": [
+            0.17,
+            0.66
+          ]
+        },
+        {
+          "en": "(d) Sensory epithelium",
+          "hi": "(घ) संवेदी उपकला",
+          "anchor": [
+            0.84,
+            0.2
+          ]
+        },
+        {
+          "en": "(e) Absorptive epithelium",
+          "hi": "(ङ) अवशोषी उपकला",
+          "anchor": [
+            0.84,
+            0.58
+          ]
+        },
+        {
+          "en": "Internal organ locations",
+          "hi": "आंतरिक अंगों के स्थान",
+          "anchor": [
+            0.5,
+            0.42
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_table3_2_epithelial_functions.jpg": {
+      "title_en": "Table 3.2",
+      "title_hi": "तालिका 3.2",
+      "study": {
+        "en": "Table 3.2 · Epithelial function, structure and location · Read each row across all three columns. Exchange uses a single thin, flat cell layer in lung and blood-vessel linings. Protection uses many tightly packed layers in skin, mouth and oesophagus. Secretion uses cuboidal or columnar cells in salivary and sweat glands and stomach lining. Sensory functions use specialised receptor cells in nostrils, taste buds and inner ear. Absorption uses tall cells, often with hair-like projections, in the small-intestine lining.",
+        "hi": "तालिका 3.2 · उपकला का कार्य, संरचना और स्थान · प्रत्येक पंक्ति को तीनों स्तंभों में पढ़िए। विनिमय के लिए फेफड़ों और रक्त-वाहिकाओं की अस्तर में पतली, चपटी कोशिकाओं की एक परत है। सुरक्षा के लिए त्वचा, मुख और ग्रासनली में कसी हुई अनेक परतें हैं। स्रावण के लिए लार व स्वेद ग्रंथियों और आमाशय-अस्तर में घनाकार या स्तंभाकार कोशिकाएँ हैं। संवेदी कार्यों के लिए नासिका, स्वाद-कलिकाओं और आंतरिक कर्ण में विशिष्ट ग्राही कोशिकाएँ हैं। अवशोषण के लिए छोटी आँत की अस्तर में लंबी, प्रायः केशिकायुक्त कोशिकाएँ हैं।"
+      },
+      "pins": [
+        {
+          "en": "Function column",
+          "hi": "कार्य स्तंभ",
+          "anchor": [
+            0.13,
+            0.05
+          ]
+        },
+        {
+          "en": "Structure column",
+          "hi": "संरचना स्तंभ",
+          "anchor": [
+            0.48,
+            0.05
+          ]
+        },
+        {
+          "en": "Body location column",
+          "hi": "शरीर में स्थान स्तंभ",
+          "anchor": [
+            0.83,
+            0.05
+          ]
+        },
+        {
+          "en": "Exchange row",
+          "hi": "विनिमय पंक्ति",
+          "anchor": [
+            0.12,
+            0.173
+          ]
+        },
+        {
+          "en": "Protection row",
+          "hi": "सुरक्षा पंक्ति",
+          "anchor": [
+            0.12,
+            0.375
+          ]
+        },
+        {
+          "en": "Secretion row",
+          "hi": "स्रावण पंक्ति",
+          "anchor": [
+            0.12,
+            0.601
+          ]
+        },
+        {
+          "en": "Sensory functions row",
+          "hi": "संवेदी कार्य पंक्ति",
+          "anchor": [
+            0.12,
+            0.769
+          ]
+        },
+        {
+          "en": "Absorption row",
+          "hi": "अवशोषण पंक्ति",
+          "anchor": [
+            0.12,
+            0.915
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_table3_3_blood_daily_life.jpg": {
+      "title_en": "Table 3.3",
+      "title_hi": "तालिका 3.3",
+      "study": {
+        "en": "Activity 3.2 / Table 3.3 · Three everyday blood observations · A small skin cut first oozes red blood and later forms a clot, prompting the question of what causes clotting. A skin infection can bring redness, slight swelling and fever, inviting an explanation in terms of defence and circulation. Exercise or running makes breathing faster and may redden the face, linking increased oxygen demand with blood flow. Complete the question column by connecting observations with platelets, white blood cells and oxygen transport; do not use it for self-diagnosis.",
+        "hi": "गतिविधि 3.2 / तालिका 3.3 · रक्त से जुड़े तीन दैनिक अवलोकन · त्वचा पर छोटे कट से पहले लाल रक्त रिसता है और बाद में थक्का बनता है, जिससे थक्का कैसे बनता है, प्रश्न उठता है। त्वचा के संक्रमण में लालिमा, हल्की सूजन और बुखार हो सकता है, जिसे रक्षा और रक्त-परिसंचरण से समझना है। व्यायाम या दौड़ में श्वास तेज होती और चेहरा लाल हो सकता है, जो बढ़ी ऑक्सीजन-माँग को रक्त-प्रवाह से जोड़ता है। बिंबाणु, श्वेत रक्त कोशिकाओं और ऑक्सीजन-परिवहन से जोड़कर प्रश्न-स्तंभ पूरा करें; इसे स्व-निदान के लिए न अपनाएँ।"
+      },
+      "pins": [
+        {
+          "en": "Skin-cut experience",
+          "hi": "त्वचा कटने का अनुभव",
+          "anchor": [
+            0.15,
+            0.37
+          ]
+        },
+        {
+          "en": "Clot observation",
+          "hi": "थक्का बनने का अवलोकन",
+          "anchor": [
+            0.5,
+            0.37
+          ]
+        },
+        {
+          "en": "Skin-infection experience",
+          "hi": "त्वचा-संक्रमण का अनुभव",
+          "anchor": [
+            0.15,
+            0.62
+          ]
+        },
+        {
+          "en": "Exercise experience",
+          "hi": "व्यायाम का अनुभव",
+          "anchor": [
+            0.15,
+            0.87
+          ]
+        },
+        {
+          "en": "Questions to complete",
+          "hi": "पूरे किए जाने वाले प्रश्न",
+          "anchor": [
+            0.83,
+            0.62
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_12_connective_tissues.png": {
+      "title_en": "Fig. 3.12",
+      "title_hi": "चित्र 3.12",
+      "study": {
+        "en": "Fig. 3.12 · Diversity of connective tissues · Blood is a fluid connective tissue whose cells move in plasma. Bone has a hard mineralised matrix, cartilage a firm flexible matrix, and tendons and ligaments dense fibrous matrices. Across these examples, cells are separated by abundant extracellular matrix rather than packed tightly as in epithelium. Compare matrix consistency and cell arrangement to explain transport, support, flexibility or attachment.",
+        "hi": "चित्र 3.12 · संयोजी ऊतकों की विविधता · रक्त एक तरल संयोजी ऊतक है जिसकी कोशिकाएँ प्लाज़्मा में चलती हैं। अस्थि में कठोर खनिजयुक्त आधात्र, उपास्थि में दृढ़ लचीला आधात्र तथा कंडरा और स्नायुबंध में सघन तंतुमय आधात्र होता है। इन सभी में कोशिकाएँ उपकला की तरह कसकर नहीं जुड़ी, बल्कि प्रचुर बाह्यकोशिकीय आधात्र में फैली हैं। परिवहन, आधार, लचीलापन या जोड़ समझाने के लिए आधात्र की दृढ़ता और कोशिका-विन्यास की तुलना कीजिए।"
+      },
+      "pins": [
+        {
+          "en": "Plasma",
+          "hi": "प्लाज़्मा",
+          "anchor": [
+            0.18,
+            0.34
+          ]
+        },
+        {
+          "en": "White blood cell",
+          "hi": "श्वेत रक्त कोशिका",
+          "anchor": [
+            0.3,
+            0.15
+          ]
+        },
+        {
+          "en": "Platelets",
+          "hi": "रक्त बिंबाणु",
+          "anchor": [
+            0.3,
+            0.4
+          ]
+        },
+        {
+          "en": "Red blood cells",
+          "hi": "लाल रक्त कोशिकाएँ",
+          "anchor": [
+            0.3,
+            0.64
+          ]
+        },
+        {
+          "en": "Examples of bones",
+          "hi": "अस्थियों के उदाहरण",
+          "anchor": [
+            0.48,
+            0.39
+          ]
+        },
+        {
+          "en": "Tendon",
+          "hi": "कंडरा",
+          "anchor": [
+            0.83,
+            0.34
+          ]
+        },
+        {
+          "en": "Cartilage",
+          "hi": "उपास्थि",
+          "anchor": [
+            0.83,
+            0.48
+          ]
+        },
+        {
+          "en": "Ligament",
+          "hi": "स्नायुबंध",
+          "anchor": [
+            0.8,
+            0.57
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_table3_4_connective_actions.jpg": {
+      "title_en": "Table 3.4",
+      "title_hi": "तालिका 3.4",
+      "study": {
+        "en": "Table 3.4 · Four connective-tissue observations · Gently touching the elbow reveals hard, rigid bone for strength and support. Pressing and folding the ear, or gently pressing the nose, shows flexible cartilage returning to shape and cushioning bone ends. Touching forearm muscles while wiggling the fingers demonstrates tendons transmitting muscle action across a distance. Raising the lower leg only as far as the knee comfortably allows illustrates ligaments connecting bones, stabilising the joint and limiting excessive movement.",
+        "hi": "तालिका 3.4 · संयोजी ऊतकों के चार अवलोकन · कोहनी को हल्के से छूने पर सामर्थ्य और आधार देने वाली कठोर, दृढ़ अस्थि अनुभव होती है। कान को दबाकर मोड़ने या नाक को धीरे से दबाने पर लचीली उपास्थि अपना आकार फिर पाती है और अस्थि-सिरों को गद्दी देती है। उँगलियाँ हिलाते समय भुजा की पेशियाँ छूने से दूर तक पेशी-क्रिया पहुँचाने वाला कंडरा समझ आता है। घुटने की सहज सीमा तक पिंडली ऊपर उठाने पर अस्थियों को जोड़ने, संधि स्थिर करने और अतिरिक्त गति रोकने वाला स्नायुबंध समझिए।"
+      },
+      "pins": [
+        {
+          "en": "Bone action row",
+          "hi": "अस्थि क्रिया पंक्ति",
+          "anchor": [
+            0.12,
+            0.222
+          ]
+        },
+        {
+          "en": "Cartilage action row",
+          "hi": "उपास्थि क्रिया पंक्ति",
+          "anchor": [
+            0.12,
+            0.404
+          ]
+        },
+        {
+          "en": "Tendon action row",
+          "hi": "कंडरा क्रिया पंक्ति",
+          "anchor": [
+            0.12,
+            0.607
+          ]
+        },
+        {
+          "en": "Ligament action row",
+          "hi": "स्नायुबंध क्रिया पंक्ति",
+          "anchor": [
+            0.12,
+            0.852
+          ]
+        },
+        {
+          "en": "Function column",
+          "hi": "कार्य स्तंभ",
+          "anchor": [
+            0.55,
+            0.071
+          ]
+        },
+        {
+          "en": "Identified tissue column",
+          "hi": "पहचाना गया ऊतक स्तंभ",
+          "anchor": [
+            0.88,
+            0.071
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_13_muscle_types.png": {
+      "title_en": "Fig. 3.13",
+      "title_hi": "चित्र 3.13",
+      "study": {
+        "en": "Fig. 3.13 · Three muscular tissues · Skeletal muscle fibres are long, cylindrical, multinucleate and striated, and usually act under voluntary control. Smooth muscle cells are spindle-shaped, uninucleate and unstriated, working involuntarily in organs such as the gut. Cardiac muscle cells are branched, striated and joined for coordinated involuntary heart contractions. Compare shape, nuclei, striations, branching and control across all three panels.",
+        "hi": "चित्र 3.13 · तीनों पेशी ऊतक · कंकाल पेशी के तंतु लंबे, बेलनाकार, बहुकेंद्रकी और अनुदैर्ध्य रेखित होते हैं तथा सामान्यतः ऐच्छिक नियंत्रण में काम करते हैं। चिकनी पेशी कोशिकाएँ वर्काकार, एककेंद्रकी और अरेखित होकर आँत जैसे अंगों में अनैच्छिक काम करती हैं। हृदय पेशी कोशिकाएँ शाखित और रेखित होती हैं तथा समन्वित अनैच्छिक हृदय-संकुचन के लिए जुड़ी रहती हैं। तीनों खंडों में आकार, केंद्रक, रेखाएँ, शाखाएँ और नियंत्रण की तुलना कीजिए।"
+      },
+      "pins": [
+        {
+          "en": "Skeletal muscle fibre",
+          "hi": "कंकाल पेशी तंतु",
+          "anchor": [
+            0.28,
+            0.14
+          ]
+        },
+        {
+          "en": "Voluntary arm movement",
+          "hi": "ऐच्छिक भुजा गति",
+          "anchor": [
+            0.72,
+            0.13
+          ]
+        },
+        {
+          "en": "Smooth muscle cells",
+          "hi": "चिकनी पेशी कोशिकाएँ",
+          "anchor": [
+            0.28,
+            0.42
+          ]
+        },
+        {
+          "en": "Involuntary gut movement",
+          "hi": "अनैच्छिक आँत गति",
+          "anchor": [
+            0.7,
+            0.44
+          ]
+        },
+        {
+          "en": "Cardiac muscle fibre",
+          "hi": "हृदय पेशी तंतु",
+          "anchor": [
+            0.28,
+            0.7
+          ]
+        },
+        {
+          "en": "Heart location",
+          "hi": "हृदय का स्थान",
+          "anchor": [
+            0.7,
+            0.7
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_14_neuron.png": {
+      "title_en": "Fig. 3.14",
+      "title_hi": "चित्र 3.14",
+      "study": {
+        "en": "Fig. 3.14 · Structure of a neuron · Follow the five printed labels: dendrites receive signals from other neurons; the cell body contains the nucleus and controls cellular activities; the long axon carries messages away from the cell body; axon terminals pass messages to other cells. The short black arrows in this drawing are label leaders, not nerve-impulse arrows. The segmented wrapping along the axon suggests insulating support, while the chapter’s essential three-part organisation remains dendrites, cell body and axon.",
+        "hi": "चित्र 3.14 · तंत्रिका कोशिका की संरचना · पाँच छपे नामों का अनुसरण कीजिए: द्रुमिकाएँ दूसरी तंत्रिका कोशिकाओं से संकेत ग्रहण करती हैं; कोशिकाकाय में केंद्रक होता है और वह कोशिका-क्रियाओं का नियंत्रण करता है; लंबा अक्षतंतु संदेशों को कोशिकाकाय से दूर ले जाता है; अक्षतंतु-अंत संदेश दूसरी कोशिकाओं तक पहुँचाते हैं। इस चित्र के छोटे काले तीर नाम-निर्देशक हैं, तंत्रिका-आवेग की दिशा नहीं। अक्षतंतु का खंडित आवरण रोधन-सहायता का संकेत देता है; मुख्य तीन भाग द्रुमिकाएँ, कोशिकाकाय और अक्षतंतु हैं।"
+      },
+      "pins": [
+        {
+          "en": "Dendrites",
+          "hi": "द्रुमिकाएँ",
+          "anchor": [
+            0.25,
+            0.35
+          ]
+        },
+        {
+          "en": "Cell body",
+          "hi": "कोशिकाकाय",
+          "anchor": [
+            0.32,
+            0.43
+          ]
+        },
+        {
+          "en": "Nucleus",
+          "hi": "केंद्रक",
+          "anchor": [
+            0.36,
+            0.39
+          ]
+        },
+        {
+          "en": "Axon",
+          "hi": "अक्षतंतु",
+          "anchor": [
+            0.6,
+            0.51
+          ]
+        },
+        {
+          "en": "Axon terminals",
+          "hi": "अक्षतंतु-अंत",
+          "anchor": [
+            0.88,
+            0.48
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_15_musculoskeletal.png": {
+      "title_en": "Fig. 3.15",
+      "title_hi": "चित्र 3.15",
+      "study": {
+        "en": "Fig. 3.15 · Musculoskeletal coordination · The skeleton and skeletal muscles work as one movement system. Bones form levers, joints act as movement regions, and muscles pull through tendons when they contract; muscles cannot push a bone back by lengthening. Antagonistic pairs therefore reverse a movement: one muscle contracts while its partner relaxes. Posture and protection also depend on continuous coordination among bone, cartilage, tendon, ligament and muscle.",
+        "hi": "चित्र 3.15 · कंकाल-पेशी समन्वय · कंकाल और कंकाल पेशियाँ मिलकर गति-तंत्र बनाती हैं। अस्थियाँ उत्तोलक बनती हैं, संधियाँ गति के क्षेत्र होती हैं और पेशियाँ संकुचन पर कंडरा के माध्यम से खींचती हैं; पेशी लंबी होकर अस्थि को वापस धकेल नहीं सकती। इसलिए प्रतिपक्षी पेशी-युग्म गति उलटते हैं: एक पेशी संकुचित होती है तो दूसरी शिथिल होती है। मुद्रा और सुरक्षा भी अस्थि, उपास्थि, कंडरा, स्नायुबंध और पेशी के सतत समन्वय पर निर्भर हैं।"
+      },
+      "pins": [
+        {
+          "en": "Cartilage",
+          "hi": "उपास्थि",
+          "anchor": [
+            0.55,
+            0.1
+          ]
+        },
+        {
+          "en": "Bones",
+          "hi": "अस्थियाँ",
+          "anchor": [
+            0.49,
+            0.26
+          ]
+        },
+        {
+          "en": "Skeletal muscles",
+          "hi": "कंकाल पेशियाँ",
+          "anchor": [
+            0.4,
+            0.25
+          ]
+        },
+        {
+          "en": "Joint",
+          "hi": "संधि",
+          "anchor": [
+            0.59,
+            0.32
+          ]
+        },
+        {
+          "en": "Tendon",
+          "hi": "कंडरा",
+          "anchor": [
+            0.48,
+            0.59
+          ]
+        },
+        {
+          "en": "Ligament",
+          "hi": "स्नायुबंध",
+          "anchor": [
+            0.47,
+            0.75
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_table3_5_body_movements.jpg": {
+      "title_en": "Table 3.5",
+      "title_hi": "तालिका 3.5",
+      "study": {
+        "en": "Activity 3.5 / Table 3.5 · Completing the body-movement grid · For each listed body part—elbow, shoulder, knee, neck, fingers, toes and wrist—mark whether it allows complete rotation, partial rotation, bending, or turning, side-raising and up–down movement. The elbow row is completed as no, no and yes for the first three columns. Test gently within a comfortable range and infer the joint type from the permitted directions; one body part may qualify in more than one descriptive column.",
+        "hi": "गतिविधि 3.5 / तालिका 3.5 · शरीर-गति तालिका पूरी करना · सूचीबद्ध कोहनी, कंधा, घुटना, गर्दन, उँगलियाँ, पैर की उँगलियाँ और कलाई में से प्रत्येक के लिए देखिए कि पूर्ण घूर्णन, आंशिक घूर्णन, मोड़ना या घुमाना, पार्श्व-उठाना तथा ऊपर-नीचे गति में कौन संभव है। कोहनी की पंक्ति के पहले तीन स्तंभों में क्रमशः नहीं, नहीं और हाँ भरा है। आरामदायक सीमा में धीरे जाँचें और संभावित दिशाओं से संधि-प्रकार का अनुमान लगाएँ; एक भाग एक से अधिक वर्णन-स्तंभ में आ सकता है।"
+      },
+      "pins": [
+        {
+          "en": "Body parts column",
+          "hi": "शरीर-भाग स्तंभ",
+          "anchor": [
+            0.09,
+            0.107
+          ]
+        },
+        {
+          "en": "Complete rotation",
+          "hi": "पूर्ण घूर्णन",
+          "anchor": [
+            0.2,
+            0.107
+          ]
+        },
+        {
+          "en": "Partial rotation",
+          "hi": "आंशिक घूर्णन",
+          "anchor": [
+            0.32,
+            0.107
+          ]
+        },
+        {
+          "en": "Bending",
+          "hi": "मोड़ना",
+          "anchor": [
+            0.44,
+            0.107
+          ]
+        },
+        {
+          "en": "Other movement directions",
+          "hi": "गति की अन्य दिशाएँ",
+          "anchor": [
+            0.72,
+            0.107
+          ]
+        },
+        {
+          "en": "Completed elbow example",
+          "hi": "कोहनी का भरा उदाहरण",
+          "anchor": [
+            0.09,
+            0.256
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_16_joint_types.png": {
+      "title_en": "Fig. 3.16",
+      "title_hi": "चित्र 3.16",
+      "study": {
+        "en": "Fig. 3.16 · Joint types and permitted movement · A ball-and-socket joint, as at the shoulder or hip, allows movement in many planes. A hinge joint, as at the elbow or knee, mainly bends and straightens in one plane. A pivot joint between the upper neck vertebrae allows rotation of the head. Fixed joints between skull bones permit no movement and protect the brain. Classify by observed movement and fit, not by appearance alone.",
+        "hi": "चित्र 3.16 · संधि के प्रकार और संभावित गति · कंधे या कूल्हे की गोल-खल्ली संधि अनेक तलों में गति देती है। कोहनी या घुटने की कब्जा संधि मुख्यतः एक तल में मोड़ और सीधा करने देती है। ऊपरी ग्रीवा-कशेरुकाओं के बीच धुरा संधि सिर का घूर्णन संभव बनाती है। खोपड़ी की अस्थियों के बीच अचल संधियाँ गति नहीं देतीं और मस्तिष्क की रक्षा करती हैं। केवल दिखावट से नहीं, देखी गई गति और जोड़ की बनावट से वर्गीकरण कीजिए।"
+      },
+      "pins": [
+        {
+          "en": "Fixed skull joint",
+          "hi": "खोपड़ी की अचल संधि",
+          "anchor": [
+            0.49,
+            0.1
+          ]
+        },
+        {
+          "en": "Pivot neck joint",
+          "hi": "ग्रीवा की धुरा संधि",
+          "anchor": [
+            0.49,
+            0.18
+          ]
+        },
+        {
+          "en": "Shoulder ball-and-socket",
+          "hi": "कंधे की गोल-खल्ली संधि",
+          "anchor": [
+            0.56,
+            0.25
+          ]
+        },
+        {
+          "en": "Elbow hinge joint",
+          "hi": "कोहनी की कब्जा संधि",
+          "anchor": [
+            0.41,
+            0.38
+          ]
+        },
+        {
+          "en": "Hip ball-and-socket",
+          "hi": "कूल्हे की गोल-खल्ली संधि",
+          "anchor": [
+            0.55,
+            0.46
+          ]
+        },
+        {
+          "en": "Knee hinge joint",
+          "hi": "घुटने की कब्जा संधि",
+          "anchor": [
+            0.43,
+            0.62
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_17_indian_dance.jpg": {
+      "title_en": "Fig. 3.17",
+      "title_hi": "चित्र 3.17",
+      "study": {
+        "en": "Pause and Ponder · Classical and folk dance poses of India · This horizontal gallery presents different dancers and dance traditions, not consecutive frames of one performer. Compare neck, shoulder, elbow, wrist, hip, knee and ankle positions across the poses: several joints act together while balance and expression are maintained. Identify where hinge-like bending, head rotation and multiaxial limb movement occur, and remember that every artistic pose still respects anatomical joint limits.",
+        "hi": "विचार कीजिए · भारत के शास्त्रीय और लोक नृत्यों की मुद्राएँ · यह क्षैतिज पट्टी अलग-अलग नर्तकों और नृत्य-परंपराओं का संग्रह है, एक ही नर्तक के क्रमिक चरण नहीं। मुद्राओं में गर्दन, कंधे, कोहनी, कलाई, कूल्हे, घुटने और टखनों की तुलना कीजिए: संतुलन और अभिव्यक्ति बनाए रखते हुए कई संधियाँ साथ काम करती हैं। कब्जा जैसा मोड़, सिर का घूर्णन और अंगों की बहुदिशीय गति कहाँ है, पहचानिए; हर कलात्मक मुद्रा भी संधियों की शारीरिक सीमा में ही रहती है।"
+      },
+      "pins": [
+        {
+          "en": "Classical dance pose",
+          "hi": "शास्त्रीय नृत्य मुद्रा",
+          "anchor": [
+            0.1,
+            0.48
+          ]
+        },
+        {
+          "en": "Folk dance pose",
+          "hi": "लोक नृत्य मुद्रा",
+          "anchor": [
+            0.52,
+            0.48
+          ]
+        },
+        {
+          "en": "Group dance pose",
+          "hi": "सामूहिक नृत्य मुद्रा",
+          "anchor": [
+            0.88,
+            0.48
+          ]
+        },
+        {
+          "en": "Head and neck position",
+          "hi": "सिर और गर्दन की स्थिति",
+          "anchor": [
+            0.15,
+            0.18
+          ]
+        },
+        {
+          "en": "Coordinated arm gesture",
+          "hi": "समन्वित भुजा-भंगिमा",
+          "anchor": [
+            0.66,
+            0.33
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_18_surya_namaskar.png": {
+      "title_en": "Fig. 3.18",
+      "title_hi": "चित्र 3.18",
+      "study": {
+        "en": "Fig. 3.18 · Surya Namaskar sequence · The twelve illustrated positions link breathing with controlled bending, extension, balance and support. Across the sequence, muscles lengthen or contract around mobile joints while the trunk and limbs share load. Practise slowly with suitable guidance and stop if there is pain; an illustration is not medical clearance for every body. Scientifically, use the sequence to trace changing joint angles and the coordinated work of musculoskeletal tissues.",
+        "hi": "चित्र 3.18 · सूर्य नमस्कार क्रम · बारह दर्शाई मुद्राएँ श्वास को नियंत्रित मोड़, विस्तार, संतुलन और भार-सहने से जोड़ती हैं। क्रम में चल संधियों के चारों ओर पेशियाँ खिंचती या संकुचित होती हैं और धड़ व अंग भार बाँटते हैं। उपयुक्त मार्गदर्शन में धीरे अभ्यास करें और दर्द होने पर रुकें; चित्र हर शरीर के लिए चिकित्सकीय अनुमति नहीं है। वैज्ञानिक रूप से बदलते संधि-कोणों और कंकाल-पेशी ऊतकों के समन्वित कार्य को इसमें देखिए।"
+      },
+      "pins": [
+        {
+          "en": "Pose 1: prayer stance",
+          "hi": "मुद्रा 1: प्रणाम स्थिति",
+          "anchor": [
+            0.46,
+            0.2
+          ]
+        },
+        {
+          "en": "Pose 2: raised arms",
+          "hi": "मुद्रा 2: ऊपर उठी भुजाएँ",
+          "anchor": [
+            0.6,
+            0.18
+          ]
+        },
+        {
+          "en": "Pose 3: forward bend",
+          "hi": "मुद्रा 3: अग्र मोड़",
+          "anchor": [
+            0.72,
+            0.27
+          ]
+        },
+        {
+          "en": "Pose 4: low lunge",
+          "hi": "मुद्रा 4: निम्न अश्व मुद्रा",
+          "anchor": [
+            0.9,
+            0.46
+          ]
+        },
+        {
+          "en": "Pose 5: right inverted V",
+          "hi": "मुद्रा 5: दायाँ पर्वताकार रूप",
+          "anchor": [
+            0.83,
+            0.64
+          ]
+        },
+        {
+          "en": "Pose 6: low body support",
+          "hi": "मुद्रा 6: निम्न काय आधार",
+          "anchor": [
+            0.68,
+            0.8
+          ]
+        },
+        {
+          "en": "Pose 7: cobra extension",
+          "hi": "मुद्रा 7: भुजंग विस्तार",
+          "anchor": [
+            0.5,
+            0.84
+          ]
+        },
+        {
+          "en": "Pose 8: left inverted V",
+          "hi": "मुद्रा 8: बायाँ पर्वताकार रूप",
+          "anchor": [
+            0.31,
+            0.75
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_scientist_fc_steward.jpg": {
+      "title_en": "F. C. Steward",
+      "title_hi": "एफ. सी. स्टीवर्ड",
+      "study": {
+        "en": "Meet a Scientist · F. C. Steward · Frederick Campion Steward’s tissue-culture experiments with carrot cells provided classic evidence for cellular totipotency. Cells taken from differentiated carrot tissue could be cultured and induced to form whole plants when supplied with appropriate nutrients and growth conditions. The result showed that differentiation does not necessarily erase the genetic information needed for development, and it laid foundations for modern plant propagation and biotechnology.",
+        "hi": "वैज्ञानिक से मिलिए · एफ. सी. स्टीवर्ड · फ्रेडरिक कैम्पियन स्टीवर्ड के गाजर-कोशिका ऊतक-संवर्धन प्रयोगों ने कोशिकीय पूर्णक्षमता के लिए प्रसिद्ध प्रमाण दिए। विभेदित गाजर ऊतक से ली कोशिकाओं को उपयुक्त पोषक और वृद्धि-दशाएँ देने पर उनसे पूरे पौधे विकसित किए जा सके। परिणाम ने दिखाया कि विभेदन से विकास के लिए आवश्यक आनुवंशिक सूचना अनिवार्यतः मिट नहीं जाती और इससे आधुनिक पादप-प्रवर्धन व जैव-प्रौद्योगिकी की नींव मजबूत हुई।"
+      },
+      "pins": [
+        {
+          "en": "F. C. Steward",
+          "hi": "एफ. सी. स्टीवर्ड",
+          "anchor": [
+            0.5,
+            0.4
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_19_carrot_regeneration.png": {
+      "title_en": "Fig. 3.19",
+      "title_hi": "चित्र 3.19",
+      "study": {
+        "en": "Fig. 3.19 · Regenerating a carrot plant · Read left to right: small carrot explants are placed on a nutrient medium, cells divide and can form an embryonic plant or callus-derived plantlet, the plantlet develops on agar and is then transferred to soil to grow into an adult plant. Suitable sterile nutrients, hormones and conditions are essential. The sequence demonstrates totipotency—the capacity of a differentiated living plant cell, under suitable conditions, to regenerate a whole plant.",
+        "hi": "चित्र 3.19 · गाजर के पौधे का पुनर्जनन · बाएँ से दाएँ पढ़िए: गाजर के छोटे ऊतक-खंड पोषक माध्यम पर रखे जाते हैं, कोशिकाएँ विभाजित होकर भ्रूणीय पौध या कैलस से पौधिका बना सकती हैं, पौधिका अगार पर विकसित होकर फिर मिट्टी में जाकर वयस्क पौधा बनती है। उपयुक्त बाँझ पोषक तत्व, वृद्धि-नियामक और दशाएँ आवश्यक हैं। यह क्रम पूर्णक्षमता दर्शाता है—उपयुक्त दशाओं में किसी विभेदित जीवित पादप कोशिका से पूरे पौधे का पुनर्जनन हो सकता है।"
+      },
+      "pins": [
+        {
+          "en": "Carrot root explant",
+          "hi": "गाजर-मूल ऊतक-खंड",
+          "anchor": [
+            0.09,
+            0.19
+          ]
+        },
+        {
+          "en": "Two-milligram fragments",
+          "hi": "दो मिलीग्राम खंड",
+          "anchor": [
+            0.2,
+            0.25
+          ]
+        },
+        {
+          "en": "Stirred suspension culture",
+          "hi": "विलोडित निलंबन संवर्धन",
+          "anchor": [
+            0.09,
+            0.44
+          ]
+        },
+        {
+          "en": "Dividing single cells",
+          "hi": "विभाजित एकल कोशिकाएँ",
+          "anchor": [
+            0.32,
+            0.44
+          ]
+        },
+        {
+          "en": "Embryonic plant",
+          "hi": "भ्रूणीय पौधा",
+          "anchor": [
+            0.5,
+            0.4
+          ]
+        },
+        {
+          "en": "Agar-grown plantlet",
+          "hi": "अगार पर पौधिका",
+          "anchor": [
+            0.68,
+            0.35
+          ]
+        },
+        {
+          "en": "Soil-grown adult plant",
+          "hi": "मिट्टी में वयस्क पौधा",
+          "anchor": [
+            0.87,
+            0.38
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_table3_6_culture_conditions.jpg": {
+      "title_en": "Table 3.6",
+      "title_hi": "तालिका 3.6",
+      "study": {
+        "en": "Table 3.6 · Comparing plant tissue-culture conditions · Only one of the three printed treatments has both light and air present together with a liquid nutrient medium, and that row reports a 20% increase in fresh weight from the initial weight. Light without air on a solid nutrient medium reduces fresh weight; air and liquid nutrients without light also reduce it. Compare all columns together: light, aeration and medium state interact, so the 20% response cannot be assigned to any single condition alone.",
+        "hi": "तालिका 3.6 · पादप ऊतक-संवर्धन दशाओं की तुलना · छपे तीन उपचारों में केवल एक में द्रव पोषक माध्यम के साथ प्रकाश और वायु दोनों उपस्थित हैं, और उसी पंक्ति में प्रारंभिक भार से ताज़े भार में 20% वृद्धि बताई गई है। ठोस पोषक माध्यम पर वायु के बिना प्रकाश होने से ताज़ा भार घटता है; प्रकाश के बिना वायु और द्रव पोषक तत्व होने पर भी वह घटता है। सभी स्तंभ साथ पढ़िए: प्रकाश, वायु-उपलब्धता और माध्यम की अवस्था परस्पर क्रिया करते हैं, इसलिए 20% अनुक्रिया किसी एक दशा को नहीं दी जा सकती।"
+      },
+      "pins": [
+        {
+          "en": "Conditions header",
+          "hi": "उपचार-दशाएँ शीर्षक",
+          "anchor": [
+            0.1,
+            0.08
+          ]
+        },
+        {
+          "en": "Light and air columns",
+          "hi": "प्रकाश और वायु स्तंभ",
+          "anchor": [
+            0.1,
+            0.282
+          ]
+        },
+        {
+          "en": "Solid-medium treatment",
+          "hi": "ठोस माध्यम उपचार",
+          "anchor": [
+            0.5,
+            0.484
+          ]
+        },
+        {
+          "en": "Light plus air: 20% increase",
+          "hi": "प्रकाश और वायु: 20% वृद्धि",
+          "anchor": [
+            0.8,
+            0.695
+          ]
+        },
+        {
+          "en": "No-light treatment",
+          "hi": "प्रकाश-रहित उपचार",
+          "anchor": [
+            0.5,
+            0.893
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_20_crown_gall.jpg": {
+      "title_en": "Fig. 3.20",
+      "title_hi": "चित्र 3.20",
+      "study": {
+        "en": "Fig. 3.20 · Crown gall · The swollen, irregular outgrowth near the plant’s stem base is a crown gall, a plant tumour associated with infection by Agrobacterium tumefaciens. Bacterial transfer of genetic material alters host-cell growth control, causing unusual cell division and enlargement. It differs from normal wound healing or an organised lateral branch. Recognising the example connects regulated meristematic activity with what can happen when plant growth signals lose normal control.",
+        "hi": "चित्र 3.20 · क्राउन गॉल · तने के आधार के पास फूला, अनियमित उभार क्राउन गॉल है—यह ऐग्रोबैक्टीरियम ट्यूमेफेशिएन्स संक्रमण से जुड़ा पादप अर्बुद है। जीवाणु द्वारा आनुवंशिक पदार्थ के स्थानांतरण से पोषी कोशिका के वृद्धि-नियंत्रण में बदलाव आता है और असामान्य विभाजन व आकार-वृद्धि होती है। यह सामान्य क्षत-पूर्ति या संगठित पार्श्व शाखा से भिन्न है। यह उदाहरण नियंत्रित विभज्योतक क्रिया को उस स्थिति से जोड़ता है जब पादप वृद्धि-संकेत सामान्य नियंत्रण खो देते हैं।"
+      },
+      "pins": [
+        {
+          "en": "Tumour-like crown gall",
+          "hi": "अर्बुद-सा क्राउन गॉल",
+          "anchor": [
+            0.55,
+            0.55
+          ]
+        },
+        {
+          "en": "Surrounding stem bark",
+          "hi": "आसपास की तने की छाल",
+          "anchor": [
+            0.74,
+            0.3
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_21_jumps.jpg": {
+      "title_en": "Fig. 3.21",
+      "title_hi": "चित्र 3.21",
+      "study": {
+        "en": "Fig. 3.21 · Comparing two jump preparations · The illustration contrasts a low squat-like position with bent knees and ankles and an upright straight-leg position, not flight phases of a jump. Exercise 4 asks you to compare a small straight-leg jump, keeping knees and ankles stiff, with a normal jump in which those joints bend naturally. Record ankle, knee and hip positions before take-off and on landing. Use only a gentle jump on a safe surface; do not force repeated stiff-legged landings.",
+        "hi": "चित्र 3.21 · दो कूदों की तैयारी की तुलना · चित्र घुटनों और टखनों के मुड़े होने पर उकड़ूँ-सी स्थिति और सीधे पैरों की खड़ी स्थिति दिखाता है; यह कूद के आकाशीय चरण नहीं हैं। अभ्यास 4 में टखने और घुटने अकड़ाए रखकर की गई छोटी सीधी-टाँग कूद की तुलना उन जोड़ों के स्वाभाविक मुड़ने वाली सामान्य कूद से करनी है। उछाल से पहले और उतरते समय टखने, घुटने तथा कूल्हे की स्थिति लिखिए। सुरक्षित जगह केवल हल्की कूद करें; अकड़े पैरों से बार-बार ज़ोर से न उतरें।"
+      },
+      "pins": [
+        {
+          "en": "Bent-knee preparation",
+          "hi": "घुटने मोड़कर तैयारी",
+          "anchor": [
+            0.25,
+            0.66
+          ]
+        },
+        {
+          "en": "Straight-leg preparation",
+          "hi": "सीधे पैरों से तैयारी",
+          "anchor": [
+            0.66,
+            0.42
+          ]
+        },
+        {
+          "en": "Ankle, knee and hip alignment",
+          "hi": "टखने, घुटने और कूल्हे का संयोजन",
+          "anchor": [
+            0.66,
+            0.66
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_table3_7_teak_rings.jpg": {
+      "title_en": "Table 3.7",
+      "title_hi": "तालिका 3.7",
+      "study": {
+        "en": "Table 3.7 · Teak age, trunk diameter and annual rings · The six records pair age 5, 10, 20, 25, 30 and 40 years with diameters at breast height of 4, 8, 24, 28, 32 and 40 cm respectively; the listed annual-ring counts equal the stated ages. Thus ring count supports the age estimate in these samples, while diameter increases unevenly rather than by a fixed amount each year. Plot or compare both variables, and do not assume this one dataset is universal for every teak tree.",
+        "hi": "तालिका 3.7 · सागौन की आयु, तने का व्यास और वार्षिक वलय · छह अभिलेखों में 5, 10, 20, 25, 30 और 40 वर्ष की आयु के साथ छाती-ऊँचाई पर व्यास क्रमशः 4, 8, 24, 28, 32 और 40 सेमी है; दी गई वार्षिक-वलय संख्या बताई आयु के बराबर है। अतः इन नमूनों में वलय-गिनती आयु-अनुमान की पुष्टि करती है, जबकि व्यास हर वर्ष समान मात्रा से नहीं बढ़ता। दोनों चरों की तुलना या आलेख बनाइए और इस एक आँकड़ा-समूह को हर सागौन वृक्ष के लिए सार्वभौमिक न मानिए।"
+      },
+      "pins": [
+        {
+          "en": "Tree age column",
+          "hi": "वृक्ष-आयु स्तंभ",
+          "anchor": [
+            0.29,
+            0.138
+          ]
+        },
+        {
+          "en": "Diameter at breast height",
+          "hi": "छाती-ऊँचाई पर व्यास",
+          "anchor": [
+            0.56,
+            0.138
+          ]
+        },
+        {
+          "en": "Annual-ring count",
+          "hi": "वार्षिक-वलय संख्या",
+          "anchor": [
+            0.84,
+            0.138
+          ]
+        },
+        {
+          "en": "Five-year record",
+          "hi": "पाँच वर्ष का अभिलेख",
+          "anchor": [
+            0.29,
+            0.326
+          ]
+        },
+        {
+          "en": "Forty-year record",
+          "hi": "चालीस वर्ष का अभिलेख",
+          "anchor": [
+            0.29,
+            0.941
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_22_debarking.jpg": {
+      "title_en": "Fig. 3.22",
+      "title_hi": "चित्र 3.22",
+      "study": {
+        "en": "Fig. 3.22 · Severe elephant debarking · The photograph records an elephant stripping and eating nutrient-rich tree bark, not a classroom bark-peeling demonstration. Bark loss removes surface protection and damages secondary phloem, interrupting downward food transport. Deeper injury can reach vascular cambium and xylem, threatening girth growth and upward water transport, especially if damage encircles the trunk. State which tissues and depth of damage you assume before predicting whether the tree can survive.",
+        "hi": "चित्र 3.22 · हाथी द्वारा गंभीर छाल-क्षति · चित्र पोषक तत्वों से भरपूर छाल खाने के लिए हाथी द्वारा उसे उतारने का अभिलेख है, कक्षा का छाल-छीलने का प्रदर्शन नहीं। छाल जाने से सतही सुरक्षा हटती और द्वितीयक फ्लोएम क्षतिग्रस्त होकर भोजन का नीचे परिवहन बाधित हो सकता है। गहरी चोट संवहनी केम्बियम और दारू तक पहुँचे तो मोटाई-वृद्धि और जल का ऊपर परिवहन भी खतरे में आता है, विशेषकर क्षति पूरे तने को घेर ले। वृक्ष के बचने का अनुमान लगाने से पहले क्षतिग्रस्त ऊतक और चोट की गहराई की अपनी कल्पना स्पष्ट कीजिए।"
+      },
+      "pins": [
+        {
+          "en": "Exposed trunk tissue",
+          "hi": "खुला तने का ऊतक",
+          "anchor": [
+            0.23,
+            0.55
+          ]
+        },
+        {
+          "en": "Elephant tusk stripping bark",
+          "hi": "छाल उतारता हाथी दाँत",
+          "anchor": [
+            0.35,
+            0.49
+          ]
+        },
+        {
+          "en": "Remaining outer bark",
+          "hi": "शेष बाहरी छाल",
+          "anchor": [
+            0.18,
+            0.2
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_23_sugarcane.jpg": {
+      "title_en": "Fig. 3.23",
+      "title_hi": "चित्र 3.23",
+      "study": {
+        "en": "Fig. 3.23 · Sugarcane stems and nodes · This photograph shows standing sugarcane stems with visible nodes; it is not a sprouting time-lapse and does not label the exercise’s two cutting types. In Exercise 10, compare cuttings with and without nodes: a node-bearing cutting can sprout from its bud, whereas a nodeless internode cannot form the new shoot. Keep cutting length, moisture, light, temperature and planting conditions alike, then measure sprouting to test the role of nodes.",
+        "hi": "चित्र 3.23 · गन्ने के तने और पर्व · चित्र दिखते पर्वों वाले खड़े गन्ने के तने दिखाता है; यह अंकुरण का समय-क्रम नहीं है और अभ्यास के दोनों प्रकार की कलमों को अलग नाम नहीं देता। अभ्यास 10 में पर्व वाली और पर्व रहित कलमों की तुलना कीजिए: पर्व वाली कलम अपनी कलिका से अंकुरित हो सकती है, जबकि पर्व रहित पर्वांतर नया प्ररोह नहीं बना सकता। कलम की लंबाई, नमी, प्रकाश, तापमान और रोपण-दशाएँ समान रखकर अंकुरण मापें और पर्व की भूमिका जाँचें।"
+      },
+      "pins": [
+        {
+          "en": "Sugarcane node",
+          "hi": "गन्ने का पर्व",
+          "anchor": [
+            0.24,
+            0.49
+          ]
+        },
+        {
+          "en": "Internode between nodes",
+          "hi": "पर्वों के बीच पर्वांतर",
+          "anchor": [
+            0.24,
+            0.28
+          ]
+        },
+        {
+          "en": "Standing sugarcane stems",
+          "hi": "खड़े गन्ने के तने",
+          "anchor": [
+            0.7,
+            0.48
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_24_tendon.jpg": {
+      "title_en": "Fig. 3.24",
+      "title_hi": "चित्र 3.24",
+      "study": {
+        "en": "Journey Beyond / Fig. 3.24 · Feeling an ankle tendon move · Sit with both feet flat on the floor and place your fingers gently on the back of one ankle, just above the heel, as shown. Point your toes down and then up; the firm band moving under your fingers is the Achilles tendon, which connects calf muscles to the heel bone. Use light touch only and stop if there is pain. This observation links tendon structure with force transmission across the ankle, not medical diagnosis.",
+        "hi": "आगे की यात्रा / चित्र 3.24 · टखने के कंडरा की गति अनुभव करना · दोनों पैर जमीन पर समतल रखकर बैठें और चित्र के अनुसार उँगलियाँ एक टखने के पिछले भाग पर एड़ी के ठीक ऊपर धीरे से रखें। पैर की उँगलियों को नीचे और फिर ऊपर की ओर करें; उँगलियों के नीचे चलने वाला दृढ़ बंधन अकिलीज़ कंडरा है, जो पिंडली की पेशियों को एड़ी की अस्थि से जोड़ता है। केवल हल्का स्पर्श करें और दर्द हो तो रुक जाएँ। यह अवलोकन कंडरा को टखने पर बल-संचरण से जोड़ता है, चिकित्सकीय निदान से नहीं।"
+      },
+      "pins": [
+        {
+          "en": "Gentle palpation",
+          "hi": "हल्के स्पर्श से जाँच",
+          "anchor": [
+            0.7,
+            0.67
+          ]
+        },
+        {
+          "en": "Achilles tendon region",
+          "hi": "पिंडली-कंडरा क्षेत्र",
+          "anchor": [
+            0.66,
+            0.55
+          ]
+        },
+        {
+          "en": "Toes moved down and up",
+          "hi": "पैर की उँगलियाँ नीचे और ऊपर",
+          "anchor": [
+            0.13,
+            0.73
+          ]
+        }
+      ]
+    },
+    "rx/c9_tissues_fig3_25_tribal_dance.jpg": {
+      "title_en": "Fig. 3.25",
+      "title_hi": "चित्र 3.25",
+      "study": {
+        "en": "Fig. 3.25 · Tribal dance and coordinated movement · The dancers demonstrate rhythmic steps, turns and gestures performed as a group. Each sequence depends on sensory input, nervous coordination, skeletal support and repeated muscle contraction around several joints. Observe weight transfer and balance as feet contact the ground, as well as coordinated arm positions. The cultural performance provides a real-world example of tissues and organ systems working together, not merely a list of isolated anatomical terms.",
+        "hi": "चित्र 3.25 · जनजातीय नृत्य और समन्वित गति · नर्तक समूह में लयबद्ध पग, घूमने और हाव-भाव प्रस्तुत करते हैं। प्रत्येक क्रम संवेदी सूचना, तंत्रिका समन्वय, कंकालीय आधार और कई संधियों के चारों ओर बार-बार पेशी-संकुचन पर निर्भर है। जमीन से पैरों का संपर्क होने पर भार-स्थानांतरण और संतुलन तथा भुजाओं की समन्वित मुद्राएँ देखिए। यह सांस्कृतिक प्रस्तुति अलग-अलग शारीरिक शब्दों की सूची नहीं, ऊतकों और अंग-तंत्रों के साथ काम करने का वास्तविक उदाहरण है।"
+      },
+      "pins": [
+        {
+          "en": "Coordinated dancers",
+          "hi": "समन्वित नर्तक",
+          "anchor": [
+            0.3,
+            0.5
+          ]
+        },
+        {
+          "en": "Drummers and rhythm",
+          "hi": "ढोलवादक और लय",
+          "anchor": [
+            0.87,
+            0.55
+          ]
+        },
+        {
+          "en": "Footwork and balance",
+          "hi": "पैरों की मुद्रा और संतुलन",
+          "anchor": [
+            0.3,
+            0.74
+          ]
+        },
+        {
+          "en": "Arm gestures",
+          "hi": "भुजा-भंगिमाएँ",
+          "anchor": [
+            0.57,
+            0.4
+          ]
+        }
+      ]
+    }
+  }
+}
