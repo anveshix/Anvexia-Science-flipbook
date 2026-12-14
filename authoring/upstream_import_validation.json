@@ -1,0 +1,389 @@
+{
+  "command": "python3 tools/import_realistic_plates.py /path/to/ifinite-horizon --check",
+  "plateStoreSha256": "4c253a86804a963139aa30e9105e6d448954034c2da148dc0db2abda30b68c60",
+  "policy": "Existing register and curated chapter placements are authoritative. Adopt drift only through a reviewed chapter-specific migration.",
+  "postCheckTreeIdentical": true,
+  "registerSha256": "ec2c4f1e54ed263dc1a1e636fb1a384c2cf8fae7aa490872834fdc0ede03bee2",
+  "report": {
+    "activePlates": 443,
+    "byteDrift": [
+      {
+        "plate": "rx/human_evolution.webp",
+        "registeredSha256": "2c1112bca247021e54e18286e92221d1b80fbd855f2aaa5c9ab38cde975b4431",
+        "upstreamSha256": "ed289a55d6bedad3d3f98517e309fa32bc4da52d885cfde2928d35788e93c4da"
+      }
+    ],
+    "chapters": 33,
+    "filenameCollisions": [
+      {
+        "plate": "rx/diffusion.webp",
+        "registeredSha256": "0a7db6c3c90fa7283c8da7377a070cf5ee6f3b3699c46e02577c14421a096763",
+        "upstreamSha256": "8ca9d2e3e5c9fb5098b8173504250f8dda9b3ecbb542be6361d1e5a45de08aa8"
+      }
+    ],
+    "labelDrift": [
+      {
+        "plate": "rx/absorption_roots.webp",
+        "registeredLabels": 5,
+        "upstreamLabels": 5
+      },
+      {
+        "plate": "rx/decomposition.webp",
+        "registeredLabels": 5,
+        "upstreamLabels": 5
+      },
+      {
+        "plate": "rx/nervous_system--1.webp",
+        "registeredLabels": 5,
+        "upstreamLabels": 5
+      },
+      {
+        "plate": "rx/tissue_nervous.webp",
+        "registeredLabels": 5,
+        "upstreamLabels": 5
+      },
+      {
+        "plate": "rx/transpiration.webp",
+        "registeredLabels": 5,
+        "upstreamLabels": 5
+      }
+    ],
+    "managedExclusiveUpstream": 4,
+    "mappedSections": 345,
+    "placementCandidates": [
+      {
+        "chapter": "c9_atom",
+        "newFile": false,
+        "plate": "rx/atom.webp",
+        "reference": "class9/chemistry/atom",
+        "section": "8.1"
+      },
+      {
+        "chapter": "c9_atom",
+        "newFile": false,
+        "plate": "rx/atom.webp",
+        "reference": "class9/chemistry/atom",
+        "section": "8.7"
+      },
+      {
+        "chapter": "c9_atomic_foundations",
+        "newFile": false,
+        "plate": "rx/atom.webp",
+        "reference": "class9/chemistry/atom",
+        "section": "9.3"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/bacteriophage_virus.webp",
+        "reference": "class9/biology/bacteriophage_virus",
+        "section": "2.3"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/bioreactor_growth_curve.webp",
+        "reference": "class9/biology/bioreactor_growth_curve",
+        "section": "2.11"
+      },
+      {
+        "chapter": "c9_reproduction9",
+        "newFile": false,
+        "plate": "rx/budding_hydra.webp",
+        "reference": "class10/biology/budding_hydra",
+        "section": "11.2"
+      },
+      {
+        "chapter": "c9_atom",
+        "newFile": false,
+        "plate": "rx/cathode_canal_rays.webp",
+        "reference": "class9/chemistry/cathode_canal_rays",
+        "section": "8.3"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_animal.webp",
+        "reference": "class9/biology/cell_animal",
+        "section": "2.2"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_cycle_division--3.webp",
+        "reference": "class10/biology/cell_cycle_division#3",
+        "section": "2.9"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_cycle_division--4.webp",
+        "reference": "class10/biology/cell_cycle_division#4",
+        "section": "2.9"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": true,
+        "plate": "rx/cell_cycle_division--6.webp",
+        "reference": "class10/biology/cell_cycle_division#6",
+        "section": "2.9"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_cycle_division.webp",
+        "reference": "class10/biology/cell_cycle_division",
+        "section": "2.9"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_membrane--1.webp",
+        "reference": "class9/biology/cell_membrane#1",
+        "section": "2.4"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_membrane--2.webp",
+        "reference": "class9/biology/cell_membrane#2",
+        "section": "2.4"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_membrane.webp",
+        "reference": "class9/biology/cell_membrane",
+        "section": "2.4"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_mitochondria.webp",
+        "reference": "class9/biology/cell_mitochondria",
+        "section": "2.7"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_nucleus.webp",
+        "reference": "class9/biology/cell_nucleus",
+        "section": "2.6"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_organelles.webp",
+        "reference": "class9/biology/cell_organelles",
+        "section": "2.8"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_plant.webp",
+        "reference": "class9/biology/cell_plant",
+        "section": "2.2"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/cell_plant.webp",
+        "reference": "class9/biology/cell_plant",
+        "section": "2.5"
+      },
+      {
+        "chapter": "c9_atom",
+        "newFile": false,
+        "plate": "rx/chemical_bonding_lewis.webp",
+        "reference": "class9/chemistry/chemical_bonding_lewis",
+        "section": "8.10"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/chromosome_structure.webp",
+        "reference": "class10/biology/chromosome_structure",
+        "section": "2.6"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/compound_microscope.webp",
+        "reference": "class9/biology/compound_microscope",
+        "section": "2.1"
+      },
+      {
+        "chapter": "c9_atomic_foundations",
+        "newFile": false,
+        "plate": "rx/covalent.webp",
+        "reference": "class10/chemistry/covalent",
+        "section": "9.5"
+      },
+      {
+        "chapter": "c9_sound",
+        "newFile": true,
+        "plate": "rx/echo_sonar.webp",
+        "reference": "class9/physics/echo_sonar",
+        "section": "10.8.1"
+      },
+      {
+        "chapter": "c9_reproduction9",
+        "newFile": false,
+        "plate": "rx/flower.webp",
+        "reference": "class9/biology/flower",
+        "section": "11.4"
+      },
+      {
+        "chapter": "c9_reproduction9",
+        "newFile": false,
+        "plate": "rx/flower.webp",
+        "reference": "class9/biology/flower",
+        "section": "11.5"
+      },
+      {
+        "chapter": "c9_work_energy",
+        "newFile": false,
+        "plate": "rx/hookes_law_spring.webp",
+        "reference": "class9/physics/hookes_law_spring",
+        "section": "7.4"
+      },
+      {
+        "chapter": "c9_atom",
+        "newFile": false,
+        "plate": "rx/hydrogen_line_spectrum.webp",
+        "reference": "class9/chemistry/hydrogen_line_spectrum",
+        "section": "8.6"
+      },
+      {
+        "chapter": "c9_atomic_foundations",
+        "newFile": false,
+        "plate": "rx/ionic_bond_nacl.webp",
+        "reference": "class10/chemistry/ionic_bond_nacl",
+        "section": "9.6"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/microscope_resolution.webp",
+        "reference": "class9/biology/microscope_resolution",
+        "section": "2.1"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/osmosis_tonicity.webp",
+        "reference": "class9/biology/osmosis_tonicity",
+        "section": "2.4"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/photosynthesis.webp",
+        "reference": "class10/biology/photosynthesis",
+        "section": "2.7"
+      },
+      {
+        "chapter": "c9_cell",
+        "newFile": false,
+        "plate": "rx/recombinant_insulin.webp",
+        "reference": "class9/biology/recombinant_insulin",
+        "section": "2.11"
+      },
+      {
+        "chapter": "c9_reproduction9",
+        "newFile": false,
+        "plate": "rx/reproductive_system.webp",
+        "reference": "class10/biology/reproductive_system",
+        "section": "11.7"
+      },
+      {
+        "chapter": "c9_atom",
+        "newFile": false,
+        "plate": "rx/rutherford_vs_bohr.webp",
+        "reference": "class9/chemistry/rutherford_vs_bohr",
+        "section": "8.5"
+      },
+      {
+        "chapter": "c9_atom",
+        "newFile": false,
+        "plate": "rx/rutherford_vs_bohr.webp",
+        "reference": "class9/chemistry/rutherford_vs_bohr",
+        "section": "8.6"
+      },
+      {
+        "chapter": "c9_reproduction9",
+        "newFile": false,
+        "plate": "rx/seeds_germination.webp",
+        "reference": "class9/biology/seeds_germination",
+        "section": "11.6"
+      },
+      {
+        "chapter": "c9_work_energy",
+        "newFile": false,
+        "plate": "rx/simple_machines.webp",
+        "reference": "class9/physics/simple_machines",
+        "section": "7.8"
+      },
+      {
+        "chapter": "c9_sound",
+        "newFile": false,
+        "plate": "rx/sound--1.webp",
+        "reference": "class9/physics/sound#1",
+        "section": "10.7"
+      },
+      {
+        "chapter": "c9_sound",
+        "newFile": false,
+        "plate": "rx/sound--2.webp",
+        "reference": "class9/physics/sound#2",
+        "section": "10.8"
+      },
+      {
+        "chapter": "c9_sound",
+        "newFile": false,
+        "plate": "rx/sound.webp",
+        "reference": "class9/physics/sound",
+        "section": "10.3"
+      },
+      {
+        "chapter": "c9_reproduction9",
+        "newFile": false,
+        "plate": "rx/vegetative_propagation.webp",
+        "reference": "class10/biology/vegetative_propagation",
+        "section": "11.3"
+      },
+      {
+        "chapter": "c9_work_energy",
+        "newFile": false,
+        "plate": "rx/work_energy.webp",
+        "reference": "class9/physics/work_energy",
+        "section": "7.1"
+      },
+      {
+        "chapter": "c9_work_energy",
+        "newFile": false,
+        "plate": "rx/work_energy.webp",
+        "reference": "class9/physics/work_energy",
+        "section": "7.3"
+      },
+      {
+        "chapter": "c9_work_energy",
+        "newFile": false,
+        "plate": "rx/work_energy.webp",
+        "reference": "class9/physics/work_energy",
+        "section": "7.6"
+      }
+    ],
+    "unavailable": [],
+    "unchangedUpstream": 151,
+    "upstreamCredited": 161
+  },
+  "result": "REFUSED_BEFORE_WRITE",
+  "schema": "anvexia/upstream-import-validation/v1",
+  "upstream": {
+    "branch": "main",
+    "commit": "d62cc33a60b4bee8264ebada96e04a8c5eb5415e",
+    "repo": "anveshix/ifinite-horizon"
+  },
+  "validatedAt": "2026-12-13"
+}

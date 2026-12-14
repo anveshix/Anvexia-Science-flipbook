@@ -1,71 +1,76 @@
 #!/usr/bin/env python3
-"""Verify every realistic 2D plate and maintain the plate approval register.
+"""Verify active plates and reconcile explicit owner-approval state.
 
-Approval in this repository means: a plate is technically verified — it is a
-decodable WebP with a known size, a unique content hash, a mapping to at least
-one runtime section, and in-bounds bilingual labels — and it has been approved
-by the repository owner. It is NOT a claim of scientific, medical or teacher
-review; that remains a separate track.
+Technical verification, owner approval, teacher review and distribution
+clearance are independent. Running this script never grants human approval:
+an approval is carried forward only for a byte-identical plate already in the
+stored register. New or changed plates remain PENDING until the owner records
+that decision. Native Tissues plates also keep their pixel-overlay review and
+owner distribution-clearance requirement explicit.
 
 Usage:
-    python3 qa/plate_approval.py            # verify and write the register
-    python3 qa/plate_approval.py --check    # verify against the stored register
+    python3 qa/plate_approval.py            # verify and reconcile the register
+    python3 qa/plate_approval.py --check    # verify exact register parity
 """
 from __future__ import annotations
 
 import argparse
-import datetime
 import hashlib
 import json
-import struct
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from plate_formats import image_size
+
 MANIFEST = ROOT / "src/realistic_plates.json"
 PLATE_DIR = ROOT / "assets/2d/rx"
 REGISTER = ROOT / "src/plate_approval.json"
+NATIVE_REGISTER = ROOT / "authoring/tissues_native_plates.json"
 REPORT = ROOT / "docs/PLATE_APPROVAL.md"
-
 EXPECTED_CHAPTERS = 33
-EXPECTED_SECTIONS = 314
-ALLOWED_SIZES = {(1408, 768), (1258, 698), (1376, 768)}
-LABEL_SPACE = (1408, 768)          # every label box is authored in this space
+EXPECTED_SECTIONS = 345
+EXPECTED_PLATES = 443
+ALLOWED_SUFFIXES = {".webp", ".png", ".jpg", ".jpeg"}
 DEVANAGARI = lambda s: any("\u0900" <= c <= "\u097f" for c in s)
 
 
-def webp_size(data: bytes) -> tuple[int, int]:
-    """Return (width, height) from a WebP RIFF header (VP8 / VP8L / VP8X)."""
-    if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
-        raise AssertionError("not a WebP file")
-    i = 12
-    while i + 8 <= len(data):
-        tag = data[i:i + 4]
-        length = struct.unpack("<I", data[i + 4:i + 8])[0]
-        chunk = data[i + 8:i + 8 + length]
-        if tag == b"VP8 ":
-            w, h = struct.unpack("<HH", chunk[6:10])
-            return w & 0x3FFF, h & 0x3FFF
-        if tag == b"VP8L":
-            bits = struct.unpack("<I", chunk[1:5])[0]
-            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
-        if tag == b"VP8X":
-            return (1 + int.from_bytes(chunk[4:7], "little"),
-                    1 + int.from_bytes(chunk[7:10], "little"))
-        i += 8 + length + (length & 1)
-    raise AssertionError("no WebP size chunk")
+def stored_approvals() -> dict[str, dict]:
+    if not REGISTER.exists():
+        return {}
+    old = json.loads(REGISTER.read_text(encoding="utf-8"))
+    out = {}
+    for row in old.get("plates", []):
+        review = row.get("review") or {}
+        if old.get("schema") == "anvexia/plate-approval/v1":
+            approved = bool(old.get("approvedAt") and old.get("approvedBy"))
+            at, by = old.get("approvedAt"), old.get("approvedBy")
+        else:
+            approved = review.get("ownerApproval") == "APPROVED"
+            at, by = review.get("ownerApprovedAt"), review.get("ownerApprovedBy")
+        if approved and at and by and row.get("sha256"):
+            out[row["file"]] = {"sha256": row["sha256"], "ownerApprovedAt": at, "ownerApprovedBy": by}
+    return out
 
 
-def verify() -> dict:
+def verify(prior: dict[str, dict]) -> dict:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    assets = manifest["assets"]
-    labels = manifest["labels"]
-    credits = manifest.get("credits", {})
+    assets, labels = manifest["assets"], manifest["labels"]
+    credits, plate_meta = manifest.get("credits") or {}, manifest.get("plateMeta") or {}
+    retired = set(manifest.get("retiredPlates") or [])
+    native = json.loads(NATIVE_REGISTER.read_text(encoding="utf-8"))
+    native_review = native["technicalReview"]
+    assert native["canonical"] is True and native_review["status"] == "PIXEL_OVERLAY_QA_REVIEWED"
+    assert native_review["teacherApproval"] == "PENDING"
+    assert native_review["rightsClearance"] == "OWNER_DISTRIBUTION_CLEARANCE_REQUIRED"
+    native_files = set(native["plates"])
+    credits_md = (ROOT / "CREDITS.md").read_text(encoding="utf-8")
 
     files = sorted(p for p in PLATE_DIR.iterdir() if p.is_file())
-    unexpected = [p.name for p in files if p.suffix != ".webp"]
-    assert not unexpected, f"non-WebP files in {PLATE_DIR}: {unexpected}"
-
+    unexpected = [p.name for p in files if p.suffix.lower() not in ALLOWED_SUFFIXES]
+    assert not unexpected, f"unsupported plate files in {PLATE_DIR}: {unexpected}"
     assert len(assets) == EXPECTED_CHAPTERS, f"expected {EXPECTED_CHAPTERS} chapters, got {len(assets)}"
     sections = {(chapter, section) for chapter, group in assets.items() for section in group}
     assert len(sections) == EXPECTED_SECTIONS, f"expected {EXPECTED_SECTIONS} sections, got {len(sections)}"
@@ -75,26 +80,36 @@ def verify() -> dict:
         for section, entries in group.items():
             assert entries, f"empty plate list for {chapter} {section}"
             for entry in entries:
-                assert isinstance(entry, str) and entry.startswith("rx/") and entry.endswith(".webp"), (
-                    f"only realistic rx/*.webp plates may be mapped, found {entry!r} in {chapter} {section}")
+                path = Path(entry)
+                assert (len(path.parts) == 2 and path.parts[0] == "rx" and
+                        path.suffix.lower() in ALLOWED_SUFFIXES and path.as_posix() == entry), (
+                    f"only realistic rx/ raster plates may be mapped, found {entry!r} in {chapter} {section}")
                 placed.setdefault(entry, []).append({"chapter": chapter, "section": section})
 
     on_disk = {f"rx/{p.name}": p for p in files}
-    assert set(placed) == set(on_disk), (
-        f"mapping mismatch: unmapped files {sorted(set(on_disk) - set(placed))[:5]}, "
-        f"missing files {sorted(set(placed) - set(on_disk))[:5]}")
+    active, disk_names = set(placed), set(on_disk)
+    assert len(active) == EXPECTED_PLATES, f"expected {EXPECTED_PLATES} active plates, got {len(active)}"
+    assert active <= disk_names, f"missing active files {sorted(active - disk_names)[:5]}"
+    assert disk_names - active == retired, (
+        f"unmapped disk files must equal retiredPlates: extra={sorted((disk_names-active)-retired)}, "
+        f"missing_retired={sorted(retired-(disk_names-active))}")
 
-    plates = []
-    hashes: dict[str, str] = {}
+    plates, hashes = [], {}
     label_total = 0
-    for name in sorted(on_disk):
+    for name in sorted(active):
         path = on_disk[name]
         data = path.read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         assert digest not in hashes, f"duplicate plate content: {name} == {hashes[digest]}"
         hashes[digest] = name
-        width, height = webp_size(data)
-        assert (width, height) in ALLOWED_SIZES, f"{name}: unexpected size {width}x{height}"
+        kind, width, height = image_size(data, name)
+        meta = plate_meta.get(name) or {}
+        assert (meta.get("format"), meta.get("width"), meta.get("height")) == (kind, width, height), (
+            f"{name}: plateMeta {meta} != decoded {(kind, width, height)}")
+        lw, lh = meta.get("labelWidth"), meta.get("labelHeight")
+        assert isinstance(lw, int) and isinstance(lh, int) and lw > 0 and lh > 0, f"{name}: invalid label space"
+        credit = credits.get(name, "")
+        assert credit.strip() and name in credits_md, f"{name}: missing provenance/CREDITS.md entry"
 
         specs = labels.get(name)
         assert specs, f"{name}: no bilingual labels"
@@ -106,58 +121,68 @@ def verify() -> dict:
             for field in ("hi", "info_hi"):
                 assert DEVANAGARI(spec[field]), f"{name}: {field} is not Devanagari: {spec[field]!r}"
             x, y, w, h = (spec[k] for k in ("x", "y", "w", "h"))
-            assert all(isinstance(v, (int, float)) for v in (x, y, w, h)), f"{name}: non-numeric box"
+            ax, ay = spec["anchor_x"], spec["anchor_y"]
+            assert all(isinstance(v, (int, float)) for v in (x, y, w, h, ax, ay)), f"{name}: non-numeric geometry"
             assert x >= 0 and y >= 0 and w > 0 and h > 0, f"{name}: invalid box {x},{y},{w},{h}"
-            assert x + w <= LABEL_SPACE[0] and y + h <= LABEL_SPACE[1], (
-                f"{name}: box {x},{y},{w},{h} outside {LABEL_SPACE}")
+            assert x + w <= lw and y + h <= lh, f"{name}: chip outside {lw}x{lh} label space"
+            assert 0 <= ax <= lw and 0 <= ay <= lh, f"{name}: anchor outside {lw}x{lh} label space"
             box = (x, y, w, h, spec["en"])
             assert box not in seen_boxes, f"{name}: duplicate label {spec['en']!r}"
             seen_boxes.add(box)
         label_total += len(specs)
+        previous = prior.get(name)
+        approved = bool(previous and previous["sha256"] == digest)
+        is_native = name in native_files
+        review = {
+            "technicalVerification": "PASS",
+            "ownerApproval": "APPROVED" if approved else "PENDING",
+            "ownerApprovedAt": previous["ownerApprovedAt"] if approved else None,
+            "ownerApprovedBy": previous["ownerApprovedBy"] if approved else None,
+            "teacherApproval": "PENDING",
+            "distributionClearance": ("OWNER_DISTRIBUTION_CLEARANCE_REQUIRED" if is_native
+                                      else "NOT_CERTIFIED_BY_THIS_REGISTER"),
+        }
+        if is_native:
+            review["pixelOverlayQa"] = {
+                "status": native_review["status"],
+                "platesSha256": native_review["platesSha256"],
+            }
         plates.append({
-            "file": name,
-            "id": path.stem,
-            "bytes": len(data),
-            "sha256": digest,
-            "width": width,
-            "height": height,
-            "labels": len(specs),
-            "credit": credits.get(name, ""),
-            "sections": placed[name],
+            "file": name, "id": path.stem, "format": kind, "bytes": len(data), "sha256": digest,
+            "width": width, "height": height, "labelWidth": lw, "labelHeight": lh,
+            "labels": len(specs), "credit": credit, "sections": placed[name], "review": review,
         })
 
-    dimensions: dict[str, int] = {}
-    for plate in plates:
-        key = f"{plate['width']}x{plate['height']}"
-        dimensions[key] = dimensions.get(key, 0) + 1
-
+    dimensions = Counter(f"{p['width']}x{p['height']}" for p in plates)
+    formats = Counter(p["format"] for p in plates)
+    approved_count = sum(p["review"]["ownerApproval"] == "APPROVED" for p in plates)
     return {
-        "schema": "anvexia/plate-approval/v1",
-        "approvedAt": datetime.date.today().isoformat(),
-        "approvedBy": "Anvexia repository owner",
-        "scope": "All realistic 2D plates shown by the 2D-only reader.",
-        "basis": (
-            "Approved after automated technical verification: WebP header and dimensions, unique "
-            "content hash, runtime section mapping, and in-bounds bilingual labels. This is not a "
-            "claim of scientific, medical or teacher review; that remains a separate track."
+        "schema": "anvexia/plate-approval/v2",
+        "scope": "All active realistic raster plates offered by the reader; retired files are excluded.",
+        "approvalPolicy": (
+            "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval "
+            "is carried forward only when SHA-256 is unchanged. New/changed plates remain PENDING."
+        ),
+        "nativeSourceNotice": (
+            "The 36 canonical Tissues plates have pixel-overlay technical QA only. Teacher approval is "
+            "PENDING and owner distribution clearance is REQUIRED for Hariom/Litmus source material."
         ),
         "checks": {
-            "webpHeaderAndDimensions": {"ok": True, "detail": f"{len(plates)} plates"},
-            "uniqueContent": {"ok": True, "detail": f"{len(hashes)} unique SHA-256"},
+            "decodeAndDimensions": {"ok": True, "detail": f"{len(plates)} plates match plateMeta"},
+            "uniqueContent": {"ok": True, "detail": f"{len(hashes)} unique active SHA-256; {len(retired)} retired excluded"},
             "sectionMapping": {"ok": True, "detail": f"{EXPECTED_CHAPTERS} chapters / {EXPECTED_SECTIONS} sections"},
             "bilingualLabels": {"ok": True, "detail": f"{label_total} labels, all with Devanagari Hindi"},
-            "labelGeometry": {"ok": True, "detail": "all boxes inside 1408x768"},
-            "noLineArtFallback": {"ok": True, "detail": "only rx/*.webp mapped; composite JPEGs never offered"},
+            "labelGeometry": {"ok": True, "detail": "all anchors/chips inside each plate's independent label space"},
+            "provenance": {"ok": True, "detail": f"{len(plates)} active credits recorded in CREDITS.md"},
+            "noLineArtFallback": {"ok": True, "detail": "only active rx/ WebP, PNG and JPEG plates mapped"},
         },
         "summary": {
-            "plates": len(plates),
-            "chapters": EXPECTED_CHAPTERS,
-            "sections": EXPECTED_SECTIONS,
-            "labels": label_total,
-            "bytes": sum(p["bytes"] for p in plates),
-            "uniqueSha256": len(hashes),
-            "dimensions": dict(sorted(dimensions.items())),
-            "creditsRecorded": sum(1 for p in plates if p["credit"]),
+            "plates": len(plates), "chapters": EXPECTED_CHAPTERS, "sections": EXPECTED_SECTIONS,
+            "labels": label_total, "bytes": sum(p["bytes"] for p in plates), "uniqueSha256": len(hashes),
+            "dimensions": dict(sorted(dimensions.items())), "formats": dict(sorted(formats.items())),
+            "creditsRecorded": len(plates), "retiredPlates": len(retired),
+            "ownerApproved": approved_count, "ownerApprovalPending": len(plates) - approved_count,
+            "teacherApprovalPending": len(plates), "nativeDistributionClearanceRequired": len(native_files),
         },
         "plates": plates,
     }
@@ -167,67 +192,58 @@ def render_report(register: dict, register_sha256: str) -> str:
     chapters: dict[str, dict] = {}
     for plate in register["plates"]:
         for where in plate["sections"]:
-            row = chapters.setdefault(where["chapter"], {"sections": set(), "plates": set(), "labels": 0})
+            row = chapters.setdefault(where["chapter"], {"sections": set(), "plates": set(), "labels": 0,
+                                                          "approved": set(), "pending": set()})
             row["sections"].add(where["section"])
             row["plates"].add(plate["file"])
             row["labels"] += plate["labels"]
+            key = "approved" if plate["review"]["ownerApproval"] == "APPROVED" else "pending"
+            row[key].add(plate["file"])
+    s = register["summary"]
     lines = [
-        "# Plate approval — 2026-11-24",
-        "",
-        f"All **{register['summary']['plates']}** realistic 2D plates shown by the reader are approved "
-        f"by the Anvexia repository owner, covering **{register['summary']['sections']} sections** in "
-        f"**{register['summary']['chapters']} chapters** with **{register['summary']['labels']}** "
-        "anchored bilingual labels.",
-        "",
-        "## What approval means",
-        "",
-        "A plate is approved when it passes automated technical verification:",
-        "",
-        "| Check | Result |",
-        "| --- | --- |",
+        "# Plate technical QA and approval register", "",
+        f"All **{s['plates']}** active reader plates pass technical verification across "
+        f"**{s['sections']} sections** in **{s['chapters']} chapters**, with **{s['labels']}** "
+        f"anchored bilingual labels and **{s['creditsRecorded']}** provenance records.", "",
+        f"Owner approval is retained for **{s['ownerApproved']} byte-identical** previously approved "
+        f"plates. **{s['ownerApprovalPending']} newly added native Tissues plates are PENDING owner "
+        "approval**; regenerating this report does not approve them.", "",
+        "## Independent review tracks", "",
+        "- **Technical QA:** file decode, native dimensions/metadata, unique hash, active section mapping, "
+        "bilingual labels in each plate's own label space, and provenance.",
+        "- **Native pixel-overlay QA:** all 36 canonical Tissues plates and 175 anchors were checked "
+        "against their pixels; this is still technical review, not teacher sign-off.",
+        f"- **Teacher/subject approval:** PENDING for all {s['teacherApprovalPending']} plates; technical "
+        "or owner approval has never certified scientific or medical review.",
+        f"- **Distribution clearance:** REQUIRED from the owner for the {s['nativeDistributionClearanceRequired']} "
+        "native Tissues plates derived from Hariom/Litmus material. A code licence is not an image licence.",
+        f"- **Retirements:** {s['retiredPlates']} byte-preserved files remain on disk for audit but are "
+        "not active reader plates and are not counted as approved.", "",
+        "## Automated checks", "", "| Check | Result |", "| --- | --- |",
     ]
     for name, result in register["checks"].items():
         lines.append(f"| `{name}` | PASS — {result['detail']} |")
     lines += [
-        "",
-        "Approval is **not** a claim of scientific, medical or teacher review. Illustrations remain "
-        "static teaching aids, not experimental instructions, verified photographs or micrographs; "
-        "subject-matter review is a separate track.",
-        "",
-        "## Summary",
-        "",
-        f"- Plates: {register['summary']['plates']} (all unique SHA-256)",
-        f"- Sections: {register['summary']['sections']} covered across {register['summary']['chapters']} chapters",
-        f"- Labels: {register['summary']['labels']} bilingual, all in bounds",
-        f"- Bytes: {register['summary']['bytes']:,}",
-        f"- Dimensions: " + ", ".join(f"{k} × {v}" for k, v in register["summary"]["dimensions"].items()),
-        f"- Credits recorded: {register['summary']['creditsRecorded']} / {register['summary']['plates']} "
-        "(remaining plates are repository-generated AI drafts)",
-        "",
-        "## Label corrected during verification",
-        "",
-        "- `rx/decomposition.webp` — the Hindi label for *Tongs* was romanised as `chimta`; it is now "
-        "`चिमटा`, including its info text, so every Hindi string is Devanagari.",
-        "",
-        "## Per-chapter coverage",
-        "",
-        "| Chapter | Sections | Plates | Labels |",
-        "| --- | ---: | ---: | ---: |",
+        "", "## Summary", "",
+        f"- Active plates: {s['plates']} (all unique SHA-256)",
+        f"- Formats: " + ", ".join(f"{k}: {v}" for k, v in s["formats"].items()),
+        f"- Owner approval: {s['ownerApproved']} retained / {s['ownerApprovalPending']} pending",
+        f"- Bytes (active plates): {s['bytes']:,}",
+        "- Distinct native dimensions: " + ", ".join(f"{k} × {v}" for k, v in s["dimensions"].items()),
+        "", "## Per-chapter coverage", "",
+        "| Chapter | Sections | Plates | Owner-approved | Pending | Placement labels |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for chapter in sorted(chapters):
         row = chapters[chapter]
-        lines.append(f"| `{chapter}` | {len(row['sections'])} | {len(row['plates'])} | {row['labels']} |")
+        lines.append(f"| `{chapter}` | {len(row['sections'])} | {len(row['plates'])} | "
+                     f"{len(row['approved'])} | {len(row['pending'])} | {row['labels']} |")
     lines += [
-        "",
-        "## Reproduce",
-        "",
-        "```sh",
-        "python3 qa/plate_approval.py --check      # static verification + register parity",
-        "node qa/plate_approval_browser.js         # Chromium decode proof for every plate",
-        "```",
-        "",
-        f"Register: `src/plate_approval.json` (SHA-256 `{register_sha256}`).",
-        "",
+        "", "## Reproduce", "", "```sh",
+        "python3 qa/plate_approval.py --check      # static verification + exact register parity",
+        "node qa/plate_approval_browser.js         # Chromium decode proof for every active plate",
+        "python3 qa/tissues_native_register.py     # canonical 36-plate / 175-pin pixel-audit guard",
+        "```", "", f"Register: `src/plate_approval.json` (SHA-256 `{register_sha256}`).", "",
     ]
     return "\n".join(lines)
 
@@ -236,41 +252,39 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare against the stored register instead of writing it")
     args = parser.parse_args()
-
-    register = verify()
+    register = verify(stored_approvals())
     payload = json.dumps(register, ensure_ascii=False, sort_keys=True)
     register_sha256 = hashlib.sha256(payload.encode("utf-8")).hexdigest()
-
+    s = register["summary"]
+    status = (f"{s['plates']} plates / {s['sections']} sections / {s['labels']} labels · "
+              f"owner approval {s['ownerApproved']} retained + {s['ownerApprovalPending']} PENDING · "
+              f"teacher approval PENDING · native rights clearance REQUIRED")
     if args.check:
         if not REGISTER.exists():
             print(f"FAIL plate_approval: missing register {REGISTER}")
             return 1
         stored = json.loads(REGISTER.read_text(encoding="utf-8"))
-        # The approval date records when the owner signed off; it must not make
-        # a later verification run look stale.
-        stored_cmp = dict(stored, approvedAt="")
-        actual_cmp = dict(register, approvedAt="")
-        if stored_cmp != actual_cmp:
+        if stored != register:
             print("FAIL plate_approval: stored register is stale; run `python3 qa/plate_approval.py`")
-            for key in ("summary", "checks", "plates"):
+            for key in ("schema", "summary", "checks", "plates"):
                 if stored.get(key) != register.get(key):
-                    print(f"  {key}: stored={json.dumps(stored.get(key), sort_keys=True)[:400]}")
-                    print(f"  {key}: actual={json.dumps(register.get(key), sort_keys=True)[:400]}")
+                    print(f"  differs: {key}")
             return 1
-        print(f"PASS plate_approval: register matches {register['summary']['plates']} plates / "
-              f"{register['summary']['sections']} sections / {register['summary']['labels']} labels")
+        print("PASS plate_approval: exact register parity · " + status)
         return 0
-
-    REGISTER.write_text(json.dumps(register, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    REPORT.write_text(render_report(register, register_sha256), encoding="utf-8")
-    print(f"PASS plate_approval: {register['summary']['plates']} plates / {register['summary']['sections']} "
-          f"sections / {register['summary']['labels']} labels verified; register written")
+    text = json.dumps(register, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    if not REGISTER.exists() or REGISTER.read_text(encoding="utf-8") != text:
+        REGISTER.write_text(text, encoding="utf-8")
+    report = render_report(register, register_sha256)
+    if not REPORT.exists() or REPORT.read_text(encoding="utf-8") != report:
+        REPORT.write_text(report, encoding="utf-8")
+    print("PASS plate_approval: " + status + "; register reconciled")
     return 0
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except AssertionError as error:
+    except (AssertionError, KeyError, ValueError) as error:
         print(f"FAIL plate_approval: {error}")
         sys.exit(1)

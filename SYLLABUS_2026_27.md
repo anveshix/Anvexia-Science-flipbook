@@ -10,8 +10,8 @@
 | Student chapters | 26 (all live, one 3D spread per topic/subtopic) |
 | Reference packs | 3 (formative-only / outside syllabus, clearly labelled, Tools shelf only) |
 | Generated packs | 27 |
-| Generated spreads | 259 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
-| Topic status | assessed 243 · formative-only 8 · archive 8 |
+| Generated spreads | 306 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
+| Topic status | assessed 290 · formative-only 8 · archive 8 |
 | Compiler | `python3 tools/build_chapters.py` → `src/chapters_generated.js` |
 | Validator | `node qa/syllabus_smoke.js` asserts one section per topic, bilingual parity, model + challenge reachability |
 
@@ -67,25 +67,72 @@
 | 2.20 | Biomolecules and cell functions | जैव-अणु और कोशिका कार्य | assessed |
 | 2.21 | Recent advances, cell division and cancer | नई खोजें, विभाजन और कैंसर | assessed |
 
-### IX · Tissues in Action (`c9_tissues`) — 11 spreads · STUDENT
+### IX · Tissues in Action (`c9_tissues`) — 58 spreads · STUDENT
 
 *ऊतक: क्रिया में* · NCERT Exploration IX · Ch 3 · pp 28-47 · figure grammar `layers` · formula `Cell → Tissue → Organ → Organ system → Organism`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
 | 3.1 | What a tissue is | ऊतक क्या है | assessed |
-| 3.2 | Levels of organisation in organisms | जीवों में संगठन के स्तर | assessed |
-| 3.3 | Meristematic tissues | विभज्योतक ऊतक | assessed |
-| 3.4 | Simple permanent plant tissues | सरल स्थायी पादप ऊतक | assessed |
-| 3.5 | Xylem: water transport | जाइलम: जल परिवहन | assessed |
-| 3.6 | Phloem: food transport | फ्लोएम: भोजन परिवहन | assessed |
-| 3.7 | Epithelial tissue | उपकला ऊतक | assessed |
-| 3.8 | Connective tissue | संयोजी ऊतक | assessed |
-| 3.9 | Muscular and nervous tissue | पेशी और तंत्रिका ऊतक | assessed |
-| 3.10 | Musculoskeletal system and its care | कंकाल-पेशी तंत्र और उसकी देखभाल | assessed |
-| 3.11 | Injury, posture, nutrition and exercise | चोट, मुद्रा, पोषण और व्यायाम | assessed |
+| 3.2 | Why plant and animal tissues differ | पादप और जन्तु ऊतक भिन्न क्यों हैं | assessed |
+| 3.3 | Levels of organisation in organisms | जीवों में संगठन के स्तर | assessed |
+| 3.4 | Meristematic tissues | विभज्योतक ऊतक | assessed |
+| 3.5 | Activity 3.1: Testing where onion roots grow | गतिविधि 3.1: प्याज की जड़ें कहाँ से बढ़ती हैं | assessed |
+| 3.6 | Meet a Scientist: B. G. L. Swamy | वैज्ञानिक से मिलिए: बी. जी. एल. स्वामी | assessed |
+| 3.7 | Reading the onion-root table and graph | प्याज-मूल की तालिका और आलेख पढ़ना | assessed |
+| 3.8 | Apical meristems in a sapling | पौधे में शीर्षस्थ विभज्योतक | assessed |
+| 3.9 | Lateral meristem: growth in girth | पार्श्व विभज्योतक: मोटाई में वृद्धि | assessed |
+| 3.10 | Intercalary meristem: regrowth after cutting | अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि | assessed |
+| 3.11 | From meristem to permanent tissue: differentiation | विभज्योतक से स्थायी ऊतक: विभेदन | assessed |
+| 3.12 | Permanent tissues in a sunflower stem | सूरजमुखी के तने में स्थायी ऊतक | assessed |
+| 3.13 | Epidermis: the protective tissue | एपिडर्मिस: सुरक्षात्मक ऊतक | assessed |
+| 3.14 | Parenchyma | पैरेन्काइमा | assessed |
+| 3.15 | Collenchyma | कोलेन्काइमा | assessed |
+| 3.16 | Sclerenchyma | स्क्लेरेन्काइमा | assessed |
+| 3.17 | Xylem: water transport | जाइलम: जल परिवहन | assessed |
+| 3.18 | Phloem: food transport | फ्लोएम: भोजन परिवहन | assessed |
+| 3.19 | Three tissue systems in plants | पादपों में तीन ऊतक-तंत्र | assessed |
+| 3.20 | Ready to Go Beyond: cork cambium and bark | आगे की ओर: कॉर्क केम्बियम और छाल | assessed |
+| 3.21 | Meet the Scientists: Guha Mukherjee and Maheshwari | वैज्ञानिकों से मिलिए: गुहा मुखर्जी और महेश्वरी | assessed |
+| 3.22 | Animal tissues: four specialised roles | जन्तु ऊतक: चार विशिष्ट भूमिकाएँ | assessed |
+| 3.23 | Epithelial tissue | उपकला ऊतक | assessed |
+| 3.24 | Table 3.2: Matching epithelial structure to function | तालिका 3.2: उपकला संरचना और कार्य का मिलान | assessed |
+| 3.25 | Connective tissue: blood | संयोजी ऊतक: रक्त | assessed |
+| 3.26 | Activity 3.2: Blood in everyday experiences | गतिविधि 3.2: दैनिक अनुभवों में रक्त | assessed |
+| 3.27 | Connective tissue: bone and cartilage | संयोजी ऊतक: अस्थि और उपास्थि | assessed |
+| 3.28 | Connective tissue: tendon and ligament | संयोजी ऊतक: कंडरा और स्नायुबंध | assessed |
+| 3.29 | Activity 3.3: Feeling connective tissues at work | गतिविधि 3.3: कार्यरत संयोजी ऊतकों का अनुभव | assessed |
+| 3.30 | Muscular tissue: skeletal | पेशी ऊतक: कंकाल | assessed |
+| 3.31 | Muscular tissue: smooth | पेशी ऊतक: चिकनी | assessed |
+| 3.32 | Muscular tissue: cardiac | पेशी ऊतक: हृदय | assessed |
+| 3.33 | Fig. 3.13: Comparing the three muscle tissues | चित्र 3.13: तीनों पेशी ऊतकों की तुलना | assessed |
+| 3.34 | Nervous tissue | तंत्रिका ऊतक | assessed |
+| 3.35 | The musculoskeletal system | कंकाल-पेशी तंत्र | assessed |
+| 3.36 | Activity 3.4: Estimating bone and muscle mass | गतिविधि 3.4: अस्थि और पेशी द्रव्यमान का आकलन | assessed |
+| 3.37 | Activity 3.5: Mapping movements across body parts | गतिविधि 3.5: शरीर-भागों की गतियों का मानचित्रण | assessed |
+| 3.38 | Ball-and-socket joint: freedom in many directions | गोल-खल्ली संधि: अनेक दिशाओं में गति | assessed |
+| 3.39 | Hinge joint: bending in one main plane | कब्जा संधि: मुख्यतः एक तल में मोड़ | assessed |
+| 3.40 | Pivot joint: turning the head from side to side | धुरा संधि: सिर को दाएँ-बाएँ घुमाना | assessed |
+| 3.41 | Fixed joints: a protective case for the brain | अचल संधियाँ: मस्तिष्क की सुरक्षात्मक पेटी | assessed |
+| 3.42 | Pause and Ponder: Joint movements in Indian dance | विचार कीजिए: भारतीय नृत्य में संधि-गतियाँ | assessed |
+| 3.43 | Ready to Go Beyond: Bone-marrow stem cells | आगे की ओर: अस्थि-मज्जा की स्टेम कोशिकाएँ | assessed |
+| 3.44 | Skeletal system: spine, cartilage discs and rib cage | कंकाल तंत्र: रीढ़, उपास्थि-चक्रिकाएँ और वक्ष-पिंजर | assessed |
+| 3.45 | Surya Namaskar, posture and tissue care | सूर्य नमस्कार, मुद्रा और ऊतक-देखभाल | assessed |
+| 3.46 | Totipotency: one cell makes a whole plant | पूर्णक्षमता: एक कोशिका से पूरा पौधा | assessed |
+| 3.47 | Table 3.6: Testing light, air and nutrient medium | तालिका 3.6: प्रकाश, वायु और पोषक माध्यम की जाँच | assessed |
+| 3.48 | Crown gall disease and its use | क्राउन गैल रोग और उसका उपयोग | assessed |
+| 3.49 | At a Glance: How tissues work together | एक नज़र में: ऊतक कैसे मिलकर कार्य करते हैं | assessed |
+| 3.50 | Revise, Reflect, Refine: Questions 1–3 | दोहराएँ, चिंतन करें, सुधारें: प्रश्न 1–3 | assessed |
+| 3.51 | Exercises 4–5: Two jumps and the hinge joint | अभ्यास 4–5: दो प्रकार की छलाँग और कब्जा संधि | assessed |
+| 3.52 | Exercise 6: Assertion–Reason across four tissues | अभ्यास 6: चार ऊतकों पर अभिकथन–कारण | assessed |
+| 3.53 | Exercise 7: Teak age, trunk diameter and annual rings | अभ्यास 7: सागौन की आयु, तने का व्यास और वार्षिक वलय | assessed |
+| 3.54 | Exercise 8: What elephant debarking damages | अभ्यास 8: हाथी द्वारा छाल उतारने से क्षति | assessed |
+| 3.55 | Exercises 9–11: Flexibility, nodes and complex tissues | अभ्यास 9–11: लचीलापन, पर्व और जटिल ऊतक | assessed |
+| 3.56 | Exercises 12–15: Challenging over-simple statements | अभ्यास 12–15: अत्यंत सरल कथनों की जाँच | assessed |
+| 3.57 | The Journey Beyond: Tendons, activity and gardening | आगे की यात्रा: कंडरा, गतिविधि और बागवानी | assessed |
+| 3.58 | The Journey Beyond: Leaves, tribal dance and the next quest | आगे की यात्रा: पत्तियाँ, जनजातीय नृत्य और अगली खोज | assessed |
 
-### IX · Describing Motion Around Us (`c9_motion`) — 9 spreads · STUDENT
+### IX · Describing मोटीon Around Us (`c9_motion`) — 9 spreads · STUDENT
 
 *हमारे चारों ओर गति का वर्णन* · NCERT Exploration IX · Ch 4 · pp 48-71 · figure grammar `graph` · formula `v = u + at   ·   s = ut + ½at²`
 
@@ -118,7 +165,7 @@
 | 5.9 | Chromatography and sublimation | वर्णलेखन और ऊर्ध्वपातन | assessed |
 | 5.10 | Centrifugation and coagulation | अपकेन्द्रण और स्कंदन | assessed |
 
-### IX · How Forces Affect Motion (`c9_forces`) — 9 spreads · STUDENT
+### IX · How Forces Affect मोटीon (`c9_forces`) — 9 spreads · STUDENT
 
 *बल गति को कैसे बदलते हैं* · NCERT Exploration IX · Ch 6 · pp 94-115 · figure grammar `field` · formula `F = ma   ·   p = mv`
 

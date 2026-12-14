@@ -80,12 +80,26 @@ function A3eval(expr, vars) {
   try { const out = compare(); return isFinite(out) ? out : 0; } catch (e) { return 0; }
 }
 
+function atlasFigLabels(sp, localized) {
+  const fig = (sp && sp.scene && sp.scene.fig) || {};
+  const en = fig.labels || [];
+  const hi = (sp && sp.labelsHi) || fig.labelsHi || [];
+  if (!localized) return en.slice();
+  return en.map((label, i) => typeof BI === "function" ? BI(label, hi[i]) : label);
+}
+
 function atlasModel(params, sp) {
   const scene = (sp && sp.scene) || {}, controls = scene.controls || [], specs = scene.readouts || [];
   const vars = Object.assign({}, params);
   const maxVars = Object.assign({}, params);
-  controls.forEach(c => { maxVars[c.id] = c.max; });
-  const labels = (scene.fig && scene.fig.labels) || [];
+  controls.forEach(c => {
+    maxVars[c.id] = c.max;
+    if (c.step > 0 && vars[c.id] !== undefined) {
+      const snapped = c.min + Math.round((Number(vars[c.id]) - c.min) / c.step) * c.step;
+      vars[c.id] = Math.max(c.min, Math.min(c.max, snapped));
+    }
+  });
+  const labels = atlasFigLabels(sp, true);
   const readouts = specs.map((r, k) => {
     const v = A3eval(r.expr, vars), mx = Math.abs(A3eval(r.expr, maxVars)) || 1;
     const pct = Math.max(2, Math.min(100, Math.abs(v) / mx * 100));
@@ -140,7 +154,8 @@ const A3 = (function () {
   function build(parent, sp, ctx) {
     const scene = sp.scene || {}, fig = scene.fig || {};
     const kind = ATLAS_KINDS.indexOf(fig.kind) >= 0 ? fig.kind : "flow";
-    const L = (fig.labels || ["Step 1", "Step 2", "Step 3"]).slice(0, 8);
+    const rawL = atlasFigLabels(sp, false);
+    const L = (rawL.length ? atlasFigLabels(sp, true) : ["Step 1", "Step 2", "Step 3"]).slice(0, 8);
     const E = fig.edges || [];
     const model = atlasModel(defaultParams(sp), sp);
     const clickTargets = [], handles = [];

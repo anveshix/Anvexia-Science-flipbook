@@ -33,7 +33,7 @@ If the repository already contains a branch or files, clone it first and careful
 
 ## Classroom / projector mode
 
-Open a chapter, then use the projector control (▦), press **Alt+P**, or append `?projector=1` to the app URL. The presentation bar gives Previous/Next, language, **2D / 3D**, Zoom and Exit. The app continues to start in 3D unless you select 2D. Exit or press Esc to return to the prior classroom view. On a smart board, use Zoom for the largest illustration and select an outlined label for its information. Projector readability depends on display size, resolution, lighting and seating; check on the actual classroom equipment.
+Open a chapter, then use the projector control (▦), press **Alt+P**, or append `?projector=1` to the app URL. The presentation bar gives Previous/Next, language, **2D / 3D**, Zoom and Exit. The app starts in the 2D flipbook by default; select 3D or use `?mode=3d` for the interactive book. Exit or press Esc to return to the prior classroom view. On a smart board, use Zoom for the largest illustration and select an outlined label for its information. Projector readability depends on display size, resolution, lighting and seating; check on the actual classroom equipment.
 
 ## Local check
 
@@ -47,8 +47,9 @@ Open `http://localhost:8000/`. Choose a chapter, select **2D**, click labels and
 
 ## Status and hosting caveats
 
-- All 266 runtime spreads have **unapproved draft mappings**; nine are proposed topics for generic pages and have not been matched to an authoritative curriculum. This is **not** evidence of completion of 288 individual concepts.
-- Of 274 JPEGs, 201 have clickable bilingual hotspots; **73 images still lack them**. Scientific and teacher review, full accessibility, multi-browser, real-device/GPU and comprehensive regression testing remain pending. Some scenes are AI-generated illustrations with schematic panels, not verified photographs or experimental measurements. Class IX 8.6–8.8 replacement candidates await user review.
+- The reader covers **345 spreads in 33 chapters** with **443 active native-format plates** and **296 preserved legacy fallbacks**. All active plates have technical QA and provenance; **407** retain prior owner approval and **36 canonical Tissues plates are PENDING owner approval**. Teacher/subject review remains a separate pending track.
+- **Do not publicly distribute the 36 native Tissues PNG/JPEG plates until the owner records distribution clearance.** NCERT/Hariom/Litmus imagery is not relicensed by an extraction repository's code licence. See `review/tissues/license_verification.json` and `review/PLATE_APPROVAL.md` in the full ZIP.
+- Illustrations are static teaching aids, not verified photographs, micrographs or experimental measurements. Accessibility, multi-browser and real-device/GPU checks remain ongoing; local automated gates do not replace classroom review.
 - The app has an embedded browser Content Security Policy. GitHub Pages does **not** apply the package's `_headers` or `nginx.conf`: those files are for other hosts. Do not assume server-side security headers are configured on GitHub Pages.
 - The GitHub Pages project subpath is supported by relative image paths and has been checked locally with representative chapters. This does not establish that the site has been deployed or that every browser/device has been tested.
 

@@ -17,6 +17,17 @@ const base = process.env.QA_BASE || 'http://127.0.0.1:8080/';
   const page = await browser.newPage({viewport: {width: 1280, height: 900}});
   await page.addInitScript(() => {
     window.__rasterDraws = [];
+    window.__rasterToasts = [];
+    // Error toasts auto-hide. Record them from the first document mutation so
+    // a slow DOMContentLoaded cannot make a real 404 report look missing.
+    const recordToast = () => {
+      const el = document.querySelector('#toast');
+      const text = el && el.classList.contains('show') ? el.textContent : '';
+      if (text && window.__rasterToasts[window.__rasterToasts.length - 1] !== text) window.__rasterToasts.push(text);
+    };
+    new MutationObserver(recordToast).observe(document, {
+      subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class']
+    });
     const original = CanvasRenderingContext2D.prototype.drawImage;
     CanvasRenderingContext2D.prototype.drawImage = function(image, ...args) {
       if (image instanceof HTMLImageElement && /\/assets\/2d\/rx\//.test(image.src)) window.__rasterDraws.push(image.src);
@@ -77,9 +88,10 @@ const base = process.env.QA_BASE || 'http://127.0.0.1:8080/';
     // A failed image request must be reported, and clicking 2D must retry
     // both the overlay and the page texture rather than retaining a failure.
     const blocked = '**/assets/2d/rx/covalent.webp';
+    await page.evaluate(() => { window.__rasterToasts = []; });
     await page.route(blocked, route => route.fulfill({status: 404, body: 'missing'}));
     await page.goto(base + '?mode=3d&world=c10_carbon', {waitUntil: 'domcontentloaded'});
-    await page.waitForFunction(() => document.querySelector('#toast.show')?.textContent.includes('Image unavailable'), null, {timeout: 30000});
+    await page.waitForFunction(() => window.__rasterToasts.some(text => text.includes('Image unavailable')), null, {timeout: 30000});
     await page.unroute(blocked);
     await page.locator('#plate2d').click();
     await assertRaster('retry after failed image request');

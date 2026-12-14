@@ -20,7 +20,28 @@ assert(html.includes("Ohm's Law Lab"), "lab title missing");
 assert(html.includes("Ray Diagram Lab"), "mirror ray lab missing");
 assert(/\.sim-stage\{/.test(html), "WebGL bench stage CSS missing");
 assert(html.includes("sim-stage"), "WebGL bench stage missing");
-console.log("static: EVSIMS bundle, §11.3 registry, launcher template, modal CSS, WebGL stage PASS");
+const simCss = fs.readFileSync(path.join(ROOT, "src/styles.css"), "utf8");
+for (const selector of [".sim-ctl span", ".sim-ctl output", ".sim-read b", ".sim-eq", ".sim-orgs button", ".simmodal-head h2"]) {
+  const rule = simCss.slice(simCss.indexOf(selector + "{"));
+  assert(rule.slice(0, rule.indexOf("}")).includes("'Noto Sans Devanagari Embedded'"),
+    "simulation font stack drops Devanagari: " + selector);
+}
+const expectedCellIds = Array.from({ length: 21 }, (_, i) => "c9_cell_2_" + (i + 1));
+const staticCellKeys = [...html.matchAll(/(?:^|[,{])(c9_cell_2_[0-9]+):\{label:/g)].map(x => x[1]);
+assert.deepStrictEqual(staticCellKeys, expectedCellIds,
+  "Cell registry must contain each current §2.1–§2.21 ID once, in source order");
+const cellPackDisk = JSON.parse(fs.readFileSync(path.join(ROOT, "authoring/packs/c9_cell.json"), "utf8"));
+const embeddedCellPack = html.match(/<script type="application\/json" id="ev-pack-c9_cell"[^>]*>([\s\S]*?)<\/script>/);
+assert(embeddedCellPack, "Cell EVPACK missing from built index.html");
+assert.deepStrictEqual(JSON.parse(embeddedCellPack[1]), cellPackDisk, "built Cell EVPACK differs from disk");
+assert(/id="ev-pack-c9_cell"[^>]*data-pack-sections="21"[^>]*data-pack-quiz="21"/.test(html),
+  "built Cell EVPACK metadata attributes stale");
+const simsSource = fs.readFileSync(path.join(ROOT, "src/sims.js"), "utf8");
+const cellLabSource = simsSource.slice(simsSource.indexOf("  function cellLab("), simsSource.indexOf("  /* ============================ WebGL bench"));
+assert(cellLabSource.length > 1000 && !cellLabSource.includes('mode === "photosynthesis"'),
+  "retired Cell photosynthesis alias returned; canonical c10_life_5_2/lifeLab model is tested below");
+assert(html.includes("c10_life_5_2"), "canonical Life Processes photosynthesis lab missing");
+console.log("static: EVSIMS bundle, §11.3 registry, Cell 21/21 unique IDs + pack parity, launcher template, modal CSS, WebGL stage PASS");
 
 /* --------------------------- functional (jsdom) -------------------------- */
 let JSDOM = null;
@@ -38,6 +59,7 @@ const code = m[0].replace(/^<script>\s*/, "").replace(/<\/script>$/, "");
    Every EVSIMS registry key must exist as a runtime world spread id —
    spec-level ids are NOT enough when chapters_generated.js overwrites
    WORLDS (numbered ids win). Loads the same chain the page loads. */
+let cellRuntime = null;
 {
   const vm = require("vm");
   const load = f => fs.readFileSync(path.join(ROOT, "src", f), "utf8");
@@ -66,8 +88,13 @@ const code = m[0].replace(/^<script>\s*/, "").replace(/<\/script>$/, "");
         try { getWorld(k).spreads.forEach(s => ids.add(s.id)); } catch (e) {}
       }
       return ids;
-    })();`, ctx);
+    })();
+    globalThis.__CELL_RUNTIME = {
+      spreads: WORLDS.c9_cell.map(s => ({ id: s.id, section: s.section, title: s.title, titleHi: s.titleHi })),
+      serialized: JSON.stringify(WORLDS.c9_cell)
+    };`, ctx);
   const runtimeIds = ctx.__RUNTIME_IDS;
+  cellRuntime = ctx.__CELL_RUNTIME;
   assert(runtimeIds && runtimeIds.size > 100, "runtime world id dump failed");
   const regKeys = [...code.matchAll(/(?:^|[,{])([A-Za-z][A-Za-z0-9_]*):\{label:/g)].map(x => x[1]);
   assert(regKeys.length >= 50, "registry key parse failed: " + regKeys.length);
@@ -95,12 +122,19 @@ const ctxStub = new Proxy({}, {
 });
 window.HTMLCanvasElement.prototype.getContext = function () { return ctxStub; };
 
+let simLang = "en", pendingFrame = null, rafSeq = 0;
+function stepSimFrame() {
+  const frame = pendingFrame && pendingFrame.cb;
+  pendingFrame = null;
+  assert.strictEqual(typeof frame, "function", "simulation animation frame registered");
+  frame(Date.now());
+}
 const sandbox = {
   document, window, console,
-  BI: en => en,
+  BI: (en, hi) => simLang === "hi" ? (hi || en) : en,
   performance: { now: () => Date.now() },
-  requestAnimationFrame: () => 1,
-  cancelAnimationFrame: () => {},
+  requestAnimationFrame: cb => { const id = ++rafSeq; pendingFrame = { id, cb }; return id; },
+  cancelAnimationFrame: id => { if (pendingFrame && pendingFrame.id === id) pendingFrame = null; },
   ResizeObserver: class { observe() {} disconnect() {} },
   devicePixelRatio: 1
 };
@@ -111,6 +145,20 @@ const EVSIMS = require("vm").runInContext("EVSIMS", sandbox);
 assert.strictEqual(EVSIMS.has("c10_electricity_11_3"), true, "registry misses §11.3");
 assert.strictEqual(EVSIMS.has("no_such_spread"), false, "registry accepts unknown ids");
 assert.strictEqual(EVSIMS.label("c10_electricity_11_3"), "Ohm's Law Lab");
+
+/* Tissues registry must follow actual reviewed section IDs and topics. */
+const expectedTissueLabs = [
+  "c9_tissues_3_1", "c9_tissues_3_10_collenchyma", "c9_tissues_3_11_sclerenchyma",
+  "c9_tissues_3_13", "c9_tissues_3_14", "c9_tissues_3_15", "c9_tissues_3_16_blood",
+  "c9_tissues_3_19_skeletal_muscle", "c9_tissues_3_22", "c9_tissues_3_25",
+  "c9_tissues_3_2_plant_vs_animal_tissues", "c9_tissues_3_3", "c9_tissues_3_4",
+  "c9_tissues_3_9_parenchyma"
+].sort();
+const actualTissueLabs = [...code.matchAll(/(?:^|[,{])(c9_tissues_[A-Za-z0-9_]*):\{label:/g)]
+  .map(x => x[1]).sort();
+assert.deepStrictEqual(actualTissueLabs, expectedTissueLabs, "semantic Tissues lab registry drift");
+["c9_tissues_3_5", "c9_tissues_3_6", "c9_tissues_3_7", "c9_tissues_3_8"]
+  .forEach(id => assert.strictEqual(EVSIMS.has(id), false, "stale mechanical Tissues key: " + id));
 
 EVSIMS.open("c10_electricity_11_3");
 let ov = document.querySelector(".simmodal");
@@ -266,24 +314,24 @@ console.log("batch38 oracle:14 ids + modes OK");
 
 /* --------------------- batch39: discovery/biomolecules/levels/care/newlands/forests/metals --- */
 const B39 = [
-  "c9_cell_2_1", "c9_cell_2_10", "c9_tissues_3_2_plant_vs_animal_tissues", "c9_tissues_3_11_sclerenchyma",
+  "c9_cell_2_2", "c9_cell_2_20", "c9_tissues_3_2_plant_vs_animal_tissues", "c9_tissues_3_11_sclerenchyma",
   "c10_periodic_P_2", "c10_sustainable_M_2", "c10_metals_3_1"
 ];
 B39.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "b39 missing: " + id));
-/* cell discovery: Hooke1665 → Virchow1858 */
-EVSIMS.open("c9_cell_2_1");
+/* cell discovery §2.2: Hooke1665 → Virchow1858, with Schwann included */
+EVSIMS.open("c9_cell_2_2");
 ov = document.querySelector(".simmodal");
 const clsReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "1665", "discovery default: " + ov.querySelector(".sim-ctl output").textContent);
 assert(clsReads[0].textContent.includes("Hooke"), "discovery hooke: " + clsReads[0].textContent);
 const clsR = ov.querySelector('input[type="range"]');
-assert.strictEqual(clsR.max, "4", "discovery max: " + clsR.max);
-clsR.value = "4"; clsR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(clsR.max, "5", "discovery max: " + clsR.max);
+clsR.value = "5"; clsR.dispatchEvent(new window.Event("input", { bubbles: true }));
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "1858", "discovery1858: " + ov.querySelector(".sim-ctl output").textContent);
-assert(clsReads[1].textContent.includes("cells come from cells"), "discovery virchow: " + clsReads[1].textContent);
+assert(clsReads[1].textContent.includes("pre-existing cell"), "discovery virchow: " + clsReads[1].textContent);
 ov.querySelector(".simmodal-close").click();
-/* biomolecules: carbs → nucleic acids */
-EVSIMS.open("c9_cell_2_10");
+/* biomolecules §2.20: carbs → nucleic acids */
+EVSIMS.open("c9_cell_2_20");
 ov = document.querySelector(".simmodal");
 const bioReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Carbohydrates", "bio default: " + ov.querySelector(".sim-ctl output").textContent);
@@ -293,8 +341,8 @@ bioR.value = "3"; bioR.dispatchEvent(new window.Event("input", { bubbles: true }
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Nucleic acids", "bio nucleic: " + ov.querySelector(".sim-ctl output").textContent);
 assert(bioReads[0].textContent.includes("nucleotides"), "bio nucleotides: " + bioReads[0].textContent);
 ov.querySelector(".simmodal-close").click();
-/* tissue levels: Cell → Organism */
-EVSIMS.open("c9_tissues_3_2_plant_vs_animal_tissues");
+/* tissue levels: Cell → Organism (§3.3, not the plant/animal comparison) */
+EVSIMS.open("c9_tissues_3_3");
 ov = document.querySelector(".simmodal");
 const tisReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Cell", "levels default: " + ov.querySelector(".sim-ctl output").textContent);
@@ -305,8 +353,16 @@ tisR.value = "4"; tisR.dispatchEvent(new window.Event("input", { bubbles: true }
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Organism", "levels organism: " + ov.querySelector(".sim-ctl output").textContent);
 assert(tisReads[1].textContent.includes("living being"), "levels being: " + tisReads[1].textContent);
 ov.querySelector(".simmodal-close").click();
-/* tissue care: Posture → Injury care */
-EVSIMS.open("c9_tissues_3_11_sclerenchyma");
+/* plant/animal wall comparison belongs on §3.2 */
+EVSIMS.open("c9_tissues_3_2_plant_vs_animal_tissues");
+ov = document.querySelector(".simmodal");
+assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Plant", "§3.2 begins with walled plant cell");
+const wallCompare = ov.querySelector('.sim-ctl input[type="range"]');
+wallCompare.value = "1"; wallCompare.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("no wall"), "§3.2 contrasts animal cell without wall");
+ov.querySelector(".simmodal-close").click();
+/* tissue care: Posture → Injury care (§3.25) */
+EVSIMS.open("c9_tissues_3_25");
 ov = document.querySelector(".simmodal");
 const carReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Posture", "care default: " + ov.querySelector(".sim-ctl output").textContent);
@@ -560,15 +616,11 @@ assert.strictEqual(ov.querySelectorAll(".sim-card").length, 3, "three state card
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "matter labs close cleanly");
 
-/* ------------------- cell labs (batch 2: c9_cell) ----------------------- */
-const CELLS = [
-  "c9_cell_2_2",
-  "c9_cell_2_4",
-  "c9_cell_2_7"
-];
+/* ------------------- core cell labs on their true NCERT sections ----------------------- */
+const CELLS = ["c9_cell_2_11", "c9_cell_2_8"];
 CELLS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "cell lab missing: " + id));
-/* osmosis: default flows in; hypertonic flips the flow; cell-type toggle */
-EVSIMS.open("c9_cell_2_4");
+/* §2.11 membrane/osmosis: default flows in; hypertonic flips the flow */
+EVSIMS.open("c9_cell_2_11");
 ov = document.querySelector(".simmodal");
 let fRead = ov.querySelectorAll(".sim-read b");
 assert(fRead[0].textContent.includes("into cell"), "default hypotonic flow in: " + fRead[0].textContent);
@@ -580,24 +632,11 @@ let plantBtn = ov.querySelector('[data-cell="p"]');
 plantBtn.click();
 assert.strictEqual(plantBtn.getAttribute("aria-pressed"), "true", "plant toggle pressed");
 ov.querySelector(".simmodal-close").click();
-/* photosynthesis: light drives rate to zero / max */
-EVSIMS.open("c9_cell_2_7");
-ov = document.querySelector(".simmodal");
-let pReads = ov.querySelectorAll(".sim-read b");
-assert(pReads[0].textContent.endsWith("%"), "rate readout: " + pReads[0].textContent);
-let pRanges = ov.querySelectorAll('input[type="range"]');
-pRanges[0].value = "0"; pRanges[0].dispatchEvent(new window.Event("input", { bubbles: true }));
-assert.strictEqual(pReads[0].textContent, "0%", "no light → 0%");
-pRanges[0].value = "100"; pRanges[1].value = "100"; pRanges[2].value = "100";
-pRanges.forEach(r => r.dispatchEvent(new window.Event("input", { bubbles: true })));
-assert.strictEqual(pReads[0].textContent, "100%", "all inputs max → 100%");
-assert(pReads[1].textContent.includes("mg"), "glucose readout");
-ov.querySelector(".simmodal-close").click();
-/* cell explorer: default nucleus, plant adds wall + chloroplast */
-EVSIMS.open("c9_cell_2_2");
+/* §2.8 animal-cell explorer: membrane first; plant toggle adds wall + chloroplast */
+EVSIMS.open("c9_cell_2_8");
 ov = document.querySelector(".simmodal");
 let cReads = ov.querySelectorAll(".sim-read b");
-assert.strictEqual(cReads[0].textContent, "Nucleus", "default organelle: " + cReads[0].textContent);
+assert.strictEqual(cReads[0].textContent, "Cell membrane", "animal structure opens at membrane: " + cReads[0].textContent);
 assert(!ov.querySelector('[data-org="wall"]'), "animal cell has no wall button");
 ov.querySelector('[data-cell="p"]').click();
 assert(ov.querySelector('[data-org="wall"]'), "plant cell has wall button");
@@ -607,22 +646,34 @@ assert.strictEqual(cReads[0].textContent, "Mitochondria", "selection updates: " 
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "cell labs close cleanly");
 
-/* ----------------- transport lab (batch 3: c9_tissues 3_5) ------------- */
-assert.strictEqual(EVSIMS.has("c9_tissues_3_5"), true, "xylem/phloem lab missing");
-EVSIMS.open("c9_tissues_3_5");
+/* ----------------- vascular transport: §3.13 xylem and §3.14 phloem ------------- */
+assert.strictEqual(EVSIMS.has("c9_tissues_3_13"), true, "xylem lab missing from §3.13");
+assert.strictEqual(EVSIMS.has("c9_tissues_3_14"), true, "phloem lab missing from §3.14");
+assert.strictEqual(EVSIMS.has("c9_tissues_3_5"), false, "apical meristem must not open transport");
+EVSIMS.open("c9_tissues_3_13");
 ov = document.querySelector(".simmodal");
 let tReads = ov.querySelectorAll(".sim-read b");
 assert(tReads[0].textContent.includes("root"), "xylem default root→leaf: " + tReads[0].textContent);
+assert.strictEqual(ov.querySelector('[data-v="x"]').getAttribute("aria-pressed"), "true", "xylem initially selected");
 let tSpeed = tReads[1].textContent;
 let tR = ov.querySelector('input[type="range"]');
 tR.value = "90"; tR.dispatchEvent(new window.Event("input", { bubbles: true }));
-assert.notStrictEqual(tReads[1].textContent, tSpeed, "slider changes flow speed");
-assert(tReads[1].textContent.includes("cm/s"), "speed units: " + tReads[1].textContent);
-ov.querySelector('[data-v="p"]').click();
-assert(tReads[0].textContent.includes("source"), "phloem source⇄sink: " + tReads[0].textContent);
-assert.strictEqual(ov.querySelector('[data-v="p"]').getAttribute("aria-pressed"), "true", "phloem pressed");
+assert.notStrictEqual(tReads[1].textContent, tSpeed, "slider changes model sap speed");
+assert(tReads[1].textContent.includes("10.8 cm/s"), "xylem scale: " + tReads[1].textContent);
+const xylemRate = parseFloat(tReads[1].textContent);
 ov.querySelector(".simmodal-close").click();
-assert(!document.querySelector(".simmodal"), "transport lab closes cleanly");
+EVSIMS.open("c9_tissues_3_14");
+ov = document.querySelector(".simmodal");
+tReads = ov.querySelectorAll(".sim-read b");
+assert.strictEqual(ov.querySelector('[data-v="p"]').getAttribute("aria-pressed"), "true", "phloem page opens in phloem mode");
+assert.strictEqual(ov.querySelector('[data-v="x"]').getAttribute("aria-pressed"), "false", "xylem not pressed on phloem page");
+assert(tReads[0].textContent.includes("source → sink"), "phloem source→sink: " + tReads[0].textContent);
+tR = ov.querySelector('input[type="range"]');
+tR.value = "90"; tR.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert(tReads[1].textContent.includes("0.045 cm/s"), "phloem has its own scale: " + tReads[1].textContent);
+assert(parseFloat(tReads[1].textContent) < xylemRate / 100, "phloem and xylem must not share one speed formula");
+ov.querySelector(".simmodal-close").click();
+assert(!document.querySelector(".simmodal"), "transport labs close cleanly");
 
 /* ------------------- motion labs (batch 4: c9_motion) ------------------- */
 const MOTION = ["c9_motion_4_2", "c9_motion_4_6", "c9_motion_4_7", "c9_motion_4_9"];
@@ -906,39 +957,268 @@ assert.strictEqual(ecReads[0].textContent, "0.59 s", "d100 →0.59 s (200/340)")
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "sound labs close cleanly");
 
-/* -------- runtime id integration: numbered c9_cell aliases must match
-     the world ids chapters_generated ships in index.html -------------- */
-["c9_cell_2_2", "c9_cell_2_4", "c9_cell_2_7"].forEach(id => {
-  assert.strictEqual(EVSIMS.has(id), true, "numbered cell alias missing: " + id);
-});
-const idxHtml = require("fs").readFileSync("index.html", "utf8");
-["c9_cell_2_2", "c9_cell_2_4", "c9_cell_2_7"].forEach(id => {
-  assert(idxHtml.includes('"' + id + '"'), "runtime world id not in index.html: " + id);
-});
-EVSIMS.open("c9_cell_2_2");
-ov = document.querySelector(".simmodal");
-assert.strictEqual(ov.querySelectorAll(".sim-read b")[0].textContent, "Nucleus", "numbered explorer opens");
-ov.querySelector(".simmodal-close").click();
-EVSIMS.open("c9_cell_2_4");
-ov = document.querySelector(".simmodal");
-assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("into cell"), "numbered osmosis opens");
-ov.querySelector(".simmodal-close").click();
-assert(!document.querySelector(".simmodal"), "aliases close cleanly");
+/* -------- Cell semantic oracle: runtime topic → label → mounted model --------
+   has(id) alone allowed the old 11-topic aliases to survive the 21-topic NCERT
+   expansion. Check all 21 source topics, exact labels and initial model state,
+   then exercise every newly aligned interaction. */
+{
+  assert(cellRuntime && cellRuntime.spreads.length === 21, "runtime Cell world missing");
+  const oracle = [
+    { id: "c9_cell_2_1", title: "What is a cell", label: "Cell: Unit of Life", outs: ["Cell"], reads: ["Cell", "basic structural unit"] },
+    { id: "c9_cell_2_2", title: "Discovery of the cell", label: "Discovery of the Cell", outs: ["1665"], reads: ["Robert Hooke", "box-like compartments in dead cork — named cells"] },
+    { id: "c9_cell_2_3", title: "Invention of the microscope", label: "Microscope & Magnification", outs: ["40×", "10×"], reads: ["400×", "≈0.2 μm"] },
+    { id: "c9_cell_2_4", title: "How cells appear", label: "How Cells Appear", outs: ["Onion peel"], reads: ["Regular rectangles", "Transparent contents; faint nucleus"], pressed: ['[data-stain="off"]'] },
+    { id: "c9_cell_2_5", title: "The cell theory", label: "Cell Theory Timeline", outs: ["1838"], reads: ["Matthias Schleiden", "all plants are made of cells"] },
+    { id: "c9_cell_2_6", title: "Plant cell and animal cell", label: "Plant vs Animal Cell", outs: [], reads: ["Chloroplast", "Plant cell"], pressed: ['[data-cell="p"]', '[data-org="chloroplast"]'] },
+    { id: "c9_cell_2_7", title: "Characteristics of cells", label: "Cell Size, Shape & Diversity", outs: ["Mycoplasma"], reads: ["≈0.1 μm", "Minute, variable"] },
+    { id: "c9_cell_2_8", title: "Structure of an animal cell", label: "Animal Cell Structure", outs: [], reads: ["Cell membrane", "Animal cell"], pressed: ['[data-cell="a"]', '[data-org="membrane"]'] },
+    { id: "c9_cell_2_9", title: "Structure of a plant cell", label: "Plant Cell Structure", outs: [], reads: ["Cell wall", "Plant cell"], pressed: ['[data-cell="p"]', '[data-org="wall"]'] },
+    { id: "c9_cell_2_10", title: "Prokaryotic and eukaryotic cells", label: "Prokaryotic & Eukaryotic Cells", outs: ["Prokaryote"], reads: ["no membrane-bound nucleus", "bacteria · 1–10 µm · nucleoid + plasmids"] },
+    { id: "c9_cell_2_11", title: "Plasma membrane and permeability", label: "Plasma Membrane & Osmosis", outs: ["10 %"], reads: null },
+    { id: "c9_cell_2_12", title: "Cell wall and vacuoles", label: "Cell Wall & Vacuoles", outs: ["Plant"], reads: ["cellulose wall — rigid", "one large central vacuole"] },
+    { id: "c9_cell_2_13", title: "Nucleus and chromosomes", label: "Nucleus & Chromosomes", outs: ["Nucleus"], reads: ["DNA control centre — growth & reproduction", "centre of cell"] },
+    { id: "c9_cell_2_14", title: "Mitochondria and chloroplast", label: "Mitochondria & Chloroplast", outs: [], reads: ["Mitochondria", "Plant cell"], pressed: ['[data-cell="p"]', '[data-org="mitochondria"]'] },
+    { id: "c9_cell_2_15", title: "Endoplasmic reticulum, Golgi and lysosomes", label: "ER, Golgi & Lysosomes", outs: ["Endoplasmic reticulum"], reads: ["Membrane network — makes & moves proteins and lipids", "near nucleus"] },
+    { id: "c9_cell_2_16", title: "Cell division", label: "Cell Cycle & Division", outs: ["Interphase"], reads: ["Interphase", "→ 2 daughter cells · 2n"], pressed: ['[data-dv="mitosis"]'] },
+    { id: "c9_cell_2_17", title: "Mitosis (mitotic cell division)", label: "Mitosis: Growth & Repair", outs: ["Prophase"], reads: ["Prophase", "→ 2 daughter cells · 2n"], pressed: ['[data-dv="mitosis"]'] },
+    { id: "c9_cell_2_18", title: "Meiosis (meiotic cell division)", label: "Meiosis: Reduction Division", outs: ["Prophase I"], reads: ["Prophase I", "→ 4 haploid cells · n"], pressed: ['[data-dv="meiosis"]'] },
+    { id: "c9_cell_2_19", title: "Need of meiosis", label: "Why Meiosis: n → 2n", outs: ["Human", "Body cell (2n)"], reads: ["2n = 46", "46 → 23 → 46"] },
+    { id: "c9_cell_2_20", title: "Biomolecules and cell functions", label: "Biomolecules & Cell Functions", outs: ["Carbohydrates"], reads: ["monosaccharides (glucose)", "instant energy — ATP fuel"] },
+    { id: "c9_cell_2_21", title: "Recent advances, cell division and cancer", label: "Checkpoints, Division & Cancer", outs: ["Round 4"], reads: ["Stopped at contact", "8 cells (model)"], pressed: ['[data-checkpoint="working"]'] }
+  ];
+  const actualTopics = Array.from(cellRuntime.spreads, s => ({ id: s.id, section: s.section, title: s.title }));
+  assert.deepStrictEqual(actualTopics, oracle.map((r, i) => ({ id: r.id, section: "2." + (i + 1), title: r.title })),
+    "Cell runtime topic order drift");
+  assert(cellRuntime.spreads.every(s => typeof s.titleHi === "string" && s.titleHi.length > 1), "Cell Hindi title missing");
+
+  /* Cell has no legitimate Arabic or Thai script and no CJK full stops. Catch
+     the historical mixed-script tokens as well as future contamination, without
+     rejecting intentional bilingual scientific tokens in other chapters. */
+  const cellContamination = /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufefc\u0e00-\u0e7f\u3002]/;
+  assert(!cellContamination.test(cellRuntime.serialized), "cross-script/CJK contamination in generated Cell world");
+  for (const bad of ["Latinتين", "Latinتिन", "chromatinتين", "chromatinتिन", "آवर्धक", "जाลิका", "बाक़"]) {
+    assert(!cellRuntime.serialized.includes(bad), "corrupted Cell token returned: " + bad);
+  }
+  assert(cellRuntime.serialized.includes("Latin cellula"), "§2.2 Latin cellula repair missing");
+  assert(cellRuntime.serialized.includes("chromatin, which condenses"), "§2.13 chromatin repair missing");
+  assert(cellRuntime.serialized.includes("आवर्धक लेंस"), "§2.3 Hindi आवर्धक repair missing");
+  assert(cellRuntime.serialized.includes("निर्जीव कॉर्क ऊतक"), "§2.2 Hindi cork repair missing");
+
+  /* The lazy pack must independently mirror runtime topics, diagram nodes and
+     per-topic Predict quizzes; an inert JSON pack is not updated by build_chapters. */
+  const runtimeSpreads = JSON.parse(cellRuntime.serialized);
+  const captionRegister = JSON.parse(fs.readFileSync(path.join(ROOT, "authoring/cell_captions.json"), "utf8"));
+  assert.strictEqual(cellPackDisk.sections.length, 21, "Cell pack section count");
+  assert.strictEqual(cellPackDisk["3d_blocks"].length, 21, "Cell pack scene count");
+  assert.strictEqual(cellPackDisk.quiz.length, 21, "Cell pack quiz count");
+  assert(!cellContamination.test(JSON.stringify(cellPackDisk)) && !JSON.stringify(cellPackDisk).includes("बाक़"),
+    "cross-script/CJK/cork contamination in Cell EVPACK");
+  const packPartIds = new Set();
+  runtimeSpreads.forEach((sp, i) => {
+    const sec = cellPackDisk.sections[i], block = cellPackDisk["3d_blocks"][i], quiz = cellPackDisk.quiz[i];
+    assert.deepStrictEqual({ id: sec.id, spread: sec.spread, en: sec.title_en, hi: sec.title_hi },
+      { id: sp.section, spread: i, en: sp.title, hi: sp.titleHi }, "Cell pack section drift " + sp.section);
+    assert.strictEqual(block.spread, i, "Cell scene spread drift " + sp.section);
+    assert.strictEqual(block.sceneId, "c9_cell::spread_" + sp.section.replace(".", "_"), "Cell scene ID " + sp.section);
+    assert.strictEqual(block.title_en, sp.title, "Cell scene EN title " + sp.section);
+    assert.strictEqual(block.title_hi, sp.titleHi, "Cell scene HI title " + sp.section);
+    const parts = block.spec.parts;
+    assert.deepStrictEqual(parts.map(p => p.label_en), sp.scene.fig.labels, "Cell scene node drift " + sp.section);
+    assert.strictEqual(parts.length, captionRegister[sp.section].length, "caption arity " + sp.section);
+    parts.forEach((part, j) => {
+      const [en, hi, definitionEn, definitionHi] = captionRegister[sp.section][j];
+      assert.strictEqual(part.id, sp.id + "__p" + j, "Cell part ID drift " + sp.section);
+      assert(!packPartIds.has(part.id), "duplicate Cell part ID " + part.id);
+      packPartIds.add(part.id);
+      assert.strictEqual(part.label_hi, hi, "Cell part Hindi label " + part.id);
+      assert.deepStrictEqual(cellPackDisk.bilingual_captions[part.id], {
+        title_en: en, title_hi: hi, definition_en: definitionEn, definition_hi: definitionHi
+      }, "Cell part caption drift " + part.id);
+    });
+    assert.deepStrictEqual(quiz, {
+      id: "q_" + i, q_en: sp.predict.q, q_hi: sp.predictHi.q,
+      options_en: sp.predict.options, options_hi: sp.predictHi.options,
+      a: sp.predict.a, why_en: sp.predict.why, why_hi: sp.predictHi.why
+    }, "Cell quiz drift " + sp.section);
+  });
+  assert.strictEqual(packPartIds.size, Object.keys(cellPackDisk.bilingual_captions).length,
+    "orphan Cell bilingual caption");
+  console.log("Cell EVPACK oracle: 21/21 sections, scenes, quizzes and " + packPartIds.size + " captions match runtime PASS");
+
+  const readsOf = modal => [...modal.querySelectorAll(".sim-read b")].map(x => x.textContent);
+  const outsOf = modal => [...modal.querySelectorAll(".sim-ctl output")].map(x => x.textContent);
+  const fire = (input, value) => {
+    input.value = String(value);
+    input.dispatchEvent(new window.Event("input", { bubbles: true }));
+  };
+  const openCell = id => {
+    EVSIMS.open(id);
+    const modal = document.querySelector(".simmodal");
+    assert(modal, "Cell lab did not mount: " + id);
+    return modal;
+  };
+  const closeCell = () => {
+    document.querySelector(".simmodal-close").click();
+    assert(!document.querySelector(".simmodal"), "Cell lab did not close");
+  };
+
+  for (const row of oracle) {
+    assert.strictEqual(EVSIMS.has(row.id), true, "missing current Cell lab: " + row.id);
+    assert.strictEqual(EVSIMS.label(row.id), row.label, "wrong Cell launcher label: " + row.id);
+    const modal = openCell(row.id);
+    assert.deepStrictEqual(outsOf(modal), row.outs, "wrong initial controls: " + row.id);
+    if (row.reads) assert.deepStrictEqual(readsOf(modal), row.reads, "wrong initial model: " + row.id);
+    else {
+      assert.strictEqual(readsOf(modal)[0], "→ into cell", "§2.11 must model osmosis");
+      assert(/^\d+%$/.test(readsOf(modal)[1]), "§2.11 cell-volume readout");
+    }
+    (row.pressed || []).forEach(sel => {
+      const button = modal.querySelector(sel);
+      assert(button && button.getAttribute("aria-pressed") === "true", "wrong pressed initial state " + row.id + ": " + sel);
+    });
+    closeCell();
+  }
+
+  /* §2.3: compound magnification multiplies; light resolution stays distinct. */
+  let modal = openCell("c9_cell_2_3");
+  let sliders = modal.querySelectorAll('input[type="range"]');
+  fire(sliders[0], 0); fire(sliders[1], 5);
+  assert.strictEqual(readsOf(modal)[0], "20×", "4× objective × 5× eyepiece");
+  assert(modal.querySelector(".sim-eq").textContent.includes("4 × 5 = 20×"), "microscope substitution");
+  fire(sliders[0], 3); fire(sliders[1], 10);
+  assert.strictEqual(readsOf(modal)[0], "1000×", "100× objective × 10× eyepiece");
+  assert.strictEqual(readsOf(modal)[1], "≈0.2 μm", "magnification must not invent finer light resolution");
+  closeCell();
+
+  /* §2.4: onion/cheek stain contrast; cork remains empty dead walls. */
+  modal = openCell("c9_cell_2_4");
+  modal.querySelector('[data-stain="on"]').click();
+  assert.strictEqual(readsOf(modal)[1], "Boundary + darker nucleus", "stained onion nucleus");
+  fire(modal.querySelector('input[type="range"]'), 2);
+  assert.strictEqual(outsOf(modal)[0], "Human cheek cell", "cheek mount sample");
+  fire(modal.querySelector('input[type="range"]'), 0);
+  assert.strictEqual(readsOf(modal)[1], "Dead cork — no living contents", "cork interpretation");
+  assert([...modal.querySelectorAll("[data-stain]")].every(b => b.disabled), "stain disabled for dead cork");
+  closeCell();
+
+  /* §2.5: Schleiden → Schwann → Virchow completes the theory timeline. */
+  modal = openCell("c9_cell_2_5");
+  const theorySlider = modal.querySelector('input[type="range"]');
+  fire(theorySlider, 4);
+  assert.strictEqual(outsOf(modal)[0], "1839", "Schwann year");
+  assert(readsOf(modal)[0].includes("Schwann") && readsOf(modal)[1].includes("animals"), "Schwann animal contribution");
+  fire(theorySlider, 5);
+  assert(readsOf(modal)[1].includes("pre-existing cell"), "Virchow omnis cellula-e-cellula");
+  closeCell();
+
+  /* §2.7: size extremes and the single-celled zygote origin. */
+  modal = openCell("c9_cell_2_7");
+  const diversitySlider = modal.querySelector('input[type="range"]');
+  fire(diversitySlider, 5);
+  assert.strictEqual(readsOf(modal)[0], "up to nearly 1 m", "nerve-cell scale");
+  fire(diversitySlider, 7);
+  assert.strictEqual(readsOf(modal)[0], "one diploid cell (2n)", "zygote organisation");
+  assert(modal.querySelector(".sim-nature").textContent.includes("begins as one zygote"), "zygote characteristic");
+  closeCell();
+
+  /* §2.14: both energy organelles are inspectable on the plant-cell explorer. */
+  modal = openCell("c9_cell_2_14");
+  modal.querySelector('[data-org="chloroplast"]').click();
+  assert.strictEqual(readsOf(modal)[0], "Chloroplast", "chloroplast selectable beside mitochondria");
+  assert(modal.querySelector(".sim-eq").textContent.includes("photosynthesis"), "chloroplast function");
+  closeCell();
+
+  /* §2.19: meiosis halves 2n; fertilisation restores the species' diploid set. */
+  modal = openCell("c9_cell_2_19");
+  sliders = modal.querySelectorAll('input[type="range"]');
+  fire(sliders[0], 0); fire(sliders[1], 2);
+  assert.deepStrictEqual(readsOf(modal), ["n = 4", "8 → 4 → 8"], "fruit-fly gametes");
+  fire(sliders[1], 4);
+  assert.strictEqual(readsOf(modal)[0], "2n = 8", "fruit-fly zygote restored");
+  fire(sliders[0], 3); fire(sliders[1], 3);
+  assert.deepStrictEqual(readsOf(modal), ["23 + 23", "46 → 23 → 46"], "human fertilisation");
+  closeCell();
+
+  /* §2.21: identical rounds produce contact-limited growth versus a tumour model. */
+  modal = openCell("c9_cell_2_21");
+  modal.querySelector('[data-checkpoint="damaged"]').click();
+  assert.deepStrictEqual(readsOf(modal), ["Ignores contact signal", "16 cells (model)"], "checkpoint loss at round 4");
+  fire(modal.querySelector('input[type="range"]'), 5);
+  assert.strictEqual(readsOf(modal)[1], "32 cells (model)", "uncontrolled round 5 population");
+  assert(modal.querySelector(".sim-nature").textContent.includes("break away"), "malignant spread note");
+  modal.querySelector('[data-checkpoint="working"]').click();
+  assert.deepStrictEqual(readsOf(modal), ["Stopped at contact", "8 cells (model)"], "working checkpoint caps growth");
+  closeCell();
+
+  /* Hindi-only scientific terminology in the shared Cell labs. */
+  simLang = "hi";
+  try {
+    modal = openCell("c9_cell_2_12");
+    assert.strictEqual(readsOf(modal)[1], "एक बड़ी केंद्रीय रिक्तिका", "vacuole ≠ stoma");
+    assert.strictEqual(modal.querySelector(".sim-lab-b").textContent, "रिक्तिका", "Hindi vacuole label");
+    closeCell();
+    modal = openCell("c9_cell_2_8");
+    assert.strictEqual(readsOf(modal)[1], "जन्तु कोशिका", "animal cell Hindi term");
+    closeCell();
+    modal = openCell("c9_cell_2_14");
+    assert.strictEqual(modal.querySelector('[data-org="mitochondria"]').textContent, "माइटोकॉन्ड्रिया", "mitochondria Hindi term");
+    closeCell();
+    modal = openCell("c9_cell_2_18");
+    assert.strictEqual(readsOf(modal)[0], "प्रोफेज़ I", "explicit meiosis-I Hindi stage");
+    assert.strictEqual(readsOf(modal)[1], "→ 4 अर्धगुणित कोशिकाएँ · n", "haploid Hindi term");
+    closeCell();
+    const hindiCanvasCases = [
+      ["c9_cell_2_13", null, "केन्द्रक · केन्द्रिका"],
+      ["c9_cell_2_13", "1", "प्रतिकृत गुणसूत्र · DNA + प्रोटीन"],
+      ["c9_cell_2_15", "2", "अंतर्द्रव्यी जालिका · बिंदु = राइबोसोम"],
+      ["c9_cell_2_15", "3", "गॉल्जी ढेर → पुटिकाएँ पदार्थ ले जाती हैं"],
+      ["c9_cell_2_15", "4", "लाइसोसोम — भीतर पाचक एंज़ाइम"],
+      ["c9_cell_2_10", "0", "न्यूक्लियॉइड — केन्द्रक झिल्ली नहीं"],
+      ["c9_cell_2_10", "1", "झिल्ली-बद्ध केन्द्रक + अंगक"],
+      ["c9_cell_2_12", "0", "बड़ी केंद्रीय रिक्तिका"],
+      ["c9_cell_2_12", "1", "भित्ति नहीं — लचीली झिल्ली"]
+    ];
+    hindiCanvasCases.forEach(([id, value, expected]) => {
+      modal = openCell(id); drawn.length = 0;
+      const range = modal.querySelector('input[type="range"]');
+      if (value !== null) range.value = value;
+      range.dispatchEvent(new window.Event("input", { bubbles: true }));
+      stepSimFrame();
+      assert(drawn.includes(expected), id + " Hindi canvas label missing: " + expected + " | " + drawn.join(" / "));
+      closeCell();
+    });
+    modal = openCell("c9_cell_2_12");
+    assert.strictEqual(modal.querySelector(".sim-eq").textContent, "भित्ति: सेलूलोज़ · रिक्तिका: रिक्तिका-दाब", "Hindi wall equation");
+    closeCell();
+  } finally { simLang = "en"; }
+  console.log("Cell semantic oracle: 21/21 topic→label→model mappings, text guard, targeted interactions and Hindi terms PASS");
+}
 
 /* ----------------- reproduction labs (batch 10) ------------------------ */
-const BIOS = ["c9_cell_2_9", "c9_reproduction9_11_2_1", "c9_reproduction9_11_2_3"];
+const BIOS = ["c9_cell_2_17", "c9_reproduction9_11_2_1", "c9_reproduction9_11_2_3"];
 BIOS.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "bio lab missing: " + id));
 /* mitosis vs meiosis: stages + outcome */
-EVSIMS.open("c9_cell_2_9");
+EVSIMS.open("c9_cell_2_17");
 ov = document.querySelector(".simmodal");
 let dvReads = ov.querySelectorAll(".sim-read b");
 assert.strictEqual(dvReads[0].textContent, "Prophase", "default stage Prophase");
-assert(dvReads[1].textContent.includes("2 cells"), "mitosis →2 cells: " + dvReads[1].textContent);
+assert(dvReads[1].textContent.includes("2 daughter cells"), "mitosis →2 daughter cells: " + dvReads[1].textContent);
 let dvR = ov.querySelector('input[type="range"]');
+drawn.length = 0;
+dvR.value = "3"; dvR.dispatchEvent(new window.Event("input", { bubbles: true })); stepSimFrame();
+assert.strictEqual(dvReads[0].textContent, "Anaphase", "stage slider → Anaphase");
+assert(drawn.includes("sister chromatids move to opposite poles"), "mitotic Anaphase separates sister chromatids");
 dvR.value = "4"; dvR.dispatchEvent(new window.Event("input", { bubbles: true }));
 assert.strictEqual(dvReads[0].textContent, "Telophase", "stage slider → Telophase");
 ov.querySelector('[data-dv="meiosis"]').click();
-assert(dvReads[1].textContent.includes("4 cells"), "meiosis →4 cells: " + dvReads[1].textContent);
+drawn.length = 0; stepSimFrame();
+assert.strictEqual(dvReads[0].textContent, "Telophase I", "meiosis slider identifies division I");
+assert(dvReads[1].textContent.includes("4 haploid cells"), "meiosis I + II →4 haploid cells: " + dvReads[1].textContent);
+assert(drawn.includes("2 haploid (n) cells; meiosis II → 4 cells"), "Telophase I canvas gives two cells before meiosis II");
+drawn.length = 0;
+dvR.value = "3"; dvR.dispatchEvent(new window.Event("input", { bubbles: true })); stepSimFrame();
+assert.strictEqual(dvReads[0].textContent, "Anaphase I", "Anaphase I is distinct from mitotic Anaphase");
+assert(drawn.includes("homologues separate; chromatids stay joined"), "Anaphase I separates homologues, not sister chromatids");
 assert.strictEqual(ov.querySelector('[data-dv="meiosis"]').getAttribute("aria-pressed"), "true", "meiosis pressed");
 ov.querySelector(".simmodal-close").click();
 /* crossing over: recombinant % */
@@ -1556,9 +1836,10 @@ assert.strictEqual(EVSIMS.has("c9_diversity_12_2"), true, "batch26 kingdom lab m
 EVSIMS.open("c9_tissues_3_1");
 ov = document.querySelector(".simmodal");
 let tkReads = ov.querySelectorAll(".sim-read b");
-assert.strictEqual(tkReads[0].textContent, "Growing tips — root & shoot", "meristematic default");
-ov.querySelector('[data-tt="mus"]').click();
-assert.strictEqual(tkReads[0].textContent, "Skeletal, cardiac, smooth", "muscular location");
+assert.strictEqual(tkReads[0].textContent, "Cell", "cell-to-tissue opens at cell level");
+const tkRange = ov.querySelector('.sim-controls input[type="range"]');
+tkRange.value = "1"; tkRange.dispatchEvent(new window.Event("input", { bubbles: true }));
+assert.strictEqual(tkReads[0].textContent, "Tissue", "cell-to-tissue advances to tissue");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "tissue lab closes cleanly");
 EVSIMS.open("c9_diversity_12_2");
@@ -1627,17 +1908,21 @@ hyR.value = "40"; hyR.dispatchEvent(new window.Event("input", { bubbles: true })
 assert.strictEqual(hyReads[0].textContent, "+1.50 D", "NP40 → +1.50 D");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "hyper closes cleanly");
-EVSIMS.open("c9_tissues_3_7");
+EVSIMS.open("c9_tissues_3_15");
 ov = document.querySelector(".simmodal");
-assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Skin"), "epi init selected");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Skin"), "epi init selected on §3.15");
 ov.querySelector(".simmodal-close").click();
-EVSIMS.open("c9_tissues_3_8");
+EVSIMS.open("c9_tissues_3_16_blood");
 ov = document.querySelector(".simmodal");
-assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Blood"), "con init selected");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Blood"), "con init selected on blood spread");
 ov.querySelector(".simmodal-close").click();
-EVSIMS.open("c9_tissues_3_9_parenchyma");
+EVSIMS.open("c9_tissues_3_19_skeletal_muscle");
 ov = document.querySelector(".simmodal");
-assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Skeletal"), "mus init selected");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Skeletal"), "mus init selected on skeletal-muscle spread");
+ov.querySelector(".simmodal-close").click();
+EVSIMS.open("c9_tissues_3_22");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Brain"), "nervous init selected on §3.22");
 ov.querySelector(".simmodal-close").click();
 EVSIMS.open("c9_diversity_12_6");
 ov = document.querySelector(".simmodal");
@@ -1726,15 +2011,21 @@ EVSIMS.open("c9_diversity_12_3");
 ov = document.querySelector(".simmodal");
 assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Prokaryotic"), "monera init");
 ov.querySelector(".simmodal-close").click();
-EVSIMS.open("c9_tissues_3_3");
+EVSIMS.open("c9_tissues_3_4");
 ov = document.querySelector(".simmodal");
-assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Growing tips"), "meri init");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Growing tips"), "meri init on §3.4");
 ov.querySelector(".simmodal-close").click();
 EVSIMS.open("c9_tissues_3_10_collenchyma");
 ov = document.querySelector(".simmodal");
-assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Skeletal"), "mus init");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Stem cortex"), "collenchyma location and mode");
+assert(ov.querySelector(".sim-eq").textContent.includes("pectin"), "collenchyma pectin model");
 ov.querySelector(".simmodal-close").click();
-const b30Reuse = ["c9_diversity_12_1", "c9_diversity_12_5", "c9_tissues_3_6",
+EVSIMS.open("c9_tissues_3_11_sclerenchyma");
+ov = document.querySelector(".simmodal");
+assert(ov.querySelectorAll(".sim-read b")[1].textContent.includes("mechanical strength"), "sclerenchyma strength mode");
+assert(ov.querySelector(".sim-eq").textContent.includes("lignified"), "sclerenchyma lignin model");
+ov.querySelector(".simmodal-close").click();
+const b30Reuse = ["c9_diversity_12_1", "c9_diversity_12_5", "c9_tissues_3_14",
   "ethanoic_weak_acid_four_tests", "oxidation_ethanol_becomes_ethanoic_a",
   "hydrogenation_addition_across_the_double", "substitution_chlorine_replaces_hydrogen",
   "isomer_chains_branches_and_rings"];
@@ -1783,9 +2074,9 @@ assert.strictEqual(s31Reads[0].textContent, "Retina", "retina part3");
 assert(s31Reads[1].textContent.includes("rods"), "retina job");
 ov.querySelector(".simmodal-close").click();
 assert(!document.querySelector(".simmodal"), "structure closes cleanly");
-EVSIMS.open("c9_tissues_3_4");
+EVSIMS.open("c9_tissues_3_9_parenchyma");
 ov = document.querySelector(".simmodal");
-assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Parenchyma"), "plant tissue init");
+assert(ov.querySelectorAll(".sim-read b")[0].textContent.includes("Parenchyma"), "plant tissue init on parenchyma spread");
 ov.querySelector(".simmodal-close").click();
 const b31Reuse = ["c9_atomic_foundations_9_1", "c9_atomic_foundations_9_2",
   "c9_atomic_foundations_9_4", "c9_atomic_foundations_9_5", "c9_atomic_foundations_9_5_2",
@@ -2221,8 +2512,8 @@ for (const rid of b32Reuse) {
   const R = ov => [...ov.querySelectorAll(".sim-read b")].map(x => x.textContent);
   const OUT = ov => [...ov.querySelectorAll(".sim-ctl output")].map(x => x.textContent);
 
-  /* cellLab organelles (c9_cell_2_6): nucleus → lysosome tour */
-  EVSIMS.open("c9_cell_2_6");
+  /* cellLab organelles (c9_cell_2_13): nucleus → lysosome tour */
+  EVSIMS.open("c9_cell_2_13");
   let ov = document.querySelector(".simmodal");
   let orgReads = R(ov);
   assert.strictEqual(OUT(ov)[0], "Nucleus", "organelles default");
@@ -2237,8 +2528,8 @@ for (const rid of b32Reuse) {
   assert(!document.querySelector(".simmodal"), "organelles closes cleanly");
   console.log("b37 organelles: tour PASS");
 
-  /* cellLab prokaryote (c9_cell_2_3) */
-  EVSIMS.open("c9_cell_2_3");
+  /* cellLab prokaryote (c9_cell_2_10) */
+  EVSIMS.open("c9_cell_2_10");
   ov = document.querySelector(".simmodal");
   let proReads = R(ov);
   assert.strictEqual(OUT(ov)[0], "Prokaryote", "prokaryote default");
@@ -2253,8 +2544,8 @@ for (const rid of b32Reuse) {
   assert(!document.querySelector(".simmodal"), "prokaryote closes cleanly");
   console.log("b37 prokaryote: split of life PASS");
 
-  /* cellLab wall (c9_cell_2_5) */
-  EVSIMS.open("c9_cell_2_5");
+  /* cellLab wall (c9_cell_2_12) */
+  EVSIMS.open("c9_cell_2_12");
   ov = document.querySelector(".simmodal");
   let walReads = R(ov);
   assert.strictEqual(OUT(ov)[0], "Plant", "wall default plant");

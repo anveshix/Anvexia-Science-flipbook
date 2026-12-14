@@ -8,9 +8,9 @@
   "assessed": 26,
   "reference": 3,
   "quizPerPack": 20,
-  "quizTotal": 580,
-  "totalPackBytes": 1166778,
-  "initialPayloadBudget": 5000000,
+  "quizTotal": 619,
+  "totalPackBytes": 1615807,
+  "initialPayloadBudget": 7600000,
   "lazy": "inert <script type=application/json> parsed on demand, 0 fetch/XHR",
   "formats": [
     "md",
@@ -283,10 +283,10 @@
       "title_hi": "कोशिका: जीवन की निर्माण इकाई",
       "subject": "biology",
       "engine": "bio",
-      "sections": 11,
-      "blocks": 6,
-      "quiz": 20,
-      "bytes": 45982,
+      "sections": 21,
+      "blocks": 21,
+      "quiz": 21,
+      "bytes": 130095,
       "file": "authoring/packs/c9_cell.json"
     },
     {
@@ -409,10 +409,10 @@
       "title_hi": "ऊतक: क्रिया में",
       "subject": "biology",
       "engine": "bio",
-      "sections": 11,
-      "blocks": 6,
-      "quiz": 20,
-      "bytes": 41751,
+      "sections": 58,
+      "blocks": 58,
+      "quiz": 58,
+      "bytes": 406667,
       "file": "authoring/packs/c9_tissues.json"
     },
     {
@@ -429,5 +429,9 @@
       "bytes": 39885,
       "file": "authoring/packs/c9_work_energy.json"
     }
-  ]
+  ],
+  "quizExceptions": {
+    "c9_cell": 21,
+    "c9_tissues": 58
+  }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * qa/syllabus_smoke.js
- * Headless smoke verification across all 33 chapters, 314 spreads, 29 EVPACK v2
+ * Headless smoke verification across all 33 chapters, 345 spreads, 29 EVPACK v2
  * chapter packs, bilingual strings, Three.js 3D rebuilds, and 296 2D plates.
  */
 const fs = require("fs");
@@ -169,12 +169,22 @@ for (const k of keys) {
   }
 }
 
-if (summary.catalogueCount !== 33 || summary.spreads !== 314 || summary.built3d !== 314) {
+if (summary.catalogueCount !== 33 || summary.spreads !== 345 || summary.built3d !== 345) {
   throw new Error("Unexpected syllabus counts: " + JSON.stringify(summary));
+}
+const syllabusMeta = vm.runInContext(`({
+  total: EV_SYLLABUS.total_spreads,
+  tissues: EV_SYLLABUS.packs.c9_tissues,
+  mismatches: Object.entries(EV_SYLLABUS.packs)
+    .filter(([id, n]) => !Array.isArray(WORLDS[id]) || WORLDS[id].length !== n)
+    .map(([id]) => id)
+})`, ctx);
+if (syllabusMeta.total !== 306 || syllabusMeta.tissues !== 58 || syllabusMeta.mismatches.length) {
+  throw new Error("EV_SYLLABUS summary drift: " + JSON.stringify(syllabusMeta));
 }
 
 console.log(
   `PASS syllabus_smoke: ${summary.catalogueCount} chapters · ${summary.spreads} spreads · ` +
-  `${summary.built3d}/314 3D scenes rebuilt · ${packList.length} EVPACK v2 files · ` +
+  `${summary.built3d}/345 3D scenes rebuilt · ${packList.length} EVPACK v2 files · EV_SYLLABUS 306 generated spreads in sync · ` +
   `${keys.length}/296 2D plates verified`
 );

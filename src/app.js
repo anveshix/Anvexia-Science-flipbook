@@ -357,7 +357,7 @@ function renderMeters() {
     <div class="meter-label">${esc(r.label)}</div><div class="meter-value" data-rv="${i}">${esc(r.value)}<small>${esc(r.unit)}</small></div></div>`).join("");
   const sliders = ctrls.map(c => `
     <div class="ctrl"><label for="c_${esc(c.id)}">${esc(c.label)} <b id="cv_${esc(c.id)}">${esc(st.params[c.id])}</b> ${esc(c.unit)}</label>
-    <input type="range" id="c_${esc(c.id)}" min="${c.min}" max="${c.max}" step="${(c.max - c.min) / 100}" value="${st.params[c.id]}" data-cid="${esc(c.id)}"></div>`).join("");
+    <input type="range" id="c_${esc(c.id)}" min="${c.min}" max="${c.max}" step="${c.step || (c.max - c.min) / 100}" value="${st.params[c.id]}" data-cid="${esc(c.id)}"></div>`).join("");
   const ch = sp.challenge;
   const chText = ch ? BI(ch.text, ch.textHi) : uiTxt("ui.challengeDefault");
   const done = ch ? checkChallenge(sp, model, pg) : (st.touched.size >= 2 && pg.locked);
@@ -487,7 +487,9 @@ function renderPrecision(model, sp) {
       `<text x="670" y="515" text-anchor="middle" class="pl">${esc(model.name || model.product || model.allotrope || uiTxt("ui.carbonChain"))}</text>`;
   } else if (type === "atlas") {
     /* Same declarative spec as the 3D pop-up, drawn as an accessible 2D plate. */
-    const fig = sp.scene.fig || {}, L = (fig.labels || []).slice(0, 8), n = Math.max(1, L.length);
+    const fig = sp.scene.fig || {};
+    const L = (typeof atlasFigLabels === "function" ? atlasFigLabels(sp, true) : (fig.labels || [])).slice(0, 8);
+    const n = Math.max(1, L.length);
     const cyc = ["#4ad6ff", "#7ee0b8", "#ffc46b", "#5d8ad6", "#a878c8", "#ff9b8a"];
     let parts = "";
     L.forEach((lab, i) => {
@@ -556,6 +558,7 @@ function setPlateView(v) {
    numbered pin on its subject plus a numbered line in a figure key that sits
    in the empty space under the plate. Pin and key line open the same note. */
 const EV_LABEL_DATA=__EV_LABEL_DATA__;
+const EV_PLATE_META=__EV_PLATE_META__;
 const EVLABEL=(()=>{
   const active=new WeakMap(); const live=new Set(); let serial=0;
   /* Labels are OPTIONAL (reader request): every plate opens as a clean image
@@ -564,17 +567,39 @@ const EVLABEL=(()=>{
      opens the name + description — always in the key panel outside the
      artwork, never over it. The choice persists across figures. */
   let on=false; try{on=localStorage.getItem('evLabelsOn')==='1'}catch(e){}
-  function apply(host){const it=active.get(host);if(!it)return;if(!on)it.closeInfo();it.layer.hidden=!on;it.key.hidden=!on}
+  function apply(host){
+    const it=active.get(host);if(!it)return;
+    if(!on)it.closeInfo();
+    it.layer.hidden=!on;it.key.hidden=!on;
+    /* Showing the key changes the zoom image's flex height. Re-measure now as
+       well as through ResizeObserver so a same-frame hit test sees real geometry. */
+    it.size();
+  }
   function syncToggles(){document.querySelectorAll('[data-ev-labels]').forEach(b=>{b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',on)})}
   function setEnabled(v){on=!!v;try{localStorage.setItem('evLabelsOn',on?'1':'0')}catch(e){}live.forEach(apply);syncToggles()}
   document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-ev-labels]');if(b){setEnabled(!on)}});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',syncToggles);else syncToggles();
-  function destroy(host){const old=host&&active.get(host);if(!old)return;old.ro.disconnect();if(old.layer)old.layer.remove();if(old.key&&old.key.parentNode)old.key.remove();active.delete(host);live.delete(host)}
+  function destroy(host){
+    const old=host&&active.get(host);if(!old)return;
+    old.alive=false;old.ro.disconnect();
+    if(old.layer)old.layer.remove();if(old.key&&old.key.parentNode)old.key.remove();
+    active.delete(host);live.delete(host);
+  }
+  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v))}
+  function overlapArea(a,b){
+    const w=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x));
+    const h=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+    return w*h;
+  }
   function render(host,key,opts){
     opts=opts||{};
     if(!host)return; destroy(host);
     const specs=EV_LABEL_DATA[key]; const img=host.querySelector('img');
     if(!specs||!img)return;
+    const file=String(key).split('|')[0];
+    if(typeof EVRASTER!=='undefined'&&EVRASTER.applyImage)EVRASTER.applyImage(host,img,file);
+    const meta=typeof EVRASTER!=='undefined'&&EVRASTER.metaFor?EVRASTER.metaFor(file,img):{width:1408,height:768,labelWidth:1408,labelHeight:768};
+    const labelW=meta.labelWidth||meta.width||1408,labelH=meta.labelHeight||meta.height||768;
     const layer=document.createElement('div');layer.className='ev-label-layer';
     const keyEl=document.createElement('div');keyEl.className='ev-label-key';
     keyEl.setAttribute('role','group');keyEl.setAttribute('aria-label',BI('Figure key','चित्र कुंजी'));
@@ -585,30 +610,39 @@ const EVLABEL=(()=>{
     const heading=document.createElement('strong'),body=document.createElement('span'),close=document.createElement('button');
     close.type='button';close.className='ev-label-close';close.textContent='×';close.setAttribute('aria-label',BI('Close information','जानकारी बंद करें'));
     info.append(heading,body,close);
-    let selected=null;
-    function closeInfo(){info.hidden=true;if(selected){selected.setAttribute('aria-expanded','false');selected=null}}
-    close.addEventListener('click',e=>{e.stopPropagation();const prior=selected;closeInfo();if(prior)prior.focus({preventScroll:true})});
+    let selected=null,selectedItem=null;
+    function closeInfo(){
+      info.hidden=true;
+      if(selected)selected.setAttribute('aria-expanded','false');
+      if(selectedItem)selectedItem.setAttribute('aria-expanded','false');
+      selected=null;selectedItem=null;
+    }
+    close.addEventListener('click',e=>{e.stopPropagation();const prior=selected;closeInfo();size();if(prior)prior.focus({preventScroll:true})});
     info.addEventListener('click',e=>e.stopPropagation());
     function show(spec,pin,item){
-      if(selected===pin&&!info.hidden){closeInfo();return}
-      closeInfo();selected=pin;
+      if(selected===pin&&!info.hidden){closeInfo();size();return}
+      closeInfo();selected=pin;selectedItem=item;
       pin.setAttribute('aria-expanded','true');item.setAttribute('aria-expanded','true');
       heading.textContent=BI(spec.en,spec.hi);body.textContent=BI(spec.info_en,spec.info_hi);
       info.hidden=false;
+      /* The key grows synchronously and the flex image shrinks. Move the pin
+         layer in the same frame; waiting for ResizeObserver briefly leaves
+         the old artwork rectangle underneath the newly opened note. */
+      size();
       if(info.scrollIntoView)info.scrollIntoView({block:'nearest'});
     }
-    /* pins sit on the authored anchor (or the centre of the authored box) */
-    const pts=specs.map(spec=>({x:spec.anchor_x!=null?spec.anchor_x:spec.x+spec.w/2,y:spec.anchor_y!=null?spec.anchor_y:spec.y+spec.h/2}));
-    /* two labels may name the same spot: nudge the pins apart so both numbers stay readable */
-    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
-      let dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y,d=Math.hypot(dx,dy);
-      if(d<30){if(d<0.01){dx=0;dy=1;d=1}const push=(30-d)/2;pts[i].x-=dx/d*push;pts[i].y-=dy/d*push;pts[j].x+=dx/d*push;pts[j].y+=dy/d*push}
-    }
-    pts.forEach(p=>{p.x=Math.max(0,Math.min(1408,p.x));p.y=Math.max(0,Math.min(768,p.y))});
+    /* Pixel dimensions and label-space dimensions are deliberately separate.
+       Keep fractional authored anchors here; collision separation belongs in
+       rendered screen pixels, because 30 source pixels mean very different
+       things on a 168px portrait and a 1500px diagram. */
+    const basePts=specs.map(spec=>({
+      x:clamp((spec.anchor_x!=null?spec.anchor_x:spec.x+spec.w/2)/labelW,0,1),
+      y:clamp((spec.anchor_y!=null?spec.anchor_y:spec.y+spec.h/2)/labelH,0,1)
+    }));
+    const pins=[],chips=[];
     specs.forEach((spec,i)=>{
       const pin=document.createElement('button');pin.type='button';pin.className='ev-label-pin';pin.dataset.labelIndex=String(i);
       pin.innerHTML='<b>'+(i+1)+'</b>';
-      pin.style.left=(pts[i].x/1408*100)+'%';pin.style.top=(pts[i].y/768*100)+'%';
       const item=document.createElement('button');item.type='button';item.className='ev-key-item';item.dataset.labelIndex=String(i);
       const n=document.createElement('b');n.textContent=String(i+1);
       const en=document.createElement('span');en.className='ev-key-en';en.textContent=spec.en||'';
@@ -617,62 +651,131 @@ const EVLABEL=(()=>{
       [pin,item].forEach(el=>{el.setAttribute('aria-label',BI(spec.en,spec.hi)+' · '+BI('more information','और जानकारी'));el.setAttribute('aria-controls',info.id);el.setAttribute('aria-expanded','false')});
       pin.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
       item.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
-      layer.append(pin);keyEl.append(item);
+      layer.append(pin);keyEl.append(item);pins.push(pin);
 
-      /* Expanded zoom labels: name + brief description visible directly on the image.
-         Shown when the host has the evzoom-picture class (image enlarge mode). */
       if(host.classList.contains('evzoom-picture')){
         const chip=document.createElement('button');chip.type='button';chip.className='ev-label-chip';chip.dataset.labelIndex=String(i);
-        chip.setAttribute('aria-label',BI(spec.en,spec.hi));
-        chip.setAttribute('aria-expanded','false');
+        chip.setAttribute('aria-label',BI(spec.en,spec.hi));chip.setAttribute('aria-expanded','false');
         const chipHead=document.createElement('strong');chipHead.textContent=(i+1)+'. '+(spec.en||'');
         const chipHi=document.createElement('span');chipHi.className='chip-hi';chipHi.textContent=spec.hi||'';
         const chipDesc=document.createElement('span');chipDesc.className='chip-desc';
-        // Brief description: first sentence or truncated info
         const descEn=(spec.info_en||'').split(/(?<=[.!?])\s/)[0];
         const descHi=(spec.info_hi||'').split(/(?<=[।.!?])\s/)[0];
         chipDesc.textContent=BI(descEn,descHi);
         chip.append(chipHead,chipHi,chipDesc);
-        // Position chip near the pin, alternating top/bottom to avoid overlap
-        const isTop=i%2===0;
-        chip.classList.add(isTop?'top':'bottom');
-        const chipX=(pts[i].x/1408*100);
-        const chipY=isTop?(pts[i].y/768*100)-8:(pts[i].y/768*100)+8;
-        chip.style.left='calc('+chipX+'% - 110px)';
-        chip.style.top=isTop?(chipY-3)+'%':(chipY+2)+'%';
-        chip.style.transform='translateY('+(isTop?'-100%':'0')+')';
         chip.addEventListener('click',e=>{e.stopPropagation();show(spec,pin,item)});
         chip.addEventListener('mouseenter',()=>pin.classList.add('ev-pin-active'));
         chip.addEventListener('mouseleave',()=>pin.classList.remove('ev-pin-active'));
-        layer.append(chip);
+        layer.append(chip);chips.push(chip);
       }
     });
     keyEl.append(info);
     host.append(layer);
     const keyHost=opts.keyHost||host;
-    if(opts.keyBefore&&opts.keyBefore.parentNode===keyHost) keyHost.insertBefore(keyEl,opts.keyBefore);
+    if(opts.keyBefore&&opts.keyBefore.parentNode===keyHost)keyHost.insertBefore(keyEl,opts.keyBefore);
     else keyHost.append(keyEl);
+    let alive=true;
     function size(){
+      if(!alive)return;
       const hr=host.getBoundingClientRect(),br=img.getBoundingClientRect();
       if(!br.width||!br.height)return;
-      const ar=(img.naturalWidth&&img.naturalHeight)?img.naturalWidth/img.naturalHeight:1408/768;
+      if(keyHost!==host){
+        keyEl.style.width=Math.min(br.width,keyHost.clientWidth||br.width).toFixed(1)+'px';
+        keyEl.style.marginInline='auto';keyEl.style.alignSelf='center';
+      }
+      const pw=meta.width||(img.naturalWidth||1408),ph=meta.height||(img.naturalHeight||768),ar=pw/ph;
       const iw=Math.min(br.width,br.height*ar),ih=iw/ar;
+      if(!(iw>0&&ih>0))return;
       layer.style.width=iw+'px';layer.style.height=ih+'px';
       layer.style.left=(br.left-hr.left+(br.width-iw)/2)+'px';
       layer.style.top=(br.top-hr.top+(br.height-ih)/2)+'px';
-      // Larger pins in zoom mode for visibility from distance
       const isZoom=host.classList.contains('evzoom-picture');
-      const pin=isZoom?Math.max(26,Math.min(36,iw/30)):Math.max(14,Math.min(23,iw/28));
+      let pin=isZoom?Math.max(26,Math.min(36,iw/30)):Math.max(14,Math.min(23,iw/28));
+      pin=Math.min(pin,Math.max(10,Math.min(iw,ih)*.18));
       layer.style.setProperty('--ev-pin',pin.toFixed(1)+'px');
-      layer.style.setProperty('--ev-pin-font',Math.max(10,Math.min(16,pin*0.52)).toFixed(1)+'px');
+      layer.style.setProperty('--ev-pin-font',Math.max(9,Math.min(16,pin*.52)).toFixed(1)+'px');
       layer.classList.toggle('ev-compact',iw<560);
+      layer.classList.toggle('ev-shallow',ih<340);
+      layer.classList.toggle('ev-strip',ih<150);
+
+      const pts=basePts.map(p=>({x:p.x*iw,y:p.y*ih}));
+      const radius=pin/2+1;
+      const minSep=Math.min(pin+6,Math.max(12,Math.min(iw,ih)*.24));
+      /* Deterministic screen-space relaxation. A fixed number of passes keeps
+         resizing cheap; the final clamp guarantees every pin stays on art. */
+      for(let pass=0;pass<8;pass++){
+        for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+          let dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y,d=Math.hypot(dx,dy);
+          if(d<minSep){
+            if(d<.01){const angle=((i+1)*2.399963+(j+1)*.73);dx=Math.cos(angle);dy=Math.sin(angle);d=1}
+            const push=(minSep-d)/2;
+            pts[i].x-=dx/d*push;pts[i].y-=dy/d*push;
+            pts[j].x+=dx/d*push;pts[j].y+=dy/d*push;
+          }
+        }
+        pts.forEach(p=>{p.x=clamp(p.x,Math.min(radius,iw/2),Math.max(iw-radius,iw/2));p.y=clamp(p.y,Math.min(radius,ih/2),Math.max(ih-radius,ih/2))});
+      }
+      pts.forEach((p,i)=>{pins[i].style.left=p.x.toFixed(2)+'px';pins[i].style.top=p.y.toFixed(2)+'px'});
+
+      /* Zoom chips use unique grid slots inside the real contain rectangle.
+         Local greedy candidates used to stack chips when several anchors were
+         close. If a small mobile image cannot fit every chip cleanly, keep all
+         pins + the complete external key rather than overlapping labels. */
+      if(chips.length){
+        const gap=6,margin=4;
+        const cw=Math.min(220,Math.max(Math.min(136,iw-2*margin),Math.min(iw-2*margin,iw*.34)));
+        chips.forEach(chip=>{
+          chip.hidden=false;chip.style.width=cw.toFixed(1)+'px';chip.style.transform='none';
+          chip.style.left='0px';chip.style.top='0px';
+        });
+        const grid=()=>{
+          const heights=chips.map(chip=>Math.max(24,chip.offsetHeight||48));
+          const cellH=Math.max(...heights);
+          const cols=Math.max(1,Math.floor((iw-2*margin+gap)/(cw+gap)));
+          const rows=Math.max(1,Math.floor((ih-2*margin+gap)/(cellH+gap)));
+          return {heights,cellH,cols,rows,capacity:cols*rows};
+        };
+        layer.classList.remove('ev-dense');
+        let layout=grid();
+        if(ih>=150&&layout.capacity<chips.length){
+          layer.classList.add('ev-dense');layout=grid();
+        }
+        if(ih<150||layout.capacity<chips.length){
+          chips.forEach(chip=>{chip.hidden=true});
+        }else{
+          const {heights,cellH,cols,rows}=layout;
+          const gridW=cols*cw+(cols-1)*gap,gridH=rows*cellH+(rows-1)*gap;
+          const startX=(iw-gridW)/2,startY=(ih-gridH)/2;
+          const free=Array.from({length:rows*cols},(_,slot)=>({
+            slot,x:startX+(slot%cols)*(cw+gap),y:startY+Math.floor(slot/cols)*(cellH+gap)
+          }));
+          chips.forEach((chip,i)=>{
+            const p=pts[i],ch=heights[i];
+            let bestIndex=0,bestBox=null,bestScore=Infinity;
+            free.forEach((candidate,index)=>{
+              const box={x:candidate.x,y:candidate.y+(cellH-ch)/2,w:cw,h:ch};
+              let coversOwn=false,coversOther=false;
+              pts.forEach((point,j)=>{
+                const hit=point.x>=box.x-radius&&point.x<=box.x+box.w+radius&&point.y>=box.y-radius&&point.y<=box.y+box.h+radius;
+                if(hit){if(i===j)coversOwn=true;else coversOther=true}
+              });
+              const score=Math.hypot(box.x+cw/2-p.x,box.y+ch/2-p.y)+(coversOwn?5000:0)+(coversOther?1800:0);
+              if(score<bestScore){bestScore=score;bestIndex=index;bestBox=box}
+            });
+            free.splice(bestIndex,1);
+            chip.classList.toggle('top',bestBox.y+bestBox.h/2<p.y);
+            chip.classList.toggle('bottom',bestBox.y+bestBox.h/2>=p.y);
+            chip.style.left=bestBox.x.toFixed(1)+'px';chip.style.top=bestBox.y.toFixed(1)+'px';
+          });
+        }
+      }
     }
-    const ro=new ResizeObserver(size);ro.observe(host);
+    const ro=new ResizeObserver(size);ro.observe(host);ro.observe(img);
     if(img.parentElement&&img.parentElement!==host)ro.observe(img.parentElement);
-    img.addEventListener('load',size,{once:true});size();
-    active.set(host,{ro,layer,key:keyEl,info,closeInfo});
-    live.add(host);
-    apply(host); syncToggles();
+    img.addEventListener('load',size,{once:true});
+    const entry={ro,layer,key:keyEl,info,closeInfo,size,get alive(){return alive},set alive(v){alive=v}};
+    active.set(host,entry);live.add(host);
+    size();apply(host);syncToggles();
   }
   function closeOpen(host){const item=host&&active.get(host);if(!item)return false;const p=item.info;if(!p||p.hidden)return false;item.closeInfo();return true}
   return {render,destroy,closeOpen,setEnabled,isEnabled:()=>on,syncToggles,has:key=>!!EV_LABEL_DATA[key]};
@@ -1631,6 +1734,42 @@ const EVRASTER = (() => {
   /* Realistic plates imported from anveshix/ifinite-horizon (tools/import_realistic_plates.py):
      shown FIRST for each mapped section; the generated composite stays as the next image. */
   const realistic = __EV_REALISTIC_ASSETS__;
+  /* Verified source-pixel geometry is independent of authored label space.
+     Legacy plates default to 1408x768 in both; native plates may be portrait,
+     strip, table, PNG or JPEG. Registered dimensions win over a reused DOM
+     image's current naturalWidth (important while cycling and in QA). */
+  function metaFor(file,img){
+    const key=String(file||'').split('|')[0],raw=EV_PLATE_META[key]||null;
+    const nw=img&&img.naturalWidth||0,nh=img&&img.naturalHeight||0;
+    const width=raw&&raw.width||nw||1408,height=raw&&raw.height||nh||768;
+    return {
+      width,height,
+      labelWidth:raw&&raw.labelWidth||(!raw&&nw?nw:width)||1408,
+      labelHeight:raw&&raw.labelHeight||(!raw&&nh?nh:height)||768,
+      format:raw&&raw.format||'',
+      background:raw&&raw.background||'dark'
+    };
+  }
+  function hostStyle(file,maxHeight){
+    const m=metaFor(file),limit=Math.max(120,+maxHeight||340);
+    const fitWidth=Math.max(1,Math.round(limit*m.width/m.height));
+    return `--ev-plate-ratio:${m.width}/${m.height};--ev-plate-width:${fitWidth}px;aspect-ratio:${m.width}/${m.height}`;
+  }
+  function applyImage(host,img,file,opts){
+    opts=opts||{};
+    const m=metaFor(file,img),paper=m.background==='paper';
+    if(img){
+      img.width=m.width;img.height=m.height;
+      if(img.dataset)img.dataset.evPlate=String(file||'');
+      if(img.classList)img.classList.toggle('ev-plate-paper',paper);
+    }
+    if(host){
+      if(host.dataset)host.dataset.evPlate=String(file||'');
+      if(host.classList)host.classList.toggle('ev-plate-paper',paper);
+      if(opts.maxHeight&&host.style)host.style.cssText=hostStyle(file,opts.maxHeight);
+    }
+    return m;
+  }
   Object.keys(realistic).forEach(wid => {
     const g = assets[wid] || (assets[wid] = {});
     Object.keys(realistic[wid]).forEach(sec => {
@@ -1896,6 +2035,7 @@ const EVRASTER = (() => {
     };
     const note=(EV.world.id==='c9_atom' || EV.world.id==='c9_atomic_foundations' || EV.world.id==='c9_sound' || EV.world.id==='c9_reproduction9' || EV.world.id==='c9_diversity' || EV.world.id==='c9_earth' || EV.world.id==='c10_reactions' || EV.world.id==='c10_acids' || EV.world.id==='c10_metals' || EV.world.id==='c10_life' || EV.world.id==='c10_heredity' || EV.world.id==='c10_env' || EV.world.id==='c10_control' || EV.world.id==='c10_sources' || EV.world.id==='c10_sustainable' || EV.world.id==='c9_exploration' || EV.world.id==='c9_matter' || EV.world.id==='c10_repro' || EV.world.id==='c10_carbon' || EV.world.id==='c10_periodic' || EV.world.id==='c10_light' || EV.world.id==='c10_eye' || EV.world.id==='c10_electricity' || EV.world.id==='c10_magnetism' || EV.world.id==='c9_pure' || EV.world.id==='c9_atoms' || EV.world.id==='c9_disease') && atomNotes[file];
     $('aiDraftTitle').textContent=description; img.alt=description+(note ? ' — '+BI(note[0],note[1]) : '');
+    applyImage(document.querySelector('.ai-draft-visual'),img,file);
     const src=EVPLATE_SRC(EV.world.id,file), probe=new Image();
     const failed = () => {
       if(number!==token || !validContext()) return;
@@ -1979,7 +2119,7 @@ const EVRASTER = (() => {
     const k = Object.keys(g)[0]; const f = k ? filesFor(wid, k) : [];
     return f.length ? EVPLATE_SRC(wid, f[0]) : '';
   }
-  return {frame,toggle,install,zoomSource,has,filesFor,fileFor,firstThumb,activate,deactivate,next,pageCounter,get multiple(){return currentFiles.length>1;},get enabled(){return enabled;},isVisible(){const el=$('aiDraftPlate');return !!el && !el.hidden;}};
+  return {frame,toggle,install,zoomSource,has,filesFor,fileFor,firstThumb,metaFor,hostStyle,applyImage,activate,deactivate,next,pageCounter,get multiple(){return currentFiles.length>1;},get enabled(){return enabled;},isVisible(){const el=$('aiDraftPlate');return !!el && !el.hidden;}};
 })();
 window.EVRASTER = EVRASTER;
 
@@ -2006,7 +2146,7 @@ const EVZOOM = (() => {
     overlay.innerHTML = `<section class="evzoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><div class="evzoom-head"><h2 id="zoomTitle" data-i18n="zoom.title"></h2>${snapshot.kind === "draft2d" && EVLABEL.has(snapshot.key) ? `<button type="button" class="evzoom-labels" data-ev-labels aria-pressed="false">${esc(BI("Labels","लेबल"))}</button>` : ""}${snapshot.kind === "draft2d" && EVRASTER.multiple ? `<button type="button" class="evzoom-next" data-i18n-aria="draft.next" data-i18n-title="draft.next">${esc(EVRASTER.pageCounter())} ›</button>` : ""}<button type="button" class="evzoom-close" data-i18n-aria="ui.close" data-i18n-title="ui.close">×</button></div><div class="evzoom-content"><img class="evzoom-image" alt=""></div>${snapshot.kind === "draft2d" ? `<p class="evzoom-caption" aria-live="polite"></p>` : ""}<p class="evzoom-note" data-i18n="${snapshot.kind === "draft2d" ? "draft.labels" : "zoom.snapshot"}" ${snapshot.kind !== "3d" && snapshot.kind !== "draft2d" ? "hidden" : ""}></p></section>`;
     const image = overlay.querySelector("img");
     if (snapshot.svg) { snapshot.svg.classList.add("evzoom-image"); image.replaceWith(snapshot.svg); }
-    else { image.src = snapshot.src; image.alt = snapshot.alt || uiTxt("zoom.title"); if(snapshot.kind === "draft2d"){const host=document.createElement("div");host.className="evzoom-picture";image.replaceWith(host);host.append(image);} }
+    else { image.src = snapshot.src; image.alt = snapshot.alt || uiTxt("zoom.title"); if(snapshot.kind === "draft2d"){const host=document.createElement("div");host.className="evzoom-picture";image.replaceWith(host);host.append(image);EVRASTER.applyImage(host,image,String(snapshot.key||'').split('|')[0]);} }
     const caption=overlay.querySelector(".evzoom-caption"); if(caption) { caption.textContent=snapshot.alt || ""; caption.tabIndex=0; }
     if(snapshot.kind === "draft2d"){const hint=document.createElement("p");hint.className="ev-label-hint";hint.hidden=!EVLABEL.has(snapshot.key);hint.textContent=BI("Tap Labels for the numbered figure key, then a number for its note.","क्रमांकित कुंजी के लिए लेबल दबाएँ, फिर किसी नंबर पर टैप कर नोट पढ़ें।");caption.before(hint);}
     document.body.appendChild(overlay);
@@ -2033,6 +2173,7 @@ const EVZOOM = (() => {
     const data=EVRASTER.zoomSource(true), image=overlay.querySelector(".evzoom-image"), next=overlay.querySelector(".evzoom-next");
     if (!data || !image) return;
     image.src=data.src; image.alt=data.alt;
+    EVRASTER.applyImage(overlay.querySelector(".evzoom-picture"),image,String(data.key||'').split('|')[0]);
     EVLABEL.render(overlay.querySelector(".evzoom-picture"),data.key);
     const hint=overlay.querySelector(".ev-label-hint"); if(hint) hint.hidden=!EVLABEL.has(data.key);
     const caption=overlay.querySelector(".evzoom-caption"); if(caption) caption.textContent=data.alt;
@@ -2044,6 +2185,7 @@ const EVZOOM = (() => {
     overlay = document.createElement("div"); overlay.className = "evzoom"; overlay.dataset.kind = "draft2d";
     overlay.innerHTML = `<section class="evzoom-dialog" role="dialog" aria-modal="true" aria-labelledby="zoomTitle"><div class="evzoom-head"><h2 id="zoomTitle">${esc(alt || uiTxt("zoom.title"))}</h2>${key && EVLABEL.has(key) ? `<button type="button" class="evzoom-labels" data-ev-labels aria-pressed="false">${esc(BI("Labels","लेबल"))}</button>` : ""}<button type="button" class="evzoom-close" aria-label="Close">×</button></div><div class="evzoom-content"><div class="evzoom-picture"><img class="evzoom-image" alt="${esc(alt || "")}"></div></div><p class="evzoom-caption" tabindex="0">${esc(alt || "")}</p></section>`;
     overlay.querySelector("img").src = src;
+    EVRASTER.applyImage(overlay.querySelector(".evzoom-picture"),overlay.querySelector("img"),String(key||'').split('|')[0]);
     document.body.appendChild(overlay);
     if (key) EVLABEL.render(overlay.querySelector(".evzoom-picture"), key);
     overlay.querySelector(".evzoom-close").onclick = close;

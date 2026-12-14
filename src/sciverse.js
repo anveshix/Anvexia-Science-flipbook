@@ -418,6 +418,7 @@ const SCIVERSE = (function () {
     const stamps = stampsFor(w);
     const heroFile = w.spreads.length ? plateFiles(w, w.spreads[0])[0] : "";
     const heroSrc = plateSrc(w.id, heroFile);
+    const heroMeta = EVRASTER.metaFor(heroFile);
     const tocItems = w.spreads.map((sp, i) => {
       const stamped = (EV.progress[pkey(w, sp)] || {}).stamped;
       return `<button type="button" class="svf-toc-row svf-interactive" data-svf-goto="${i}">
@@ -456,7 +457,7 @@ const SCIVERSE = (function () {
       <div class="svf-page svf-overview-page">
         <div class="svf-page-inner">
           <div class="svf-phead"><span>${esc(BI("Chapter overview", "अध्याय परिचय"))}</span><span>${esc(subjLabel)}</span></div>
-          ${heroSrc ? `<figure class="svf-hero"><img src="${heroSrc}" alt="${esc(BI(w.title, w.titleHi))}" decoding="async" draggable="false"></figure>` : ""}
+          ${heroSrc ? `<figure class="svf-hero ${heroMeta.background === "paper" ? "ev-plate-paper" : ""}" data-ev-plate="${esc(heroFile)}" style="${EVRASTER.hostStyle(heroFile, 320)}"><img src="${heroSrc}" alt="${esc(BI(w.title, w.titleHi))}" decoding="async" draggable="false" width="${heroMeta.width}" height="${heroMeta.height}" data-ev-plate="${esc(heroFile)}"></figure>` : ""}
           <h3 class="svf-title">${EV.lang === "both" ? BX(w.title, w.titleHi) : esc(BI(w.title, w.titleHi))}</h3>
           ${typeof RETIRED !== "undefined" && RETIRED[w.id]
             ? `<p class="svf-retired">${esc(BI(
@@ -474,6 +475,7 @@ const SCIVERSE = (function () {
       const files = plateFiles(w, sp);
       const curIdx = Math.min(files.length - 1, Math.max(0, flipPlateIdx[i] || 0));
       const curFile = files[curIdx] || "";
+      const curMeta = EVRASTER.metaFor(curFile);
       const imgSrc = plateSrc(w.id, curFile);
 
       const formulaHtml = sp.formula
@@ -538,8 +540,8 @@ const SCIVERSE = (function () {
           </div>
           ${imgSrc ? `
             <figure class="svf-plate-wrap svf-interactive">
-              <div class="svf-plate-host" data-svf-sp="${i}">
-                <img src="${imgSrc}" alt="${esc(BI(sp.title, sp.titleHi))}" decoding="async" draggable="false" width="1408" height="768">
+              <div class="svf-plate-host ${curMeta.background === "paper" ? "ev-plate-paper" : ""}" data-svf-sp="${i}" data-ev-plate="${esc(curFile)}" style="${EVRASTER.hostStyle(curFile, 340)}">
+                <img src="${imgSrc}" alt="${esc(BI(sp.title, sp.titleHi))}" decoding="async" draggable="false" width="${curMeta.width}" height="${curMeta.height}" data-ev-plate="${esc(curFile)}">
               </div>
               <figcaption class="svf-caption">
                 <span class="svf-caption-text"><b>${fig}</b> ${EV.lang === "both" ? BX(sp.title, sp.titleHi) : esc(BI(sp.title, sp.titleHi))}</span>
@@ -569,8 +571,10 @@ const SCIVERSE = (function () {
       const items = w.spreads.slice(from, from + QUESTIONS_PER_PAGE);
       const cards = items.map((sp, k) => {
         const qi = from + k, pr = P(sp), raw = sp.predict || { q: "", options: [], a: 0 }, rawHi = sp.predictHi;
-        const opts = (pr.options || []).map((o, oi) => {
-          const lbl = EV.lang === "both" && rawHi && rawHi.options ? BX(raw.options[oi], rawHi.options[oi]) : esc(o);
+        const rawOpts = Array.isArray(raw.options) ? raw.options : pr.options;
+        const rawHiOpts = rawHi && Array.isArray(rawHi.options) && rawHi.options.length === pr.options.length ? rawHi.options : null;
+        const opts = pr.options.map((o, oi) => {
+          const lbl = EV.lang === "both" && rawHiOpts ? BX(rawOpts[oi], rawHiOpts[oi]) : esc(o);
           return `<button type="button" class="svf-qopt svf-interactive" data-svf-q="${qi}" data-svf-opt="${oi}"><b>${String.fromCharCode(65 + oi)}</b><span>${lbl}</span></button>`;
         }).join("");
         return `<div class="svf-q" data-svf-qcard="${qi}">
@@ -618,6 +622,10 @@ const SCIVERSE = (function () {
   }
 
   function wireFlipInnerActions(book, w) {
+    book.querySelectorAll(".svf-plate-host[data-svf-sp], .svf-hero[data-ev-plate]").forEach(host => {
+      const img = host.querySelector("img"), file = host.dataset.evPlate || "";
+      if (img && file) EVRASTER.applyImage(host, img, file, { maxHeight: host.classList.contains("svf-hero") ? 320 : 340 });
+    });
     stopFlipDragPropagation(book);
     mountPlateLabels(book, w);
     mountFigureStudy(book, w);
@@ -649,16 +657,19 @@ const SCIVERSE = (function () {
         const card = btn.closest(".svf-q");
         if (!sp || !card || card.dataset.answered) return;
         card.dataset.answered = "1";
-        const correct = P(sp).a, ok = optIdx === correct;
-        card.querySelectorAll("[data-svf-qopt]").forEach(b => {
+        const prediction = P(sp), correct = prediction.a, ok = optIdx === correct;
+        card.querySelectorAll("[data-svf-opt]").forEach(b => {
           const oi = +b.dataset.svfOpt;
           b.classList.add(oi === correct ? "correct" : (oi === optIdx ? "wrong" : "dim"));
           b.disabled = true;
         });
         const why = card.querySelector(".svf-qwhy");
         if (why) {
+          const whyEn = sp.predict && sp.predict.why || prediction.why;
+          const whyHi = sp.predictHi && sp.predictHi.why || whyEn;
           why.hidden = false;
-          why.innerHTML = EV.lang === "both" ? BX(sp.explain, sp.explainHi) : esc(BI(sp.explain, sp.explainHi));
+          why.innerHTML = EV.lang === "both" && sp.predictHi
+            ? BX(whyEn, whyHi) : esc(prediction.why || BI(sp.explain, sp.explainHi));
         }
         const pg = pget(w, sp);
         pg.answer = optIdx; pg.locked = true; pg.flap = true;
@@ -690,6 +701,7 @@ const SCIVERSE = (function () {
             Promise.resolve(warmImage(src)).then(() => {
               if ((flipPlateIdx[sIdx] || 0) !== n) return;
               if (typeof EVLABEL !== "undefined") EVLABEL.destroy(host);
+              EVRASTER.applyImage(host, img, files[n], { maxHeight: 340 });
               img.src = src;
               if (typeof EVLABEL !== "undefined") EVLABEL.render(host, EVPLATE_KEY(w.id, files[n]), { keyHost: host.parentElement, popInKey: true });
               /* keep this spread's Labels toggle in step with the plate it now shows */
@@ -952,7 +964,10 @@ const SCIVERSE = (function () {
     allDocs = [];
     const catList = typeof CATALOGUE_ALL !== "undefined" ? CATALOGUE_ALL : CATALOGUE;
     catList.forEach(c => {
-      const spreads = (typeof WORLDS !== "undefined" && WORLDS[c.id]) || [];
+      const rawSpreads = typeof WORLDS !== "undefined" && WORLDS[c.id];
+      /* Tools-shelf blueprint worlds use the same lazy getWorld() fallback as
+         the reader; skipping raw-empty entries made six live spreads unsearchable. */
+      const spreads = rawSpreads || (typeof getWorld === "function" ? getWorld(c.id).spreads : []);
       spreads.forEach((sp, sIdx) => {
         const doc = {
           id: `${c.id}__${sIdx}`,
@@ -1037,6 +1052,22 @@ const SCIVERSE = (function () {
     }
   }
 
+  function searchableSpreadCount() {
+    if (allDocs.length) return allDocs.length;
+    const catList = typeof CATALOGUE_ALL !== "undefined" ? CATALOGUE_ALL : CATALOGUE;
+    return catList.reduce((n, c) => {
+      const raw = typeof WORLDS !== "undefined" && WORLDS[c.id];
+      if (raw) return n + raw.length;
+      return n + (typeof getWorld === "function" ? getWorld(c.id).spreads.length : 0);
+    }, 0);
+  }
+
+  function searchPlaceholderText() {
+    const count = searchableSpreadCount();
+    return BI(`Search ${count} concepts, formulas, experiments in English or हिंदी…`,
+      `अंग्रेज़ी या हिंदी में ${count} अवधारणाएँ, सूत्र, प्रयोग खोजें…`);
+  }
+
   function openSearch(prefill) {
     const modal = $("svSearchModal"), inp = $("svSearchInput");
     if (!modal) return;
@@ -1045,7 +1076,7 @@ const SCIVERSE = (function () {
     selectedHitIdx = 0;
     if (inp) {
       if (typeof prefill === "string") inp.value = prefill;
-      inp.placeholder = BI("Search 266 concepts, formulas, experiments in English or हिंदी…", "अंग्रेज़ी या हिंदी में 266 अवधारणाएँ, सूत्र, प्रयोग खोजें…");
+      inp.placeholder = searchPlaceholderText();
       setTimeout(() => inp.focus(), 20);
     }
     renderSearchResults();

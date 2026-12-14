@@ -969,11 +969,11 @@ const WORLD = (function () {
     }
     x.restore();
   }
-  /* RASTER PLATES IN THE PAGE TEXTURE. The realistic 1408x768 plate is painted
-     INTO the page canvas, so it is part of the paper and turns with the leaf.
-     The DOM overlay (EVRASTER) still sits on top when the page is at rest for
-     crisp pixels + clickable labels; it uses the identical 708x610 layout
-     (3px frame, 36px head, 48px foot), so texture <-> overlay is seamless. */
+  /* RASTER PLATES IN THE PAGE TEXTURE. WebP, PNG and JPEG plates are contain-
+     fitted INTO the page canvas, so each is part of the paper and turns with
+     the leaf. The DOM overlay (EVRASTER) sits on top at rest for crisp pixels
+     and clickable labels; both use the identical 708x610 shell and verified
+     pixel geometry. Native transparent art gets warm paper, never a navy void. */
   const RASTER = (function () {
     const cache = new Map(); /* src -> {img, ok} */
     function fileFor(world, sp) {
@@ -989,7 +989,7 @@ const WORLD = (function () {
       let e = cache.get(src);
       if (!e) {
         if (typeof Image === "undefined") return null;
-        const img = new Image(); e = { img, ok: false }; cache.set(src, e);
+        const img = new Image(); img.__evPlateFile = file; e = { img, ok: false }; cache.set(src, e);
         img.decoding = "async";
         /* Shared images can finish after a chapter switch. A later chapter
            may use the same cached image, so repaint the current page too. */
@@ -1023,7 +1023,9 @@ const WORLD = (function () {
     x.fillStyle = "#eaf4ff"; x.textAlign = "left"; x.font = "700 14px Arial, 'Noto Sans Devanagari Embedded', sans-serif";
     drawFitted(x, "" + sp.section + " · " + BI(sp.title, sp.titleHi), X + 15, Y + b + 24, W - 30, x.font, 1, 0, 0, 11);
     const py = Y + b + head, ph = H - 2 * b - head - foot, pw = W - 2 * b;
-    x.fillStyle = "#071322"; x.fillRect(X + b, py, pw, ph);
+    const meta = typeof EVRASTER !== "undefined" && EVRASTER.metaFor ? EVRASTER.metaFor(img.__evPlateFile, img) : { background: "dark" };
+    x.fillStyle = meta.background === "paper" ? "#fffdf8" : "#071322";
+    x.fillRect(X + b, py, pw, ph);
     const s = Math.min(pw / img.naturalWidth, ph / img.naturalHeight);
     const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
     x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";

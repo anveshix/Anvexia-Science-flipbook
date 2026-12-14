@@ -5,10 +5,17 @@ anveshix/ifinite-horizon repository (main branch) into Sci-flip:
   * condition variants (clean 3D teaching renders of one topic in several
     states, e.g. myopia / corrected): public/2d/conditions + conditions.js
 
-    python3 tools/import_realistic_plates.py /path/to/ifinite-horizon
+    python3 tools/import_realistic_plates.py /path/to/ifinite-horizon [--check]
 
-Outputs (deterministic, idempotent):
-  assets/2d/rx/<id>.webp               each image stored ONCE (shared by chapters)
+An existing register is authoritative and refresh-only: upstream parity is
+verified transactionally and no placement, label, credit or image is silently
+replaced. New upstream art, changed overlays, stale MAP candidates and filename
+collisions fail closed for a reviewed chapter migration. MAP/EXTRA seed mappings
+only when bootstrapping a project with no register; bootstrap also refuses to
+overwrite different existing bytes.
+
+Outputs for a reviewed bootstrap (deterministic, idempotent):
+  assets/2d/rx/<id>.(webp|png|jpg)     each byte-preserved image stored ONCE
   src/realistic_plates.json            {"assets": {chapter: {section: ["rx/<id>.webp"]}},
                                         "labels": {"rx/<id>.webp": [label spec]},
                                         "credits": {"rx/<id>.webp": "..."}, "source": {...}}
@@ -18,14 +25,24 @@ build.py merges "labels" into the compressed EV_LABEL_DATA blob and inlines
 "assets" so EVRASTER shows the realistic plate FIRST for each mapped section;
 the generated composite plate stays available as the next image (↻).
 
-Label specs follow EVLABEL's anchored-chip contract: chips sit in rows along
-the top edge (1408x768 space) with leader lines to each authored mark.
+Label specs use EVLABEL's independent 1408x768 label space; plateMeta records
+actual pixel dimensions. Existing overlays, studies, managed chapters and
+retirements survive re-imports. Files are never pruned by glob: an unclassified
+file is an error, and deletion requires an explicit hash-checked retirement.
 """
+import argparse
+import copy
+import hashlib
 import json
 import re
 import shutil
 import sys
 from pathlib import Path
+from collections import Counter
+
+# Also support importlib.util.spec_from_file_location() used by the QA harness.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from plate_formats import ALLOWED_EXTENSIONS, image_size
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "src" / "realistic_plates.json"
@@ -213,6 +230,13 @@ def label_specs(entry):
     return specs
 
 
+UPSTREAM_RIGHTS_NOTICE = (
+    "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. "
+    "See CREDITS.md."
+)
+MANAGED_CHAPTERS = {"c9_tissues": "tools/migrate_tissues_plates.py"}
+
+
 def load_conditions(src):
     js = (src / "public" / "2d" / "conditions.js").read_text(encoding="utf-8")
     start = js.index("{", js.index("VA_CONDS"))
@@ -220,21 +244,217 @@ def load_conditions(src):
     return obj
 
 
+def shared_name(key, suffix, variant=""):
+    suffix = suffix.lower()
+    if suffix not in ALLOWED_EXTENSIONS:
+        raise ValueError(f"Unsupported shared plate extension: {key}{suffix}")
+    return f"rx/{key}{variant}{suffix}"
+
+
+def removed_keys(register):
+    out = set()
+    for row in register.get("removedPlacements", []):
+        section = row.get("formerSection", row.get("section"))
+        if row.get("plate") and row.get("chapter") and section:
+            out.add((row["chapter"], str(section), row["plate"]))
+    return out
+
+
+def verify_retirement(path, row):
+    if not path.is_file():
+        if row.get("bytesPreserved", True):
+            raise ValueError(f"Byte-preserved retired plate is missing: {path}")
+        return False
+    raw = path.read_bytes()
+    if row.get("sha256") and hashlib.sha256(raw).hexdigest() != row["sha256"]:
+        raise ValueError(f"Retired plate bytes differ from their retirement record: {path}")
+    return True
+
+
+class UpstreamDriftError(ValueError):
+    """Unreviewed upstream/register divergence; carries a JSON-safe audit report."""
+
+    def __init__(self, report):
+        self.report = report
+        counts = {k: len(report[k]) for k in
+                  ("byteDrift", "labelDrift", "placementCandidates", "filenameCollisions", "unavailable")}
+        examples = []
+        for key in ("byteDrift", "labelDrift", "filenameCollisions"):
+            examples.extend(row["plate"] for row in report[key][:3])
+        examples.extend(f"{row['chapter']}/{row['section']} <- {row['plate']}"
+                        for row in report["placementCandidates"][:3])
+        super().__init__(
+            "Upstream refresh refused before any write; a reviewed chapter migration is required. "
+            + json.dumps(counts, sort_keys=True)
+            + ("; examples: " + "; ".join(examples[:8]) if examples else "")
+        )
+
+
+def is_upstream_credit(credit):
+    return isinstance(credit, str) and credit.startswith("Imported from `anveshix/ifinite-horizon`")
+
+
+def resolve_plan(src, data, conds):
+    """Resolve every historical rule in memory; never touch the destination."""
+    resolved, unavailable = {}, []
+    for table_name, table in (("MAP", MAP), ("EXTRA", EXTRA)):
+        for wid, secs in table.items():
+            for sec, ids in secs.items():
+                for full in ids:
+                    ref, _, n = full.partition("#")
+                    group, key = ref.rsplit("/", 1)
+                    entry = (conds.get(ref) or [])[int(n) - 1:int(n)] if n else None
+                    if n:
+                        entry = entry[0] if entry else None
+                        source_path = src / "public" / "2d" / entry["img"] if entry else None
+                    else:
+                        entry = data.get(group, {}).get(key)
+                        source_path = src / "public" / "2d" / group / entry["img"] if entry else None
+                    if not entry or not source_path or not source_path.is_file():
+                        unavailable.append({"table": table_name, "reference": full, "reason": "missing entry or file"})
+                        continue
+                    try:
+                        fname = shared_name(key, source_path.suffix, f"--{n}" if n else "")
+                        raw = source_path.read_bytes()
+                        image_size(raw, fname)
+                        specs = label_specs(entry)
+                        if not specs:
+                            raise ValueError("no labels")
+                    except (ValueError, KeyError, IndexError) as exc:
+                        unavailable.append({"table": table_name, "reference": full, "reason": str(exc)})
+                        continue
+                    digest = hashlib.sha256(raw).hexdigest()
+                    row = resolved.setdefault(fname, {"plate": fname, "sha256": digest, "specs": specs, "uses": []})
+                    if row["sha256"] != digest or row["specs"] != specs:
+                        raise ValueError(f"Conflicting upstream definitions for shared output {fname}")
+                    row["uses"].append({"chapter": wid, "section": str(sec), "reference": full})
+    return resolved, unavailable
+
+
+def refresh_existing(src, data, conds, prev):
+    """Verify an authoritative register against upstream without mutating anything."""
+    assets = prev.get("assets") or {}
+    if not assets:
+        raise ValueError("Existing register has no assets")
+    labels, credits = prev.get("labels") or {}, prev.get("credits") or {}
+    managed = dict(MANAGED_CHAPTERS, **(prev.get("managedChapters") or {}))
+    removed = removed_keys(prev)
+    retired = dict(prev.get("retiredPlates") or {})
+    uses, placements = set(), {}
+    for wid, secs in assets.items():
+        for sec, row in secs.items():
+            if not row:
+                raise ValueError(f"Empty active plate list: {wid}/{sec}")
+            for fname in row:
+                path = Path(fname)
+                if len(path.parts) != 2 or path.parts[0] != "rx" or path.suffix.lower() not in ALLOWED_EXTENSIONS:
+                    raise ValueError(f"Invalid active plate path: {fname}")
+                disk = ROOT / "assets" / "2d" / fname
+                if not disk.is_file():
+                    raise ValueError(f"Missing active plate: {fname}")
+                image_size(disk.read_bytes(), fname)
+                if not labels.get(fname) or not str(credits.get(fname) or "").strip():
+                    raise ValueError(f"Active plate lacks labels or provenance: {fname}")
+                if fname in retired:
+                    raise ValueError(f"Retired plate remains active: {fname}")
+                uses.add((wid, str(sec), fname))
+                placements.setdefault(fname, []).append((wid, str(sec)))
+
+    resolved, unavailable = resolve_plan(src, data, conds)
+    report = {
+        "activePlates": len(placements),
+        "mappedSections": sum(len(s) for s in assets.values()),
+        "chapters": len(assets),
+        "upstreamCredited": sum(is_upstream_credit(credits.get(f)) for f in placements),
+        "managedExclusiveUpstream": 0,
+        "unchangedUpstream": 0,
+        "byteDrift": [], "labelDrift": [], "placementCandidates": [],
+        "filenameCollisions": [], "unavailable": unavailable,
+    }
+    for fname in sorted(placements):
+        if not is_upstream_credit(credits.get(fname)):
+            continue
+        if not any(wid not in managed for wid, _ in placements[fname]):
+            report["managedExclusiveUpstream"] += 1
+            continue
+        row = resolved.get(fname)
+        if not row:
+            report["unavailable"].append({"plate": fname, "reason": "active upstream plate absent from MAP/EXTRA"})
+            continue
+        actual_hash = hashlib.sha256((ROOT / "assets" / "2d" / fname).read_bytes()).hexdigest()
+        if actual_hash != row["sha256"]:
+            report["byteDrift"].append({"plate": fname, "registeredSha256": actual_hash,
+                                        "upstreamSha256": row["sha256"]})
+        if labels[fname] != row["specs"]:
+            report["labelDrift"].append({"plate": fname, "registeredLabels": len(labels[fname]),
+                                         "upstreamLabels": len(row["specs"])})
+        if actual_hash == row["sha256"] and labels[fname] == row["specs"]:
+            report["unchangedUpstream"] += 1
+
+    for fname, row in sorted(resolved.items()):
+        if fname in placements and not is_upstream_credit(credits.get(fname)):
+            actual_hash = hashlib.sha256((ROOT / "assets" / "2d" / fname).read_bytes()).hexdigest()
+            if actual_hash != row["sha256"]:
+                report["filenameCollisions"].append({"plate": fname, "registeredSha256": actual_hash,
+                                                     "upstreamSha256": row["sha256"]})
+        for use in row["uses"]:
+            wid, sec = use["chapter"], use["section"]
+            key = (wid, sec, fname)
+            if wid in managed or key in uses or key in removed or fname in retired:
+                continue
+            report["placementCandidates"].append(dict(use, plate=fname, newFile=fname not in placements))
+
+    # Validate the retirement/store contract even on a failing audit; no deletion
+    # or copy occurs in refresh mode.
+    keep = set(placements)
+    for fname, row in retired.items():
+        if verify_retirement(ROOT / "assets" / "2d" / fname, row) and row.get("bytesPreserved", True):
+            keep.add(fname)
+    store = ROOT / "assets" / "2d" / "rx"
+    extras = {f"rx/{p.name}" for p in store.iterdir()
+              if p.is_file() and p.suffix.lower() in ALLOWED_EXTENSIONS} - keep
+    if extras:
+        raise ValueError(f"Unclassified files in shared plate store: {sorted(extras)[:8]}")
+
+    drift_keys = ("byteDrift", "labelDrift", "placementCandidates", "filenameCollisions", "unavailable")
+    if any(report[key] for key in drift_keys):
+        raise UpstreamDriftError(report)
+    print(f"PASS import_realistic_plates refresh: {report['unchangedUpstream']} upstream plates byte/label-identical · "
+          f"{report['managedExclusiveUpstream']} managed-chapter upstream records isolated · "
+          f"{len(placements)} active plates / {report['mappedSections']} sections preserved · zero writes")
+    return report
+
+
 def main():
-    if len(sys.argv) < 2:
-        raise SystemExit(__doc__)
-    src = Path(sys.argv[1]).resolve()
+    parser = argparse.ArgumentParser(description="Bootstrap or safely validate realistic upstream plates.")
+    parser.add_argument("upstream", type=Path, help="checkout of anveshix/ifinite-horizon")
+    parser.add_argument("--check", action="store_true", help="read-only parity check (existing registers are always read-only)")
+    args = parser.parse_args()
+    src = args.upstream.resolve()
     va = (src / "assets" / "va-2d.js").read_text(encoding="utf-8")
     line = next(l for l in va.splitlines() if l.startswith("const DATA="))
     data = json.loads(line[len("const DATA="):].rstrip().rstrip(";"))
     conds = load_conditions(src)
 
+    prev = json.loads(OUT_JSON.read_text(encoding="utf-8")) if OUT_JSON.exists() else {}
+    if prev:
+        return refresh_existing(src, data, conds, prev)
+    if args.check:
+        resolved, unavailable = resolve_plan(src, data, conds)
+        if unavailable:
+            raise UpstreamDriftError({"byteDrift": [], "labelDrift": [], "placementCandidates": [],
+                                      "filenameCollisions": [], "unavailable": unavailable})
+        print(f"PASS import_realistic_plates bootstrap dry-run: {len(resolved)} resolvable plates; zero writes")
+        return
+    out = copy.deepcopy(prev)
+    managed = dict(MANAGED_CHAPTERS, **(prev.get("managedChapters") or {}))
+    removed = removed_keys(prev)
+    retired = dict(prev.get("retiredPlates") or {})
     store = ROOT / "assets" / "2d" / "rx"
     store.mkdir(parents=True, exist_ok=True)
-    assets, labels, credits, missing, files = {}, {}, {}, [], set()
 
     def resolve(full):
-        """-> (source path, shared file name, entry) or None"""
+        """-> (source path, extension-preserving shared file name, entry) or None"""
         ref, _, n = full.partition("#")
         group, key = ref.rsplit("/", 1)
         if n:
@@ -242,100 +462,204 @@ def main():
             idx = int(n) - 1
             if idx >= len(variants):
                 return None
-            e = variants[idx]
-            return src / "public" / "2d" / e["img"], f"rx/{key}--{n}.webp", e
-        e = data.get(group, {}).get(key)
-        if not e:
+            entry = variants[idx]
+            source_path = src / "public" / "2d" / entry["img"]
+            return source_path, shared_name(key, source_path.suffix, f"--{n}"), entry
+        entry = data.get(group, {}).get(key)
+        if not entry:
             return None
-        return src / "public" / "2d" / group / e["img"], f"rx/{key}.webp", e
+        source_path = src / "public" / "2d" / group / entry["img"]
+        return source_path, shared_name(key, source_path.suffix), entry
 
+    # A chapter-specific compiler owns its complete mapping. An upstream import
+    # may refresh other chapters but must never re-add superseded placements.
     plan = {}
     for table in (MAP, EXTRA):
         for wid, secs in table.items():
+            if wid in managed:
+                continue
             for sec, ids in secs.items():
-                plan.setdefault(wid, {}).setdefault(sec, []).extend(ids)
+                plan.setdefault(wid, {}).setdefault(str(sec), []).extend(ids)
 
+    imported, missing = {}, []
+    imported_labels, imported_credits = {}, {}
     for wid, secs in plan.items():
         for sec, ids in secs.items():
             for full in ids:
-                r = resolve(full)
-                if not r or r[0].suffix.lower() != ".webp" or not r[0].exists():
-                    missing.append(full); continue
-                img, fname, entry = r
+                resolved = resolve(full)
+                if not resolved or not resolved[0].is_file():
+                    missing.append(full)
+                    continue
+                img, fname, entry = resolved
+                raw = img.read_bytes()
+                image_size(raw, fname)  # extension, header, dimensions and truncation gate
                 specs = label_specs(entry)
                 if not specs:
-                    missing.append(full + " (no labels)"); continue
+                    missing.append(full + " (no labels)")
+                    continue
+                if (wid, sec, fname) in removed or fname in retired:
+                    continue
                 dest = ROOT / "assets" / "2d" / fname
-                if not dest.exists() or dest.read_bytes() != img.read_bytes():
+                if dest.exists() and dest.read_bytes() != raw:
+                    raise ValueError(f"Bootstrap refuses to overwrite different existing bytes: {fname}")
+                if not dest.exists():
                     shutil.copyfile(img, dest)
-                row = assets.setdefault(wid, {}).setdefault(sec, [])
+                row = imported.setdefault(wid, {}).setdefault(sec, [])
                 if fname not in row:
                     row.append(fname)
-                labels[fname] = specs
-                if entry.get("credit"):
-                    credits[fname] = entry["credit"]
-                files.add(fname)
+                # Marks are percentages authored in the legacy 1408x768 label
+                # space; real pixel geometry is registered separately below.
+                imported_labels[fname] = specs
+                imported_credits[fname] = entry.get("credit") or UPSTREAM_RIGHTS_NOTICE
 
-    # Preserve in-repo authored SciVerse 3D plates (from tools/plates_73) when re-importing upstream plates
-    if OUT_JSON.exists():
-        prev = json.loads(OUT_JSON.read_text(encoding="utf-8"))
-        prev_credits = prev.get("credits") or {}
-        in_repo = {
-            fname for fname, cred in prev_credits.items()
-            if "SciVerse 3D NCERT textbook plate" in str(cred)
-        }
-        for wid, secs in (prev.get("assets") or {}).items():
-            for sec, lst in secs.items():
-                for fname in (f for f in lst if f in in_repo):
-                    if not (ROOT / "assets" / "2d" / fname).is_file() or not (prev.get("labels") or {}).get(fname):
-                        raise ValueError(f"Missing in-repo plate or labels: {fname}")
-                    row = assets.setdefault(wid, {}).setdefault(sec, [])
-                    if fname not in row:
-                        row.append(fname)
-                    files.add(fname)
-                    labels[fname] = prev["labels"][fname]
-                    credits[fname] = prev_credits[fname]
-
-    # Local AI drafts are separate from both upstream and the 73 authored
-    # plates. Keep them first and validate them before pruning the shared store.
+    # Local AI drafts remain first. All other pre-existing placements survive an
+    # upstream refresh unless removedPlacements explicitly names that one use.
+    local_by_section, local_labels, local_credits = {}, {}, {}
     local_path = ROOT / "src" / "local_illustrations.json"
     if local_path.exists():
         local = json.loads(local_path.read_text(encoding="utf-8"))
+        local_source = str(local.get("source") or "Local Anvexia illustration draft; rights not separately stated")
         for wid, secs in local["assets"].items():
             for sec, names in secs.items():
-                row = assets.setdefault(wid, {}).setdefault(sec, [])
+                sec = str(sec)
+                if wid in managed:
+                    continue
                 for fname in names:
-                    if not re.fullmatch(r"rx/local_[a-z0-9_]+\.webp", fname):
+                    if not re.fullmatch(r"rx/local_[a-z0-9_]+(?:\.webp|\.png|\.jpe?g)", fname):
                         raise ValueError(f"Invalid local plate path: {fname}")
-                    if not (ROOT / "assets" / "2d" / fname).is_file() or not local["labels"].get(fname):
+                    path = ROOT / "assets" / "2d" / fname
+                    if not path.is_file() or not local["labels"].get(fname):
                         raise ValueError(f"Missing local plate or labels: {fname}")
-                    labels[fname] = local["labels"][fname]
-                    files.add(fname)
-                assets[wid][sec] = names + [f for f in row if f not in names]
+                    image_size(path.read_bytes(), fname)
+                    local_labels[fname] = local["labels"][fname]
+                    local_credits[fname] = (local.get("credits") or {}).get(fname) or (
+                        f"{local_source} Source: src/local_illustrations.json; see CREDITS.md.")
+                local_by_section[(wid, sec)] = list(names)
 
-    # the shared store holds exactly the referenced images
-    for old in store.glob("*.webp"):
-        if "rx/" + old.name not in files:
-            old.unlink()
-    # retire the old per-chapter copies (rx-*.webp)
-    for old in (ROOT / "assets" / "2d").glob("*/rx-*.webp"):
-        old.unlink()
+    previous_assets = prev.get("assets") or {}
+    assets = {}
+    chapter_order = list(dict.fromkeys(list(previous_assets) + list(plan) + [w for w, _ in local_by_section]))
+    for wid in chapter_order:
+        old_secs = previous_assets.get(wid) or {}
+        new_secs = (imported.get(wid) or {}) if wid not in managed else {}
+        sec_order = list(dict.fromkeys(
+            list(old_secs) + list(new_secs) + [s for w, s in local_by_section if w == wid]))
+        for sec in sec_order:
+            sec = str(sec)
+            if wid in managed:
+                candidates = list(old_secs.get(sec, []))
+            else:
+                local_names = local_by_section.get((wid, sec), [])
+                candidates = local_names + new_secs.get(sec, []) + list(old_secs.get(sec, []))
+            row = []
+            for fname in candidates:
+                if fname in row or (wid, sec, fname) in removed or fname in retired:
+                    continue
+                if not fname.startswith("rx/") or Path(fname).name != fname[3:]:
+                    raise ValueError(f"Invalid shared plate path: {fname}")
+                path = ROOT / "assets" / "2d" / fname
+                if not path.is_file():
+                    raise ValueError(f"Existing plate would be lost or is missing: {wid}/{sec} {fname}")
+                row.append(fname)
+            if row:
+                assets.setdefault(wid, {})[sec] = row
 
-    OUT_JSON.write_text(json.dumps({
-        "source": {"repo": "anveshix/ifinite-horizon", "branch": "main",
-                   "paths": ["public/2d/<class>/<subject>/images", "public/2d/conditions"],
-                   "data": ["assets/va-2d.js", "public/2d/conditions.js"],
-                   "kind": "Illustrative teaching plates and 3D-rendered condition views; not to scale, not micrographs."},
-        "assets": assets, "labels": labels, "credits": credits,
-    }, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    active = {f for secs in assets.values() for row in secs.values() for f in row}
+    overlap = active & set(retired)
+    if overlap:
+        raise ValueError(f"Retired plates cannot remain active: {sorted(overlap)}")
+
+    # Preserve every register extension (studies, native metadata, retirements)
+    # instead of rebuilding a lossy four-key document.
+    out["assets"] = assets
+    labels = {f: copy.deepcopy((prev.get("labels") or {})[f])
+              for f in active if f in (prev.get("labels") or {})}
+    labels.update(local_labels)
+    labels.update(imported_labels)
+    for fname in sorted(active - set(labels)):
+        raise ValueError(f"Active plate has no labels: {fname}")
+    out["labels"] = {f: labels[f] for f in sorted(labels)}
+
+    credits = {f: (prev.get("credits") or {})[f]
+               for f in active if (prev.get("credits") or {}).get(f)}
+    for table in (local_credits, imported_credits):
+        for fname, credit in table.items():
+            if fname in active:
+                credits[fname] = credit
+    out["credits"] = {f: credits[f] for f in sorted(credits)}
+
+    for field in ("figureStudy",):
+        out[field] = {f: study for f, study in (prev.get(field) or {}).items() if f in active}
+    valid_uses = {(f, wid, sec) for wid, secs in assets.items() for sec, row in secs.items() for f in row}
+    scoped = {}
+    for key, study in (prev.get("figureStudyBySection") or {}).items():
+        if "|" not in key or "/" not in key.split("|", 1)[1]:
+            raise ValueError(f"Invalid section study key: {key}")
+        fname, where = key.split("|", 1)
+        wid, sec = where.split("/", 1)
+        if (fname, wid, sec) in valid_uses:
+            scoped[key] = study
+    out["figureStudyBySection"] = scoped
+
+    previous_meta = prev.get("plateMeta") or {}
+    plate_meta = {}
+    for fname in sorted(active):
+        raw = (ROOT / "assets" / "2d" / fname).read_bytes()
+        kind, width, height = image_size(raw, fname)
+        old = previous_meta.get(fname) or {}
+        meta = {
+            "width": width, "height": height, "format": kind,
+            "labelWidth": old.get("labelWidth") or W,
+            "labelHeight": old.get("labelHeight") or H,
+        }
+        if old.get("background"):
+            meta["background"] = old["background"]
+        plate_meta[fname] = meta
+    out["plateMeta"] = plate_meta
+
+    # Deletion is opt-in and hash-checked. Preserved retirements stay on disk;
+    # an unknown extra file is an authoring error, never something to glob away.
+    keep = set(active)
+    for fname, row in sorted(retired.items()):
+        path = ROOT / "assets" / "2d" / fname
+        present = verify_retirement(path, row)
+        if row.get("bytesPreserved", True):
+            keep.add(fname)
+        elif present and row.get("deleteFile") is True:
+            path.unlink()
+    extras = {f"rx/{p.name}" for p in store.iterdir()
+              if p.is_file() and p.suffix.lower() in ALLOWED_EXTENSIONS} - keep
+    if extras:
+        raise ValueError("Unclassified files in shared plate store; add a placement or explicit retirement "
+                         f"instead of silently pruning: {sorted(extras)[:8]}")
+
+    out["retiredPlates"] = retired
+    out["removedPlacements"] = list(prev.get("removedPlacements") or [])
+    out["managedChapters"] = managed
+    if prev.get("source"):
+        out["source"] = prev["source"]
+    else:
+        out["source"] = {
+            "repo": "anveshix/ifinite-horizon", "branch": "main",
+            "paths": ["public/2d/<class>/<subject>/images", "public/2d/conditions"],
+            "data": ["assets/va-2d.js", "public/2d/conditions.js"],
+            "kind": "Illustrative teaching plates and 3D-rendered condition views; not to scale, not micrographs.",
+        }
+    OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     n_sec = sum(len(s) for s in assets.values())
-    n_lab = sum(len(v) for v in labels.values())
-    size = sum((ROOT / "assets" / "2d" / f).stat().st_size for f in files)
-    print(f"plates: {len(files)} unique images ({size / 1e6:.1f} MB, stored once) · {n_sec} sections in "
-          f"{len(assets)} chapters · {n_lab} anchored labels · {len(credits)} with licence credits")
+    n_lab = sum(len(v) for v in out["labels"].values())
+    size = sum((ROOT / "assets" / "2d" / f).stat().st_size for f in keep)
+    kinds = Counter(plate_meta[f]["format"] for f in active)
+    print(f"plates: {len(active)} active ({size / 1e6:.1f} MB incl. preserved retirements, stored once; "
+          f"{dict(sorted(kinds.items()))}) · {n_sec} sections in {len(assets)} chapters · "
+          f"{n_lab} anchored labels · {len(out['credits'])} credit records · {len(retired)} explicit retirements")
     if missing:
-        print("skipped:", ", ".join(sorted(set(missing))))
+        print("upstream entries unavailable (existing local placements were preserved):",
+              ", ".join(sorted(set(missing))))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, KeyError, StopIteration) as error:
+        raise SystemExit(f"FAIL import_realistic_plates: {error}")

@@ -539,6 +539,36 @@ function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
    three vocabulary pairs and a legal section label — including the legacy
    Tools-only / archive chapters kept for the authoring shelf.
    -------------------------------------------------------------------------- */
+function repairPrediction(raw, s, hindi) {
+  s = s || {};
+  /* genericPredict() historically returned [question, options, answer]. Accept
+     that tuple as well as the object form, but never treat a string as an
+     option list (string.map was the Tissues chapter crash). */
+  if (Array.isArray(raw)) raw = { q: raw[0], options: raw[1], a: raw[2], why: raw[3] };
+  if (!raw || typeof raw !== "object") raw = {};
+  const text = v => String(v == null ? "" : v).trim();
+  const concept = text(hindi ? (s.conceptHi || s.concept) : s.concept);
+  const statement = concept.split(/(?<=[.!?।])\s+/)[0] || text(s.title) || (hindi ? "यह खंड ऊतकों के बारे में है।" : "This section states a scientific idea.");
+  let options = Array.isArray(raw.options) ? raw.options.map(text) : [];
+  let a = Number.isInteger(raw.a) ? raw.a : 0;
+  if (options.length < 2 || options.some(o => !o)) {
+    /* A corrupt/generated record still gets a source-grounded comprehension
+       check instead of crashing the whole eager flipbook build. */
+    options = hindi ? ["सही", "गलत", "खंड में उल्लेख नहीं है"] : ["True", "False", "Not stated in the section"];
+    a = 0;
+    return {
+      q: (hindi ? "इस खंड के अनुसार, क्या यह कथन सही है? " : "According to this section, is this statement true? ") + statement,
+      options: options, a: a, why: statement
+    };
+  }
+  a = clamp(a, 0, options.length - 1);
+  return {
+    q: text(raw.q) || (hindi ? "इस खंड के बारे में कौन-सा कथन सही है?" : "Which statement is correct about this section?"),
+    options: options, a: a,
+    why: text(raw.why) || text(hindi ? s.explainHi : s.explain) || options[a]
+  };
+}
+
 function repairSpread(s, i) {
   const hi = s.titleHi || s.title || "अध्याय";
   const full = (v) => String(v == null ? "" : v).trim();
@@ -547,12 +577,15 @@ function repairSpread(s, i) {
   s.figHi = s.figHi || ("चित्र — " + cut(hi, 44) + " : " + cut(s.conceptHi || s.concept, 54));
   s.hintHi = s.hintHi || ("करके देखें — " + cut(hi, 40) + " के मॉडल में नियंत्रण खींचें और मीटर पढ़ें।");
   s.tryHint = s.tryHint || "Drag a handle and watch the live readings change.";
-  if (!s.formula || !s.formula.eq) {
+  if (typeof s.formula === "string") {
+    try { s.formula = JSON.parse(s.formula); } catch (_) { s.formula = null; }
+  }
+  if (!s.formula || typeof s.formula !== "object" || !s.formula.eq) {
     s.formula = { label: "KEY IDEA · मुख्य संबंध", eq: cut(s.short || s.title, 42),
                   note: cut(s.explain || s.concept, 72) };
   }
   const seeds = [
-    [cut(s.short || s.title, 26), cut(s.conceptHi || s.concept, 58)],
+    [cut(s.short || s.title, 26), cut(s.concept, 58)],
     ["NCERT " + s.section, cut(hi, 48)],
     ["OBSERVE · प्रेक्षण", "Move the control and read the live meters."]
   ];
@@ -568,6 +601,20 @@ function repairSpread(s, i) {
     vh.push(["शब्द " + (j + 1) + " · " + cut(v[j][0], 20), cut(s.conceptHi || s.concept, 58)]);
   }
   s.vocabHi = vh;
+  s.predict = repairPrediction(s.predict, s, false);
+  if (s.predictHi) {
+    const ph = repairPrediction(s.predictHi, s, true);
+    /* Parallel bilingual options must have the same positions and answer. If a
+       legacy pack has no usable Hindi list, P() deliberately falls back to EN. */
+    if (ph.options.length === s.predict.options.length) {
+      ph.a = s.predict.a;
+      s.predictHi = ph;
+    } else {
+      delete s.predictHi;
+    }
+  }
+  s.explain = s.explain || s.predict.why;
+  s.explainHi = s.explainHi || (s.predictHi && s.predictHi.why) || s.explain;
   s.status = s.status || "assessed";
   return s;
 }
@@ -583,12 +630,28 @@ function normalizeWorld(w) {
     s.scene = s.scene || { type: "showcase" };
     s.scene.params = s.scene.params || {};
     s.predict = s.predict || genericPredict(s.scene.type, s.concept);
-    s.quiz = s.quiz || { q: s.predict.q, options: s.predict.options, a: s.predict.a, why: s.explain };
     s.challenge = s.challenge || s.scene.challenge || null;
     s.index = i;
-    return repairSpread(s, i);
+    const repaired = repairSpread(s, i);
+    const quizOptions = repaired.quiz && repaired.quiz.options;
+    if (!Array.isArray(quizOptions) || quizOptions.length < 2) {
+      repaired.quiz = Object.assign({}, repaired.predict);
+    } else {
+      repaired.quiz = repairPrediction(repaired.quiz, repaired, false);
+    }
+    return repaired;
   });
-  w.quiz = w.quiz || w.spreads.filter(s => s.quiz).map(s => s.quiz);
+  const quizSource = Array.isArray(w.quiz) && w.quiz.length ? w.quiz : w.spreads.map(s => s.quiz);
+  w.quiz = quizSource.map((q, i) => repairPrediction(q, w.spreads[i] || {}, false));
+  if (Array.isArray(w.quizHi) && w.quizHi.length === w.quiz.length) {
+    w.quizHi = w.quizHi.map((q, i) => {
+      const ph = repairPrediction(q, w.spreads[i] || {}, true);
+      return ph.options.length === w.quiz[i].options.length ? Object.assign(ph, { a: w.quiz[i].a }) : null;
+    });
+    if (w.quizHi.some(q => !q)) delete w.quizHi;
+  } else {
+    delete w.quizHi;
+  }
   return w;
 }
 
@@ -734,12 +797,17 @@ function BX(en, hi) {
   return '<span class="bi-en">' + esc(en) + '</span><span class="bi-hi">' + esc(hi) + '</span>';
 }
 function P(sp) {
-  const en = sp.predict || { q: "", options: [], a: 0 }, hi = sp.predictHi;
-  if (EV.lang === "hi" && hi) return { q: hi.q, options: hi.options, a: en.a };
+  sp = sp || {};
+  const en = repairPrediction(sp.predict, sp, false);
+  let hi = sp.predictHi ? repairPrediction(sp.predictHi, sp, true) : null;
+  if (hi && hi.options.length !== en.options.length) hi = null;
+  if (EV.lang === "hi" && hi) return { q: hi.q, options: hi.options.slice(), a: en.a, why: hi.why };
   if (EV.lang === "both" && hi) return {
-    q: BI(en.q, hi.q), options: en.options.map((o, i) => BI(o, hi.options && hi.options[i], " / ")), a: en.a
+    q: BI(en.q, hi.q),
+    options: en.options.map((o, i) => BI(o, hi.options[i], " / ")),
+    a: en.a, why: BI(en.why, hi.why)
   };
-  return en;
+  return { q: en.q, options: en.options.slice(), a: en.a, why: en.why };
 }
 function VOC(sp) {
   const en = sp.vocab || [], hi = sp.vocabHi || [];
@@ -750,12 +818,15 @@ function VOC(sp) {
   return en;
 }
 function QZ(w) {
-  const en = (w && w.quiz) || [], hi = (w && w.quizHi) || [];
-  if (EV.lang === "hi" && hi.length) return hi;
+  const rawEn = (w && Array.isArray(w.quiz) && w.quiz) || [];
+  const en = rawEn.map((q, i) => repairPrediction(q, w && w.spreads && w.spreads[i], false));
+  const rawHi = (w && Array.isArray(w.quizHi) && w.quizHi) || [];
+  const hi = rawHi.length === en.length ? rawHi.map((q, i) => repairPrediction(q, w.spreads && w.spreads[i], true)) : [];
+  if (EV.lang === "hi" && hi.length) return hi.map((q, i) => Object.assign(q, { a: en[i].a }));
   if (EV.lang === "both" && hi.length) return en.map((q, i) => Object.assign({}, q, {
-    q: BI(q.q, hi[i] && hi[i].q),
-    options: (q.options || []).map((o, j) => BI(o, hi[i] && hi[i].options && hi[i].options[j], " / ")),
-    why: BI(q.why, hi[i] && hi[i].why)
+    q: BI(q.q, hi[i].q),
+    options: q.options.map((o, j) => BI(o, hi[i].options[j], " / ")),
+    why: BI(q.why, hi[i].why)
   }));
   return en;
 }

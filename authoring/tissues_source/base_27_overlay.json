@@ -1,0 +1,3080 @@
+{
+  "chapter": "c9_tissues",
+  "source": "NCERT Exploration Class IX, Chapter 3 (pp. 28–47); bilingual scientific review",
+  "answerPositions": [
+    1,
+    2,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    2,
+    2,
+    1,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0,
+    2,
+    1
+  ],
+  "spreads": {
+    "3.1": {
+      "id": "c9_tissues_3_1",
+      "short": "What a tissue is",
+      "formula": {
+        "eq": "Cell → Tissue → Organ → Organ system → Organism",
+        "label": "LEVELS OF ORGANISATION · संगठन के स्तर",
+        "note": "कोशिका से जीव तक संगठन के स्तर"
+      },
+      "predict": {
+        "q": "Which statement is correct about What a tissue is?",
+        "options": [
+          "Plants and animals have identical tissues because both are multicellular.",
+          "A tissue is a group of similar cells performing one shared function.",
+          "Division of labour decreases as cells group into organ systems."
+        ],
+        "a": 1,
+        "why": "A tissue is a group of similar cells performing one shared function."
+      },
+      "predictHi": {
+        "q": "'ऊतक क्या है' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "पादप और जन्तु दोनों बहुकोशिकीय हैं, इसलिए उनके सभी ऊतक समान होते हैं।",
+          "समान संरचना वाली कोशिकाएँ मिलकर एक साझा कार्य करती हैं, तब वे ऊतक कहलाती हैं।",
+          "कोशिकाओं के अंग-तंत्र बनाने पर श्रम-विभाजन घट जाता है।"
+        ],
+        "a": 1,
+        "why": "समान संरचना वाली कोशिकाएँ मिलकर एक साझा कार्य करती हैं, तब वे ऊतक कहलाती हैं।"
+      },
+      "vocab": [
+        [
+          "Tissue",
+          "A group of similar cells working together at one function."
+        ],
+        [
+          "Division of labour",
+          "Different cell groups specialise in different body functions."
+        ],
+        [
+          "Photosynthesis",
+          "The process by which green plants make food using light."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "ऊतक",
+          "एक ही कार्य के लिए मिलकर कार्य करने वाली समान कोशिकाओं का समूह।"
+        ],
+        [
+          "श्रम-विभाजन",
+          "विभिन्न कोशिका-समूहों द्वारा शरीर के विशिष्ट कार्यों का विभाजन।"
+        ],
+        [
+          "प्रकाश-संश्लेषण",
+          "वह प्रक्रिया जिसमें हरे पादप प्रकाश की ऊर्जा से भोजन बनाते हैं।"
+        ]
+      ],
+      "fig": "3D tree · What a tissue is · Cell → Tissue → Organ → System",
+      "figHi": "त्रिविम चित्र · ऊतक क्या है · कोशिका / ऊतक / अंग",
+      "tryHint": "Move Focus card through all 4 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 4 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 4 of 4 (System), then touch two diagram cards.",
+        "textHi": "कार्ड 4/4 (अंग-तंत्र) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 4,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "tree",
+          "labels": [
+            "Cell",
+            "Tissue",
+            "Organ",
+            "System"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 4,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 4"
+          }
+        ]
+      },
+      "labelsHi": [
+        "कोशिका",
+        "ऊतक",
+        "अंग",
+        "अंग-तंत्र"
+      ],
+      "groupDesc": "A tissue is a group of similar cells performing one shared function."
+    },
+    "3.2": {
+      "id": "c9_tissues_3_2_plant_vs_animal_tissues",
+      "short": "Why plant and animal differ",
+      "formula": {
+        "eq": "Cell wall → Rigid support · No wall → Flexible movement",
+        "label": "PLANT vs ANIMAL · पादप और जन्तु",
+        "note": "कोशिका भित्ति का अस्तित्व पादप और जीव ऊतक को भिन्न बनाता है"
+      },
+      "predict": {
+        "q": "Which statement is correct about Why plant and animal tissues differ?",
+        "options": [
+          "Animal cells have rigid cellulose walls that prevent them from changing shape.",
+          "Plant tissues are mainly adapted for locomotion because plants move from place to place.",
+          "Plant cells have rigid walls and make their own food, so plant tissues suit support; animal cells lack walls and move, so their tissues suit movement and digestion."
+        ],
+        "a": 2,
+        "why": "Plant cells have rigid walls and make their own food, so plant tissues suit support; animal cells lack walls and move, so their tissues suit movement and digestion."
+      },
+      "predictHi": {
+        "q": "'पादप और जन्तु ऊतक भिन्न क्यों हैं' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "जन्तु कोशिकाओं में दृढ़ सेलूलोज़ भित्ति होती है जो उनका आकार बदलने से रोकती है।",
+          "पादप एक स्थान से दूसरे स्थान पर चलते हैं, इसलिए उनके ऊतक मुख्य रूप से गमन के लिए बने हैं।",
+          "पादप कोशिकाओं की दृढ़ भित्ति और स्वयं-भोजन के कारण उनके ऊतक आधार के लिए, जबकि भित्ति-रहित गतिशील जन्तुओं के ऊतक गति और पाचन के लिए अनुकूल हैं।"
+        ],
+        "a": 2,
+        "why": "पादप कोशिकाओं की दृढ़ भित्ति और स्वयं-भोजन के कारण उनके ऊतक आधार के लिए, जबकि भित्ति-रहित गतिशील जन्तुओं के ऊतक गति और पाचन के लिए अनुकूल हैं।"
+      },
+      "vocab": [
+        [
+          "Cell wall",
+          "The rigid outer layer that supports and protects a plant cell."
+        ],
+        [
+          "Photosynthesis",
+          "The food-making process that reduces a plant's need to move."
+        ],
+        [
+          "Voluntary movement",
+          "Movement carried out under an animal's conscious control."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "कोशिका भित्ति",
+          "पादप कोशिका को आधार और सुरक्षा देने वाली दृढ़ बाहरी परत।"
+        ],
+        [
+          "प्रकाश-संश्लेषण",
+          "भोजन बनाने की प्रक्रिया जिससे पादप को गमन की आवश्यकता कम होती है।"
+        ],
+        [
+          "ऐच्छिक गति",
+          "वह गति जो जन्तु के चेतन नियंत्रण से की जाती है।"
+        ]
+      ],
+      "fig": "3D layers · Why plant and animal tissues differ · Plant cell → Wall → Animal cell → Movement",
+      "figHi": "त्रिविम चित्र · पादप और जन्तु ऊतक भिन्न क्यों हैं · पादप कोशिका / कोशिका भित्ति / जन्तु कोशिका",
+      "tryHint": "Move Focus card through all 4 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 4 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 4 of 4 (Movement), then touch two diagram cards.",
+        "textHi": "कार्ड 4/4 (गति) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 4,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "layers",
+          "labels": [
+            "Plant cell",
+            "Cell wall",
+            "Animal cell",
+            "Movement"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 4,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 4"
+          }
+        ]
+      },
+      "labelsHi": [
+        "पादप कोशिका",
+        "कोशिका भित्ति",
+        "जन्तु कोशिका",
+        "गति"
+      ],
+      "groupDesc": "Plant and animal tissues differ because of their cells' needs — walls, movement, self-feeding."
+    },
+    "3.3": {
+      "id": "c9_tissues_3_3",
+      "short": "Levels of organisation",
+      "formula": {
+        "eq": "Cell → Tissue → Organ → Organ system → Organism",
+        "label": "LEVELS OF ORGANISATION · संगठन के स्तर",
+        "note": "कोशिका से जीव तक संगठन के स्तर"
+      },
+      "predict": {
+        "q": "Which statement is correct about Levels of organisation in organisms?",
+        "options": [
+          "Division of labour increases from cell level to organ-system level.",
+          "Every organ is made of only one kind of tissue.",
+          "Unicellular organisms possess several organ systems."
+        ],
+        "a": 0,
+        "why": "Division of labour increases from cell level to organ-system level."
+      },
+      "predictHi": {
+        "q": "'जीवों में संगठन के स्तर' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "कोशिका स्तर से अंग-तंत्र स्तर तक जाने पर श्रम-विभाजन बढ़ता है।",
+          "प्रत्येक अंग केवल एक प्रकार के ऊतक से बना होता है।",
+          "एककोशिकीय जीवों में अनेक अंग-तंत्र पाए जाते हैं।"
+        ],
+        "a": 0,
+        "why": "कोशिका स्तर से अंग-तंत्र स्तर तक जाने पर श्रम-विभाजन बढ़ता है।"
+      },
+      "vocab": [
+        [
+          "Hierarchy",
+          "Levels of organisation in which each level builds on the previous one."
+        ],
+        [
+          "Organ",
+          "A body part made of tissues that work together at a function."
+        ],
+        [
+          "Organ system",
+          "A group of organs coordinating a major body function."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "संगठन-श्रेणी",
+          "संगठन के वे स्तर जिनमें प्रत्येक अगला स्तर पिछले स्तर से बनता है।"
+        ],
+        [
+          "अंग",
+          "ऊतकों से बना शरीर का भाग जो एक विशिष्ट कार्य करता है।"
+        ],
+        [
+          "अंग-तंत्र",
+          "शरीर के किसी प्रमुख कार्य के लिए मिलकर कार्य करने वाले अंगों का समूह।"
+        ]
+      ],
+      "fig": "3D layers · Levels of organisation in organisms · Cell → Tissue → Organ → System",
+      "figHi": "त्रिविम चित्र · जीवों में संगठन के स्तर · कोशिका / ऊतक / अंग",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Organism), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (जीव) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "layers",
+          "labels": [
+            "Cell",
+            "Tissue",
+            "Organ",
+            "System",
+            "Organism"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "कोशिका",
+        "ऊतक",
+        "अंग",
+        "अंग-तंत्र",
+        "जीव"
+      ],
+      "groupDesc": "The body is organised in a hierarchy from cells to organ systems."
+    },
+    "3.4": {
+      "id": "c9_tissues_3_4",
+      "short": "Meristematic tissues",
+      "formula": {
+        "eq": "Meristem → Division → Differentiation → Permanent tissue",
+        "label": "MERISTEMATIC GROWTH · विभज्योतक वृद्धि",
+        "note": "विभाजन और विभेदन से स्थायी ऊतक बनते हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about Meristematic tissues?",
+        "options": [
+          "Meristematic cells have thick lignified walls and are dead at maturity.",
+          "All permanent tissue cells divide continuously throughout the plant's life.",
+          "Meristematic cells are small, thin-walled, densely packed and keep dividing."
+        ],
+        "a": 2,
+        "why": "Meristematic cells are small, thin-walled, densely packed and keep dividing."
+      },
+      "predictHi": {
+        "q": "'विभज्योतक ऊतक' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "विभज्योतक कोशिकाओं की भित्तियाँ मोटी और लिग्निन-युक्त होती हैं तथा वे परिपक्वता पर मृत हो जाती हैं।",
+          "स्थायी ऊतक की सभी कोशिकाएँ पादप के सम्पूर्ण जीवनकाल में निरंतर विभाजित होती रहती हैं।",
+          "विभज्योतक कोशिकाएँ छोटी, पतली भित्ति वाली और कसकर जुड़ी होती हैं तथा निरंतर विभाजित होती हैं।"
+        ],
+        "a": 2,
+        "why": "विभज्योतक कोशिकाएँ छोटी, पतली भित्ति वाली और कसकर जुड़ी होती हैं तथा निरंतर विभाजित होती हैं।"
+      },
+      "vocab": [
+        [
+          "Meristematic tissue",
+          "Plant tissue whose undifferentiated cells divide actively."
+        ],
+        [
+          "Differentiation",
+          "The change by which dividing cells acquire specialised structure and function."
+        ],
+        [
+          "Permanent tissue",
+          "Tissue formed when meristematic cells differentiate and usually stop dividing."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "विभज्योतक ऊतक",
+          "वह पादप ऊतक जिसकी अविभेदित कोशिकाएँ सक्रिय रूप से विभाजित होती हैं।"
+        ],
+        [
+          "विभेदन",
+          "वह प्रक्रिया जिसमें कोशिकाएँ विशिष्ट संरचना और कार्य ग्रहण करती हैं।"
+        ],
+        [
+          "स्थायी ऊतक",
+          "विभज्योतक कोशिकाओं के विभेदन से बना ऊतक जिसकी कोशिकाएँ सामान्यतः विभाजन रोक देती हैं।"
+        ]
+      ],
+      "fig": "3D tree · Meristematic tissues · Meristem → Apical → Intercalary → Lateral",
+      "figHi": "त्रिविम चित्र · विभज्योतक ऊतक · विभज्योतक / शीर्षस्थ / अंतर्वेशी",
+      "tryHint": "Move Focus card through all 4 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 4 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 4 of 4 (Lateral), then touch two diagram cards.",
+        "textHi": "कार्ड 4/4 (पार्श्व) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 4,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "tree",
+          "labels": [
+            "Meristem",
+            "Apical",
+            "Intercalary",
+            "Lateral"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 4,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 4"
+          }
+        ]
+      },
+      "labelsHi": [
+        "विभज्योतक",
+        "शीर्षस्थ",
+        "अंतर्वेशी",
+        "पार्श्व"
+      ],
+      "groupDesc": "Actively dividing cells that drive all plant growth."
+    },
+    "3.5": {
+      "id": "c9_tissues_3_5",
+      "short": "Apical meristem",
+      "formula": {
+        "eq": "Apical meristem → Root tip → Shoot tip → Growth in length",
+        "label": "APICAL MERISTEM · शीर्षस्थ विभज्योतक",
+        "note": "सिरों पर विभाजित कोशिकाएँ लंबाई बढ़ाती हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about Apical meristem: growth in length?",
+        "options": [
+          "Roots grow from their tips, where apical meristem cells divide continuously.",
+          "Cutting off root tips makes those roots grow faster and longer.",
+          "Apical meristem forms a ring around the circumference of a woody stem."
+        ],
+        "a": 0,
+        "why": "Roots grow from their tips, where apical meristem cells divide continuously."
+      },
+      "predictHi": {
+        "q": "'शीर्षस्थ विभज्योतक: लंबाई में वृद्धि' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "जड़ें अपने शीर्षों से बढ़ती हैं, जहाँ शीर्षस्थ विभज्योतक की कोशिकाएँ निरंतर विभाजित होती हैं।",
+          "मूल शीर्ष काट देने से उन जड़ों की वृद्धि तेज़ हो जाती है और वे अधिक लंबी होती हैं।",
+          "शीर्षस्थ विभज्योतक काष्ठीय तने की परिधि के चारों ओर एक वलय बनाता है।"
+        ],
+        "a": 0,
+        "why": "जड़ें अपने शीर्षों से बढ़ती हैं, जहाँ शीर्षस्थ विभज्योतक की कोशिकाएँ निरंतर विभाजित होती हैं।"
+      },
+      "vocab": [
+        [
+          "Apical meristem",
+          "Dividing tissue at root and shoot tips that increases length."
+        ],
+        [
+          "Root tip",
+          "The growing end of a root containing apical meristem."
+        ],
+        [
+          "Mitosis",
+          "Cell division that produces two genetically similar daughter cells."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "शीर्षस्थ विभज्योतक",
+          "मूल और प्ररोह शीर्षों का विभज्योतक ऊतक जो लंबाई बढ़ाता है।"
+        ],
+        [
+          "मूल शीर्ष",
+          "जड़ का बढ़ता हुआ सिरा जिसमें शीर्षस्थ विभज्योतक स्थित होता है।"
+        ],
+        [
+          "समाहर्ता विभाजन",
+          "वह कोशिका-विभाजन जिससे आनुवंशिक रूप से समान दो संतति कोशिकाएँ बनती हैं।"
+        ]
+      ],
+      "fig": "3D flow · Apical meristem: growth in length · Onion bulb → Root → Tip → Length",
+      "figHi": "त्रिविम चित्र · शीर्षस्थ विभज्योतक: लंबाई में वृद्धि · प्याज-कन्द / जड़ / मूल शीर्ष",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Length), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (लंबाई) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "flow",
+          "labels": [
+            "Onion bulb",
+            "Root",
+            "Root tip",
+            "Shoot tip",
+            "Length"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "प्याज-कन्द",
+        "जड़",
+        "मूल शीर्ष",
+        "प्ररोह शीर्ष",
+        "लंबाई"
+      ],
+      "groupDesc": "Growth zone at the root and shoot tips, making plants grow in length."
+    },
+    "3.6": {
+      "id": "c9_tissues_3_6",
+      "short": "Lateral meristem",
+      "formula": {
+        "eq": "Lateral meristem → Concentric division → Girth → Annual rings",
+        "label": "LATERAL MERISTEM · पार्श्व विभज्योतक",
+        "note": "परिध पर विभाजन मोटाई और वार्षिक वलय बनाता है"
+      },
+      "predict": {
+        "q": "Which statement is correct about Lateral meristem: growth in girth?",
+        "options": [
+          "A narrow annual ring always records a year of especially favourable growth.",
+          "The lateral meristem is a ring of dividing cells that increases a dicot stem's girth.",
+          "Lateral meristem occurs only at the tips of roots and shoots."
+        ],
+        "a": 1,
+        "why": "The lateral meristem is a ring of dividing cells that increases a dicot stem's girth."
+      },
+      "predictHi": {
+        "q": "'पार्श्व विभज्योतक: मोटाई में वृद्धि' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "संकरा वार्षिक वलय सदैव अत्यंत अनुकूल वृद्धि वाले वर्ष का प्रमाण होता है।",
+          "पार्श्व विभज्योतक विभाजित कोशिकाओं का वलय है जो द्विबीजपत्री तने की मोटाई बढ़ाता है।",
+          "पार्श्व विभज्योतक केवल मूल और प्ररोह के शीर्षों पर पाया जाता है।"
+        ],
+        "a": 1,
+        "why": "पार्श्व विभज्योतक विभाजित कोशिकाओं का वलय है जो द्विबीजपत्री तने की मोटाई बढ़ाता है।"
+      },
+      "vocab": [
+        [
+          "Lateral meristem",
+          "A cylindrical dividing tissue that increases the girth of stems and roots."
+        ],
+        [
+          "Girth",
+          "The thickness or circumference of a stem."
+        ],
+        [
+          "Annual growth rings",
+          "Concentric wood layers that record successive years of growth."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "पार्श्व विभज्योतक",
+          "तने और जड़ की मोटाई बढ़ाने वाला बेलनाकार विभज्योतक ऊतक।"
+        ],
+        [
+          "मोटाई",
+          "तने की चौड़ाई, व्यास या परिधि की माप।"
+        ],
+        [
+          "वार्षिक वृद्धि-वलय",
+          "काठ की संकेन्द्रित परतें जो क्रमिक वर्षों की वृद्धि दर्शाती हैं।"
+        ]
+      ],
+      "fig": "3D flow · Lateral meristem: growth in girth · Ring → Circumference → Girth → Age",
+      "figHi": "त्रिविम चित्र · पार्श्व विभज्योतक: मोटाई में वृद्धि · वलय / परिधि / मोटाई",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Age), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (आयु) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "flow",
+          "labels": [
+            "Ring",
+            "Circumference",
+            "Girth",
+            "Annual ring",
+            "Age"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "वलय",
+        "परिधि",
+        "मोटाई",
+        "वार्षिक वलय",
+        "आयु"
+      ],
+      "groupDesc": "A ring of dividing cells that increases the stem's girth."
+    },
+    "3.7": {
+      "id": "c9_tissues_3_7",
+      "short": "Intercalary meristem",
+      "formula": {
+        "eq": "Intercalary meristem → Node → Regrowth → Bushy hedge → Grass",
+        "label": "INTERCALARY MERISTEM · अंतर्वेशी विभज्योतक",
+        "note": "पर्वों पर विभाजन कटने के बाद पुनर्वृद्धि कराता है"
+      },
+      "predict": {
+        "q": "Which statement is correct about Intercalary meristem: regrowth after cutting?",
+        "options": [
+          "Intercalary meristem near the nodes and internode bases helps plants regrow after cutting.",
+          "New branches arise from internodes and never from nodes.",
+          "Grass stops growing permanently after its upper parts are mowed."
+        ],
+        "a": 0,
+        "why": "Intercalary meristem near the nodes and internode bases helps plants regrow after cutting."
+      },
+      "predictHi": {
+        "q": "'अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "पर्वों और अंतःपर्व के आधार के निकट स्थित अंतर्वेशी विभज्योतक कटने के बाद पादप की पुनर्वृद्धि कराता है।",
+          "नई शाखाएँ अंतःपर्वों से निकलती हैं, पर्वों से कभी नहीं।",
+          "घास के ऊपरी भाग काट देने पर वह सदैव के लिए बढ़ना बंद कर देती है।"
+        ],
+        "a": 0,
+        "why": "पर्वों और अंतःपर्व के आधार के निकट स्थित अंतर्वेशी विभज्योतक कटने के बाद पादप की पुनर्वृद्धि कराता है।"
+      },
+      "vocab": [
+        [
+          "Intercalary meristem",
+          "Meristem near nodes or internode bases that supports regrowth."
+        ],
+        [
+          "Node",
+          "The point on a stem where a leaf or branch arises."
+        ],
+        [
+          "Internode",
+          "The region of a stem between two successive nodes."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "अंतर्वेशी विभज्योतक",
+          "पर्व या अंतःपर्व के आधार के निकट स्थित पुनर्वृद्धि कराने वाला विभज्योतक।"
+        ],
+        [
+          "पर्व",
+          "तने का वह बिंदु जहाँ से पत्ती या शाखा निकलती है।"
+        ],
+        [
+          "अंतःपर्व",
+          "तने पर दो क्रमागत पर्वों के बीच का भाग।"
+        ]
+      ],
+      "fig": "3D cycle · Intercalary meristem: regrowth after cutting · Node → Cut → Regrowth → Bushy",
+      "figHi": "त्रिविम चित्र · अंतर्वेशी विभज्योतक: कटने के बाद पुनर्वृद्धि · पर्व / अंतःपर्व / कटा शीर्ष",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Bushy), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (झाड़ीदार) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "cycle",
+          "labels": [
+            "Node",
+            "Internode",
+            "Cut tip",
+            "Regrowth",
+            "Bushy"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "पर्व",
+        "अंतःपर्व",
+        "कटा शीर्ष",
+        "पुनर्वृद्धि",
+        "झाड़ीदार"
+      ],
+      "groupDesc": "Meristem at the nodes that lets plants regrow after cutting."
+    },
+    "3.8": {
+      "id": "c9_tissues_3_8",
+      "short": "Epidermis",
+      "formula": {
+        "eq": "Epidermis → Cuticle → Root hair → Stomata → Transpiration pull",
+        "label": "PROTECTIVE TISSUE · सुरक्षात्मक ऊतक",
+        "note": "क्यूटिकल, मूलरोम और रंध्र जल-हानि तथा जल-परिवहन को प्रभावित करते हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about Epidermis: the protective tissue?",
+        "options": [
+          "Root hairs and stomata are both found only on leaf epidermis.",
+          "The epidermis is a single protective layer of flat cells whose waxy cuticle reduces water loss.",
+          "The cuticle is a porous layer that allows unrestricted water loss."
+        ],
+        "a": 1,
+        "why": "The epidermis is a single protective layer of flat cells whose waxy cuticle reduces water loss."
+      },
+      "predictHi": {
+        "q": "'एपिडर्मिस: सुरक्षात्मक ऊतक' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "मूलरोम और रंध्र दोनों केवल पत्तियों की एपिडर्मिस पर पाए जाते हैं।",
+          "एपिडर्मिस चपटी कोशिकाओं की एकल सुरक्षात्मक परत है जिसकी मोमी क्यूटिकल जल-हानि घटाती है।",
+          "क्यूटिकल एक छिद्रदार परत है जो बिना किसी रोक के जल-हानि होने देती है।"
+        ],
+        "a": 1,
+        "why": "एपिडर्मिस चपटी कोशिकाओं की एकल सुरक्षात्मक परत है जिसकी मोमी क्यूटिकल जल-हानि घटाती है।"
+      },
+      "vocab": [
+        [
+          "Epidermis",
+          "The single outermost protective cell layer of a plant."
+        ],
+        [
+          "Cuticle",
+          "A waxy cutin layer that limits water loss from epidermal cells."
+        ],
+        [
+          "Stomata",
+          "Epidermal pores that regulate gas exchange and transpiration."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "एपिडर्मिस",
+          "पादप की सबसे बाहरी एकल सुरक्षात्मक कोशिका-परत।"
+        ],
+        [
+          "क्यूटिकल",
+          "क्यूटिन की मोमी परत जो एपिडर्मल कोशिकाओं से जल-हानि घटाती है।"
+        ],
+        [
+          "रंध्र",
+          "एपिडर्मिस के छिद्र जो गैस-विनिमय और वाष्पोत्सर्जन नियंत्रित करते हैं।"
+        ]
+      ],
+      "fig": "3D flow · Epidermis: the protective tissue · Cuticle → Root hair → Stomata → Pull",
+      "figHi": "त्रिविम चित्र · एपिडर्मिस: सुरक्षात्मक ऊतक · एपिडर्मिस / क्यूटिकल / मूलरोम",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Pull), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (वाष्पोत्सर्जन खिंचाव) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "flow",
+          "labels": [
+            "Epidermis",
+            "Cuticle",
+            "Root hair",
+            "Stomata",
+            "Pull"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "एपिडर्मिस",
+        "क्यूटिकल",
+        "मूलरोम",
+        "रंध्र",
+        "वाष्पोत्सर्जन खिंचाव"
+      ],
+      "groupDesc": "The outermost protective layer with cuticle, root hairs and stomata."
+    },
+    "3.9": {
+      "id": "c9_tissues_3_9_parenchyma",
+      "short": "Parenchyma",
+      "formula": {
+        "eq": "Parenchyma → Living · Thin wall · Stores food · Photosynthesis",
+        "label": "PARENCHYMA · पैरेन्काइमा",
+        "note": "जीवित पतली-भित्ति कोशिकाएँ भोजन संचित करती हैं या प्रकाश-संश्लेषण करती हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about Parenchyma?",
+        "options": [
+          "Mature parenchyma cells are dead and have thick lignified walls.",
+          "Aquatic parenchyma eliminates air spaces so the plant sinks.",
+          "Parenchyma consists of living, thin-walled, loosely packed cells that store food or photosynthesise."
+        ],
+        "a": 2,
+        "why": "Parenchyma consists of living, thin-walled, loosely packed cells that store food or photosynthesise."
+      },
+      "predictHi": {
+        "q": "'पैरेन्काइमा' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "परिपक्व पैरेन्काइमा कोशिकाएँ मृत होती हैं और उनकी भित्तियाँ मोटी तथा लिग्निन-युक्त होती हैं।",
+          "जलीय पादपों का पैरेन्काइमा वायु-रिक्त स्थान समाप्त कर देता है जिससे पादप डूब जाता है।",
+          "पैरेन्काइमा जीवित, पतली भित्ति वाली और ढीले जुड़ी कोशिकाओं से बना होता है जो भोजन संचय या प्रकाश-संश्लेषण करता है।"
+        ],
+        "a": 2,
+        "why": "पैरेन्काइमा जीवित, पतली भित्ति वाली और ढीले जुड़ी कोशिकाओं से बना होता है जो भोजन संचय या प्रकाश-संश्लेषण करता है।"
+      },
+      "vocab": [
+        [
+          "Parenchyma",
+          "A living, thin-walled simple permanent tissue for storage and photosynthesis."
+        ],
+        [
+          "Chloroplast",
+          "The green organelle in which photosynthesis takes place."
+        ],
+        [
+          "Starch",
+          "The insoluble carbohydrate in which plant cells store food."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "पैरेन्काइमा",
+          "भोजन-संचय और प्रकाश-संश्लेषण करने वाला जीवित, पतली भित्ति का सरल स्थायी ऊतक।"
+        ],
+        [
+          "क्लोरोप्लास्ट",
+          "हरा कोशिकांग जिसमें प्रकाश-संश्लेषण होता है।"
+        ],
+        [
+          "स्टार्च",
+          "वह अघुलनशील कार्बोहाइड्रेट जिसके रूप में पादप कोशिकाएँ भोजन संचित करती हैं।"
+        ]
+      ],
+      "fig": "3D layers · Parenchyma · Living cells → Thin wall → Storage · Photosynthesis",
+      "figHi": "त्रिविम चित्र · पैरेन्काइमा · पैरेन्काइमा / पतली भित्ति / क्लोरोप्लास्ट",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Air space), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (वायु-रिक्त स्थान) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "layers",
+          "labels": [
+            "Parenchyma",
+            "Thin wall",
+            "Chloroplast",
+            "Starch",
+            "Air space"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "पैरेन्काइमा",
+        "पतली भित्ति",
+        "क्लोरोप्लास्ट",
+        "स्टार्च",
+        "वायु-रिक्त स्थान"
+      ],
+      "groupDesc": "The common simple tissue: living, thin-walled, storing food or photosynthesising."
+    },
+    "3.10": {
+      "id": "c9_tissues_3_10_collenchyma",
+      "short": "Collenchyma",
+      "formula": {
+        "eq": "Collenchyma → Living · Pectin corners · Flexibility · Support",
+        "label": "COLLENCHYMA · कोलेन्काइमा",
+        "note": "पेक्टिन जमाव से कोने मोटे होते हैं और लचीला आधार मिलता है"
+      },
+      "predict": {
+        "q": "Which statement is correct about Collenchyma?",
+        "options": [
+          "Collenchyma cells are dead at maturity because their walls are heavily lignified.",
+          "Collenchyma cells are living and have pectin-thickened corners that provide flexible support.",
+          "Collenchyma makes young stems rigid and unable to bend."
+        ],
+        "a": 1,
+        "why": "Collenchyma cells are living and have pectin-thickened corners that provide flexible support."
+      },
+      "predictHi": {
+        "q": "'कोलेन्काइमा' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "कोलेन्काइमा कोशिकाएँ परिपक्वता पर मृत हो जाती हैं क्योंकि उनकी भित्तियों में अधिक लिग्निन होता है।",
+          "कोलेन्काइमा की जीवित कोशिकाओं के कोनों पर पेक्टिन जमा होता है, जिससे उन्हें लचीला आधार मिलता है।",
+          "कोलेन्काइमा युवा तनों को इतना कठोर बनाता है कि वे मुड़ नहीं सकते।"
+        ],
+        "a": 1,
+        "why": "कोलेन्काइमा की जीवित कोशिकाओं के कोनों पर पेक्टिन जमा होता है, जिससे उन्हें लचीला आधार मिलता है।"
+      },
+      "vocab": [
+        [
+          "Collenchyma",
+          "Living simple permanent tissue with unevenly thickened cell corners."
+        ],
+        [
+          "Pectin",
+          "The wall material deposited at collenchyma cell corners."
+        ],
+        [
+          "Flexibility",
+          "The ability to bend and stretch without breaking."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "कोलेन्काइमा",
+          "जीवित सरल स्थायी ऊतक जिसकी कोशिकाओं के कोने असमान रूप से मोटे होते हैं।"
+        ],
+        [
+          "पेक्टिन",
+          "कोलेन्काइमा कोशिकाओं के कोनों पर जमा होने वाला भित्ति-पदार्थ।"
+        ],
+        [
+          "लचीलापन",
+          "टूटे बिना मुड़ने और खिंचने की क्षमता।"
+        ]
+      ],
+      "fig": "3D layers · Collenchyma · Living · Pectin corners → Flexibility · Support",
+      "figHi": "त्रिविम चित्र · कोलेन्काइमा · कोलेन्काइमा / पेक्टिन / मोटा कोना",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Support), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (आधार) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "layers",
+          "labels": [
+            "Collenchyma",
+            "Pectin",
+            "Thick corner",
+            "Flexibility",
+            "Support"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "कोलेन्काइमा",
+        "पेक्टिन",
+        "मोटा कोना",
+        "लचीलापन",
+        "आधार"
+      ],
+      "groupDesc": "Living cells with pectin-thickened corners, giving flexibility."
+    },
+    "3.11": {
+      "id": "c9_tissues_3_11_sclerenchyma",
+      "short": "Sclerenchyma",
+      "formula": {
+        "eq": "Sclerenchyma → Lignin · Thick wall · Dead · Strength",
+        "label": "SCLERENCHYMA · स्क्लेरेन्काइमा",
+        "note": "लिग्निन युक्त मोटी भित्ति, परिपक्वता पर मृत, शक्ति"
+      },
+      "predict": {
+        "q": "Which statement is correct about Sclerenchyma?",
+        "options": [
+          "Sclerenchyma cells have thick lignified walls and are mostly dead at maturity, providing mechanical strength.",
+          "Sclerenchyma is a living tissue with thin, flexible, unlignified walls.",
+          "Coconut husk is hard because it is made entirely of parenchyma."
+        ],
+        "a": 0,
+        "why": "Sclerenchyma cells have thick lignified walls and are mostly dead at maturity, providing mechanical strength."
+      },
+      "predictHi": {
+        "q": "'स्क्लेरेन्काइमा' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "स्क्लेरेन्काइमा कोशिकाओं की भित्तियाँ मोटी और लिग्निन-युक्त होती हैं तथा अधिकांश कोशिकाएँ परिपक्वता पर मृत होकर यांत्रिक शक्ति देती हैं।",
+          "स्क्लेरेन्काइमा जीवित कोशिकाओं का ऊतक है जिनकी भित्तियाँ पतली, लचीली और लिग्निन-रहित होती हैं।",
+          "नारियल की भूसी केवल पैरेन्काइमा से बनी होने के कारण कठोर होती है।"
+        ],
+        "a": 0,
+        "why": "स्क्लेरेन्काइमा कोशिकाओं की भित्तियाँ मोटी और लिग्निन-युक्त होती हैं तथा अधिकांश कोशिकाएँ परिपक्वता पर मृत होकर यांत्रिक शक्ति देती हैं।"
+      },
+      "vocab": [
+        [
+          "Sclerenchyma",
+          "A strengthening simple permanent tissue with thick lignified walls."
+        ],
+        [
+          "Lignin",
+          "A hard wall substance that stiffens sclerenchyma and wood."
+        ],
+        [
+          "Mechanical strength",
+          "Resistance to bending, compression and other physical forces."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "स्क्लेरेन्काइमा",
+          "मोटी लिग्निन-युक्त भित्तियों से शक्ति देने वाला सरल स्थायी ऊतक।"
+        ],
+        [
+          "लिग्निन",
+          "वह कठोर भित्ति-पदार्थ जो स्क्लेरेन्काइमा और लकड़ी को दृढ़ बनाता है।"
+        ],
+        [
+          "यांत्रिक शक्ति",
+          "मोड़, दाब और अन्य भौतिक बलों को सहने की क्षमता।"
+        ]
+      ],
+      "fig": "3D layers · Sclerenchyma · Lignin · Thick wall → Dead · Strength",
+      "figHi": "त्रिविम चित्र · स्क्लेरेन्काइमा · स्क्लेरेन्काइमा / लिग्निन / मोटी भित्ति",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Strength), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (शक्ति) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "layers",
+          "labels": [
+            "Sclerenchyma",
+            "Lignin",
+            "Thick wall",
+            "Fibre",
+            "Strength"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "स्क्लेरेन्काइमा",
+        "लिग्निन",
+        "मोटी भित्ति",
+        "तंतु",
+        "शक्ति"
+      ],
+      "groupDesc": "Thick lignified walls, dead at maturity, giving strength."
+    },
+    "3.12": {
+      "id": "c9_tissues_3_12",
+      "short": "Tissue systems",
+      "formula": {
+        "eq": "Dermal → Ground → Vascular → Plant body",
+        "label": "TISSUE SYSTEMS · ऊतक-तंत्र",
+        "note": "त्वचीय, मूलभूत और संवहनी—तीन पादप ऊतक-तंत्र"
+      },
+      "predict": {
+        "q": "Which statement is correct about Tissue systems in plants?",
+        "options": [
+          "The vascular tissue system consists of the epidermis and its cuticle.",
+          "Xylem and phloem together form the ground tissue system.",
+          "Plants have three tissue systems: dermal, ground and vascular."
+        ],
+        "a": 2,
+        "why": "Plants have three tissue systems: dermal, ground and vascular."
+      },
+      "predictHi": {
+        "q": "'पादपों में ऊतक-तंत्र' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "संवहनी ऊतक-तंत्र एपिडर्मिस और उसकी क्यूटिकल से बना होता है।",
+          "जाइलम और फ्लोएम मिलकर मूलभूत ऊतक-तंत्र बनाते हैं।",
+          "पादपों में तीन ऊतक-तंत्र होते हैं: त्वचीय, मूलभूत और संवहनी।"
+        ],
+        "a": 2,
+        "why": "पादपों में तीन ऊतक-तंत्र होते हैं: त्वचीय, मूलभूत और संवहनी।"
+      },
+      "vocab": [
+        [
+          "Dermal system",
+          "The outer tissue system that covers and protects the plant."
+        ],
+        [
+          "Ground system",
+          "The tissue system forming most of the plant body between dermal and vascular tissues."
+        ],
+        [
+          "Vascular system",
+          "The conducting tissue system made of xylem and phloem."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "त्वचीय ऊतक-तंत्र",
+          "पादप को ढकने और उसकी रक्षा करने वाला बाहरी ऊतक-तंत्र।"
+        ],
+        [
+          "मूलभूत ऊतक-तंत्र",
+          "त्वचीय और संवहनी ऊतकों के बीच पादप शरीर का अधिकांश भाग बनाने वाला तंत्र।"
+        ],
+        [
+          "संवहनी ऊतक-तंत्र",
+          "जाइलम और फ्लोएम से बना पदार्थ-परिवहन करने वाला ऊतक-तंत्र।"
+        ]
+      ],
+      "fig": "3D layers · Tissue systems in plants · Dermal → Ground → Vascular",
+      "figHi": "त्रिविम चित्र · पादपों में ऊतक-तंत्र · त्वचीय / मूलभूत / संवहनी",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Phloem), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (फ्लोएम) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "layers",
+          "labels": [
+            "Dermal",
+            "Ground",
+            "Vascular",
+            "Xylem",
+            "Phloem"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "त्वचीय",
+        "मूलभूत",
+        "संवहनी",
+        "जाइलम",
+        "फ्लोएम"
+      ],
+      "groupDesc": "Plants organised into dermal, ground and vascular tissue systems."
+    },
+    "3.13": {
+      "id": "c9_tissues_3_13",
+      "short": "Xylem",
+      "formula": {
+        "eq": "Root → Xylem → Tracheid → Vessel → Leaf",
+        "label": "XYLEM · जाइलम",
+        "note": "जड़ से पत्ती तक एकदिशीय जल-प्रवास"
+      },
+      "predict": {
+        "q": "Which statement is correct about Xylem: water transport?",
+        "options": [
+          "All xylem components are living cells that transport food in both directions.",
+          "Xylem normally carries water downward from leaves to roots only.",
+          "Xylem transports water and minerals upward from roots to leaves through tracheids and vessels."
+        ],
+        "a": 2,
+        "why": "Xylem transports water and minerals upward from roots to leaves through tracheids and vessels."
+      },
+      "predictHi": {
+        "q": "'जाइलम: जल परिवहन' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "जाइलम के सभी घटक जीवित कोशिकाएँ हैं जो भोजन का दोनों दिशाओं में परिवहन करती हैं।",
+          "जाइलम सामान्यतः केवल पत्तियों से जड़ों की ओर नीचे जल ले जाता है।",
+          "जाइलम ट्रैकिड और वाहिकाओं द्वारा जड़ों से पत्तियों तक जल तथा खनिजों का ऊपर की ओर परिवहन करता है।"
+        ],
+        "a": 2,
+        "why": "जाइलम ट्रैकिड और वाहिकाओं द्वारा जड़ों से पत्तियों तक जल तथा खनिजों का ऊपर की ओर परिवहन करता है।"
+      },
+      "vocab": [
+        [
+          "Xylem",
+          "Complex tissue that conducts water and minerals and supports the plant."
+        ],
+        [
+          "Tracheid",
+          "An elongated, lignified, dead water-conducting xylem cell."
+        ],
+        [
+          "Vessel",
+          "A wide tube of joined dead xylem cells for rapid water flow."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "जाइलम",
+          "जल और खनिज परिवहन तथा पादप को आधार देने वाला जटिल ऊतक।"
+        ],
+        [
+          "ट्रैकिड",
+          "जाइलम की लंबी, लिग्निन-युक्त, मृत जल-परिवहन कोशिका।"
+        ],
+        [
+          "वाहिका",
+          "जुड़ी हुई मृत जाइलम कोशिकाओं की चौड़ी नली जिससे जल शीघ्र प्रवाहित होता है।"
+        ]
+      ],
+      "fig": "3D flow · Xylem: water transport · Root → Xylem → Vessel → Leaf",
+      "figHi": "त्रिविम चित्र · जाइलम: जल परिवहन · जड़ / जाइलम / ट्रैकिड",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Leaf), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (पत्ती) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "flow",
+          "labels": [
+            "Root",
+            "Xylem",
+            "Tracheid",
+            "Vessel",
+            "Leaf"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "जड़",
+        "जाइलम",
+        "ट्रैकिड",
+        "वाहिका",
+        "पत्ती"
+      ],
+      "groupDesc": "Complex tissue that carries water and minerals from root to leaf."
+    },
+    "3.14": {
+      "id": "c9_tissues_3_14",
+      "short": "Phloem",
+      "formula": {
+        "eq": "Leaf → Sieve tube → Companion cell → Stem → Root",
+        "label": "PHLOEM · फ्लोएम",
+        "note": "पत्तियों से अन्य भागों तक दोदिशीय भोजन-प्रवास"
+      },
+      "predict": {
+        "q": "Which statement is correct about Phloem: food transport?",
+        "options": [
+          "All phloem cells are dead at maturity and conduct only water upward.",
+          "Phloem is mostly living tissue whose sieve tubes and companion cells transport food from source to sink.",
+          "Sieve tubes transport food without any functional support from companion cells."
+        ],
+        "a": 1,
+        "why": "Phloem is mostly living tissue whose sieve tubes and companion cells transport food from source to sink."
+      },
+      "predictHi": {
+        "q": "'फ्लोएम: भोजन परिवहन' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "फ्लोएम की सभी कोशिकाएँ परिपक्वता पर मृत होती हैं और केवल जल को ऊपर पहुँचाती हैं।",
+          "फ्लोएम अधिकांशतः जीवित ऊतक है जिसकी चालनी नलिकाएँ और सहचर कोशिकाएँ स्रोत से सिंक तक भोजन पहुँचाती हैं।",
+          "चालनी नलिकाएँ सहचर कोशिकाओं की किसी कार्यात्मक सहायता के बिना भोजन परिवहन करती हैं।"
+        ],
+        "a": 1,
+        "why": "फ्लोएम अधिकांशतः जीवित ऊतक है जिसकी चालनी नलिकाएँ और सहचर कोशिकाएँ स्रोत से सिंक तक भोजन पहुँचाती हैं।"
+      },
+      "vocab": [
+        [
+          "Phloem",
+          "Mostly living complex tissue that translocates food through the plant."
+        ],
+        [
+          "Sieve tube",
+          "A series of living tubular cells joined by perforated sieve plates."
+        ],
+        [
+          "Companion cell",
+          "A living cell that supports a sieve-tube element and regulates sugar transfer."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "फ्लोएम",
+          "पादप में भोजन का स्थानांतरण करने वाला अधिकांशतः जीवित जटिल ऊतक।"
+        ],
+        [
+          "चालनी नलिका",
+          "छिद्रदार चालनी-पट्टिकाओं से जुड़ी जीवित नलिकानुमा कोशिकाओं की श्रृंखला।"
+        ],
+        [
+          "सहचर कोशिका",
+          "जीवित कोशिका जो चालनी-नलिका घटक की सहायता और शर्करा स्थानांतरण का नियंत्रण करती है।"
+        ]
+      ],
+      "fig": "3D flow · Phloem: food transport · Leaf → Sieve tube → Stem → Root",
+      "figHi": "त्रिविम चित्र · फ्लोएम: भोजन परिवहन · पत्ती / चालनी नलिका / सहचर कोशिका",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Sink), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (सिंक) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "flow",
+          "labels": [
+            "Leaf",
+            "Sieve tube",
+            "Companion cell",
+            "Stem",
+            "Sink"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "पत्ती",
+        "चालनी नलिका",
+        "सहचर कोशिका",
+        "तना",
+        "सिंक"
+      ],
+      "groupDesc": "Complex tissue that carries food from leaf to every part of the plant."
+    },
+    "3.15": {
+      "id": "c9_tissues_3_15",
+      "short": "Epithelial tissue",
+      "formula": {
+        "eq": "Epithelium → Exchange → Protection → Secretion → Absorption",
+        "label": "EPITHELIAL TISSUE · उपकला ऊतक",
+        "note": "कार्य के अनुरूप पांच प्रकार के उपकला"
+      },
+      "predict": {
+        "q": "Which statement is correct about Epithelial tissue?",
+        "options": [
+          "Epithelial tissue covers the body and lines organs with tightly packed cells resting on a basement membrane.",
+          "Every epithelial tissue is many cells thick, regardless of its function.",
+          "Sensory epithelium is the tall absorbing epithelium of the small intestine."
+        ],
+        "a": 0,
+        "why": "Epithelial tissue covers the body and lines organs with tightly packed cells resting on a basement membrane."
+      },
+      "predictHi": {
+        "q": "'उपकला ऊतक' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "उपकला ऊतक शरीर को ढकता और अंगों को अस्तरित करता है; इसकी कसकर जुड़ी कोशिकाएँ आधार-झिल्ली पर स्थित होती हैं।",
+          "कार्य से कोई अंतर नहीं पड़ता; प्रत्येक उपकला ऊतक अनेक कोशिका-परतों का बना होता है।",
+          "संवेदी उपकला छोटी आँत में पाई जाने वाली लंबी अवशोषी उपकला होती है।"
+        ],
+        "a": 0,
+        "why": "उपकला ऊतक शरीर को ढकता और अंगों को अस्तरित करता है; इसकी कसकर जुड़ी कोशिकाएँ आधार-झिल्ली पर स्थित होती हैं।"
+      },
+      "vocab": [
+        [
+          "Epithelium",
+          "Closely packed covering and lining tissue on a basement membrane."
+        ],
+        [
+          "Basement membrane",
+          "The thin supporting layer beneath an epithelial sheet."
+        ],
+        [
+          "Cilia",
+          "Hair-like cell projections that move materials or aid sensory functions."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "उपकला",
+          "आधार-झिल्ली पर स्थित कसकर जुड़ी कोशिकाओं का आवरणीय और अस्तरीय ऊतक।"
+        ],
+        [
+          "आधार-झिल्ली",
+          "उपकला परत के नीचे स्थित पतली आधारकारी झिल्ली।"
+        ],
+        [
+          "पक्ष्माभ",
+          "पदार्थों की गति या संवेदी कार्य में सहायक बाल-सदृश कोशिका-प्रवर्ध।"
+        ]
+      ],
+      "fig": "3D layers · Epithelial tissue · Exchange → Protection → Secretion → Absorption",
+      "figHi": "त्रिविम चित्र · उपकला ऊतक · विनिमय / सुरक्षा / स्रावण",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Absorption), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (अवशोषण) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "layers",
+          "labels": [
+            "Exchange",
+            "Protection",
+            "Secretion",
+            "Sensory",
+            "Absorption"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "विनिमय",
+        "सुरक्षा",
+        "स्रावण",
+        "संवेदन",
+        "अवशोषण"
+      ],
+      "groupDesc": "The covering tissue, adapted for exchange, protection, secretion and absorption."
+    },
+    "3.16": {
+      "id": "c9_tissues_3_16_blood",
+      "short": "Connective: blood",
+      "formula": {
+        "eq": "Plasma → RBC · WBC · Platelets → Clotting · Defence",
+        "label": "BLOOD · रक्त",
+        "note": "तरल प्लाज़्मा आधात्री में रक्त कोशिकाएँ और प्लेटलेट्स होते हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about Connective tissue: blood?",
+        "options": [
+          "Blood is a fluid connective tissue whose plasma transports dissolved substances and whose cells and platelets perform specialised roles.",
+          "Red blood cells primarily fight infection and collect to form pus.",
+          "Platelets carry most of the body's oxygen using haemoglobin."
+        ],
+        "a": 0,
+        "why": "Blood is a fluid connective tissue whose plasma transports dissolved substances and whose cells and platelets perform specialised roles."
+      },
+      "predictHi": {
+        "q": "'संयोजी ऊतक: रक्त' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "रक्त तरल संयोजी ऊतक है जिसका प्लाज़्मा घुले पदार्थ ले जाता है और जिसकी कोशिकाएँ तथा प्लेटलेट्स विशिष्ट कार्य करती हैं।",
+          "लाल रक्त कोशिकाओं का मुख्य कार्य संक्रमण से लड़ना और एकत्र होकर पूय बनाना है।",
+          "प्लेटलेट्स हीमोग्लोबिन की सहायता से शरीर की अधिकांश ऑक्सीजन परिवहित करती हैं।"
+        ],
+        "a": 0,
+        "why": "रक्त तरल संयोजी ऊतक है जिसका प्लाज़्मा घुले पदार्थ ले जाता है और जिसकी कोशिकाएँ तथा प्लेटलेट्स विशिष्ट कार्य करती हैं।"
+      },
+      "vocab": [
+        [
+          "Plasma",
+          "The liquid non-living matrix of blood that transports dissolved substances."
+        ],
+        [
+          "Haemoglobin",
+          "The red blood cell pigment that binds and carries oxygen."
+        ],
+        [
+          "Platelets",
+          "Tiny blood cell fragments that help form a clot."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "प्लाज़्मा",
+          "रक्त का तरल निर्जीव आधात्री जो घुले पदार्थों का परिवहन करता है।"
+        ],
+        [
+          "हीमोग्लोबिन",
+          "लाल रक्त कोशिका का वर्णक जो ऑक्सीजन से जुड़कर उसका परिवहन करता है।"
+        ],
+        [
+          "प्लेटलेट्स",
+          "रक्त कोशिकाओं के सूक्ष्म खंड जो थक्का बनाने में सहायता करते हैं।"
+        ]
+      ],
+      "fig": "3D molecule · Connective tissue: blood · Plasma → RBC · WBC · Platelets",
+      "figHi": "त्रिविम चित्र · संयोजी ऊतक: रक्त · प्लाज़्मा / लाल रक्त कोशिका / श्वेत रक्त कोशिका",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Clotting), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (थक्का) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "molecule",
+          "labels": [
+            "Plasma",
+            "RBC",
+            "WBC",
+            "Platelet",
+            "Clotting"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "प्लाज़्मा",
+        "लाल रक्त कोशिका",
+        "श्वेत रक्त कोशिका",
+        "प्लेटलेट",
+        "थक्का"
+      ],
+      "groupDesc": "Blood: a fluid connective tissue with plasma, RBCs, WBCs and platelets."
+    },
+    "3.17": {
+      "id": "c9_tissues_3_17_bone_cartilage",
+      "short": "Connective: bone & cartilage",
+      "formula": {
+        "eq": "Bone → Hard matrix · Calcium · Cartilage → Flexible matrix · Cushion",
+        "label": "BONE & CARTILAGE · अस्थि और उपास्थि",
+        "note": "अस्थि का आधात्री कठोर और उपास्थि का आधात्री लचीला होता है"
+      },
+      "predict": {
+        "q": "Which statement is correct about Connective tissue: bone and cartilage?",
+        "options": [
+          "Cartilage has a harder, more mineralised matrix than bone.",
+          "Bone cells float freely because bone has no solid matrix.",
+          "Bone has a hard calcium- and phosphorus-rich matrix, whereas cartilage has a softer flexible matrix that cushions bone ends."
+        ],
+        "a": 2,
+        "why": "Bone has a hard calcium- and phosphorus-rich matrix, whereas cartilage has a softer flexible matrix that cushions bone ends."
+      },
+      "predictHi": {
+        "q": "'संयोजी ऊतक: अस्थि और उपास्थि' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "उपास्थि का आधात्री अस्थि की अपेक्षा अधिक कठोर और खनिज-युक्त होता है।",
+          "अस्थि में ठोस आधात्री नहीं होता, इसलिए उसकी कोशिकाएँ स्वतंत्र रूप से तैरती हैं।",
+          "अस्थि का आधात्री कैल्शियम और फॉस्फोरस युक्त कठोर होता है, जबकि उपास्थि का कोमल लचीला आधात्री अस्थि-सिरों को गद्दी देता है।"
+        ],
+        "a": 2,
+        "why": "अस्थि का आधात्री कैल्शियम और फॉस्फोरस युक्त कठोर होता है, जबकि उपास्थि का कोमल लचीला आधात्री अस्थि-सिरों को गद्दी देता है।"
+      },
+      "vocab": [
+        [
+          "Bone",
+          "A hard supporting connective tissue with a mineralised matrix."
+        ],
+        [
+          "Cartilage",
+          "A flexible connective tissue with a softer jelly-like matrix."
+        ],
+        [
+          "Calcium",
+          "A mineral element whose compounds harden and strengthen bone."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "अस्थि",
+          "खनिज-युक्त आधात्री वाला कठोर आधारकारी संयोजी ऊतक।"
+        ],
+        [
+          "उपास्थि",
+          "कोमल जेली-सदृश आधात्री वाला लचीला संयोजी ऊतक।"
+        ],
+        [
+          "कैल्शियम",
+          "वह खनिज तत्व जिसके यौगिक अस्थि को कठोर और मज़बूत बनाते हैं।"
+        ]
+      ],
+      "fig": "3D molecule · Connective tissue: bone and cartilage · Bone → Matrix · Cartilage",
+      "figHi": "त्रिविम चित्र · संयोजी ऊतक: अस्थि और उपास्थि · अस्थि / कठोर आधात्री / कैल्शियम",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Cushion), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (गद्दी) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "molecule",
+          "labels": [
+            "Bone",
+            "Hard matrix",
+            "Calcium",
+            "Cartilage",
+            "Cushion"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "अस्थि",
+        "कठोर आधात्री",
+        "कैल्शियम",
+        "उपास्थि",
+        "गद्दी"
+      ],
+      "groupDesc": "Bone's hard calcium matrix and cartilage's soft flexible matrix."
+    },
+    "3.18": {
+      "id": "c9_tissues_3_18_tendon_ligament",
+      "short": "Connective: tendon & ligament",
+      "formula": {
+        "eq": "Tendon · Muscle → Bone · Ligament · Bone → Bone · Stability",
+        "label": "TENDON & LIGAMENT · कंडरा और स्नायुबंध",
+        "note": "कंडरा पेशी को अस्थि से और स्नायुबंध अस्थि को अस्थि से जोड़ता है"
+      },
+      "predict": {
+        "q": "Which statement is correct about Connective tissue: tendon and ligament?",
+        "options": [
+          "A ligament connects a contracting muscle directly to a bone.",
+          "A tendon connects muscle to bone, while a ligament connects bone to bone and stabilises a joint.",
+          "Tendons and ligaments are fluid tissues with a plasma matrix."
+        ],
+        "a": 1,
+        "why": "A tendon connects muscle to bone, while a ligament connects bone to bone and stabilises a joint."
+      },
+      "predictHi": {
+        "q": "'संयोजी ऊतक: कंडरा और स्नायुबंध' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "स्नायुबंध संकुचित होने वाली पेशी को सीधे अस्थि से जोड़ता है।",
+          "कंडरा पेशी को अस्थि से जोड़ता है, जबकि स्नायुबंध अस्थि को अस्थि से जोड़कर संधि को स्थिर रखता है।",
+          "कंडरा और स्नायुबंध प्लाज़्मा आधात्री वाले तरल ऊतक हैं।"
+        ],
+        "a": 1,
+        "why": "कंडरा पेशी को अस्थि से जोड़ता है, जबकि स्नायुबंध अस्थि को अस्थि से जोड़कर संधि को स्थिर रखता है।"
+      },
+      "vocab": [
+        [
+          "Tendon",
+          "A tough collagen band that joins a muscle to a bone."
+        ],
+        [
+          "Ligament",
+          "A tough band that joins bone to bone and stabilises a joint."
+        ],
+        [
+          "Collagen",
+          "A strong fibrous protein abundant in tendons and ligaments."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "कंडरा",
+          "पेशी को अस्थि से जोड़ने वाला मज़बूत कोलेजन-पट्ट।"
+        ],
+        [
+          "स्नायुबंध",
+          "अस्थि को अस्थि से जोड़कर संधि को स्थिर रखने वाला मज़बूत पट्ट।"
+        ],
+        [
+          "कोलेजन",
+          "कंडरा और स्नायुबंध में प्रचुर मज़बूत रेशेदार प्रोटीन।"
+        ]
+      ],
+      "fig": "3D machine · Connective tissue: tendon and ligament · Tendon · Ligament",
+      "figHi": "त्रिविम चित्र · संयोजी ऊतक: कंडरा और स्नायुबंध · कंडरा / पेशी / अस्थि",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Collagen), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (कोलेजन) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "machine",
+          "labels": [
+            "Tendon",
+            "Muscle",
+            "Bone",
+            "Ligament",
+            "Collagen"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "कंडरा",
+        "पेशी",
+        "अस्थि",
+        "स्नायुबंध",
+        "कोलेजन"
+      ],
+      "groupDesc": "Tendons join muscle to bone; ligaments join bone to bone for stability."
+    },
+    "3.19": {
+      "id": "c9_tissues_3_19_skeletal_muscle",
+      "short": "Muscular: skeletal",
+      "formula": {
+        "eq": "Skeletal muscle → Voluntary · Striated · Multinucleate · Skeleton",
+        "label": "SKELETAL MUSCLE · कंकाल पेशी",
+        "note": "ऐच्छिक, रेखित, बहुकेंद्रक रेशे, कंकाल से जुड़ा"
+      },
+      "predict": {
+        "q": "Which statement is correct about Muscular tissue: skeletal?",
+        "options": [
+          "Skeletal muscle has short, branched, uninucleate fibres and works without conscious control.",
+          "Skeletal muscle is found only in the wall of the heart.",
+          "Skeletal muscle is voluntary, striated and made of long, unbranched, multinucleate fibres attached to the skeleton."
+        ],
+        "a": 2,
+        "why": "Skeletal muscle is voluntary, striated and made of long, unbranched, multinucleate fibres attached to the skeleton."
+      },
+      "predictHi": {
+        "q": "'पेशी ऊतक: कंकाल' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "कंकाल पेशी के रेशे छोटे, शाखित और एक-केंद्रकीय होते हैं तथा यह चेतन नियंत्रण के बिना कार्य करती है।",
+          "कंकाल पेशी केवल हृदय की भित्ति में पाई जाती है।",
+          "कंकाल पेशी ऐच्छिक और रेखित होती है तथा कंकाल से जुड़े लंबे, अशाखित, बहुकेंद्रकीय रेशों से बनी होती है।"
+        ],
+        "a": 2,
+        "why": "कंकाल पेशी ऐच्छिक और रेखित होती है तथा कंकाल से जुड़े लंबे, अशाखित, बहुकेंद्रकीय रेशों से बनी होती है।"
+      },
+      "vocab": [
+        [
+          "Skeletal muscle",
+          "Voluntary striated muscle attached to the skeleton."
+        ],
+        [
+          "Striated",
+          "Showing alternating light and dark bands across muscle fibres."
+        ],
+        [
+          "Voluntary",
+          "Under conscious control, as in deliberate limb movement."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "कंकाल पेशी",
+          "कंकाल से जुड़ी ऐच्छिक रेखित पेशी।"
+        ],
+        [
+          "रेखित",
+          "पेशी रेशों पर हल्की और गहरी क्रमिक पट्टियाँ दिखाने वाला।"
+        ],
+        [
+          "ऐच्छिक",
+          "चेतन नियंत्रण में किया गया, जैसे जानबूझकर अंग हिलाना।"
+        ]
+      ],
+      "fig": "3D tree · Muscular tissue: skeletal · Voluntary · Striated · Skeleton",
+      "figHi": "त्रिविम चित्र · पेशी ऊतक: कंकाल · कंकाल / रेखित / ऐच्छिक",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Skeleton), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (कंकाल से जुड़ी) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "tree",
+          "labels": [
+            "Skeletal",
+            "Striated",
+            "Voluntary",
+            "Multinucleate",
+            "Skeleton"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "कंकाल",
+        "रेखित",
+        "ऐच्छिक",
+        "बहुकेंद्रकीय",
+        "कंकाल से जुड़ी"
+      ],
+      "groupDesc": "Skeletal muscle: voluntary, striated, attached to the skeleton."
+    },
+    "3.20": {
+      "id": "c9_tissues_3_20_smooth_muscle",
+      "short": "Muscular: smooth",
+      "formula": {
+        "eq": "Smooth muscle → Involuntary · Spindle · Single nucleus · Digestion",
+        "label": "SMOOTH MUSCLE · चिकनी पेशी",
+        "note": "अनैच्छिक, वर्काकार, एक-केंद्रकीय कोशिकाएँ पाचन में सहायता करती हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about Muscular tissue: smooth?",
+        "options": [
+          "Smooth muscle is voluntary and has strongly striated multinucleate fibres.",
+          "Smooth muscle is involuntary, unstriated and made of spindle-shaped cells with one nucleus each.",
+          "Smooth muscle attaches directly to bones to produce running movements."
+        ],
+        "a": 1,
+        "why": "Smooth muscle is involuntary, unstriated and made of spindle-shaped cells with one nucleus each."
+      },
+      "predictHi": {
+        "q": "'पेशी ऊतक: चिकनी' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "चिकनी पेशी ऐच्छिक होती है और इसके बहुकेंद्रकीय रेशों पर स्पष्ट रेखाएँ होती हैं।",
+          "चिकनी पेशी अनैच्छिक और अरेखित होती है तथा एक-केंद्रकीय वर्काकार कोशिकाओं से बनी होती है।",
+          "चिकनी पेशी दौड़ने की गति कराने के लिए सीधे अस्थियों से जुड़ी होती है।"
+        ],
+        "a": 1,
+        "why": "चिकनी पेशी अनैच्छिक और अरेखित होती है तथा एक-केंद्रकीय वर्काकार कोशिकाओं से बनी होती है।"
+      },
+      "vocab": [
+        [
+          "Smooth muscle",
+          "Unstriated involuntary muscle in the walls of hollow organs."
+        ],
+        [
+          "Involuntary",
+          "Operating automatically without conscious control."
+        ],
+        [
+          "Spindle-shaped",
+          "Tapered at both ends and wider in the middle."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "चिकनी पेशी",
+          "खोखले अंगों की भित्तियों में पाई जाने वाली अरेखित अनैच्छिक पेशी।"
+        ],
+        [
+          "अनैच्छिक",
+          "चेतन नियंत्रण के बिना स्वतः कार्य करने वाला।"
+        ],
+        [
+          "वर्काकार",
+          "बीच से चौड़ी और दोनों सिरों की ओर पतली होती आकृति।"
+        ]
+      ],
+      "fig": "3D tree · Muscular tissue: smooth · Involuntary · Spindle · Digestion",
+      "figHi": "त्रिविम चित्र · पेशी ऊतक: चिकनी · चिकनी / अनैच्छिक / वर्काकार",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Digestion), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (पाचन) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "tree",
+          "labels": [
+            "Smooth",
+            "Involuntary",
+            "Spindle",
+            "Single nucleus",
+            "Digestion"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "चिकनी",
+        "अनैच्छिक",
+        "वर्काकार",
+        "एक केंद्रक",
+        "पाचन"
+      ],
+      "groupDesc": "Smooth muscle: involuntary, spindle-shaped, aiding digestion."
+    },
+    "3.21": {
+      "id": "c9_tissues_3_21_cardiac_muscle",
+      "short": "Muscular: cardiac",
+      "formula": {
+        "eq": "Cardiac muscle → Heart · Involuntary · Branched · Intercalated discs · Rhythmic",
+        "label": "CARDIAC MUSCLE · हृदय पेशी",
+        "note": "केवल हृदय में शाखित अनैच्छिक रेशे लयबद्ध संकुचन करते हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about Muscular tissue: cardiac?",
+        "options": [
+          "Cardiac muscle occurs only in the heart and has branched, involuntary, rhythmic fibres joined by intercalated discs.",
+          "Cardiac muscle is voluntary, so a person can start and stop each heartbeat at will.",
+          "Cardiac muscle is unbranched and lacks specialised junctions between fibres."
+        ],
+        "a": 0,
+        "why": "Cardiac muscle occurs only in the heart and has branched, involuntary, rhythmic fibres joined by intercalated discs."
+      },
+      "predictHi": {
+        "q": "'पेशी ऊतक: हृदय' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "हृदय पेशी केवल हृदय में होती है और इसके शाखित, अनैच्छिक, लयबद्ध रेशे इंटरकैलेटेड डिस्क से जुड़े रहते हैं।",
+          "हृदय पेशी ऐच्छिक होती है, इसलिए व्यक्ति इच्छा से प्रत्येक हृदय-स्पंदन शुरू और रोक सकता है।",
+          "हृदय-पेशी रेशे अशाखित होते हैं और उनके बीच कोई विशेष संयोजन नहीं होता।"
+        ],
+        "a": 0,
+        "why": "हृदय पेशी केवल हृदय में होती है और इसके शाखित, अनैच्छिक, लयबद्ध रेशे इंटरकैलेटेड डिस्क से जुड़े रहते हैं।"
+      },
+      "vocab": [
+        [
+          "Cardiac muscle",
+          "The branched, rhythmic, involuntary muscle of the heart wall."
+        ],
+        [
+          "Involuntary",
+          "Not started or stopped by conscious choice."
+        ],
+        [
+          "Intercalated discs",
+          "Special junctions that couple cardiac fibres electrically and mechanically."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "हृदय पेशी",
+          "हृदय-भित्ति की शाखित, लयबद्ध, अनैच्छिक पेशी।"
+        ],
+        [
+          "अनैच्छिक",
+          "वह क्रिया जिसे चेतन इच्छा से शुरू या रोका न जा सके।"
+        ],
+        [
+          "इंटरकैलेटेड डिस्क",
+          "विशेष संयोजन जो हृदय-रेशों को विद्युत और यांत्रिक रूप से जोड़ते हैं।"
+        ]
+      ],
+      "fig": "3D tree · Muscular tissue: cardiac · Heart · Involuntary · Rhythmic",
+      "figHi": "त्रिविम चित्र · पेशी ऊतक: हृदय · हृदय / हृदय-भित्ति / अनैच्छिक",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Intercalated disc), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (इंटरकैलेटेड डिस्क) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "tree",
+          "labels": [
+            "Cardiac",
+            "Heart",
+            "Involuntary",
+            "Branched",
+            "Intercalated disc"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "हृदय",
+        "हृदय-भित्ति",
+        "अनैच्छिक",
+        "शाखित",
+        "इंटरकैलेटेड डिस्क"
+      ],
+      "groupDesc": "Cardiac muscle: in the heart, involuntary, branched, rhythmic."
+    },
+    "3.22": {
+      "id": "c9_tissues_3_22",
+      "short": "Nervous tissue",
+      "formula": {
+        "eq": "Neuron → Cell body → Dendrite → Axon → Axon terminal",
+        "label": "NERVOUS TISSUE · तंत्रिका ऊतक",
+        "note": "न्यूरॉन के तीन भाग—कोशिका काय, डेन्ड्राइट, ऐक्सॉन"
+      },
+      "predict": {
+        "q": "Which statement is correct about Nervous tissue?",
+        "options": [
+          "Dendrites carry messages away from the cell body and form the long axon terminals.",
+          "A neuron has a cell body, signal-receiving dendrites and a long axon that carries messages away.",
+          "Nervous tissue is made of contractile muscle fibres rather than neurons."
+        ],
+        "a": 1,
+        "why": "A neuron has a cell body, signal-receiving dendrites and a long axon that carries messages away."
+      },
+      "predictHi": {
+        "q": "'तंत्रिका ऊतक' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "डेन्ड्राइट संदेश कोशिका-काय से बाहर ले जाते हैं और लंबे ऐक्सॉन-अग्र बनाते हैं।",
+          "न्यूरॉन में कोशिका-काय, संकेत ग्रहण करने वाले डेन्ड्राइट और संदेश को आगे ले जाने वाला लंबा ऐक्सॉन होता है।",
+          "तंत्रिका ऊतक न्यूरॉनों के बजाय संकुचनशील पेशी-रेशों से बना होता है।"
+        ],
+        "a": 1,
+        "why": "न्यूरॉन में कोशिका-काय, संकेत ग्रहण करने वाले डेन्ड्राइट और संदेश को आगे ले जाने वाला लंबा ऐक्सॉन होता है।"
+      },
+      "vocab": [
+        [
+          "Neuron",
+          "A nerve cell specialised to receive and transmit messages."
+        ],
+        [
+          "Dendrite",
+          "A branched neuron process that receives incoming signals."
+        ],
+        [
+          "Axon",
+          "The long fibre that carries impulses away from the cell body."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "न्यूरॉन",
+          "संदेश ग्रहण और संचार करने के लिए विशिष्ट तंत्रिका कोशिका।"
+        ],
+        [
+          "डेन्ड्राइट",
+          "न्यूरॉन का शाखित प्रवर्ध जो आने वाले संकेत ग्रहण करता है।"
+        ],
+        [
+          "ऐक्सॉन",
+          "लंबा तंतु जो आवेगों को कोशिका-काय से आगे ले जाता है।"
+        ]
+      ],
+      "fig": "3D tree · Nervous tissue · Neuron → Dendrite → Axon → Terminal",
+      "figHi": "त्रिविम चित्र · तंत्रिका ऊतक · न्यूरॉन / कोशिका-काय / डेन्ड्राइट",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Terminal), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (ऐक्सॉन-अग्र) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "tree",
+          "labels": [
+            "Neuron",
+            "Cell body",
+            "Dendrite",
+            "Axon",
+            "Terminal"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "न्यूरॉन",
+        "कोशिका-काय",
+        "डेन्ड्राइट",
+        "ऐक्सॉन",
+        "ऐक्सॉन-अग्र"
+      ],
+      "groupDesc": "The control and coordination network made of neurons."
+    },
+    "3.23": {
+      "id": "c9_tissues_3_23",
+      "short": "Musculoskeletal system",
+      "formula": {
+        "eq": "Bone → Joint → Muscle → Tendon → Lever → Movement",
+        "label": "MUSCULOSKELETAL SYSTEM · कंकाल-पेशी तंत्र",
+        "note": "अस्थि, संधि और पेशी मिलकर उत्तोलक बनाते हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about The musculoskeletal system?",
+        "options": [
+          "Under nervous control, muscles pull bones through tendons to produce movement at joints.",
+          "A joint moves bones by itself without any muscle force.",
+          "The skeleton makes up more than half of an adult's body weight."
+        ],
+        "a": 0,
+        "why": "Under nervous control, muscles pull bones through tendons to produce movement at joints."
+      },
+      "predictHi": {
+        "q": "'कंकाल-पेशी तंत्र' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "तंत्रिका नियंत्रण में पेशियाँ कंडरा के माध्यम से अस्थियों को खींचकर संधियों पर गति उत्पन्न करती हैं।",
+          "संधि बिना किसी पेशी-बल के स्वयं अस्थियों को हिला देती है।",
+          "वयस्क के शरीर-भार का आधे से अधिक भाग कंकाल होता है।"
+        ],
+        "a": 0,
+        "why": "तंत्रिका नियंत्रण में पेशियाँ कंडरा के माध्यम से अस्थियों को खींचकर संधियों पर गति उत्पन्न करती हैं।"
+      },
+      "vocab": [
+        [
+          "Musculoskeletal system",
+          "Bones, muscles, joints and connective tissues working for support and movement."
+        ],
+        [
+          "Tendon",
+          "The connective band that transmits muscle force to a bone."
+        ],
+        [
+          "Joint",
+          "The junction between bones where movement can occur."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "कंकाल-पेशी तंत्र",
+          "आधार और गति के लिए मिलकर कार्य करने वाली अस्थियाँ, पेशियाँ, संधियाँ और संयोजी ऊतक।"
+        ],
+        [
+          "कंडरा",
+          "वह संयोजी पट्ट जो पेशी का बल अस्थि तक पहुँचाता है।"
+        ],
+        [
+          "संधि",
+          "अस्थियों का संयोग-स्थल जहाँ गति संभव होती है।"
+        ]
+      ],
+      "fig": "3D machine · The musculoskeletal system · Bone → Joint → Muscle → Lever",
+      "figHi": "त्रिविम चित्र · कंकाल-पेशी तंत्र · अस्थि / संधि / पेशी",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Lever), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (उत्तोलक) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "machine",
+          "labels": [
+            "Bone",
+            "Joint",
+            "Muscle",
+            "Tendon",
+            "Lever"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "अस्थि",
+        "संधि",
+        "पेशी",
+        "कंडरा",
+        "उत्तोलक"
+      ],
+      "groupDesc": "Bones, muscles, joints, tendons and ligaments working as a lever."
+    },
+    "3.24": {
+      "id": "c9_tissues_3_24",
+      "short": "Types of joints",
+      "formula": {
+        "eq": "Ball-socket → Hinge → Pivot → Fixed → Movement",
+        "label": "TYPES OF JOINTS · संधियों के प्रकार",
+        "note": "चार संधि प्रकार—गोल-खल्ली, कब्जा, धुरा और अचल"
+      },
+      "predict": {
+        "q": "Which statement is correct about Types of joints?",
+        "options": [
+          "Every type of joint allows free movement in every direction.",
+          "Fixed skull joints allow large movements that cushion the brain.",
+          "The shoulder is a ball-and-socket joint, the elbow and knee are hinge joints, and the neck has a pivot joint."
+        ],
+        "a": 2,
+        "why": "The shoulder is a ball-and-socket joint, the elbow and knee are hinge joints, and the neck has a pivot joint."
+      },
+      "predictHi": {
+        "q": "'संधियों के प्रकार' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "प्रत्येक प्रकार की संधि हर दिशा में मुक्त गति की अनुमति देती है।",
+          "कपाल की अचल संधियाँ बड़ी गतियाँ कराकर मस्तिष्क को गद्दी देती हैं।",
+          "कंधा गोल-खल्ली संधि है, कोहनी और घुटना कब्जा संधियाँ हैं तथा गरदन में धुरा संधि होती है।"
+        ],
+        "a": 2,
+        "why": "कंधा गोल-खल्ली संधि है, कोहनी और घुटना कब्जा संधियाँ हैं तथा गरदन में धुरा संधि होती है।"
+      },
+      "vocab": [
+        [
+          "Ball-and-socket joint",
+          "A rounded bone end in a socket allowing movement in many directions."
+        ],
+        [
+          "Hinge joint",
+          "A joint that bends and straightens mainly in one plane."
+        ],
+        [
+          "Pivot joint",
+          "A joint in which one bone rotates around another."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "गोल-खल्ली संधि",
+          "खल्ली में बैठा गोल अस्थि-सिरा जो अनेक दिशाओं में गति देता है।"
+        ],
+        [
+          "कब्जा संधि",
+          "वह संधि जो मुख्यतः एक तल में मुड़ती और सीधी होती है।"
+        ],
+        [
+          "धुरा संधि",
+          "वह संधि जिसमें एक अस्थि दूसरी अस्थि के चारों ओर घूमती है।"
+        ]
+      ],
+      "fig": "3D machine · Types of joints · Ball-socket → Hinge → Pivot → Fixed",
+      "figHi": "त्रिविम चित्र · संधियों के प्रकार · गोल-खल्ली / कब्जा / धुरा",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Kneecap), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (पटेलिका) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "machine",
+          "labels": [
+            "Ball-socket",
+            "Hinge",
+            "Pivot",
+            "Fixed",
+            "Kneecap"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "गोल-खल्ली",
+        "कब्जा",
+        "धुरा",
+        "अचल",
+        "पटेलिका"
+      ],
+      "groupDesc": "Four joint types: ball and socket, hinge, pivot and fixed."
+    },
+    "3.25": {
+      "id": "c9_tissues_3_25",
+      "short": "Skeletal system",
+      "formula": {
+        "eq": "Skull → Vertebral column → Cartilage disc → Rib cage → Breathing",
+        "label": "SKELETAL SYSTEM · कंकाल तंत्र",
+        "note": "कशेरुक-स्तंभ, उपास्थि-चक्रिकाएँ और वक्ष-पिंजर श्वसन तथा आधार देते हैं"
+      },
+      "predict": {
+        "q": "Which statement is correct about Skeletal system and its care?",
+        "options": [
+          "Cartilage discs cushion the vertebrae, and the flexible rib cage expands and contracts during breathing.",
+          "The rib cage is one rigid bone that cannot move during breathing.",
+          "Cartilage discs remove spinal flexibility so the vertebrae never move."
+        ],
+        "a": 0,
+        "why": "Cartilage discs cushion the vertebrae, and the flexible rib cage expands and contracts during breathing."
+      },
+      "predictHi": {
+        "q": "'कंकाल तंत्र और उसकी देखभाल' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "उपास्थि-चक्रिकाएँ कशेरुकाओं को गद्दी देती हैं और लचीला वक्ष-पिंजर श्वसन के समय फैलता तथा सिकुड़ता है।",
+          "वक्ष-पिंजर एक कठोर अस्थि है जो श्वसन के समय बिल्कुल गति नहीं कर सकता।",
+          "उपास्थि-चक्रिकाएँ मेरुदंड की लचीलापन समाप्त कर देती हैं जिससे कशेरुकाएँ कभी गति नहीं करतीं।"
+        ],
+        "a": 0,
+        "why": "उपास्थि-चक्रिकाएँ कशेरुकाओं को गद्दी देती हैं और लचीला वक्ष-पिंजर श्वसन के समय फैलता तथा सिकुड़ता है।"
+      },
+      "vocab": [
+        [
+          "Vertebral column",
+          "The flexible backbone made of a series of vertebrae."
+        ],
+        [
+          "Cartilage disc",
+          "A cushion between adjacent vertebrae that permits flexible movement."
+        ],
+        [
+          "Rib cage",
+          "Twelve rib pairs and associated bones protecting the heart and lungs."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "कशेरुक-स्तंभ",
+          "कशेरुकाओं की श्रृंखला से बना लचीला मेरुदंड।"
+        ],
+        [
+          "उपास्थि-चक्रिका",
+          "पास की दो कशेरुकाओं के बीच लचीली गति देने वाली गद्दी।"
+        ],
+        [
+          "वक्ष-पिंजर",
+          "पसलियों के 12 जोड़े और संबंधित अस्थियाँ जो हृदय और फेफड़ों की रक्षा करती हैं।"
+        ]
+      ],
+      "fig": "3D machine · Skeletal system and its care · Skull → Spine → Ribs → Breathing",
+      "figHi": "त्रिविम चित्र · कंकाल तंत्र और उसकी देखभाल · कपाल / मेरुदंड / कशेरुका",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Rib cage), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (वक्ष-पिंजर) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "machine",
+          "labels": [
+            "Skull",
+            "Spine",
+            "Vertebra",
+            "Cartilage disc",
+            "Rib cage"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "कपाल",
+        "मेरुदंड",
+        "कशेरुका",
+        "उपास्थि-चक्रिका",
+        "वक्ष-पिंजर"
+      ],
+      "groupDesc": "The bone framework with vertebral column, discs and rib cage."
+    },
+    "3.26": {
+      "id": "c9_tissues_3_26",
+      "short": "Totipotency",
+      "formula": {
+        "eq": "Phloem cell → Dedifferentiation → Mass → Redifferentiation → Whole plant",
+        "label": "TOTIPOTENCY · पूर्णक्षमता",
+        "note": "एक फ्लोएम कोशिका अविभेदन और पुनर्विभेदन करके सम्पूर्ण पादप बनाती है"
+      },
+      "predict": {
+        "q": "Which statement is correct about Totipotency: one cell makes a whole plant?",
+        "options": [
+          "Totipotency means that a mature plant cell permanently loses the ability to divide.",
+          "Steward regenerated carrot plants by keeping phloem cells in plain water without nutrients.",
+          "A single carrot phloem cell can dedifferentiate, divide and redifferentiate to regenerate a complete plant."
+        ],
+        "a": 2,
+        "why": "A single carrot phloem cell can dedifferentiate, divide and redifferentiate to regenerate a complete plant."
+      },
+      "predictHi": {
+        "q": "'पूर्णक्षमता: एक कोशिका से पूरा पौधा' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "पूर्णक्षमता का अर्थ है कि परिपक्व पादप कोशिका विभाजन की क्षमता सदैव के लिए खो देती है।",
+          "स्टीवर्ड ने बिना पोषक तत्वों के साधारण जल में फ्लोएम कोशिकाएँ रखकर गाजर के पादप उगाए।",
+          "गाजर के फ्लोएम की एकल कोशिका अविभेदन, विभाजन और पुनर्विभेदन करके सम्पूर्ण पादप पुनः विकसित कर सकती है।"
+        ],
+        "a": 2,
+        "why": "गाजर के फ्लोएम की एकल कोशिका अविभेदन, विभाजन और पुनर्विभेदन करके सम्पूर्ण पादप पुनः विकसित कर सकती है।"
+      },
+      "vocab": [
+        [
+          "Totipotency",
+          "The capacity of a plant cell to regenerate a complete organism."
+        ],
+        [
+          "Dedifferentiation",
+          "Regaining division capacity and losing specialised cell features."
+        ],
+        [
+          "Redifferentiation",
+          "Becoming specialised again to form tissues and organs."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "पूर्णक्षमता",
+          "पादप कोशिका द्वारा सम्पूर्ण जीव पुनः विकसित करने की क्षमता।"
+        ],
+        [
+          "अविभेदन",
+          "विशिष्ट लक्षण खोकर कोशिका-विभाजन की क्षमता पुनः प्राप्त करना।"
+        ],
+        [
+          "पुनर्विभेदन",
+          "ऊतक और अंग बनाने के लिए कोशिकाओं का फिर से विशिष्ट होना।"
+        ]
+      ],
+      "fig": "3D cycle · Totipotency: one cell makes a whole plant · Cell → Mass → Root → Shoot → Plant",
+      "figHi": "त्रिविम चित्र · पूर्णक्षमता: एक कोशिका से पूरा पौधा · फ्लोएम कोशिका / अविभेदन / कोशिका-समुदाय",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Plant), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (सम्पूर्ण पादप) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "cycle",
+          "labels": [
+            "Phloem cell",
+            "Dedifferentiation",
+            "Mass",
+            "Redifferentiation",
+            "Plant"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "फ्लोएम कोशिका",
+        "अविभेदन",
+        "कोशिका-समुदाय",
+        "पुनर्विभेदन",
+        "सम्पूर्ण पादप"
+      ],
+      "groupDesc": "A single phloem cell can regenerate a complete plant."
+    },
+    "3.27": {
+      "id": "c9_tissues_3_27",
+      "short": "Crown gall",
+      "formula": {
+        "eq": "Agrobacterium → Tumour → Gene transfer → Genetic engineering → Resistant crops",
+        "label": "CROWN GALL · क्राउन गैल",
+        "note": "एग्रोबैक्टीरियम जीन-स्थानांतरण का प्राकृतिक साधन है"
+      },
+      "predict": {
+        "q": "Which statement is correct about Crown gall disease and its use?",
+        "options": [
+          "Crown gall swellings result from slow, carefully controlled cell division.",
+          "Crown gall is caused by Agrobacterium tumefaciens, whose natural gene transfer is used in plant genetic engineering.",
+          "Agrobacterium cannot transfer genetic material into plant cells."
+        ],
+        "a": 1,
+        "why": "Crown gall is caused by Agrobacterium tumefaciens, whose natural gene transfer is used in plant genetic engineering."
+      },
+      "predictHi": {
+        "q": "'क्राउन गैल रोग और उसका उपयोग' के बारे में कौन-सा कथन सही है?",
+        "options": [
+          "क्राउन गैल की गाँठें धीमे और सावधानीपूर्वक नियंत्रित कोशिका-विभाजन से बनती हैं।",
+          "क्राउन गैल एग्रोबैक्टीरियम ट्यूमेफेशिएंस से होता है, जिसके प्राकृतिक जीन-स्थानांतरण का उपयोग पादप आनुवंशिक अभियांत्रिकी में होता है।",
+          "एग्रोबैक्टीरियम पादप कोशिकाओं में आनुवंशिक पदार्थ स्थानांतरित नहीं कर सकता।"
+        ],
+        "a": 1,
+        "why": "क्राउन गैल एग्रोबैक्टीरियम ट्यूमेफेशिएंस से होता है, जिसके प्राकृतिक जीन-स्थानांतरण का उपयोग पादप आनुवंशिक अभियांत्रिकी में होता है।"
+      },
+      "vocab": [
+        [
+          "Crown gall",
+          "A bacterial plant disease that produces tumour-like stem swellings."
+        ],
+        [
+          "Agrobacterium",
+          "A bacterium that naturally transfers DNA into plant cells."
+        ],
+        [
+          "Genetic engineering",
+          "Deliberately introducing or modifying genes for useful traits."
+        ]
+      ],
+      "vocabHi": [
+        [
+          "क्राउन गैल",
+          "जीवाणु-जनित पादप-रोग जिससे तने पर ट्यूमर-सदृश गाँठें बनती हैं।"
+        ],
+        [
+          "एग्रोबैक्टीरियम",
+          "वह जीवाणु जो स्वाभाविक रूप से पादप कोशिकाओं में डीएनए स्थानांतरित करता है।"
+        ],
+        [
+          "आनुवंशिक अभियांत्रिकी",
+          "उपयोगी लक्षणों के लिए जीन को जानबूझकर प्रविष्ट या परिवर्तित करना।"
+        ]
+      ],
+      "fig": "3D cycle · Crown gall disease and its use · Bacterium → Tumour → Gene → Engineered plant",
+      "figHi": "त्रिविम चित्र · क्राउन गैल रोग और उसका उपयोग · जीवाणु / गाँठ / जीन",
+      "tryHint": "Move Focus card through all 5 labels; touch two diagram cards.",
+      "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
+      "challenge": {
+        "text": "Reach card 5 of 5 (Plant), then touch two diagram cards.",
+        "textHi": "कार्ड 5/5 (उन्नत पादप) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "target": {
+          "key": "r0",
+          "value": 5,
+          "op": "gte"
+        }
+      },
+      "scene": {
+        "type": "atlas",
+        "fig": {
+          "kind": "cycle",
+          "labels": [
+            "Bacterium",
+            "Tumour",
+            "Gene",
+            "Transfer",
+            "Plant"
+          ]
+        },
+        "params": {},
+        "controls": [
+          {
+            "id": "p",
+            "min": 1,
+            "max": 5,
+            "value": 1,
+            "step": 1,
+            "label": {
+              "en": "Focus card",
+              "hi": "फ़ोकस कार्ड"
+            }
+          }
+        ],
+        "readouts": [
+          {
+            "label": "Card",
+            "labelHi": "कार्ड",
+            "expr": "p",
+            "unit": "/ 5"
+          }
+        ]
+      },
+      "labelsHi": [
+        "जीवाणु",
+        "गाँठ",
+        "जीन",
+        "स्थानांतरण",
+        "उन्नत पादप"
+      ],
+      "groupDesc": "A plant disease turned into a tool for genetic engineering."
+    }
+  }
+}

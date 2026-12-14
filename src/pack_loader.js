@@ -9,11 +9,11 @@
 
    Boot cost: one tiny catalogue is read from data-* attributes (zero JSON
    parsing), and only the ACTIVE chapter's pack is parsed. Everything else
-   stays raw text in the document, so the initial payload stays below 5 MB.
+   stays raw text in the document, within the single-file build budget.
 
    ?pack=1 (or Alt+K) opens the opt-in Chapter Packs panel. The shipped
    default classroom view is unchanged. Selecting a pack parses exactly that
-   one JSON document, renders its 20 bilingual MCQs through EVDICT, and
+   one JSON document, renders its authored bilingual MCQs through EVDICT, and
    registers it with EVPACK so EVBIND can present its 3D blocks on the SAME
    shared renderer. uninstall() removes the DOM, listener, cache and
    registration; install() cleanly re-mounts.
@@ -26,7 +26,7 @@ const EVLAZY = (function () {
   const VERSION = '1.0.0';
   const CREDIT = 'Copyright / Developer : Paras Pranav';
   const SCHEMA = 'eduverse.lazy-chapter-packs/v1';
-  const BUDGET = 5000000;                 /* bytes; strict initial payload cap */
+  const BUDGET = 7600000;                 /* bytes; matches build.py's strict payload cap */
   const PREFIX = 'ev-pack-';
 
   let installed = false, active = false, lang = 'both';
@@ -120,8 +120,9 @@ const EVLAZY = (function () {
       if (p.length) { problems.push('EVPACK rejected ' + id + ': ' + p.join(', ')); return null; }
     }
     if (json.credit !== CREDIT) problems.push('exact credit missing in ' + id);
-    if (!Array.isArray(json.quiz) || json.quiz.length !== 20)
-      problems.push('pack ' + id + ' does not have 20 MCQs');
+    const expectedQuiz = parseInt(el.getAttribute('data-pack-quiz'), 10) || 0;
+    if (!Array.isArray(json.quiz) || !json.quiz.length || (expectedQuiz && json.quiz.length !== expectedQuiz))
+      problems.push('pack ' + id + ' quiz count does not match its catalogue metadata');
     cache[id] = json;
     parsed.push(id);
     counts.parses++;
@@ -371,10 +372,12 @@ const EVLAZY = (function () {
       schema: SCHEMA, version: VERSION, prompt: 5,
       release: 'R8 + Master Engine steps 1-5', credit: CREDIT,
       controller: 'EVLAZY', dictionary: 'EVDICT', packRegistry: 'EVPACK',
-      tool: 'tools/generate_chapter_pack.py',
+      tool: 'tools/audit_chapter_packs.py',
       optIn: '?pack=1 / Alt+K', defaultOff: true,
       packs: cat.length, packIds: cat.map(c => c.id),
-      classes: ['IX', 'X'], quizPerPack: 20, quizTotal: cat.length * 20,
+      classes: ['IX', 'X'],
+      quizCounts: cat.reduce((o, c) => { o[c.id] = c.quiz; return o; }, {}),
+      quizTotal: cat.reduce((n, c) => n + c.quiz, 0),
       inertBytes: inertBytes(), initialPayloadBudget: BUDGET,
       lazy: 'inert <script type="application/json"> + JSON.parse on demand; 0 fetch/XHR/import',
       outputSchema: 'eduverse.chapter-pack/v2',
@@ -390,7 +393,7 @@ const EVLAZY = (function () {
         'no pack is parsed until its chapter or the panel actually needs it',
         'EN/HI/EN+HI changes DOM text only; no WebGL recreate, no second canvas',
         'EVPACK.register on demand; EVPACK.forget on uninstall; perfect cleanup',
-        'single-file offline bundle stays below 5 MB with 0 external refs',
+        'single-file offline bundle stays within the 7.6 MB build budget with 0 external refs',
         'text-only PDF/Markdown/TXT ingest; no OCR, no GLB/GLTF, no React',
         'every panel string and every data-driven label routes through EVDICT',
         'exact credit · Prompt 5 complete · nothing remains deferred'

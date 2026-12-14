@@ -34,17 +34,27 @@ const options = {
     await host.locator('img').waitFor({ state: 'visible' });
     await page.locator('[data-svf-zoom="0"]').click();
     assert(await page.locator('.evzoom').isVisible());
-    /* labels are pins + a figure key; click a key entry to open its note */
+    /* Labels are opt-in: enable pins + figure key, then open a key note. */
+    const zoomLabels = page.locator('.evzoom [data-ev-labels]');
+    if (await zoomLabels.getAttribute('aria-pressed') !== 'true') await zoomLabels.click();
     await page.locator('.evzoom .ev-key-item').first().click();
     assert(await page.locator('.evzoom .ev-label-pop').isVisible());
     await page.locator('.evzoom-close').click();
-    const before = await host.locator('img').getAttribute('src');
-    await page.locator('[data-svf-cycle="0"]').click();
-    await page.waitForFunction(old => document.querySelector('.svf-plate-host[data-svf-sp="0"] img').getAttribute('src') !== old, before);
-    assert.notEqual(await host.locator('img').getAttribute('src'), before);
-    const selected = await host.locator('img').getAttribute('src');
+    // Expanded Cell 2.1 has one curated realistic plate, so no cycle control
+    // should be offered. Cell 2.3 (index 2) has two and exercises the contract.
+    assert.equal(await page.locator('[data-svf-cycle="0"]').count(), 0, 'single-plate spread rendered a cycle control');
+    await page.evaluate(() => SCIVERSE.openFlipbook('c9_cell', 2));
+    await page.waitForFunction(() => document.querySelector('#svFlipCounter').textContent.includes('2.3'));
+    const cycleHost = page.locator('.svf-plate-host[data-svf-sp="2"]');
+    const before = await cycleHost.locator('img').getAttribute('src');
+    await page.locator('[data-svf-cycle="2"]').click();
+    await page.waitForFunction(old => document.querySelector('.svf-plate-host[data-svf-sp="2"] img').getAttribute('src') !== old, before);
+    assert.notEqual(await cycleHost.locator('img').getAttribute('src'), before);
+    const selected = await cycleHost.locator('img').getAttribute('src');
     await page.locator('#svFlipLangBtn').click();
-    assert.equal(await page.locator('.svf-plate-host[data-svf-sp="0"] img').getAttribute('src'), selected, 'same chapter lost its image selection on language rebuild');
+    assert.equal(await cycleHost.locator('img').getAttribute('src'), selected, 'same chapter lost its image selection on language rebuild');
+    for (let i = 0; i < 3 && await page.evaluate(() => EV.lang) !== 'both'; i++) await page.locator('#svFlipLangBtn').click();
+    assert.equal(await page.evaluate(() => EV.lang), 'both');
     // A fresh chapter should start with its own first image, not inherit
     // another chapter's supplement index.
     await page.locator('#svFlipChapter').selectOption('c10_carbon');
@@ -113,8 +123,8 @@ const options = {
         views++;
       }
     }
-    assert.equal(views, 276);
-    console.log(`Checked Chromium ${browser.version()}: 33 chapters / ${views} first-view WebPs decoded from extracted package; navigation, zoom, hotspot, image cycle, prediction and EN/HI controls exercised`);
+    assert.equal(views, 345);
+    console.log(`Checked Chromium ${browser.version()}: 33 chapters / ${views} first-view native plates decoded from extracted package; navigation, zoom, opt-in labels, image cycle, prediction and EN/HI controls exercised`);
     if (errors.length || badResponses.length || external.size) {
       console.error('FAIL publish_browser_smoke:', JSON.stringify({ errors, badResponses, external: [...external] }, null, 2));
       process.exitCode = 1;

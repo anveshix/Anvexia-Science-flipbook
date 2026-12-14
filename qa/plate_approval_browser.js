@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-/* Chromium decode proof for every approved realistic 2D plate.
+/* Chromium decode proof for every active realistic 2D plate.
  * Loads each plate listed in src/plate_approval.json in a real browser,
  * awaits decode(), and compares the decoded size with the register. Also
- * checks that the reader no longer shows a review-pending badge. */
+ * checks that technical QA is not presented as blanket human approval. */
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
@@ -33,9 +33,18 @@ const register = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'p
       foot: document.querySelector('[data-i18n="draft.labels"]')?.textContent.trim() || '',
       body: document.body.innerText
     }));
-    assert(/APPROVED/i.test(badge.badge) && /स्वीकृत/.test(badge.badge), `badge is not approved: ${badge.badge}`);
-    assert(/verified/i.test(badge.foot) && /सत्यापित/.test(badge.foot), `footnote is not verified: ${badge.foot}`);
-    assert(!/REVIEW PENDING|science review pending/i.test(badge.body), 'reader still advertises a pending review');
+    assert(/TECH-QA/i.test(badge.badge) && /तकनीकी/.test(badge.badge), `badge is not scoped to technical QA: ${badge.badge}`);
+    assert(/Labels checked/i.test(badge.foot) && /समीक्षा/.test(badge.foot), `footnote does not separate review tracks: ${badge.foot}`);
+    assert(!/APPROVED 2D PLATE|स्वीकृत 2D पटल/i.test(badge.badge), 'badge still implies blanket approval');
+    const s = register.summary;
+    assert.equal(register.schema, 'anvexia/plate-approval/v2');
+    assert.equal(s.ownerApproved + s.ownerApprovalPending, register.plates.length);
+    assert.equal(s.ownerApprovalPending, 36);
+    const pending = register.plates.filter(p => p.review.ownerApproval === 'PENDING');
+    assert(pending.every(p => p.review.pixelOverlayQa?.status === 'PIXEL_OVERLAY_QA_REVIEWED' &&
+      p.review.teacherApproval === 'PENDING' &&
+      p.review.distributionClearance === 'OWNER_DISTRIBUTION_CLEARANCE_REQUIRED'),
+    'native pending plates lost their review/clearance state');
 
     const files = register.plates.map(p => p.file);
     const decoded = [];
@@ -65,6 +74,6 @@ const register = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'p
     }
     assert.deepEqual(errors, [], `page errors: ${errors.join(' | ')}`);
     assert.deepEqual(badResponses, [], `HTTP errors: ${badResponses.join(' | ')}`);
-    console.log(`PASS plate_approval_browser: ${decoded.length} plates decoded in Chromium at their registered sizes; approved badge shown; no page or HTTP errors`);
+    console.log(`PASS plate_approval_browser: ${decoded.length} plates decoded in Chromium at registered sizes · ${s.ownerApproved} owner approvals retained / ${s.ownerApprovalPending} PENDING · TECH-QA badge is non-misleading · no page or HTTP errors`);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

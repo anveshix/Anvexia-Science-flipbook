@@ -16,8 +16,8 @@ Full verbatim license texts for all bundled libraries and fonts are embedded ins
 
 ## 2D teaching plates (`assets/2d/rx/`)
 
-Shared single-copy WebP plates (`1408×768`) covering **276 / 276** NCERT Class IX–X sections:
-- 193 plates imported from `anveshix/ifinite-horizon` (`main`) by `tools/import_realistic_plates.py`.
+Shared single-copy WebP/PNG/JPEG plates at their verified native dimensions cover **345 / 345** mapped sections across 33 worlds (443 active plates plus seven explicit, byte-preserved Tissues retirements). Geometry/provenance coverage is technical QA, not approval:
+- Upstream references from `anveshix/ifinite-horizon` (`main`) are imported by `tools/import_realistic_plates.py`; 161 active plates without asset-specific upstream rights text carry an explicit rights-not-stated notice in the generated index below. Existing asset-specific third-party and in-repo notices remain authoritative where recorded.
 - 73 bespoke 3D & studio plates authored in-repo (`tools/plates_73/`).
 - 11 additional AI-generated local drafts (`rx/local_*`), with mappings and bilingual hotspots in `src/local_illustrations.json`.
 - Nine Ch 9 plates (`rx/c9_atomic_9_1 … 9_9`), ten Ch 10 plates (`rx/c10_sound_10_1 … 10_10`) and the 72 earlier Class IX chapter plates (`rx/c9_cell_2_1_hooke_microscope.webp`, `rx/c9_cell_2_2_plant_animal_cell.webp`, `rx/c9_cell_2_3_prokaryote_eukaryote.webp`, `rx/c9_cell_2_4_plasma_membrane.webp`, `rx/c9_cell_2_5_cell_wall_vacuole.webp`, `rx/c9_cell_2_6_nucleus_chromosomes.webp`, `rx/c9_cell_2_7_mitochondria_chloroplast.webp`, `rx/c9_cell_2_8_er_golgi_lysosome.webp`, `rx/c9_cell_2_9_cell_division.webp`, `rx/c9_cell_2_10_biomolecules.webp`, `rx/c9_cell_2_11_division_cancer.webp`, `rx/c9_tissues_3_1_cell_to_tissue.webp`, `rx/c9_tissues_3_2_levels_of_organisation.webp`, `rx/c9_tissues_3_3_meristem_tips.webp`, `rx/c9_tissues_3_4_simple_permanent.webp`, `rx/c9_tissues_3_5_xylem_transport.webp`, `rx/c9_tissues_3_6_phloem_transport.webp`, `rx/c9_tissues_3_7_epithelial_types.webp`, `rx/c9_tissues_3_8_connective_tissues.webp`, `rx/c9_tissues_3_9_muscle_nerve.webp`, `rx/c9_tissues_3_10_knee_joint.webp`, `rx/c9_tissues_3_11_care_posture_yoga.webp`, `rx/c9_motion_4_1_reference_point.webp`, `rx/c9_motion_4_2_distance_displacement.webp`, `rx/c9_motion_4_3_average_speed.webp`, `rx/c9_motion_4_4_average_velocity.webp`, `rx/c9_motion_4_5_acceleration.webp`, `rx/c9_motion_4_6_distance_time_graph.webp`, `rx/c9_motion_4_7_velocity_time_graph.webp`, `rx/c9_motion_4_8_kinematic_equations.webp`, `rx/c9_motion_4_9_circular_motion.webp`, `rx/c9_mixtures_5_1_three_beakers.webp`, `rx/c9_mixtures_5_2_solution.webp`, `rx/c9_mixtures_5_3_suspension.webp`, `rx/c9_mixtures_5_4_tyndall.webp`, `rx/c9_mixtures_5_5_mass_percent.webp`, `rx/c9_mixtures_5_6_concentration_units.webp`, `rx/c9_mixtures_5_7_salt_pans.webp`, `rx/c9_mixtures_5_8_distillation.webp`, `rx/c9_mixtures_5_9_chromatography.webp`, `rx/c9_mixtures_5_10_centrifuge.webp`, `rx/c9_forces_6_1_push_and_pull.webp`, `rx/c9_forces_6_2_effects_of_force.webp`, `rx/c9_forces_6_3_tug_of_war.webp`, `rx/c9_forces_6_4_net_force_arrows.webp`, `rx/c9_forces_6_5_friction_arrows.webp`, `rx/c9_forces_6_5b_friction_surfaces.webp`, `rx/c9_forces_6_6_inertia.webp`, `rx/c9_forces_6_7_cart_pulley.webp`, `rx/c9_forces_6_7_momentum.webp`, `rx/c9_forces_6_8_third_law.webp`, `rx/c9_forces_6_9_rocket.webp`, `rx/c9_work_energy_7_1.webp`, `rx/c9_work_energy_7_2.webp`, `rx/c9_work_energy_7_3.webp`, `rx/c9_work_energy_7_4.webp`, `rx/c9_work_energy_7_5.webp`, `rx/c9_work_energy_7_6.webp`, `rx/c9_work_energy_7_7.webp`, `rx/c9_work_energy_7_8.webp`, `rx/c9_work_energy_7_9.webp`, `rx/c9_work_energy_7_10.webp`, `rx/c9_atom_8_1.webp`, `rx/c9_atom_8_2.webp`, `rx/c9_atom_8_3.webp`, `rx/c9_atom_8_4.webp`, `rx/c9_atom_8_5.webp`, `rx/c9_atom_8_6.webp`, `rx/c9_atom_8_7.webp`, `rx/c9_atom_8_8.webp`, `rx/c9_atom_8_9.webp`, `rx/c9_atom_8_10.webp`, `rx/c9_atom_8_11.webp`, `rx/c9_atom_8_12.webp`, `rx/c9_atomic_9_1.webp`, `rx/c9_atomic_9_2.webp`, `rx/c9_atomic_9_3.webp`, `rx/c9_atomic_9_4.webp`, `rx/c9_atomic_9_5.webp`, `rx/c9_atomic_9_6.webp`, `rx/c9_atomic_9_7.webp`, `rx/c9_atomic_9_8.webp`, `rx/c9_atomic_9_9.webp`) — original AI illustrations authored in-repo for the Class IX chapter upgrade, with bilingual anchored hotspots in `src/realistic_plates.json`.
@@ -29,6 +29,282 @@ Shared single-copy WebP plates (`1408×768`) covering **276 / 276** NCERT Class 
 
 - Shared NCERT Class IX–X plates (`rx/compound_microscope.webp`, `rx/microscope_resolution.webp`, `rx/cell_plant.webp`, `rx/cell_animal.webp`, `rx/bacteriophage_virus.webp`, `rx/cell_membrane.webp`, `rx/cell_membrane--1.webp`, `rx/cell_membrane--2.webp`, `rx/osmosis_tonicity.webp`, `rx/diffusion.webp`, `rx/cell_nucleus.webp`, `rx/chromosome_structure.webp`, `rx/cell_mitochondria.webp`, `rx/photosynthesis.webp`, `rx/cell_organelles.webp`, `rx/cell_cycle_division.webp`, `rx/cell_cycle_division--3.webp`, `rx/cell_cycle_division--4.webp`, `rx/cell_cycle_division--6.webp`, `rx/recombinant_insulin.webp`, `rx/bioreactor_growth_curve.webp`) — SciVerse 3D NCERT textbook plates (CC0 / in-repo scientific illustration), mapped to Class IX Ch 2 Cell sections in `src/realistic_plates.json`.
 
+
+<!-- BEGIN GENERATED PLATE PROVENANCE -->
+
+### Machine-reconciled plate provenance and rights status
+
+Generated by `tools/reconcile_plate_credits.py` from `src/realistic_plates.json`, `src/local_illustrations.json` and `authoring/tissues_source/`. This is a provenance record, **not** teacher approval or owner distribution clearance.
+
+- Active plates: **443** across **345** mapped sections in **33** worlds; every active plate has a `credits` entry.
+- Native Tissues publication gate: **OWNER_DISTRIBUTION_CLEARANCE_REQUIRED**. Hariom's Apache-2.0 repository licence covers its code, not extracted NCERT images; Litmus grants no repository image licence. Do not label these plates CC or public domain.
+
+#### Upstream imports without an asset-specific upstream rights statement (161)
+
+Each is recorded verbatim as: “Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated.” Confirm distribution rights before publication.
+
+- `rx/absorption_roots.webp`
+- `rx/allotropes_carbon.webp`
+- `rx/atom.webp`
+- `rx/balanced_diet.webp`
+- `rx/balancing_equation.webp`
+- `rx/binary_fission.webp`
+- `rx/biogeochemical_cycles.webp`
+- `rx/budding_hydra.webp`
+- `rx/carbon_homologous.webp`
+- `rx/cathode_canal_rays.webp`
+- `rx/chemical_bonding_lewis.webp`
+- `rx/chemical_coordination_plants.webp`
+- `rx/circuit--1.webp`
+- `rx/circuit--2.webp`
+- `rx/circuit--3.webp`
+- `rx/circuit.webp`
+- `rx/circular_motion.webp`
+- `rx/circulatory_system.webp`
+- `rx/column_chromatography.webp`
+- `rx/combination.webp`
+- `rx/conservation_of_mass.webp`
+- `rx/corrosion_rancidity.webp`
+- `rx/covalent.webp`
+- `rx/decomposition.webp`
+- `rx/dialysis--4.webp`
+- `rx/dialysis.webp`
+- `rx/differential_heating--1.webp`
+- `rx/differential_heating--2.webp`
+- `rx/differential_heating--3.webp`
+- `rx/differential_heating.webp`
+- `rx/digestive_intestine.webp`
+- `rx/digestive_liver.webp`
+- `rx/digestive_mouth.webp`
+- `rx/digestive_stomach.webp`
+- `rx/dispersion.webp`
+- `rx/displacement--1.webp`
+- `rx/displacement--3.webp`
+- `rx/displacement.webp`
+- `rx/domestic_circuit.webp`
+- `rx/double_displacement.webp`
+- `rx/earth_spheres.webp`
+- `rx/electromagnet--1.webp`
+- `rx/electromagnet--2.webp`
+- `rx/electromagnet--4.webp`
+- `rx/electromagnet.webp`
+- `rx/electromagnetic_induction.webp`
+- `rx/endocrine_system.webp`
+- `rx/ethanol_esterification.webp`
+- `rx/evaporation.webp`
+- `rx/excretory_system--4.webp`
+- `rx/excretory_system.webp`
+- `rx/extraction_metals.webp`
+- `rx/five_kingdoms.webp`
+- `rx/flower.webp`
+- `rx/food_pyramid.webp`
+- `rx/food_web.webp`
+- `rx/fractional_distillation.webp`
+- `rx/frames_vectors_motion.webp`
+- `rx/fungi_structure.webp`
+- `rx/genetics_dna--1.webp`
+- `rx/genetics_dna--2.webp`
+- `rx/genetics_dna--3.webp`
+- `rx/genetics_dna--4.webp`
+- `rx/genetics_dna--5.webp`
+- `rx/genetics_dna.webp`
+- `rx/hookes_law_spring.webp`
+- `rx/human_evolution.webp`
+- `rx/human_eye_anatomy--6.webp`
+- `rx/human_eye_anatomy--7.webp`
+- `rx/human_eye_anatomy--8.webp`
+- `rx/human_eye_anatomy--9.webp`
+- `rx/human_eye_anatomy.webp`
+- `rx/hydrogen_line_spectrum.webp`
+- `rx/important_salts.webp`
+- `rx/indicators.webp`
+- `rx/ionic_bond_nacl.webp`
+- `rx/joule_heating.webp`
+- `rx/lens--1.webp`
+- `rx/lens--2.webp`
+- `rx/lens.webp`
+- `rx/magnetic_field_lines--1.webp`
+- `rx/magnetic_field_lines--2.webp`
+- `rx/magnetic_field_lines.webp`
+- `rx/measurement_si_units.webp`
+- `rx/metal_acid.webp`
+- `rx/metals_nonmetals.webp`
+- `rx/micelle.webp`
+- `rx/molecule.webp`
+- `rx/motion--1.webp`
+- `rx/motion--2.webp`
+- `rx/motion--3.webp`
+- `rx/motion.webp`
+- `rx/motor--1.webp`
+- `rx/motor--2.webp`
+- `rx/motor--3.webp`
+- `rx/motor.webp`
+- `rx/nervous_system--1.webp`
+- `rx/nervous_system--2.webp`
+- `rx/nervous_system--5.webp`
+- `rx/nervous_system.webp`
+- `rx/neutralisation--1.webp`
+- `rx/neutralisation--2.webp`
+- `rx/neutralisation--3.webp`
+- `rx/neutralisation.webp`
+- `rx/newton_laws--1.webp`
+- `rx/newton_laws--2.webp`
+- `rx/newton_laws--3.webp`
+- `rx/newton_laws--4.webp`
+- `rx/newton_laws.webp`
+- `rx/ohm.webp`
+- `rx/ph--1.webp`
+- `rx/ph--2.webp`
+- `rx/ph--3.webp`
+- `rx/ph--4.webp`
+- `rx/ph.webp`
+- `rx/plant_respiration.webp`
+- `rx/pollution.webp`
+- `rx/population.webp`
+- `rx/prevent_corrosion.webp`
+- `rx/pseudo_force.webp`
+- `rx/reactivity--1.webp`
+- `rx/reactivity--3.webp`
+- `rx/reactivity--4.webp`
+- `rx/reactivity.webp`
+- `rx/redox_reaction.webp`
+- `rx/reflection--1.webp`
+- `rx/reflection--2.webp`
+- `rx/reflection.webp`
+- `rx/refraction--1.webp`
+- `rx/refraction--4.webp`
+- `rx/refraction.webp`
+- `rx/reproductive_system.webp`
+- `rx/respiratory_system.webp`
+- `rx/rutherford_vs_bohr.webp`
+- `rx/scattering_light--1.webp`
+- `rx/scattering_light--2.webp`
+- `rx/scattering_light.webp`
+- `rx/sea_land_breeze--1.webp`
+- `rx/sea_land_breeze--2.webp`
+- `rx/sea_land_breeze--3.webp`
+- `rx/sea_land_breeze.webp`
+- `rx/seeds_germination.webp`
+- `rx/separation.webp`
+- `rx/simple_machines.webp`
+- `rx/skeleton_joint.webp`
+- `rx/skin.webp`
+- `rx/sound--1.webp`
+- `rx/sound--2.webp`
+- `rx/sound--3.webp`
+- `rx/sound.webp`
+- `rx/states.webp`
+- `rx/teeth.webp`
+- `rx/tissue_epithelial.webp`
+- `rx/tissue_nervous.webp`
+- `rx/transpiration.webp`
+- `rx/tyndall--1.webp`
+- `rx/tyndall--2.webp`
+- `rx/tyndall--3.webp`
+- `rx/tyndall.webp`
+- `rx/vegetative_propagation.webp`
+- `rx/work_energy.webp`
+
+#### Local Anvexia AI conceptual drafts (11)
+
+Source declaration: AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Mappings and hotspots: `src/local_illustrations.json`. No third-party licence or scientific/language approval is inferred.
+
+- `rx/local_c10_env_13_1.webp`
+- `rx/local_c10_metals_3_8.webp`
+- `rx/local_c10_sources_s_2.webp`
+- `rx/local_c10_sustainable_m_2.webp`
+- `rx/local_c10_sustainable_m_3.webp`
+- `rx/local_c9_exploration_1_1.webp`
+- `rx/local_c9_exploration_1_2.webp`
+- `rx/local_c9_exploration_1_4.webp`
+- `rx/local_c9_exploration_1_6.webp`
+- `rx/local_c9_forces_6_3.webp`
+- `rx/local_c9_mixtures_5_2.webp`
+
+#### In-repo chapter illustrations newly indexed in the register (21)
+
+These filenames belong to the original in-repo AI chapter illustration sets already described above; no external licence is claimed.
+
+- `rx/c10_sound_10_1.webp`
+- `rx/c10_sound_10_10.webp`
+- `rx/c10_sound_10_2.webp`
+- `rx/c10_sound_10_3.webp`
+- `rx/c10_sound_10_4.webp`
+- `rx/c10_sound_10_5.webp`
+- `rx/c10_sound_10_6.webp`
+- `rx/c10_sound_10_7.webp`
+- `rx/c10_sound_10_8.webp`
+- `rx/c10_sound_10_9.webp`
+- `rx/c9_atom_8_10.webp`
+- `rx/c9_atom_8_9.webp`
+- `rx/c9_atomic_9_1.webp`
+- `rx/c9_atomic_9_2.webp`
+- `rx/c9_atomic_9_3.webp`
+- `rx/c9_atomic_9_4.webp`
+- `rx/c9_atomic_9_5.webp`
+- `rx/c9_atomic_9_6.webp`
+- `rx/c9_atomic_9_7.webp`
+- `rx/c9_atomic_9_8.webp`
+- `rx/c9_atomic_9_9.webp`
+
+#### Byte-preserved native NCERT Tissues sources (36)
+
+Source bytes, dimensions and SHA-256 values are verified by `tools/migrate_tissues_plates.py`. Teacher review and owner distribution clearance remain separate, unclaimed gates.
+
+| Plate | NCERT Ch. 3 source | Printed page | Extraction mirror |
+|---|---|---:|---|
+| `rx/c9_tissues_ch3_opener.jpg` | Chapter 3 opener | 28 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_1_onion_root_setup.png` | Fig. 3.1 | 29 | `hms2186/Litmus` |
+| `rx/c9_tissues_scientist_bgl_swamy.jpg` | Meet a Scientist: B. G. L. Swamy | 29 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_table3_1_root_growth.jpg` | Table 3.1 | 30 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_2_onion_root_graph.jpg` | Fig. 3.2 | 30 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_3_apical_meristem.png` | Fig. 3.3 | 30 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_4_annual_rings.png` | Fig. 3.4 | 30 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_5_new_branches.png` | Fig. 3.5 | 31 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_6_lawn_mowing.jpg` | Fig. 3.6 | 31 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_7_sunflower_stem.png` | Fig. 3.7 | 31 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_8_simple_permanent.png` | Fig. 3.8 | 32 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_9_vascular_tissue.png` | Fig. 3.9 | 33 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_10_tissue_systems.png` | Fig. 3.10 | 33 | `hms2186/Litmus` |
+| `rx/c9_tissues_scientists_anther_culture.jpg` | Meet the Scientists: Sipra Guha Mukherjee and S. C. Maheshwari | 34 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_11_epithelial_types.png` | Fig. 3.11 | 35 | `hms2186/Litmus` |
+| `rx/c9_tissues_table3_2_epithelial_functions.jpg` | Table 3.2 | 35 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_table3_3_blood_daily_life.jpg` | Table 3.3 | 36 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_12_connective_tissues.png` | Fig. 3.12 | 36 | `hms2186/Litmus` |
+| `rx/c9_tissues_table3_4_connective_actions.jpg` | Table 3.4 | 37 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_13_muscle_types.png` | Fig. 3.13 | 37 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_14_neuron.png` | Fig. 3.14 | 38 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_15_musculoskeletal.png` | Fig. 3.15 | 38 | `hms2186/Litmus` |
+| `rx/c9_tissues_table3_5_body_movements.jpg` | Table 3.5 | 39 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_16_joint_types.png` | Fig. 3.16 | 40 | `hms2186/Litmus` |
+| `rx/c9_tissues_fig3_17_indian_dance.jpg` | Fig. 3.17 | 40 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_18_surya_namaskar.png` | Fig. 3.18 | 41 | `hms2186/Litmus` |
+| `rx/c9_tissues_scientist_fc_steward.jpg` | Think as a Scientist: F. C. Steward | 42 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_19_carrot_regeneration.png` | Fig. 3.19 | 42 | `hms2186/Litmus` |
+| `rx/c9_tissues_table3_6_culture_conditions.jpg` | Table 3.6 | 42 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_20_crown_gall.jpg` | Fig. 3.20 | 43 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_21_jumps.jpg` | Fig. 3.21 | 44 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_table3_7_teak_rings.jpg` | Table 3.7 | 45 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_22_debarking.jpg` | Fig. 3.22 | 45 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_23_sugarcane.jpg` | Fig. 3.23 | 46 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_24_tendon.jpg` | Fig. 3.24 | 47 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+| `rx/c9_tissues_fig3_25_tribal_dance.jpg` | Fig. 3.25 | 47 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
+
+#### Explicitly retired Tissues-exclusive plates (7)
+
+These files are inactive but byte-preserved for audit/rollback; their original notices above still apply.
+
+| Retired plate | Former placement(s) | Replacement plate(s) |
+|---|---|---|
+| `rx/c9_tissues_3_4_fig34_annual_rings.webp` | `c9_tissues/3.6` | `rx/c9_tissues_fig3_4_annual_rings.png` |
+| `rx/c9_tissues_3_5_xylem_transport.webp` | `c9_tissues/3.13` | `rx/c9_tissues_fig3_9_vascular_tissue.png` |
+| `rx/c9_tissues_3_6_phloem_transport.webp` | `c9_tissues/3.14` | `rx/c9_tissues_fig3_9_vascular_tissue.png` |
+| `rx/c9_tissues_3_7_epithelial_types.webp` | `c9_tissues/3.15` | `rx/c9_tissues_fig3_11_epithelial_types.png`, `rx/c9_tissues_table3_2_epithelial_functions.jpg` |
+| `rx/c9_tissues_3_9_fig39_vascular.webp` | `c9_tissues/3.13`, `c9_tissues/3.14` | `rx/c9_tissues_fig3_9_vascular_tissue.png` |
+| `rx/skeleton_joint--1.webp` | `c9_tissues/3.23` | `rx/c9_tissues_fig3_15_musculoskeletal.png`, `rx/c9_tissues_fig3_16_joint_types.png` |
+| `rx/skeleton_joint--2.webp` | `c9_tissues/3.23` | `rx/c9_tissues_fig3_15_musculoskeletal.png`, `rx/c9_tissues_fig3_16_joint_types.png` |
+
+<!-- END GENERATED PLATE PROVENANCE -->
 
 Illustrative teaching images, not to scale and not micrographs. The local drafts and their labels await scientific and language review.
 

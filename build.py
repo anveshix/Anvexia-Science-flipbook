@@ -224,10 +224,23 @@ def main():
         'JSON.parse(new TextDecoder().decode(EVUnzlib(Uint8Array.from(atob("'
         + b64_labels + '"),c=>c.charCodeAt(0)))))'
     )
+    # Actual pixel dimensions, independent authored label dimensions and paper
+    # treatment travel with the manifest. This keeps portrait/strip PNG/JPEG
+    # plates exact in the DOM, flipbook, zoom and turning-leaf canvas alike.
+    raw_meta = json.dumps(realistic.get("plateMeta", {}), ensure_ascii=False,
+                          separators=(",", ":"), sort_keys=True).encode("utf-8")
+    b64_meta = base64.b64encode(zlib.compress(raw_meta, 9)).decode("ascii")
+    meta_decoder = (
+        'JSON.parse(new TextDecoder().decode(EVUnzlib(Uint8Array.from(atob("'
+        + b64_meta + '"),c=>c.charCodeAt(0)))))'
+    )
     assert app_js.count("__EV_LABEL_DATA__") == 1
     assert app_js.count("__EV_REALISTIC_ASSETS__") == 1
+    assert app_js.count("__EV_PLATE_META__") == 1
     app_resolved = app_js.replace("__EV_LABEL_DATA__", decoder).replace(
+        "__EV_PLATE_META__", meta_decoder).replace(
         "__EV_REALISTIC_ASSETS__", json.dumps(realistic["assets"], ensure_ascii=False, separators=(",", ":"), sort_keys=True))
+    print(f"plate geometry {len(realistic.get('plateMeta', {}))} · {len(raw_meta)} raw → {len(b64_meta)} zlib+base64")
     # The figure study — the explanation printed under a plate's figure key.
     # Plate keyed, so the same picture carries the same reading in every chapter.
     study_map = realistic.get("figureStudy", {})

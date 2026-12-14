@@ -155,7 +155,7 @@
       "quiz": 20,
       "sections": 12,
       "blocks": 6,
-      "bytes": 42334,
+      "bytes": 42324,
       "pass_": true
     },
     {
@@ -170,10 +170,10 @@
     {
       "id": "c9_cell",
       "problems": [],
-      "quiz": 20,
-      "sections": 11,
-      "blocks": 6,
-      "bytes": 45982,
+      "quiz": 21,
+      "sections": 21,
+      "blocks": 21,
+      "bytes": 130095,
       "pass_": true
     },
     {
@@ -251,10 +251,10 @@
     {
       "id": "c9_tissues",
       "problems": [],
-      "quiz": 20,
-      "sections": 11,
-      "blocks": 6,
-      "bytes": 41751,
+      "quiz": 58,
+      "sections": 58,
+      "blocks": 58,
+      "bytes": 406667,
       "pass_": true
     },
     {
