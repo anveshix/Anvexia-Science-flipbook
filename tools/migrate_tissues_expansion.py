@@ -1,28 +1,34 @@
 #!/usr/bin/env python3
-"""Deterministically compile the reviewed 27-spread Tissues base + expansion.
+"""Synchronise reviewed Tissues expansion records without reverting curated text.
 
-The section map is the only ordering authority.  Retained spreads come from the
-immutable ``base_27_*`` snapshots unless an expansion record explicitly rescopes
-that retained section.  New spreads use reviewed bilingual content and a Focus
-card atlas activity.  Re-running this file is byte-idempotent.
+``section_map.json`` is the reading-order authority and ``tissues_visual_map.json``
+is the active plate authority. Expansion topics compile into the syllabus, quiz
+overlay and Focus captions. Retained sections that have already received surgical
+science/language corrections remain authoritative in the tracked 58-spread files;
+they are never overwritten from the older 27-spread frozen snapshot. Stable IDs
+and answer slots are preserved. ``--check`` proves byte-idempotence.
 """
 from __future__ import annotations
 
 import copy
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "authoring/tissues_source"
+SYLLABUS = ROOT / "authoring/syllabus_ix.txt"
+OVERLAY = ROOT / "authoring/tissues_overlay.json"
+CAPTIONS = ROOT / "authoring/tissues_captions.json"
 
 
 def read(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def write_json(path: Path, value) -> None:
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def encode_json(value) -> str:
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
 
 
 def spread_from_topic(topic: dict, answer: int) -> dict:
@@ -37,8 +43,7 @@ def spread_from_topic(topic: dict, answer: int) -> dict:
     n = len(labels)
     eq, label, note = topic["formula"]
     return {
-        "id": topic["id"],
-        "short": topic["short"],
+        "id": topic["id"], "short": topic["short"],
         "formula": {"label": label, "eq": eq, "note": note},
         "predict": {"q": q["q"], "options": options, "a": answer, "why": q["why"]},
         "predictHi": {"q": q["qHi"], "options": options_hi, "a": answer, "why": q["whyHi"]},
@@ -54,15 +59,12 @@ def spread_from_topic(topic: dict, answer: int) -> dict:
             "target": {"key": "r0", "value": n, "op": "gte"},
         },
         "scene": {
-            "type": "atlas",
-            "fig": {"kind": topic["kind"], "labels": labels},
-            "params": {},
+            "type": "atlas", "fig": {"kind": topic["kind"], "labels": labels}, "params": {},
             "controls": [{"id": "p", "min": 1, "max": n, "value": 1, "step": 1,
                           "label": {"en": "Focus card", "hi": "फ़ोकस कार्ड"}}],
             "readouts": [{"label": "Card", "labelHi": "कार्ड", "expr": "p", "unit": f"/ {n}"}],
         },
-        "labelsHi": labels_hi,
-        "groupDesc": topic["fact"],
+        "labelsHi": labels_hi, "groupDesc": topic["fact"],
     }
 
 
@@ -78,12 +80,26 @@ def topic_line(sec: str, topic: dict) -> str:
     return "|".join(fields)
 
 
+def strings(value):
+    if isinstance(value, dict):
+        for child in value.values():
+            yield from strings(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from strings(child)
+    elif isinstance(value, str):
+        yield value
+
+
 def main() -> None:
+    check = "--check" in sys.argv[1:]
     section_map = read(SRC / "section_map.json")
     rows = section_map["sections"]
+    visual_sections = read(ROOT / "authoring/tissues_visual_map.json")["sections"]
     expansion = read(ROOT / "authoring/tissues_expansion.json")["topics"]
     base_overlay = read(SRC / "base_27_overlay.json")
-    base_captions = read(SRC / "base_27_captions.json")
+    current_overlay = read(OVERLAY)
+    current_captions = read(CAPTIONS)
     base_lines = {}
     for line in (SRC / "base_27_topics.txt").read_text(encoding="utf-8").splitlines():
         if line.strip():
@@ -91,86 +107,87 @@ def main() -> None:
             assert match, line[:80]
             base_lines[match.group(1).strip()] = line
 
-    assert section_map["count"] == len(rows) == 58
-    assert len(base_lines) == len(base_overlay["spreads"]) == len(base_captions) == 27
-    new_sections = [r["section"] for r in rows if r["retainedFrom"] is None]
-    assert len(new_sections) == 31
-    assert set(new_sections).issubset(expansion)
-
-    # Verify every mapped native/imported raster before changing canonical files.
-    plates = sorted({p for row in rows for p in row["plates"]})
+    assert section_map["count"] == len(rows) == len(current_overlay["spreads"]) == len(current_captions) == 58
+    assert set(visual_sections) == {r["section"] for r in rows}
+    plates = sorted({p for policy in visual_sections.values() for p in policy["plates"]})
     missing = [p for p in plates if not (ROOT / "assets/2d" / p).is_file()]
-    assert not missing, f"Missing mapped Tissues plates: {missing}"
-    assert len(plates) == 68, f"Expected 68 unique mapped plates, got {len(plates)}"
+    assert not missing, f"Missing active Tissues plates: {missing}"
+    assert len(plates) == 41, f"Expected 41 active unique Tissues plates, got {len(plates)}"
 
-    # Preserve every unchanged legacy key, then place new/rescoped answers in
-    # the currently least-used slot. Ties rotate by spread index, so the final
-    # 58-item assessment key is balanced and reproducible.
-    slot_counts = [0, 0, 0]
-    for row in rows:
-        if row["section"] not in expansion:
-            slot_counts[base_overlay["spreads"][row["retainedFrom"]]["predict"]["a"]] += 1
-    dynamic_answers = {}
-    for i, row in enumerate(rows):
-        if row["section"] in expansion:
-            slot = min(range(3), key=lambda k: (slot_counts[k], (k - i) % 3))
-            dynamic_answers[row["section"]] = slot
-            slot_counts[slot] += 1
+    # Every explicit NCERT figure reference must name a real source element in
+    # this chapter. Cross-references are valid; only ungrounded numbers fail.
+    known_figs = set(re.findall(r"Fig\.\s*(3\.\d+)", " ".join(r["sourceElement"] for r in rows)))
+    assert known_figs == {f"3.{n}" for n in range(1, 26)}, known_figs
+
+    original_lines = SYLLABUS.read_text(encoding="utf-8").splitlines()
+    current_lines, in_tissues = {}, False
+    for line in original_lines:
+        if line.startswith("@CH ") or line.startswith("@CH|"):
+            in_tissues = line.split("|", 2)[1].strip() == "c9_tissues" if line.startswith("@CH|") else line.split("|", 1)[0].strip() == "@CH c9_tissues"
+        elif in_tissues and line.strip().startswith("@T"):
+            current_lines[line.split("|", 1)[0].replace("@T ", "@T|").split("|", 1)[1].strip()] = line
+    assert set(current_lines) == set(visual_sections), "Canonical Tissues @T block is incomplete"
 
     spreads, captions, syllabus_lines, answer_positions = {}, {}, [], []
     used_ids, old_id_owners = set(), {}
-    for i, row in enumerate(rows):
+    for row in rows:
         sec, old_sec = row["section"], row["retainedFrom"]
+        prior = current_overlay["spreads"][sec]
+        answer = prior["predict"]["a"]
+        assert answer == prior["predictHi"]["a"] and answer in (0, 1, 2), sec
         topic = expansion.get(sec)
         if topic is not None:
-            # Rescoped retained rows deliberately carry the original stable ID;
-            # all genuinely new rows must have IDs outside the retained set.
-            answer = dynamic_answers[sec]
             spread = spread_from_topic(topic, answer)
-            syllabus_lines.append(topic_line(sec, topic))
+            line = topic_line(sec, topic)
             cap_rows = [list(r) for r in topic["terms"]]
         else:
-            assert old_sec in base_lines and old_sec in base_overlay["spreads"], row
-            spread = copy.deepcopy(base_overlay["spreads"][old_sec])
-            old_line = base_lines[old_sec].split("|")
-            old_line[0] = f"@T {sec}"
-            syllabus_lines.append("|".join(old_line))
-            cap_rows = copy.deepcopy(base_captions[old_sec])
-            answer = spread["predict"]["a"]
+            # Preserve surgical text/caption corrections to retained spreads.
+            spread = copy.deepcopy(prior)
+            line = current_lines[sec]
+            cap_rows = copy.deepcopy(current_captions[sec])
+            # Captions are the bilingual Focus-term authority; mirror corrected
+            # Hindi labels into the retained overlay without flattening its
+            # separately curated three-item glossary.
+            spread["labelsHi"] = [r[1] for r in cap_rows]
+            n = len(cap_rows)
+            spread["challenge"]["textHi"] = (
+                f"कार्ड {n}/{n} ({cap_rows[-1][1]}) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।")
+            if old_sec is not None:
+                assert old_sec in base_lines and old_sec in base_overlay["spreads"]
         if old_sec is not None:
             assert spread["id"] == base_overlay["spreads"][old_sec]["id"], (
                 f"Retained ID changed for {old_sec} -> {sec}")
             old_id_owners[old_sec] = spread["id"]
         assert spread["id"] not in used_ids, f"Duplicate spread ID {spread['id']} at {sec}"
         used_ids.add(spread["id"])
-        assert spread["predict"]["a"] == spread["predictHi"]["a"] == answer
         assert len(spread["predict"]["options"]) == len(spread["predictHi"]["options"]) == 3
         assert 3 <= len(cap_rows) <= 8
         assert all(len(r) == 4 and all(str(x).strip() for x in r) for r in cap_rows), sec
-        spreads[sec] = spread
-        captions[sec] = cap_rows
+        # Focus labels, overlay atlas labels and caption rows must stay in lockstep.
+        assert spread["scene"]["fig"]["labels"] == [r[0] for r in cap_rows], sec
+        assert spread["labelsHi"] == [r[1] for r in cap_rows], sec
+        if topic is not None:
+            assert spread["vocab"] == [[r[0], r[2]] for r in cap_rows[:3]], sec
+            assert spread["vocabHi"] == [[r[1], r[3]] for r in cap_rows[:3]], sec
+        for text in list(strings(spread)) + [line] + list(strings(cap_rows)):
+            for fig in re.findall(r"(?:Fig\.|Figure|चित्र)\s*(3\.\d+)", text):
+                assert fig in known_figs, f"{sec}: ungrounded NCERT figure reference {fig}"
+            assert "rx/" not in text, f"{sec}: obsolete hard-coded plate path in text/overlay"
+        spreads[sec], captions[sec] = spread, cap_rows
+        syllabus_lines.append(line)
         answer_positions.append(answer)
 
     assert len(old_id_owners) == 27, "Every one of the 27 base spreads must be retained"
     assert len(used_ids) == 58
-    assert len([a for a in answer_positions if a == 0]) >= 18
     assert max(answer_positions.count(k) for k in range(3)) - min(answer_positions.count(k) for k in range(3)) <= 1
-
-    overlay = copy.deepcopy(base_overlay)
+    overlay = copy.deepcopy(current_overlay)
     overlay["source"] = "NCERT Curiosity Class IX Science, Chapter 3 Tissues (pp. 28–47) · 58-spread source-ordered edition"
-    overlay["spreads"] = spreads
-    overlay["answerPositions"] = answer_positions
+    overlay["spreads"], overlay["answerPositions"] = spreads, answer_positions
 
-    syllabus_path = ROOT / "authoring/syllabus_ix.txt"
-    original = syllabus_path.read_text(encoding="utf-8").splitlines()
-    # Replace by chapter ownership, not by line contents, so editing an
-    # expansion record and re-running cannot leave an obsolete duplicate row.
     out, inserted, in_tissues = [], False, False
-    for line in original:
+    for line in original_lines:
         if line.startswith("@CH ") or line.startswith("@CH|"):
-            in_tissues = line.split("|", 1)[0].strip() in ("@CH c9_tissues", "@CH")
-            if line.startswith("@CH|"):
-                in_tissues = line.split("|", 2)[1].strip() == "c9_tissues"
+            in_tissues = line.split("|", 2)[1].strip() == "c9_tissues" if line.startswith("@CH|") else line.split("|", 1)[0].strip() == "@CH c9_tissues"
             out.append(line)
             continue
         if in_tissues and line.strip().startswith("@T"):
@@ -180,13 +197,20 @@ def main() -> None:
         else:
             out.append(line)
     assert inserted, "Could not locate canonical Tissues topic block"
-
-    write_json(ROOT / "authoring/tissues_overlay.json", overlay)
-    write_json(ROOT / "authoring/tissues_captions.json", captions)
-    syllabus_path.write_text("\n".join(out) + "\n", encoding="utf-8")
-    print(f"Tissues migration complete: 58 spreads, {len(plates)} mapped plates, "
-          f"{sum(len(v) for v in captions.values())} part captions; "
-          f"answer positions={answer_positions}")
+    outputs = {
+        OVERLAY: encode_json(overlay),
+        CAPTIONS: encode_json(captions),
+        SYLLABUS: "\n".join(out) + "\n",
+    }
+    drift = [str(p.relative_to(ROOT)) for p, text in outputs.items() if p.read_text(encoding="utf-8") != text]
+    if check:
+        assert not drift, f"Tissues authoring drift: {drift}; run tools/migrate_tissues_expansion.py"
+    else:
+        for path, text in outputs.items():
+            path.write_text(text, encoding="utf-8")
+    print(f"{'PASS' if check else 'Tissues authoring synchronised'}: 58 spreads · {len(expansion)} expansion topics · "
+          f"{len(plates)} active unique plates · {sum(len(v) for v in captions.values())} Focus captions · "
+          f"25/25 NCERT source figures indexed; text references grounded · retained corrections preserved · drift={len(drift)}")
 
 
 if __name__ == "__main__":

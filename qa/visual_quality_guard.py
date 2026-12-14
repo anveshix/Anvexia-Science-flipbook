@@ -3,15 +3,17 @@
 
 The frozen baseline prevents silent byte/dimension degradation of every plate
 that existed at f81cb2d. Withdrawn files must remain byte-preserved holds. New
-active plates must belong to a reviewed technical-candidate batch with a native
-master and lossless VP8L stream. Chromium performs the independent decoded-RGBA
-and sharpness proof in qa/visual_quality_browser.js.
+active plates must belong to one of three reviewed candidate registers: sixteen
+AI originals with optional local PNG review masters, or eighteen deterministic
+SVGs whose vector masters are tracked and mandatory. Chromium independently
+proves decoded RGB/RGBA hashes; native-detail gates are declared per plate.
 """
 from __future__ import annotations
 
 import copy
 import hashlib
 import json
+import re
 import struct
 import sys
 from pathlib import Path
@@ -19,6 +21,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from plate_formats import image_size  # noqa: E402
+
+BATCH_FILES = (
+    ("authoring/tissues_reference_batch1.json", 6, 4),
+    ("authoring/tissues_reference_batch2.json", 10, 0),
+    ("authoring/tissues_diagrams.json", 18, 0),
+)
+ORIGINAL_CLASSES = {"cell-direction-original-candidate", "deterministic-svg-original-candidate"}
+DEVA = re.compile(r"[\u0900-\u097f]")
 
 
 def load(name: str):
@@ -53,7 +63,6 @@ def verify(data: dict, read_bytes=None) -> list[str]:
     read_bytes = read_bytes or (lambda rel: (ROOT / rel).read_bytes())
     baseline = load("qa/plate_quality_baseline.json")
     visual_map = load("authoring/tissues_visual_map.json")
-    batch = load("authoring/tissues_reference_batch1.json")
     prelabeled = load("authoring/prelabeled_plates.json")["plates"]
     native = set(load("authoring/tissues_native_plates.json")["plates"])
     errors = []
@@ -105,10 +114,18 @@ def verify(data: dict, read_bytes=None) -> list[str]:
         except ValueError as exc:
             errors.append(f"{file}: {exc}")
 
-    candidates = {row.get("activeFile"): row for row in batch["items"]
-                  if row["status"] == "TECHNICAL_CANDIDATE_PASS"}
-    rejected = [row for row in batch["items"] if row["status"] == "REJECTED_ANATOMY_HOLD"]
-    check(len(candidates) == 6 and len(rejected) == 4, "Batch-1 disposition must remain 6 candidates + 4 rejects")
+    candidates, batches, rejected = {}, {}, []
+    for filename, expected_pass, expected_reject in BATCH_FILES:
+        batch = load(filename)
+        passed = [r for r in batch["items"] if r["status"] == "TECHNICAL_CANDIDATE_PASS"]
+        held = [r for r in batch["items"] if r["status"] == "REJECTED_ANATOMY_HOLD"]
+        check((len(passed), len(held)) == (expected_pass, expected_reject),
+              f"{filename}: candidate/reject disposition drift")
+        for row in passed:
+            candidates[row["activeFile"]] = row
+            batches[row["activeFile"]] = batch
+        rejected.extend(held)
+    check(len(candidates) == 34 and len(rejected) == 4, "candidate universe must be 34 passes + 4 rejected v1 holds")
     new_files = active - set(baseline["files"])
     check(new_files == set(candidates), f"unregistered new active plates: {sorted(new_files - set(candidates))}")
     for row in rejected:
@@ -116,8 +133,9 @@ def verify(data: dict, read_bytes=None) -> list[str]:
               f"rejected anatomy lacks hold reason/active-free contract: {row['master']}")
         check(all((meta_all.get(f) or {}).get("sourceMaster") != row["master"] for f in active),
               f"rejected master integrated indirectly: {row['master']}")
+
     for file in sorted(new_files):
-        row = candidates.get(file)
+        row, batch = candidates.get(file), batches.get(file)
         if not row:
             continue
         meta = meta_all.get(file) or {}
@@ -126,38 +144,69 @@ def verify(data: dict, read_bytes=None) -> list[str]:
         except OSError as exc:
             errors.append(f"{file}: {exc}")
             continue
-        # Uncompressed PNG masters intentionally follow .gitignore's local-only
-        # convention. Fresh clones still verify frozen shipped bytes/VP8L and
-        # browser-decoded RGB+RGBA hashes; local review also checks the master.
-        try:
-            master = read_bytes(row["master"])
-        except OSError:
-            master = None
-        check(batch.get("masterStorage", {}).get("repositoryTracked") is False,
-              "uncompressed-master storage convention must remain explicit")
         check(sha(raw) == row["sha256"] and len(raw) == row["bytes"], f"{file}: candidate bytes differ from batch record")
-        if master is not None:
-            check(sha(master) == row["masterSha256"], f"{file}: native master hash drift")
+        is_svg = bool(row.get("source"))
+        if is_svg:
+            check(batch.get("masterStorage", {}).get("repositoryTracked") is True,
+                  f"{file}: SVG master storage must be repository-tracked")
+            try:
+                source = read_bytes(row["source"])
+                check(sha(source) == row["sourceSha256"], f"{file}: tracked SVG source hash drift")
+            except OSError:
+                check(False, f"{file}: tracked SVG source missing")
+            try:
+                rendered = read_bytes(row["renderedPng"])
+            except OSError:
+                rendered = None  # optional local review render; source + frozen pixels suffice
+            if rendered is not None:
+                check(sha(rendered) == row["renderedPngSha256"], f"{file}: optional rendered PNG hash drift")
+            expected_source, expected_hash = row["source"], row["sourceSha256"]
+        else:
+            check(batch.get("masterStorage", {}).get("repositoryTracked") is False,
+                  f"{file}: AI master storage convention must remain explicit")
+            try:
+                master = read_bytes(row["master"])
+            except OSError:
+                master = None
+            if master is not None:
+                check(sha(master) == row["masterSha256"], f"{file}: native master hash drift")
+                try:
+                    check(image_size(master, row["master"])[0] == "png", f"{file}: AI master is not PNG")
+                except ValueError as exc:
+                    errors.append(f"{file}: master decode error {exc}")
+            expected_source, expected_hash = row["master"], row["masterSha256"]
         try:
             kind, width, height = image_size(raw, file)
-            mk, mw, mh = image_size(master, row["master"]) if master is not None else ("png", width, height)
         except ValueError as exc:
             errors.append(f"{file}: decode error {exc}")
             continue
         floor = batch["nativeDetailPolicy"]
-        check(kind == "webp" and mk == "png", f"{file}: expected PNG master -> WebP candidate")
-        check((width, height) == (mw, mh) == (floor["width"], floor["height"]),
-              f"{file}: disguised upscale or non-native master dimensions")
+        gate = row.get("detailGate") or {}
+        measured = gate.get("reviewBaseline") or {}
+        check(kind == "webp", f"{file}: expected WebP candidate")
+        check((width, height) == (floor["width"], floor["height"]), f"{file}: non-native candidate dimensions")
         check(width * height >= floor["pixels"], f"{file}: below native-detail pixel floor")
         check(webp_codec(raw) == "lossless-vp8l", f"{file}: lossy/re-encoded WebP instead of VP8L")
-        check(meta.get("allowUpscale") is False and meta.get("upscaled") is not True,
+        check(gate.get("profile") == floor.get("profile") and
+              gate.get("minimumLaplacianMedian") == floor["minimumInformativeTileLaplacianMedian"] and
+              gate.get("minimumLaplacianP25") == floor["minimumInformativeTileLaplacianP25"] and
+              gate.get("minimumInformativeTiles") == floor["minimumInformativeTiles"],
+              f"{file}: per-plate detail gate differs from declared content profile")
+        check(measured.get("informativeTiles", 0) >= gate.get("minimumInformativeTiles", 10**9) and
+              measured.get("laplacianMedian", 0) >= gate.get("minimumLaplacianMedian", 10**9) and
+              measured.get("laplacianP25", 0) >= gate.get("minimumLaplacianP25", 10**9),
+              f"{file}: recorded review baseline fails its own detail gate")
+        check(meta.get("allowUpscale") is False and meta.get("upscaled") is False,
               f"{file}: runtime upscaling must be blocked")
         check(meta.get("genuine8K") is False and "_8k" not in file,
               f"{file}: native 1376x768 must not masquerade as genuine 8K")
+        check(meta.get("qualityClass") in ORIGINAL_CLASSES and meta.get("qualityBatch") == batch["batchId"],
+              f"{file}: candidate quality class/batch drift")
         check(meta.get("decodedRgbSha256") == row["decodedRgbSha256"] and
               meta.get("decodedRgbaSha256") == row["decodedRgbaSha256"] and
-              meta.get("sourceMasterSha256") == row["masterSha256"],
+              meta.get("sourceMaster") == expected_source and meta.get("sourceMasterSha256") == expected_hash,
               f"{file}: missing decoded-pixel/master provenance")
+        check(meta.get("prelabeled") is row["embeddedText"], f"{file}: intrinsic-text/prelabeled mismatch")
         check(meta.get("scientificApproval") == "PENDING" and meta.get("ownerApproval") == "PENDING",
               f"{file}: technical QA must not invent scientific/owner approval")
 
@@ -165,7 +214,7 @@ def verify(data: dict, read_bytes=None) -> list[str]:
     # uses external arrows and must have bilingual callouts.
     expected_pre = set(prelabeled) & active
     actual_pre = {f for f in active if (meta_all.get(f) or {}).get("prelabeled")}
-    check(actual_pre == expected_pre, "pre-labelled plate registry drift")
+    check(actual_pre == expected_pre and len(actual_pre) == 10, "pre-labelled plate registry drift")
     for file in active:
         meta = meta_all.get(file) or {}
         specs = labels.get(file)
@@ -182,25 +231,36 @@ def verify(data: dict, read_bytes=None) -> list[str]:
             check(isinstance(specs, list) and bool(specs), f"unlabelled active plate lacks external labels: {file}")
             check(meta.get("labelMode") == "external-arrows-v1", f"external-arrow contract missing: {file}")
 
-    # Exact curated section map and independent plate↔subject compatibility.
+    # Exact curated section map and independent per-plate subject compatibility.
     expected_assets = {sec: list(row["plates"]) for sec, row in visual_map["sections"].items() if row["plates"]}
     check(data.get("assets", {}).get("c9_tissues") == expected_assets,
           "Tissues active mapping differs from curated visual map")
+    aliases = visual_map.get("subjectAliases", {})
     for sec, row in visual_map["sections"].items():
         plates = data.get("assets", {}).get("c9_tissues", {}).get(sec, [])
-        check(len(plates) <= 1, f"Tissues {sec}: multi-plate mismatched-pair risk")
+        if len(plates) > 1:
+            check(row.get("status") == "CURATED_MULTI_PLATE_CYCLE", f"Tissues {sec}: undeclared multi-plate cycle")
+            check(set((row.get("subjectsByPlate") or {})) == set(plates), f"Tissues {sec}: companion subjects incomplete")
+            roles = row.get("rolesByPlate") or {}
+            check(set(roles) == set(plates) and all(r.get("en") and DEVA.search(r.get("hi", "")) for r in roles.values()),
+                  f"Tissues {sec}: companion roles missing/bilingual drift")
         for file in plates:
-            check(visual_map.get("subjectAliases", {}).get(row["subject"], row["subject"]) in (visual_map["plateSubjects"].get(file) or []),
-                  f"incompatible section↔subject pair: Tissues {sec} ({row['subject']}) -> {file}")
+            raw_subject = (row.get("subjectsByPlate") or {}).get(file, row["subject"])
+            subject = aliases.get(raw_subject, raw_subject)
+            check(subject in (visual_map["plateSubjects"].get(file) or []),
+                  f"incompatible section↔subject pair: Tissues {sec} ({subject}) -> {file}")
     policies = (data.get("sectionVisualPolicy") or {}).get("c9_tissues") or {}
     check(set(policies) == set(visual_map["sections"]), "Tissues visual-policy universe incomplete")
     plated_sections = {(w, s) for w, group in data.get("assets", {}).items() for s in group}
     policy_sections = {("c9_tissues", s) for s in policies}
     explicit_empty = {("c9_tissues", s) for s, row in policies.items()
                       if row.get("status") in {"ORIGINAL_REQUIRED_HOLD", "TEXT_OR_EXERCISE_NO_PLATE"}}
-    check(len(plated_sections | policy_sections) == 345 and not (plated_sections & explicit_empty),
-          "345-section active/explicit-hold universe drift")
-    check(len(policies) - len(expected_assets) == 18, "expected 13 original-art holds + 5 text/exercise-led sections")
+    check(len(plated_sections) == 340 and len(plated_sections | policy_sections) == 345 and not (plated_sections & explicit_empty),
+          "340 plated + 5 text-only = 345 section universe drift")
+    check(len(expected_assets) == 53 and len(policies) - len(expected_assets) == 5,
+          "expected 53 curated Tissues visuals + 5 self-contained text/exercise sections")
+    check(not any(row.get("status") == "ORIGINAL_REQUIRED_HOLD" for row in policies.values()),
+          "an unresolved original-art hold remains after the complete Tissues visual pass")
 
     # Runtime code-level contract: no legacy on-art label widgets may return.
     app = (ROOT / "src/app.js").read_text(encoding="utf-8")
@@ -238,6 +298,14 @@ def self_tests(data: dict) -> None:
            "runtime upscaling must be blocked")
     expect("wrong tendon subject pair", lambda d: d["assets"]["c9_tissues"]["3.57"].__setitem__(0, "rx/c9_tissues_3_4_stem_transverse_section.webp"),
            "incompatible section↔subject pair")
+    expect("wrong comparison companion", lambda d: d["assets"]["c9_tissues"]["3.38"].__setitem__(1, "rx/c9_tissues_ref_15_smooth_muscle.webp"),
+           "incompatible section↔subject pair")
+    def missing_svg(rel):
+        if rel == "authoring/tissues_diagrams/plant_vs_animal.svg":
+            raise OSError("missing tracked SVG")
+        return original_reader(rel)
+    expect("tracked SVG required", lambda _d: None, "tracked SVG source missing", missing_svg)
+
     def without_local_masters(rel):
         if rel.startswith("assets/2d/gen/"):
             raise OSError("local-only uncompressed master absent")
@@ -245,8 +313,8 @@ def self_tests(data: dict) -> None:
     fresh_errors = verify(data, without_local_masters)
     if fresh_errors:
         raise AssertionError(f"fresh-checkout frozen-hash mode failed: {fresh_errors[:3]}")
-    cases.append("fresh checkout without ignored PNG masters")
-    print("visual guard self-tests: 6/6 checks refused tamper / preserved frozen-hash verification (" + ", ".join(cases) + ")")
+    cases.append("fresh checkout without ignored PNG masters/renders")
+    print(f"visual guard self-tests: {len(cases)}/{len(cases)} checks refused tamper / preserved frozen-hash verification (" + ", ".join(cases) + ")")
 
 
 def main() -> int:
@@ -258,8 +326,8 @@ def main() -> int:
     self_tests(data)
     active = {f for group in data["assets"].values() for files in group.values() for f in files}
     print(f"PASS visual_quality_guard: {len(active)} active plates · 443 baseline plates byte-frozen or held · "
-          "6 native lossless original candidates · 36 NCERT mirrors inactive · 14 pre-labelled plates runtime-clean · "
-          "58/58 curated Tissues subject decisions")
+          "34 native lossless original candidates (16 AI + 18 tracked SVG) · 36 NCERT mirrors inactive · "
+          "10 active pre-labelled plates runtime-clean (18 including held evidence) · 53 plated + 5 text-led curated Tissues decisions")
     return 0
 
 

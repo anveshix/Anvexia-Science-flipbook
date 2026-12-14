@@ -25,13 +25,13 @@ if not ZIP.is_file():
 
 mapping = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))["assets"]
 plates = sorted({"assets/2d/" + name for sections in mapping.values() for files in sections.values() for name in files})
-assert len(plates) == 404, f"Expected 404 active plates, got {len(plates)}"
+assert len(plates) == 419, f"Expected 419 active plates, got {len(plates)}"
 assert all(n.endswith(".webp") for n in plates), "Active reader must ship native WebP only"
 manifest = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
 prelabeled_webp = next("assets/2d/" + n for n, meta in manifest["plateMeta"].items()
                        if meta.get("prelabeled") and "assets/2d/" + n in plates)
 candidate_webp = next("assets/2d/" + n for n, meta in manifest["plateMeta"].items()
-                      if meta.get("qualityClass") == "cell-direction-original-candidate")
+                      if meta.get("allowUpscale") is False)
 formats = Counter(Path(n).suffix.lower() for n in plates)
 
 
@@ -75,8 +75,22 @@ with TemporaryDirectory(prefix="sciflip-package-test-") as tmp:
 
     extracted = tmp / "extracted"
     with zipfile.ZipFile(ZIP) as z:
+        names = set(z.namelist())
+        for source_name, target in (
+            ("CREDITS.md", "review/CREDITS.md"),
+            ("authoring/tissues_visual_map.json", "review/tissues/tissues_visual_map.json"),
+            ("authoring/tissues_reference_batch2_annotations.json", "review/tissues/tissues_reference_batch2_annotations.json"),
+            ("authoring/tissues_diagrams.json", "review/tissues/tissues_diagrams.json"),
+            ("vendor/diagram-sans-LICENSE.txt", "review/tissues/diagram-sans-LICENSE.txt"),
+        ):
+            assert target in names and z.read(target) == (ROOT / source_name).read_bytes(), target
+        packaged_svgs = sorted(n for n in names if n.startswith("review/tissues/diagrams/") and n.endswith(".svg"))
+        assert len(packaged_svgs) == 18, f"Expected 18 tracked SVG review masters, got {len(packaged_svgs)}"
+        for target in packaged_svgs:
+            source = ROOT / "authoring/tissues_diagrams" / Path(target).name
+            assert z.read(target) == source.read_bytes(), target
         z.extractall(extracted)
-        legacy_jpegs = sorted(n for n in z.namelist() if n.startswith("assets/2d/") and
+        legacy_jpegs = sorted(n for n in names if n.startswith("assets/2d/") and
                               not n.startswith("assets/2d/rx/") and n.endswith(".jpg"))
     server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=str(extracted)))
     thread = Thread(target=server.serve_forever, daemon=True)

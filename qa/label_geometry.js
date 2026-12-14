@@ -150,13 +150,13 @@ async function auditZoom(browser, mobile) {
       }
       // New original candidates may shrink, never upscale beyond native pixels.
       const native = [];
-      for (const [file, meta] of Object.entries(EV_PLATE_META).filter(([, m]) => m.qualityClass === 'original-reference-candidate')) {
+      for (const [file, meta] of Object.entries(EV_PLATE_META).filter(([, m]) => m.allowUpscale === false)) {
         img.src = new URL('assets/2d/' + file, location.href).href; await img.decode();
         EVRASTER.applyImage(host, img, file); EVLABEL.render(host, file);
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const art = paintedRect(img, EVRASTER.metaFor(file, img));
         if (art.width > meta.width + 1 || art.height > meta.height + 1) errors.push(file + ': original candidate upscaled');
-        if (host.dataset.evUpscaleBlocked !== 'true' || host.dataset.evPrelabeled !== 'false') errors.push(file + ': no-upscale metadata missing');
+        if (host.dataset.evUpscaleBlocked !== 'true' || host.dataset.evPrelabeled !== String(!!meta.prelabeled)) errors.push(file + ': no-upscale/pre-labelled metadata missing');
         native.push({ file, natural: [meta.width, meta.height], painted: [Math.round(art.width), Math.round(art.height)] });
       }
       const prelabeled = Object.entries(EV_PLATE_META).filter(([, m]) => m.prelabeled).map(([f]) => f);
@@ -169,7 +169,8 @@ async function auditZoom(browser, mobile) {
     }, { expectedImages: EXP_RUNTIME_IMAGES, expectedLabels: EXP_RUNTIME_LABELS });
     assert.equal(result.images, EXP_RUNTIME_IMAGES);
     assert.equal(result.notes, EXP_RUNTIME_LABELS);
-    assert.equal(result.prelabeled, 14);
+    assert.equal(result.prelabeled, 10);
+    assert.equal(result.native.length, 34, `expected all 34 original candidates in no-upscale audit, got ${result.native.length}`);
     assert.deepEqual(result.errors, []);
     assert.deepEqual(pageErrors, []);
     console.log(`${mobile ? 'mobile' : 'desktop'} zoom: ${result.images} plates · ${result.notes} normal-flow bilingual notes · ` +

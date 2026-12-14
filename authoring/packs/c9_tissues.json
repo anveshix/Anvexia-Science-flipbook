@@ -7641,8 +7641,8 @@
     "c9_tissues_3_21_anther_scientists__p2": {
       "title_en": "Anther culture",
       "title_hi": "परागकोष-संवर्धन",
-      "definition_en": "Laboratory culture of the pollen-bearing anther to regenerate plantlets on nutrient medium.",
-      "definition_hi": "पोषक माध्यम पर पादप-अंकुर पुनः बनाने के लिए परागधारी परागकोष का प्रयोगशाला-संवर्धन।"
+      "definition_en": "Culture of anthers on nutrient medium so haploid microspores can regenerate complete plantlets.",
+      "definition_hi": "पोषक माध्यम पर परागकोषों का संवर्धन जिससे अगुणित लघुबीजाणु सम्पूर्ण पादप-अंकुर बना सकें।"
     },
     "c9_tissues_3_21_anther_scientists__p3": {
       "title_en": "Artificial nutrient medium",
@@ -7701,8 +7701,8 @@
     "c9_tissues_3_15__p3": {
       "title_en": "Sensory",
       "title_hi": "संवेदी उपकला",
-      "definition_en": "Ciliated epithelial cells specialised to detect stimuli such as odour molecules.",
-      "definition_hi": "गंध के अणुओं जैसे उद्दीपन पहचानने के लिए विशिष्ट पक्ष्माभयुक्त उपकला कोशिकाएँ।"
+      "definition_en": "Receptor epithelial cells with specialised apical projections that detect stimuli such as odour molecules.",
+      "definition_hi": "गंध-अणुओं जैसे उद्दीपन पहचानने वाली विशिष्ट शीर्षीय प्रवर्धों युक्त ग्राही उपकला कोशिकाएँ।"
     },
     "c9_tissues_3_15__p4": {
       "title_en": "Absorption",
@@ -7731,8 +7731,8 @@
     "c9_tissues_3_24_epithelial_table__p3": {
       "title_en": "Sensory epithelium",
       "title_hi": "संवेदी उपकला",
-      "definition_en": "Ciliated receptor cells in nostrils, taste buds and inner ear specialised for sensory detection.",
-      "definition_hi": "नासिका, स्वाद-कलिका और आंतरिक कर्ण में संवेदन के लिए पक्ष्माभ ग्राही कोशिकाएँ।"
+      "definition_en": "Receptor cells in olfactory lining, taste buds and inner ear; their specialised apical projections differ by receptor type.",
+      "definition_hi": "घ्राण-अस्तर, स्वाद-कलिका और आंतरिक कर्ण की ग्राही कोशिकाएँ; उनके विशिष्ट शीर्षीय प्रवर्ध ग्राही-प्रकार के अनुसार भिन्न होते हैं।"
     },
     "c9_tissues_3_24_epithelial_table__p4": {
       "title_en": "Absorptive epithelium",
@@ -8325,8 +8325,8 @@
     "c9_tissues_3_44_skeletal_framework__p3": {
       "title_en": "Sternum and costal cartilage",
       "title_hi": "उरोस्थि और पर्शुका-उपास्थि",
-      "definition_en": "The anterior breastbone connection whose flexibility permits respiratory cage movement.",
-      "definition_hi": "अग्र उरोस्थि-संयोग जिसकी लचीली उपास्थि श्वसन-गति संभव बनाती है।"
+      "definition_en": "Upper seven rib pairs join the sternum directly, the next three join the costal margin, and the last two float.",
+      "definition_hi": "ऊपरी सात पसली-जोड़े उपास्थि से सीधे उरोस्थि से, अगले तीन पसली-उपास्थि किनारे से जुड़ते हैं और अंतिम दो मुक्त रहते हैं।"
     },
     "c9_tissues_3_44_skeletal_framework__p4": {
       "title_en": "Chest-volume change",

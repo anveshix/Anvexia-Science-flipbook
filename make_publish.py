@@ -162,12 +162,29 @@ def main() -> None:
         # Technical approval and native source rights travel with the archive;
         # packaging does not certify teacher review or distribution clearance.
         for source_name, target in [
+            ("CREDITS.md", "review/CREDITS.md"),
             ("docs/PLATE_APPROVAL.md", "review/PLATE_APPROVAL.md"),
             ("src/plate_approval.json", "review/plate_approval.json"),
+            ("authoring/prelabeled_plates.json", "review/tissues/prelabeled_plates.json"),
+            ("authoring/tissues_visual_map.json", "review/tissues/tissues_visual_map.json"),
+            ("authoring/tissues_reference_batch1.json", "review/tissues/tissues_reference_batch1.json"),
+            ("authoring/tissues_reference_batch1_annotations.json", "review/tissues/tissues_reference_batch1_annotations.json"),
+            ("authoring/tissues_reference_batch2.json", "review/tissues/tissues_reference_batch2.json"),
+            ("authoring/tissues_reference_batch2_annotations.json", "review/tissues/tissues_reference_batch2_annotations.json"),
+            ("authoring/tissues_diagrams.json", "review/tissues/tissues_diagrams.json"),
+            ("authoring/tissues_diagram_annotations.json", "review/tissues/tissues_diagram_annotations.json"),
             ("authoring/tissues_source/license_verification.json", "review/tissues/license_verification.json"),
             ("authoring/tissues_source/asset_sources.json", "review/tissues/asset_sources.json"),
+            ("vendor/diagram-sans-LICENSE.txt", "review/tissues/diagram-sans-LICENSE.txt"),
         ]:
             z.write(ROOT / source_name, target)
+            members.append(target)
+        # Tracked vector masters let an offline reviewer re-rasterise all 18
+        # deterministic candidates; ignored AI PNG masters are intentionally
+        # neither required nor represented as shipped source files.
+        for item in sorted((ROOT / "authoring/tissues_diagrams").glob("*.svg")):
+            target = "review/tissues/diagrams/" + item.name
+            z.write(item, target)
             members.append(target)
 
         cell = review_src / "c9_cell"

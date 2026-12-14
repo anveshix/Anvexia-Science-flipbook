@@ -32,8 +32,8 @@ NATIVE_REGISTER = ROOT / "authoring/tissues_native_plates.json"
 REPORT = ROOT / "docs/PLATE_APPROVAL.md"
 EXPECTED_CHAPTERS = 33
 EXPECTED_SECTIONS = 345
-EXPECTED_PLATES = 404
-EXPECTED_PLATED_SECTIONS = 327
+EXPECTED_PLATES = 419
+EXPECTED_PLATED_SECTIONS = 340
 ALLOWED_SUFFIXES = {".webp", ".png", ".jpg", ".jpeg"}
 DEVANAGARI = lambda s: any("\u0900" <= c <= "\u097f" for c in s)
 
