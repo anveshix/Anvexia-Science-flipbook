@@ -24,7 +24,8 @@ local_file = next(f for f in sorted(f for ss in local["assets"].values() for fil
 studio_file = "rx/c9_tissues_ref_11_botanical_research.webp"
 native_file = "rx/c9_tissues_fig3_15_musculoskeletal.png"
 retired_file = "rx/c9_tissues_3_4_fig34_annual_rings.webp"
-held_native = actual["qualityHold"]["plates"][native_file]
+_fx = json.loads((ROOT / "qa/fixtures/import_plate_fixtures.json").read_text(encoding="utf-8"))
+held_native = _fx["heldNative"]  # real NCERT mirror files were deleted in the December 2026 cleanup; synthetic bytes below
 assert studio_file in actual["assets"][chapter][section]
 help_run = subprocess.run([sys.executable, str(ROOT / "tools/import_realistic_plates.py"), "--help"],
                           capture_output=True, text=True)
@@ -49,8 +50,11 @@ with tempfile.TemporaryDirectory() as tmp:
     store = project / "assets/2d/rx"
     store.mkdir(parents=True)
     (project / "src").mkdir()
-    for f in (local_file, studio_file, native_file, retired_file):
+    for f in (local_file, studio_file):
         shutil.copy2(ROOT / "assets/2d" / f, project / "assets/2d" / f)
+    from PIL import Image  # synthetic stand-ins for the deleted native/retired plates
+    Image.new("RGB", (1000, 1500), (240, 230, 210)).save(project / "assets/2d" / native_file, "PNG")
+    Image.new("RGB", (1408, 768), (200, 210, 220)).save(project / "assets/2d" / retired_file, "WEBP", lossless=True)
     (project / "src/local_illustrations.json").write_text(json.dumps({
         "assets": {chapter: {section: [local_file]}},
         "labels": {local_file: local["labels"][local_file]},
@@ -88,7 +92,8 @@ with tempfile.TemporaryDirectory() as tmp:
             native_file: held_native["plateMeta"],
         },
         "retiredPlates": {retired_file: {
-            **actual["retiredPlates"][retired_file],
+            **_fx["retired"],
+            "bytes": (project / "assets/2d" / retired_file).stat().st_size,
             "sha256": hashlib.sha256((project / "assets/2d" / retired_file).read_bytes()).hexdigest(),
             "bytesPreserved": True,
         }},
@@ -134,7 +139,7 @@ with tempfile.TemporaryDirectory() as tmp:
         assert result["labels"][native_file] == [] and result["plateMeta"][native_file]["prelabeled"] is True
         assert result["credits"][studio_file] == actual["credits"][studio_file]
         assert result["plateMeta"][native_file]["height"] > result["plateMeta"][native_file]["width"]
-        assert (store / Path(retired_file).name).read_bytes() == (ROOT / "assets/2d" / retired_file).read_bytes()
+        assert (store / Path(retired_file).name).read_bytes() == (project / "assets/2d" / retired_file).read_bytes()
 
     def assert_refused(category, expected_plate):
         snapshot = tree_hashes(project)

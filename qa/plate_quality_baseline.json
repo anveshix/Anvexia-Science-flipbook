@@ -103,12 +103,6 @@
       "sha256": "75b6d802c437198ae97443e72d0d615f72a77b7065fd3b94ea789a7c456151c9",
       "width": 1408
     },
-    "rx/balanced_diet.webp": {
-      "bytes": 76776,
-      "height": 768,
-      "sha256": "7246ada128e31f7aafaedfe92b5c72c6c446f6fad35a12591ac86bb2ca2bb391",
-      "width": 1408
-    },
     "rx/balanced_forces_equilibrium.webp": {
       "bytes": 14312,
       "height": 768,
@@ -661,95 +655,17 @@
       "sha256": "36fd6b992c705c556c6b7eac8fc76bc6680ad8bef9ac1802b5969e6ae317b367",
       "width": 1376
     },
-    "rx/c9_tissues_3_10_collenchyma.webp": {
-      "bytes": 160128,
-      "height": 768,
-      "sha256": "3e4e367b0a519e36002236e1870b3173507addbe68d8c1adb9ca21c5d7eeeab4",
-      "width": 1408
-    },
     "rx/c9_tissues_3_10_knee_joint.webp": {
       "bytes": 61402,
       "height": 768,
       "sha256": "6fff05e82f5298ede48ffe6899e84587a884b3f75e1f0e72db5aa65e04fa7b04",
       "width": 1376
     },
-    "rx/c9_tissues_3_11_care_posture_yoga.webp": {
-      "bytes": 59892,
-      "height": 768,
-      "sha256": "4c99c3e91e2216be66caeb084e3c4e1d843a6330e55276c37a941e528f48241b",
-      "width": 1376
-    },
-    "rx/c9_tissues_3_11_sclerenchyma.webp": {
-      "bytes": 176988,
-      "height": 768,
-      "sha256": "98bb3677ca8b90bc3eba140c76da77d578e52b2386e6508df5b602014efaf67b",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_16_blood.webp": {
-      "bytes": 167208,
-      "height": 768,
-      "sha256": "fcbda4c941a4c1d7ea30533dca6932b65b7245279f1ce16e869fd1fb8ed120aa",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_17_bone_cartilage.webp": {
-      "bytes": 232658,
-      "height": 768,
-      "sha256": "4af051ba0c6ab7a597d7ed08c52393af1dcb41bb74adca828c258db7bb2f8b81",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_18_tendon_ligament.webp": {
-      "bytes": 136480,
-      "height": 768,
-      "sha256": "532975883afaa38d6657c39b987bf02f32162eaf087eaea855ac7a6580ffdff7",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_19_skeletal_muscle.webp": {
-      "bytes": 146260,
-      "height": 768,
-      "sha256": "1117f02496ea0d920bc0cd3f8235c5fb72f6f231393af3c01cc9da203a50d38d",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_19_totipotency.webp": {
-      "bytes": 115688,
-      "height": 768,
-      "sha256": "b3a23b54cb3c114e25c20b134f29d1d7e8951771f2a1926d664abd615008f454",
-      "width": 1408
-    },
     "rx/c9_tissues_3_1_cell_to_tissue.webp": {
       "bytes": 96414,
       "height": 768,
       "sha256": "05b3c63d210030006460ddacc2a0f30d85eae6b79a2cff87efaa0c0762e43359",
       "width": 1376
-    },
-    "rx/c9_tissues_3_20_crown_gall.webp": {
-      "bytes": 206808,
-      "height": 768,
-      "sha256": "bd359318879a29c5a460e18a53ca94c74920802a9d6c0668e26c66c60ad0c903",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_20_smooth_muscle.webp": {
-      "bytes": 198822,
-      "height": 768,
-      "sha256": "1539cadbe875187c5cff49b21f6b6b58898b1707d39907d190e3e7696a3b6e30",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_21_cardiac_muscle.webp": {
-      "bytes": 163272,
-      "height": 768,
-      "sha256": "13db4857676bf4dcf2986709bf126e852a1195a234bc1688f00cf50f4898e4a7",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_2_levels_of_organisation.webp": {
-      "bytes": 106968,
-      "height": 768,
-      "sha256": "b08c84cf4cacd6f12966d794716b7bea07a93d3352ba4f22a67ed33e66a600a2",
-      "width": 1376
-    },
-    "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp": {
-      "bytes": 200278,
-      "height": 768,
-      "sha256": "03af9f000eb6ff571f455ba41c23154c9cec122f3b6e517b83f478f481fab497",
-      "width": 1408
     },
     "rx/c9_tissues_3_3_annual_rings.webp": {
       "bytes": 282466,
@@ -774,246 +690,6 @@
       "height": 768,
       "sha256": "efdaaeb9bde92ae561f2f2a67f3bd1afef32dc5eaba4dbc34958444759201ee1",
       "width": 1408
-    },
-    "rx/c9_tissues_3_6_intercalary_meristem.webp": {
-      "bytes": 274392,
-      "height": 768,
-      "sha256": "cd07c900c6e2b635cc030da7e039de87f2ed9d8fbf443950281f65f4f135ab63",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_7_epidermis.webp": {
-      "bytes": 239878,
-      "height": 768,
-      "sha256": "2234a15bb7cd34f2c2979efe68e0f56b6c8cfab32eb12547d0301590530705a7",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_8_fig38_simple_permanent.webp": {
-      "bytes": 153238,
-      "height": 768,
-      "sha256": "8eb80e74c47bd226b4d21825898536a95317ec35deb65f38e68ea14d63a957fd",
-      "width": 1408
-    },
-    "rx/c9_tissues_3_9_parenchyma.webp": {
-      "bytes": 264650,
-      "height": 768,
-      "sha256": "ce9298b7724a6d512f47c6cb30f8fa519f57ea1e84ccf73e2d145f65b07431ea",
-      "width": 1408
-    },
-    "rx/c9_tissues_ch3_opener.jpg": {
-      "bytes": 528240,
-      "height": 880,
-      "sha256": "ebd9649f1e136190a92b9e06036a34e1e3f005b24c7730773aa94d2dd5306bde",
-      "width": 1649
-    },
-    "rx/c9_tissues_fig3_10_tissue_systems.png": {
-      "bytes": 1592934,
-      "height": 1074,
-      "sha256": "5fb7f1230d576f38f1e59e2e14a1794546c44517eabec79ce9642fcc4afb122f",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_11_epithelial_types.png": {
-      "bytes": 1980980,
-      "height": 1000,
-      "sha256": "2434bf4feab53454b20a01e011861e29edd2f6d0dfec72cc4c399a70380aa649",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_12_connective_tissues.png": {
-      "bytes": 1266911,
-      "height": 750,
-      "sha256": "94c0b935143a69bb7b75d990c0ad2e810ecd1d27733af6dafc5ab7c46c4321a4",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_13_muscle_types.png": {
-      "bytes": 1313540,
-      "height": 1000,
-      "sha256": "e4b6c2e8a151e105d28942dc2718c9259765a0520e46f5dc7b94e0db5d8cf788",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_14_neuron.png": {
-      "bytes": 1279217,
-      "height": 1000,
-      "sha256": "743d3abc7f0bc407ddac30a8c79f676893c68397035fd4850117c723037627f0",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_15_musculoskeletal.png": {
-      "bytes": 1405721,
-      "height": 1500,
-      "sha256": "0143f122c1a2d93816ecdc3126b53a1750777225df2a88ce2ec180989350ab1a",
-      "width": 1000
-    },
-    "rx/c9_tissues_fig3_16_joint_types.png": {
-      "bytes": 1593270,
-      "height": 1500,
-      "sha256": "e0f420dea3960f1af532462acb8cf229326d9520548f8dc369001138f31af6b7",
-      "width": 1256
-    },
-    "rx/c9_tissues_fig3_17_indian_dance.jpg": {
-      "bytes": 130046,
-      "height": 261,
-      "sha256": "0f7ed205690d5ebedde06831d196860fbf6261f5810d32df29e976ba0a9641df",
-      "width": 1337
-    },
-    "rx/c9_tissues_fig3_18_surya_namaskar.png": {
-      "bytes": 1000029,
-      "height": 1000,
-      "sha256": "650839ad4ae6ba4f1c6f94012678ed2a14d5b91df3283a898442ae23d6bd4b84",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_19_carrot_regeneration.png": {
-      "bytes": 1474853,
-      "height": 1000,
-      "sha256": "2ae851c491a855c43d6d45664a09a4928eaaa2e3e208aa3d1748ee431cdf2a76",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_1_onion_root_setup.png": {
-      "bytes": 2342239,
-      "height": 1371,
-      "sha256": "b67260e699b6b9e353692259cd3f46ddeff842857cf838bce7e7a1703a2a3b8a",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_20_crown_gall.jpg": {
-      "bytes": 35620,
-      "height": 251,
-      "sha256": "41a3ce8c49b910789efc3fbad8a49630635ae3ed13e99cf07813626511b7b40a",
-      "width": 197
-    },
-    "rx/c9_tissues_fig3_21_jumps.jpg": {
-      "bytes": 27244,
-      "height": 363,
-      "sha256": "2a696fb804977e1a4d0163592bdda7aed599bdd0b72ef1240d64506028b1d8c5",
-      "width": 301
-    },
-    "rx/c9_tissues_fig3_22_debarking.jpg": {
-      "bytes": 60966,
-      "height": 261,
-      "sha256": "74c4d8a842c81a3a79388410343e4f817c4f5987d7e99a48fe7aa18873ac2fc0",
-      "width": 374
-    },
-    "rx/c9_tissues_fig3_23_sugarcane.jpg": {
-      "bytes": 53758,
-      "height": 289,
-      "sha256": "670b609a36757823d5cdc79cd616e72cbccf7da1a674508ac9d90427807a65d8",
-      "width": 368
-    },
-    "rx/c9_tissues_fig3_24_tendon.jpg": {
-      "bytes": 26751,
-      "height": 276,
-      "sha256": "f1b1a01117898e67b00600205a2010a6c8d4668c03736892f6366a84f70d7a76",
-      "width": 245
-    },
-    "rx/c9_tissues_fig3_25_tribal_dance.jpg": {
-      "bytes": 71742,
-      "height": 242,
-      "sha256": "89bb623d58fc13040f3da64e65153a924e31773c630b7800c5174cf590e2e9ae",
-      "width": 566
-    },
-    "rx/c9_tissues_fig3_2_onion_root_graph.jpg": {
-      "bytes": 368097,
-      "height": 724,
-      "sha256": "f8f60aee6c3a0c37c60d3a315ea7ae3240b56ddf4387ab1a66721e28eec13794",
-      "width": 855
-    },
-    "rx/c9_tissues_fig3_3_apical_meristem.png": {
-      "bytes": 1600669,
-      "height": 1500,
-      "sha256": "5abb31645cb9be12d809b9324cfefa142169a61a1f100b47ea942486611072f5",
-      "width": 1000
-    },
-    "rx/c9_tissues_fig3_4_annual_rings.png": {
-      "bytes": 2551305,
-      "height": 1371,
-      "sha256": "89fabcbac698216ec0769721f489c17b835bb16fcc34e9b15b552b812c48f297",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_5_new_branches.png": {
-      "bytes": 1763479,
-      "height": 1500,
-      "sha256": "5216685ac77c6066e794cd2ae5a1f17f01a705c7ac5d4efb4c849dd0ccfc9847",
-      "width": 1294
-    },
-    "rx/c9_tissues_fig3_6_lawn_mowing.jpg": {
-      "bytes": 78043,
-      "height": 383,
-      "sha256": "324be41edc50bc8f2258038db57bcd25c64b77f1a4a8e23dd3acde56c9864ac7",
-      "width": 285
-    },
-    "rx/c9_tissues_fig3_7_sunflower_stem.png": {
-      "bytes": 2551420,
-      "height": 1500,
-      "sha256": "f91d7e5895a21ffdb0d9a68d5991c05eb13b21a9b4a1843fd024776bae63d6ef",
-      "width": 1321
-    },
-    "rx/c9_tissues_fig3_8_simple_permanent.png": {
-      "bytes": 1352148,
-      "height": 652,
-      "sha256": "eb485c85c66b6a6acf9d0abcbe758ced0fb9bba9af2def546c1f3630e8eb6893",
-      "width": 1500
-    },
-    "rx/c9_tissues_fig3_9_vascular_tissue.png": {
-      "bytes": 1547132,
-      "height": 833,
-      "sha256": "d50550e52e1dee494edbb53b4c2a75d290e260fdd67e86d9a9e601e96e891097",
-      "width": 1500
-    },
-    "rx/c9_tissues_scientist_bgl_swamy.jpg": {
-      "bytes": 11571,
-      "height": 221,
-      "sha256": "8b22509ae082ba964d44e2cc24b2627c2c3be3285b7060d71b816f51cce1d6db",
-      "width": 168
-    },
-    "rx/c9_tissues_scientist_fc_steward.jpg": {
-      "bytes": 15792,
-      "height": 219,
-      "sha256": "e540a0522b329e6159a9e394bfcaa561d53077d83f47c21aee62a87dd648d441",
-      "width": 175
-    },
-    "rx/c9_tissues_scientists_anther_culture.jpg": {
-      "bytes": 30680,
-      "height": 234,
-      "sha256": "c4a26d5b9e152f1d58070916b7fd5d366400cba73e43fac4c5bd3ac7a56dcede",
-      "width": 378
-    },
-    "rx/c9_tissues_table3_1_root_growth.jpg": {
-      "bytes": 66526,
-      "height": 232,
-      "sha256": "0774a8957a632cc09c3e951aa9aec19143947b6a9beb160c09c8b0b4aaea6a0f",
-      "width": 1094
-    },
-    "rx/c9_tissues_table3_2_epithelial_functions.jpg": {
-      "bytes": 309025,
-      "height": 801,
-      "sha256": "2753d7326d7e49f5e171a126f660b14d2a6219c1a232fafd6939fb6daa4ae9d4",
-      "width": 1181
-    },
-    "rx/c9_tissues_table3_3_blood_daily_life.jpg": {
-      "bytes": 131951,
-      "height": 397,
-      "sha256": "d10454a0fb1ee03c56ef14c10066b24b7401b646aa52be5b719729cc5eaa50d1",
-      "width": 1087
-    },
-    "rx/c9_tissues_table3_4_connective_actions.jpg": {
-      "bytes": 266276,
-      "height": 772,
-      "sha256": "abc78c32755ab45522f0437dc063756eebb2e326b58696d660e3eb7244db0521",
-      "width": 1101
-    },
-    "rx/c9_tissues_table3_5_body_movements.jpg": {
-      "bytes": 128841,
-      "height": 581,
-      "sha256": "e10927168e665e7aae1b479d50d52fc902d9c85d7455faee5d28a9d736d985d9",
-      "width": 1090
-    },
-    "rx/c9_tissues_table3_6_culture_conditions.jpg": {
-      "bytes": 109493,
-      "height": 295,
-      "sha256": "165ffbe08bea3b096bd0a98aecaf625e0068b0f0395661083fadf56e70a3af2f",
-      "width": 1217
-    },
-    "rx/c9_tissues_table3_7_teak_rings.jpg": {
-      "bytes": 114718,
-      "height": 494,
-      "sha256": "cff82549d4fa31d7011d984a92bd0a3a205a98417eaa2aa8d1044d90385d937e",
-      "width": 1041
     },
     "rx/c9_work_energy_7_1.webp": {
       "bytes": 58828,
@@ -1283,12 +959,6 @@
       "bytes": 26280,
       "height": 768,
       "sha256": "cded628a91d04f31797979f5a92f5ca922eb791215bccc8a8e36e7f155e6ad98",
-      "width": 1408
-    },
-    "rx/controlled_experiment_evidence.webp": {
-      "bytes": 17598,
-      "height": 768,
-      "sha256": "4855a4e31b698213a5de0772491d4ad7bea3ef9b1a91fd5872d4f420f5b88b46",
       "width": 1408
     },
     "rx/conventional_vs_nonconventional.webp": {
@@ -1579,12 +1249,6 @@
       "sha256": "d065711184728011d845b6bc4b96c395b566e74e3d70e61a18561ec016e6301f",
       "width": 1408
     },
-    "rx/focused_testable_question.webp": {
-      "bytes": 19726,
-      "height": 768,
-      "sha256": "c20f1528eb72322d1586b808a164609d85c073ac823dcf378cf38e739b74ae5a",
-      "width": 1408
-    },
     "rx/food_pyramid.webp": {
       "bytes": 95494,
       "height": 768,
@@ -1843,30 +1507,6 @@
       "sha256": "3dc8033a47edd0738021292e90f032f5e26554d3a35a5e3edf4846cf539a0370",
       "width": 1408
     },
-    "rx/local_c9_exploration_1_1.webp": {
-      "bytes": 199612,
-      "height": 768,
-      "sha256": "10c7e49f817b6d42015a4f1f0ae61fbaef6c6cbab3ecc76a583d5ce65988610c",
-      "width": 1408
-    },
-    "rx/local_c9_exploration_1_2.webp": {
-      "bytes": 111716,
-      "height": 768,
-      "sha256": "a7d0590d33b776575ad7d05bad2689a26522b4153a340dbd721a48f799418ba8",
-      "width": 1408
-    },
-    "rx/local_c9_exploration_1_4.webp": {
-      "bytes": 189446,
-      "height": 768,
-      "sha256": "f35c3bf1ea663b5aa1ff16587c22ffb3fdcb6599097c56a2435d85374d6d8f54",
-      "width": 1408
-    },
-    "rx/local_c9_exploration_1_6.webp": {
-      "bytes": 144168,
-      "height": 768,
-      "sha256": "98f6b7765d9a423bc52f71df8f8e8f347276a145eba82fb7b9926219bafa41e4",
-      "width": 1408
-    },
     "rx/local_c9_forces_6_3.webp": {
       "bytes": 42270,
       "height": 768,
@@ -2057,12 +1697,6 @@
       "bytes": 35968,
       "height": 768,
       "sha256": "e72f779cf961236d481c52e4b4fa467aa648891b465f1ebe17bfd6dd751f8437",
-      "width": 1408
-    },
-    "rx/meristematic_tissues.webp": {
-      "bytes": 103254,
-      "height": 768,
-      "sha256": "71cfa81a4194cb0f286bdddc1d3fa64842287b213e6a0ec59acdfd0e01f48861",
       "width": 1408
     },
     "rx/metal_acid.webp": {
@@ -2305,12 +1939,6 @@
       "sha256": "69278853dfb24d9e2aa08b9229eebabf59d3c37d5940acbfb5fb620238e69721",
       "width": 1408
     },
-    "rx/phloem_translocation.webp": {
-      "bytes": 111472,
-      "height": 768,
-      "sha256": "3ef282d3c457b4e032f3480cc931467ebe6d54438aa59586c1df467081b77288",
-      "width": 1408
-    },
     "rx/photosynthesis.webp": {
       "bytes": 109222,
       "height": 768,
@@ -2485,24 +2113,6 @@
       "sha256": "7057530833cf16c20134faa84d96325418703d74739917affdf8cc61dc05d554",
       "width": 1408
     },
-    "rx/science_math_tech_society.webp": {
-      "bytes": 29334,
-      "height": 768,
-      "sha256": "9776030758f079f67ae41a6b85318c5d47efd47a4a898ed33a9e4b681a371428",
-      "width": 1408
-    },
-    "rx/science_observation_patterns.webp": {
-      "bytes": 22824,
-      "height": 768,
-      "sha256": "3456ae2d84a9924ea484c527f518de6ce70494be607a06e6ba3c2fea85d252f1",
-      "width": 1408
-    },
-    "rx/scientific_models_unseen.webp": {
-      "bytes": 33108,
-      "height": 768,
-      "sha256": "f9a399dbc1f03f6b8808b280419b2b4a09c5f2cfdbacf645e6da6ab06161d032",
-      "width": 1408
-    },
     "rx/sea_land_breeze--1.webp": {
       "bytes": 10188,
       "height": 698,
@@ -2543,18 +2153,6 @@
       "bytes": 78144,
       "height": 768,
       "sha256": "db37bb6ec8e1eee7f400ebef5b87433e9046d6d26fce72a59861cc8122414d3e",
-      "width": 1408
-    },
-    "rx/skeleton_joint.webp": {
-      "bytes": 78762,
-      "height": 768,
-      "sha256": "2d19ff60284b76a1ea7833315ddde0044a1cfb27a3e17ee01cef740602c99911",
-      "width": 1408
-    },
-    "rx/skin.webp": {
-      "bytes": 164440,
-      "height": 768,
-      "sha256": "37f2eb9b1c811483237058c650349d29ebe84efca9e98968301e61259994c392",
       "width": 1408
     },
     "rx/solar_panel_and_cooker.webp": {
@@ -2627,12 +2225,6 @@
       "bytes": 23302,
       "height": 768,
       "sha256": "40accff524aa13364d9b92d4d58f44182bbd37bb4378205791879eb6e4e0dfbe",
-      "width": 1408
-    },
-    "rx/tissue_epithelial.webp": {
-      "bytes": 236344,
-      "height": 768,
-      "sha256": "fb0c756745902da17ab4de03ddc38cc15eadd59aef1a72e415540202b9efa4b0",
       "width": 1408
     },
     "rx/tissue_nervous.webp": {

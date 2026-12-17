@@ -2,7 +2,7 @@
 """Fill only missing plate provenance from existing, auditable source classes.
 
 No licence or approval is invented. Existing credit strings are immutable here.
-The generated CREDITS.md appendix indexes every active/held file and all eleven
+The generated CREDITS.md appendix indexes every active plate and all eleven
 reviewed Tissues/Exploration candidate registers without implying human clearance.
 """
 from __future__ import annotations
@@ -116,9 +116,10 @@ def main() -> None:
         f"**{len(register['assets'])}** worlds, plus **{total_sections-plated_sections}** explicit self-contained "
         f"text/exercise sections (**{total_sections}** total section policies; **0 unresolved visual holds**); "
         "every active plate has a `credits` entry.",
-        f"- Native NCERT Tissues mirrors: **0 active / {len(native)} inactive quality holds**. Any future "
-        f"reactivation still has publication gate **{rights['publicationStatus']}**. Hariom's Apache-2.0 "
-        "repository licence covers code, not extracted NCERT images; Litmus grants no repository image licence.", "",
+        f"- Native NCERT Tissues mirrors: **0 active / {len(native)} deleted from runtime storage**; their "
+        f"source/page evidence remains text-only. Any future reactivation still has publication gate "
+        f"**{rights['publicationStatus']}**. Hariom's Apache-2.0 repository licence covers code, not extracted "
+        "NCERT images; Litmus grants no repository image licence.", "",
         f"#### Upstream imports without an asset-specific upstream rights statement ({len(upstream_notice_files)})", "",
         "Each is recorded verbatim as: “Imported from `anveshix/ifinite-horizon`; upstream "
         "asset-specific rights not stated.” Confirm distribution rights before publication.", "",
@@ -172,10 +173,10 @@ def main() -> None:
                   for row in batch["items"]], "",
             ]
     appendix += [
-        f"#### Inactive byte-preserved native NCERT Tissues quality hold ({len(native)})", "",
-        "Source bytes, dimensions and SHA-256 values are verified by `tools/sync_visual_plates.py` and "
-        "`qa/tissues_native_register.py`. These mirrors are syllabus/audit evidence only, never active reader art. "
-        "Teacher review and owner distribution clearance remain separate, unclaimed gates.", "",
+        f"#### Deleted native NCERT Tissues mirror records ({len(native)}; text-only)", "",
+        "The extracted mirror files were deleted from `assets/2d/rx`; source/page/right-status evidence remains in "
+        "`authoring/tissues_native_plates.json` and `authoring/tissues_source/`. They are not active reader art. "
+        "Teacher review is PENDING and owner distribution clearance remains REQUIRED before any future reactivation.", "",
         "| Plate | NCERT Ch. 3 source | Printed page | Extraction mirror |", "|---|---|---:|---|",
     ]
     for row in native:
@@ -184,17 +185,24 @@ def main() -> None:
         appendix.append(f"| `{row['file']}` | {row['sourceLabel']} | {row['printedPage']} | `{mirror}` |")
     appendix += [
         "", f"#### Explicitly retired chapter-exclusive plates ({len(register.get('retiredPlates') or {})})", "",
-        "These files are inactive but byte-preserved for audit/rollback; their original notices above still apply. "
-        "Nine generic Exploration drafts are inactive byte-preserved holds; Chapter 1 printed pagination is UNVERIFIED because only text chunks were retrieved. "
-        "Four rejected Batch-1 v1 masters (sclerenchyma, phloem, skeletal muscle and anther culture) were never "
-        "integrated; their separately reviewed Batch-2 v2 replacements are indexed above. `rx/tissue_epithelial.webp` "
-        "remains inactive as well.", "",
+        "Retired/withheld image files were deleted from `assets/2d/rx`; text-only provenance and review history "
+        "remains in authoring registers. Nine generic Exploration drafts and 36 NCERT mirrors are not shipped. "
+        "Chapter 1 printed pagination is UNVERIFIED because only text chunks were retrieved. Four rejected Batch-1 v1 "
+        "masters (sclerenchyma, phloem, skeletal muscle and anther culture) were never integrated; their separately "
+        "reviewed Batch-2 v2 replacements are indexed above. `rx/tissue_epithelial.webp` is also absent.", "",
         "| Retired plate | Former placement(s) | Replacement plate(s) |", "|---|---|---|",
     ]
     for fname, row in sorted((register.get("retiredPlates") or {}).items()):
         former = ", ".join(f"`{p}`" for p in row["formerPlacements"]) or "review candidate — never integrated"
         replacements = ", ".join(f"`{p}`" for p in row["replacementPlates"]) or "held without replacement"
         appendix.append(f"| `{fname}` | {former} | {replacements} |")
+    appendix += [
+        "", f"#### Active plate credits ({len(active)})", "",
+        "| Active file | Recorded credit and provenance |", "|---|---|",
+        *[f"| `{fname}` | {register['credits'][fname]} |" for fname in sorted(active)], "",
+    ]
+    assert all("\\n" not in register["credits"][fname] and "|" not in register["credits"][fname]
+               for fname in active), "active credit text must be single-line and table-safe"
     appendix += ["", END]
 
     text = CREDITS.read_text(encoding="utf-8")
@@ -203,13 +211,13 @@ def main() -> None:
         f"Shared single-copy WebP/PNG/JPEG plates at verified native dimensions cover **{total_sections} / {total_sections}** "
         f"section policies across 33 worlds (**{len(active)}** active plates: {plated_sections} plated sections + "
         f"{total_sections-plated_sections} explicit text-only; **{len(register.get('retiredPlates') or {})}** "
-        "byte-preserved retirements). Geometry/provenance coverage is technical QA, not approval:",
+        "retired runtime records; retired/withheld media files are deleted). Geometry/provenance coverage is technical QA, not approval:",
         text, count=1)
     assert f"**{len(active)}** active plates" in text
     text, replaced = re.subn(
         r"^- (?:\d+|Eleven|Eight) (?:additional |active )?AI-generated local drafts[^\n]*",
         f"- {len(active_local)} active AI-generated local drafts (`rx/local_*`), with mappings and bilingual hotspots "
-        "in `src/local_illustrations.json`; inactive held drafts remain indexed in the retirement table below.",
+        "in `src/local_illustrations.json`; superseded local draft media are removed from the runtime store.",
         text, count=1, flags=re.MULTILINE)
     assert replaced == 1, "Could not update local-draft provenance summary"
     new_upstream = (
@@ -243,8 +251,8 @@ def main() -> None:
         for path, encoded in outputs:
             path.write_text(encoded, encoding="utf-8")
     print(f"{'PASS' if check else 'Plate provenance reconciled'}: filled {len(missing)} empty credits; "
-          f"{len(before)} existing credits unchanged; {len(active)} active, {len(native)} native holds and "
-          f"{len(register.get('retiredPlates') or {})} retirements indexed; drift={len(drift)}")
+          f"{len(before)} existing credits unchanged; {len(active)} active, {len(native)} deleted native mirror records and "
+          f"{len(register.get('retiredPlates') or {})} retired runtime records; drift={len(drift)}")
 
 
 if __name__ == "__main__":

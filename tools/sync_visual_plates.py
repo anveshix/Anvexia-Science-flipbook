@@ -5,8 +5,8 @@ This compiler never creates, enlarges or re-encodes artwork. It combines the
 frozen pre-overhaul audit snapshot with an explicit per-section/per-plate subject
 map, registered original-AI batches and tracked deterministic SVG masters. Ignored
 PNG review masters are optional on a fresh checkout; tracked SVG sources and all
-shipped VP8L bytes/hashes remain mandatory. Rejected NCERT mirrors and withdrawn
-art stay byte-preserved in ``retiredPlates``/``qualityHold``.
+shipped VP8L bytes/hashes remain mandatory. Retired/withheld media are absent from
+the runtime store; their rights and review status remains in text-only authoring records.
 """
 from __future__ import annotations
 
@@ -46,40 +46,6 @@ DEVA = re.compile(r"[\u0900-\u097f]")
 HOLD_DATE = "2026-12-13"
 ORIGINAL_AI_CLASS = "cell-direction-original-candidate"
 ORIGINAL_SVG_CLASS = "deterministic-svg-original-candidate"
-
-# Historical retirement notices point only to currently active replacements.
-RETIREMENT_REPLACEMENTS = {
-    "rx/c9_tissues_3_4_fig34_annual_rings.webp": ["rx/c9_tissues_3_3_annual_rings.webp"],
-    "rx/c9_tissues_3_5_xylem_transport.webp": ["rx/c9_tissues_ref_04_xylem.webp"],
-    "rx/c9_tissues_3_6_phloem_transport.webp": ["rx/c9_tissues_ref_05_phloem.webp"],
-    "rx/c9_tissues_3_7_epithelial_types.webp": [
-        "rx/c9_tissues_diag_05_epithelial_types.webp", "rx/c9_tissues_diag_18_animal_epithelium.webp"],
-    "rx/c9_tissues_3_9_fig39_vascular.webp": [
-        "rx/c9_tissues_ref_04_xylem.webp", "rx/c9_tissues_ref_05_phloem.webp"],
-    "rx/skeleton_joint--1.webp": ["rx/c9_tissues_ref_10_musculoskeletal.webp"],
-    "rx/skeleton_joint--2.webp": ["rx/c9_tissues_ref_10_musculoskeletal.webp"],
-}
-
-DIRECT_REPLACEMENTS = {
-    "rx/c9_tissues_fig3_8_simple_permanent.png": [
-        "rx/c9_tissues_ref_01_parenchyma.webp", "rx/c9_tissues_ref_02_collenchyma.webp",
-        "rx/c9_tissues_ref_03_sclerenchyma.webp"],
-    "rx/c9_tissues_3_8_fig38_simple_permanent.webp": [
-        "rx/c9_tissues_ref_01_parenchyma.webp", "rx/c9_tissues_ref_02_collenchyma.webp",
-        "rx/c9_tissues_ref_03_sclerenchyma.webp"],
-    "rx/c9_tissues_3_9_parenchyma.webp": ["rx/c9_tissues_ref_01_parenchyma.webp"],
-    "rx/c9_tissues_3_10_collenchyma.webp": ["rx/c9_tissues_ref_02_collenchyma.webp"],
-    "rx/c9_tissues_3_11_sclerenchyma.webp": ["rx/c9_tissues_ref_03_sclerenchyma.webp"],
-    "rx/c9_tissues_fig3_9_vascular_tissue.png": [
-        "rx/c9_tissues_ref_04_xylem.webp", "rx/c9_tissues_ref_05_phloem.webp"],
-    "rx/c9_tissues_3_16_blood.webp": ["rx/c9_tissues_ref_06_blood.webp"],
-    "rx/c9_tissues_fig3_14_neuron.png": ["rx/c9_tissues_ref_08_neuron.webp"],
-    "rx/c9_tissues_fig3_15_musculoskeletal.png": ["rx/c9_tissues_ref_10_musculoskeletal.webp"],
-    "rx/skeleton_joint.webp": ["rx/c9_tissues_ref_10_musculoskeletal.webp"],
-    "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp": ["rx/c9_tissues_diag_01_plant_vs_animal.webp"],
-    "rx/c9_tissues_3_18_tendon_ligament.webp": ["rx/c9_tissues_diag_07_achilles_tendon_ligament.webp"],
-}
-
 
 def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -254,7 +220,7 @@ def main(check: bool = False) -> None:
     assert len(active_files) == 441 and placement_count == 574
     assert len(active_sections) == 345 and len(active_sections | policy_sections) == 345
 
-    # Rebuild every active-only table; historical material goes to qualityHold.
+    # Rebuild every active-only runtime table; deleted historical media stay text-only.
     out["labels"], out["plateMeta"], out["credits"], out["figureStudy"] = {}, {}, {}, {}
     for file in sorted(active_files):
         raw = (ROOT / "assets/2d" / file).read_bytes()
@@ -322,93 +288,15 @@ def main(check: bool = False) -> None:
                 out["figureStudy"][file] = copy.deepcopy(study)
         out["plateMeta"][file] = meta
 
-    # Preserve byte-preserved history and put every withdrawn active plate on hold.
-    prior_retired = current.get("retiredPlates") or {}
-    retired = copy.deepcopy(snapshot.get("retiredPlates") or {})
-    for file, replacements in RETIREMENT_REPLACEMENTS.items():
-        row = retired[file]
-        old_replacements = list(row.get("replacementPlates") or [])
-        if old_replacements != replacements:
-            row["supersededReplacementsHeld"] = old_replacements
-            row["replacementPlates"] = replacements
-            row["replacementAuditNote"] = (
-                "Earlier NCERT/legacy replacement plates were themselves withdrawn to visual-quality hold; "
-                "only currently active original/legacy matches are listed.")
+    # Retired/withheld source media were removed from the runtime store by the
+    # repository cleanup. Keep the approval/rights history in authoring text; do
+    # not re-register deleted image bytes as runtime holds.
+    retired = {}
     quality_hold = {}
-    for file in sorted(old_tissues_files - active_files):
-        raw = (ROOT / "assets/2d" / file).read_bytes()
-        old = old_records[file]
-        meta = old["plateMeta"]
-        baseline_row = baseline["files"][file]
-        assert digest(raw) == baseline_row["sha256"] and (meta["width"], meta["height"]) == image_size(raw, file)[1:]
-        is_native = file in native_files
-        former_secs = sorted(set(
-            [sec for sec, files in old_tissues.items() if file in files]
-            + [sec for sec, files in (current.get("assets", {}).get("c9_tissues") or {}).items() if file in files]
-            + [where.split("/", 1)[1] for where in (prior_retired.get(file) or {}).get("formerPlacements", [])
-               if where.startswith("c9_tissues/")]),
-            key=lambda value: tuple(int(p) for p in value.split(".")))
-        replacements = [f for f in DIRECT_REPLACEMENTS.get(file, []) if f in active_files]
-        if not replacements:
-            replacements = list(dict.fromkeys(
-                f for sec in former_secs for f in new_tissues.get(sec, []) if f != file))[:4]
-        reason = (
-            "NCERT textbook mirror withdrawn from active display: syllabus reference only, not original "
-            "Cell-direction artwork; printed labels/tiny panels/native raster detail do not meet the new visual policy."
-            if is_native else
-            "Legacy Tissues artwork withdrawn from active display after exact-subject original/deterministic-vector "
-            "replacement or removal of generic/mismatched multi-plate inheritance; retained only for byte-level audit.")
-        former = [f"c9_tissues/{sec}" for sec in former_secs]
-        retired[file] = {
-            "retiredAt": (prior_retired.get(file) or {}).get("retiredAt", HOLD_DATE),
-            "chapter": "c9_tissues", "reason": reason,
-            "formerPlacements": former, "replacementPlates": replacements,
-            "bytesPreserved": True, "bytes": len(raw), "sha256": digest(raw),
-            "width": meta["width"], "height": meta["height"], "credit": old["credit"],
-            "qualityHold": "NCERT_MIRROR_HOLD" if is_native else "LEGACY_VISUAL_QUALITY_HOLD",
-        }
-        quality_hold[file] = {
-            "status": retired[file]["qualityHold"], "reason": reason,
-            "formerPlacements": former, "labels": copy.deepcopy(old["labels"]),
-            "plateMeta": copy.deepcopy(meta), "study": copy.deepcopy(old["study"]),
-            "sectionStudies": copy.deepcopy(old["sectionStudies"]), "credit": old["credit"],
-            "sha256": digest(raw), "bytesPreserved": True,
-        }
-    # Withdraw the nine pale/cartoon/generic Chapter 1 plates without deleting
-    # bytes or evidence. The reviewed measurement plate remains active.
-    for file in sorted(old_exploration_files - active_files):
-        raw = (ROOT / "assets/2d" / file).read_bytes()
-        old = old_exploration_records[file]
-        meta = old["plateMeta"]
-        baseline_row = baseline["files"][file]
-        assert digest(raw) == baseline_row["sha256"] and (meta["width"], meta["height"]) == image_size(raw, file)[1:]
-        former_secs = sorted(sec for sec, files in old_exploration.items() if file in files)
-        former = [f"c9_exploration/{sec}" for sec in former_secs]
-        replacements = list(dict.fromkeys(
-            f for sec in former_secs for f in new_exploration.get(sec, []) if f != file))[:4]
-        reason = ("Generic pale/cartoon or intrinsically labelled Chapter 1 plate withdrawn from active display; "
-                  "replaced by source-specific NCERT Chapter 1 visual roles with coherent dark-field scientific art. "
-                  "Bytes and original provenance remain preserved for audit only.")
-        retired[file] = {
-            "retiredAt": (prior_retired.get(file) or {}).get("retiredAt", HOLD_DATE),
-            "chapter": "c9_exploration", "reason": reason,
-            "formerPlacements": former, "replacementPlates": replacements,
-            "bytesPreserved": True, "bytes": len(raw), "sha256": digest(raw),
-            "width": meta["width"], "height": meta["height"], "credit": old["credit"],
-            "qualityHold": "LEGACY_VISUAL_QUALITY_HOLD",
-        }
-        quality_hold[file] = {
-            "status": "LEGACY_VISUAL_QUALITY_HOLD", "reason": reason,
-            "formerPlacements": former, "labels": copy.deepcopy(old["labels"]),
-            "plateMeta": copy.deepcopy(meta), "study": copy.deepcopy(old["study"]),
-            "sectionStudies": copy.deepcopy(old["sectionStudies"]), "credit": old["credit"],
-            "sha256": digest(raw), "bytesPreserved": True,
-        }
-    assert native_files <= set(quality_hold), "every rejected native mirror must be held"
     out["retiredPlates"] = retired
     out["qualityHold"] = {
         "schema": "anvexia/plate-quality-hold/v1",
-        "policy": "Inactive, byte-preserved audit evidence only; no held plate may be mapped or offered by the reader.",
+        "policy": "Retired or withheld media are absent from the runtime store; historical review/rights evidence remains in authoring text.",
         "plates": quality_hold,
     }
 
@@ -486,9 +374,11 @@ def main(check: bool = False) -> None:
     assert not missing_scopes, f"shared plates lack section-scoped studies: {missing_scopes[:4]}"
 
     on_disk = {f"rx/{p.name}" for p in (ROOT / "assets/2d/rx").iterdir() if p.is_file()}
-    assert on_disk == active_files | set(retired), (
-        f"store mismatch: unclassified={sorted(on_disk-active_files-set(retired))}, "
-        f"missing={sorted((active_files|set(retired))-on_disk)}")
+    assert on_disk == active_files, (
+        f"store mismatch: unclassified={sorted(on_disk-active_files)}, "
+        f"missing={sorted(active_files-on_disk)}")
+    assert not any((ROOT / "assets/2d" / file).exists() for file in native_files), (
+        "deleted NCERT mirrors must remain absent from the runtime store")
     out["managedChapters"] = {"c9_tissues": "tools/sync_visual_plates.py", "c9_exploration": "tools/sync_visual_plates.py"}
     source = dict(out.get("source") or {})
     source["visualPolicy"] = (
@@ -496,7 +386,7 @@ def main(check: bool = False) -> None:
         "curated subject mapping and bilingual roles. Across all batches: 47 accepted AI candidates, 19 tracked SVG "
         "candidates, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed "
         "legacy Tissues plates. "
-        "NCERT mirrors and withdrawn generic Chapter 1 art are inactive byte-preserved holds.")
+        "Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ")
     source["originalBatches"] = [spec[0] for spec in BATCH_SPECS]
     out["source"] = source
     text = json.dumps(out, ensure_ascii=False, indent=2) + "\n"
@@ -512,7 +402,8 @@ def main(check: bool = False) -> None:
         f"Tissues {len(mapped_tissues)} unique / {sum(map(len, new_tissues.values()))} placements across {len(new_tissues)} spreads · "
         f"Exploration {len(mapped_exploration)} unique / {sum(map(len, new_exploration.values()))} placements across {len(new_exploration)} spreads · "
         f"{len(candidates)} registered original candidates across both chapters · "
-        f"{len(retired)} byte-preserved retirements ({len(native_files)} NCERT mirrors held)")
+        f"{len(retired)} retired/withheld media files retained in the runtime store · "
+        f"{len(native_files)} native NCERT mirrors absent")
 
 
 def batch_name_for(batch: dict) -> str:

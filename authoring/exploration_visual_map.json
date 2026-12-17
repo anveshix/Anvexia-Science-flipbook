@@ -2,7 +2,7 @@
   "schema": "anvexia/exploration-visual-map/v1",
   "chapter": "c9_exploration",
   "source": "NCERT Exploration Class IX Chapter 1, iesc101.pdf (concepts and sequence only; no NCERT artwork copied)",
-  "policy": "Six expanded source-ordered spreads. Generic pale/cartoon plates are inactive byte-preserved holds. Every retained or shared plate has a section-scoped bilingual role; every multi-plate spread is a purposeful cycle, not a collage.",
+  "policy": "Six expanded source-ordered spreads. Generic pale/cartoon draft media are deleted and are not runtime holds; their review history is text-only. Every retained or shared plate has a section-scoped bilingual role; every multi-plate spread is a purposeful cycle, not a collage.",
   "plateSubjects": {
     "rx/c9_tissues_ref_11_botanical_research.webp": [
       "careful_observation_and_recording"

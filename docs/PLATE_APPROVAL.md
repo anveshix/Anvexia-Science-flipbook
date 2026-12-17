@@ -7,17 +7,17 @@ Owner approval is retained for **375 byte-identical** previously approved plates
 ## Independent review tracks
 
 - **Technical QA:** file decode, native dimensions/metadata, unique hash, active section mapping, bilingual labels in each plate's own label space, and provenance.
-- **Historical native pixel-overlay QA:** all 36 Tissues NCERT mirrors and 175 anchors remain in inactive byte-preserved quality hold; zero are offered by the reader. Historical technical review is not teacher sign-off.
+- **Historical native pixel-overlay QA:** source/page records for all 36 Tissues NCERT mirrors and 175 anchors remain as text-only audit evidence; all extracted mirror files were deleted. Historical technical review is not teacher sign-off.
 - **Teacher/subject approval:** PENDING for all 441 plates; technical or owner approval has never certified scientific or medical review.
-- **Distribution clearance:** 0 native mirrors are active; 36 held NCERT mirrors would still REQUIRE owner clearance before any reactivation. A code licence is not an image licence.
-- **Retirements:** 75 byte-preserved files remain on disk for audit but are not active reader plates and are not counted as approved.
+- **Distribution clearance:** 0 native mirrors are active; 36 historical NCERT mirror records remain text-only. Any future re-extraction/reactivation still REQUIRES owner distribution clearance. A code licence is not an image licence.
+- **Retirements:** 0 retired media files are retained in the runtime store; all retired/withheld images have been deleted.
 
 ## Automated checks
 
 | Check | Result |
 | --- | --- |
 | `decodeAndDimensions` | PASS — 441 plates match plateMeta |
-| `uniqueContent` | PASS — 441 unique active SHA-256; 75 retired excluded |
+| `uniqueContent` | PASS — 441 unique active SHA-256; 0 retired excluded |
 | `sectionMapping` | PASS — 33 chapters / 345 section policies (345 plated + 0 hold/text) |
 | `bilingualLabels` | PASS — 2045 external-arrow labels, all with Devanagari Hindi; 10 pre-labelled plates suppressed |
 | `labelGeometry` | PASS — all external-arrow anchors inside native label space; historical boxes audit-only; zero on-art runtime labels |
@@ -79,4 +79,4 @@ python3 qa/visual_quality_guard.py       # frozen bytes, lossless candidates, pr
 python3 qa/tissues_native_register.py     # historical 36/175 evidence + zero-active hold guard
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `29315e269e4bad011195fb3104cf005d1f2f05fbe8272bd82e1b7921eeb690f9`).
+Register: `src/plate_approval.json` (SHA-256 `84d8e343969b605d7cb4b13ddbb37b5ea818032fd86ebfa9fcb4e4570e52ea72`).

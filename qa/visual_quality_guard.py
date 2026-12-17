@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Fail-closed visual non-regression, provenance and subject-pairing guard.
 
-The frozen baseline prevents silent byte/dimension degradation of every plate
-that existed at f81cb2d. Withdrawn files must remain byte-preserved holds. New
-active plates must belong to one of eleven reviewed candidate registers: forty-seven
-AI originals with optional local PNG review masters, or nineteen deterministic
-SVGs whose vector masters are tracked and mandatory. Chromium independently
-proves decoded RGB/RGBA hashes; native-detail gates are declared per plate.
+The frozen baseline prevents silent byte/dimension degradation of every retained
+plate that existed at f81cb2d. Retired/withheld media remain absent from the runtime
+store, with historical rights/review evidence kept as text. New active plates must
+belong to one of eleven reviewed candidate registers: forty-seven AI originals with
+optional local PNG review masters, or nineteen deterministic SVGs whose vector
+masters are tracked and mandatory. Chromium independently proves decoded RGB/RGBA
+hashes; native-detail gates are declared per plate.
 """
 from __future__ import annotations
 
@@ -89,15 +90,24 @@ def verify(data: dict, read_bytes=None) -> list[str]:
 
     active = {f for group in data.get("assets", {}).values() for files in group.values() for f in files}
     retired = data.get("retiredPlates") or {}
+    quality_holds = (data.get("qualityHold") or {}).get("plates") or {}
     meta_all = data.get("plateMeta") or {}
     labels = data.get("labels") or {}
-    check(not (active & set(retired)), "retired/held plate remains active")
+    check(not retired and not quality_holds,
+          "retired/withheld media must remain deleted from the runtime registry")
     check(not (active & native), "one or more NCERT native mirrors were reactivated")
-    check(native <= set(retired), "not every native NCERT mirror is retired")
+    for file in native:
+        try:
+            read_bytes("assets/2d/" + file)
+        except OSError:
+            continue
+        errors.append(f"deleted NCERT native mirror is back on disk: {file}")
     check(set(meta_all) == active and set(labels) == active, "active/meta/label key sets differ")
+    check(set(baseline["files"]) <= active,
+          "frozen baseline includes a retired plate; remove it with its source bytes rather than restoring a hold")
 
-    # Every historical plate is either byte-identical active or an explicit,
-    # byte-identical retirement. A same-name re-encode cannot slip through.
+    # Retained baseline plates must remain byte-identical and at their original
+    # dimensions. Deleted retirement media are deliberately absent from baseline.
     for file, row in baseline["files"].items():
         rel = "assets/2d/" + file
         try:
@@ -105,17 +115,9 @@ def verify(data: dict, read_bytes=None) -> list[str]:
         except OSError:
             errors.append(f"missing protected bytes: {file}")
             continue
-        if file in active:
-            if sha(raw) != row["sha256"] or len(raw) != row["bytes"]:
-                errors.append(f"frozen active plate bytes changed (possible re-encode/degradation): {file}")
-                continue
-        else:
-            held = retired.get(file)
-            if not held or not held.get("bytesPreserved"):
-                errors.append(f"baseline plate disappeared without byte-preserved hold: {file}")
-                continue
-            if held.get("sha256") != row["sha256"] or sha(raw) != row["sha256"]:
-                errors.append(f"quality-hold bytes/hash drift: {file}")
+        if sha(raw) != row["sha256"] or len(raw) != row["bytes"]:
+            errors.append(f"frozen active plate bytes changed (possible re-encode/degradation): {file}")
+            continue
         try:
             _kind, width, height = image_size(raw, file)
             if (width, height) != (row["width"], row["height"]):
@@ -322,7 +324,7 @@ def self_tests(data: dict) -> None:
     expect("Cell byte drift", lambda _d: None, "frozen active plate bytes changed",
            lambda rel: original_reader(rel) + b" " if rel == "assets/2d/" + cell else original_reader(rel))
     pre = next(iter(load("authoring/prelabeled_plates.json")["plates"]))
-    expect("pre-labelled duplication", lambda d: d["labels"].__setitem__(pre, copy.deepcopy(d["qualityHold"]["plates"][next(iter(d["qualityHold"]["plates"]))]["labels"])),
+    expect("pre-labelled duplication", lambda d: d["labels"].__setitem__(pre, copy.deepcopy(next(v for k, v in d["labels"].items() if v and k != pre))),
            "pre-labelled artwork has duplicate runtime labels")
     native = next(iter(load("authoring/tissues_native_plates.json")["plates"]))
     expect("NCERT mirror reactivation", lambda d: d["assets"]["c9_tissues"]["3.14"].__setitem__(0, native),
@@ -359,9 +361,11 @@ def main() -> int:
         return 1
     self_tests(data)
     active = {f for group in data["assets"].values() for files in group.values() for f in files}
-    print(f"PASS visual_quality_guard: {len(active)} active plates · 443 baseline plates byte-frozen or held · "
-          "66 native lossless original candidates (47 AI + 19 tracked SVG), 12 rejected holds + 1 scope deferral · 36 NCERT mirrors inactive · "
-          "10 active pre-labelled plates runtime-clean (18 including held evidence) · 58/58 Tissues + 6/6 Exploration spreads plated")
+    baseline_count = len(load("qa/plate_quality_baseline.json")["files"])
+    print(f"PASS visual_quality_guard: {len(active)} active plates · {baseline_count} retained baseline plates byte-frozen · "
+          "66 native lossless original candidates (47 AI + 19 tracked SVG), 12 rejected holds + 1 scope deferral · "
+          "36 NCERT mirrors deleted and absent · 10 active pre-labelled plates runtime-clean · "
+          "58/58 Tissues + 6/6 Exploration spreads plated")
     return 0
 
 

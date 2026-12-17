@@ -96,10 +96,9 @@ def verify(prior: dict[str, dict]) -> dict:
     active, disk_names = set(placed), set(on_disk)
     assert len(active) == EXPECTED_PLATES, f"expected {EXPECTED_PLATES} active plates, got {len(active)}"
     assert active <= disk_names, f"missing active files {sorted(active - disk_names)[:5]}"
-    assert not (active & native_files) and native_files <= retired and native_files <= set(held), "all 36 NCERT mirrors must be inactive holds"
-    assert disk_names - active == retired, (
-        f"unmapped disk files must equal retiredPlates: extra={sorted((disk_names-active)-retired)}, "
-        f"missing_retired={sorted(retired-(disk_names-active))}")
+    assert not (active & native_files) and not (native_files & disk_names), "NCERT mirrors were deleted in the December 2026 cleanup; none may be active or on disk"
+    assert disk_names == active and not retired, (
+        f"retired plates were deleted: unmapped disk files={sorted(disk_names-active)[:5]}, retiredPlates={sorted(retired)[:5]}")
 
     plates, hashes = [], {}
     label_total = 0
@@ -175,13 +174,13 @@ def verify(prior: dict[str, dict]) -> dict:
     approved_count = sum(p["review"]["ownerApproval"] == "APPROVED" for p in plates)
     return {
         "schema": "anvexia/plate-approval/v3",
-        "scope": "All active realistic raster plates offered by the reader; byte-preserved quality holds are excluded.",
+        "scope": "All active realistic raster plates offered by the reader; retired/withheld media are deleted from the runtime store.",
         "approvalPolicy": (
             "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval "
             "is carried forward only when SHA-256 is unchanged. New/changed plates remain PENDING."
         ),
         "nativeSourceNotice": (
-            "The 36 historical Tissues NCERT mirrors are inactive byte-preserved quality holds. Their pixel-overlay "
+            "The 36 historical Tissues NCERT mirrors were deleted from disk in the December 2026 cleanup (text register only). Their pixel-overlay "
             "technical QA is retained as history; teacher approval is PENDING and owner distribution clearance would "
             "still be REQUIRED before any reactivation."
         ),
@@ -232,14 +231,14 @@ def render_report(register: dict, register_sha256: str) -> str:
         "## Independent review tracks", "",
         "- **Technical QA:** file decode, native dimensions/metadata, unique hash, active section mapping, "
         "bilingual labels in each plate's own label space, and provenance.",
-        "- **Historical native pixel-overlay QA:** all 36 Tissues NCERT mirrors and 175 anchors remain in inactive "
-        "byte-preserved quality hold; zero are offered by the reader. Historical technical review is not teacher sign-off.",
+        "- **Historical native pixel-overlay QA:** source/page records for all 36 Tissues NCERT mirrors and 175 anchors "
+        "remain as text-only audit evidence; all extracted mirror files were deleted. Historical technical review is not teacher sign-off.",
         f"- **Teacher/subject approval:** PENDING for all {s['teacherApprovalPending']} plates; technical "
         "or owner approval has never certified scientific or medical review.",
-        f"- **Distribution clearance:** {s['activeNativePlates']} native mirrors are active; {s['nativeHeldPlates']} held "
-        "NCERT mirrors would still REQUIRE owner clearance before any reactivation. A code licence is not an image licence.",
-        f"- **Retirements:** {s['retiredPlates']} byte-preserved files remain on disk for audit but are "
-        "not active reader plates and are not counted as approved.", "",
+        f"- **Distribution clearance:** {s['activeNativePlates']} native mirrors are active; {s['nativeHeldPlates']} "
+        "historical NCERT mirror records remain text-only. Any future re-extraction/reactivation still REQUIRES owner "
+        "distribution clearance. A code licence is not an image licence.",
+        f"- **Retirements:** {s['retiredPlates']} retired media files are retained in the runtime store; all retired/withheld images have been deleted.", "",
         "## Automated checks", "", "| Check | Result |", "| --- | --- |",
     ]
     for name, result in register["checks"].items():

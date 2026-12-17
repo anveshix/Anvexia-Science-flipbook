@@ -16,18 +16,13 @@ Full verbatim license texts for all bundled libraries and fonts are embedded ins
 
 ## 2D teaching plates (`assets/2d/rx/`)
 
-Shared single-copy WebP/PNG/JPEG plates at verified native dimensions cover **345 / 345** section policies across 33 worlds (**441** active plates: 345 plated sections + 0 explicit text-only; **75** byte-preserved retirements). Geometry/provenance coverage is technical QA, not approval:
+Shared single-copy WebP/PNG/JPEG plates at verified native dimensions cover **345 / 345** section policies across 33 worlds (**441** active plates: 345 plated sections + 0 explicit text-only; **0** retired runtime records; retired/withheld media files are deleted). Geometry/provenance coverage is technical QA, not approval:
 - Upstream references from `anveshix/ifinite-horizon` (`main`) are imported by `tools/import_realistic_plates.py`; 157 active plates without asset-specific upstream rights text carry an explicit rights-not-stated notice in the generated index below. Existing asset-specific third-party and in-repo notices remain authoritative where recorded.
-- 73 bespoke 3D & studio plates authored in-repo (`tools/plates_73/`).
-- 7 active AI-generated local drafts (`rx/local_*`), with mappings and bilingual hotspots in `src/local_illustrations.json`; inactive held drafts remain indexed in the retirement table below.
-- Nine Ch 9 plates (`rx/c9_atomic_9_1 … 9_9`), ten Ch 10 plates (`rx/c10_sound_10_1 … 10_10`) and the 72 earlier Class IX chapter plates (`rx/c9_cell_2_1_hooke_microscope.webp`, `rx/c9_cell_2_2_plant_animal_cell.webp`, `rx/c9_cell_2_3_prokaryote_eukaryote.webp`, `rx/c9_cell_2_4_plasma_membrane.webp`, `rx/c9_cell_2_5_cell_wall_vacuole.webp`, `rx/c9_cell_2_6_nucleus_chromosomes.webp`, `rx/c9_cell_2_7_mitochondria_chloroplast.webp`, `rx/c9_cell_2_8_er_golgi_lysosome.webp`, `rx/c9_cell_2_9_cell_division.webp`, `rx/c9_cell_2_10_biomolecules.webp`, `rx/c9_cell_2_11_division_cancer.webp`, `rx/c9_tissues_3_1_cell_to_tissue.webp`, `rx/c9_tissues_3_2_levels_of_organisation.webp`, `rx/c9_tissues_3_3_meristem_tips.webp`, `rx/c9_tissues_3_4_simple_permanent.webp`, `rx/c9_tissues_3_5_xylem_transport.webp`, `rx/c9_tissues_3_6_phloem_transport.webp`, `rx/c9_tissues_3_7_epithelial_types.webp`, `rx/c9_tissues_3_8_connective_tissues.webp`, `rx/c9_tissues_3_9_muscle_nerve.webp`, `rx/c9_tissues_3_10_knee_joint.webp`, `rx/c9_tissues_3_11_care_posture_yoga.webp`, `rx/c9_motion_4_1_reference_point.webp`, `rx/c9_motion_4_2_distance_displacement.webp`, `rx/c9_motion_4_3_average_speed.webp`, `rx/c9_motion_4_4_average_velocity.webp`, `rx/c9_motion_4_5_acceleration.webp`, `rx/c9_motion_4_6_distance_time_graph.webp`, `rx/c9_motion_4_7_velocity_time_graph.webp`, `rx/c9_motion_4_8_kinematic_equations.webp`, `rx/c9_motion_4_9_circular_motion.webp`, `rx/c9_mixtures_5_1_three_beakers.webp`, `rx/c9_mixtures_5_2_solution.webp`, `rx/c9_mixtures_5_3_suspension.webp`, `rx/c9_mixtures_5_4_tyndall.webp`, `rx/c9_mixtures_5_5_mass_percent.webp`, `rx/c9_mixtures_5_6_concentration_units.webp`, `rx/c9_mixtures_5_7_salt_pans.webp`, `rx/c9_mixtures_5_8_distillation.webp`, `rx/c9_mixtures_5_9_chromatography.webp`, `rx/c9_mixtures_5_10_centrifuge.webp`, `rx/c9_forces_6_1_push_and_pull.webp`, `rx/c9_forces_6_2_effects_of_force.webp`, `rx/c9_forces_6_3_tug_of_war.webp`, `rx/c9_forces_6_4_net_force_arrows.webp`, `rx/c9_forces_6_5_friction_arrows.webp`, `rx/c9_forces_6_5b_friction_surfaces.webp`, `rx/c9_forces_6_6_inertia.webp`, `rx/c9_forces_6_7_cart_pulley.webp`, `rx/c9_forces_6_7_momentum.webp`, `rx/c9_forces_6_8_third_law.webp`, `rx/c9_forces_6_9_rocket.webp`, `rx/c9_work_energy_7_1.webp`, `rx/c9_work_energy_7_2.webp`, `rx/c9_work_energy_7_3.webp`, `rx/c9_work_energy_7_4.webp`, `rx/c9_work_energy_7_5.webp`, `rx/c9_work_energy_7_6.webp`, `rx/c9_work_energy_7_7.webp`, `rx/c9_work_energy_7_8.webp`, `rx/c9_work_energy_7_9.webp`, `rx/c9_work_energy_7_10.webp`, `rx/c9_atom_8_1.webp`, `rx/c9_atom_8_2.webp`, `rx/c9_atom_8_3.webp`, `rx/c9_atom_8_4.webp`, `rx/c9_atom_8_5.webp`, `rx/c9_atom_8_6.webp`, `rx/c9_atom_8_7.webp`, `rx/c9_atom_8_8.webp`, `rx/c9_atom_8_9.webp`, `rx/c9_atom_8_10.webp`, `rx/c9_atom_8_11.webp`, `rx/c9_atom_8_12.webp`, `rx/c9_atomic_9_1.webp`, `rx/c9_atomic_9_2.webp`, `rx/c9_atomic_9_3.webp`, `rx/c9_atomic_9_4.webp`, `rx/c9_atomic_9_5.webp`, `rx/c9_atomic_9_6.webp`, `rx/c9_atomic_9_7.webp`, `rx/c9_atomic_9_8.webp`, `rx/c9_atomic_9_9.webp`) — original AI illustrations authored in-repo for the Class IX chapter upgrade, with bilingual anchored hotspots in `src/realistic_plates.json`.
-- Three Class IX Ch 2 illustration plates (`rx/c9_cell_2_2_cell_shapes.webp`, `rx/c9_cell_2_2_onion_cheek.webp`, `rx/c9_cell_2_5_plasmolysis.webp`, `rx/c9_tissues_3_3_onion_root_experiment.webp`, `rx/c9_tissues_3_3_annual_rings.webp`, `rx/c9_tissues_3_4_stem_transverse_section.webp`, `rx/c9_tissues_3_6_intercalary_meristem.webp`, `rx/c9_tissues_3_7_epidermis.webp`, `rx/c9_tissues_3_19_totipotency.webp`, `rx/c9_tissues_3_20_crown_gall.webp`,`rx/c9_tissues_3_2_plant_vs_animal_tissues.webp`,`rx/c9_tissues_3_9_parenchyma.webp`,`rx/c9_tissues_3_10_collenchyma.webp`,`rx/c9_tissues_3_11_sclerenchyma.webp`,`rx/c9_tissues_3_16_blood.webp`,`rx/c9_tissues_3_17_bone_cartilage.webp`,`rx/c9_tissues_3_18_tendon_ligament.webp`,`rx/c9_tissues_3_19_skeletal_muscle.webp`,`rx/c9_tissues_3_20_smooth_muscle.webp`,`rx/c9_tissues_3_21_cardiac_muscle.webp`, `rx/c9_cell_cover_opener.webp`, `rx/c9_cell_2_2_cell_shapes_2.webp`, `rx/c9_cell_2_3_prokaryote_detail.webp`, `rx/c9_cell_2_4_endocytosis_phagocytosis.webp`, `rx/c9_cell_2_8_ribosome_factory.webp`) — original AI illustrations authored in-repo (2026-12-09), with bilingual anchored hotspots in `src/realistic_plates.json`.`rx/c9_tissues_3_4_fig34_annual_rings.webp`,`rx/c9_tissues_3_8_fig38_simple_permanent.webp`,`rx/c9_tissues_3_9_fig39_vascular.webp`,
-- One Class IX Ch 2 ultra-realistic plant & animal cell illustration (`rx/c9_cell_2_6_plant_animal_8k.webp`) — high-resolution medical-level scientific illustration of plant and animal cells side by side, with full organelle detail and bilingual anchored hotspots in `src/realistic_plates.json`.
-- One Class IX Ch 2 ultra-realistic meiosis illustration (`rx/c9_cell_2_18_meiosis_8k.webp`) — high-resolution medical-level scientific illustration of the complete meiosis cell division process with all stages labelled, bilingual anchored hotspots in `src/realistic_plates.json`.
-- Four additional Class IX Ch 2 ultra-realistic illustrations (`rx/c9_cell_2_5_cell_theory_8k.webp`, `rx/c9_cell_2_7_characteristics_8k.webp`, `rx/c9_cell_2_9_plant_cell_structure_8k.webp`, `rx/c9_cell_2_19_need_meiosis_8k.webp`) — high-resolution medical-level scientific illustrations replacing duplicate plates, with bilingual anchored hotspots in `src/realistic_plates.json`.
-
-
-- Shared NCERT Class IX–X plates (`rx/compound_microscope.webp`, `rx/microscope_resolution.webp`, `rx/cell_plant.webp`, `rx/cell_animal.webp`, `rx/bacteriophage_virus.webp`, `rx/cell_membrane.webp`, `rx/cell_membrane--1.webp`, `rx/cell_membrane--2.webp`, `rx/osmosis_tonicity.webp`, `rx/diffusion.webp`, `rx/cell_nucleus.webp`, `rx/chromosome_structure.webp`, `rx/cell_mitochondria.webp`, `rx/photosynthesis.webp`, `rx/cell_organelles.webp`, `rx/cell_cycle_division.webp`, `rx/cell_cycle_division--3.webp`, `rx/cell_cycle_division--4.webp`, `rx/cell_cycle_division--6.webp`, `rx/recombinant_insulin.webp`, `rx/bioreactor_growth_curve.webp`) — SciVerse 3D NCERT textbook plates (CC0 / in-repo scientific illustration), mapped to Class IX Ch 2 Cell sections in `src/realistic_plates.json`.
+- In-repo chapter illustrations and bespoke 3D/studio plates are attributed in their authoring/source registers; the active runtime filename set is enumerated by `src/realistic_plates.json` and reconciled below.
+- 7 active AI-generated local drafts (`rx/local_*`), with mappings and bilingual hotspots in `src/local_illustrations.json`; superseded local draft media are removed from the runtime store.
+- Curated Tissues and Exploration visuals are indexed by reviewed source batch in the generated appendix. Their technical visual checks do not constitute scientific/teacher, owner, or rights approval.
+- The **36** historical native NCERT Tissues mirror files were deleted; their source/page/right-status evidence is text-only. **Owner distribution clearance is REQUIRED** before any future re-extraction or reactivation.
+- The generated appendix below lists active per-plate provenance and review dispositions. It is not a licence or a claim of human approval.
 
 
 <!-- BEGIN GENERATED PLATE PROVENANCE -->
@@ -37,7 +32,7 @@ Shared single-copy WebP/PNG/JPEG plates at verified native dimensions cover **34
 Generated by `tools/reconcile_plate_credits.py` from `src/realistic_plates.json`, `src/local_illustrations.json`, `authoring/tissues_source/` and the eleven reviewed Tissues/Exploration candidate registers. This is a provenance record, **not** teacher approval or owner distribution clearance.
 
 - Active plates: **441** across **345** plated sections in **33** worlds, plus **0** explicit self-contained text/exercise sections (**345** total section policies; **0 unresolved visual holds**); every active plate has a `credits` entry.
-- Native NCERT Tissues mirrors: **0 active / 36 inactive quality holds**. Any future reactivation still has publication gate **OWNER_DISTRIBUTION_CLEARANCE_REQUIRED**. Hariom's Apache-2.0 repository licence covers code, not extracted NCERT images; Litmus grants no repository image licence.
+- Native NCERT Tissues mirrors: **0 active / 36 deleted from runtime storage**; their source/page evidence remains text-only. Any future reactivation still has publication gate **OWNER_DISTRIBUTION_CLEARANCE_REQUIRED**. Hariom's Apache-2.0 repository licence covers code, not extracted NCERT images; Litmus grants no repository image licence.
 
 #### Upstream imports without an asset-specific upstream rights statement (157)
 
@@ -395,9 +390,9 @@ Original AI masters use NCERT only for syllabus concepts. Cell plates were style
 | `bone_marrow_environment_atlas` | `assets/2d/gen/tissues_visual_upgrade_007/final/bone_marrow_atlas.png` | TECHNICAL_CANDIDATE_PASS | `rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp` |
 | `crown_gall_botanical` | `assets/2d/gen/tissues_visual_upgrade_007/final/crown_gall_botanical.png` | TECHNICAL_CANDIDATE_PASS | `rx/c9_tissues_ref_42_crown_gall_botanical.webp` |
 
-#### Inactive byte-preserved native NCERT Tissues quality hold (36)
+#### Deleted native NCERT Tissues mirror records (36; text-only)
 
-Source bytes, dimensions and SHA-256 values are verified by `tools/sync_visual_plates.py` and `qa/tissues_native_register.py`. These mirrors are syllabus/audit evidence only, never active reader art. Teacher review and owner distribution clearance remain separate, unclaimed gates.
+The extracted mirror files were deleted from `assets/2d/rx`; source/page/right-status evidence remains in `authoring/tissues_native_plates.json` and `authoring/tissues_source/`. They are not active reader art. Teacher review is PENDING and owner distribution clearance remains REQUIRED before any future reactivation.
 
 | Plate | NCERT Ch. 3 source | Printed page | Extraction mirror |
 |---|---|---:|---|
@@ -438,87 +433,459 @@ Source bytes, dimensions and SHA-256 values are verified by `tools/sync_visual_p
 | `rx/c9_tissues_fig3_24_tendon.jpg` | Fig. 3.24 | 47 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
 | `rx/c9_tissues_fig3_25_tribal_dance.jpg` | Fig. 3.25 | 47 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
 
-#### Explicitly retired chapter-exclusive plates (75)
+#### Explicitly retired chapter-exclusive plates (0)
 
-These files are inactive but byte-preserved for audit/rollback; their original notices above still apply. Nine generic Exploration drafts are inactive byte-preserved holds; Chapter 1 printed pagination is UNVERIFIED because only text chunks were retrieved. Four rejected Batch-1 v1 masters (sclerenchyma, phloem, skeletal muscle and anther culture) were never integrated; their separately reviewed Batch-2 v2 replacements are indexed above. `rx/tissue_epithelial.webp` remains inactive as well.
+Retired/withheld image files were deleted from `assets/2d/rx`; text-only provenance and review history remains in authoring registers. Nine generic Exploration drafts and 36 NCERT mirrors are not shipped. Chapter 1 printed pagination is UNVERIFIED because only text chunks were retrieved. Four rejected Batch-1 v1 masters (sclerenchyma, phloem, skeletal muscle and anther culture) were never integrated; their separately reviewed Batch-2 v2 replacements are indexed above. `rx/tissue_epithelial.webp` is also absent.
 
 | Retired plate | Former placement(s) | Replacement plate(s) |
 |---|---|---|
-| `rx/balanced_diet.webp` | `c9_tissues/3.45` | `rx/c9_tissues_ref_39_surya_namaskar_lunge.webp`, `rx/c9_tissues_diag_17_surya_namaskar.webp` |
-| `rx/c9_tissues_3_10_collenchyma.webp` | `c9_tissues/3.15`, `c9_tissues/3.55` | `rx/c9_tissues_ref_02_collenchyma.webp` |
-| `rx/c9_tissues_3_11_care_posture_yoga.webp` | `c9_tissues/3.45` | `rx/c9_tissues_ref_39_surya_namaskar_lunge.webp`, `rx/c9_tissues_diag_17_surya_namaskar.webp` |
-| `rx/c9_tissues_3_11_sclerenchyma.webp` | `c9_tissues/3.16` | `rx/c9_tissues_ref_03_sclerenchyma.webp` |
-| `rx/c9_tissues_3_16_blood.webp` | `c9_tissues/3.25`, `c9_tissues/3.26`, `c9_tissues/3.43` | `rx/c9_tissues_ref_06_blood.webp` |
-| `rx/c9_tissues_3_17_bone_cartilage.webp` | `c9_tissues/3.27` | `rx/c9_tissues_ref_29_bone_cartilage.webp`, `rx/c9_tissues_diag_06_bone_cartilage.webp` |
-| `rx/c9_tissues_3_18_tendon_ligament.webp` | `c9_tissues/3.28` | `rx/c9_tissues_diag_07_achilles_tendon_ligament.webp` |
-| `rx/c9_tissues_3_19_skeletal_muscle.webp` | `c9_tissues/3.30` | `rx/c9_tissues_ref_07_skeletal_muscle.webp` |
-| `rx/c9_tissues_3_19_totipotency.webp` | `c9_tissues/3.46` | `rx/c9_tissues_ref_40_carrot_totipotency_culture.webp`, `rx/c9_tissues_diag_13_carrot_totipotency.webp` |
-| `rx/c9_tissues_3_20_crown_gall.webp` | `c9_tissues/3.48` | `rx/c9_tissues_ref_42_crown_gall_botanical.webp`, `rx/c9_tissues_diag_15_crown_gall.webp` |
-| `rx/c9_tissues_3_20_smooth_muscle.webp` | `c9_tissues/3.31` | `rx/c9_tissues_ref_15_smooth_muscle.webp` |
-| `rx/c9_tissues_3_21_cardiac_muscle.webp` | `c9_tissues/3.32` | `rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp`, `rx/c9_tissues_diag_08_cardiac_muscle.webp` |
-| `rx/c9_tissues_3_2_levels_of_organisation.webp` | `c9_tissues/3.3` | `rx/c9_tissues_ref_23_levels_of_organisation.webp` |
-| `rx/c9_tissues_3_2_plant_vs_animal_tissues.webp` | `c9_tissues/3.2`, `c9_tissues/3.56` | `rx/c9_tissues_diag_01_plant_vs_animal.webp` |
-| `rx/c9_tissues_3_4_fig34_annual_rings.webp` | `c9_tissues/3.6` | `rx/c9_tissues_3_3_annual_rings.webp` |
-| `rx/c9_tissues_3_5_xylem_transport.webp` | `c9_tissues/3.13` | `rx/c9_tissues_ref_04_xylem.webp` |
-| `rx/c9_tissues_3_6_intercalary_meristem.webp` | `c9_tissues/3.10` | `rx/c9_tissues_ref_24_intercalary_meristem_histology.webp` |
-| `rx/c9_tissues_3_6_phloem_transport.webp` | `c9_tissues/3.14` | `rx/c9_tissues_ref_05_phloem.webp` |
-| `rx/c9_tissues_3_7_epidermis.webp` | `c9_tissues/3.13` | `rx/c9_tissues_ref_26_epidermis_protection.webp`, `rx/c9_tissues_diag_04_epidermis.webp` |
-| `rx/c9_tissues_3_7_epithelial_types.webp` | `c9_tissues/3.15` | `rx/c9_tissues_diag_05_epithelial_types.webp`, `rx/c9_tissues_diag_18_animal_epithelium.webp` |
-| `rx/c9_tissues_3_8_fig38_simple_permanent.webp` | `c9_tissues/3.14`, `c9_tissues/3.15`, `c9_tissues/3.16` | `rx/c9_tissues_ref_01_parenchyma.webp`, `rx/c9_tissues_ref_02_collenchyma.webp`, `rx/c9_tissues_ref_03_sclerenchyma.webp` |
-| `rx/c9_tissues_3_9_fig39_vascular.webp` | `c9_tissues/3.13`, `c9_tissues/3.14` | `rx/c9_tissues_ref_04_xylem.webp`, `rx/c9_tissues_ref_05_phloem.webp` |
-| `rx/c9_tissues_3_9_parenchyma.webp` | `c9_tissues/3.14` | `rx/c9_tissues_ref_01_parenchyma.webp` |
-| `rx/c9_tissues_ch3_opener.jpg` | `c9_tissues/3.1` | `rx/c9_tissues_3_1_cell_to_tissue.webp` |
-| `rx/c9_tissues_fig3_10_tissue_systems.png` | `c9_tissues/3.19`, `c9_tissues/3.49` | `rx/c9_tissues_3_4_stem_transverse_section.webp`, `rx/c9_tissues_diag_06_bone_cartilage.webp`, `rx/c9_tissues_ref_07_skeletal_muscle.webp` |
-| `rx/c9_tissues_fig3_11_epithelial_types.png` | `c9_tissues/3.22`, `c9_tissues/3.23`, `c9_tissues/3.24`, `c9_tissues/3.50`, `c9_tissues/3.52` | `rx/c9_tissues_ref_18_epithelial_histology.webp`, `rx/c9_tissues_ref_06_blood.webp`, `rx/c9_tissues_ref_07_skeletal_muscle.webp`, `rx/c9_tissues_ref_19_neuron_histology.webp` |
-| `rx/c9_tissues_fig3_12_connective_tissues.png` | `c9_tissues/3.22`, `c9_tissues/3.25`, `c9_tissues/3.27`, `c9_tissues/3.28`, `c9_tissues/3.29`, `c9_tissues/3.43`, `c9_tissues/3.49`, `c9_tissues/3.52` | `rx/c9_tissues_ref_18_epithelial_histology.webp`, `rx/c9_tissues_ref_06_blood.webp`, `rx/c9_tissues_ref_07_skeletal_muscle.webp`, `rx/c9_tissues_ref_19_neuron_histology.webp` |
-| `rx/c9_tissues_fig3_13_muscle_types.png` | `c9_tissues/3.22`, `c9_tissues/3.30`, `c9_tissues/3.31`, `c9_tissues/3.32`, `c9_tissues/3.33`, `c9_tissues/3.49`, `c9_tissues/3.52` | `rx/c9_tissues_ref_18_epithelial_histology.webp`, `rx/c9_tissues_ref_06_blood.webp`, `rx/c9_tissues_ref_07_skeletal_muscle.webp`, `rx/c9_tissues_ref_19_neuron_histology.webp` |
-| `rx/c9_tissues_fig3_14_neuron.png` | `c9_tissues/3.22`, `c9_tissues/3.34` | `rx/c9_tissues_ref_08_neuron.webp` |
-| `rx/c9_tissues_fig3_15_musculoskeletal.png` | `c9_tissues/3.35`, `c9_tissues/3.36`, `c9_tissues/3.38`, `c9_tissues/3.44`, `c9_tissues/3.57` | `rx/c9_tissues_ref_10_musculoskeletal.webp` |
-| `rx/c9_tissues_fig3_16_joint_types.png` | `c9_tissues/3.37`, `c9_tissues/3.38`, `c9_tissues/3.39`, `c9_tissues/3.40`, `c9_tissues/3.41`, `c9_tissues/3.42`, `c9_tissues/3.51`, `c9_tissues/3.52` | `rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp`, `rx/c9_tissues_3_10_knee_joint.webp`, `rx/c9_tissues_ref_36_pivot_joint_atlas.webp`, `rx/c9_tissues_ref_37_skull_sutures_atlas.webp` |
-| `rx/c9_tissues_fig3_17_indian_dance.jpg` | `c9_tissues/3.42` | `rx/c9_tissues_ref_16_indian_dance_joints.webp` |
-| `rx/c9_tissues_fig3_18_surya_namaskar.png` | `c9_tissues/3.45` | `rx/c9_tissues_ref_39_surya_namaskar_lunge.webp`, `rx/c9_tissues_diag_17_surya_namaskar.webp` |
-| `rx/c9_tissues_fig3_19_carrot_regeneration.png` | `c9_tissues/3.46`, `c9_tissues/3.47`, `c9_tissues/3.58` | `rx/c9_tissues_ref_40_carrot_totipotency_culture.webp`, `rx/c9_tissues_diag_13_carrot_totipotency.webp`, `rx/c9_tissues_diag_14_carrot_culture_conditions.webp`, `rx/c9_tissues_diag_04_epidermis.webp` |
-| `rx/c9_tissues_fig3_1_onion_root_setup.png` | `c9_tissues/3.5` | `rx/c9_tissues_3_3_onion_root_experiment.webp` |
-| `rx/c9_tissues_fig3_20_crown_gall.jpg` | `c9_tissues/3.48` | `rx/c9_tissues_ref_42_crown_gall_botanical.webp`, `rx/c9_tissues_diag_15_crown_gall.webp` |
-| `rx/c9_tissues_fig3_21_jumps.jpg` | `c9_tissues/3.51` | `rx/c9_tissues_3_10_knee_joint.webp` |
-| `rx/c9_tissues_fig3_22_debarking.jpg` | `c9_tissues/3.54` | `rx/c9_tissues_ref_05_phloem.webp`, `rx/c9_tissues_ref_12_cork_cambium_bark.webp` |
-| `rx/c9_tissues_fig3_23_sugarcane.jpg` | `c9_tissues/3.55` | `rx/c9_tissues_ref_02_collenchyma.webp`, `rx/c9_tissues_ref_03_sclerenchyma.webp`, `rx/c9_tissues_diag_02_intercalary_meristem.webp`, `rx/c9_tissues_ref_04_xylem.webp` |
-| `rx/c9_tissues_fig3_24_tendon.jpg` | `c9_tissues/3.57` | `rx/c9_tissues_diag_07_achilles_tendon_ligament.webp` |
-| `rx/c9_tissues_fig3_25_tribal_dance.jpg` | `c9_tissues/3.58` | `rx/c9_tissues_diag_04_epidermis.webp`, `rx/c9_tissues_ref_01_parenchyma.webp`, `rx/c9_tissues_ref_16_indian_dance_joints.webp`, `rx/c9_tissues_diag_13_carrot_totipotency.webp` |
-| `rx/c9_tissues_fig3_2_onion_root_graph.jpg` | `c9_tissues/3.7` | `rx/c9_tissues_diag_16_onion_root_graph.webp` |
-| `rx/c9_tissues_fig3_3_apical_meristem.png` | `c9_tissues/3.8`, `c9_tissues/3.11` | `rx/c9_tissues_3_3_meristem_tips.webp`, `rx/c9_tissues_ref_25_differentiation_root.webp`, `rx/c9_tissues_diag_03_differentiation.webp` |
-| `rx/c9_tissues_fig3_4_annual_rings.png` | `c9_tissues/3.9`, `c9_tissues/3.20`, `c9_tissues/3.53` | `rx/c9_tissues_3_3_annual_rings.webp`, `rx/c9_tissues_ref_12_cork_cambium_bark.webp` |
-| `rx/c9_tissues_fig3_5_new_branches.png` | `c9_tissues/3.10`, `c9_tissues/3.56` | `rx/c9_tissues_ref_24_intercalary_meristem_histology.webp`, `rx/c9_tissues_ref_03_sclerenchyma.webp`, `rx/c9_tissues_ref_01_parenchyma.webp`, `rx/c9_tissues_3_3_annual_rings.webp` |
-| `rx/c9_tissues_fig3_6_lawn_mowing.jpg` | `c9_tissues/3.10` | `rx/c9_tissues_ref_24_intercalary_meristem_histology.webp` |
-| `rx/c9_tissues_fig3_7_sunflower_stem.png` | `c9_tissues/3.12`, `c9_tissues/3.19`, `c9_tissues/3.57` | `rx/c9_tissues_3_4_stem_transverse_section.webp`, `rx/c9_tissues_diag_07_achilles_tendon_ligament.webp` |
-| `rx/c9_tissues_fig3_8_simple_permanent.png` | `c9_tissues/3.11`, `c9_tissues/3.14`, `c9_tissues/3.15`, `c9_tissues/3.16`, `c9_tissues/3.50`, `c9_tissues/3.56` | `rx/c9_tissues_ref_01_parenchyma.webp`, `rx/c9_tissues_ref_02_collenchyma.webp`, `rx/c9_tissues_ref_03_sclerenchyma.webp` |
-| `rx/c9_tissues_fig3_9_vascular_tissue.png` | `c9_tissues/3.17`, `c9_tissues/3.18`, `c9_tissues/3.50`, `c9_tissues/3.54`, `c9_tissues/3.55` | `rx/c9_tissues_ref_04_xylem.webp`, `rx/c9_tissues_ref_05_phloem.webp` |
-| `rx/c9_tissues_scientist_bgl_swamy.jpg` | `c9_tissues/3.6` | `rx/c9_tissues_ref_11_botanical_research.webp` |
-| `rx/c9_tissues_scientist_fc_steward.jpg` | `c9_tissues/3.46` | `rx/c9_tissues_ref_40_carrot_totipotency_culture.webp`, `rx/c9_tissues_diag_13_carrot_totipotency.webp` |
-| `rx/c9_tissues_scientists_anther_culture.jpg` | `c9_tissues/3.21` | `rx/c9_tissues_ref_09_anther_culture.webp` |
-| `rx/c9_tissues_table3_1_root_growth.jpg` | `c9_tissues/3.7` | `rx/c9_tissues_diag_16_onion_root_graph.webp` |
-| `rx/c9_tissues_table3_2_epithelial_functions.jpg` | `c9_tissues/3.24` | `rx/c9_tissues_ref_28_epithelial_types.webp`, `rx/c9_tissues_diag_05_epithelial_types.webp` |
-| `rx/c9_tissues_table3_3_blood_daily_life.jpg` | `c9_tissues/3.26` | `rx/c9_tissues_ref_06_blood.webp` |
-| `rx/c9_tissues_table3_4_connective_actions.jpg` | `c9_tissues/3.29` | `rx/c9_tissues_ref_32_connective_tissue_atlas.webp`, `rx/c9_tissues_diag_07_achilles_tendon_ligament.webp` |
-| `rx/c9_tissues_table3_5_body_movements.jpg` | `c9_tissues/3.37` | `rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp`, `rx/c9_tissues_3_10_knee_joint.webp`, `rx/c9_tissues_ref_36_pivot_joint_atlas.webp`, `rx/c9_tissues_ref_37_skull_sutures_atlas.webp` |
-| `rx/c9_tissues_table3_6_culture_conditions.jpg` | `c9_tissues/3.47` | `rx/c9_tissues_diag_14_carrot_culture_conditions.webp`, `rx/c9_tissues_diag_13_carrot_totipotency.webp` |
-| `rx/c9_tissues_table3_7_teak_rings.jpg` | `c9_tissues/3.53` | `rx/c9_tissues_3_3_annual_rings.webp` |
-| `rx/controlled_experiment_evidence.webp` | `c9_exploration/1.4` | `rx/pseudo_force.webp`, `rx/molecule.webp`, `rx/c9_exploration_1_4_weather_prediction.webp` |
-| `rx/focused_testable_question.webp` | `c9_exploration/1.2` | `rx/c9_exploration_1_2_cricket_point_mass.webp`, `rx/c9_exploration_1_2_bicycle_commute.webp`, `rx/c9_exploration_1_2_saha_stellar_model.webp` |
-| `rx/local_c9_exploration_1_1.webp` | `c9_exploration/1.1` | `rx/c9_tissues_ref_11_botanical_research.webp`, `rx/measurement_si_units.webp` |
-| `rx/local_c9_exploration_1_2.webp` | `c9_exploration/1.2` | `rx/c9_exploration_1_2_cricket_point_mass.webp`, `rx/c9_exploration_1_2_bicycle_commute.webp`, `rx/c9_exploration_1_2_saha_stellar_model.webp` |
-| `rx/local_c9_exploration_1_4.webp` | `c9_exploration/1.4` | `rx/pseudo_force.webp`, `rx/molecule.webp`, `rx/c9_exploration_1_4_weather_prediction.webp` |
-| `rx/local_c9_exploration_1_6.webp` | `c9_exploration/1.6` | `rx/c9_exploration_1_6_mask_filtration.webp` |
-| `rx/meristematic_tissues.webp` | `c9_tissues/3.4` | `rx/c9_tissues_3_3_meristem_tips.webp` |
-| `rx/phloem_translocation.webp` | `c9_tissues/3.18` | `rx/c9_tissues_ref_05_phloem.webp` |
-| `rx/science_math_tech_society.webp` | `c9_exploration/1.6` | `rx/c9_exploration_1_6_mask_filtration.webp` |
-| `rx/science_observation_patterns.webp` | `c9_exploration/1.1` | `rx/c9_tissues_ref_11_botanical_research.webp`, `rx/measurement_si_units.webp` |
-| `rx/scientific_models_unseen.webp` | `c9_exploration/1.5` | `rx/c9_exploration_1_5_solar_eclipse_shadows.webp` |
-| `rx/skeleton_joint--1.webp` | `c9_tissues/3.23` | `rx/c9_tissues_ref_10_musculoskeletal.webp` |
-| `rx/skeleton_joint--2.webp` | `c9_tissues/3.23` | `rx/c9_tissues_ref_10_musculoskeletal.webp` |
-| `rx/skeleton_joint.webp` | `c9_tissues/3.35`, `c9_tissues/3.44` | `rx/c9_tissues_ref_10_musculoskeletal.webp` |
-| `rx/skin.webp` | `c9_tissues/3.3` | `rx/c9_tissues_ref_23_levels_of_organisation.webp` |
-| `rx/tissue_epithelial.webp` | `c9_tissues/3.23` | `rx/c9_tissues_ref_27_epithelial_tissue.webp`, `rx/c9_tissues_diag_18_animal_epithelium.webp`, `rx/c9_tissues_diag_05_epithelial_types.webp` |
+
+#### Active plate credits (441)
+
+| Active file | Recorded credit and provenance |
+|---|---|
+| `rx/absorption_roots.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/adolescent_reproductive_hygiene.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/alkene_hydrogenation_ni.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/allotropes_carbon.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/alloys_atomic_lattice.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/atmospheric_refraction_twinkling.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/atom.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/atomic_and_mass_number.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/bacteriophage_virus.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/balanced_forces_equilibrium.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/balancing_equation.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/binary_fission.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/binomial_nomenclature_linnaeus.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/biogas_and_nuclear_energy.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/biogeochemical_cycles.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/biomolecules_cell.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/bioreactor_growth_curve.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/budding_hydra.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/c10_sound_10_1.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_10.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_2.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_3.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_4.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_5.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_6.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_7.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_8.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c10_sound_10_9.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atom_8_1.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_atom_8_10.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atom_8_2.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_atom_8_3.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_atom_8_4.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_atom_8_5.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_atom_8_6.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_atom_8_7.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_atom_8_8.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_atom_8_9.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_1.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_2.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_3.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_4.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_5.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_6.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_7.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_8.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_atomic_9_9.webp` | Anvexia chapter plate · original AI illustration authored in-repo; see CREDITS.md |
+| `rx/c9_cell_2_10_biomolecules.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_11_division_cancer.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_18_meiosis_8k.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/c9_cell_2_19_need_meiosis_8k.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/c9_cell_2_1_hooke_microscope.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_2_cell_shapes.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_cell_2_2_cell_shapes_2.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_cell_2_2_onion_cheek.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_cell_2_3_prokaryote_detail.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_cell_2_3_prokaryote_eukaryote.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_4_endocytosis_phagocytosis.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_cell_2_4_plasma_membrane.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_5_cell_theory_8k.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/c9_cell_2_5_cell_wall_vacuole.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_5_plasmolysis.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_cell_2_6_nucleus_chromosomes.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_6_plant_animal_8k.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/c9_cell_2_7_characteristics_8k.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/c9_cell_2_7_mitochondria_chloroplast.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_8_er_golgi_lysosome.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-08) · after NCERT Fig. 2.13, Functions of the Golgi apparatus |
+| `rx/c9_cell_2_8_ribosome_factory.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_cell_2_9_cell_division.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_cell_2_9_plant_cell_structure_8k.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/c9_cell_cover_opener.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_exploration_1_2_bicycle_commute.webp` | Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md |
+| `rx/c9_exploration_1_2_cricket_point_mass.webp` | Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md |
+| `rx/c9_exploration_1_2_saha_stellar_model.webp` | Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md |
+| `rx/c9_exploration_1_4_weather_prediction.webp` | Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md |
+| `rx/c9_exploration_1_5_solar_eclipse_shadows.webp` | Anvexia original deterministic SVG scientific illustration · batch visual-upgrade-001-diagrams · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_diagrams.json and CREDITS.md |
+| `rx/c9_exploration_1_6_mask_filtration.webp` | Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md |
+| `rx/c9_forces_6_1_push_and_pull.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_2_effects_of_force.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_3_tug_of_war.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_4_net_force_arrows.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_5_friction_arrows.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_5b_friction_surfaces.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_6_inertia.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_7_cart_pulley.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_7_momentum.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_8_third_law.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_forces_6_9_rocket.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_10_centrifuge.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_1_three_beakers.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_2_solution.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_3_suspension.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_4_tyndall.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_5_mass_percent.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_6_concentration_units.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_7_salt_pans.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_8_distillation.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_mixtures_5_9_chromatography.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_1_reference_point.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_2_distance_displacement.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_3_average_speed.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_4_average_velocity.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_5_acceleration.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_6_distance_time_graph.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_7_velocity_time_graph.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_8_kinematic_equations.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_motion_4_9_circular_motion.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_tissues_3_10_knee_joint.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_tissues_3_1_cell_to_tissue.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_tissues_3_3_annual_rings.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_tissues_3_3_meristem_tips.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/c9_tissues_3_3_onion_root_experiment.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_tissues_3_4_stem_transverse_section.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09) |
+| `rx/c9_tissues_diag_01_plant_vs_animal.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_02_intercalary_meristem.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_03_differentiation.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_04_epidermis.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_05_epithelial_types.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_06_bone_cartilage.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_07_achilles_tendon_ligament.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_08_cardiac_muscle.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_09_shoulder_ball_socket.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_10_pivot_atlas_axis.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_11_spine_ribcage.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_12_bone_marrow_stem_cells.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_13_carrot_totipotency.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_14_carrot_culture_conditions.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_15_crown_gall.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_16_onion_root_graph.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_17_surya_namaskar.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_diag_18_animal_epithelium.webp` | Anvexia original deterministic SVG scientific illustration · batch tissues-diagrams-001 · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_diagrams.json and CREDITS.md |
+| `rx/c9_tissues_ref_01_parenchyma.webp` | Anvexia original AI teaching illustration · batch tissues-reference-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch1.json and CREDITS.md |
+| `rx/c9_tissues_ref_02_collenchyma.webp` | Anvexia original AI teaching illustration · batch tissues-reference-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch1.json and CREDITS.md |
+| `rx/c9_tissues_ref_03_sclerenchyma.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_04_xylem.webp` | Anvexia original AI teaching illustration · batch tissues-reference-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch1.json and CREDITS.md |
+| `rx/c9_tissues_ref_05_phloem.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_06_blood.webp` | Anvexia original AI teaching illustration · batch tissues-reference-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch1.json and CREDITS.md |
+| `rx/c9_tissues_ref_07_skeletal_muscle.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_08_neuron.webp` | Anvexia original AI teaching illustration · batch tissues-reference-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch1.json and CREDITS.md |
+| `rx/c9_tissues_ref_09_anther_culture.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_10_musculoskeletal.webp` | Anvexia original AI teaching illustration · batch tissues-reference-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch1.json and CREDITS.md |
+| `rx/c9_tissues_ref_11_botanical_research.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_12_cork_cambium_bark.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_13_hip_ball_socket.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_14_skull_sutures.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_15_smooth_muscle.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_16_indian_dance_joints.webp` | Anvexia original AI teaching illustration · batch tissues-reference-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_reference_batch2.json and CREDITS.md |
+| `rx/c9_tissues_ref_17_meristematic_cells.webp` | Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_18_epithelial_histology.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_19_neuron_histology.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_20_smooth_muscle_histology.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_21_cardiac_muscle_histology.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_22_bone_marrow_histology.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_23_levels_of_organisation.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-003-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_003_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_24_intercalary_meristem_histology.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-003-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_003_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_25_differentiation_root.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_26_epidermis_protection.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_27_epithelial_tissue.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_28_epithelial_types.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_29_bone_cartilage.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_30_tendon_ligament.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_31_plant_animal_histology.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-005-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_005_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_32_connective_tissue_atlas.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_34_neuron_atlas.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_36_pivot_joint_atlas.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_37_skull_sutures_atlas.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_38_spine_ribcage_atlas.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_39_surya_namaskar_lunge.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_40_carrot_totipotency_culture.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-007-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_007_ai.json and CREDITS.md |
+| `rx/c9_tissues_ref_42_crown_gall_botanical.webp` | Anvexia original AI teaching illustration · batch tissues-visual-upgrade-007-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_007_ai.json and CREDITS.md |
+| `rx/c9_work_energy_7_1.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_10.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_2.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_3.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_4.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_5.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_6.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_7.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_8.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/c9_work_energy_7_9.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-25) |
+| `rx/carbon_chains_branches_rings.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/carbon_homologous.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/cathode_canal_rays.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/cell_animal.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_cycle_division--3.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_cycle_division--4.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_cycle_division.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_membrane--1.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_membrane--2.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_membrane.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_mitochondria.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_nucleus.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_organelles.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/cell_plant.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/centrifugation_coagulation.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/chemical_bonding_lewis.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/chemical_change_evidence.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/chemical_coordination_plants.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/chromosome_structure.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/circuit--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/circuit--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/circuit--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/circuit.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/circular_motion.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/circulatory_system--2.webp` | Anatomy © BodyParts3D (DBCLS, CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0), simplified render — shared under CC BY-SA 4.0 |
+| `rx/circulatory_system--3.webp` | Anatomy © BodyParts3D (DBCLS, CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0), simplified render — shared under CC BY-SA 4.0 |
+| `rx/circulatory_system.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/clean_vs_sooty_flame.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/coal_petroleum_and_3rs.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/column_chromatography.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/combination.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/compound_microscope.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/concentration_mv_vv.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/conservation_of_mass.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/contraceptive_methods_overview.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/conventional_vs_nonconventional.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/corrosion_rancidity.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/covalent.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/decomposition.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/dialysis--4.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/dialysis.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/differential_heating--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/differential_heating--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/differential_heating--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/differential_heating.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/diffusion.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-03) |
+| `rx/digestive_intestine.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/digestive_liver.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/digestive_mouth.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/digestive_stomach.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/dihybrid_cross_punnett.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/direct_vs_alternating_current.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/disease_prevention_immunity.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/disease_transmission_modes.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/dispersion.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/displacement--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/displacement--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/displacement.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/dna_copying_variation.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/dobereiner_triads.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/domestic_circuit.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/double_displacement.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/earth_spheres.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ecosystem_biotic_abiotic.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/electric_power_kwh_energy.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/electromagnet--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/electromagnet--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/electromagnet--4.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/electromagnet.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/electromagnetic_induction.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/element_symbols_iupac.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/endocrine_system.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ethanoic_acid_tests.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/ethanol_esterification.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ethanol_oxidation_kmno4.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/evaporation.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/excretory_system--4.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/excretory_system.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/exothermic_endothermic.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/extraction_metals.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/fertilisation_implantation_cycle.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/five_kingdoms.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/flower.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/food_pyramid.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/food_web.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/forest_wildlife_conservation.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/formula_unit_mass.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/fractional_distillation.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/frames_vectors_motion.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/functional_groups_carbon.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/fungi_structure.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/gametes_cycle_pregnancy.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/genetics_dna--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/genetics_dna--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/genetics_dna--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/genetics_dna--4.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/genetics_dna--5.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/genetics_dna.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/heterotrophic_nutrition_modes.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/hiv_immunity_health.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/hookes_law_spring.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/hormonal_feedback_loop.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/human_evolution.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/human_eye_anatomy--3.webp` | Anatomy © BodyParts3D (DBCLS, CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0), simplified render — shared under CC BY-SA 4.0 |
+| `rx/human_eye_anatomy--5.webp` | Anatomy © BodyParts3D (DBCLS, CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0), simplified render — shared under CC BY-SA 4.0 |
+| `rx/human_eye_anatomy--6.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/human_eye_anatomy--7.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/human_eye_anatomy--8.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/human_eye_anatomy--9.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/human_eye_anatomy.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/hydrogen_line_spectrum.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/important_salts.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/indicators.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ionic_bond_nacl.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/isotopes_and_isobars.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/iupac_carbon_naming.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/joule_heating.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/law_constant_proportion.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/lens--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/lens--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/lens.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/local_c10_env_13_1.webp` | AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md. |
+| `rx/local_c10_metals_3_8.webp` | AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md. |
+| `rx/local_c10_sources_s_2.webp` | AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md. |
+| `rx/local_c10_sustainable_m_2.webp` | AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md. |
+| `rx/local_c10_sustainable_m_3.webp` | AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md. |
+| `rx/local_c9_forces_6_3.webp` | AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md. |
+| `rx/local_c9_mixtures_5_2.webp` | AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md. |
+| `rx/local_c9_reproduction9_01_asexual_reproduction.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_02_vegetative_propagation_methods.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_03_sexual_reproduction_meiosis.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_04_meiosis_variation_beads.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_05_flower_four_whorls.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_06_self_and_cross_pollination.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_07_pollination_strategies.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_08_fertilisation_to_fruit.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_09_external_internal_fertilisation.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_10_animal_egg_numbers.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_11_human_reproduction_overview.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_12_reproductive_maturity.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_13_male_reproductive_system.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_14_female_reproductive_system.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_15_sperm_and_egg.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_16_sperm_meets_egg.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_17_menstrual_cycle.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_18_pregnancy_childbirth.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_19_mother_health_pregnancy.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_20_two_timetables.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/local_c9_reproduction9_21_contraception_and_sti.webp` | Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24 |
+| `rx/magnetic_field_lines--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/magnetic_field_lines--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/magnetic_field_lines.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/major_animal_divisions.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/major_plant_divisions.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/mass_by_mass_percent.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/measurement_si_units.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/mechanical_power_watt.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/mendeleev_periodic_table.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/metal_acid.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/metals_nonmetals.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/methane_chlorination_uv.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/micelle.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/microscope_resolution.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/mirror_formula_magnification.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/modern_periodic_law.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/molecular_mass_u.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/molecule.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/motion--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/motion--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/motion--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/motion.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/motor--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/motor--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/motor--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/motor.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/need_for_classification.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/nervous_system--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/nervous_system--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/nervous_system--5.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/nervous_system.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/neutralisation--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/neutralisation--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/neutralisation--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/neutralisation.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/newlands_octaves.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/newton_laws--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/newton_laws--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/newton_laws--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/newton_laws--4.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/newton_laws.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ohm.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/osmosis_tonicity.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/periodic_table_trends.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/ph--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ph--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ph--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ph--4.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/ph.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/photosynthesis.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/plant_respiration.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/pollution.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/population.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/positive_negative_zero_work.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/prevent_corrosion.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/pseudo_force.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/rainwater_harvesting_watershed.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/reactivity--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/reactivity--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/reactivity--4.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/reactivity.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/recombinant_insulin.webp` | Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24) |
+| `rx/redox_reaction.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/reflection--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/reflection--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/reflection.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/refraction--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/refraction--4.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/refraction.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/reproductive_system.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/respiratory_system--1.webp` | Anatomy © BodyParts3D (DBCLS, CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0), simplified render — shared under CC BY-SA 4.0 |
+| `rx/respiratory_system--3.webp` | Anatomy © BodyParts3D (DBCLS, CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0), simplified render — shared under CC BY-SA 4.0 |
+| `rx/respiratory_system.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/right_hand_thumb_rule.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/rutherford_vs_bohr.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/scattering_light--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/scattering_light--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/scattering_light.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/sea_land_breeze--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/sea_land_breeze--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/sea_land_breeze--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/sea_land_breeze.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/seeds_germination.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/separation.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/simple_machines.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/solar_panel_and_cooker.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/solution_solute_solvent.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/sound--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/sound--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/sound--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/sound.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/states.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/straight_conductor_field.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/symbols_valency_formulae.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/taxonomic_hierarchy_ranks.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/teeth.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/thomson_plum_pudding.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/tissue_nervous.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/transpiration.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/tyndall--1.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/tyndall--2.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/tyndall--3.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/tyndall.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/vegetative_propagation.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/voluntary_involuntary_actions.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/wind_hydro_tidal_turbines.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/work_energy.webp` | Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md. |
+| `rx/work_energy_theorem_cart.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+| `rx/writing_chemical_formulae.webp` | SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration) |
+
 
 <!-- END GENERATED PLATE PROVENANCE -->
 

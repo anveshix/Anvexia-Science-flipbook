@@ -26,11 +26,11 @@
    "ok": true
   },
   "uniqueContent": {
-   "detail": "441 unique active SHA-256; 75 retired excluded",
+   "detail": "441 unique active SHA-256; 0 retired excluded",
    "ok": true
   }
  },
- "nativeSourceNotice": "The 36 historical Tissues NCERT mirrors are inactive byte-preserved quality holds. Their pixel-overlay technical QA is retained as history; teacher approval is PENDING and owner distribution clearance would still be REQUIRED before any reactivation.",
+ "nativeSourceNotice": "The 36 historical Tissues NCERT mirrors were deleted from disk in the December 2026 cleanup (text register only). Their pixel-overlay technical QA is retained as history; teacher approval is PENDING and owner distribution clearance would still be REQUIRED before any reactivation.",
  "plates": [
   {
    "bytes": 303874,
@@ -14237,7 +14237,7 @@
   }
  ],
  "schema": "anvexia/plate-approval/v3",
- "scope": "All active realistic raster plates offered by the reader; byte-preserved quality holds are excluded.",
+ "scope": "All active realistic raster plates offered by the reader; retired/withheld media are deleted from the runtime store.",
  "summary": {
   "activeNativePlates": 0,
   "bytes": 83724134,
@@ -14260,7 +14260,7 @@
   "plates": 441,
   "policyOnlySections": 0,
   "prelabeledPlates": 10,
-  "retiredPlates": 75,
+  "retiredPlates": 0,
   "sections": 345,
   "teacherApprovalPending": 441,
   "uniqueSha256": 441

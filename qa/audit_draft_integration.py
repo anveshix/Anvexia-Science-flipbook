@@ -2,13 +2,13 @@
 """Audit every runtime draft mapping, rollout row, label entry, and 2D asset.
 
 Checks two deliberately different scopes:
-- Preserved legacy snapshot: all 288 ROLLOUT_STATUS.csv rows across 33 chapters,
-  exact legacy EVRASTER keys/order, 296 composite 1408x768 JPEGs and 681 hotspots.
+- Historical metadata snapshot: 288 ROLLOUT_STATUS.csv rows across 33 chapters,
+  exact legacy EVRASTER keys/order, 296 deleted JPEG references and 681 hotspots.
 - Active reader: all 441 realistic WebP plates across 345 plated sections,
   decoded against plateMeta, plus optional ZIP and local HTTP byte parity.
-ROLLOUT_STATUS.csv is a human historical snapshot (26 curated Carbon/Light
+ROLLOUT_STATUS.csv is a metadata-only historical snapshot (26 curated Carbon/Light
 sections and 31 expanded Tissues sections are intentionally outside its 288
-rows); it is never treated as the active runtime section universe.
+rows); its deleted JPEGs are not restored to the reader or publish archive.
 """
 from pathlib import Path
 import argparse
@@ -32,27 +32,6 @@ parser.add_argument("--zip", type=Path, default=ROOT / "eduverse-publish.zip", h
 parser.add_argument("--require-zip", action="store_true", help="Fail rather than skip if ZIP is missing")
 parser.add_argument("--no-http", action="store_true", help="Do not probe a local server")
 args = parser.parse_args()
-
-
-def jpeg_dimensions(data: bytes) -> tuple[int, int]:
-    assert data[:2] == b"\xff\xd8", "Not a valid JPEG SOI"
-    i = 2
-    n = len(data)
-    while i < n:
-        while i < n and data[i] == 0xFF:
-            i += 1
-        if i >= n:
-            break
-        marker = data[i]
-        i += 1
-        if marker in (0xD8, 0xD9) or (0xD0 <= marker <= 0xD7):
-            continue
-        length = struct.unpack(">H", data[i : i + 2])[0]
-        if marker in (0xC0, 0xC1, 0xC2):
-            h, w = struct.unpack(">HH", data[i + 3 : i + 7])
-            return w, h
-        i += length
-    raise AssertionError("No SOF marker found in JPEG")
 
 
 js = (ROOT / "src/app.js").read_text(encoding="utf-8")
@@ -82,9 +61,8 @@ for chapter, section in sorted(keys):
     assert paths == row["asset_file"].split("; "), (chapter, section, paths, row["asset_file"])
     for path in paths:
         f = ROOT / "assets/2d" / path
-        assert f.is_file() and not f.is_symlink(), str(f)
-        w, h = jpeg_dimensions(f.read_bytes())
-        assert (w, h) == (1408, 768), f"{path}: expected 1408x768, got {w}x{h}"
+        # legacy composite JPEGs were deleted from disk (2026-12 cleanup); metadata only
+        assert not f.exists(), f"legacy composite should stay deleted: {f}"
         refs.append("assets/2d/" + path)
         short_keys.append(path)
 
@@ -126,7 +104,8 @@ if zpath.exists():
         assert z.testzip() is None
         names = z.namelist()
         assert len(names) == len(set(names)), "Duplicate ZIP entries"
-        assert set(refs) == {n for n in names if n.startswith("assets/2d/") and n.endswith(".jpg") and not n.startswith("assets/2d/rx/")}, "ZIP legacy JPEG set mismatch"
+        non_runtime_assets = {n for n in names if n.startswith("assets/2d/") and not n.startswith("assets/2d/rx/")}
+        assert not non_runtime_assets, f"ZIP restored deleted legacy assets: {sorted(non_runtime_assets)[:5]}"
         missing = realistic_refs - set(names)
         assert not missing, f"ZIP missing {len(missing)} active plates: {sorted(missing)[:5]}"
         assert z.read("index.html") == (ROOT / "index.html").read_bytes()
@@ -146,7 +125,7 @@ if zpath.exists():
         }
         for target, source in review_evidence.items():
             assert target in names and z.read(target) == source.read_bytes(), f"ZIP review evidence mismatch: {target}"
-        for ref in set(refs) | realistic_refs:
+        for ref in realistic_refs:
             assert z.read(ref) == (ROOT / ref).read_bytes(), f"ZIP content mismatch: {ref}"
 
 http_checked = False
@@ -157,16 +136,16 @@ if not args.no_http:
         root_bytes = None
     if root_bytes is not None:
         assert root_bytes == (ROOT / "index.html").read_bytes()
-        for ref in sorted(set(refs) | realistic_refs):
+        for ref in sorted(realistic_refs):  # legacy composites were deleted (2026-12 cleanup)
             assert urllib.request.urlopen("http://127.0.0.1:8080/" + ref, timeout=5).read() == (ROOT / ref).read_bytes(), ref
         http_checked = True
 
 print(
     f"PASS audit_draft_integration: legacy snapshot {len(keys)} spreads / {len(assets)} chapters · "
-    f"{len(refs)} 1408x768 JPEGs · {sum(len(v) for v in label_data.values())} hotspots · "
+    f"{len(refs)} deleted JPEG references retained as metadata · {sum(len(v) for v in label_data.values())} hotspots · "
     f"{outside_snapshot} active sections intentionally outside snapshot (26 curated + 31 expanded Tissues); "
     f"active reader {len(realistic_refs)} native-format plates / {len(realistic_sections)} plated + {len(realistic_universe-realistic_sections)} hold/text sections; "
-    f"ZIP={'verified (legacy JPEGs + active plates)' if zpath.exists() else 'skipped'}; "
+    f"ZIP={'verified (active plates + review metadata)' if zpath.exists() else 'skipped'}; "
     f"HTTP(:8080)={'verified' if http_checked else 'skipped'}."
 )
 print("Index SHA-256:", hashlib.sha256((ROOT / "index.html").read_bytes()).hexdigest())
