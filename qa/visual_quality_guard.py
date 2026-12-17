@@ -3,8 +3,8 @@
 
 The frozen baseline prevents silent byte/dimension degradation of every plate
 that existed at f81cb2d. Withdrawn files must remain byte-preserved holds. New
-active plates must belong to one of three reviewed candidate registers: sixteen
-AI originals with optional local PNG review masters, or eighteen deterministic
+active plates must belong to one of eleven reviewed candidate registers: forty-seven
+AI originals with optional local PNG review masters, or nineteen deterministic
 SVGs whose vector masters are tracked and mandatory. Chromium independently
 proves decoded RGB/RGBA hashes; native-detail gates are declared per plate.
 """
@@ -26,6 +26,14 @@ BATCH_FILES = (
     ("authoring/tissues_reference_batch1.json", 6, 4),
     ("authoring/tissues_reference_batch2.json", 10, 0),
     ("authoring/tissues_diagrams.json", 18, 0),
+    ("authoring/visual_upgrade_001_ai.json", 6, 4),
+    ("authoring/visual_upgrade_001_diagrams.json", 1, 0),
+    ("authoring/tissues_visual_upgrade_002_ai.json", 5, 4),
+    ("authoring/tissues_visual_upgrade_003_ai.json", 2, 0),
+    ("authoring/tissues_visual_upgrade_004_ai.json", 6, 0),
+    ("authoring/tissues_visual_upgrade_005_ai.json", 1, 0),
+    ("authoring/tissues_visual_upgrade_006_ai.json", 9, 0),
+    ("authoring/tissues_visual_upgrade_007_ai.json", 2, 0),
 )
 ORIGINAL_CLASSES = {"cell-direction-original-candidate", "deterministic-svg-original-candidate"}
 DEVA = re.compile(r"[\u0900-\u097f]")
@@ -63,6 +71,7 @@ def verify(data: dict, read_bytes=None) -> list[str]:
     read_bytes = read_bytes or (lambda rel: (ROOT / rel).read_bytes())
     baseline = load("qa/plate_quality_baseline.json")
     visual_map = load("authoring/tissues_visual_map.json")
+    exploration_map = load("authoring/exploration_visual_map.json")
     prelabeled = load("authoring/prelabeled_plates.json")["plates"]
     native = set(load("authoring/tissues_native_plates.json")["plates"])
     errors = []
@@ -114,26 +123,38 @@ def verify(data: dict, read_bytes=None) -> list[str]:
         except ValueError as exc:
             errors.append(f"{file}: {exc}")
 
-    candidates, batches, rejected = {}, {}, []
+    candidates, batches, rejected, deferred_rows = {}, {}, [], []
     for filename, expected_pass, expected_reject in BATCH_FILES:
         batch = load(filename)
         passed = [r for r in batch["items"] if r["status"] == "TECHNICAL_CANDIDATE_PASS"]
-        held = [r for r in batch["items"] if r["status"] == "REJECTED_ANATOMY_HOLD"]
-        check((len(passed), len(held)) == (expected_pass, expected_reject),
-              f"{filename}: candidate/reject disposition drift")
+        held = [r for r in batch["items"] if r["status"].startswith("REJECTED_")]
+        deferred = [r for r in batch["items"] if r["status"].startswith("DEFERRED_")]
+        expected_deferred = (batch.get("generationBudget") or {}).get("diagrammaticScopeDeferrals", 0)
+        check((len(passed), len(held), len(deferred)) == (expected_pass, expected_reject, expected_deferred),
+              f"{filename}: candidate/reject/defer disposition drift")
         for row in passed:
             candidates[row["activeFile"]] = row
             batches[row["activeFile"]] = batch
         rejected.extend(held)
-    check(len(candidates) == 34 and len(rejected) == 4, "candidate universe must be 34 passes + 4 rejected v1 holds")
+        deferred_rows.extend(deferred)
+    check(len(candidates) == 66 and len(rejected) == 12 and len(deferred_rows) == 1,
+          "candidate universe must be 66 passes + 12 rejected holds + 1 deferred scope item")
     new_files = active - set(baseline["files"])
     check(new_files == set(candidates), f"unregistered new active plates: {sorted(new_files - set(candidates))}")
     for row in rejected:
         check(bool(row.get("rejectionReason")) and not row.get("activeFile"),
-              f"rejected anatomy lacks hold reason/active-free contract: {row['master']}")
+              f"rejected candidate lacks hold reason/active-free contract: {row['master']}")
         check(all((meta_all.get(f) or {}).get("sourceMaster") != row["master"] for f in active),
               f"rejected master integrated indirectly: {row['master']}")
-
+    for row in deferred_rows:
+        check(bool(row.get("decisionReason")) and not row.get("activeFile"),
+              f"deferred candidate lacks scope reason/active-free contract: {row.get('master')}")
+        try:
+            master = read_bytes(row["master"])
+        except OSError:
+            master = None  # generated source output is an ignored local review master
+        if master is not None:
+            check(sha(master) == row["masterSha256"], f"deferred source hash drift: {row['master']}")
     for file in sorted(new_files):
         row, batch = candidates.get(file), batches.get(file)
         if not row:
@@ -187,11 +208,23 @@ def verify(data: dict, read_bytes=None) -> list[str]:
         check((width, height) == (floor["width"], floor["height"]), f"{file}: non-native candidate dimensions")
         check(width * height >= floor["pixels"], f"{file}: below native-detail pixel floor")
         check(webp_codec(raw) == "lossless-vp8l", f"{file}: lossy/re-encoded WebP instead of VP8L")
-        check(gate.get("profile") == floor.get("profile") and
-              gate.get("minimumLaplacianMedian") == floor["minimumInformativeTileLaplacianMedian"] and
-              gate.get("minimumLaplacianP25") == floor["minimumInformativeTileLaplacianP25"] and
-              gate.get("minimumInformativeTiles") == floor["minimumInformativeTiles"],
-              f"{file}: per-plate detail gate differs from declared content profile")
+        threshold_profiles = floor.get("profiles") or {}
+        threshold_profile = threshold_profiles.get(gate.get("thresholdProfile")) if threshold_profiles else None
+        if threshold_profiles:
+            profile_matches = (
+                gate.get("profile") == floor.get("profile") and threshold_profile is not None and
+                gate.get("minimumLaplacianMedian") == threshold_profile["minimumLaplacianMedian"] and
+                gate.get("minimumLaplacianP25") == threshold_profile["minimumLaplacianP25"] and
+                gate.get("minimumInformativeTiles") == threshold_profile["minimumInformativeTiles"]
+            )
+        else:
+            profile_matches = (
+                gate.get("profile") == floor.get("profile") and
+                gate.get("minimumLaplacianMedian") == floor["minimumInformativeTileLaplacianMedian"] and
+                gate.get("minimumLaplacianP25") == floor["minimumInformativeTileLaplacianP25"] and
+                gate.get("minimumInformativeTiles") == floor["minimumInformativeTiles"]
+            )
+        check(profile_matches, f"{file}: per-plate detail gate differs from declared content profile")
         check(measured.get("informativeTiles", 0) >= gate.get("minimumInformativeTiles", 10**9) and
               measured.get("laplacianMedian", 0) >= gate.get("minimumLaplacianMedian", 10**9) and
               measured.get("laplacianP25", 0) >= gate.get("minimumLaplacianP25", 10**9),
@@ -231,36 +264,37 @@ def verify(data: dict, read_bytes=None) -> list[str]:
             check(isinstance(specs, list) and bool(specs), f"unlabelled active plate lacks external labels: {file}")
             check(meta.get("labelMode") == "external-arrows-v1", f"external-arrow contract missing: {file}")
 
-    # Exact curated section map and independent per-plate subject compatibility.
-    expected_assets = {sec: list(row["plates"]) for sec, row in visual_map["sections"].items() if row["plates"]}
-    check(data.get("assets", {}).get("c9_tissues") == expected_assets,
-          "Tissues active mapping differs from curated visual map")
-    aliases = visual_map.get("subjectAliases", {})
-    for sec, row in visual_map["sections"].items():
-        plates = data.get("assets", {}).get("c9_tissues", {}).get(sec, [])
-        if len(plates) > 1:
-            check(row.get("status") == "CURATED_MULTI_PLATE_CYCLE", f"Tissues {sec}: undeclared multi-plate cycle")
-            check(set((row.get("subjectsByPlate") or {})) == set(plates), f"Tissues {sec}: companion subjects incomplete")
+    # Exact curated maps and independent per-plate subject compatibility.
+    for chapter_id, chapter_map in (("c9_tissues", visual_map), ("c9_exploration", exploration_map)):
+        expected_assets = {sec: list(row["plates"]) for sec, row in chapter_map["sections"].items() if row["plates"]}
+        check(data.get("assets", {}).get(chapter_id) == expected_assets,
+              f"{chapter_id} active mapping differs from curated visual map")
+        aliases = chapter_map.get("subjectAliases", {})
+        for sec, row in chapter_map["sections"].items():
+            plates = data.get("assets", {}).get(chapter_id, {}).get(sec, [])
+            if len(plates) > 1:
+                check(row.get("status") == "CURATED_MULTI_PLATE_CYCLE", f"{chapter_id} {sec}: undeclared multi-plate cycle")
+                check(set((row.get("subjectsByPlate") or {})) == set(plates), f"{chapter_id} {sec}: companion subjects incomplete")
             roles = row.get("rolesByPlate") or {}
-            check(set(roles) == set(plates) and all(r.get("en") and DEVA.search(r.get("hi", "")) for r in roles.values()),
-                  f"Tissues {sec}: companion roles missing/bilingual drift")
-        for file in plates:
-            raw_subject = (row.get("subjectsByPlate") or {}).get(file, row["subject"])
-            subject = aliases.get(raw_subject, raw_subject)
-            check(subject in (visual_map["plateSubjects"].get(file) or []),
-                  f"incompatible section↔subject pair: Tissues {sec} ({subject}) -> {file}")
-    policies = (data.get("sectionVisualPolicy") or {}).get("c9_tissues") or {}
-    check(set(policies) == set(visual_map["sections"]), "Tissues visual-policy universe incomplete")
+            if roles or len(plates) > 1:
+                check(set(roles) == set(plates) and all(r.get("en") and DEVA.search(r.get("hi", "")) for r in roles.values()),
+                      f"{chapter_id} {sec}: plate roles missing/bilingual drift")
+            for file in plates:
+                raw_subject = (row.get("subjectsByPlate") or {}).get(file, row["subject"])
+                subject = aliases.get(raw_subject, raw_subject)
+                check(subject in (chapter_map["plateSubjects"].get(file) or []),
+                      f"incompatible section↔subject pair: {chapter_id} {sec} ({subject}) -> {file}")
+        policies = (data.get("sectionVisualPolicy") or {}).get(chapter_id) or {}
+        check(set(policies) == set(chapter_map["sections"]), f"{chapter_id} visual-policy universe incomplete")
+        check(not any(row.get("status") in {"ORIGINAL_REQUIRED_HOLD", "TEXT_OR_EXERCISE_NO_PLATE"}
+                      for row in policies.values()), f"{chapter_id}: unresolved no-plate policy")
+    check(len(expected_assets) == 6, "expected six curated Exploration visuals")
+    check(len(visual_map["sections"]) == 58 and len(data["assets"]["c9_tissues"]) == 58,
+          "expected all 58 curated Tissues spreads plated")
+    all_policies = {(w, s) for w, rows in (data.get("sectionVisualPolicy") or {}).items() for s in rows}
     plated_sections = {(w, s) for w, group in data.get("assets", {}).items() for s in group}
-    policy_sections = {("c9_tissues", s) for s in policies}
-    explicit_empty = {("c9_tissues", s) for s, row in policies.items()
-                      if row.get("status") in {"ORIGINAL_REQUIRED_HOLD", "TEXT_OR_EXERCISE_NO_PLATE"}}
-    check(len(plated_sections) == 340 and len(plated_sections | policy_sections) == 345 and not (plated_sections & explicit_empty),
-          "340 plated + 5 text-only = 345 section universe drift")
-    check(len(expected_assets) == 53 and len(policies) - len(expected_assets) == 5,
-          "expected 53 curated Tissues visuals + 5 self-contained text/exercise sections")
-    check(not any(row.get("status") == "ORIGINAL_REQUIRED_HOLD" for row in policies.values()),
-          "an unresolved original-art hold remains after the complete Tissues visual pass")
+    check(len(plated_sections) == 345 and len(plated_sections | all_policies) == 345,
+          "345 plated-section universe drift")
 
     # Runtime code-level contract: no legacy on-art label widgets may return.
     app = (ROOT / "src/app.js").read_text(encoding="utf-8")
@@ -326,8 +360,8 @@ def main() -> int:
     self_tests(data)
     active = {f for group in data["assets"].values() for files in group.values() for f in files}
     print(f"PASS visual_quality_guard: {len(active)} active plates · 443 baseline plates byte-frozen or held · "
-          "34 native lossless original candidates (16 AI + 18 tracked SVG) · 36 NCERT mirrors inactive · "
-          "10 active pre-labelled plates runtime-clean (18 including held evidence) · 53 plated + 5 text-led curated Tissues decisions")
+          "66 native lossless original candidates (47 AI + 19 tracked SVG), 12 rejected holds + 1 scope deferral · 36 NCERT mirrors inactive · "
+          "10 active pre-labelled plates runtime-clean (18 including held evidence) · 58/58 Tissues + 6/6 Exploration spreads plated")
     return 0
 
 

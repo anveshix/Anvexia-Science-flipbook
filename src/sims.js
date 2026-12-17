@@ -224,8 +224,6 @@ const EVSIMS = (() => {
     showcase_mixtures_and_solutions: { label: () => BI("Mixtures & Solutions", "मिश्रण व विलयन"), mount: b => mixLab("masspct", b) },
     molecule_atoms_molecules_and_formul: { label: () => BI("Atoms, Molecules & Formulae", "परमाणु, अणु व सूत्र"), mount: b => atomLab("valency", b) },
     showcase_ionic_compounds_and_bondin: { label: () => BI("Ionic Bonding", "आयनिक बंधन"), mount: b => atomLab("ionic", b) },
-    /* Batch25 — c9_exploration: last zero-lab chapter (variables/evidence) */
-    c9_exploration_1_4: { label: () => BI("Variables & Evidence", "चर व प्रमाण"), mount: b => explLab("variables", b) },
     /* Batch26 — thin-chapter fills: tissue explorer, five kingdoms, repro reuses */
     c9_tissues_3_1: { label: () => BI("From Cell to Tissue", "कोशिका से ऊतक तक"), mount: b => tissueLab("levels", b) },
     c9_diversity_12_2: { label: () => BI("Five Kingdoms", "पाँच राज्य"), mount: b => kingdomLab("five", b) },
@@ -409,15 +407,10 @@ const EVSIMS = (() => {
     c10_periodic_P_2: { label: () => BI("Newlands' Law of Octaves", "न्यूलैंड्स का आवर्ती आठक नियम"), mount: b => periodLab("newlands", b) },
     c10_sustainable_M_2: { label: () => BI("Forest & Wildlife Conservation", "वन व वन्यजीव संरक्षण"), mount: b => envLab("forests", b) },
     c10_metals_3_1: { label: () => BI("Physical Properties: Metals & Non-metals", "भौतिक गुण: धातु व अधातु"), mount: b => chemLab("metals", b) },
-    /* Batch40 — heart/excrete/actions/method/fertilisation/animals + FULL fills */
+    /* Batch40 — heart/excrete/actions/fertilisation/animals + FULL fills */
     c10_life_5_8: { label: () => BI("Human Circulatory System", "मानव परिसंचरण तंत्र"), mount: b => lifeLab("heart", b) },
     c10_life_5_9: { label: () => BI("Excretion in Plants & Humans", "पादप व मानव में उत्सर्जन"), mount: b => lifeLab("excrete", b) },
     c10_control_6_6: { label: () => BI("Voluntary, Involuntary & Autonomic Actions", "इच्छाकृत, अनैच्छिक व स्वायत्त क्रियाएँ"), mount: b => nerveLab("actions", b) },
-    c9_exploration_1_1: { label: () => BI("Science Begins with Observation", "विज्ञान अवलोकन से शुरू"), mount: b => explLab("method", b) },
-    c9_exploration_1_2: { label: () => BI("Focused Questions Guide Investigation", "केंद्रित प्रश्न जाँच चलाते"), mount: b => explLab("method", b) },
-    c9_exploration_1_3: { label: () => BI("Precise Scientific Language", "सटीक वैज्ञानिक भाषा"), mount: b => explLab("method", b) },
-    c9_exploration_1_5: { label: () => BI("Models Connect Unseen to Seen", "मॉडल अदृश्य को दृश्य जोड़ते"), mount: b => explLab("method", b) },
-    c9_exploration_1_6: { label: () => BI("Science Links Maths, Tech & Society", "विज्ञान गणित, प्रौद्योगिकी व समाज जोड़ता"), mount: b => explLab("method", b) },
     c9_reproduction9_11_2_5: { label: () => BI("Fertilisation & Seed Formation", "निषेचन व बीज निर्माण"), mount: b => plantLab("fertilisation", b) },
     c9_reproduction9_11_3: { label: () => BI("Sexual Reproduction in Animals", "जंतुओं में लैंगिक प्रजनन"), mount: b => bioLab("animals", b) },
     /* Batch41 — human/health/evolution + final FULL fills (X-policy covered clinically) */
@@ -2855,195 +2848,6 @@ const EVSIMS = (() => {
     update(); fit();
     raf = requestAnimationFrame(frame);
     return () => { cancelAnimationFrame(raf); ro.disconnect(); };
-  }
-
-  /* ============================================================
-     Exploration lab — batch 25: variables & evidence (last
-     zero-lab chapter — methodology made tangible).
-     ============================================================ */
-  function explLab(mode, body) {
-    const hint = mode === "method"
-      ? BI("Observe, question, word it precisely, model it, measure it — science's loop.",
-           "अवलोकन, प्रश्न, सटीक भाषा, मॉडल, मापन — विज्ञान का चक्र।")
-      : BI("Move the one thing you change — the rest stays fixed.",
-                   "जो एक चीज़ बदलते हैं उसे चलाएँ — बाकी सब स्थिर।");
-    body.innerHTML = mode === "method"
-      ? '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Method lab · विधि प्रयोग"></canvas></div>' +
-        '<div class="sim-panel">' +
-        '<p class="sim-hint">' + hint + '</p>' +
-        '<label class="sim-ctl"><span>' + BI("Inquiry step", "जाँच चरण") + '</span>' +
-        '<input type="range" min="0" max="4" step="1" value="0"><output>Observation</output></label>' +
-        '<div class="sim-reads">' +
-        '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
-        '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
-        '<div class="sim-eq"></div><div class="sim-nature"></div></div>'
-      :
-      '<div class="sim-circuit"><canvas class="sim-canvas" role="img" aria-label="Variables lab · चर प्रयोग"></canvas></div>' +
-      '<div class="sim-panel">' +
-      '<p class="sim-hint">' + hint + '</p>' +
-      '<label class="sim-ctl"><span>' + BI("Light given (h)", "दिया गया प्रकाश (घंटे)") + '</span>' +
-      '<input type="range" min="0" max="12" step="1" value="4"><output>4</output></label>' +
-      '<div class="sim-reads">' +
-      '<div class="sim-read"><b>—</b><span class="sim-lab-a"></span></div>' +
-      '<div class="sim-read"><b>—</b><span class="sim-lab-b"></span></div></div>' +
-      '<div class="sim-eq"></div><div class="sim-nature"></div></div>';
-    const cv = body.querySelector(".sim-canvas"), c = cv && cv.getContext("2d");
-    if (!c) return;
-    const reads = body.querySelectorAll(".sim-read b");
-    const labA = body.querySelector(".sim-lab-a"), labB = body.querySelector(".sim-lab-b");
-    const eq = body.querySelector(".sim-eq"), chip = body.querySelector(".sim-nature");
-    const ranges = [...body.querySelectorAll('input[type="range"]')];
-    const outs = ranges.map(r2 => r2.nextElementSibling);
-    const LW = 640, LH = 400;
-    let scale = 1, raf = 0, last = performance.now(), pulse = 0;
-    function fit() {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const bw = cv.parentElement.clientWidth, bh = cv.parentElement.clientHeight;
-      if (bw > 0 && bh > 0) {
-        scale = Math.min(bw / LW, bh / LH);
-        cv.width = Math.round(LW * scale * dpr);
-        cv.height = Math.round(LH * scale * dpr);
-        c.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-      }
-    }
-    function frame(t) {
-      const dt = Math.min(50, t - last); last = t;
-      pulse += dt / 1000;
-      draw();
-      raf = requestAnimationFrame(frame);
-    }
-    function update() {
-      if (mode === "method") {
-        const STEP = ["Observation", "Focused question", "Precise language",
-                      "Models", "Maths & society"];
-        const STEP_HI = ["अवलोकन", "केंद्रित प्रश्न", "सटीक भाषा",
-                         "मॉडल", "गणित व समाज"];
-        const DO = ["notice what actually happens — describe, don't judge",
-                    "one answerable question beats five vague ones",
-                    "define terms so two readers mean the same thing",
-                    "picture the unseen — atom, cell, orbit",
-                    "numbers check it; society decides use"];
-        const DO_HI = ["वास्तव में जो हो रहा वह देखें — वर्णन, न्याय नहीं",
-                       "एक उत्तरयोग्य प्रश्न पाँच अस्पष्ट से बेहतर",
-                       "शब्द परिभाषित — दो पाठक एक ही अर्थ लें",
-                       "अदृश्य का चित्र — परमाणु, कोशिका, कक्षा",
-                       "संख्या जाँचती; समाज उपयोग तय करता"];
-        const k = +ranges[0].value;
-        outs[0].textContent = BI(STEP[k], STEP_HI[k]);
-        reads[0].textContent = BI(DO[k], DO_HI[k]);
-        reads[1].textContent = k === 0 ? BI("curiosity with evidence",
-                                            "प्रमाण के साथ जिज्ञासा")
-          : k === 1 ? BI("testable beats unfalsifiable", "परीक्षणीय अप्रतिवर्ती से बेहतर")
-          : k === 2 ? BI("shared vocabulary = shared science",
-                         "साझा शब्दावली = साझा विज्ञान")
-          : k === 3 ? BI("every model simplifies — know its limits",
-                         "हर मॉडल सरल करता — सीमा जानें")
-          : BI("science × technology × society",
-               "विज्ञान × प्रौद्योगिकी × समाज");
-        labA.textContent = BI("Do this", "यह करें");
-        labB.textContent = BI("Why", "क्यों");
-        eq.textContent = STEP[k] + " · " + BI("the loop continues", "चक्र जारी");
-        chip.textContent = BI("science is a method, not a pile of facts",
-                              "विज्ञान विधि है, तथ्यों का ढेर नहीं");
-        return;
-      }
-      const x = +ranges[0].value;
-      outs[0].textContent = x;
-      const h = Math.min(30, x * 5);
-      reads[0].textContent = BI("Light: " + x + " h", "प्रकाश: " + x + " घंटे");
-      reads[1].textContent = BI("Height: " + h + " cm", "ऊँचाई: " + h + " cm");
-      labA.textContent = BI("Independent (we set)", "स्वतंत्र (हम तय)");
-      labB.textContent = BI("Dependent (we measure)", "आश्रित (हम मापते)");
-      eq.textContent = "IV = light hours → DV = plant height (cm)";
-      chip.textContent = BI("controls fixed: same pot, water, species, soil",
-                            "नियंत्रण स्थिर: वही गमला, पानी, प्रजाति, मिट्टी");
-    }
-    function draw() {
-      c.clearRect(0, 0, LW, LH);
-      sceneBG(c, LW, LH);
-      if (mode === "method") {
-        const k = +ranges[0].value;
-        const STEP = ["Observe", "Question", "Word", "Model", "Measure"];
-        /*5-node loop circle */
-        for (let n = 0; n < 5; n++) {
-          const a2 = -Math.PI / 2 + (n * Math.PI * 2) / 5;
-          const x2 = 320 + Math.cos(a2) * 130, y2 = 220 + Math.sin(a2) * 130;
-          if (n < 4) {
-            const a3 = -Math.PI / 2 + ((n + 1) * Math.PI * 2) / 5;
-            const x3 = 320 + Math.cos(a3) * 130, y3 = 220 + Math.sin(a3) * 130;
-            neon(c, () => { c.moveTo(x2, y2); c.lineTo(x3, y3); }, n < k ? "#4fd1a5" : "#41607c", 4);
-          } else {
-            const a0 = -Math.PI / 2;
-            const x3 = 320 + Math.cos(a0) * 130, y3 = 220 + Math.sin(a0) * 130;
-            neon(c, () => { c.moveTo(x2, y2); c.lineTo(x3, y3); }, n < k ? "#4fd1a5" : "#41607c", 4);
-          }
-          orb(c, x2, y2, n === k ? 30 : 24, n === k ? "#ffd166" : (n < k ? "#4fd1a5" : "#41607c"), n !== k);
-          c.fillStyle = n === k ? "#0a1826" : "#9fc3dd";
-          c.font = "700 11px Arial,sans-serif"; c.textAlign = "center";
-          c.fillText(STEP[n], x2, y2 + 4);
-        }
-        c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif";
-        c.fillText(BI("inquiry loop", "जाँच चक्र"), 320, 224);
-        c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-        c.fillText(BI("the method repeats", "विधि दोहराती"), 320, 385);
-        return;
-      }
-      const x = +ranges[0].value;
-      const hCm = Math.min(30, x * 5);
-      /* sun scales with light */
-      orb(c, 110, 90, 20 + x * 2, "#ffd166");
-      c.strokeStyle = "rgba(255,209,102," + (0.15 + x / 12 * 0.8) + ")";
-      c.lineWidth = 3;
-      for (let i2 = 0; i2 < 8; i2++) {
-        const a2 = (i2 / 8) * Math.PI * 2 + pulse * 0.3;
-        c.beginPath();
-        c.moveTo(110 + Math.cos(a2) * (30 + x * 2), 90 + Math.sin(a2) * (30 + x * 2));
-        c.lineTo(110 + Math.cos(a2) * (44 + x * 2), 90 + Math.sin(a2) * (44 + x * 2));
-        c.stroke();
-      }
-      /* pot + plant scaled by height */
-      c.fillStyle = "#8d6e63";
-      c.beginPath();
-      c.moveTo(180, 340); c.lineTo(300, 340); c.lineTo(288, 390); c.lineTo(192, 390);
-      c.closePath(); c.fill();
-      const plantH = 40 + (hCm / 30) * 180;
-      neon(c, () => { c.moveTo(240, 340); c.lineTo(240, 340 - plantH); }, "#43a047", 8);
-      /* leaves */
-      c.fillStyle = "#66bb6a";
-      c.beginPath(); c.ellipse(260, 340 - plantH + 30, 34, 14, -0.5, 0, Math.PI * 2); c.fill();
-      c.beginPath(); c.ellipse(220, 340 - plantH + 55, 34, 14, 0.5, 0, Math.PI * 2); c.fill();
-      /* height ruler */
-      c.strokeStyle = "#41607c"; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(330, 340); c.lineTo(330, 340 - plantH); c.stroke();
-      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
-      c.fillText(hCm + " cm", 340, 340 - plantH / 2);
-      /* mini graph: DV vs IV */
-      const gx0 = 430, gy0 = 340, gw = 170, gh = 220;
-      c.strokeStyle = "#41607c"; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(gx0, gy0); c.lineTo(gx0, gy0 - gh);
-      c.moveTo(gx0, gy0); c.lineTo(gx0 + gw, gy0); c.stroke();
-      neon(c, () => {
-        for (let t2 = 0; t2 <= 12; t2++) {
-          const hv = Math.min(30, t2 * 5);
-          const px2 = gx0 + (t2 / 12) * gw, py2 = gy0 - (hv / 30) * gh;
-          if (t2 === 0) c.moveTo(px2, py2); else c.lineTo(px2, py2);
-        }
-      }, "#4fd1a5", 3);
-      const cx2 = gx0 + (x / 12) * gw, cy2 = gy0 - (hCm / 30) * gh;
-      orb(c, cx2, cy2, 8, "#ffd166");
-      c.fillStyle = "#9fc3dd"; c.font = "600 11px Arial,sans-serif"; c.textAlign = "center";
-      c.fillText(BI("DV vs IV", "DV बनाम IV"), gx0 + gw / 2, gy0 + 24);
-      c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-      c.fillText("light " + x + " h → height " + hCm + " cm", 320, 60);
-    }
-    ranges.forEach(r2 => r2.addEventListener("input", update));
-    const ro = new ResizeObserver(fit); ro.observe(cv.parentElement);
-    update(); fit();
-    raf = requestAnimationFrame(frame);
-    return () => {
-      cancelAnimationFrame(raf); ro.disconnect();
-      ranges.forEach(r2 => r2.removeEventListener("input", update));
-    };
   }
 
   /* ============================================================

@@ -1,0 +1,356 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "tissues-visual-upgrade-002-ai",
+  "chapter": "c9_tissues",
+  "generator": "Authorized image-generation batch supplied in local QA cache; no further calls are made by this build script.",
+  "normalizer": "tools/build_tissues_visual_upgrade_002.py",
+  "generationBudget": {
+    "authorizedOutputsIncludingRejectedAndEdits": 10,
+    "technicalCandidatesIntegrated": 5,
+    "detailGateHolds": 4,
+    "diagrammaticScopeDeferrals": 1,
+    "additionalAiCallsAllowed": false
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Ignored local PNG generation/normalization masters; frozen shipped VP8L and browser-decoded RGB/RGBA hashes are tracked."
+  },
+  "artDirection": "Unlabelled histology-style teaching references for specialised animal tissues; synthetic illustrations, not real clinical micrographs or diagnostic specimens.",
+  "syllabusReference": "NCERT Class IX Science Chapter 3 Tissues: concepts only; no NCERT artwork or real patient specimen copied.",
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "minimumInformativeTileLaplacianMedian": 900,
+    "minimumInformativeTileLaplacianP25": 300,
+    "minimumInformativeTiles": 40,
+    "note": "Generated textured histology-style plates must retain median >=900 and p25 >=300 over >=40 informative native tiles.",
+    "metric": "Pillow RGB -> LANCZOS resize to 704px width -> ITU-R 601 luma; 32x32 informative tiles (luma stddev >=8); 4-neighbour Laplacian variance",
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "profile": "textured-generated-v1"
+  },
+  "review": {
+    "agentVisualScreen": "COMPLETE_FIVE_TECHNICAL_CANDIDATES_FOUR_DETAIL_HOLDS_ONE_DIAGRAMMATIC_DEFERRAL",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_AI_ASSETS_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "id": "01",
+      "key": "epithelial_histology",
+      "annotationKey": "epithelial_histology",
+      "subject": "epithelial_tissue",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_002/source/epithelial_histology.png",
+      "originMasterSha256": "81c274a7a48db4f2014fd7b9e463c36ca48ef132e314bf624cc6a1e5b91f9efe",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/final/epithelial_histology.png",
+      "masterSha256": "822f35f9c16b98d0baa6b92e47098f6eee0f61a5e894b96811f7b6a363ece054",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_18_epithelial_histology.webp",
+      "sha256": "0117d7ccea1d2a78ca207372edcc3a8ebbf7f2d7498dd5a5d42be547a69dad1d",
+      "bytes": 1302084,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "52b3a2a1e7df626ba34aa34c5fd28cb349ac04841c7758edcbd99fefee53c6e6",
+      "decodedRgbaSha256": "20554b575fd36cd26a4be7bec59d8af284087546c4b7af1270d7bb3e7843b894",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "center-crop-to-16:9; LANCZOS-downsample; lossless-VP8L",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 210,
+          "laplacianMedian": 2135.9,
+          "laplacianP25": 1089.4
+        }
+      }
+    },
+    {
+      "id": "02",
+      "key": "neuron_histology",
+      "annotationKey": "neuron_histology",
+      "subject": "neuron",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_002/source/neuron_histology.png",
+      "originMasterSha256": "afd50836af0555fac2e915ed1f44acbf25f2e6d1f10448a98f0a0415b7d3c9a3",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/final/neuron_histology.png",
+      "masterSha256": "7d2a554ab945857cba7702faacd8e613639ebe4838e7298f12afa365e566fb52",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_19_neuron_histology.webp",
+      "sha256": "4eaaba96e48b707620a1393cf878761289b0f28667ed1ccc80f1cbf9321a15da",
+      "bytes": 1686384,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "ce4f14d94f0270f98157d3b4378bf7a287637433f06c3068757c0b4df8e612cf",
+      "decodedRgbaSha256": "769d4cf1f5c8d3db5189c89c594af47be3860129e175c974ff7a98b18d34625a",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "center-crop-to-16:9; LANCZOS-downsample; lossless-VP8L",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 252,
+          "laplacianMedian": 3623.7,
+          "laplacianP25": 3252.1
+        }
+      }
+    },
+    {
+      "id": "03",
+      "key": "smooth_muscle_histology",
+      "annotationKey": "smooth_muscle_histology",
+      "subject": "smooth_muscle",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_002/source/smooth_muscle_histology.png",
+      "originMasterSha256": "5b015016c0e56d6dea3e5efcabbc8b53e084dd83790f9741fef124f0b3cac94d",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/final/smooth_muscle_histology.png",
+      "masterSha256": "9f08fb62a921a2daf22e42840bdeb880d6cdf18b51ed416c8b3b1a65bdd2be79",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_20_smooth_muscle_histology.webp",
+      "sha256": "946d53c80782084c6ce8ef7d126811a87b6068060dccb23c46dc3bd3b4b9f288",
+      "bytes": 1409156,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "14f1f3174d5de64e67493fa0596f89ee43118a2b64b2a80a12c9b13c626b00d1",
+      "decodedRgbaSha256": "4046cae927a6ab65276bb129fbc2649396a23bec96582d67c8a0d736bbf78b87",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "center-crop-to-16:9; LANCZOS-downsample; lossless-VP8L",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 252,
+          "laplacianMedian": 2010.4,
+          "laplacianP25": 1643.0
+        }
+      }
+    },
+    {
+      "id": "04",
+      "key": "cardiac_muscle_histology",
+      "annotationKey": "cardiac_muscle_histology",
+      "subject": "cardiac_muscle",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_002/source/cardiac_muscle_histology.png",
+      "originMasterSha256": "91b5a7130b4624c268b5fc518f69c518ce2591acec61ac095e25d7793117c221",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/final/cardiac_muscle_histology.png",
+      "masterSha256": "18e7294742c48116f3b8dea90f4f51fa5e891b2e1d544a044c19cfa26508727a",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_21_cardiac_muscle_histology.webp",
+      "sha256": "86fc2190557b4624bb5bb53801f42c4d427276327d2bcb51cd5ee322982fa6bd",
+      "bytes": 1655602,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "3c16ca2aab243a42cf7bc8d55ff51452785dd16904cdcc93a05aa66533f601fb",
+      "decodedRgbaSha256": "21e42381e1b6af7bfef842d7fef55cc8ad661bef5c75b8d7a084009710ca935e",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "center-crop-to-16:9; LANCZOS-downsample; lossless-VP8L",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 252,
+          "laplacianMedian": 2042.6,
+          "laplacianP25": 1773.3
+        }
+      }
+    },
+    {
+      "id": "05",
+      "key": "bone_marrow_histology",
+      "annotationKey": "bone_marrow_histology",
+      "subject": "bone_marrow_histology",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_002/source/bone_marrow_histology.png",
+      "originMasterSha256": "0fdca57fb46f7032d7a1d0e003d940f47f3ab2dec1f9271f6b33e0add5c88a6a",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/final/bone_marrow_histology.png",
+      "masterSha256": "db046b00589daff8acd9e8723bd1275c9c9e748742111d5c7da769ab93a6ff08",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_22_bone_marrow_histology.webp",
+      "sha256": "ad9e5c13e7b3a7299c1fc2b808781956c6e3c6b3d801f200317892056c050f44",
+      "bytes": 1392254,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "b5d0307134fda664ac7be1fd3fa8d7525a9cdc2e845bbb03ac4077a2660139a6",
+      "decodedRgbaSha256": "be30a6c45c7823fb263612c42f4ec83a3ad5cc48c16e839294362177475dbc0f",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "center-crop-to-16:9; LANCZOS-downsample; lossless-VP8L",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 223,
+          "laplacianMedian": 3708.0,
+          "laplacianP25": 1637.1
+        }
+      }
+    },
+    {
+      "id": "06",
+      "key": "anther_culture",
+      "subject": "anther_culture",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/source/anther_culture.png",
+      "masterSha256": "88ee43c691177f425cbd78a8cc7f8fbc34f1edb25aca365eb42ff73d9ebe9665",
+      "width": 1672,
+      "height": 941,
+      "status": "REJECTED_NATIVE_DETAIL_HOLD",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 205,
+          "laplacianMedian": 104.9,
+          "laplacianP25": 31.0
+        }
+      },
+      "rejectionReason": "Native-detail screen failed: median 104.9 and P25 31.0, below 900/300."
+    },
+    {
+      "id": "07",
+      "key": "blood_histology",
+      "subject": "blood_histology",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/source/blood_histology.png",
+      "masterSha256": "436ddcb74dff2bff28c5d27c441097030fb4afd1a81323e2131086e9244478e7",
+      "width": 1672,
+      "height": 941,
+      "status": "REJECTED_NATIVE_DETAIL_HOLD",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 251,
+          "laplacianMedian": 388.2,
+          "laplacianP25": 247.5
+        }
+      },
+      "rejectionReason": "Native-detail screen failed: median 388.2 and P25 247.5, below 900/300."
+    },
+    {
+      "id": "08",
+      "key": "botanical_research",
+      "subject": "botanical_research",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/source/botanical_research.png",
+      "masterSha256": "5fe0f94778556a31286ca489171c3455c5fae12351bf3411d098077529f8149d",
+      "width": 1672,
+      "height": 941,
+      "status": "REJECTED_NATIVE_DETAIL_HOLD",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 238,
+          "laplacianMedian": 500.7,
+          "laplacianP25": 222.3
+        }
+      },
+      "rejectionReason": "Native-detail screen failed: median 500.7 and P25 222.3, below 900/300."
+    },
+    {
+      "id": "09",
+      "key": "skeletal_muscle_histology",
+      "subject": "skeletal_muscle_histology",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/source/skeletal_muscle_histology.png",
+      "masterSha256": "9a0e65d17ec9f5ea5bcf367846eeb725e03e32c520156035ef48d19e92f15784",
+      "width": 1672,
+      "height": 941,
+      "status": "REJECTED_NATIVE_DETAIL_HOLD",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 175,
+          "laplacianMedian": 351.9,
+          "laplacianP25": 232.9
+        }
+      },
+      "rejectionReason": "Native-detail screen failed: median 351.9 and P25 232.9, below 900/300."
+    },
+    {
+      "id": "10",
+      "key": "intercalary_meristem",
+      "subject": "intercalary_meristem",
+      "master": "assets/2d/gen/tissues_visual_upgrade_002/source/intercalary_meristem.png",
+      "masterSha256": "bb943946319b8e11e3ad74add6dca6f92893cd615e5960d1c195dc4bce3d7b10",
+      "width": 1672,
+      "height": 941,
+      "status": "DEFERRED_DIAGRAMMATIC_SCOPE",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 178,
+          "laplacianMedian": 2403.9,
+          "laplacianP25": 1884.1
+        }
+      },
+      "decisionReason": "This Upgrade-002 candidate was deferred while section 3.10 retained its diagrammatic style. The user's 2026-12-13 request supersedes that scope decision: Upgrade-003 now supplies the section 3.10 replacement. This Upgrade-002 master remains inactive for audit; no image generation was authorized beyond the two Upgrade-003 outputs. Technical candidacy is not scientific/teacher or owner approval; both remain PENDING."
+    }
+  ]
+}

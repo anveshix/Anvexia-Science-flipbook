@@ -170,7 +170,7 @@ async function auditZoom(browser, mobile) {
     assert.equal(result.images, EXP_RUNTIME_IMAGES);
     assert.equal(result.notes, EXP_RUNTIME_LABELS);
     assert.equal(result.prelabeled, 10);
-    assert.equal(result.native.length, 34, `expected all 34 original candidates in no-upscale audit, got ${result.native.length}`);
+    assert.equal(result.native.length, 66, `expected all 66 original candidates in no-upscale audit, got ${result.native.length}`);
     assert.deepEqual(result.errors, []);
     assert.deepEqual(pageErrors, []);
     console.log(`${mobile ? 'mobile' : 'desktop'} zoom: ${result.images} plates · ${result.notes} normal-flow bilingual notes · ` +
@@ -189,7 +189,7 @@ async function auditFlipbookAndLanguages(browser) {
     await page.evaluate(() => { setLanguage('both'); SCIVERSE.openFlipbook('c9_tissues', 33); EVLABEL.setEnabled(true); });
     await page.waitForFunction(() => {
       const h = document.querySelector('.svf-plate-host[data-svf-sp="33"]');
-      return h && h.dataset.evPlate === 'rx/c9_tissues_ref_08_neuron.webp' && h.querySelector('img')?.complete;
+      return h && h.dataset.evPlate === 'rx/c9_tissues_ref_34_neuron_atlas.webp' && h.querySelector('img')?.complete;
     }, null, { timeout: 20000 });
     const modes = await page.evaluate(async () => {
       const host = document.querySelector('.svf-plate-host[data-svf-sp="33"]'), wrap = host.closest('.svf-plate-wrap');

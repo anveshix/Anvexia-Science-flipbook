@@ -1,0 +1,578 @@
+{
+  "schema": "anvexia/exploration-expansion/v1",
+  "chapter": "c9_exploration",
+  "source": "NCERT Exploration Class IX Chapter 1: Entering the World of Secondary Science (official iesc101.pdf)",
+  "policy": "Six spreads retained and deepened in official concept order. Every Focus term has a bilingual definition. Numeric labs express explicit relationships rather than fabricated probabilities. Scientific/teacher approval remains PENDING.",
+  "topics": {
+    "1.1": {
+      "id": "c9_exploration_1_1",
+      "en": "How science knows: observe, measure and question",
+      "hi": "विज्ञान कैसे जानता है: प्रेक्षण, मापन और प्रश्न",
+      "short": "How science knows",
+      "kind": "flow",
+      "labels": [
+        "Observation",
+        "Measurement",
+        "Pattern",
+        "Focused question",
+        "Test and share"
+      ],
+      "labelsHi": [
+        "प्रेक्षण",
+        "मापन",
+        "पैटर्न",
+        "केन्द्रित प्रश्न",
+        "जाँच और साझाकरण"
+      ],
+      "concept": "Secondary science asks not only what we know, but how we know it. Begin with careful observation: a magnifying glass stands for looking closely and a compass for choosing direction, appropriate questions and models with known limits. Record date, time, place, conditions, instrument and unit. Keep a direct observation ('three droplets are visible') separate from an inference ('water condensed overnight'). ¶ Measurements make observations comparable. Repeated readings, resolution and variation reveal patterns rather than isolated coincidences. A pattern becomes a focused question when it names measurable quantities and a comparison. ¶ The wider inquiry cycle is observe → measure → recognise a pattern → represent with words, symbols or a model → make a testable prediction → compare with evidence → revise or discard the explanation and share the record. Models are simplifications, not miniature copies of reality. ¶ Activity — five-minute evidence log: in the schoolyard, write three objective observations, two measurements with units and instrument resolution, one clearly labelled inference and one focused question. Exchange logs with a partner and challenge any statement whose evidence is missing.",
+      "conceptHi": "माध्यमिक विज्ञान यही नहीं पूछता कि हम क्या जानते हैं, बल्कि यह भी कि हम कैसे जानते हैं। सावधान प्रेक्षण से शुरुआत करें: आवर्धक लेंस ध्यान से देखने का और दिक्सूचक सही दिशा, उपयुक्त प्रश्न तथा सीमाओं वाले प्रतिरूप चुनने का प्रतीक है। तिथि, समय, स्थान, स्थितियाँ, यंत्र और मात्रक दर्ज करें। प्रत्यक्ष प्रेक्षण ('तीन बूँदें दिखीं') को निष्कर्ष ('रात में जल संघनित हुआ') से अलग रखें। ¶ मापन प्रेक्षणों को तुलनीय बनाता है। बारंबार माप, यंत्र की विभेदन-सीमा और आँकड़ों की भिन्नता से संयोग नहीं, पैटर्न पहचाना जाता है। पैटर्न तब केन्द्रित प्रश्न बनता है जब वह मापी जाने वाली राशियों और तुलना को स्पष्ट करे। ¶ पूर्ण अन्वेषण-चक्र है: प्रेक्षण → मापन → पैटर्न → शब्दों, प्रतीकों या प्रतिरूप से निरूपण → जाँच योग्य भविष्यवाणी → प्रमाण से तुलना → व्याख्या में सुधार या त्याग और अभिलेख साझा करना। प्रतिरूप वास्तविकता की छोटी प्रतियाँ नहीं, उद्देश्यपूर्ण सरलीकरण हैं। ¶ गतिविधि — पाँच-मिनट प्रमाण-पंजिका: विद्यालय-परिसर में तीन वस्तुनिष्ठ प्रेक्षण, मात्रक और यंत्र-विभेदन सहित दो माप, एक स्पष्ट चिह्नित निष्कर्ष और एक केन्द्रित प्रश्न लिखें। साथी से पंजिका बदलें और हर प्रमाण-विहीन कथन पर प्रश्न करें।",
+      "fact": "Reliable science links a traceable observation or measurement to a question, test and shareable evidence record; an inference must never masquerade as a direct observation.",
+      "factHi": "विश्वसनीय विज्ञान प्रत्यक्ष प्रेक्षण या माप को प्रश्न, जाँच और साझा किए जा सकने वाले प्रमाण-अभिलेख से जोड़ता है; निष्कर्ष को प्रत्यक्ष प्रेक्षण नहीं कहना चाहिए।",
+      "points": [
+        "Observation records what was detected — inference proposes what it means.",
+        "A measurement needs a quantity, number, unit, instrument and resolution.",
+        "Evidence can refine or discard a model, so sharing methods is part of the inquiry."
+      ],
+      "pointsHi": [
+        "प्रेक्षण वह लिखता है जो देखा या मापा गया — निष्कर्ष उसका संभावित अर्थ प्रस्तावित करता है।",
+        "मापन में राशि, संख्या, मात्रक, यंत्र और विभेदन-सीमा आवश्यक हैं।",
+        "प्रमाण प्रतिरूप को सुधार या हटा सकता है, इसलिए पद्धति साझा करना भी अन्वेषण है।"
+      ],
+      "figNote": "Cycle the fictional researcher plate for careful observation and the SI bench for quantification. Neither image is an NCERT mirror or a portrait; use the arrows to separate noticing from measuring.",
+      "figNoteHi": "सावधान प्रेक्षण के लिए काल्पनिक शोधकर्ता और मापन के लिए SI यंत्र-चित्र क्रम से देखें। दोनों मौलिक भूमिका-चित्र हैं; तीरों से देखने और मापने का अंतर पहचानें।",
+      "formula": [
+        "HOW WE KNOW · हम कैसे जानते हैं",
+        "Observe → Measure → Pattern → Model → Test → Revise & share",
+        "प्रेक्षण और निष्कर्ष अलग लिखें; प्रमाण साझा करें"
+      ],
+      "terms": [
+        [
+          "Observation",
+          "प्रेक्षण",
+          "A direct, context-recorded detection of an object, event or property before explaining it.",
+          "किसी वस्तु, घटना या गुण की व्याख्या से पहले संदर्भ सहित की गई प्रत्यक्ष पहचान।"
+        ],
+        [
+          "Measurement",
+          "मापन",
+          "A quantitative comparison with a standard, reported with a number, unit and instrument limit.",
+          "मानक से की गई संख्यात्मक तुलना, जिसे संख्या, मात्रक और यंत्र-सीमा सहित लिखा जाता है।"
+        ],
+        [
+          "Pattern",
+          "पैटर्न",
+          "A regular relationship or repetition across ordered observations rather than a single coincidence.",
+          "एक संयोग के बजाय क्रमबद्ध प्रेक्षणों में दिखने वाली नियमितता या संबंध।"
+        ],
+        [
+          "Focused question",
+          "केन्द्रित प्रश्न",
+          "An investigable question naming measurable variables and the comparison to be made.",
+          "मापी जाने वाली राशियों और की जाने वाली तुलना को स्पष्ट करने वाला जाँच योग्य प्रश्न।"
+        ],
+        [
+          "Test and share",
+          "जाँच और साझाकरण",
+          "A traceable record of evidence and methods shared so others can test, confirm, weaken or refute a claim.",
+          "प्रमाण और पद्धतियों का जाँचा जा सकने वाला अभिलेख, जिसे साझा करने पर अन्य लोग दावे की जाँच, पुष्टि या खंडन कर सकें।"
+        ]
+      ],
+      "quiz": {
+        "q": "Which notebook entry is an inference rather than a direct observation or measurement?",
+        "qHi": "पंजिका की कौन-सी प्रविष्टि प्रत्यक्ष प्रेक्षण या माप के बजाय निष्कर्ष है?",
+        "correct": "The leaf edges curled because the leaf lost water.",
+        "correctHi": "पत्ती के किनारे मुड़े क्योंकि पत्ती ने जल खोया।",
+        "d1": [
+          "The air temperature was 29 °C at noon.",
+          "दोपहर 12 बजे वायु का ताप 29 °C था।"
+        ],
+        "d2": [
+          "Three of the five observed leaves had visible droplets.",
+          "देखी गई पाँच पत्तियों में से तीन पर बूँदें दिखीं।"
+        ],
+        "why": "Curling and droplets can be observed and temperature measured, but water loss is a proposed explanation unless mass loss or another variable was tested.",
+        "whyHi": "मुड़ना और बूँदें देखी जा सकती हैं तथा ताप मापा जा सकता है, परंतु जल-ह्रास तब तक प्रस्तावित व्याख्या है जब तक द्रव्यमान-ह्रास या अन्य चर जाँचा न गया हो।"
+      },
+      "answerPosition": 1,
+      "sceneKind": "focus",
+      "tryHint": "Move through all five inquiry cards, then inspect both visual roles: observation and measurement.",
+      "hintHi": "अन्वेषण के सभी पाँच कार्ड देखें, फिर प्रेक्षण और मापन की दोनों चित्र-भूमिकाएँ जाँचें।",
+      "groupDesc": "Secondary science explains how we know through traceable observation, measurement, patterns, focused questions and shared tests."
+    },
+    "1.2": {
+      "id": "c9_exploration_1_2",
+      "en": "Models simplify reality with a purpose",
+      "hi": "प्रतिरूप उद्देश्य सहित वास्तविकता को सरल बनाते हैं",
+      "short": "Purposeful models",
+      "kind": "layers",
+      "labels": [
+        "Purposeful assumption",
+        "Point-mass model",
+        "Model limit",
+        "Hot-gas stellar model",
+        "Ionisation"
+      ],
+      "labelsHi": [
+        "उद्देश्यपूर्ण मान्यता",
+        "बिंदु-द्रव्यमान प्रतिरूप",
+        "प्रतिरूप-सीमा",
+        "तारीय गर्म-गैस प्रतिरूप",
+        "आयनीकरण"
+      ],
+      "concept": "A model deliberately retains features needed for one question and leaves out others. A moving car may become a point for travel time, atoms and bonds become spheres and sticks, a cell drawing keeps selected organelles, Earth becomes layers of spheres, and a heart model need not track every cell. Neglecting air resistance is an assumption whose error must be checked, not a claim that air never acts. ¶ Example 1.1 — cricket six: to ask whether the ball crosses the boundary before hitting the ground, retain ball mass, launch speed and launch direction. Ignore bat brand, ball colour and grass. Treat air resistance, spin and seam stitching as smaller effects in the first model; add them if the predicted and observed flight differ appreciably. ¶ Activity 1.1 — bicycle commute: for school-to-home travel time, retain route distance, average moving speed, slopes, headwind or traffic and signal stops. Ignore bicycle colour, clothing or backpack brand. For D = 2.4 km and v = 12 km/h, moving time = D/v = 0.20 h = 12 min; adding 4 min stopped gives 16 min. Time a real trip, tabulate discrepancies and justify every simplification. ¶ Meghnad Saha modelled stellar matter as a very hot gas, focusing on temperature, pressure and ion formation. This linked microscopic ionisation to observable stellar properties, including star colour as temperature evidence. NCERT shows him on an Indian postage stamp; our schematic plate is not a portrait. Every model has a domain and limit: ask what was omitted and when that omission matters.",
+      "conceptHi": "प्रतिरूप जानबूझकर एक प्रश्न के लिए आवश्यक विशेषताएँ रखता है और अन्य छोड़ देता है। यात्रा-समय के लिए चलती कार बिंदु बन सकती है, परमाणु और आबंध गोले व छड़ें, कोशिका-चित्र चुने अंगक रखता है, पृथ्वी गोलीय परतों में दिखाई जा सकती है और हृदय-प्रतिरूप को हर कोशिका का हिसाब नहीं रखना पड़ता। वायु-प्रतिरोध छोड़ना एक जाँच योग्य मान्यता है, यह दावा नहीं कि वायु कभी बल नहीं लगाती। ¶ उदाहरण 1.1 — क्रिकेट छक्का: गेंद भूमि छूने से पहले सीमा पार करेगी या नहीं, इसके लिए द्रव्यमान, प्रारंभिक चाल और दिशा रखें। बल्ले की कंपनी, गेंद का रंग और घास छोड़ें। प्रथम प्रतिरूप में वायु-प्रतिरोध, घूर्णन और सीम-सिलाई छोटे प्रभाव हैं; भविष्यवाणी और वास्तविक उड़ान में अंतर हो तो इन्हें जोड़ें। ¶ गतिविधि 1.1 — साइकिल यात्रा: विद्यालय से घर के समय के लिए मार्ग-दूरी, औसत चाल, ढलान, प्रतिवात/यातायात और विराम रखें; साइकिल का रंग या वस्त्र छोड़ें। D = 2.4 km, v = 12 km/h पर चलने का समय = D/v = 0.20 h = 12 min और 4 min विराम जोड़ने पर 16 min हुआ। वास्तविक यात्रा मापें, अंतर लिखें और हर सरलीकरण का कारण दें। ¶ मेघनाद साहा ने तारीय पदार्थ को अत्यंत गर्म गैस मानकर ताप, दाब और आयन-निर्माण पर ध्यान दिया। इससे सूक्ष्म आयनीकरण तारे के रंग-ताप जैसे प्रेक्षणों से जुड़ा। NCERT में भारतीय डाक-टिकट पर उनका चित्र है; हमारी प्लेट सांकेतिक है, चित्र नहीं। हर प्रतिरूप की सीमा है—पूछें क्या छोड़ा गया और कब वह महत्त्वपूर्ण होगा।",
+      "fact": "A good simplification is question-driven and explicit: it keeps causal variables, states neglected effects and can be revised when observations expose its limits.",
+      "factHi": "अच्छा सरलीकरण प्रश्न-आधारित और स्पष्ट होता है: वह कार्य-कारण से जुड़ी राशियाँ रखता है, छोड़े प्रभाव बताता है और प्रेक्षण से सीमा दिखने पर सुधारा जा सकता है।",
+      "points": [
+        "Cricket model: keep mass, launch speed and direction to predict the flight path.",
+        "Commute model: total time = moving time + stopped time — repeated riders are one time sequence.",
+        "Saha's hot-gas model links temperature, pressure and ionisation without tracking every stellar detail."
+      ],
+      "pointsHi": [
+        "क्रिकेट प्रतिरूप: पथ की भविष्यवाणी के लिए द्रव्यमान, प्रारंभिक चाल और दिशा रखें।",
+        "यात्रा प्रतिरूप: कुल समय = चलने का समय + रुकने का समय — सभी सवार एक ही समय-क्रम हैं।",
+        "साहा का गर्म-गैस प्रतिरूप हर तारीय विवरण के बिना ताप, दाब और आयनीकरण जोड़ता है।"
+      ],
+      "figNote": "Three separate model roles: cricket trajectory, one commuter's sequential route and Saha's schematic ionisation model. Orbital-like motifs and thermal colours are symbolic, not literal atomic or stellar maps.",
+      "figNoteHi": "तीन अलग प्रतिरूप-भूमिकाएँ: क्रिकेट-पथ, एक यात्री का क्रमिक मार्ग और साहा का सांकेतिक आयनीकरण प्रतिरूप। कक्षा-जैसे प्रतीक और तापीय रंग वास्तविक परमाणु या तारे का नक्शा नहीं हैं।",
+      "formula": [
+        "COMMUTE MODEL · यात्रा प्रतिरूप",
+        "t_total = D / v + t_stops  (use consistent hours or minutes)",
+        "सही राशियाँ रखें · मान्यताएँ लिखें · सीमा जाँचें"
+      ],
+      "terms": [
+        [
+          "Purposeful assumption",
+          "उद्देश्यपूर्ण मान्यता",
+          "An explicit simplification chosen because its neglected detail has little effect on the asked question.",
+          "स्पष्ट सरलीकरण जिसमें छोड़ा गया विवरण पूछे गए प्रश्न पर बहुत कम प्रभाव डालता है।"
+        ],
+        [
+          "Point-mass model",
+          "बिंदु-द्रव्यमान प्रतिरूप",
+          "A representation that keeps an object's mass and motion while ignoring its size, shape and surface detail.",
+          "वस्तु का द्रव्यमान और गति रखकर आकार, आकृति और सतह-विवरण छोड़ने वाला निरूपण।"
+        ],
+        [
+          "Model limit",
+          "प्रतिरूप-सीमा",
+          "A condition or scale where omitted effects become important and predictions lose reliability.",
+          "वह स्थिति या स्तर जहाँ छोड़े प्रभाव महत्त्वपूर्ण हो जाएँ और भविष्यवाणी की विश्वसनीयता घटे।"
+        ],
+        [
+          "Hot-gas stellar model",
+          "तारीय गर्म-गैस प्रतिरूप",
+          "Saha's simplification treating stellar matter as hot gas governed by temperature, pressure and ion formation.",
+          "तारीय पदार्थ को ताप, दाब और आयन-निर्माण वाली गर्म गैस मानने वाला साहा का सरलीकरण।"
+        ],
+        [
+          "Ionisation",
+          "आयनीकरण",
+          "The formation of ions and free electrons when atoms or molecules lose or gain electrons.",
+          "परमाणु या अणुओं के इलेक्ट्रॉन खोने या पाने से आयन और मुक्त इलेक्ट्रॉन बनने की प्रक्रिया।"
+        ]
+      ],
+      "quiz": {
+        "q": "Which pair must be retained in the first simple model of whether a cricket shot clears the boundary?",
+        "qHi": "क्रिकेट शॉट सीमा पार करेगा या नहीं, इसके प्रथम सरल प्रतिरूप में कौन-सा युग्म अवश्य रखना चाहिए?",
+        "correct": "Launch speed and launch direction",
+        "correctHi": "प्रारंभिक चाल और प्रारंभिक दिशा",
+        "d1": [
+          "The bat manufacturer's logo and the ball's colour",
+          "बल्ले बनाने वाली कंपनी का चिह्न और गेंद का रंग"
+        ],
+        "d2": [
+          "The grass species and the batter's shirt colour",
+          "घास की प्रजाति और बल्लेबाज़ की कमीज़ का रंग"
+        ],
+        "why": "Launch speed and direction directly determine the idealised trajectory together with mass and gravity; branding and colours do not answer the flight question.",
+        "whyHi": "प्रारंभिक चाल और दिशा द्रव्यमान व गुरुत्व के साथ आदर्श पथ तय करते हैं; कंपनी के चिह्न और रंग उड़ान-प्रश्न का उत्तर नहीं देते।"
+      },
+      "answerPosition": 2,
+      "sceneKind": "commute",
+      "tryHint": "Change distance, moving speed or stopped minutes until total commute reaches 25 min; justify which details matter.",
+      "hintHi": "दूरी, चाल या रुके मिनट बदलकर कुल समय 25 min करें और बताएँ कौन-से विवरण महत्त्वपूर्ण हैं।",
+      "groupDesc": "Purposeful models for cricket, a bicycle commute and Saha's stars keep question-relevant variables and declare their limits."
+    },
+    "1.3": {
+      "id": "c9_exploration_1_3",
+      "en": "Scientific language: terms, symbols, equations and SI",
+      "hi": "वैज्ञानिक भाषा: पद, प्रतीक, समीकरण और SI",
+      "short": "Precise language & SI",
+      "kind": "table",
+      "labels": [
+        "Mass versus weight",
+        "Scientific symbol",
+        "Equation",
+        "SI unit",
+        "Standard kilogram"
+      ],
+      "labelsHi": [
+        "द्रव्यमान बनाम भार",
+        "वैज्ञानिक प्रतीक",
+        "समीकरण",
+        "SI मात्रक",
+        "मानक किलोग्राम"
+      ],
+      "concept": "Scientific terms have precise meanings: mass is not weight, and heat is not temperature. Symbols such as m (mass), v (speed or velocity in context), F (force) and I (electric current) compress shared meaning, but every symbol and unit must be defined. Equations are relationships, not merely button-pressing recipes: v = d/t connects distance, speed and time, while ρ = m/V connects density, mass and volume. ¶ The SI system makes measurements comparable across teams and countries. A standard kilogram supports fairness in trade and replication in experiments. The speed of light in vacuum is written c, from Latin celeritas ('swiftness'), and is exactly 299 792 458 m/s. In the lab, 150 million km takes d/c = 1.5×10¹¹ / 299 792 458 ≈ 500 s, about 8.3 min. ¶ NCERT's aircraft-fuel case shows the cost of unit confusion: 22 300 kg of fuel was required, but the crew used a density in lb/L as though it were kg/L, leaving the aircraft about 15 000 L short. It glided to an emergency landing and was damaged, with no casualties. Always write the unit beside every value and convert before substituting. ¶ Activity — unit audit: rewrite three everyday statements ('my weight is 40 kg', 'this water has more heat than a spark', 'the journey was 20') using exact quantities and SI units. Then make a dimensional check: in V = m/ρ, (kg)/(kg/L) gives L.",
+      "conceptHi": "वैज्ञानिक पदों के सटीक अर्थ हैं: द्रव्यमान भार नहीं और ऊष्मा ताप नहीं है। m (द्रव्यमान), v (संदर्भानुसार चाल या वेग), F (बल) और I (विद्युत-धारा) जैसे प्रतीक साझा अर्थ संक्षिप्त करते हैं, पर हर प्रतीक और मात्रक परिभाषित करना चाहिए। समीकरण केवल गणना की विधि नहीं, संबंध हैं: v = d/t दूरी, चाल और समय जोड़ता है तथा ρ = m/V घनत्व, द्रव्यमान और आयतन जोड़ता है। ¶ SI प्रणाली अलग दलों और देशों के माप तुलनीय बनाती है। मानक किलोग्राम व्यापार में निष्पक्षता और प्रयोगों की पुनरावृत्ति सुनिश्चित करता है। निर्वात में प्रकाश की चाल c (लैटिन celeritas अर्थात 'तेज़') से लिखी जाती है और वह ठीक 299 792 458 m/s है। प्रयोगशाला में 150 मिलियन km के लिए d/c = 1.5×10¹¹ / 299 792 458 ≈ 500 s अर्थात लगभग 8.3 min है। ¶ NCERT के विमान-ईंधन उदाहरण में 22 300 kg ईंधन चाहिए था, पर चालक-दल ने lb/L वाले घनत्व को kg/L समझ लिया, जिससे लगभग 15 000 L कमी रह गई। विमान ग्लाइड करके आपात अवतरण हुआ और क्षतिग्रस्त हुआ, पर कोई जनहानि नहीं हुई। हर मान के साथ मात्रक लिखें और प्रतिस्थापन से पहले रूपांतरण करें। ¶ गतिविधि — मात्रक-जाँच: 'मेरा भार 40 kg है', 'इस जल में चिंगारी से अधिक ऊष्मा है', 'यात्रा 20 थी' जैसे तीन कथन सटीक राशियों और SI में लिखें। V = m/ρ में (kg)/(kg/L) = L होने की जाँच करें।",
+      "fact": "A number without its unit is incomplete scientific communication; symbols and equations stay reliable only when quantities and units are tracked together.",
+      "factHi": "मात्रक के बिना संख्या अधूरा वैज्ञानिक संचार है; प्रतीक और समीकरण तभी विश्वसनीय हैं जब राशि और मात्रक साथ रखे जाएँ।",
+      "points": [
+        "Define exact terms and symbols before using an equation as a relationship.",
+        "Use SI units and dimensional checks to catch conversion errors before they become hazards.",
+        "c = 299 792 458 m/s exactly — light from 150 million km takes about 500 s."
+      ],
+      "pointsHi": [
+        "समीकरण को संबंध की तरह प्रयोग करने से पहले सटीक पद और प्रतीक परिभाषित करें।",
+        "रूपांतरण-त्रुटि को खतरा बनने से पहले SI मात्रक और विमीय जाँच से पकड़ें।",
+        "c = 299 792 458 m/s ठीक है — 150 मिलियन km से प्रकाश लगभग 500 s लेता है।"
+      ],
+      "figNote": "Read each instrument as quantity + unit + resolution. The numeric lab uses exact c to relate distance and light-travel time; the aircraft case is analysed in text, not decorative artwork.",
+      "figNoteHi": "प्रत्येक यंत्र को राशि + मात्रक + विभेदन-सीमा के रूप में पढ़ें। संख्यात्मक प्रयोगशाला ठीक c से दूरी और प्रकाश-समय जोड़ती है; विमान-ईंधन स्थिति पाठ में हल की गई है।",
+      "formula": [
+        "EXACT RELATIONSHIP · सटीक संबंध",
+        "c = 299 792 458 m/s exactly  ·  t = d / c  ·  V = m / ρ",
+        "हर प्रतीक और मात्रक परिभाषित करें"
+      ],
+      "terms": [
+        [
+          "Mass versus weight",
+          "द्रव्यमान बनाम भार",
+          "Mass measures matter/inertia in kg; weight is gravitational force in newtons and varies with g.",
+          "द्रव्यमान पदार्थ/जड़त्व का kg में माप है; भार g पर निर्भर गुरुत्वीय बल है और उसका मात्रक न्यूटन है।"
+        ],
+        [
+          "Scientific symbol",
+          "वैज्ञानिक प्रतीक",
+          "A defined conventional letter or sign representing a quantity, unit or operation unambiguously.",
+          "किसी राशि, मात्रक या संक्रिया का परिभाषित और अद्वितीय अर्थ देने वाला पारंपरिक अक्षर या चिह्न।"
+        ],
+        [
+          "Equation",
+          "समीकरण",
+          "A mathematical statement of how quantities constrain and change with one another.",
+          "राशियों के परस्पर संबंध और परिवर्तन की नियमितता बताने वाला गणितीय कथन।"
+        ],
+        [
+          "SI unit",
+          "SI मात्रक",
+          "An internationally agreed coherent unit such as m, kg, s, K, A, mol or cd.",
+          "m, kg, s, K, A, mol या cd जैसा अंतरराष्ट्रीय सहमत सुसंगत मात्रक।"
+        ],
+        [
+          "Standard kilogram",
+          "मानक किलोग्राम",
+          "The shared mass reference that makes measurements comparable and exchange fair across places.",
+          "साझा द्रव्यमान-संदर्भ जो अलग स्थानों पर माप की तुलनीयता और लेन-देन की निष्पक्षता सुनिश्चित करता है।"
+        ]
+      ],
+      "quiz": {
+        "q": "Mass m is in kg and fuel density ρ is in kg/L. Which expression gives fuel volume with the correct unit?",
+        "qHi": "द्रव्यमान m kg में और ईंधन-घनत्व ρ kg/L में है। कौन-सा व्यंजक सही मात्रक में ईंधन-आयतन देगा?",
+        "correct": "V = m/ρ, because kg ÷ (kg/L) = L",
+        "correctHi": "V = m/ρ, क्योंकि kg ÷ (kg/L) = L",
+        "d1": [
+          "V = mρ, because kg × (kg/L) = L",
+          "V = mρ, क्योंकि kg × (kg/L) = L"
+        ],
+        "d2": [
+          "V = ρ/m, because (kg/L) ÷ kg = L",
+          "V = ρ/m, क्योंकि (kg/L) ÷ kg = L"
+        ],
+        "why": "Rearranging ρ = m/V gives V = m/ρ, and the kilogram factors cancel to leave litres; the other expressions fail the unit check.",
+        "whyHi": "ρ = m/V से V = m/ρ मिलता है और kg कटकर L बचता है; अन्य दोनों व्यंजक मात्रक-जाँच में असफल हैं।"
+      },
+      "answerPosition": 0,
+      "sceneKind": "light",
+      "tryHint": "Increase distance until light travel time is at least 600 s, then explain why the equation is a relationship.",
+      "hintHi": "दूरी बढ़ाकर प्रकाश-समय कम से कम 600 s करें और बताएँ कि समीकरण संबंध क्यों है।",
+      "groupDesc": "Precise terms, symbols, SI units, dimensional checks and equations as relationships prevent scientific miscommunication."
+    },
+    "1.4": {
+      "id": "c9_exploration_1_4",
+      "en": "Laws, theories, principles and testable predictions",
+      "hi": "नियम, व्याख्यात्मक सिद्धांत, मार्गदर्शक सिद्धांत और भविष्यवाणियाँ",
+      "short": "Laws, theories & tests",
+      "kind": "cycle",
+      "labels": [
+        "Scientific law",
+        "Scientific theory",
+        "Guiding principle",
+        "Testable prediction",
+        "Model revision"
+      ],
+      "labelsHi": [
+        "वैज्ञानिक नियम",
+        "वैज्ञानिक सिद्धांत",
+        "मार्गदर्शक सिद्धांत",
+        "जाँच योग्य भविष्यवाणी",
+        "प्रतिरूप-संशोधन"
+      ],
+      "concept": "A scientific law describes a regular observed pattern—what happens under stated conditions. Newton's laws, for example, account for the backward jerk of a standing passenger when a bus accelerates. A theory is a well-tested explanation of why patterns occur: atomic theory explains how atoms form molecules with characteristic compositions. In science, a theory is not an untested guess. A principle is a broad guiding idea, such as conservation of energy while climbing stairs: chemical energy is transformed, not created from nothing. Laws, theories and principles differ in role, yet all remain open to better evidence. ¶ A prediction is a reasoned, testable expectation derived from evidence or a model. Pause and ponder: 'the pendulum will complete ten swings in 18–20 s under the same conditions' is testable; 'something good will happen' is a vague guess. ¶ Example 1.2 — rain prediction: test 'dark clouds now mean rain this afternoon' using dated past and current sky conditions, relative humidity (for example, a previous reading above 80%), wind speed and direction, pressure and temperature trends, followed by measured rainfall. Ask which variables matter, not merely 'will it rain: yes or no?' ¶ If the prediction fails, re-examine instrument readings, sampling, assumptions and the model; do not erase inconvenient data. Weather forecasts become more uncertain farther ahead because tiny differences in initial conditions amplify. Activity — keep a seven-day forecast/observation table and write one evidence-based revision after every mismatch.",
+      "conceptHi": "वैज्ञानिक नियम बताता है कि निश्चित स्थितियों में कौन-सा नियमित पैटर्न दिखता है। न्यूटन के नियम बस के तेज़ होने पर खड़े यात्री के पीछे झटके को समझाते हैं। सिद्धांत यह व्याख्या करता है कि पैटर्न क्यों होते हैं: परमाणु-सिद्धांत बताता है कि परमाणु विशिष्ट संगठन के अणु कैसे बनाते हैं। विज्ञान में सिद्धांत अजाँचा अनुमान नहीं है। मार्गदर्शक सिद्धांत (principle) कोई विस्तृत मूलभूत संकल्पना है, जैसे सीढ़ियाँ चढ़ते समय ऊर्जा-संरक्षण—रासायनिक ऊर्जा रूपांतरित होती है, शून्य से नहीं बनती। तीनों की भूमिका अलग है, फिर भी सभी नए प्रमाण से सुधार योग्य हैं। ¶ भविष्यवाणी प्रमाण या प्रतिरूप से निकली तर्कसहित, जाँच योग्य अपेक्षा है। सोचें: 'समान स्थितियों में दोलक दस दोलन 18–20 s में पूरे करेगा' जाँच योग्य है; 'कुछ अच्छा होगा' अस्पष्ट अनुमान है। ¶ उदाहरण 1.2 — वर्षा-भविष्यवाणी: 'अभी काले बादल हैं तो दोपहर वर्षा होगी' की जाँच तिथि सहित पिछली/वर्तमान आकाश-स्थिति, सापेक्ष आर्द्रता (जैसे पिछला मान 80% से अधिक), पवन-चाल व दिशा, दाब और ताप-प्रवृत्ति तथा बाद में मापी वर्षा से करें। केवल हाँ/नहीं न पूछें, पूछें कौन-से चर महत्त्वपूर्ण हैं। ¶ भविष्यवाणी असफल हो तो यंत्र-रीडिंग, प्रतिचयन, मान्यताएँ और प्रतिरूप दोबारा जाँचें; असुविधाजनक आँकड़े न मिटाएँ। प्रारंभिक स्थितियों के छोटे अंतर बढ़ने से दूर की मौसम-भविष्यवाणी अधिक अनिश्चित होती है। गतिविधि: सात-दिन की पूर्वानुमान/प्रेक्षण तालिका रखें और हर असंगति के बाद प्रमाण-आधारित सुधार लिखें।",
+      "fact": "Laws summarise patterns, theories explain them and principles guide reasoning; testable predictions connect all three to evidence that can force revision.",
+      "factHi": "नियम पैटर्न बताते हैं, सिद्धांत उनकी व्याख्या करते हैं और मार्गदर्शक सिद्धांत तर्क को दिशा देते हैं; जाँच योग्य भविष्यवाणियाँ इन्हें ऐसे प्रमाण से जोड़ती हैं जो सुधार करा सके।",
+      "points": [
+        "Do not call a theory 'only a guess': it is an evidence-tested explanatory framework.",
+        "Record humidity, wind, pressure and temperature trends alongside clouds and actual rainfall.",
+        "A failed prediction triggers inspection of measurements, assumptions and model limits."
+      ],
+      "pointsHi": [
+        "सिद्धांत को 'केवल अनुमान' न कहें: वह प्रमाण-परीक्षित व्याख्यात्मक ढाँचा है।",
+        "बादल और वास्तविक वर्षा के साथ आर्द्रता, पवन, दाब और ताप-प्रवृत्ति दर्ज करें।",
+        "असफल भविष्यवाणी पर माप, मान्यताओं और प्रतिरूप-सीमाओं की पुनर्जाँच करें।"
+      ],
+      "figNote": "Use three scoped roles: bus inertia for a law, physical H₂O/O₂/CO₂ models for atomic theory, and weather instruments for prediction and revision. The lift panel of the shared inertia plate is outside this spread's role.",
+      "figNoteHi": "तीन सीमित भूमिकाएँ पढ़ें: नियम के लिए बस में जड़त्व, परमाणु-सिद्धांत के लिए H₂O/O₂/CO₂ प्रतिरूप और भविष्यवाणी-सुधार के लिए मौसम-यंत्र। साझा चित्र का लिफ्ट-भाग इस प्रसंग से बाहर है।",
+      "formula": [
+        "DIFFERENT JOBS · भिन्न भूमिकाएँ",
+        "Law: what pattern  ·  Theory: why  ·  Principle: guiding constraint  ·  Prediction: test",
+        "असंगति → माप/मान्यता/प्रतिरूप की पुनर्जाँच"
+      ],
+      "terms": [
+        [
+          "Scientific law",
+          "वैज्ञानिक नियम",
+          "A concise description of an observed regular relationship under specified conditions.",
+          "निश्चित स्थितियों में देखे गए नियमित संबंध का संक्षिप्त विवरण।"
+        ],
+        [
+          "Scientific theory",
+          "वैज्ञानिक सिद्धांत",
+          "A broad, repeatedly tested explanation of why observations and laws occur, not a casual guess.",
+          "प्रेक्षणों और नियमों के कारण की बारंबार परीक्षित विस्तृत व्याख्या, सामान्य अनुमान नहीं।"
+        ],
+        [
+          "Guiding principle",
+          "मार्गदर्शक सिद्धांत",
+          "A broad constraint or idea, such as energy conservation, that guides explanations and models.",
+          "ऊर्जा-संरक्षण जैसी विस्तृत सीमा या संकल्पना जो व्याख्या और प्रतिरूप को दिशा देती है।"
+        ],
+        [
+          "Testable prediction",
+          "जाँच योग्य भविष्यवाणी",
+          "A specific expected observation that can be compared with evidence and found wrong.",
+          "ऐसी स्पष्ट अपेक्षित घटना या माप जिसे प्रमाण से तुलना करके असत्य भी पाया जा सके।"
+        ],
+        [
+          "Model revision",
+          "प्रतिरूप-संशोधन",
+          "Changing assumptions, measurements or relationships after evidence exposes a mismatch.",
+          "प्रमाण से अंतर दिखने पर मान्यताओं, मापों या संबंधों में आधारभूत सुधार।"
+        ]
+      ],
+      "quiz": {
+        "q": "A measured afternoon stays dry although your model predicted rain. What is the most scientific next step?",
+        "qHi": "प्रतिरूप ने वर्षा कही थी परंतु मापी दोपहर शुष्क रही। सबसे वैज्ञानिक अगला कदम क्या है?",
+        "correct": "Check the measurements, sampling and assumptions, then revise the model or its stated range.",
+        "correctHi": "माप, प्रतिचयन और मान्यताएँ जाँचें, फिर प्रतिरूप या उसकी सीमा सुधारें।",
+        "d1": [
+          "Hide the mismatch so the model still appears reliable.",
+          "असंगति छिपा दें ताकि प्रतिरूप विश्वसनीय दिखता रहे।"
+        ],
+        "d2": [
+          "Treat the prediction as a certainty and reject the rainfall gauge without testing it.",
+          "भविष्यवाणी को निश्चितता मानें और वर्षा-मापी को बिना जाँचे अस्वीकार कर दें।"
+        ],
+        "why": "A mismatch is evidence: verify the data first, then examine why omitted variables or assumptions failed instead of concealing the result.",
+        "whyHi": "असंगति भी प्रमाण है: पहले आँकड़े सत्यापित करें, फिर जाँचें कि छोड़े चर या मान्यताएँ क्यों असफल रहीं, परिणाम न छिपाएँ।"
+      },
+      "answerPosition": 1,
+      "sceneKind": "focus",
+      "tryHint": "Reach the Revision card after comparing law, theory and principle, then inspect all three scoped visual roles.",
+      "hintHi": "नियम, सिद्धांत और मार्गदर्शक सिद्धांत की तुलना के बाद संशोधन कार्ड तक जाएँ और तीनों चित्र-भूमिकाएँ देखें।",
+      "groupDesc": "Distinguish laws, tested theories and guiding principles, then use measurable predictions and evidence-based revision."
+    },
+    "1.5": {
+      "id": "c9_exploration_1_5",
+      "en": "Check mechanisms and estimate orders of magnitude",
+      "hi": "क्रिया-विधि जाँचें और परिमाण-कोटि का अनुमान लगाएँ",
+      "short": "Mechanisms & estimates",
+      "kind": "graph",
+      "labels": [
+        "Mechanism check",
+        "Order of magnitude",
+        "Upper bound",
+        "Tidal volume",
+        "Independent cross-check"
+      ],
+      "labelsHi": [
+        "क्रिया-विधि जाँच",
+        "परिमाण-कोटि",
+        "उपरि-सीमा",
+        "प्रश्वासी आयतन",
+        "स्वतंत्र पुनर्जाँच"
+      ],
+      "concept": "Before accepting a claim, ask for a plausible physical, chemical or biological mechanism and testable evidence. A viral claim that food spoils during a solar eclipse has no such mechanism: an eclipse is a play of shadows. The tangent diagram shows how the Moon's umbra causes totality on a small part of Earth's day side and its penumbra causes a partial eclipse. Blocking sunlight temporarily does not add a food-contaminating substance or organism. ¶ Estimation seeks a defensible order of magnitude, not false precision. Worked rice example (assumptions, not a diet prescription): take uncooked rice at about 3600 kcal/kg from a packet/food table and four adult-equivalent people at 2000–2500 kcal/day. Even an impossible all-rice upper bound at 2500 kcal/day is 4×2500×30÷3600 ≈ 83 kg/month. If average need is 2200 kcal/day and rice supplies only 30–40% of energy, rice is (4×2200×30×0.30)÷3600 to (4×2200×30×0.40)÷3600 ≈ 22–29 kg/month. Thus a few tens of kilograms is reasonable; 2 kg or 500 kg fails the bound. State family composition, other foods and rice energy when adapting it. ¶ Example 1.3 — breathing: 12–15 breaths/min ×1440 min/day gives 17 280–21 600, about 20 000 breaths/day. If about four breaths fill a 2 L balloon, tidal air ≈2/4 =0.5 L/breath, so daily breathed air ≈20 000×0.5 =10 000 L/day. Independent check: 3 balloons/min ×2 L/balloon ×1440 min =8640 L/day—the same order. Nonstop balloon-blowing is unrealistic because of fatigue; activity, body size and breathing depth vary. Tidal air is not total lung volume or oxygen uptake. ¶ Activity: use the lab to bring the tidal-volume and balloon methods within 1000 L/day, then list three reasons exact equality is not expected.",
+      "conceptHi": "दावा मानने से पहले संभावित भौतिक, रासायनिक या जैविक क्रिया-विधि और जाँच योग्य प्रमाण माँगें। सूर्यग्रहण में भोजन खराब होने के वायरल दावे की कोई ऐसी क्रिया-विधि नहीं है: ग्रहण छायाओं का खेल है। स्पर्श-रेखा चित्र दिखाता है कि चन्द्रमा की छाया पृथ्वी के दिवा-भाग के छोटे क्षेत्र में पूर्णग्रहण और उपछाया आंशिक ग्रहण करती है। कुछ समय सूर्य-प्रकाश रुकने से भोजन में दूषक पदार्थ या जीव नहीं जुड़ता। ¶ अनुमान का लक्ष्य तर्कसहित परिमाण-कोटि है, झूठी यथार्थता नहीं। चावल का हल (मान्यताएँ, आहार-परामर्श नहीं): पैकेट/खाद्य-तालिका से कच्चा चावल ≈3600 kcal/kg और चार वयस्क-समतुल्य व्यक्ति 2000–2500 kcal/day लें। 2500 kcal/day पर असंभव केवल-चावल उपरि-सीमा भी 4×2500×30÷3600 ≈ 83 kg/month है। यदि औसत 2200 kcal/day और चावल से 30–40% ऊर्जा आए, तो (4×2200×30×0.30)÷3600 से (4×2200×30×0.40)÷3600 ≈ 22–29 kg/month होगा। अतः कुछ दशक kg उचित है; 2 kg या 500 kg सीमा से बाहर है। परिवार, अन्य भोजन और चावल-ऊर्जा अवश्य लिखें। ¶ उदाहरण 1.3 — श्वसन: 12–15 breaths/min ×1440 min/day =17 280–21 600 अर्थात लगभग 20 000 श्वास/दिन। लगभग चार श्वासों से 2 L गुब्बारा भरे तो प्रश्वासी वायु ≈2/4 =0.5 L/breath और दैनिक वायु ≈20 000×0.5 =10 000 L/day। स्वतंत्र जाँच: 3 balloons/min ×2 L ×1440 min =8640 L/day—समान परिमाण-कोटि। लगातार गुब्बारा फुलाना थकान के कारण असंभव है; गतिविधि, शरीर और श्वास-गहराई बदलती है। प्रश्वासी वायु कुल फेफड़ा-आयतन या ऑक्सीजन-ग्रहण नहीं है। ¶ गतिविधि: प्रयोगशाला में दोनों विधियों का अंतर 1000 L/day से कम करें और पूर्ण समानता न होने के तीन कारण लिखें।",
+      "fact": "Mechanism checking filters unsupported claims; order-of-magnitude estimation filters absurd numbers. Both require explicit assumptions and an independent cross-check.",
+      "factHi": "क्रिया-जाँच अनुमानित दावे और परिमाण-कोटि अनुमान असंगत संख्याएँ छानती है। दोनों में स्पष्ट मान्यताएँ और स्वतंत्र पुनर्जाँच आवश्यक है।",
+      "points": [
+        "Eclipse geometry explains umbra/penumbra shadows, not food contamination.",
+        "Rice estimate: explicit energy bounds give a few tens of kg/month, not a false exact answer.",
+        "Breathing estimate: ≈20 000 breaths/day and ≈10 000 L/day agree with the balloon cross-check in magnitude."
+      ],
+      "pointsHi": [
+        "ग्रहण-ज्यामिति छाया/उपछाया समझाती है, भोजन-दूषण नहीं।",
+        "चावल-अनुमान: स्पष्ट ऊर्जा-सीमा से कुछ दशक kg/month मिलता है, झूठा सटीक उत्तर नहीं।",
+        "श्वसन-अनुमान: ≈20 000 श्वास/दिन और ≈10 000 L/day गुब्बारा-जाँच की परिमाण-कोटि से मेल खाते हैं।"
+      ],
+      "figNote": "Use the tracked SVG for tangent-exact umbra/penumbra geometry with schematic sizes and compressed distances. Rice and breathing remain quantitative activities so no anatomy image is mistaken for a litre scale.",
+      "figNoteHi": "सांकेतिक आकार और संकुचित दूरी वाले tracked SVG से छाया/उपछाया की स्पर्श-ज्यामिति पढ़ें। चावल और श्वसन संख्यात्मक गतिविधियाँ हैं, ताकि कोई शारीरिक चित्र लीटर-पैमाना न समझा जाए।",
+      "formula": [
+        "ORDER-OF-MAGNITUDE CHECK · परिमाण-कोटि जाँच",
+        "N_day = r×1440  ·  V_day ≈ N_day×V_tidal  ·  V_balloon = b×2 L×1440",
+        "मान्यताएँ लिखें · दूसरी विधि से जाँचें"
+      ],
+      "terms": [
+        [
+          "Mechanism check",
+          "क्रिया-विधि जाँच",
+          "Asking which testable physical, chemical or biological process could produce a claimed effect.",
+          "यह पूछना कि कौन-सी जाँच योग्य भौतिक, रासायनिक या जैविक प्रक्रिया दावा किया प्रभाव पैदा कर सकती है।"
+        ],
+        [
+          "Order of magnitude",
+          "परिमाण-कोटि",
+          "The approximate scale or power-of-ten range of a quantity rather than an unjustified exact digit.",
+          "किसी राशि का अनुमानित स्तर या दस की घात वाला परिसर, अकारण सटीक अंक नहीं।"
+        ],
+        [
+          "Upper bound",
+          "उपरि-सीमा",
+          "A deliberately generous value that a quantity cannot reasonably exceed under stated assumptions.",
+          "दी गई मान्यताओं में वह उदार अधिकतम मान जिसे राशि का युक्तियुक्त होना संभव नहीं।"
+        ],
+        [
+          "Tidal volume",
+          "प्रश्वासी आयतन",
+          "The approximate air volume moved in one ordinary breath, distinct from total lung capacity.",
+          "एक सामान्य श्वास में चली वायु का अनुमानित आयतन, जो कुल फेफड़ा-धारिता से भिन्न है।"
+        ],
+        [
+          "Independent cross-check",
+          "स्वतंत्र पुनर्जाँच",
+          "A second calculation using different observations or grouping to test whether the first estimate is plausible.",
+          "दूसरे प्रेक्षण या समूहीकरण से की गई दूसरी गणना, जो पहले अनुमान की युक्तियुक्तता जाँचे।"
+        ]
+      ],
+      "quiz": {
+        "q": "At 14 breaths/min and an assumed 0.5 L/breath, which daily breathed-air estimate has the right order of magnitude?",
+        "qHi": "14 श्वास/min और माना गया 0.5 L/श्वास पर दैनिक श्वसित वायु का कौन-सा अनुमान सही परिमाण-कोटि का है?",
+        "correct": "About 10 000 L/day",
+        "correctHi": "लगभग 10 000 L/day",
+        "d1": [
+          "About 10 L/day",
+          "लगभग 10 L/day"
+        ],
+        "d2": [
+          "About 1 000 000 L/day",
+          "लगभग 1 000 000 L/day"
+        ],
+        "why": "14×1440 =20 160 breaths/day and 20 160×0.5 =10 080 L/day, close to the independent 8640 L/day balloon-rate cross-check.",
+        "whyHi": "14×1440 =20 160 श्वास/दिन और 20 160×0.5 =10 080 L/day, जो गुब्बारा-दर की स्वतंत्र 8640 L/day जाँच के निकट है।"
+      },
+      "answerPosition": 2,
+      "sceneKind": "breathing",
+      "tryHint": "Adjust the assumed inputs until the tidal-volume and balloon methods differ by at most 1000 L/day; do not treat this as a breathing exercise.",
+      "hintHi": "मानी गई राशियाँ बदलकर दोनों विधियों का अंतर अधिकतम 1000 L/day करें; इसे श्वास-व्यायाम न मानें।",
+      "groupDesc": "Check eclipse claims by mechanism and use explicit bounds plus independent cross-checks for rice and breathing estimates."
+    },
+    "1.6": {
+      "id": "c9_exploration_1_6",
+      "en": "Science is interdisciplinary, collaborative and self-correcting",
+      "hi": "विज्ञान अंतर्विषयक, सहयोगी और स्व-सुधारशील है",
+      "short": "Connected human science",
+      "kind": "tree",
+      "labels": [
+        "Interdisciplinary science",
+        "Filtration efficiency",
+        "Mathematical model",
+        "Scientific collaboration",
+        "Self-correction"
+      ],
+      "labelsHi": [
+        "अंतर्विषयक विज्ञान",
+        "निस्पंदन-दक्षता",
+        "गणितीय प्रतिरूप",
+        "वैज्ञानिक सहयोग",
+        "स्व-सुधार"
+      ],
+      "concept": "Physics, chemistry and biology are human organisational divisions, not walls in nature. Climate action, new medicines and sustainable technology need several sciences together with mathematics, technology, arts and social sciences. Each discipline asks distinctive questions, but evidence must meet across the boundaries. ¶ NCERT's mask example makes the links concrete. Physics follows particle motion, airflow, diffusion, interception and electrostatic attraction. Chemistry selects polymer fibres and surface treatments. Biology contributes virus size and behaviour in droplets or aerosols and in the host. Mathematics relates particle size and airflow to filtration efficiency and uncertainty. Engineering, design, public communication and ethics turn those findings into responsible use; no mask is honestly described as perfect filtration without fit and test conditions. ¶ Pause and ponder — sketch a cross-branch map for a pressure cooker, mobile phone or traffic jam. For a pressure cooker, connect thermal physics, material chemistry, food biology, mathematical pressure–time relationships, safe engineering and household practices. Assign each team member one lens, then require the team to reconcile shared variables and evidence. ¶ Pause and ponder — when is an exact answer needed and when is an estimate appropriate? Exact specification matters for a labelled medicine dose, standard-unit transaction or defined experimental comparison within instrument tolerance; estimation suits monthly rice, crowd size or a first commute model when assumptions and error bounds are stated. ¶ Science is a creative, collaborative and self-correcting human activity. Researchers build on earlier work, replicate measurements, challenge interpretations, share data and methods, credit contributors and consider social and environmental consequences. Closing assessment: present a two-minute group explanation in which one claim, one model, one calculation, one limitation and one possible revision are all visible.",
+      "conceptHi": "भौतिकी, रसायन और जीवविज्ञान मानव-निर्मित संगठन-विभाजन हैं, प्रकृति में दीवारें नहीं। जलवायु-कार्रवाई, नई दवाएँ और सतत तकनीक के लिए अनेक विज्ञानों के साथ गणित, प्रौद्योगिकी, कला और सामाजिक विज्ञान जुड़ते हैं। प्रत्येक शाखा अलग प्रश्न पूछती है, परंतु प्रमाण सीमाओं के पार भी मेल खाना चाहिए। ¶ NCERT का मास्क उदाहरण यह संबंध स्पष्ट करता है। भौतिकी कण-गति, वायु-प्रवाह, विसरण, अवरोधन और स्थिरवैद्युत आकर्षण देखती है। रसायन पॉलिमर तंतु और सतह-उपचार चुनता है। जीवविज्ञान बूँदों/वायुकणों तथा पोषक में विषाणु के आकार और व्यवहार को समझाता है। गणित कण-आकार व वायु-प्रवाह को निस्पंदन-दक्षता और अनिश्चितता से जोड़ता है। अभियांत्रिकी, डिज़ाइन, संचार और नैतिकता इन्हें जिम्मेदार उपयोग में बदलते हैं; फिट और परीक्षण-स्थिति के बिना किसी मास्क को पूर्ण निस्पंदन वाला नहीं कहना चाहिए। ¶ सोचें और चर्चा करें — प्रेशर कुकर, मोबाइल फ़ोन या ट्रैफ़िक जाम का अंतर्विषयक मानचित्र बनाएँ। प्रेशर कुकर में ताप-भौतिकी, पदार्थ-रसायन, खाद्य-जीवविज्ञान, दाब–समय गणित, सुरक्षित अभियांत्रिकी और घरेलू प्रथा जोड़ें। दल के सदस्य अलग दृष्टि लें और साझा चर व प्रमाण मिलाएँ। ¶ सोचें — कहाँ सटीक उत्तर और कहाँ अनुमान उपयुक्त है? दवा की चिह्नित मात्रा, मानक-मात्रक लेन-देन या यंत्र-सीमा के भीतर परिभाषित प्रयोग में सटीकता चाहिए; मासिक चावल, भीड़ या प्रथम यात्रा-प्रतिरूप में मान्यताओं और त्रुटि-सीमा सहित अनुमान उपयुक्त है। ¶ विज्ञान सृजनात्मक, सहयोगी और स्व-सुधारशील मानव-क्रियाकलाप है। शोधकर्ता पूर्व-कार्य पर आगे बढ़ते हैं, माप दोहराते हैं, व्याख्या चुनौती देते हैं, आँकड़े व पद्धति साझा करते हैं, योगदान को श्रेय देते हैं और सामाजिक-पारिस्थितिक परिणाम देखते हैं। समापन मूल्यांकन: दो मिनट की सामूहिक प्रस्तुति में एक दावा, एक प्रतिरूप, एक गणना, एक सीमा और एक संभावित सुधार अवश्य दिखाएँ।",
+      "fact": "Complex real-world problems are solved when disciplinary evidence, mathematics, technology and human values are integrated and openly reviewed.",
+      "factHi": "जटिल वास्तविक समस्याएँ तब हल होती हैं जब विषयगत प्रमाण, गणित, प्रौद्योगिकी और मानवीय मूल्य एक साथ जुड़कर खुली समीक्षा करें।",
+      "points": [
+        "Mask cycle: physics + polymer chemistry + virus biology + filtration mathematics.",
+        "Map one everyday object across branches and make shared variables explicit.",
+        "Collaboration means replication, attribution, ethical responsibility and revision on evidence."
+      ],
+      "pointsHi": [
+        "मास्क चक्र: भौतिकी + पॉलिमर रसायन + विषाणु-जीवविज्ञान + निस्पंदन-गणित।",
+        "एक दैनिक वस्तु का अंतर्विषयक मानचित्र बनाकर साझा चर स्पष्ट करें।",
+        "सहयोग में पुनरावृत्ति, श्रेय, नैतिक जिम्मेदारी और प्रमाण से सुधार शामिल हैं।"
+      ],
+      "figNote": "Trace the mask from pleated material to the magnified nonwoven fibre web. Gold cues are spherical aerosols and schematic attraction highlights, never organisms or literal sparks; filtration is not claimed to be 100%.",
+      "figNoteHi": "प्लीटदार मास्क से आवर्धित अबुनी तंतु-जाल तक देखें। स्वर्ण संकेत गोल वायुकण और सांकेतिक आकर्षण हैं, जीव या वास्तविक चिंगारी नहीं; निस्पंदन 100% होने का दावा नहीं है।",
+      "formula": [
+        "ONE PROBLEM · MANY LENSES",
+        "Physics + Chemistry + Biology + Mathematics + Design & society → Tested solution",
+        "साझा प्रमाण · स्पष्ट सीमा · सहयोगी सुधार"
+      ],
+      "terms": [
+        [
+          "Interdisciplinary science",
+          "अंतर्विषयक विज्ञान",
+          "Integrating methods and evidence from several disciplines around one shared problem.",
+          "एक साझा समस्या के चारों ओर कई विषयों की पद्धतियों और प्रमाण को जोड़ना।"
+        ],
+        [
+          "Filtration efficiency",
+          "निस्पंदन-दक्षता",
+          "The measured fraction of specified particles removed under stated airflow, material and fit conditions.",
+          "निश्चित वायु-प्रवाह, पदार्थ और फिट स्थितियों में हटाए गए निर्दिष्ट कणों का मापा अंश।"
+        ],
+        [
+          "Mathematical model",
+          "गणितीय प्रतिरूप",
+          "Quantitative relationships connecting variables such as airflow, particle size and capture fraction.",
+          "वायु-प्रवाह, कण-आकार और पृथक्करण-अंश जैसे चरों को जोड़ने वाले संख्यात्मक संबंध।"
+        ],
+        [
+          "Scientific collaboration",
+          "वैज्ञानिक सहयोग",
+          "Sharing complementary expertise, data, methods, replication and credit across a research community.",
+          "शोध-समुदाय में पूरक विशेषज्ञता, आँकड़े, पद्धति, पुनरावृत्ति और श्रेय साझा करना।"
+        ],
+        [
+          "Self-correction",
+          "स्व-सुधार",
+          "The community process by which new evidence and criticism improve or replace earlier explanations.",
+          "सामुदायिक प्रक्रिया जिसमें नया प्रमाण और समीक्षा पुरानी व्याख्याओं को सुधार या बदल देती है।"
+        ]
+      ],
+      "quiz": {
+        "q": "Which question belongs primarily to chemistry in the interdisciplinary mask investigation?",
+        "qHi": "मास्क की अंतर्विषयक जाँच में कौन-सा प्रश्न मुख्यतः रसायन से संबंधित है?",
+        "correct": "Which polymer fibres and surface treatments should form the filtration web?",
+        "correctHi": "निस्पंदन-जाल के लिए कौन-से पॉलिमर तंतु और सतह-उपचार उपयुक्त होंगे?",
+        "d1": [
+          "What fraction of specified particles is captured at a measured airflow?",
+          "मापे वायु-प्रवाह पर निर्दिष्ट कणों का कितना अंश पकड़ा गया?"
+        ],
+        "d2": [
+          "How does a virus interact with cells of the respiratory tract?",
+          "विषाणु श्वसन-मार्ग की कोशिकाओं से कैसे क्रिया करता है?"
+        ],
+        "why": "Polymer identity and surface treatment are chemical questions; capture fractions use physics/mathematics and host-cell interaction belongs primarily to biology.",
+        "whyHi": "पॉलिमर की पहचान और सतह-उपचार रासायनिक प्रश्न हैं; पकड़ा अंश भौतिकी/गणित और पोषक-कोशिका क्रिया मुख्यतः जीवविज्ञान है।"
+      },
+      "answerPosition": 0,
+      "sceneKind": "focus",
+      "tryHint": "Visit all five concept cards and finish at Self-correction, then prepare your own pressure-cooker, phone or traffic-jam map.",
+      "hintHi": "पाँचों संकल्पना-कार्ड देखकर स्व-सुधार तक जाएँ और प्रेशर कुकर, फ़ोन या ट्रैफ़िक जाम का अपना मानचित्र बनाएँ।",
+      "groupDesc": "Integrate physics, chemistry, biology, mathematics, technology and society through collaborative, ethical and self-correcting inquiry."
+    }
+  }
+}

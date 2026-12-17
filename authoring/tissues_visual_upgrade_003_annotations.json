@@ -1,0 +1,94 @@
+{
+  "schema": "anvexia/tissues-reference-annotations/v1",
+  "coordinateSpace": "native pixels on 1376x768 masters",
+  "plates": {
+    "levels_of_organisation": {
+      "labels": [
+        {
+          "anchor_x": 150,
+          "anchor_y": 390,
+          "en": "One cardiac muscle cell",
+          "hi": "एक हृदय-पेशी कोशिका",
+          "info_en": "The left view isolates one branching cardiac muscle cell with a central nucleus and striated contractile regions; it is enlarged for visibility.",
+          "info_hi": "बाएँ दृश्य में केंद्रीय केंद्रक और रेखित संकुचनशील भाग वाली एक शाखित हृदय-पेशी कोशिका अलग दिखाई गई है; पहचान के लिए इसे बड़ा दिखाया है।"
+        },
+        {
+          "anchor_x": 520,
+          "anchor_y": 380,
+          "en": "Cardiac muscle tissue",
+          "hi": "हृदय-पेशी ऊतक",
+          "info_en": "Similar cardiac cells connect in a branching tissue; intercalated discs help neighbouring cells couple mechanically and electrically.",
+          "info_hi": "समान हृदय-पेशी कोशिकाएँ शाखित ऊतक में जुड़ती हैं; अंतर्वर्ती चकतियाँ पड़ोसी कोशिकाओं को यांत्रिक और विद्युत रूप से जोड़ती हैं।"
+        },
+        {
+          "anchor_x": 835,
+          "anchor_y": 400,
+          "en": "Heart — an organ",
+          "hi": "हृदय — एक अंग",
+          "info_en": "The heart is an organ made of several tissues; cardiac muscle is its main pumping tissue.",
+          "info_hi": "हृदय अनेक ऊतकों से बना अंग है; हृदय-पेशी इसका मुख्य पंपकारी ऊतक है।"
+        },
+        {
+          "anchor_x": 1160,
+          "anchor_y": 400,
+          "en": "Circulatory system",
+          "hi": "परिसंचरण तंत्र",
+          "info_en": "The heart and blood vessels work together as the circulatory system, moving blood around the body.",
+          "info_hi": "हृदय और रक्त-वाहिकाएँ मिलकर परिसंचरण तंत्र बनाते हैं, जो शरीर में रक्त का प्रवाह कराता है।"
+        }
+      ],
+      "study": {
+        "en": "This AI-generated teaching illustration follows one example of biological organisation from cell to tissue, organ and organ system: a cardiac muscle cell, connected cardiac muscle tissue, the heart and the circulatory system. Similar specialised cells work together as a tissue; an organ combines different tissues, and organs cooperate within a system. The cell and tissue views are enlarged independently, so the four stages are not shown to a common scale. This is an illustrative model, not a real micrograph or a clinical specimen.",
+        "hi": "यह एआई-निर्मित शिक्षण-चित्र कोशिका से ऊतक, अंग और अंग-तंत्र तक जैविक संगठन का एक उदाहरण दिखाता है: हृदय-पेशी कोशिका, जुड़ा हुआ हृदय-पेशी ऊतक, हृदय और परिसंचरण तंत्र। समान विशिष्ट कोशिकाएँ मिलकर ऊतक बनाती हैं; अंग में भिन्न ऊतक होते हैं और अंग-तंत्र के अंग सहयोग करते हैं। कोशिका और ऊतक के दृश्य अलग-अलग बड़े किए गए हैं, इसलिए चारों चरण एक ही पैमाने पर नहीं हैं। यह उदाहरणार्थ प्रतिरूप है, वास्तविक सूक्ष्मचित्र या चिकित्सीय नमूना नहीं।"
+      }
+    },
+    "intercalary_meristem": {
+      "labels": [
+        {
+          "anchor_x": 395,
+          "anchor_y": 205,
+          "en": "Node and leaf attachment",
+          "hi": "पर्व और पत्ती-संलग्नता",
+          "info_en": "A node is the stem point where a leaf attaches; the intercalary meristem lies near the leaf or internode base, not at the shoot tip.",
+          "info_hi": "पर्व तने का वह स्थान है जहाँ पत्ती जुड़ती है; अंतर्वेशी विभज्योतक प्ररोह-शीर्ष पर नहीं, पत्ती या अंतःपर्व के आधार के पास रहता है।"
+        },
+        {
+          "anchor_x": 410,
+          "anchor_y": 460,
+          "en": "Intercalary meristem region",
+          "hi": "अंतर्वेशी विभज्योतक क्षेत्र",
+          "info_en": "In many grasses this growth region remains near a leaf or internode base after nearby cells mature, allowing further lengthening and regrowth.",
+          "info_hi": "अनेक घासों में आसपास की कोशिकाओं के परिपक्व होने पर भी यह वृद्धि-क्षेत्र पत्ती या अंतःपर्व के आधार के पास रहता है और लंबाई-वृद्धि व पुनर्वृद्धि में सहायक होता है।"
+        },
+        {
+          "anchor_x": 1005,
+          "anchor_y": 480,
+          "en": "Compact meristematic cells",
+          "hi": "सघन विभज्योतक कोशिकाएँ",
+          "info_en": "The magnified field shows small, closely packed cells consistent with meristematic tissue; this synthetic image cannot confirm which individual cells are dividing.",
+          "info_hi": "आवर्धित क्षेत्र में विभज्योतक ऊतक के अनुरूप छोटी, पास-पास स्थित कोशिकाएँ हैं; इस कृत्रिम चित्र से अलग-अलग कोशिकाओं का विभाजन प्रमाणित नहीं होता।"
+        },
+        {
+          "anchor_x": 1045,
+          "anchor_y": 200,
+          "en": "Elongated cells above the region",
+          "hi": "क्षेत्र के ऊपर लंबी कोशिकाएँ",
+          "info_en": "Longer cells above the compact band illustrate tissue that has elongated or matured; the illustration is not a measured specimen.",
+          "info_hi": "सघन पट्टी के ऊपर लंबी कोशिकाएँ लंबाई में बढ़े या परिपक्व ऊतक को दर्शाती हैं; यह मापा हुआ नमूना नहीं है।"
+        },
+        {
+          "anchor_x": 125,
+          "anchor_y": 670,
+          "en": "Basal regrowth after cutting",
+          "hi": "कटाई के बाद आधार से पुनर्वृद्धि",
+          "info_en": "Grass can regrow when basal intercalary meristematic tissue remains; the severed blade tip itself does not regrow.",
+          "info_hi": "आधारीय अंतर्वेशी विभज्योतक ऊतक सुरक्षित रहने पर घास फिर बढ़ सकती है; कटा हुआ पत्ती-शीर्ष स्वयं नहीं बढ़ता।"
+        }
+      ],
+      "study": {
+        "en": "Intercalary meristems occur near the base of leaves or internodes in many grasses. Their cells can retain the capacity to divide after nearby tissues mature, supporting further elongation and regrowth after grazing or mowing when basal meristematic tissue remains. In this AI-generated teaching plate, the grass shoot locates the region and the enlarged view contrasts compact cells with longer cells above. It is not a real micrograph; the illustration cannot prove individual mitotic events or provide a calibrated scale.",
+        "hi": "अनेक घासों में अंतर्वेशी विभज्योतक पत्तियों या अंतःपर्वों के आधार के पास होते हैं। आसपास के ऊतकों के परिपक्व होने के बाद भी इनकी कोशिकाएँ विभाजन-क्षमता बनाए रख सकती हैं; इससे लंबाई-वृद्धि होती है और चराई या कटाई के बाद आधारीय विभज्योतक सुरक्षित रहने पर पुनर्वृद्धि संभव होती है। इस एआई-निर्मित शिक्षण-चित्र में घास का प्ररोह उस क्षेत्र का स्थान दिखाता है और आवर्धित दृश्य सघन कोशिकाओं की तुलना ऊपर की लंबी कोशिकाओं से करता है। यह वास्तविक सूक्ष्मचित्र नहीं है; इससे अलग-अलग कोशिकाओं का समसूत्री विभाजन प्रमाणित नहीं होता और न ही अंशांकित पैमाना मिलता है।"
+      }
+    }
+  }
+}

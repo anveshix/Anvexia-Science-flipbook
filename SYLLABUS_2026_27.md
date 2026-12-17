@@ -28,16 +28,16 @@
 
 ### IX · Exploration: Entering the World of Secondary Science (`c9_exploration`) — 6 spreads · STUDENT
 
-*अन्वेषण: माध्यमिक विज्ञान की दुनिया में प्रवेश* · NCERT Exploration IX · Ch 1 · pp 1-7 · figure grammar `flow` · formula `Observe → Question → Test → Evidence → Share`
+*अन्वेषण: माध्यमिक विज्ञान की दुनिया में प्रवेश* · NCERT Exploration IX · Ch 1 · official iesc101.pdf · figure grammar `flow` · formula `Observe → Question → Test → Evidence → Share`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
-| 1.1 | Science begins with observation | विज्ञान प्रेक्षण से शुरू होता है | assessed |
-| 1.2 | Focused questions guide investigation | केन्द्रित प्रश्न जाँच का मार्ग दिखाते हैं | assessed |
-| 1.3 | Scientific language must be precise | वैज्ञानिक भाषा सटीक होनी चाहिए | assessed |
-| 1.4 | Experiments produce evidence | प्रयोग प्रमाण देते हैं | assessed |
-| 1.5 | Models connect the unseen to the seen | प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं | assessed |
-| 1.6 | Science links mathematics, technology and society | विज्ञान गणित, तकनीक और समाज को जोड़ता है | assessed |
+| 1.1 | How science knows: observe, measure and question | विज्ञान कैसे जानता है: प्रेक्षण, मापन और प्रश्न | assessed |
+| 1.2 | Models simplify reality with a purpose | प्रतिरूप उद्देश्य सहित वास्तविकता को सरल बनाते हैं | assessed |
+| 1.3 | Scientific language: terms, symbols, equations and SI | वैज्ञानिक भाषा: पद, प्रतीक, समीकरण और SI | assessed |
+| 1.4 | Laws, theories, principles and testable predictions | नियम, व्याख्यात्मक सिद्धांत, मार्गदर्शक सिद्धांत और भविष्यवाणियाँ | assessed |
+| 1.5 | Check mechanisms and estimate orders of magnitude | क्रिया-विधि जाँचें और परिमाण-कोटि का अनुमान लगाएँ | assessed |
+| 1.6 | Science is interdisciplinary, collaborative and self-correcting | विज्ञान अंतर्विषयक, सहयोगी और स्व-सुधारशील है | assessed |
 
 ### IX · Cell: The Building Block of Life (`c9_cell`) — 21 spreads · STUDENT
 

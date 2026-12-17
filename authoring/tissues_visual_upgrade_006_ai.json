@@ -1,0 +1,709 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "tissues-visual-upgrade-006-ai",
+  "chapter": "c9_tissues",
+  "generator": "User-authorized high-realism educational image generation; this deterministic builder makes no generation calls.",
+  "normalizer": "tools/build_tissues_visual_upgrade_006.py",
+  "qualityPolicyVersion": "photorealistic-generated-v1",
+  "qualityPolicyFile": "authoring/generated_visual_quality_policy.json",
+  "generationBudget": {
+    "userAuthorizedSections": 10,
+    "generatedOutputs": 9,
+    "technicalCandidatesIntegrated": 9,
+    "rejectedLowQuality": 0,
+    "standaloneImageFor337": false,
+    "section337Plan": "Four-view, explicitly labelled joint cycle uses the new realistic shoulder, pivot and skull plates plus the existing detailed knee plate; no low-quality placeholder was substituted.",
+    "generationLimitReached": true
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Ignored source and normalized PNG masters; shipped lossless VP8L, source/master hashes, decoded RGB/RGBA hashes, and deterministic contain geometry are tracked. Rejected candidates leave no normalized master or active WebP."
+  },
+  "artDirection": "Nine distinct, unlabelled photorealistic educational images for the requested Tissues sections, including medical-atlas anatomy, tissue-level visualization, a single safe yoga posture, and carrot tissue culture. Synthetic teaching visuals only—not real micrographs, clinical specimens, diagnostic images, or medical advice. Section 3.37 uses a four-view anatomical joint cycle with realistic images; no extra generated composite was used.",
+  "syllabusReference": "NCERT Class IX Science Chapter 3 Tissues, requested sections 3.29, 3.32, 3.34, 3.37, 3.38, 3.40, 3.41, 3.44, 3.45, and 3.46: concepts and figure roles only; no NCERT artwork or specimen image copied.",
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "profile": "photorealistic-generated-v1",
+    "profiles": {
+      "textured-atlas": {
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300
+      },
+      "smooth-anatomy": {
+        "minimumInformativeTiles": 50,
+        "minimumLaplacianMedian": 180,
+        "minimumLaplacianP25": 90
+      },
+      "real-photo": {
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20
+      },
+      "botanical-macro": {
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 250,
+        "minimumLaplacianP25": 10
+      }
+    },
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB to 704px display width, ITU-R 601 luma, 32px informative tiles, four-neighbour Laplacian variance; profile thresholds differ only for texture class.",
+    "note": "Fail-closed, per-content native detail floors are combined with source-size and mandatory visual-screen checks."
+  },
+  "review": {
+    "agentVisualScreen": "PASS_9_OF_9_CANDIDATES; 0 FAIL-CLOSED QUALITY HOLDS",
+    "screenLimitation": "Visual screening and pixel-detail metrics are technical gates only; they are not independent scientific, clinical, teacher, rights, or owner approval.",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_AI_ASSETS_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "id": "32",
+      "key": "connective_tissues_at_ankle",
+      "annotationKey": "connective_tissues_at_ankle",
+      "subject": "tendon_and_ligament",
+      "targetSections": [
+        "3.29"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_29_connective_tissues.png",
+      "originMasterSha256": "4caaac4616450a6719de183090a5dd6b2c3fe0e12e27baad856018582d7685fc",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2272247,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Clear lower-leg cutaway separates calf muscle, Achilles tendon, heel attachment, and stabilising ankle ligaments; no injury or gore."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "textured-atlas",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 74,
+          "laplacianMedian": 1424.5,
+          "laplacianP25": 773.9
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/connective_tissues_at_ankle.png",
+      "masterSha256": "186bb8508e4ed37f563720c653adb332d1c7617711fae4c51e63fe5f17719465",
+      "activeFile": "rx/c9_tissues_ref_32_connective_tissue_atlas.webp",
+      "sha256": "328f939db60b3048a05599740ec2a94e133532703cb3fec20e89251b97d19449",
+      "bytes": 858266,
+      "decodedRgbSha256": "c02f495efccd990afaf83cd5ae710495d801db40aa0a1985bf5ea48a1b294153",
+      "decodedRgbaSha256": "05a97487479abaddf1500450e3ecae017c20f072e41ea2638af0c0a33b0a41b1",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "33",
+      "key": "cardiac_muscle_atlas",
+      "annotationKey": "cardiac_muscle_atlas",
+      "subject": "cardiac_muscle",
+      "targetSections": [
+        "3.32"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_32_cardiac_muscle.png",
+      "originMasterSha256": "b196ff119e2372274640e818354bc64c770d5162bc7ed29dfefd12c1d3035060",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3623015,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Branching, striated cardiomyocytes, central nuclei, and intercalated discs are visible in a coherent synthetic tissue field; not presented as a real micrograph."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "textured-atlas",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 251,
+          "laplacianMedian": 1490.7,
+          "laplacianP25": 823.7
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/cardiac_muscle_atlas.png",
+      "masterSha256": "f7733412cc2e8b76b7f9abd6187d01b27e879c469cac6df23624da13aaeb06a8",
+      "activeFile": "rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp",
+      "sha256": "c1676ae67dae27e8f78215dbf1d6f7ef3e9e7e858fed221e2d60ae5c3b39bd28",
+      "bytes": 1315056,
+      "decodedRgbSha256": "6ff98f4f4741f2fa62fd452544b1c04480bd86480f0ca2493c0879ecbdbab84c",
+      "decodedRgbaSha256": "47b2c5f2938b28305fe459247c1d43cd767bb552f3d67089647e32985f46fa97",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "34",
+      "key": "neuron_atlas",
+      "annotationKey": "neuron_atlas",
+      "subject": "neuron",
+      "targetSections": [
+        "3.34"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_34_nervous_tissue.png",
+      "originMasterSha256": "cbe8c2df591a62fabe58c3a3d390667a174510f1dcc23638300d96ce5d49592a",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2202271,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Single neuron has legible dendrites, soma, nucleus, myelinated axon, nodes, and terminals; the soft-focus background neuron is unobtrusive."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "textured-atlas",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 118,
+          "laplacianMedian": 2351.2,
+          "laplacianP25": 951.6
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/neuron_atlas.png",
+      "masterSha256": "8d139f6dfbc9fe7faabfffbe33665e9c6202ca43d7e50046510820f3913fe525",
+      "activeFile": "rx/c9_tissues_ref_34_neuron_atlas.webp",
+      "sha256": "299e50c368108c89247fbcbe236beb219747d054f7926e0607ba335f09f4f1e0",
+      "bytes": 832276,
+      "decodedRgbSha256": "0eec1bd7966b542604abfe03a8ecf4f905fb822b0b16018c4009730bfa51d64a",
+      "decodedRgbaSha256": "4f20022bf57f4153a0e3004e49d105df3eeb8ae77d55c485610c10f3e74db6f5",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "35",
+      "key": "shoulder_ball_socket_atlas",
+      "annotationKey": "shoulder_ball_socket_atlas",
+      "subject": "ball_and_socket_joint",
+      "targetSections": [
+        "3.38"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_38_ball_socket_shoulder.png",
+      "originMasterSha256": "5acc9a8ace4d0dafefe6f6b8bc9c97843673e74c7d81fc21017892bc9a7640f6",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3325437,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "The humeral head, glenoid surface, scapula, cartilage, cuff tendons, and surrounding shoulder anatomy are clear and coherent."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "smooth-anatomy",
+        "minimumInformativeTiles": 50,
+        "minimumLaplacianMedian": 180,
+        "minimumLaplacianP25": 90,
+        "reviewBaseline": {
+          "informativeTiles": 152,
+          "laplacianMedian": 264.8,
+          "laplacianP25": 134.1
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/shoulder_ball_socket_atlas.png",
+      "masterSha256": "32fe8fdf7e7983a5c4c2625ed4d3cd8dca09056cba74c7cf8984299bcadbf82c",
+      "activeFile": "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp",
+      "sha256": "34bae55fdd93c3d15120849d4933318713881793ecf805ed0e7edbf4ddcee259",
+      "bytes": 999664,
+      "decodedRgbSha256": "799def6f57d4eda7c960c61ca601a2c19412be5ace6b7d9588a3819d3818c4ca",
+      "decodedRgbaSha256": "de69efb1c6d3094c5966449447b459f216c5d5dfd234f0cdcc39105ca3ab3c95",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "36",
+      "key": "pivot_joint_atlas",
+      "annotationKey": "pivot_joint_atlas",
+      "subject": "pivot_joint_atlas_axis",
+      "targetSections": [
+        "3.40"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_40_pivot_joint.png",
+      "originMasterSha256": "2470643d5e2953786f445dc22acbd265daeeef356736f7a0bb06e01a75027785",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2812626,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "C1 atlas, C2 axis, dens, and transverse ligament are visible in a plausible atlanto-axial arrangement."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "smooth-anatomy",
+        "minimumInformativeTiles": 50,
+        "minimumLaplacianMedian": 180,
+        "minimumLaplacianP25": 90,
+        "reviewBaseline": {
+          "informativeTiles": 145,
+          "laplacianMedian": 618.7,
+          "laplacianP25": 403.7
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/pivot_joint_atlas.png",
+      "masterSha256": "c0d2919a2bd71318f08bb56ccad266696ec63683b0afe873b3c7d2325538b876",
+      "activeFile": "rx/c9_tissues_ref_36_pivot_joint_atlas.webp",
+      "sha256": "ff67a24107419abf8f3292bd9a855402490fe6f85477b60e9d1ac0224933866e",
+      "bytes": 1007402,
+      "decodedRgbSha256": "3076f4ad007c220d27d073e17ff1e4e1323aa9c4b5a7e8ffdd4969b20d2f5efa",
+      "decodedRgbaSha256": "4608d6d4bcf4b79f2bb65b7d36b1602346e7a269d69a2da396a6274f09ff4c9a",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "37",
+      "key": "fixed_skull_sutures_atlas",
+      "annotationKey": "fixed_skull_sutures_atlas",
+      "subject": "fixed_skull_sutures",
+      "targetSections": [
+        "3.41"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_41_fixed_skull_sutures.png",
+      "originMasterSha256": "19520c976ffb33e1c3b30412ca22358c7b0ea21544d787600a43002e04249871",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2379877,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Posterior cranial vault has clearly visible interlocking sutures and realistic bone texture; no brain or soft-tissue exposure."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "smooth-anatomy",
+        "minimumInformativeTiles": 50,
+        "minimumLaplacianMedian": 180,
+        "minimumLaplacianP25": 90,
+        "reviewBaseline": {
+          "informativeTiles": 74,
+          "laplacianMedian": 293.0,
+          "laplacianP25": 121.0
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/fixed_skull_sutures_atlas.png",
+      "masterSha256": "4d0b9cfac109fd20f1309c2860a48ae766cf8a6f339355fc994f9b8987268fd4",
+      "activeFile": "rx/c9_tissues_ref_37_skull_sutures_atlas.webp",
+      "sha256": "976a0e0accfea22ce4f672ca03c06b43a0c9e3141d7b02c8803f5d5bbb1bd153",
+      "bytes": 889902,
+      "decodedRgbSha256": "3c284cf24faa712a0b37038ac3577c3fadbf030179c6fe38e12ff583a6703844",
+      "decodedRgbaSha256": "d361f39a5a1a8c7dfbbdaa5ac2f3b4116212d681c670cd9a8bbf1c7aa2c4597b",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "38",
+      "key": "spine_ribcage_atlas",
+      "annotationKey": "spine_ribcage_atlas",
+      "subject": "spine_ribcage_musculoskeletal",
+      "targetSections": [
+        "3.44"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_44_spine_ribcage.png",
+      "originMasterSha256": "0d22295ac2d1cb99be73672d2868672ba51cbfa630d062336b597245499e7ad8",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2253129,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "The thoracic cage, sternum, vertebral column, and intervertebral cartilage are in frame with no duplicated ribs or obvious structural defect."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "textured-atlas",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 76,
+          "laplacianMedian": 1662.5,
+          "laplacianP25": 1140.4
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/spine_ribcage_atlas.png",
+      "masterSha256": "6bc5c203730c21297ba9b64dcf5484da8dbddad7add4e1205ca3393209b57978",
+      "activeFile": "rx/c9_tissues_ref_38_spine_ribcage_atlas.webp",
+      "sha256": "56306b1661f18bbc559827ec652c0c25f4306af3062aa062e350dab1a61bd071",
+      "bytes": 878760,
+      "decodedRgbSha256": "9b54be8611d9e6d1a2d376f59693e1c54b3e12d514aedeb83246b95e659b766f",
+      "decodedRgbaSha256": "33737bb29bae5f69ae133fa1fa64b2f3aac0567847e72b5643f08f96d9bc7977",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "39",
+      "key": "surya_namaskar_lunge_pose",
+      "annotationKey": "surya_namaskar_lunge_pose",
+      "subject": "surya_namaskar_lunge_pose",
+      "targetSections": [
+        "3.45"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_45_surya_namaskar.png",
+      "originMasterSha256": "c1d142691ef8ec789c13504febaa14c8df0d2255e6a64c18e74e60cc5dbfa880",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2659521,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A single, anatomically plausible Ashwa Sanchalanasana low-lunge posture is fully visible; labels and study identify it as one pose, not the complete sequence."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 154,
+          "laplacianMedian": 142.4,
+          "laplacianP25": 25.7
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/surya_namaskar_lunge_pose.png",
+      "masterSha256": "7a17a6ca049ad9e9707025f645aa2cf70f7a3153880bb9d03b9fde7f4f4a153d",
+      "activeFile": "rx/c9_tissues_ref_39_surya_namaskar_lunge.webp",
+      "sha256": "db6265778d8f468848618ed095b7922e3ec1161356dc7cef8f11f659e9fd970d",
+      "bytes": 845540,
+      "decodedRgbSha256": "eff21d2f48ae7861d3ed3f9dc7d5ca795307b0b463b040f66dd4525406769fc0",
+      "decodedRgbaSha256": "36b7c3bca5075af3c2a10410258b4968a27b76d3aa82c22a5373b85aa631a5fd",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "40",
+      "key": "carrot_totipotency_culture",
+      "annotationKey": "carrot_totipotency_culture",
+      "subject": "carrot_totipotency_culture",
+      "targetSections": [
+        "3.46"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_006/source/section_3_46_totipotency_culture.png",
+      "originMasterSha256": "853eaf08d9d5a0af287b22dc3d9a862a54ac51450af583d1a4dc3fc138e9ad6c",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2554660,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A carrot-derived callus, leafy plantlet, roots, agar, and clear culture jar are visible; explanatory copy avoids claiming that one cell can be seen in the image."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "botanical-macro",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 250,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 127,
+          "laplacianMedian": 490.3,
+          "laplacianP25": 53.8
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_006/final/carrot_totipotency_culture.png",
+      "masterSha256": "90d7dd318fc9f36ae10d34adbf2c0e191d8a900fb8806ffd57646b13f0abc3d9",
+      "activeFile": "rx/c9_tissues_ref_40_carrot_totipotency_culture.webp",
+      "sha256": "1692457b2943ba0cbba549b53b9a47da935d1d6952a7ec6f4a14e0cb171f83d7",
+      "bytes": 939020,
+      "decodedRgbSha256": "5c33404877793ea50ecca2209e1f1b3b4f4cbd064ea7256cc7c36e04c5bfb84e",
+      "decodedRgbaSha256": "54535b2cda4cd4bc6d56822801ce8e759feb636b187dd4d95eb9f75ef73f1450",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    }
+  ]
+}

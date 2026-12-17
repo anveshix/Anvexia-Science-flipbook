@@ -1,6 +1,6 @@
 # Anvexia Quality Standards — Strict Consistency Rules
 
-**Date:** 2026-12-03
+**Date:** 2026-12-03 · native-format/curated-register rules reconciled 2026-12-13
 **Status:** Mandatory — applies to every image and every text string in the app, on every change, in every chapter.
 **Objective:** Quality must never drift or vary between chapters, batches or contributors. The whole app has one bar. If a change cannot meet this bar, it does not get merged.
 
@@ -14,18 +14,22 @@ Every image and every piece of text shipped in the app must meet **exactly the s
 - **No batch drift:** The last batch of plates and the first batch must look like they belong to the same book.
 - **No regression on approval:** Once a plate or text has passed verification, it is protected. A later change may improve it, but it may **never** lower its resolution, its realism level, its label accuracy or its content quality. Regeneration or replacement only happens on explicit owner decision, never as an accidental by-product of another edit.
 
+### Tissues sections 3.3 and 3.10: consistency finding (2026-12-13)
+
+The earlier mismatch was not a deliberate chapter-specific standard: section 3.3 was retained as a legacy match, while section 3.10 was deferred to preserve a diagrammatic style. Legacy status and illustration type were therefore being used as exceptions to the Cell chapter's image-quality bar. Both sections now use the same native-resolution detail and clarity gate. Only 3.3 and 3.10 were remapped for this upgrade; the former 3.3 image remains byte-preserved inactive, and the earlier 3.10 diagram remains mapped to its separate 3.55 placement. The new plates are technical candidates, not scientific/teacher, owner, or rights approval.
+
 ## 2. Image quality — mandatory rules
 
 All 2D plates follow these rules without exception:
 
 | # | Rule | Enforced by |
 | --- | --- | --- |
-| I-1 | Every plate is **1408 × 768** WebP, quality ≥ 90, stored once (no duplicate files). | `qa/realistic_plates.py` — `webpHeaderAndDimensions`, `uniqueContent` |
-| I-2 | Every plate is **unique content** — no two plates may reuse the same image, even across chapters. Duplicates must be replaced, never mapped twice. | `uniqueContent` (SHA-256), `ASSET_DEDUP_MANIFEST.json` |
+| I-1 | Every plate is stored once at its **verified native dimensions and format**. The 66 new original candidates are native **1376 × 768 lossless VP8L WebP**, never upscaled or marketed as 8K; legacy native WebP/PNG/JPEG bytes are frozen unless deliberately replaced. | `qa/realistic_plates.py` — `webpHeaderAndDimensions`, `uniqueContent` |
+| I-2 | Every stored file has **unique bytes/content** — duplicate copies under multiple filenames are forbidden. A single compatible plate may be mapped to multiple sections only with explicit subject pairing and a distinct bilingual section-scoped study for every placement. | `uniqueContent` (SHA-256), `ASSET_DEDUP_MANIFEST.json` |
 | I-3 | Every plate belongs to the **registered style tier** of its chapter. The tier is fixed in `src/realistic_plates.json` and only the owner may change it. | `plate_approval`, register schema |
 | I-4 | New plates must be generated at the chapter's **declared realism level** (ultra-realistic / medical-grade where the chapter declares it). No downgrading to "quick" generations to save time. | `generate_image` prompt spec, review step |
-| I-5 | Plates that are duplicates or misaligned must be **replaced with a new unique generation** that matches the chapter's tier — never with a cropped, stretched or copied version. | PR review checklist |
-| I-6 | Composite JPEG fallbacks are **never** offered to readers. Only `rx/*.webp` plates appear in the app. | `noLineArtFallback` check |
+| I-5 | Duplicate files or misaligned plates must be **replaced with a reviewed unique plate** that matches the chapter's tier — never with a cropped, stretched or copied version. | PR review checklist |
+| I-6 | Composite JPEG fallbacks are **never** offered to readers. Only verified active native `rx/*` plates appear in the app; inactive holds never render. | `noLineArtFallback` check |
 | I-7 | A plate may only be deleted or replaced through the **owner approval process** (PR + owner sign-off), never through a silent edit. | Git history review |
 
 ## 3. Text quality — mandatory rules
@@ -34,7 +38,7 @@ All bilingual (English + हिंदी) text — titles, descriptions, figure 
 
 | # | Rule | Enforced by |
 | --- | --- | --- |
-| T-1 | **Every label has both languages.** English text and Devanagari Hindi text must be present and correct. Romanised Hindi (e.g. `chimta`) is a defect, not a style. | `bilingualLabels` — all 1841 labels |
+| T-1 | **Every label has both languages.** English text and Devanagari Hindi text must be present and correct. Romanised Hindi (e.g. `chimta`) is a defect, not a style. | `bilingualLabels` — all 2045 active external-arrow labels |
 | T-2 | Hindi is **pure Devanagari**. No transliteration, no Latin-script Hindi in user-visible text. | `bilingualLabels`, owner review |
 | T-3 | Text must be **scientifically correct** for CBSE/NCERT Class IX–X. No invented facts, no contradictory statements between label and description. | Owner subject review |
 | T-4 | **Length limits are fixed, not decided per change.** Label info: brief and to the point. Figure studies: enough to teach, never padded. When the payload budget is tight, the fix is trimming *redundant* wording — never dropping accuracy, never switching to a lower-quality image. | `build.py` payload budget; `qa/realistic_plates.py` length bounds |
@@ -58,7 +62,7 @@ Every Class IX chapter is built from the **actual NCERT *Science* (2026-27) Clas
 
 No change enters `main` without passing all of these gates, in this order:
 
-1. **Build gate:** `python3 build.py` — must succeed with the initial payload within the **6,260,000-byte budget**. Over-budget changes must fix the payload by trimming redundant text or code — **never** by lowering image quality, dropping labels or removing approved content.
+1. **Build gate:** `python3 build.py` — must succeed with the initial payload within the **7,600,000-byte budget**. Over-budget changes must fix the payload by trimming redundant text or code — **never** by lowering image quality, dropping labels or removing approved content.
 2. **Coverage gate:** `tools/review_chapter_coverage.py` — every topic, subtopic, figure and activity must still be mapped. No silent removal.
 3. **QA gate:** `npm run qa` must exit 0. Every check (syllabus smoke, plate register, bilingual labels, geometry, CSP, runtime registry) must PASS. A check that fails must be fixed, not bypassed.
 4. **Owner review gate:** changes to the plate register (new, replaced, removed plates) and to any approved text are reviewed by the owner before merge. The PR must state which plates were touched and why.

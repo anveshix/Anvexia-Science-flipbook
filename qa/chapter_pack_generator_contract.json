@@ -56,7 +56,7 @@
   "quizPerPack": 20,
   "quizTotal": 619,
   "bilingual": true,
-  "totalPackBytes": 1615807,
+  "totalPackBytes": 1634722,
   "initialPayloadBudget": 7600000,
   "lazy": "inert <script type=application/json> parsed on demand, 0 fetch/XHR",
   "output": "authoring/packs/<chapter_name>.json",

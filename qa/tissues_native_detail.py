@@ -21,6 +21,14 @@ BATCH_FILES = (
     "authoring/tissues_reference_batch1.json",
     "authoring/tissues_reference_batch2.json",
     "authoring/tissues_diagrams.json",
+    "authoring/visual_upgrade_001_ai.json",
+    "authoring/visual_upgrade_001_diagrams.json",
+    "authoring/tissues_visual_upgrade_002_ai.json",
+    "authoring/tissues_visual_upgrade_003_ai.json",
+    "authoring/tissues_visual_upgrade_004_ai.json",
+    "authoring/tissues_visual_upgrade_005_ai.json",
+    "authoring/tissues_visual_upgrade_006_ai.json",
+    "authoring/tissues_visual_upgrade_007_ai.json",
 )
 try:
     import numpy as np

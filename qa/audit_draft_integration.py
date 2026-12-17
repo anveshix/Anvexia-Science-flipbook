@@ -4,7 +4,7 @@
 Checks two deliberately different scopes:
 - Preserved legacy snapshot: all 288 ROLLOUT_STATUS.csv rows across 33 chapters,
   exact legacy EVRASTER keys/order, 296 composite 1408x768 JPEGs and 681 hotspots.
-- Active reader: all 419 realistic WebP plates across 340 plated sections + 5 explicit text-only policies,
+- Active reader: all 441 realistic WebP plates across 345 plated sections,
   decoded against plateMeta, plus optional ZIP and local HTTP byte parity.
 ROLLOUT_STATUS.csv is a human historical snapshot (26 curated Carbon/Light
 sections and 31 expanded Tissues sections are intentionally outside its 288
@@ -112,8 +112,8 @@ for chapter, sections in realistic["assets"].items():
             realistic_refs.add(ref)
 policy_universe = {(w, sec) for w, rows in (realistic.get("sectionVisualPolicy") or {}).items() for sec in rows}
 realistic_universe = realistic_sections | policy_universe
-assert len(realistic["assets"]) == 33 and len(realistic_universe) == 345 and len(realistic_sections) == 340
-assert len(realistic_refs) == 419, f"Expected 419 active plates, got {len(realistic_refs)}"
+assert len(realistic["assets"]) == 33 and len(realistic_universe) == 345 and len(realistic_sections) == 345
+assert len(realistic_refs) == 441, f"Expected 441 active plates, got {len(realistic_refs)}"
 assert keys <= realistic_universe, "Legacy snapshot contains a section absent from the active/policy register"
 outside_snapshot = len(realistic_universe - keys)
 assert outside_snapshot == 57, f"Expected 26 curated + 31 expanded sections outside snapshot, got {outside_snapshot}"
@@ -139,6 +139,10 @@ if zpath.exists():
             "review/plate_approval.json": ROOT / "src/plate_approval.json",
             "review/tissues/license_verification.json": ROOT / "authoring/tissues_source/license_verification.json",
             "review/tissues/asset_sources.json": ROOT / "authoring/tissues_source/asset_sources.json",
+            "review/tissues/generated_visual_quality_policy.json": ROOT / "authoring/generated_visual_quality_policy.json",
+            "review/tissues/tissues_visual_upgrade_007_ai.json": ROOT / "authoring/tissues_visual_upgrade_007_ai.json",
+            "review/tissues/tissues_visual_upgrade_007_annotations.json": ROOT / "authoring/tissues_visual_upgrade_007_annotations.json",
+            "review/tissues/tissues_visual_upgrade_007_review.json": ROOT / "authoring/tissues_visual_upgrade_007_review.json",
         }
         for target, source in review_evidence.items():
             assert target in names and z.read(target) == source.read_bytes(), f"ZIP review evidence mismatch: {target}"

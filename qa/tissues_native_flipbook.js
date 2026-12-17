@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* Exhaustive Chromium QA for the curated 58-section Tissues flipbook.
- * Covers all 53 plated spreads / 68 placements (including nine comparison
- * cycles), all 34 native no-upscale candidates, ten active printed-text plates
- * globally (four in Tissues), and all five explicit text-only sections.
+ * Covers all 58 plated spreads / 106 placements (including twenty-nine comparison
+ * cycles), all 60 Tissues native no-upscale candidates, ten active printed-text
+ * plates globally (four in Tissues), with zero unresolved text-only sections.
  */
 const assert = require('assert');
 const fs = require('fs');
@@ -25,9 +25,9 @@ const cases = sectionNumbers.map((section, spread) => ({
   files: manifest.assets.c9_tissues[section] || [],
   status: visualMap[section].status
 }));
-assert.equal(cases.filter(c => c.files.length).length, 53);
-assert.equal(cases.reduce((n, c) => n + c.files.length, 0), 68);
-assert.equal(cases.filter(c => c.status === 'TEXT_OR_EXERCISE_NO_PLATE').length, 5);
+assert.equal(cases.filter(c => c.files.length).length, 58);
+assert.equal(cases.reduce((n, c) => n + c.files.length, 0), 106);
+assert.equal(cases.filter(c => c.status === 'TEXT_OR_EXERCISE_NO_PLATE').length, 0);
 
 async function swipe(page, selector, distance) {
   const box = await page.locator(selector).boundingBox();
@@ -155,6 +155,10 @@ async function swipe(page, selector, distance) {
             await page.screenshot({ path: '.cache/qa/tissues_marrow_laptop.png' });
           if (name === 'laptop' && file === 'rx/c9_tissues_ref_15_smooth_muscle.webp')
             await page.screenshot({ path: '.cache/qa/tissues_muscle_cycle_laptop.png' });
+          if (name === 'laptop' && file === 'rx/c9_tissues_ref_17_meristematic_cells.webp')
+            await page.screenshot({ path: '.cache/qa/tissues_meristem_laptop.png' });
+          if (name === 'laptop' && ['3.50', '3.52', '3.55', '3.56', '3.58'].includes(test.section))
+            await page.screenshot({ path: `.cache/qa/tissues_cycle_${test.section.replace('.', '_')}_${index + 1}.png` });
           if (mobile && file === 'rx/c9_tissues_ref_10_musculoskeletal.webp') {
             const track = `.svf-plate-host[data-svf-sp="${test.spread}"] + .ev-label-key .ev-key-track`;
             const before = await page.locator(track).evaluate(el => ({ left: el.scrollLeft, width: el.clientWidth, scroll: el.scrollWidth }));
@@ -175,14 +179,15 @@ async function swipe(page, selector, distance) {
           }
         }
       }
-      assert.equal(placements, 68); assert.equal(candidateFiles.size, 34); assert.equal(prelabeledFiles.size, 4); assert.equal(textOnly, 5);
-      assert.equal(cycles, 15, 'nine cycles contain 15 companion transitions');
+      assert.equal(placements, 106); assert.equal(candidateFiles.size, 60); assert.equal(candidates, 92);
+      assert.equal(prelabeledFiles.size, 4); assert.equal(textOnly, 0);
+      assert.equal(cycles, 48, 'twenty-nine cycles contain 48 companion transitions');
       assert.deepEqual(pageErrors, []); assert.deepEqual(badResponses, []);
       totals[name] = { placements, candidatePlacements: candidates, uniqueCandidates: candidateFiles.size, prelabeledPlacements: prelabeled, uniquePrelabeled: prelabeledFiles.size, textOnly, cycles };
-      console.log(`  ${name}: 53 plated / 68 placements · ${candidateFiles.size} unique candidates native/no-upscale (${candidates} placements) · ${prelabeledFiles.size} intrinsic-text SVGs runtime-clean · 5 text-only · 15 comparison transitions`);
+      console.log(`  ${name}: 58 plated / 106 placements · ${candidateFiles.size} unique candidates native/no-upscale (${candidates} placements) · ${prelabeledFiles.size} intrinsic-text SVGs runtime-clean · 0 text-only · 48 comparison transitions`);
       await context.close();
     }
     fs.writeFileSync('.cache/qa/tissues_native_flipbook.json', JSON.stringify({ technicalOnly: true, totals }, null, 2) + '\n');
-    console.log('PASS tissues_native_flipbook: every curated Tissues placement and text-only policy verified on laptop + touch phone; exact roles, labels, native limits, keyboard/touch scrolling');
+    console.log('PASS tissues_native_flipbook: every curated Tissues placement verified on laptop + touch phone; exact roles, labels, native limits, keyboard/touch scrolling');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

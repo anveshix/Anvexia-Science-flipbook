@@ -25,7 +25,7 @@ if not ZIP.is_file():
 
 mapping = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))["assets"]
 plates = sorted({"assets/2d/" + name for sections in mapping.values() for files in sections.values() for name in files})
-assert len(plates) == 419, f"Expected 419 active plates, got {len(plates)}"
+assert len(plates) == 441, f"Expected 441 active plates, got {len(plates)}"
 assert all(n.endswith(".webp") for n in plates), "Active reader must ship native WebP only"
 manifest = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
 prelabeled_webp = next("assets/2d/" + n for n, meta in manifest["plateMeta"].items()
@@ -81,6 +81,10 @@ with TemporaryDirectory(prefix="sciflip-package-test-") as tmp:
             ("authoring/tissues_visual_map.json", "review/tissues/tissues_visual_map.json"),
             ("authoring/tissues_reference_batch2_annotations.json", "review/tissues/tissues_reference_batch2_annotations.json"),
             ("authoring/tissues_diagrams.json", "review/tissues/tissues_diagrams.json"),
+            ("authoring/generated_visual_quality_policy.json", "review/tissues/generated_visual_quality_policy.json"),
+            ("authoring/tissues_visual_upgrade_007_ai.json", "review/tissues/tissues_visual_upgrade_007_ai.json"),
+            ("authoring/tissues_visual_upgrade_007_annotations.json", "review/tissues/tissues_visual_upgrade_007_annotations.json"),
+            ("authoring/tissues_visual_upgrade_007_review.json", "review/tissues/tissues_visual_upgrade_007_review.json"),
             ("vendor/diagram-sans-LICENSE.txt", "review/tissues/diagram-sans-LICENSE.txt"),
         ):
             assert target in names and z.read(target) == (ROOT / source_name).read_bytes(), target

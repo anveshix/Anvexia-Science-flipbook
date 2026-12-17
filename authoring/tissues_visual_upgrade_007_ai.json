@@ -1,0 +1,213 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "tissues-visual-upgrade-007-ai",
+  "chapter": "c9_tissues",
+  "generator": "User-authorized original synthetic teaching-image generation; this deterministic builder makes no generation calls.",
+  "normalizer": "tools/build_tissues_visual_upgrade_007.py",
+  "qualityPolicyVersion": "photorealistic-generated-v1",
+  "qualityPolicyFile": "authoring/generated_visual_quality_policy.json",
+  "generationBudget": {
+    "userAuthorizedSections": 2,
+    "generatedOutputs": 2,
+    "technicalCandidatesIntegrated": 2,
+    "rejectedLowQuality": 0,
+    "scope": [
+      "3.43",
+      "3.48"
+    ]
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Generated source and normalized PNG masters are ignored local review evidence; shipped lossless VP8L bytes, source/master hashes, decoded RGB/RGBA hashes, and no-crop contain geometry are tracked. A rejected candidate leaves no normalized master or active WebP."
+  },
+  "artDirection": "Two separate, unlabelled synthetic teaching visuals only: a high-detail bone-marrow environment atlas for 3.43 and a botanical crown-gall phenotype macro for 3.48. Neither is represented as a real micrograph, clinical specimen, field photograph, or evidence that an individual stem cell or bacterium is visible.",
+  "syllabusReference": "Tissues sections 3.43 and 3.48 only: marrow environment supports the existing stem-cell lineage diagram; the crown-gall botanical view complements the existing Agrobacterium/Ti-plasmid mechanism schematic. No textbook artwork or third-party image was copied.",
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "profile": "photorealistic-generated-v1",
+    "profiles": {
+      "textured-atlas": {
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300
+      },
+      "smooth-anatomy": {
+        "minimumInformativeTiles": 50,
+        "minimumLaplacianMedian": 180,
+        "minimumLaplacianP25": 90
+      },
+      "real-photo": {
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20
+      },
+      "botanical-macro": {
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 250,
+        "minimumLaplacianP25": 10
+      }
+    },
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB to 704px display width, ITU-R 601 luma, 32px informative tiles, four-neighbour Laplacian variance; profile thresholds differ only for texture class.",
+    "note": "Fail-closed, per-plate native-detail floors are combined with source-size and mandatory visual-screen checks."
+  },
+  "review": {
+    "agentVisualScreen": "PASS_2_OF_2_CANDIDATES; 0 FAIL-CLOSED QUALITY HOLDS",
+    "screenLimitation": "Visual screening and pixel-detail metrics are technical gates only; they are not independent scientific, clinical, teacher, rights, or owner approval.",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_AI_ASSETS_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "id": "41",
+      "key": "bone_marrow_atlas",
+      "annotationKey": "bone_marrow_atlas",
+      "subject": "bone_marrow_environment_atlas",
+      "targetSections": [
+        "3.43"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_007/source/section_3_43_bone_marrow_atlas.png",
+      "originMasterSha256": "1a31577e625884753a88b26afa434477541c275f58fde56621550ae3f3ff2176",
+      "originWidth": 1678,
+      "originHeight": 937,
+      "originBytes": 4514366,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Crisp synthetic marrow atlas view with trabecular bone, a dense but legible field of hematopoietic forms, pale adipocytes, sinusoidal vessel and one coherent large megakaryocyte-like cell. It does not label or claim that a particular cell is a stem cell; not represented as a real micrograph."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1678,
+        "inputHeight": 937,
+        "contentWidth": 1375,
+        "contentHeight": 768,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 1,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "textured-atlas",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 252,
+          "laplacianMedian": 2307.4,
+          "laplacianP25": 1024.6
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_007/final/bone_marrow_atlas.png",
+      "masterSha256": "382f598c354f4919dca1883e9cf4b6fd5b5324892b28438facf35df30552cc6f",
+      "activeFile": "rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp",
+      "sha256": "29620920f12587df0e4bd9e049c398bb0690bc4029d0d8d0af3597f0c38d8159",
+      "bytes": 1516348,
+      "decodedRgbSha256": "095f344a15a7ce2e1a062c2870fe004bd54818848ef5bfd798b7b1bc757a0b10",
+      "decodedRgbaSha256": "62bbca1a5c10b69b6727c9b7a6844aa886a3e8a8e512b055c740bfe6db236194",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    },
+    {
+      "id": "42",
+      "key": "crown_gall_botanical",
+      "annotationKey": "crown_gall_botanical",
+      "subject": "crown_gall_botanical",
+      "targetSections": [
+        "3.48"
+      ],
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_007/source/section_3_48_crown_gall_botanical.png",
+      "originMasterSha256": "e2b00280aff3fee5d4c5c6407f6a4a060d14ddba4b4ad6dc665f7afb5af739c4",
+      "originWidth": 1678,
+      "originHeight": 937,
+      "originBytes": 4123766,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A sharply rendered, single irregular crown-gall swelling is visibly continuous with the lower stem; healthy stem and leaves provide context. No malformed duplicate growth, embedded labels, watermark or false claim that bacteria are visible."
+      },
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1678,
+        "inputHeight": 937,
+        "contentWidth": 1375,
+        "contentHeight": 768,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 1,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "botanical-macro",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 250,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 251,
+          "laplacianMedian": 386.6,
+          "laplacianP25": 60.8
+        }
+      },
+      "master": "assets/2d/gen/tissues_visual_upgrade_007/final/crown_gall_botanical.png",
+      "masterSha256": "8b0f484f86d1059461737fe72e2eb863f85676150603abc4bc46b4df9b112d9d",
+      "activeFile": "rx/c9_tissues_ref_42_crown_gall_botanical.webp",
+      "sha256": "317f201e7adf270737a0ce35407ed9e7f67fee38fdace7032891108e96218f18",
+      "bytes": 1264618,
+      "decodedRgbSha256": "0cde9e959fb597670b3b770f984df595d1f7e7d1d987f7348ed4000796444617",
+      "decodedRgbaSha256": "aab4ad1cac4f47913791f98a0768f76bd4f144881fcafeea00fca70a73626059",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to 1376x768 with nearest-edge padding only; no crop, stretch, upscale, sharpening, or painting; lossless VP8L"
+    }
+  ]
+}

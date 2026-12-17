@@ -1,0 +1,62 @@
+{
+  "schema": "anvexia/tissues-reference-annotations/v1",
+  "coordinateSpace": "native pixels on normalized 1376x768 master",
+  "plates": {
+    "plant_animal_histology": {
+      "labels": [
+        {
+          "anchor_x": 280,
+          "anchor_y": 162,
+          "en": "Chloroplast-rich palisade mesophyll",
+          "hi": "क्लोरोप्लास्ट-समृद्ध खंभ ऊतक",
+          "info_en": "Palisade mesophyll is a photosynthetic leaf tissue; chloroplasts are not present in every plant cell.",
+          "info_hi": "खंभ ऊतक पत्ती का प्रकाश-संश्लेषी ऊतक है; प्रत्येक पादप कोशिका में क्लोरोप्लास्ट नहीं होते।"
+        },
+        {
+          "anchor_x": 170,
+          "anchor_y": 605,
+          "en": "Thick cellulose wall of a plant cell",
+          "hi": "पादप कोशिका की मोटी सेल्यूलोज़ भित्ति",
+          "info_en": "The cell wall lies outside the plasma membrane and helps the plant cell resist deformation.",
+          "info_hi": "कोशिका-भित्ति प्लाज़्मा झिल्ली के बाहर होती है और पादप कोशिका को विकृति का प्रतिरोध करने में सहारा देती है।"
+        },
+        {
+          "anchor_x": 335,
+          "anchor_y": 615,
+          "en": "Large central vacuole",
+          "hi": "बड़ी केंद्रीय रसधानी",
+          "info_en": "The vacuole occupies much of this mature photosynthetic plant cell; its size varies among cell types.",
+          "info_hi": "इस परिपक्व प्रकाश-संश्लेषी पादप कोशिका का बड़ा भाग रसधानी घेरती है; उसका आकार कोशिका-प्रकार के अनुसार बदलता है।"
+        },
+        {
+          "anchor_x": 405,
+          "anchor_y": 691,
+          "en": "Chloroplasts in the enlarged leaf cell",
+          "hi": "आवर्धित पर्ण कोशिका के क्लोरोप्लास्ट",
+          "info_en": "Chloroplasts contain chlorophyll and carry out photosynthesis in suitable plant tissues.",
+          "info_hi": "क्लोरोप्लास्ट में क्लोरोफिल होता है और उपयुक्त पादप ऊतकों में प्रकाश-संश्लेषण होता है।"
+        },
+        {
+          "anchor_x": 1040,
+          "anchor_y": 610,
+          "en": "Striated skeletal-muscle fibre",
+          "hi": "रेखित कंकालीय पेशी-तंतु",
+          "info_en": "Long skeletal-muscle fibres contain contractile myofibrils arranged in repeating striations.",
+          "info_hi": "लंबे कंकालीय पेशी-तंतुओं में संकुचनशील पेशी-तंतुक दोहराती रेखाओं में व्यवस्थित होते हैं।"
+        },
+        {
+          "anchor_x": 1210,
+          "anchor_y": 536,
+          "en": "Peripheral myonucleus and flexible sarcolemma",
+          "hi": "परिधीय पेशी-केंद्रक और लचीली सार्कोलेम्मा",
+          "info_en": "Skeletal muscle nuclei lie near the fibre edge; its sarcolemma is a plasma membrane, not a cellulose wall.",
+          "info_hi": "कंकालीय पेशी के केंद्रक तंतु के किनारे के पास होते हैं; सार्कोलेम्मा प्लाज़्मा झिल्ली है, सेल्यूलोज़ भित्ति नहीं।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic atlas plate compares two examples; it does not claim that every cell in either kingdom has the same structure. The leaf section shows epidermis, chloroplast-rich palisade mesophyll, air spaces in spongy mesophyll and a vascular bundle. Its enlarged photosynthetic plant cell has a cellulose wall outside the plasma membrane and a large central vacuole. The animal example is a skeletal-muscle fascicle: long contractile fibres have striations and peripheral nuclei, are bounded by flexible sarcolemma and lack cellulose walls. These specialisations suit different functions, including photosynthesis and support in plants and movement in animals. Views are not to scale and are not real micrographs.",
+        "hi": "यह कृत्रिम एटलस-चित्र दो उदाहरणों की तुलना करता है; यह दावा नहीं करता कि किसी भी जगत की हर कोशिका की संरचना एक जैसी होती है। पत्ती के अनुभाग में बाह्यत्वचा, क्लोरोप्लास्ट-समृद्ध खंभ ऊतक, वायु-स्थानों वाला स्पंजी ऊतक और संवहन-गुच्छ दिखते हैं। आवर्धित प्रकाश-संश्लेषी पादप कोशिका में प्लाज़्मा झिल्ली के बाहर सेल्यूलोज़ भित्ति और बड़ी केंद्रीय रसधानी है। जन्तु उदाहरण कंकालीय पेशी-गुच्छ है: लंबे संकुचनशील तंतुओं में रेखाएँ और परिधीय केंद्रक होते हैं; वे लचीली सार्कोलेम्मा से घिरे हैं और उनमें सेल्यूलोज़ भित्ति नहीं होती। ये विशिष्टताएँ पादपों में प्रकाश-संश्लेषण व सहारे और जन्तुओं में गति जैसे अलग कार्यों के अनुकूल हैं। दृश्य समान पैमाने पर नहीं हैं और वास्तविक सूक्ष्मचित्र नहीं हैं।"
+      }
+    }
+  }
+}

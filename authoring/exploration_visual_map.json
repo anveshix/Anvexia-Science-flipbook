@@ -1,0 +1,173 @@
+{
+  "schema": "anvexia/exploration-visual-map/v1",
+  "chapter": "c9_exploration",
+  "source": "NCERT Exploration Class IX Chapter 1, iesc101.pdf (concepts and sequence only; no NCERT artwork copied)",
+  "policy": "Six expanded source-ordered spreads. Generic pale/cartoon plates are inactive byte-preserved holds. Every retained or shared plate has a section-scoped bilingual role; every multi-plate spread is a purposeful cycle, not a collage.",
+  "plateSubjects": {
+    "rx/c9_tissues_ref_11_botanical_research.webp": [
+      "careful_observation_and_recording"
+    ],
+    "rx/measurement_si_units.webp": [
+      "quantitative_observation",
+      "si_units_and_measurement"
+    ],
+    "rx/c9_exploration_1_2_cricket_point_mass.webp": [
+      "cricket_point_mass_simplification"
+    ],
+    "rx/c9_exploration_1_2_bicycle_commute.webp": [
+      "bicycle_commute_time_model"
+    ],
+    "rx/c9_exploration_1_2_saha_stellar_model.webp": [
+      "saha_hot_gas_ionisation_schematic"
+    ],
+    "rx/pseudo_force.webp": [
+      "inertia_and_newtons_first_law"
+    ],
+    "rx/molecule.webp": [
+      "atomic_theory_and_molecular_models"
+    ],
+    "rx/c9_exploration_1_4_weather_prediction.webp": [
+      "weather_observation_prediction_uncertainty"
+    ],
+    "rx/c9_exploration_1_5_solar_eclipse_shadows.webp": [
+      "solar_eclipse_tangent_shadow_model"
+    ],
+    "rx/c9_exploration_1_6_mask_filtration.webp": [
+      "interdisciplinary_mask_filtration"
+    ]
+  },
+  "sections": {
+    "1.1": {
+      "plates": [
+        "rx/c9_tissues_ref_11_botanical_research.webp",
+        "rx/measurement_si_units.webp"
+      ],
+      "subject": "observation_to_evidence",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_11_botanical_research.webp": "careful_observation_and_recording",
+        "rx/measurement_si_units.webp": "quantitative_observation"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_11_botanical_research.webp": {
+          "en": "Careful observation: a fictional researcher uses a magnified view, notes and comparisons before offering an explanation; this is a method example, not a scientist portrait.",
+          "hi": "सावधान प्रेक्षण: एक काल्पनिक शोधकर्ता व्याख्या से पहले आवर्धित दृश्य, टिप्पणियों और तुलना का उपयोग करता है; यह पद्धति-उदाहरण है, किसी वैज्ञानिक का चित्र नहीं।"
+        },
+        "rx/measurement_si_units.webp": {
+          "en": "From noticing to measuring: instruments turn qualitative impressions into comparable quantities with stated units and resolution.",
+          "hi": "देखने से मापन तक: यंत्र गुणात्मक आभास को मात्रक और विभेदन-सीमा सहित तुलनीय राशियों में बदलते हैं।"
+        }
+      }
+    },
+    "1.2": {
+      "plates": [
+        "rx/c9_exploration_1_2_cricket_point_mass.webp",
+        "rx/c9_exploration_1_2_bicycle_commute.webp",
+        "rx/c9_exploration_1_2_saha_stellar_model.webp"
+      ],
+      "subject": "purposeful_model_simplification",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_exploration_1_2_cricket_point_mass.webp": "cricket_point_mass_simplification",
+        "rx/c9_exploration_1_2_bicycle_commute.webp": "bicycle_commute_time_model",
+        "rx/c9_exploration_1_2_saha_stellar_model.webp": "saha_hot_gas_ionisation_schematic"
+      },
+      "rolesByPlate": {
+        "rx/c9_exploration_1_2_cricket_point_mass.webp": {
+          "en": "Example 1.1: keep ball mass, launch speed and direction to ask whether the six clears the boundary before landing.",
+          "hi": "उदाहरण 1.1: छक्का भूमि से पहले सीमा पार करेगा या नहीं, यह पूछने के लिए गेंद का द्रव्यमान, प्रारंभिक चाल और दिशा रखें।"
+        },
+        "rx/c9_exploration_1_2_bicycle_commute.webp": {
+          "en": "Activity 1.1: model one school-to-home commute using route distance, moving speed, slopes, headwind and stopped time.",
+          "hi": "गतिविधि 1.1: मार्ग-दूरी, चाल, ढलान, प्रतिवात और रुके समय से विद्यालय से घर की एक यात्रा का प्रतिरूप बनाएँ।"
+        },
+        "rx/c9_exploration_1_2_saha_stellar_model.webp": {
+          "en": "Meghnad Saha's simplification: treat stellar matter as hot gas and connect temperature, pressure and ion formation with observable star properties.",
+          "hi": "मेघनाद साहा का सरलीकरण: तारीय पदार्थ को गर्म गैस मानकर ताप, दाब और आयन-निर्माण को देखे गए तारीय गुणों से जोड़ें।"
+        }
+      }
+    },
+    "1.3": {
+      "plates": [
+        "rx/measurement_si_units.webp"
+      ],
+      "subject": "si_units_and_measurement",
+      "status": "RETAINED_REVIEWED_MATCH",
+      "subjectsByPlate": {
+        "rx/measurement_si_units.webp": "si_units_and_measurement"
+      },
+      "rolesByPlate": {
+        "rx/measurement_si_units.webp": {
+          "en": "Precise scientific language: pair each measured quantity with an SI unit, an exact symbol and a stated instrument resolution.",
+          "hi": "सटीक वैज्ञानिक भाषा: प्रत्येक मापी राशि के साथ SI मात्रक, सटीक प्रतीक और यंत्र की विभेदन-सीमा लिखें।"
+        }
+      }
+    },
+    "1.4": {
+      "plates": [
+        "rx/pseudo_force.webp",
+        "rx/molecule.webp",
+        "rx/c9_exploration_1_4_weather_prediction.webp"
+      ],
+      "subject": "law_theory_principle_prediction",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/pseudo_force.webp": "inertia_and_newtons_first_law",
+        "rx/molecule.webp": "atomic_theory_and_molecular_models",
+        "rx/c9_exploration_1_4_weather_prediction.webp": "weather_observation_prediction_uncertainty"
+      },
+      "rolesByPlate": {
+        "rx/pseudo_force.webp": {
+          "en": "Law as an observed regularity: a standing passenger's inertia explains the backward jerk when a bus accelerates; use the bus panel only for that role.",
+          "hi": "नियम अर्थात देखी गई नियमितता: बस तेज़ होने पर खड़े यात्री का जड़त्व पीछे झटका समझाता है; चित्र का बस-भाग केवल इसी भूमिका में पढ़ें।"
+        },
+        "rx/molecule.webp": {
+          "en": "Theory as tested explanation: atomic theory explains why elements form molecules with particular compositions and geometries; H₂O, O₂ and CO₂ are physical models.",
+          "hi": "सिद्धांत अर्थात परीक्षित व्याख्या: परमाणु-सिद्धांत बताता है कि तत्व निश्चित संगठन और ज्यामिति के अणु क्यों बनाते हैं; H₂O, O₂ और CO₂ भौतिक प्रतिरूप हैं।"
+        },
+        "rx/c9_exploration_1_4_weather_prediction.webp": {
+          "en": "Example 1.2: test an afternoon-rain prediction with dated humidity, wind, pressure, temperature, cloud and rainfall measurements, then revise on mismatch.",
+          "hi": "उदाहरण 1.2: तिथि सहित आर्द्रता, पवन, दाब, ताप, बादल और वर्षा के माप से दोपहर-वर्षा भविष्यवाणी जाँचें और असंगति पर सुधारें।"
+        }
+      }
+    },
+    "1.5": {
+      "plates": [
+        "rx/c9_exploration_1_5_solar_eclipse_shadows.webp"
+      ],
+      "subject": "solar_eclipse_tangent_shadow_model",
+      "status": "DETERMINISTIC_SVG_CANDIDATE",
+      "subjectsByPlate": {
+        "rx/c9_exploration_1_5_solar_eclipse_shadows.webp": "solar_eclipse_tangent_shadow_model"
+      },
+      "rolesByPlate": {
+        "rx/c9_exploration_1_5_solar_eclipse_shadows.webp": {
+          "en": "Mechanism check: solar-eclipse umbra and penumbra explain changing light and shadow, not a physical, chemical or biological food-contamination process.",
+          "hi": "क्रिया-जाँच: सूर्यग्रहण की छाया और उपछाया प्रकाश-अवरोध समझाती हैं, भोजन दूषित करने की कोई भौतिक, रासायनिक या जैविक प्रक्रिया नहीं।"
+        }
+      }
+    },
+    "1.6": {
+      "plates": [
+        "rx/c9_exploration_1_6_mask_filtration.webp"
+      ],
+      "subject": "interdisciplinary_mask_filtration",
+      "status": "VISUAL_UPGRADE_AI_CANDIDATE",
+      "subjectsByPlate": {
+        "rx/c9_exploration_1_6_mask_filtration.webp": "interdisciplinary_mask_filtration"
+      },
+      "rolesByPlate": {
+        "rx/c9_exploration_1_6_mask_filtration.webp": {
+          "en": "One mask, four lenses: particle physics, polymer chemistry, virus biology and filtration mathematics cooperate in one testable material system.",
+          "hi": "एक मास्क, चार दृष्टियाँ: कण-भौतिकी, पॉलिमर रसायन, विषाणु-जीवविज्ञान और निस्पंदन-गणित एक जाँच योग्य पदार्थ-तंत्र में मिलते हैं।"
+        }
+      }
+    }
+  },
+  "originStudies": {
+    "rx/pseudo_force.webp|c9_forces/6.6": {
+      "en": "Newton's first law and inertia. Read the accelerating bus in two frames: the seat pulls the passenger's lower body forward while the upper body tends to retain its earlier velocity and appears to lean back. In the non-inertial bus frame that tendency can be represented by a pseudo-force; in the ground frame no additional backward interaction is needed. This is the concrete inertia example reused for Chapter 1's comparison of descriptions and explanations, not a claim that a backward force acts in every frame.",
+      "hi": "न्यूटन का प्रथम नियम और जड़त्व। त्वरित बस को दो निर्देश-तंत्रों में पढ़ें: सीट यात्री के निचले शरीर को आगे खींचती है, जबकि ऊपरी शरीर पूर्व वेग बनाए रखने की प्रवृत्ति के कारण पीछे झुका प्रतीत होता है। अजड़त्वीय बस-तंत्र में इस प्रवृत्ति को आभासी बल से निरूपित किया जा सकता है; भूमि-तंत्र में किसी अतिरिक्त पश्चगामी अंतःक्रिया की आवश्यकता नहीं है। यह अध्याय 1 में वर्णन और व्याख्या की तुलना के लिए पुनः प्रयुक्त जड़त्व-उदाहरण है, यह दावा नहीं कि हर तंत्र में पीछे की ओर बल लगता है।"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Browser-decoded RGBA equality, live SVG re-render and provenance gate.
- * Sixteen AI candidates compare WebP with optional local PNG review masters.
- * Eighteen deterministic SVG candidates are re-rasterised from tracked source
+ * Thirty-eight AI candidates compare WebP with optional local PNG review masters.
+ * Nineteen deterministic SVG candidates are re-rasterised from tracked source
  * inside Chromium and must match the shipped WebP pixel-for-pixel, even when
  * QA_IGNORE_LOCAL_MASTERS=1. This is technical QA, never scientific approval.
  */
@@ -19,7 +19,15 @@ const base = process.env.QA_BASE || 'http://127.0.0.1:8080/';
 const batchFiles = [
   'authoring/tissues_reference_batch1.json',
   'authoring/tissues_reference_batch2.json',
-  'authoring/tissues_diagrams.json'
+  'authoring/tissues_diagrams.json',
+  'authoring/visual_upgrade_001_ai.json',
+  'authoring/visual_upgrade_001_diagrams.json',
+  'authoring/tissues_visual_upgrade_002_ai.json',
+  'authoring/tissues_visual_upgrade_003_ai.json',
+  'authoring/tissues_visual_upgrade_004_ai.json',
+  'authoring/tissues_visual_upgrade_005_ai.json',
+  'authoring/tissues_visual_upgrade_006_ai.json',
+  'authoring/tissues_visual_upgrade_007_ai.json'
 ];
 const batches = batchFiles.map(file => JSON.parse(fs.readFileSync(file, 'utf8')));
 const manifest = JSON.parse(fs.readFileSync('src/realistic_plates.json', 'utf8'));
@@ -37,7 +45,7 @@ const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
     assert.equal(await page.evaluate(() => typeof ImageDecoder), 'function', 'ImageDecoder required for lossless-pixel QA');
     const rows = batches.flatMap(batch => batch.items
       .filter(row => row.status === 'TECHNICAL_CANDIDATE_PASS').map(row => ({ row, batch })));
-    assert.equal(rows.length, 34);
+    assert.equal(rows.length, 66);
     const results = [];
     for (const { row, batch } of rows) {
       const file = row.activeFile;
@@ -123,8 +131,8 @@ const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
     }, null, 2) + '\n');
     const compared = results.filter(r => r.masterCompared).length;
     const svgProved = results.filter(r => r.sourceRenderedSha).length;
-    console.log(`PASS visual_quality_browser (${browser.version()}): 34 WebP candidates match frozen RGB+RGBA hashes; ` +
-      `${svgProved}/18 tracked SVGs freshly re-rendered pixel-identical; ${compared} optional local PNG masters also identical; ` +
+    console.log(`PASS visual_quality_browser (${browser.version()}): 66 WebP candidates match frozen RGB+RGBA hashes; ` +
+      `${svgProved}/19 tracked SVGs freshly re-rendered pixel-identical; ${compared} optional local PNG masters also identical; ` +
       'run qa/tissues_native_detail.py for per-plate detail floors; 8K/approval claims remain blocked');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

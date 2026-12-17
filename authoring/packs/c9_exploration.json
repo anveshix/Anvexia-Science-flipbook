@@ -1,1 +1,1196 @@
-{"schema":"eduverse.chapter-pack/v2","version":"1.0.0","id":"c9_exploration","class":"IX","subject":"biology","engine":"bio","title_en":"Exploration: Entering the World of Secondary Science","title_hi":"अन्वेषण: माध्यमिक विज्ञान की दुनिया में प्रवेश","sections":[{"id":"1.1","title_en":"Science begins with observation","title_hi":"विज्ञान प्रेक्षण से शुरू होता है","spread":0,"color":"#4f8fb0"},{"id":"1.2","title_en":"Focused questions guide investigation","title_hi":"केन्द्रित प्रश्न जाँच का मार्ग दिखाते हैं","spread":1,"color":"#4f8fb0"},{"id":"1.3","title_en":"Scientific language must be precise","title_hi":"वैज्ञानिक भाषा सटीक होनी चाहिए","spread":2,"color":"#4f8fb0"},{"id":"1.4","title_en":"Experiments produce evidence","title_hi":"प्रयोग प्रमाण देते हैं","spread":3,"color":"#4f8fb0"},{"id":"1.5","title_en":"Models connect the unseen to the seen","title_hi":"प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं","spread":4,"color":"#4f8fb0"},{"id":"1.6","title_en":"Science links mathematics, technology and society","title_hi":"विज्ञान गणित, तकनीक और समाज को जोड़ता है","spread":5,"color":"#4f8fb0"}],"3d_blocks":[{"id":"c9_exploration::0","sceneId":"c9_exploration::0","spread":0,"engine":"bio","class":"IX","subject":"biology","title_en":"Science begins with observation","title_hi":"विज्ञान प्रेक्षण से शुरू होता है","spec":{"id":"c9_exploration::0::spec","class":"IX","subject":"biology","engine":"bio","title_en":"Science begins with observation","title_hi":"विज्ञान प्रेक्षण से शुरू होता है","captions":{"en":"Data-driven 3D figure","hi":"डेटा-संचालित 3D आकृति"},"parts":[{"id":"c9_exploration_1_1__p0","kind":"capsule","label_en":"Notice","label_hi":"अवधारणा · Notice","position":[1.15,0.0,-0.18],"radius":0.28,"color":3117016,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_1__p1","kind":"sphere","label_en":"Record","label_hi":"अवधारणा · Record","position":[-0.575,0.537,0.18],"radius":0.335,"color":1351802,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_1__p2","kind":"torus","label_en":"Compare","label_hi":"अवधारणा · Compare","position":[-0.575,-0.537,-0.18],"radius":0.39,"color":14721066,"opacity":1.0,"pickable":true}]}},{"id":"c9_exploration::1","sceneId":"c9_exploration::1","spread":1,"engine":"bio","class":"IX","subject":"biology","title_en":"Focused questions guide investigation","title_hi":"केन्द्रित प्रश्न जाँच का मार्ग दिखाते हैं","spec":{"id":"c9_exploration::1::spec","class":"IX","subject":"biology","engine":"bio","title_en":"Focused questions guide investigation","title_hi":"केन्द्रित प्रश्न जाँच का मार्ग दिखाते हैं","captions":{"en":"Data-driven 3D figure","hi":"डेटा-संचालित 3D आकृति"},"parts":[{"id":"c9_exploration_1_2__p0","kind":"capsule","label_en":"Curiosity","label_hi":"अवधारणा · Curiosity","position":[1.15,0.0,-0.18],"radius":0.28,"color":3117016,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_2__p1","kind":"sphere","label_en":"Focused question","label_hi":"अवधारणा · Focused question","position":[-0.575,0.537,0.18],"radius":0.335,"color":1351802,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_2__p2","kind":"torus","label_en":"Variables","label_hi":"अवधारणा · Variables","position":[-0.575,-0.537,-0.18],"radius":0.39,"color":14721066,"opacity":1.0,"pickable":true}]}},{"id":"c9_exploration::2","sceneId":"c9_exploration::2","spread":2,"engine":"bio","class":"IX","subject":"biology","title_en":"Scientific language must be precise","title_hi":"वैज्ञानिक भाषा सटीक होनी चाहिए","spec":{"id":"c9_exploration::2::spec","class":"IX","subject":"biology","engine":"bio","title_en":"Scientific language must be precise","title_hi":"वैज्ञानिक भाषा सटीक होनी चाहिए","captions":{"en":"Data-driven 3D figure","hi":"डेटा-संचालित 3D आकृति"},"parts":[{"id":"c9_exploration_1_3__p0","kind":"capsule","label_en":"Term","label_hi":"अवधारणा · Term","position":[1.15,0.0,-0.18],"radius":0.28,"color":3117016,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_3__p1","kind":"sphere","label_en":"Exact meaning","label_hi":"अवधारणा · Exact meaning","position":[-0.575,0.537,0.18],"radius":0.335,"color":1351802,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_3__p2","kind":"torus","label_en":"Everyday use","label_hi":"अवधारणा · Everyday use","position":[-0.575,-0.537,-0.18],"radius":0.39,"color":14721066,"opacity":1.0,"pickable":true}]}},{"id":"c9_exploration::3","sceneId":"c9_exploration::3","spread":3,"engine":"bio","class":"IX","subject":"biology","title_en":"Experiments produce evidence","title_hi":"प्रयोग प्रमाण देते हैं","spec":{"id":"c9_exploration::3::spec","class":"IX","subject":"biology","engine":"bio","title_en":"Experiments produce evidence","title_hi":"प्रयोग प्रमाण देते हैं","captions":{"en":"Data-driven 3D figure","hi":"डेटा-संचालित 3D आकृति"},"parts":[{"id":"c9_exploration_1_4__p0","kind":"capsule","label_en":"Hypothesis","label_hi":"अवधारणा · Hypothesis","position":[1.15,0.0,-0.18],"radius":0.28,"color":3117016,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_4__p1","kind":"sphere","label_en":"Control","label_hi":"अवधारणा · Control","position":[-0.575,0.537,0.18],"radius":0.335,"color":1351802,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_4__p2","kind":"torus","label_en":"Measure","label_hi":"अवधारणा · Measure","position":[-0.575,-0.537,-0.18],"radius":0.39,"color":14721066,"opacity":1.0,"pickable":true}]}},{"id":"c9_exploration::4","sceneId":"c9_exploration::4","spread":4,"engine":"bio","class":"IX","subject":"biology","title_en":"Models connect the unseen to the seen","title_hi":"प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं","spec":{"id":"c9_exploration::4::spec","class":"IX","subject":"biology","engine":"bio","title_en":"Models connect the unseen to the seen","title_hi":"प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं","captions":{"en":"Data-driven 3D figure","hi":"डेटा-संचालित 3D आकृति"},"parts":[{"id":"c9_exploration_1_5__p0","kind":"capsule","label_en":"Real object","label_hi":"अवधारणा · Real object","position":[1.15,0.0,-0.18],"radius":0.28,"color":3117016,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_5__p1","kind":"sphere","label_en":"Model","label_hi":"प्रतिरूप","position":[-0.575,0.537,0.18],"radius":0.335,"color":1351802,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_5__p2","kind":"torus","label_en":"Prediction","label_hi":"अवधारणा · Prediction","position":[-0.575,-0.537,-0.18],"radius":0.39,"color":14721066,"opacity":1.0,"pickable":true}]}},{"id":"c9_exploration::5","sceneId":"c9_exploration::5","spread":5,"engine":"bio","class":"IX","subject":"biology","title_en":"Science links mathematics, technology and society","title_hi":"विज्ञान गणित, तकनीक और समाज को जोड़ता है","spec":{"id":"c9_exploration::5::spec","class":"IX","subject":"biology","engine":"bio","title_en":"Science links mathematics, technology and society","title_hi":"विज्ञान गणित, तकनीक और समाज को जोड़ता है","captions":{"en":"Data-driven 3D figure","hi":"डेटा-संचालित 3D आकृति"},"parts":[{"id":"c9_exploration_1_6__p0","kind":"capsule","label_en":"Science","label_hi":"अवधारणा · Science","position":[1.15,0.0,-0.18],"radius":0.28,"color":3117016,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_6__p1","kind":"sphere","label_en":"Mathematics","label_hi":"अवधारणा · Mathematics","position":[-0.575,0.537,0.18],"radius":0.335,"color":1351802,"opacity":1.0,"pickable":true},{"id":"c9_exploration_1_6__p2","kind":"torus","label_en":"Technology","label_hi":"अवधारणा · Technology","position":[-0.575,-0.537,-0.18],"radius":0.39,"color":14721066,"opacity":1.0,"pickable":true}]}}],"quiz":[{"id":"q_0","q_en":"Which statement best describes “Science begins with observation”?","q_hi":"“विज्ञान प्रेक्षण से शुरू होता है” का सबसे सही वर्णन कौन-सा है?","options_en":["Observation comes before explanation in the scientific method.","A testable question names the quantities that will be measured.","A testable question names the quantities that will be measured."],"options_hi":["वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।"],"a":0,"why_en":"Secondary science starts by noticing patterns carefully and recording them before explaining anything. Careful observation is the raw data of science.","why_hi":"माध्यमिक विज्ञान में पहले ध्यान से पैटर्न देखें और दर्ज करें, फिर व्याख्या करें। प्रेक्षण ही विज्ञान का कच्चा आँकड़ा है।"},{"id":"q_1","q_en":"Which statement best describes “Focused questions guide investigation”?","q_hi":"“केन्द्रित प्रश्न जाँच का मार्ग दिखाते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Precise terms prevent wrong conclusions from correct measurements.","A testable question names the quantities that will be measured.","Precise terms prevent wrong conclusions from correct measurements."],"options_hi":["सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।","सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।"],"a":1,"why_en":"A vague curiosity becomes testable when it is turned into a focused question with measurable quantities.","why_hi":"उत्सुकता को मापने योग्य राशियों वाला केन्द्रित प्रश्न बनाने पर ही वह जाँच योग्य होती है।"},{"id":"q_2","q_en":"Which statement best describes “Scientific language must be precise”?","q_hi":"“वैज्ञानिक भाषा सटीक होनी चाहिए” का सबसे सही वर्णन कौन-सा है?","options_en":["Repeatable measurements, not a single lucky reading, count as evidence.","Repeatable measurements, not a single lucky reading, count as evidence.","Precise terms prevent wrong conclusions from correct measurements."],"options_hi":["एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।"],"a":2,"why_en":"Terms such as mass, weight, heat and temperature have exact meanings; everyday usage is looser.","why_hi":"द्रव्यमान, भार, ऊष्मा और ताप के अर्थ निश्चित हैं, रोज़मर्रा की भाषा ढीली होती है।"},{"id":"q_3","q_en":"Which statement best describes “Experiments produce evidence”?","q_hi":"“प्रयोग प्रमाण देते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Repeatable measurements, not a single lucky reading, count as evidence.","A model is useful only when its predictions can be tested.","A model is useful only when its predictions can be tested."],"options_hi":["एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।"],"a":0,"why_en":"An experiment changes one variable, keeps others controlled and records repeatable results.","why_hi":"प्रयोग में एक चर बदलें, बाकी नियंत्रित रखें और दोहराए जा सकने वाले परिणाम दर्ज करें।"},{"id":"q_4","q_en":"Which statement best describes “Models connect the unseen to the seen”?","q_hi":"“प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Scientific ideas are tested in society through technology and evidence.","A model is useful only when its predictions can be tested.","Scientific ideas are tested in society through technology and evidence."],"options_hi":["वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।","वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।"],"a":1,"why_en":"Atoms, cells and fields cannot be seen directly, so scientists build models whose predictions can be checked.","why_hi":"परमाणु, कोशिका और क्षेत्र दिखते नहीं, इसलिए वैज्ञानिक ऐसे प्रतिरूप बनाते हैं जिनकी भविष्यवाणी जाँची जा सके।"},{"id":"q_5","q_en":"Which statement best describes “Science links mathematics, technology and society”?","q_hi":"“विज्ञान गणित, तकनीक और समाज को जोड़ता है” का सबसे सही वर्णन कौन-सा है?","options_en":["Observation comes before explanation in the scientific method.","Observation comes before explanation in the scientific method.","Scientific ideas are tested in society through technology and evidence."],"options_hi":["वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।"],"a":2,"why_en":"Exploration connects measurement with mathematics, instruments with technology and decisions with society.","why_hi":"अन्वेषण माप को गणित से, उपकरणों को तकनीक से और निर्णयों को समाज से जोड़ता है।"},{"id":"q_6","q_en":"Which statement best describes “Science begins with observation”?","q_hi":"“विज्ञान प्रेक्षण से शुरू होता है” का सबसे सही वर्णन कौन-सा है?","options_en":["Observation comes before explanation in the scientific method.","A testable question names the quantities that will be measured.","A testable question names the quantities that will be measured."],"options_hi":["वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।"],"a":0,"why_en":"Secondary science starts by noticing patterns carefully and recording them before explaining anything. Careful observation is the raw data of science.","why_hi":"माध्यमिक विज्ञान में पहले ध्यान से पैटर्न देखें और दर्ज करें, फिर व्याख्या करें। प्रेक्षण ही विज्ञान का कच्चा आँकड़ा है।"},{"id":"q_7","q_en":"Which statement best describes “Focused questions guide investigation”?","q_hi":"“केन्द्रित प्रश्न जाँच का मार्ग दिखाते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Precise terms prevent wrong conclusions from correct measurements.","A testable question names the quantities that will be measured.","Precise terms prevent wrong conclusions from correct measurements."],"options_hi":["सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।","सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।"],"a":1,"why_en":"A vague curiosity becomes testable when it is turned into a focused question with measurable quantities.","why_hi":"उत्सुकता को मापने योग्य राशियों वाला केन्द्रित प्रश्न बनाने पर ही वह जाँच योग्य होती है।"},{"id":"q_8","q_en":"Which statement best describes “Scientific language must be precise”?","q_hi":"“वैज्ञानिक भाषा सटीक होनी चाहिए” का सबसे सही वर्णन कौन-सा है?","options_en":["Repeatable measurements, not a single lucky reading, count as evidence.","Repeatable measurements, not a single lucky reading, count as evidence.","Precise terms prevent wrong conclusions from correct measurements."],"options_hi":["एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।"],"a":2,"why_en":"Terms such as mass, weight, heat and temperature have exact meanings; everyday usage is looser.","why_hi":"द्रव्यमान, भार, ऊष्मा और ताप के अर्थ निश्चित हैं, रोज़मर्रा की भाषा ढीली होती है।"},{"id":"q_9","q_en":"Which statement best describes “Experiments produce evidence”?","q_hi":"“प्रयोग प्रमाण देते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Repeatable measurements, not a single lucky reading, count as evidence.","A model is useful only when its predictions can be tested.","A model is useful only when its predictions can be tested."],"options_hi":["एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।"],"a":0,"why_en":"An experiment changes one variable, keeps others controlled and records repeatable results.","why_hi":"प्रयोग में एक चर बदलें, बाकी नियंत्रित रखें और दोहराए जा सकने वाले परिणाम दर्ज करें।"},{"id":"q_10","q_en":"Which statement best describes “Models connect the unseen to the seen”?","q_hi":"“प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Scientific ideas are tested in society through technology and evidence.","A model is useful only when its predictions can be tested.","Scientific ideas are tested in society through technology and evidence."],"options_hi":["वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।","वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।"],"a":1,"why_en":"Atoms, cells and fields cannot be seen directly, so scientists build models whose predictions can be checked.","why_hi":"परमाणु, कोशिका और क्षेत्र दिखते नहीं, इसलिए वैज्ञानिक ऐसे प्रतिरूप बनाते हैं जिनकी भविष्यवाणी जाँची जा सके।"},{"id":"q_11","q_en":"Which statement best describes “Science links mathematics, technology and society”?","q_hi":"“विज्ञान गणित, तकनीक और समाज को जोड़ता है” का सबसे सही वर्णन कौन-सा है?","options_en":["Observation comes before explanation in the scientific method.","Observation comes before explanation in the scientific method.","Scientific ideas are tested in society through technology and evidence."],"options_hi":["वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।"],"a":2,"why_en":"Exploration connects measurement with mathematics, instruments with technology and decisions with society.","why_hi":"अन्वेषण माप को गणित से, उपकरणों को तकनीक से और निर्णयों को समाज से जोड़ता है।"},{"id":"q_12","q_en":"Which statement best describes “Science begins with observation”?","q_hi":"“विज्ञान प्रेक्षण से शुरू होता है” का सबसे सही वर्णन कौन-सा है?","options_en":["Observation comes before explanation in the scientific method.","A testable question names the quantities that will be measured.","A testable question names the quantities that will be measured."],"options_hi":["वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।"],"a":0,"why_en":"Secondary science starts by noticing patterns carefully and recording them before explaining anything. Careful observation is the raw data of science.","why_hi":"माध्यमिक विज्ञान में पहले ध्यान से पैटर्न देखें और दर्ज करें, फिर व्याख्या करें। प्रेक्षण ही विज्ञान का कच्चा आँकड़ा है।"},{"id":"q_13","q_en":"Which statement best describes “Focused questions guide investigation”?","q_hi":"“केन्द्रित प्रश्न जाँच का मार्ग दिखाते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Precise terms prevent wrong conclusions from correct measurements.","A testable question names the quantities that will be measured.","Precise terms prevent wrong conclusions from correct measurements."],"options_hi":["सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।","सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।"],"a":1,"why_en":"A vague curiosity becomes testable when it is turned into a focused question with measurable quantities.","why_hi":"उत्सुकता को मापने योग्य राशियों वाला केन्द्रित प्रश्न बनाने पर ही वह जाँच योग्य होती है।"},{"id":"q_14","q_en":"Which statement best describes “Scientific language must be precise”?","q_hi":"“वैज्ञानिक भाषा सटीक होनी चाहिए” का सबसे सही वर्णन कौन-सा है?","options_en":["Repeatable measurements, not a single lucky reading, count as evidence.","Repeatable measurements, not a single lucky reading, count as evidence.","Precise terms prevent wrong conclusions from correct measurements."],"options_hi":["एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।"],"a":2,"why_en":"Terms such as mass, weight, heat and temperature have exact meanings; everyday usage is looser.","why_hi":"द्रव्यमान, भार, ऊष्मा और ताप के अर्थ निश्चित हैं, रोज़मर्रा की भाषा ढीली होती है।"},{"id":"q_15","q_en":"Which statement best describes “Experiments produce evidence”?","q_hi":"“प्रयोग प्रमाण देते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Repeatable measurements, not a single lucky reading, count as evidence.","A model is useful only when its predictions can be tested.","A model is useful only when its predictions can be tested."],"options_hi":["एक भाग्यशाली माप नहीं, दोहराए जा सकने वाले माप प्रमाण माने जाते हैं।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।"],"a":0,"why_en":"An experiment changes one variable, keeps others controlled and records repeatable results.","why_hi":"प्रयोग में एक चर बदलें, बाकी नियंत्रित रखें और दोहराए जा सकने वाले परिणाम दर्ज करें।"},{"id":"q_16","q_en":"Which statement best describes “Models connect the unseen to the seen”?","q_hi":"“प्रतिरूप अदृश्य को दृश्य से जोड़ते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Scientific ideas are tested in society through technology and evidence.","A model is useful only when its predictions can be tested.","Scientific ideas are tested in society through technology and evidence."],"options_hi":["वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।","प्रतिरूप तभी उपयोगी है जब उसकी भविष्यवाणी जाँची जा सके।","वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।"],"a":1,"why_en":"Atoms, cells and fields cannot be seen directly, so scientists build models whose predictions can be checked.","why_hi":"परमाणु, कोशिका और क्षेत्र दिखते नहीं, इसलिए वैज्ञानिक ऐसे प्रतिरूप बनाते हैं जिनकी भविष्यवाणी जाँची जा सके।"},{"id":"q_17","q_en":"Which statement best describes “Science links mathematics, technology and society”?","q_hi":"“विज्ञान गणित, तकनीक और समाज को जोड़ता है” का सबसे सही वर्णन कौन-सा है?","options_en":["Observation comes before explanation in the scientific method.","Observation comes before explanation in the scientific method.","Scientific ideas are tested in society through technology and evidence."],"options_hi":["वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","वैज्ञानिक विचार समाज में तकनीक और प्रमाण से परखे जाते हैं।"],"a":2,"why_en":"Exploration connects measurement with mathematics, instruments with technology and decisions with society.","why_hi":"अन्वेषण माप को गणित से, उपकरणों को तकनीक से और निर्णयों को समाज से जोड़ता है।"},{"id":"q_18","q_en":"Which statement best describes “Science begins with observation”?","q_hi":"“विज्ञान प्रेक्षण से शुरू होता है” का सबसे सही वर्णन कौन-सा है?","options_en":["Observation comes before explanation in the scientific method.","A testable question names the quantities that will be measured.","A testable question names the quantities that will be measured."],"options_hi":["वैज्ञानिक पद्धति में व्याख्या से पहले प्रेक्षण आता है।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।"],"a":0,"why_en":"Secondary science starts by noticing patterns carefully and recording them before explaining anything. Careful observation is the raw data of science.","why_hi":"माध्यमिक विज्ञान में पहले ध्यान से पैटर्न देखें और दर्ज करें, फिर व्याख्या करें। प्रेक्षण ही विज्ञान का कच्चा आँकड़ा है।"},{"id":"q_19","q_en":"Which statement best describes “Focused questions guide investigation”?","q_hi":"“केन्द्रित प्रश्न जाँच का मार्ग दिखाते हैं” का सबसे सही वर्णन कौन-सा है?","options_en":["Precise terms prevent wrong conclusions from correct measurements.","A testable question names the quantities that will be measured.","Precise terms prevent wrong conclusions from correct measurements."],"options_hi":["सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।","जाँच योग्य प्रश्न में मापी जाने वाली राशियों के नाम होते हैं।","सटीक शब्द सही माप से गलत निष्कर्ष लगने से बचाते हैं।"],"a":1,"why_en":"A vague curiosity becomes testable when it is turned into a focused question with measurable quantities.","why_hi":"उत्सुकता को मापने योग्य राशियों वाला केन्द्रित प्रश्न बनाने पर ही वह जाँच योग्य होती है।"}],"bilingual_captions":{"c9_exploration_1_1__p0":{"title_en":"Notice","title_hi":"अवधारणा · Notice","definition_en":"Secondary science starts by noticing patterns carefully and recording them before explaining anything. Careful observation is the raw data of science.","definition_hi":"माध्यमिक विज्ञान में पहले ध्यान से पैटर्न देखें और दर्ज करें, फिर व्याख्या करें। प्रेक्षण ही विज्ञान का कच्चा आँकड़ा है।"},"c9_exploration_1_1__p1":{"title_en":"Record","title_hi":"अवधारणा · Record","definition_en":"Secondary science starts by noticing patterns carefully and recording them before explaining anything. Careful observation is the raw data of science.","definition_hi":"माध्यमिक विज्ञान में पहले ध्यान से पैटर्न देखें और दर्ज करें, फिर व्याख्या करें। प्रेक्षण ही विज्ञान का कच्चा आँकड़ा है।"},"c9_exploration_1_1__p2":{"title_en":"Compare","title_hi":"अवधारणा · Compare","definition_en":"Secondary science starts by noticing patterns carefully and recording them before explaining anything. Careful observation is the raw data of science.","definition_hi":"माध्यमिक विज्ञान में पहले ध्यान से पैटर्न देखें और दर्ज करें, फिर व्याख्या करें। प्रेक्षण ही विज्ञान का कच्चा आँकड़ा है।"},"c9_exploration_1_2__p0":{"title_en":"Curiosity","title_hi":"अवधारणा · Curiosity","definition_en":"A vague curiosity becomes testable when it is turned into a focused question with measurable quantities.","definition_hi":"उत्सुकता को मापने योग्य राशियों वाला केन्द्रित प्रश्न बनाने पर ही वह जाँच योग्य होती है।"},"c9_exploration_1_2__p1":{"title_en":"Focused question","title_hi":"अवधारणा · Focused question","definition_en":"A vague curiosity becomes testable when it is turned into a focused question with measurable quantities.","definition_hi":"उत्सुकता को मापने योग्य राशियों वाला केन्द्रित प्रश्न बनाने पर ही वह जाँच योग्य होती है।"},"c9_exploration_1_2__p2":{"title_en":"Variables","title_hi":"अवधारणा · Variables","definition_en":"A vague curiosity becomes testable when it is turned into a focused question with measurable quantities.","definition_hi":"उत्सुकता को मापने योग्य राशियों वाला केन्द्रित प्रश्न बनाने पर ही वह जाँच योग्य होती है।"},"c9_exploration_1_3__p0":{"title_en":"Term","title_hi":"अवधारणा · Term","definition_en":"Terms such as mass, weight, heat and temperature have exact meanings; everyday usage is looser.","definition_hi":"द्रव्यमान, भार, ऊष्मा और ताप के अर्थ निश्चित हैं, रोज़मर्रा की भाषा ढीली होती है।"},"c9_exploration_1_3__p1":{"title_en":"Exact meaning","title_hi":"अवधारणा · Exact meaning","definition_en":"Terms such as mass, weight, heat and temperature have exact meanings; everyday usage is looser.","definition_hi":"द्रव्यमान, भार, ऊष्मा और ताप के अर्थ निश्चित हैं, रोज़मर्रा की भाषा ढीली होती है।"},"c9_exploration_1_3__p2":{"title_en":"Everyday use","title_hi":"अवधारणा · Everyday use","definition_en":"Terms such as mass, weight, heat and temperature have exact meanings; everyday usage is looser.","definition_hi":"द्रव्यमान, भार, ऊष्मा और ताप के अर्थ निश्चित हैं, रोज़मर्रा की भाषा ढीली होती है।"},"c9_exploration_1_4__p0":{"title_en":"Hypothesis","title_hi":"अवधारणा · Hypothesis","definition_en":"An experiment changes one variable, keeps others controlled and records repeatable results.","definition_hi":"प्रयोग में एक चर बदलें, बाकी नियंत्रित रखें और दोहराए जा सकने वाले परिणाम दर्ज करें।"},"c9_exploration_1_4__p1":{"title_en":"Control","title_hi":"अवधारणा · Control","definition_en":"An experiment changes one variable, keeps others controlled and records repeatable results.","definition_hi":"प्रयोग में एक चर बदलें, बाकी नियंत्रित रखें और दोहराए जा सकने वाले परिणाम दर्ज करें।"},"c9_exploration_1_4__p2":{"title_en":"Measure","title_hi":"अवधारणा · Measure","definition_en":"An experiment changes one variable, keeps others controlled and records repeatable results.","definition_hi":"प्रयोग में एक चर बदलें, बाकी नियंत्रित रखें और दोहराए जा सकने वाले परिणाम दर्ज करें।"},"c9_exploration_1_5__p0":{"title_en":"Real object","title_hi":"अवधारणा · Real object","definition_en":"Atoms, cells and fields cannot be seen directly, so scientists build models whose predictions can be checked.","definition_hi":"परमाणु, कोशिका और क्षेत्र दिखते नहीं, इसलिए वैज्ञानिक ऐसे प्रतिरूप बनाते हैं जिनकी भविष्यवाणी जाँची जा सके।"},"c9_exploration_1_5__p1":{"title_en":"Model","title_hi":"प्रतिरूप","definition_en":"Atoms, cells and fields cannot be seen directly, so scientists build models whose predictions can be checked.","definition_hi":"परमाणु, कोशिका और क्षेत्र दिखते नहीं, इसलिए वैज्ञानिक ऐसे प्रतिरूप बनाते हैं जिनकी भविष्यवाणी जाँची जा सके।"},"c9_exploration_1_5__p2":{"title_en":"Prediction","title_hi":"अवधारणा · Prediction","definition_en":"Atoms, cells and fields cannot be seen directly, so scientists build models whose predictions can be checked.","definition_hi":"परमाणु, कोशिका और क्षेत्र दिखते नहीं, इसलिए वैज्ञानिक ऐसे प्रतिरूप बनाते हैं जिनकी भविष्यवाणी जाँची जा सके।"},"c9_exploration_1_6__p0":{"title_en":"Science","title_hi":"अवधारणा · Science","definition_en":"Exploration connects measurement with mathematics, instruments with technology and decisions with society.","definition_hi":"अन्वेषण माप को गणित से, उपकरणों को तकनीक से और निर्णयों को समाज से जोड़ता है।"},"c9_exploration_1_6__p1":{"title_en":"Mathematics","title_hi":"अवधारणा · Mathematics","definition_en":"Exploration connects measurement with mathematics, instruments with technology and decisions with society.","definition_hi":"अन्वेषण माप को गणित से, उपकरणों को तकनीक से और निर्णयों को समाज से जोड़ता है।"},"c9_exploration_1_6__p2":{"title_en":"Technology","title_hi":"अवधारणा · Technology","definition_en":"Exploration connects measurement with mathematics, instruments with technology and decisions with society.","definition_hi":"अन्वेषण माप को गणित से, उपकरणों को तकनीक से और निर्णयों को समाज से जोड़ता है।"}},"generated_by":"generate_chapter_pack.py · NCERT Exploration IX · Ch 1 · pp 1-7 · syllabus_ix.txt","credit":"Copyright / Developer : Paras Pranav"}
+{
+  "schema": "eduverse.chapter-pack/v2",
+  "version": "1.0.0",
+  "id": "c9_exploration",
+  "class": "IX",
+  "subject": "biology",
+  "engine": "bio",
+  "title_en": "Exploration: Entering the World of Secondary Science",
+  "title_hi": "अन्वेषण: माध्यमिक विज्ञान की दुनिया में प्रवेश",
+  "sections": [
+    {
+      "id": "1.1",
+      "title_en": "How science knows: observe, measure and question",
+      "title_hi": "विज्ञान कैसे जानता है: प्रेक्षण, मापन और प्रश्न",
+      "spread": 0,
+      "color": "#4f8fb0"
+    },
+    {
+      "id": "1.2",
+      "title_en": "Models simplify reality with a purpose",
+      "title_hi": "प्रतिरूप उद्देश्य सहित वास्तविकता को सरल बनाते हैं",
+      "spread": 1,
+      "color": "#4f8fb0"
+    },
+    {
+      "id": "1.3",
+      "title_en": "Scientific language: terms, symbols, equations and SI",
+      "title_hi": "वैज्ञानिक भाषा: पद, प्रतीक, समीकरण और SI",
+      "spread": 2,
+      "color": "#4f8fb0"
+    },
+    {
+      "id": "1.4",
+      "title_en": "Laws, theories, principles and testable predictions",
+      "title_hi": "नियम, व्याख्यात्मक सिद्धांत, मार्गदर्शक सिद्धांत और भविष्यवाणियाँ",
+      "spread": 3,
+      "color": "#4f8fb0"
+    },
+    {
+      "id": "1.5",
+      "title_en": "Check mechanisms and estimate orders of magnitude",
+      "title_hi": "क्रिया-विधि जाँचें और परिमाण-कोटि का अनुमान लगाएँ",
+      "spread": 4,
+      "color": "#4f8fb0"
+    },
+    {
+      "id": "1.6",
+      "title_en": "Science is interdisciplinary, collaborative and self-correcting",
+      "title_hi": "विज्ञान अंतर्विषयक, सहयोगी और स्व-सुधारशील है",
+      "spread": 5,
+      "color": "#4f8fb0"
+    }
+  ],
+  "3d_blocks": [
+    {
+      "id": "c9_exploration::spread_1_1",
+      "sceneId": "c9_exploration::spread_1_1",
+      "spread": 0,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "How science knows: observe, measure and question",
+      "title_hi": "विज्ञान कैसे जानता है: प्रेक्षण, मापन और प्रश्न",
+      "spec": {
+        "id": "c9_exploration::spread_1_1::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "How science knows: observe, measure and question",
+        "title_hi": "विज्ञान कैसे जानता है: प्रेक्षण, मापन और प्रश्न",
+        "captions": {
+          "en": "Data-driven inquiry figure",
+          "hi": "आँकड़ा-आधारित अन्वेषण आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_exploration_1_1__p0",
+            "kind": "capsule",
+            "label_en": "Observation",
+            "label_hi": "प्रेक्षण",
+            "position": [
+              1.15,
+              0.0,
+              -0.36
+            ],
+            "radius": 0.28,
+            "color": 5214128,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_1__p1",
+            "kind": "sphere",
+            "label_en": "Measurement",
+            "label_hi": "मापन",
+            "position": [
+              0.355,
+              0.647,
+              0.0
+            ],
+            "radius": 0.31,
+            "color": 2144422,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_1__p2",
+            "kind": "torus",
+            "label_en": "Pattern",
+            "label_hi": "पैटर्न",
+            "position": [
+              -0.93,
+              0.4,
+              0.36
+            ],
+            "radius": 0.34,
+            "color": 15774554,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_1__p3",
+            "kind": "box",
+            "label_en": "Focused question",
+            "label_hi": "केन्द्रित प्रश्न",
+            "position": [
+              -0.93,
+              -0.4,
+              -0.36
+            ],
+            "radius": 0.29,
+            "color": 9403096,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_1__p4",
+            "kind": "cylinder",
+            "label_en": "Test and share",
+            "label_hi": "जाँच और साझाकरण",
+            "position": [
+              0.355,
+              -0.647,
+              0.0
+            ],
+            "radius": 0.32,
+            "color": 14840680,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_exploration::spread_1_2",
+      "sceneId": "c9_exploration::spread_1_2",
+      "spread": 1,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Models simplify reality with a purpose",
+      "title_hi": "प्रतिरूप उद्देश्य सहित वास्तविकता को सरल बनाते हैं",
+      "spec": {
+        "id": "c9_exploration::spread_1_2::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Models simplify reality with a purpose",
+        "title_hi": "प्रतिरूप उद्देश्य सहित वास्तविकता को सरल बनाते हैं",
+        "captions": {
+          "en": "Data-driven inquiry figure",
+          "hi": "आँकड़ा-आधारित अन्वेषण आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_exploration_1_2__p0",
+            "kind": "capsule",
+            "label_en": "Purposeful assumption",
+            "label_hi": "उद्देश्यपूर्ण मान्यता",
+            "position": [
+              1.15,
+              0.0,
+              -0.36
+            ],
+            "radius": 0.28,
+            "color": 5214128,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_2__p1",
+            "kind": "sphere",
+            "label_en": "Point-mass model",
+            "label_hi": "बिंदु-द्रव्यमान प्रतिरूप",
+            "position": [
+              0.355,
+              0.647,
+              0.0
+            ],
+            "radius": 0.31,
+            "color": 2144422,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_2__p2",
+            "kind": "torus",
+            "label_en": "Model limit",
+            "label_hi": "प्रतिरूप-सीमा",
+            "position": [
+              -0.93,
+              0.4,
+              0.36
+            ],
+            "radius": 0.34,
+            "color": 15774554,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_2__p3",
+            "kind": "box",
+            "label_en": "Hot-gas stellar model",
+            "label_hi": "तारीय गर्म-गैस प्रतिरूप",
+            "position": [
+              -0.93,
+              -0.4,
+              -0.36
+            ],
+            "radius": 0.29,
+            "color": 9403096,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_2__p4",
+            "kind": "cylinder",
+            "label_en": "Ionisation",
+            "label_hi": "आयनीकरण",
+            "position": [
+              0.355,
+              -0.647,
+              0.0
+            ],
+            "radius": 0.32,
+            "color": 14840680,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_exploration::spread_1_3",
+      "sceneId": "c9_exploration::spread_1_3",
+      "spread": 2,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Scientific language: terms, symbols, equations and SI",
+      "title_hi": "वैज्ञानिक भाषा: पद, प्रतीक, समीकरण और SI",
+      "spec": {
+        "id": "c9_exploration::spread_1_3::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Scientific language: terms, symbols, equations and SI",
+        "title_hi": "वैज्ञानिक भाषा: पद, प्रतीक, समीकरण और SI",
+        "captions": {
+          "en": "Data-driven inquiry figure",
+          "hi": "आँकड़ा-आधारित अन्वेषण आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_exploration_1_3__p0",
+            "kind": "capsule",
+            "label_en": "Mass versus weight",
+            "label_hi": "द्रव्यमान बनाम भार",
+            "position": [
+              1.15,
+              0.0,
+              -0.36
+            ],
+            "radius": 0.28,
+            "color": 5214128,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_3__p1",
+            "kind": "sphere",
+            "label_en": "Scientific symbol",
+            "label_hi": "वैज्ञानिक प्रतीक",
+            "position": [
+              0.355,
+              0.647,
+              0.0
+            ],
+            "radius": 0.31,
+            "color": 2144422,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_3__p2",
+            "kind": "torus",
+            "label_en": "Equation",
+            "label_hi": "समीकरण",
+            "position": [
+              -0.93,
+              0.4,
+              0.36
+            ],
+            "radius": 0.34,
+            "color": 15774554,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_3__p3",
+            "kind": "box",
+            "label_en": "SI unit",
+            "label_hi": "SI मात्रक",
+            "position": [
+              -0.93,
+              -0.4,
+              -0.36
+            ],
+            "radius": 0.29,
+            "color": 9403096,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_3__p4",
+            "kind": "cylinder",
+            "label_en": "Standard kilogram",
+            "label_hi": "मानक किलोग्राम",
+            "position": [
+              0.355,
+              -0.647,
+              0.0
+            ],
+            "radius": 0.32,
+            "color": 14840680,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_exploration::spread_1_4",
+      "sceneId": "c9_exploration::spread_1_4",
+      "spread": 3,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Laws, theories, principles and testable predictions",
+      "title_hi": "नियम, व्याख्यात्मक सिद्धांत, मार्गदर्शक सिद्धांत और भविष्यवाणियाँ",
+      "spec": {
+        "id": "c9_exploration::spread_1_4::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Laws, theories, principles and testable predictions",
+        "title_hi": "नियम, व्याख्यात्मक सिद्धांत, मार्गदर्शक सिद्धांत और भविष्यवाणियाँ",
+        "captions": {
+          "en": "Data-driven inquiry figure",
+          "hi": "आँकड़ा-आधारित अन्वेषण आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_exploration_1_4__p0",
+            "kind": "capsule",
+            "label_en": "Scientific law",
+            "label_hi": "वैज्ञानिक नियम",
+            "position": [
+              1.15,
+              0.0,
+              -0.36
+            ],
+            "radius": 0.28,
+            "color": 5214128,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_4__p1",
+            "kind": "sphere",
+            "label_en": "Scientific theory",
+            "label_hi": "वैज्ञानिक सिद्धांत",
+            "position": [
+              0.355,
+              0.647,
+              0.0
+            ],
+            "radius": 0.31,
+            "color": 2144422,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_4__p2",
+            "kind": "torus",
+            "label_en": "Guiding principle",
+            "label_hi": "मार्गदर्शक सिद्धांत",
+            "position": [
+              -0.93,
+              0.4,
+              0.36
+            ],
+            "radius": 0.34,
+            "color": 15774554,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_4__p3",
+            "kind": "box",
+            "label_en": "Testable prediction",
+            "label_hi": "जाँच योग्य भविष्यवाणी",
+            "position": [
+              -0.93,
+              -0.4,
+              -0.36
+            ],
+            "radius": 0.29,
+            "color": 9403096,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_4__p4",
+            "kind": "cylinder",
+            "label_en": "Model revision",
+            "label_hi": "प्रतिरूप-संशोधन",
+            "position": [
+              0.355,
+              -0.647,
+              0.0
+            ],
+            "radius": 0.32,
+            "color": 14840680,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_exploration::spread_1_5",
+      "sceneId": "c9_exploration::spread_1_5",
+      "spread": 4,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Check mechanisms and estimate orders of magnitude",
+      "title_hi": "क्रिया-विधि जाँचें और परिमाण-कोटि का अनुमान लगाएँ",
+      "spec": {
+        "id": "c9_exploration::spread_1_5::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Check mechanisms and estimate orders of magnitude",
+        "title_hi": "क्रिया-विधि जाँचें और परिमाण-कोटि का अनुमान लगाएँ",
+        "captions": {
+          "en": "Data-driven inquiry figure",
+          "hi": "आँकड़ा-आधारित अन्वेषण आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_exploration_1_5__p0",
+            "kind": "capsule",
+            "label_en": "Mechanism check",
+            "label_hi": "क्रिया-विधि जाँच",
+            "position": [
+              1.15,
+              0.0,
+              -0.36
+            ],
+            "radius": 0.28,
+            "color": 5214128,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_5__p1",
+            "kind": "sphere",
+            "label_en": "Order of magnitude",
+            "label_hi": "परिमाण-कोटि",
+            "position": [
+              0.355,
+              0.647,
+              0.0
+            ],
+            "radius": 0.31,
+            "color": 2144422,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_5__p2",
+            "kind": "torus",
+            "label_en": "Upper bound",
+            "label_hi": "उपरि-सीमा",
+            "position": [
+              -0.93,
+              0.4,
+              0.36
+            ],
+            "radius": 0.34,
+            "color": 15774554,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_5__p3",
+            "kind": "box",
+            "label_en": "Tidal volume",
+            "label_hi": "प्रश्वासी आयतन",
+            "position": [
+              -0.93,
+              -0.4,
+              -0.36
+            ],
+            "radius": 0.29,
+            "color": 9403096,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_5__p4",
+            "kind": "cylinder",
+            "label_en": "Independent cross-check",
+            "label_hi": "स्वतंत्र पुनर्जाँच",
+            "position": [
+              0.355,
+              -0.647,
+              0.0
+            ],
+            "radius": 0.32,
+            "color": 14840680,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9_exploration::spread_1_6",
+      "sceneId": "c9_exploration::spread_1_6",
+      "spread": 5,
+      "engine": "bio",
+      "class": "IX",
+      "subject": "biology",
+      "title_en": "Science is interdisciplinary, collaborative and self-correcting",
+      "title_hi": "विज्ञान अंतर्विषयक, सहयोगी और स्व-सुधारशील है",
+      "spec": {
+        "id": "c9_exploration::spread_1_6::spec",
+        "class": "IX",
+        "subject": "biology",
+        "engine": "bio",
+        "title_en": "Science is interdisciplinary, collaborative and self-correcting",
+        "title_hi": "विज्ञान अंतर्विषयक, सहयोगी और स्व-सुधारशील है",
+        "captions": {
+          "en": "Data-driven inquiry figure",
+          "hi": "आँकड़ा-आधारित अन्वेषण आकृति"
+        },
+        "parts": [
+          {
+            "id": "c9_exploration_1_6__p0",
+            "kind": "capsule",
+            "label_en": "Interdisciplinary science",
+            "label_hi": "अंतर्विषयक विज्ञान",
+            "position": [
+              1.15,
+              0.0,
+              -0.36
+            ],
+            "radius": 0.28,
+            "color": 5214128,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_6__p1",
+            "kind": "sphere",
+            "label_en": "Filtration efficiency",
+            "label_hi": "निस्पंदन-दक्षता",
+            "position": [
+              0.355,
+              0.647,
+              0.0
+            ],
+            "radius": 0.31,
+            "color": 2144422,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_6__p2",
+            "kind": "torus",
+            "label_en": "Mathematical model",
+            "label_hi": "गणितीय प्रतिरूप",
+            "position": [
+              -0.93,
+              0.4,
+              0.36
+            ],
+            "radius": 0.34,
+            "color": 15774554,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_6__p3",
+            "kind": "box",
+            "label_en": "Scientific collaboration",
+            "label_hi": "वैज्ञानिक सहयोग",
+            "position": [
+              -0.93,
+              -0.4,
+              -0.36
+            ],
+            "radius": 0.29,
+            "color": 9403096,
+            "opacity": 1,
+            "pickable": true
+          },
+          {
+            "id": "c9_exploration_1_6__p4",
+            "kind": "cylinder",
+            "label_en": "Self-correction",
+            "label_hi": "स्व-सुधार",
+            "position": [
+              0.355,
+              -0.647,
+              0.0
+            ],
+            "radius": 0.32,
+            "color": 14840680,
+            "opacity": 1,
+            "pickable": true
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q_0",
+      "q_en": "Which notebook entry is an inference rather than a direct observation or measurement?",
+      "q_hi": "पंजिका की कौन-सी प्रविष्टि प्रत्यक्ष प्रेक्षण या माप के बजाय निष्कर्ष है?",
+      "options_en": [
+        "The air temperature was 29 °C at noon.",
+        "The leaf edges curled because the leaf lost water.",
+        "Three of the five observed leaves had visible droplets."
+      ],
+      "options_hi": [
+        "दोपहर 12 बजे वायु का ताप 29 °C था।",
+        "पत्ती के किनारे मुड़े क्योंकि पत्ती ने जल खोया।",
+        "देखी गई पाँच पत्तियों में से तीन पर बूँदें दिखीं।"
+      ],
+      "a": 1,
+      "why_en": "Curling and droplets can be observed and temperature measured, but water loss is a proposed explanation unless mass loss or another variable was tested.",
+      "why_hi": "मुड़ना और बूँदें देखी जा सकती हैं तथा ताप मापा जा सकता है, परंतु जल-ह्रास तब तक प्रस्तावित व्याख्या है जब तक द्रव्यमान-ह्रास या अन्य चर जाँचा न गया हो।"
+    },
+    {
+      "id": "q_1",
+      "q_en": "Which pair must be retained in the first simple model of whether a cricket shot clears the boundary?",
+      "q_hi": "क्रिकेट शॉट सीमा पार करेगा या नहीं, इसके प्रथम सरल प्रतिरूप में कौन-सा युग्म अवश्य रखना चाहिए?",
+      "options_en": [
+        "The bat manufacturer's logo and the ball's colour",
+        "The grass species and the batter's shirt colour",
+        "Launch speed and launch direction"
+      ],
+      "options_hi": [
+        "बल्ले बनाने वाली कंपनी का चिह्न और गेंद का रंग",
+        "घास की प्रजाति और बल्लेबाज़ की कमीज़ का रंग",
+        "प्रारंभिक चाल और प्रारंभिक दिशा"
+      ],
+      "a": 2,
+      "why_en": "Launch speed and direction directly determine the idealised trajectory together with mass and gravity; branding and colours do not answer the flight question.",
+      "why_hi": "प्रारंभिक चाल और दिशा द्रव्यमान व गुरुत्व के साथ आदर्श पथ तय करते हैं; कंपनी के चिह्न और रंग उड़ान-प्रश्न का उत्तर नहीं देते।"
+    },
+    {
+      "id": "q_2",
+      "q_en": "Mass m is in kg and fuel density ρ is in kg/L. Which expression gives fuel volume with the correct unit?",
+      "q_hi": "द्रव्यमान m kg में और ईंधन-घनत्व ρ kg/L में है। कौन-सा व्यंजक सही मात्रक में ईंधन-आयतन देगा?",
+      "options_en": [
+        "V = m/ρ, because kg ÷ (kg/L) = L",
+        "V = mρ, because kg × (kg/L) = L",
+        "V = ρ/m, because (kg/L) ÷ kg = L"
+      ],
+      "options_hi": [
+        "V = m/ρ, क्योंकि kg ÷ (kg/L) = L",
+        "V = mρ, क्योंकि kg × (kg/L) = L",
+        "V = ρ/m, क्योंकि (kg/L) ÷ kg = L"
+      ],
+      "a": 0,
+      "why_en": "Rearranging ρ = m/V gives V = m/ρ, and the kilogram factors cancel to leave litres; the other expressions fail the unit check.",
+      "why_hi": "ρ = m/V से V = m/ρ मिलता है और kg कटकर L बचता है; अन्य दोनों व्यंजक मात्रक-जाँच में असफल हैं।"
+    },
+    {
+      "id": "q_3",
+      "q_en": "A measured afternoon stays dry although your model predicted rain. What is the most scientific next step?",
+      "q_hi": "प्रतिरूप ने वर्षा कही थी परंतु मापी दोपहर शुष्क रही। सबसे वैज्ञानिक अगला कदम क्या है?",
+      "options_en": [
+        "Hide the mismatch so the model still appears reliable.",
+        "Check the measurements, sampling and assumptions, then revise the model or its stated range.",
+        "Treat the prediction as a certainty and reject the rainfall gauge without testing it."
+      ],
+      "options_hi": [
+        "असंगति छिपा दें ताकि प्रतिरूप विश्वसनीय दिखता रहे।",
+        "माप, प्रतिचयन और मान्यताएँ जाँचें, फिर प्रतिरूप या उसकी सीमा सुधारें।",
+        "भविष्यवाणी को निश्चितता मानें और वर्षा-मापी को बिना जाँचे अस्वीकार कर दें।"
+      ],
+      "a": 1,
+      "why_en": "A mismatch is evidence: verify the data first, then examine why omitted variables or assumptions failed instead of concealing the result.",
+      "why_hi": "असंगति भी प्रमाण है: पहले आँकड़े सत्यापित करें, फिर जाँचें कि छोड़े चर या मान्यताएँ क्यों असफल रहीं, परिणाम न छिपाएँ।"
+    },
+    {
+      "id": "q_4",
+      "q_en": "At 14 breaths/min and an assumed 0.5 L/breath, which daily breathed-air estimate has the right order of magnitude?",
+      "q_hi": "14 श्वास/min और माना गया 0.5 L/श्वास पर दैनिक श्वसित वायु का कौन-सा अनुमान सही परिमाण-कोटि का है?",
+      "options_en": [
+        "About 10 L/day",
+        "About 1 000 000 L/day",
+        "About 10 000 L/day"
+      ],
+      "options_hi": [
+        "लगभग 10 L/day",
+        "लगभग 1 000 000 L/day",
+        "लगभग 10 000 L/day"
+      ],
+      "a": 2,
+      "why_en": "14×1440 =20 160 breaths/day and 20 160×0.5 =10 080 L/day, close to the independent 8640 L/day balloon-rate cross-check.",
+      "why_hi": "14×1440 =20 160 श्वास/दिन और 20 160×0.5 =10 080 L/day, जो गुब्बारा-दर की स्वतंत्र 8640 L/day जाँच के निकट है।"
+    },
+    {
+      "id": "q_5",
+      "q_en": "Which question belongs primarily to chemistry in the interdisciplinary mask investigation?",
+      "q_hi": "मास्क की अंतर्विषयक जाँच में कौन-सा प्रश्न मुख्यतः रसायन से संबंधित है?",
+      "options_en": [
+        "Which polymer fibres and surface treatments should form the filtration web?",
+        "What fraction of specified particles is captured at a measured airflow?",
+        "How does a virus interact with cells of the respiratory tract?"
+      ],
+      "options_hi": [
+        "निस्पंदन-जाल के लिए कौन-से पॉलिमर तंतु और सतह-उपचार उपयुक्त होंगे?",
+        "मापे वायु-प्रवाह पर निर्दिष्ट कणों का कितना अंश पकड़ा गया?",
+        "विषाणु श्वसन-मार्ग की कोशिकाओं से कैसे क्रिया करता है?"
+      ],
+      "a": 0,
+      "why_en": "Polymer identity and surface treatment are chemical questions; capture fractions use physics/mathematics and host-cell interaction belongs primarily to biology.",
+      "why_hi": "पॉलिमर की पहचान और सतह-उपचार रासायनिक प्रश्न हैं; पकड़ा अंश भौतिकी/गणित और पोषक-कोशिका क्रिया मुख्यतः जीवविज्ञान है।"
+    },
+    {
+      "id": "ex_1_1_measurement_record",
+      "q_en": "Which record is complete enough for another group to repeat a length measurement?",
+      "q_hi": "लंबाई का माप दोहराने के लिए कौन-सा अभिलेख दूसरे दल के लिए पर्याप्त पूर्ण है?",
+      "options_en": [
+        "Leaf 3: 8.4 cm, ruler with 0.1 cm divisions, 10:30 a.m., same marked leaf",
+        "Leaf 3 was quite long in the morning",
+        "Several leaves looked about eight"
+      ],
+      "options_hi": [
+        "पत्ती 3: 8.4 cm, 0.1 cm विभाजन वाला पैमाना, प्रातः 10:30, वही चिह्नित पत्ती",
+        "पत्ती 3 सुबह काफी लंबी थी",
+        "कई पत्तियाँ लगभग आठ दिखीं"
+      ],
+      "a": 0,
+      "why_en": "A repeatable record identifies the object, value, unit, instrument resolution and conditions.",
+      "why_hi": "दोहराने योग्य अभिलेख में वस्तु, मान, मात्रक, यंत्र-विभेदन और स्थितियाँ स्पष्ट होती हैं।"
+    },
+    {
+      "id": "ex_1_1_focused_question",
+      "q_en": "Which is the most focused, measurable investigation question?",
+      "q_hi": "सबसे केन्द्रित और मापने योग्य जाँच-प्रश्न कौन-सा है?",
+      "options_en": [
+        "Why are plants wonderful?",
+        "How does changing daily light from 4 h to 8 h affect a bean seedling's height gain over 10 days?",
+        "Will nature surprise us?"
+      ],
+      "options_hi": [
+        "पौधे अद्भुत क्यों हैं?",
+        "दैनिक प्रकाश 4 h से 8 h करने पर 10 दिनों में सेम के पौधे की ऊँचाई-वृद्धि कैसे बदलती है?",
+        "क्या प्रकृति हमें आश्चर्यचकित करेगी?"
+      ],
+      "a": 1,
+      "why_en": "It names the independent variable, measured response, organism and time interval.",
+      "why_hi": "इसमें स्वतंत्र चर, मापा परिणाम, जीव और समय-अंतराल स्पष्ट हैं।"
+    },
+    {
+      "id": "ex_1_2_commute_calculation",
+      "q_en": "A cyclist covers 3.0 km at an average moving speed of 15 km/h and stops for 5 min. What total commute does the model predict?",
+      "q_hi": "साइकिल-सवार 15 km/h औसत चाल से 3.0 km चलता है और 5 min रुकता है। प्रतिरूप कुल कितना समय बताता है?",
+      "options_en": [
+        "12 min",
+        "15 min",
+        "17 min"
+      ],
+      "options_hi": [
+        "12 min",
+        "15 min",
+        "17 min"
+      ],
+      "a": 2,
+      "why_en": "Moving time is 3/15 h = 0.20 h = 12 min; adding 5 stopped minutes gives 17 min.",
+      "why_hi": "चलने का समय 3/15 h = 0.20 h = 12 min है; 5 min विराम जोड़ने पर 17 min होता है।"
+    },
+    {
+      "id": "ex_1_2_saha_variables",
+      "q_en": "Which set of variables was central to Saha's hot-gas model of stars?",
+      "q_hi": "साहा के तारीय गर्म-गैस प्रतिरूप में कौन-सा चर-समूह केन्द्रीय था?",
+      "options_en": [
+        "Temperature, pressure and ion formation",
+        "Crater depth, ocean tides and soil colour",
+        "Leaf area, rainfall and bone length"
+      ],
+      "options_hi": [
+        "ताप, दाब और आयन-निर्माण",
+        "गर्त-गहराई, ज्वार और मिट्टी का रंग",
+        "पर्ण-क्षेत्र, वर्षा और अस्थि-लंबाई"
+      ],
+      "a": 0,
+      "why_en": "Saha simplified stellar matter to hot gas so temperature, pressure and ionisation could explain stellar evidence.",
+      "why_hi": "साहा ने तारीय पदार्थ को गर्म गैस माना ताकि ताप, दाब और आयनीकरण से तारीय प्रमाण समझाए जा सकें।"
+    },
+    {
+      "id": "ex_1_3_mass_weight",
+      "q_en": "Which statement uses mass and weight precisely?",
+      "q_hi": "कौन-सा कथन द्रव्यमान और भार का सटीक प्रयोग करता है?",
+      "options_en": [
+        "Both mass and weight are forces measured in newtons.",
+        "Mass is measured in kg; weight is gravitational force measured in N.",
+        "Mass changes wherever g changes, but weight never changes."
+      ],
+      "options_hi": [
+        "द्रव्यमान और भार दोनों न्यूटन में मापे बल हैं।",
+        "द्रव्यमान kg में मापा जाता है; भार N में मापा गुरुत्वीय बल है।",
+        "g बदलने पर द्रव्यमान बदलता है, परंतु भार कभी नहीं बदलता।"
+      ],
+      "a": 1,
+      "why_en": "Mass and weight are different quantities with different SI units; weight is mg near a uniform surface.",
+      "why_hi": "द्रव्यमान और भार अलग राशियाँ और SI मात्रक रखते हैं; समान गुरुत्व-क्षेत्र के निकट भार mg है।"
+    },
+    {
+      "id": "ex_1_3_exact_c",
+      "q_en": "How far does light travel in vacuum in exactly 1 s?",
+      "q_hi": "निर्वात में प्रकाश ठीक 1 s में कितनी दूरी तय करता है?",
+      "options_en": [
+        "About 300 m",
+        "Exactly 299 792 km",
+        "Exactly 299 792 458 m"
+      ],
+      "options_hi": [
+        "लगभग 300 m",
+        "ठीक 299 792 km",
+        "ठीक 299 792 458 m"
+      ],
+      "a": 2,
+      "why_en": "The defined exact value c = 299 792 458 m/s gives d = c×1 s = 299 792 458 m.",
+      "why_hi": "परिभाषित सटीक मान c = 299 792 458 m/s से d = c×1 s = 299 792 458 m मिलता है।"
+    },
+    {
+      "id": "ex_1_3_unit_safety",
+      "q_en": "Which habit most directly prevents the aircraft-fuel density conversion error?",
+      "q_hi": "विमान-ईंधन घनत्व की रूपांतरण-त्रुटि रोकने की सबसे प्रत्यक्ष आदत कौन-सी है?",
+      "options_en": [
+        "Write each value's unit, convert to one coherent unit system and check units before calculating",
+        "Round every measurement to the nearest hundred before reading its unit",
+        "Use whichever density unit produces the larger fuel number"
+      ],
+      "options_hi": [
+        "हर मान का मात्रक लिखें, एक सुसंगत मात्रक-प्रणाली में बदलें और गणना से पहले मात्रक जाँचें",
+        "मात्रक पढ़ने से पहले हर माप को निकटतम सौ तक पूर्णांकित करें",
+        "घनत्व का वही मात्रक लें जिससे ईंधन की संख्या सबसे बड़ी आए"
+      ],
+      "a": 0,
+      "why_en": "Explicit unit conversion and dimensional checking expose a lb/L versus kg/L mismatch before substitution.",
+      "why_hi": "स्पष्ट मात्रक-रूपांतरण और विमीय जाँच प्रतिस्थापन से पहले lb/L बनाम kg/L का अंतर पकड़ लेती है।"
+    },
+    {
+      "id": "ex_1_4_law_theory",
+      "q_en": "Which pairing correctly distinguishes a law from a theory?",
+      "q_hi": "कौन-सा युग्म नियम और सिद्धांत का सही अंतर बताता है?",
+      "options_en": [
+        "A law is a guess; a theory is an opinion that can never change.",
+        "A law describes a regular pattern; a theory gives a tested explanation of why it occurs.",
+        "A theory becomes a law only when it is written using symbols."
+      ],
+      "options_hi": [
+        "नियम अनुमान है; सिद्धांत ऐसा मत है जो कभी नहीं बदल सकता।",
+        "नियम नियमित पैटर्न बताता है; सिद्धांत उसके कारण की परीक्षित व्याख्या देता है।",
+        "सिद्धांत प्रतीकों में लिखने पर ही नियम बन जाता है।"
+      ],
+      "a": 1,
+      "why_en": "Laws and theories do different scientific jobs; one is not merely an unproven version of the other.",
+      "why_hi": "नियम और सिद्धांत अलग वैज्ञानिक कार्य करते हैं; एक दूसरे का असिद्ध रूप नहीं है।"
+    },
+    {
+      "id": "ex_1_4_energy_principle",
+      "q_en": "Climbing stairs leaves you tired but does not destroy energy. Which guiding idea applies?",
+      "q_hi": "सीढ़ियाँ चढ़ने से थकान होती है परंतु ऊर्जा नष्ट नहीं होती। कौन-सा मार्गदर्शक सिद्धांत लागू है?",
+      "options_en": [
+        "Energy disappears whenever fatigue appears",
+        "Chemical energy is created only at the top step",
+        "Conservation of energy: chemical energy transforms into gravitational potential energy and thermal effects"
+      ],
+      "options_hi": [
+        "थकान आते ही ऊर्जा गायब हो जाती है",
+        "रासायनिक ऊर्जा केवल सबसे ऊपरी सीढ़ी पर बनती है",
+        "ऊर्जा-संरक्षण: रासायनिक ऊर्जा गुरुत्वीय स्थितिज ऊर्जा और तापीय प्रभावों में रूपांतरित होती है"
+      ],
+      "a": 2,
+      "why_en": "A conservation principle tracks transformations across the whole system rather than equating tiredness with energy loss.",
+      "why_hi": "संरक्षण-सिद्धांत पूरे तंत्र में रूपांतरण देखता है, थकान को ऊर्जा-नष्ट होना नहीं मानता।"
+    },
+    {
+      "id": "ex_1_4_weather_variables",
+      "q_en": "Which dataset best tests the claim 'dark clouds now mean rain this afternoon'?",
+      "q_hi": "'अभी काले बादल हैं तो दोपहर वर्षा होगी' दावे की जाँच के लिए सर्वोत्तम आँकड़े कौन-से हैं?",
+      "options_en": [
+        "Dated cloud, humidity, wind, pressure and temperature records followed by measured rainfall",
+        "Only a yes/no opinion poll taken before lunch",
+        "Cloud colour on one holiday with no rainfall record"
+      ],
+      "options_hi": [
+        "तिथि सहित बादल, आर्द्रता, पवन, दाब और ताप के अभिलेख तथा बाद में मापी वर्षा",
+        "दोपहर-भोजन से पहले केवल हाँ/नहीं की राय-पूछ",
+        "बिना वर्षा-अभिलेख के एक अवकाश पर बादल का रंग"
+      ],
+      "a": 0,
+      "why_en": "A prediction test needs relevant initial variables and an independent measured outcome over repeated cases.",
+      "why_hi": "भविष्यवाणी-जाँच में संबंधित प्रारंभिक चर और कई स्थितियों में स्वतंत्र मापा परिणाम चाहिए।"
+    },
+    {
+      "id": "ex_1_5_eclipse_claim",
+      "q_en": "Why does eclipse shadow geometry fail to support the claim that food becomes contaminated during an eclipse?",
+      "q_hi": "ग्रहण की छाया-ज्यामिति भोजन दूषित होने के दावे का समर्थन क्यों नहीं करती?",
+      "options_en": [
+        "Because the Moon adds a chemical preservative to food",
+        "Because blocking sunlight explains umbra/penumbra shadows but supplies no contaminating physical, chemical or biological agent",
+        "Because food cannot be measured during daytime"
+      ],
+      "options_hi": [
+        "क्योंकि चन्द्रमा भोजन में रासायनिक परिरक्षक मिला देता है",
+        "क्योंकि सूर्य-प्रकाश रुकना छाया/उपछाया समझाता है, परंतु कोई दूषित करने वाला भौतिक, रासायनिक या जैविक कारक नहीं देता",
+        "क्योंकि दिन में भोजन को मापा नहीं जा सकता"
+      ],
+      "a": 1,
+      "why_en": "A shadow mechanism changes illumination; the food-spoilage claim needs an independent causal agent and evidence.",
+      "why_hi": "छाया-क्रिया प्रकाश बदलती है; भोजन-खराबी के दावे को स्वतंत्र कारक और प्रमाण चाहिए।"
+    },
+    {
+      "id": "ex_1_5_rice_bound",
+      "q_en": "Using 2500 kcal/day for four adults, 30 days and 3600 kcal/kg uncooked rice, what is the deliberately impossible all-rice upper bound?",
+      "q_hi": "चार वयस्कों के लिए 2500 kcal/day, 30 दिन और 3600 kcal/kg कच्चा चावल लेने पर असंभव केवल-चावल उपरि-सीमा क्या है?",
+      "options_en": [
+        "About 8 kg/month",
+        "About 830 kg/month",
+        "About 83 kg/month"
+      ],
+      "options_hi": [
+        "लगभग 8 kg/month",
+        "लगभग 830 kg/month",
+        "लगभग 83 kg/month"
+      ],
+      "a": 2,
+      "why_en": "4×2500×30 =300 000 kcal; dividing by 3600 kcal/kg gives about 83.3 kg, already an unrealistically high all-rice bound.",
+      "why_hi": "4×2500×30 =300 000 kcal; 3600 kcal/kg से भाग देने पर लगभग 83.3 kg आता है, जो स्वयं असंभव केवल-चावल उच्च सीमा है।"
+    },
+    {
+      "id": "ex_1_6_exact_estimate",
+      "q_en": "Which situation most clearly requires an exact specified value within instrument tolerance rather than an order-of-magnitude estimate?",
+      "q_hi": "किस स्थिति में परिमाण-कोटि अनुमान के बजाय यंत्र-सीमा के भीतर सटीक निर्दिष्ट मान अधिक आवश्यक है?",
+      "options_en": [
+        "Preparing the labelled dose of a medicine",
+        "Estimating this month's rice purchase for a family",
+        "Making a first estimate of a bicycle commute"
+      ],
+      "options_hi": [
+        "दवा की चिह्नित मात्रा तैयार करना",
+        "परिवार के इस माह के चावल का अनुमान लगाना",
+        "साइकिल-यात्रा का प्रथम समय-अनुमान बनाना"
+      ],
+      "a": 0,
+      "why_en": "A medicine dose requires the prescribed exact quantity and tolerance; food and first commute models can state assumptions and ranges.",
+      "why_hi": "दवा की मात्रा में निर्धारित सटीक राशि और सहन-सीमा चाहिए; भोजन और प्रथम यात्रा-प्रतिरूप में मान्यताओं सहित परिसर उपयुक्त है।"
+    },
+    {
+      "id": "ex_1_6_self_correction",
+      "q_en": "Which team practice best demonstrates science as collaborative and self-correcting?",
+      "q_hi": "दल की कौन-सी पद्धति विज्ञान को सहयोगी और स्व-सुधारशील सर्वोत्तम दिखाती है?",
+      "options_en": [
+        "Hide methods so nobody can replicate the result",
+        "Share data and methods, credit contributors and revise the explanation when repeated evidence disagrees",
+        "Keep the first explanation unchanged because the senior member proposed it"
+      ],
+      "options_hi": [
+        "पद्धति छिपाएँ ताकि कोई परिणाम न दोहरा सके",
+        "आँकड़े और पद्धति साझा करें, योगदान को श्रेय दें और दोहराए प्रमाण में असंगति पर व्याख्या सुधारें",
+        "वरिष्ठ सदस्य ने प्रस्तावित किया इसलिए पहली व्याख्या कभी न बदलें"
+      ],
+      "a": 1,
+      "why_en": "Open replication, attribution and evidence-based revision make scientific knowledge reliable across a community.",
+      "why_hi": "खुली पुनरावृत्ति, श्रेय और प्रमाण-आधारित संशोधन सामुदायिक वैज्ञानिक ज्ञान को विश्वसनीय बनाते हैं।"
+    }
+  ],
+  "bilingual_captions": {
+    "c9_exploration_1_1__p0": {
+      "title_en": "Observation",
+      "title_hi": "प्रेक्षण",
+      "definition_en": "A direct, context-recorded detection of an object, event or property before explaining it.",
+      "definition_hi": "किसी वस्तु, घटना या गुण की व्याख्या से पहले संदर्भ सहित की गई प्रत्यक्ष पहचान।"
+    },
+    "c9_exploration_1_1__p1": {
+      "title_en": "Measurement",
+      "title_hi": "मापन",
+      "definition_en": "A quantitative comparison with a standard, reported with a number, unit and instrument limit.",
+      "definition_hi": "मानक से की गई संख्यात्मक तुलना, जिसे संख्या, मात्रक और यंत्र-सीमा सहित लिखा जाता है।"
+    },
+    "c9_exploration_1_1__p2": {
+      "title_en": "Pattern",
+      "title_hi": "पैटर्न",
+      "definition_en": "A regular relationship or repetition across ordered observations rather than a single coincidence.",
+      "definition_hi": "एक संयोग के बजाय क्रमबद्ध प्रेक्षणों में दिखने वाली नियमितता या संबंध।"
+    },
+    "c9_exploration_1_1__p3": {
+      "title_en": "Focused question",
+      "title_hi": "केन्द्रित प्रश्न",
+      "definition_en": "An investigable question naming measurable variables and the comparison to be made.",
+      "definition_hi": "मापी जाने वाली राशियों और की जाने वाली तुलना को स्पष्ट करने वाला जाँच योग्य प्रश्न।"
+    },
+    "c9_exploration_1_1__p4": {
+      "title_en": "Test and share",
+      "title_hi": "जाँच और साझाकरण",
+      "definition_en": "A traceable record of evidence and methods shared so others can test, confirm, weaken or refute a claim.",
+      "definition_hi": "प्रमाण और पद्धतियों का जाँचा जा सकने वाला अभिलेख, जिसे साझा करने पर अन्य लोग दावे की जाँच, पुष्टि या खंडन कर सकें।"
+    },
+    "c9_exploration_1_2__p0": {
+      "title_en": "Purposeful assumption",
+      "title_hi": "उद्देश्यपूर्ण मान्यता",
+      "definition_en": "An explicit simplification chosen because its neglected detail has little effect on the asked question.",
+      "definition_hi": "स्पष्ट सरलीकरण जिसमें छोड़ा गया विवरण पूछे गए प्रश्न पर बहुत कम प्रभाव डालता है।"
+    },
+    "c9_exploration_1_2__p1": {
+      "title_en": "Point-mass model",
+      "title_hi": "बिंदु-द्रव्यमान प्रतिरूप",
+      "definition_en": "A representation that keeps an object's mass and motion while ignoring its size, shape and surface detail.",
+      "definition_hi": "वस्तु का द्रव्यमान और गति रखकर आकार, आकृति और सतह-विवरण छोड़ने वाला निरूपण।"
+    },
+    "c9_exploration_1_2__p2": {
+      "title_en": "Model limit",
+      "title_hi": "प्रतिरूप-सीमा",
+      "definition_en": "A condition or scale where omitted effects become important and predictions lose reliability.",
+      "definition_hi": "वह स्थिति या स्तर जहाँ छोड़े प्रभाव महत्त्वपूर्ण हो जाएँ और भविष्यवाणी की विश्वसनीयता घटे।"
+    },
+    "c9_exploration_1_2__p3": {
+      "title_en": "Hot-gas stellar model",
+      "title_hi": "तारीय गर्म-गैस प्रतिरूप",
+      "definition_en": "Saha's simplification treating stellar matter as hot gas governed by temperature, pressure and ion formation.",
+      "definition_hi": "तारीय पदार्थ को ताप, दाब और आयन-निर्माण वाली गर्म गैस मानने वाला साहा का सरलीकरण।"
+    },
+    "c9_exploration_1_2__p4": {
+      "title_en": "Ionisation",
+      "title_hi": "आयनीकरण",
+      "definition_en": "The formation of ions and free electrons when atoms or molecules lose or gain electrons.",
+      "definition_hi": "परमाणु या अणुओं के इलेक्ट्रॉन खोने या पाने से आयन और मुक्त इलेक्ट्रॉन बनने की प्रक्रिया।"
+    },
+    "c9_exploration_1_3__p0": {
+      "title_en": "Mass versus weight",
+      "title_hi": "द्रव्यमान बनाम भार",
+      "definition_en": "Mass measures matter/inertia in kg; weight is gravitational force in newtons and varies with g.",
+      "definition_hi": "द्रव्यमान पदार्थ/जड़त्व का kg में माप है; भार g पर निर्भर गुरुत्वीय बल है और उसका मात्रक न्यूटन है।"
+    },
+    "c9_exploration_1_3__p1": {
+      "title_en": "Scientific symbol",
+      "title_hi": "वैज्ञानिक प्रतीक",
+      "definition_en": "A defined conventional letter or sign representing a quantity, unit or operation unambiguously.",
+      "definition_hi": "किसी राशि, मात्रक या संक्रिया का परिभाषित और अद्वितीय अर्थ देने वाला पारंपरिक अक्षर या चिह्न।"
+    },
+    "c9_exploration_1_3__p2": {
+      "title_en": "Equation",
+      "title_hi": "समीकरण",
+      "definition_en": "A mathematical statement of how quantities constrain and change with one another.",
+      "definition_hi": "राशियों के परस्पर संबंध और परिवर्तन की नियमितता बताने वाला गणितीय कथन।"
+    },
+    "c9_exploration_1_3__p3": {
+      "title_en": "SI unit",
+      "title_hi": "SI मात्रक",
+      "definition_en": "An internationally agreed coherent unit such as m, kg, s, K, A, mol or cd.",
+      "definition_hi": "m, kg, s, K, A, mol या cd जैसा अंतरराष्ट्रीय सहमत सुसंगत मात्रक।"
+    },
+    "c9_exploration_1_3__p4": {
+      "title_en": "Standard kilogram",
+      "title_hi": "मानक किलोग्राम",
+      "definition_en": "The shared mass reference that makes measurements comparable and exchange fair across places.",
+      "definition_hi": "साझा द्रव्यमान-संदर्भ जो अलग स्थानों पर माप की तुलनीयता और लेन-देन की निष्पक्षता सुनिश्चित करता है।"
+    },
+    "c9_exploration_1_4__p0": {
+      "title_en": "Scientific law",
+      "title_hi": "वैज्ञानिक नियम",
+      "definition_en": "A concise description of an observed regular relationship under specified conditions.",
+      "definition_hi": "निश्चित स्थितियों में देखे गए नियमित संबंध का संक्षिप्त विवरण।"
+    },
+    "c9_exploration_1_4__p1": {
+      "title_en": "Scientific theory",
+      "title_hi": "वैज्ञानिक सिद्धांत",
+      "definition_en": "A broad, repeatedly tested explanation of why observations and laws occur, not a casual guess.",
+      "definition_hi": "प्रेक्षणों और नियमों के कारण की बारंबार परीक्षित विस्तृत व्याख्या, सामान्य अनुमान नहीं।"
+    },
+    "c9_exploration_1_4__p2": {
+      "title_en": "Guiding principle",
+      "title_hi": "मार्गदर्शक सिद्धांत",
+      "definition_en": "A broad constraint or idea, such as energy conservation, that guides explanations and models.",
+      "definition_hi": "ऊर्जा-संरक्षण जैसी विस्तृत सीमा या संकल्पना जो व्याख्या और प्रतिरूप को दिशा देती है।"
+    },
+    "c9_exploration_1_4__p3": {
+      "title_en": "Testable prediction",
+      "title_hi": "जाँच योग्य भविष्यवाणी",
+      "definition_en": "A specific expected observation that can be compared with evidence and found wrong.",
+      "definition_hi": "ऐसी स्पष्ट अपेक्षित घटना या माप जिसे प्रमाण से तुलना करके असत्य भी पाया जा सके।"
+    },
+    "c9_exploration_1_4__p4": {
+      "title_en": "Model revision",
+      "title_hi": "प्रतिरूप-संशोधन",
+      "definition_en": "Changing assumptions, measurements or relationships after evidence exposes a mismatch.",
+      "definition_hi": "प्रमाण से अंतर दिखने पर मान्यताओं, मापों या संबंधों में आधारभूत सुधार।"
+    },
+    "c9_exploration_1_5__p0": {
+      "title_en": "Mechanism check",
+      "title_hi": "क्रिया-विधि जाँच",
+      "definition_en": "Asking which testable physical, chemical or biological process could produce a claimed effect.",
+      "definition_hi": "यह पूछना कि कौन-सी जाँच योग्य भौतिक, रासायनिक या जैविक प्रक्रिया दावा किया प्रभाव पैदा कर सकती है।"
+    },
+    "c9_exploration_1_5__p1": {
+      "title_en": "Order of magnitude",
+      "title_hi": "परिमाण-कोटि",
+      "definition_en": "The approximate scale or power-of-ten range of a quantity rather than an unjustified exact digit.",
+      "definition_hi": "किसी राशि का अनुमानित स्तर या दस की घात वाला परिसर, अकारण सटीक अंक नहीं।"
+    },
+    "c9_exploration_1_5__p2": {
+      "title_en": "Upper bound",
+      "title_hi": "उपरि-सीमा",
+      "definition_en": "A deliberately generous value that a quantity cannot reasonably exceed under stated assumptions.",
+      "definition_hi": "दी गई मान्यताओं में वह उदार अधिकतम मान जिसे राशि का युक्तियुक्त होना संभव नहीं।"
+    },
+    "c9_exploration_1_5__p3": {
+      "title_en": "Tidal volume",
+      "title_hi": "प्रश्वासी आयतन",
+      "definition_en": "The approximate air volume moved in one ordinary breath, distinct from total lung capacity.",
+      "definition_hi": "एक सामान्य श्वास में चली वायु का अनुमानित आयतन, जो कुल फेफड़ा-धारिता से भिन्न है।"
+    },
+    "c9_exploration_1_5__p4": {
+      "title_en": "Independent cross-check",
+      "title_hi": "स्वतंत्र पुनर्जाँच",
+      "definition_en": "A second calculation using different observations or grouping to test whether the first estimate is plausible.",
+      "definition_hi": "दूसरे प्रेक्षण या समूहीकरण से की गई दूसरी गणना, जो पहले अनुमान की युक्तियुक्तता जाँचे।"
+    },
+    "c9_exploration_1_6__p0": {
+      "title_en": "Interdisciplinary science",
+      "title_hi": "अंतर्विषयक विज्ञान",
+      "definition_en": "Integrating methods and evidence from several disciplines around one shared problem.",
+      "definition_hi": "एक साझा समस्या के चारों ओर कई विषयों की पद्धतियों और प्रमाण को जोड़ना।"
+    },
+    "c9_exploration_1_6__p1": {
+      "title_en": "Filtration efficiency",
+      "title_hi": "निस्पंदन-दक्षता",
+      "definition_en": "The measured fraction of specified particles removed under stated airflow, material and fit conditions.",
+      "definition_hi": "निश्चित वायु-प्रवाह, पदार्थ और फिट स्थितियों में हटाए गए निर्दिष्ट कणों का मापा अंश।"
+    },
+    "c9_exploration_1_6__p2": {
+      "title_en": "Mathematical model",
+      "title_hi": "गणितीय प्रतिरूप",
+      "definition_en": "Quantitative relationships connecting variables such as airflow, particle size and capture fraction.",
+      "definition_hi": "वायु-प्रवाह, कण-आकार और पृथक्करण-अंश जैसे चरों को जोड़ने वाले संख्यात्मक संबंध।"
+    },
+    "c9_exploration_1_6__p3": {
+      "title_en": "Scientific collaboration",
+      "title_hi": "वैज्ञानिक सहयोग",
+      "definition_en": "Sharing complementary expertise, data, methods, replication and credit across a research community.",
+      "definition_hi": "शोध-समुदाय में पूरक विशेषज्ञता, आँकड़े, पद्धति, पुनरावृत्ति और श्रेय साझा करना।"
+    },
+    "c9_exploration_1_6__p4": {
+      "title_en": "Self-correction",
+      "title_hi": "स्व-सुधार",
+      "definition_en": "The community process by which new evidence and criticism improve or replace earlier explanations.",
+      "definition_hi": "सामुदायिक प्रक्रिया जिसमें नया प्रमाण और समीक्षा पुरानी व्याख्याओं को सुधार या बदल देती है।"
+    }
+  },
+  "generated_by": "EVPACK Exploration six-spread source-order compiler · tools/sync_exploration_pack.py",
+  "credit": "Copyright / Developer : Paras Pranav"
+}

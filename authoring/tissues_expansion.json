@@ -1999,8 +1999,8 @@
         "प्रश्न 2 → (ii): फ्लोएम पत्तियों से जड़ों की ओर भोजन ले जाता है।",
         "प्रश्न 3 → (iii): पतली अस्तर के पार तीव्र विनिमय संभव होता है।"
       ],
-      "figNote": "Intentional text-led spread: every case, datum and reasoning prompt needed here is self-contained in the bilingual reading and bullets.",
-      "figNoteHi": "जानबूझकर पाठ-आधारित प्रसंग: यहाँ आवश्यक हर स्थिति, आँकड़ा और तर्क-प्रश्न द्विभाषी पाठ तथा बिंदुओं में स्वयं-पूर्ण है।",
+      "figNote": "Three-question evidence cycle: division-ready meristem cells, phloem translocation and a thin exchange epithelium. Match each structure to Q1–Q3 before checking the answer key.",
+      "figNoteHi": "तीन-प्रश्न प्रमाण-चक्र: विभाजन-योग्य विभज्योतक कोशिकाएँ, फ्लोएम भोजन-परिवहन और पतली विनिमय-उपकला। उत्तर-कुंजी देखने से पहले प्रत्येक संरचना को प्रश्न 1–3 से मिलाएँ।",
       "formula": [
         "Q1 = (iii) · Q2 = (ii) · Q3 = (iii)",
         "SELF-CHECK · स्व-जाँच",
@@ -2139,8 +2139,8 @@
         "B → (i): माइटोकॉन्ड्रिया और रक्त-आपूर्ति अथक वायवीय कार्य समझाते हैं।",
         "C → (iv) और D → (iii): कारण देखने से पहले जोड़ और संधि-संरचना अलग करें।"
       ],
-      "figNote": "Intentional text-led spread: every case, datum and reasoning prompt needed here is self-contained in the bilingual reading and bullets.",
-      "figNoteHi": "जानबूझकर पाठ-आधारित प्रसंग: यहाँ आवश्यक हर स्थिति, आँकड़ा और तर्क-प्रश्न द्विभाषी पाठ तथा बिंदुओं में स्वयं-पूर्ण है।",
+      "figNote": "Four separate evidence roles for Cases A–D: exchange epithelium, aerobic cardiac muscle, tendon versus ligament and one-plane hinge geometry. Test truth first, causal explanation second.",
+      "figNoteHi": "स्थितियाँ A–D के लिए चार अलग प्रमाण-भूमिकाएँ: विनिमय-उपकला, वायवीय हृदय-पेशी, कंडरा बनाम स्नायुबंध और एक-तलीय कब्जा-संरचना। पहले सत्यता, फिर कारण-संबंध जाँचें।",
       "formula": [
         "A = (iii) · B = (i) · C = (iv) · D = (iii)",
         "ASSERTION–REASON · अभिकथन–कारण",
@@ -2367,8 +2367,8 @@
         "प्रश्न 10: बी में पर्व हैं — अन्य दशाएँ समान रखकर अंकुरण/वृद्धि मापें।",
         "प्रश्न 11: सरल = एक कोशिका-प्रकार — जटिल = साझा कार्य में भिन्न कोशिका-प्रकार।"
       ],
-      "figNote": "Intentional text-led spread: every case, datum and reasoning prompt needed here is self-contained in the bilingual reading and bullets.",
-      "figNoteHi": "जानबूझकर पाठ-आधारित प्रसंग: यहाँ आवश्यक हर स्थिति, आँकड़ा और तर्क-प्रश्न द्विभाषी पाठ तथा बिंदुओं में स्वयं-पूर्ण है।",
+      "figNote": "Focused cycle for Q9–Q11: flexible collenchyma versus rigid sclerenchyma, node-associated intercalary meristem and cooperating cell types in complex xylem.",
+      "figNoteHi": "प्रश्न 9–11 का केन्द्रित चक्र: लचीला मृदुलोत्तक बनाम कठोर दृढ़ोत्तक, गाँठ-संबंधी अंतर्वर्धीय विभज्योतक और जटिल जाइलम में सहकारी कोशिका-प्रकार।",
       "formula": [
         "Node present + Meristem/bud viable → Cutting can sprout",
         "REGENERATION TEST · पुनर्जनन-जाँच",
@@ -2443,8 +2443,8 @@
         "प्रश्न 13–14: पार्श्व/अंतर्वेशी विभज्योतक लें और कोशिका-परिपक्वता मान्यताएँ बताएँ।",
         "प्रश्न 15: जाइलम, पैरेन्काइमा और एपिडर्मिस एक-कार्य नियम के प्रत्युदाहरण हैं।"
       ],
-      "figNote": "Intentional text-led spread: every case, datum and reasoning prompt needed here is self-contained in the bilingual reading and bullets.",
-      "figNoteHi": "जानबूझकर पाठ-आधारित प्रसंग: यहाँ आवश्यक हर स्थिति, आँकड़ा और तर्क-प्रश्न द्विभाषी पाठ तथा बिंदुओं में स्वयं-पूर्ण है।",
+      "figNote": "Counterexample cycle: lignified husk fibre, multifunctional living parenchyma, lateral-meristem annual rings and plant/animal vacuoles under stated maturity and equal-volume assumptions.",
+      "figNoteHi": "प्रत्युदाहरण-चक्र: लिग्निन-युक्त तंतु, बहुकार्यीय जीवित मृदूतक, पार्श्व-विभज्योतक की वार्षिक वलयें और परिपक्वता व समान-आयतन मान्यताओं में पादप/जन्तु रिक्तिकाएँ।",
       "formula": [
         "Claim + Assumptions + Counterexample → Stronger scientific explanation",
         "CRITICAL REASONING · आलोचनात्मक तर्क",
@@ -2595,8 +2595,8 @@
         "मार्गदर्शित पाँच जनजातीय नृत्य-मुद्राएँ सीखकर संधि-यांत्रिकी पर विद्यालय-प्रस्तुति दें।",
         "सम्पूर्ण जन्तु-पुनर्जनन को खुला वैज्ञानिक और नैतिक प्रश्न मानकर चर्चा करें।"
       ],
-      "figNote": "Intentional text-led spread: every case, datum and reasoning prompt needed here is self-contained in the bilingual reading and bullets.",
-      "figNoteHi": "जानबूझकर पाठ-आधारित प्रसंग: यहाँ आवश्यक हर स्थिति, आँकड़ा और तर्क-प्रश्न द्विभाषी पाठ तथा बिंदुओं में स्वयं-पूर्ण है।",
+      "figNote": "Four inquiry roles, not a collage: leaf epidermal/stomatal variables, ground-tissue air spaces, culturally guided dance-joint mechanics and carrot totipotency as a contrast for the open animal-cell quest.",
+      "figNoteHi": "एक collage नहीं, चार जाँच-भूमिकाएँ: पत्ती की बाह्यत्वचा/रंध्र-चर, मूलभूत ऊतक के वायु-रिक्त स्थान, सांस्कृतिक मार्गदर्शित नृत्य-संधि यांत्रिकी और खुले जन्तु-कोशिका प्रश्न के विरोधाभास में गाजर की सर्वक्षमता।",
       "formula": [
         "Observation → Question → Evidence → Responsible conclusion",
         "THE QUEST CONTINUES · खोज जारी है",

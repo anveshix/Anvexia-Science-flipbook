@@ -2,11 +2,11 @@
  "approvalPolicy": "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval is carried forward only when SHA-256 is unchanged. New/changed plates remain PENDING.",
  "checks": {
   "bilingualLabels": {
-   "detail": "1916 external-arrow labels, all with Devanagari Hindi; 10 pre-labelled plates suppressed",
+   "detail": "2045 external-arrow labels, all with Devanagari Hindi; 10 pre-labelled plates suppressed",
    "ok": true
   },
   "decodeAndDimensions": {
-   "detail": "419 plates match plateMeta",
+   "detail": "441 plates match plateMeta",
    "ok": true
   },
   "labelGeometry": {
@@ -18,15 +18,15 @@
    "ok": true
   },
   "provenance": {
-   "detail": "419 active credits recorded in CREDITS.md",
+   "detail": "441 active credits recorded in CREDITS.md",
    "ok": true
   },
   "sectionMapping": {
-   "detail": "33 chapters / 345 section policies (340 plated + 5 hold/text)",
+   "detail": "33 chapters / 345 section policies (345 plated + 0 hold/text)",
    "ok": true
   },
   "uniqueContent": {
-   "detail": "419 unique active SHA-256; 65 retired excluded",
+   "detail": "441 unique active SHA-256; 75 retired excluded",
    "ok": true
   }
  },
@@ -2290,6 +2290,192 @@
    "width": 1408
   },
   {
+   "bytes": 1099518,
+   "credit": "Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md",
+   "file": "rx/c9_exploration_1_2_bicycle_commute.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_exploration_1_2_bicycle_commute",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_exploration",
+     "section": "1.2"
+    }
+   ],
+   "sha256": "a1d7df831a72eb1031ceeeb918f19e9d3e0fc4232ebb320534aaa996c12fa38d",
+   "subject": "bicycle_commute_time_model",
+   "width": 1376
+  },
+  {
+   "bytes": 1189194,
+   "credit": "Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md",
+   "file": "rx/c9_exploration_1_2_cricket_point_mass.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_exploration_1_2_cricket_point_mass",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_exploration",
+     "section": "1.2"
+    }
+   ],
+   "sha256": "29fcf0cd5c5c8900e61b77658f15f1e00cf70c7ef2df195e33cfbb9c41b188f7",
+   "subject": "cricket_point_mass_simplification",
+   "width": 1376
+  },
+  {
+   "bytes": 687266,
+   "credit": "Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md",
+   "file": "rx/c9_exploration_1_2_saha_stellar_model.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_exploration_1_2_saha_stellar_model",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_exploration",
+     "section": "1.2"
+    }
+   ],
+   "sha256": "eb241e93bfe25c19a0f8b306028304c8b7f09f5368c05b96bd8a8cad7cd3d99a",
+   "subject": "saha_hot_gas_ionisation_schematic",
+   "width": 1376
+  },
+  {
+   "bytes": 1203124,
+   "credit": "Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md",
+   "file": "rx/c9_exploration_1_4_weather_prediction.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_exploration_1_4_weather_prediction",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_exploration",
+     "section": "1.4"
+    }
+   ],
+   "sha256": "09d7b849b0f60d7b93e74f5b8183cc14647ea8ebe54a20cdf9b089cba5bd61e3",
+   "subject": "weather_observation_prediction_uncertainty",
+   "width": 1376
+  },
+  {
+   "bytes": 227906,
+   "credit": "Anvexia original deterministic SVG scientific illustration · batch visual-upgrade-001-diagrams · tracked vector master rendered at native 1376x768 and decoded-pixel-identical lossless VP8L · embedded DejaVu Sans subsets where intrinsic text is used (vendor/diagram-sans-LICENSE.txt) · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_diagrams.json and CREDITS.md",
+   "file": "rx/c9_exploration_1_5_solar_eclipse_shadows.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_exploration_1_5_solar_eclipse_shadows",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "deterministic-svg-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_exploration",
+     "section": "1.5"
+    }
+   ],
+   "sha256": "f5d37517dbffb16bb8b7f5324aa74b5fa10b793f94071416dfcd06082359714a",
+   "subject": "solar_eclipse_tangent_shadow_model",
+   "width": 1376
+  },
+  {
+   "bytes": 1138754,
+   "credit": "Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md",
+   "file": "rx/c9_exploration_1_6_mask_filtration.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_exploration_1_6_mask_filtration",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_exploration",
+     "section": "1.6"
+    }
+   ],
+   "sha256": "bcc9ad5d99734bf557024ee561c5d736ce0f5e05fc589934d6de948867f27aa3",
+   "subject": "interdisciplinary_mask_filtration",
+   "width": 1376
+  },
+  {
    "bytes": 84440,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_forces_6_1_push_and_pull.webp",
@@ -3252,6 +3438,10 @@
     {
      "chapter": "c9_tissues",
      "section": "3.51"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.52"
     }
    ],
    "sha256": "6fff05e82f5298ede48ffe6899e84587a884b3f75e1f0e72db5aa65e04fa7b04",
@@ -3290,37 +3480,6 @@
    "width": 1376
   },
   {
-   "bytes": 106968,
-   "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
-   "file": "rx/c9_tissues_3_2_levels_of_organisation.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "c9_tissues_3_2_levels_of_organisation",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 4,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_tissues",
-     "section": "3.3"
-    }
-   ],
-   "sha256": "b08c84cf4cacd6f12966d794716b7bea07a93d3352ba4f22a67ed33e66a600a2",
-   "subject": null,
-   "width": 1376
-  },
-  {
    "bytes": 282466,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-09)",
    "file": "rx/c9_tissues_3_3_annual_rings.webp",
@@ -3349,6 +3508,10 @@
     {
      "chapter": "c9_tissues",
      "section": "3.53"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.56"
     }
    ],
    "sha256": "5eecf553446c8e1f94bd637138b2a0bb46b106de970a7ff2fed5839b6a22b268",
@@ -3485,6 +3648,10 @@
     {
      "chapter": "c9_tissues",
      "section": "3.2"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.56"
     }
    ],
    "sha256": "1f66825ce5afc625e9c5b0886e7adaf1ee7cff096845c7d2dc8a7ffff83ed44b",
@@ -3515,7 +3682,7 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.10"
+     "section": "3.55"
     }
    ],
    "sha256": "b7f12de8bc7559215bccd16a8e744d086f2c3af24ca58bf28d360833fc9a9c0c",
@@ -3578,6 +3745,10 @@
     {
      "chapter": "c9_tissues",
      "section": "3.13"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.58"
     }
    ],
    "sha256": "d1a6dd1f2e2844b3bbf8fcbbb63a202e1d95fbe9fd78d83ecd43349d2231ee92",
@@ -3686,6 +3857,10 @@
     },
     {
      "chapter": "c9_tissues",
+     "section": "3.52"
+    },
+    {
+     "chapter": "c9_tissues",
      "section": "3.57"
     }
    ],
@@ -3721,7 +3896,7 @@
     },
     {
      "chapter": "c9_tissues",
-     "section": "3.33"
+     "section": "3.52"
     }
    ],
    "sha256": "5d209e9f2ab4b585d7f356e0b6519cc8504f19cba7067c3b0904781ebc0af173",
@@ -3750,10 +3925,6 @@
     "technicalVerification": "PASS"
    },
    "sections": [
-    {
-     "chapter": "c9_tissues",
-     "section": "3.37"
-    },
     {
      "chapter": "c9_tissues",
      "section": "3.38"
@@ -3785,10 +3956,6 @@
     "technicalVerification": "PASS"
    },
    "sections": [
-    {
-     "chapter": "c9_tissues",
-     "section": "3.37"
-    },
     {
      "chapter": "c9_tissues",
      "section": "3.40"
@@ -3889,6 +4056,10 @@
     {
      "chapter": "c9_tissues",
      "section": "3.47"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.58"
     }
    ],
    "sha256": "5a6fcea2f1f757b795fd4de363e3b83f1aa0f8b69065d597d01609266e721d6a",
@@ -4043,11 +4214,15 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.22"
+     "section": "3.23"
     },
     {
      "chapter": "c9_tissues",
-     "section": "3.23"
+     "section": "3.50"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.52"
     }
    ],
    "sha256": "3192cffecf4f089887630440ed1be131fc2cc218ecb5ef45493fcba781aeea16",
@@ -4079,6 +4254,14 @@
     {
      "chapter": "c9_tissues",
      "section": "3.14"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.56"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.58"
     }
    ],
    "sha256": "7320dd2f4ee0ecac3088418ca752ea9658775e8047e27e220192d0d23dbf8183",
@@ -4110,6 +4293,10 @@
     {
      "chapter": "c9_tissues",
      "section": "3.15"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.55"
     }
    ],
    "sha256": "ca11df82a9ddd8f6b3f8876fd34b11ae3f18fbb9a75642bb752f829aa45cbb2c",
@@ -4141,6 +4328,14 @@
     {
      "chapter": "c9_tissues",
      "section": "3.16"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.55"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.56"
     }
    ],
    "sha256": "ea410b3fb3bf89bfbf54bc6ffa64b6865d1c76e6b0eb0ae7e62fa84d43112a39",
@@ -4172,6 +4367,10 @@
     {
      "chapter": "c9_tissues",
      "section": "3.17"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.55"
     }
    ],
    "sha256": "8ccfd803318038c654e8c1c5e491e4c08c01f886914982a3530d9f9c21ef0534",
@@ -4203,6 +4402,10 @@
     {
      "chapter": "c9_tissues",
      "section": "3.18"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.50"
     },
     {
      "chapter": "c9_tissues",
@@ -4323,10 +4526,6 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.22"
-    },
-    {
-     "chapter": "c9_tissues",
      "section": "3.34"
     }
    ],
@@ -4422,6 +4621,10 @@
     "technicalVerification": "PASS"
    },
    "sections": [
+    {
+     "chapter": "c9_exploration",
+     "section": "1.1"
+    },
     {
      "chapter": "c9_tissues",
      "section": "3.6"
@@ -4521,10 +4724,6 @@
    "sections": [
     {
      "chapter": "c9_tissues",
-     "section": "3.37"
-    },
-    {
-     "chapter": "c9_tissues",
      "section": "3.41"
     }
    ],
@@ -4557,10 +4756,6 @@
     {
      "chapter": "c9_tissues",
      "section": "3.31"
-    },
-    {
-     "chapter": "c9_tissues",
-     "section": "3.33"
     }
    ],
    "sha256": "62c060a88215229005697fe82435308c7b3e47c25b0a8c2fae84ff5237fbd146",
@@ -4592,10 +4787,832 @@
     {
      "chapter": "c9_tissues",
      "section": "3.42"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.58"
     }
    ],
    "sha256": "296e8ee8ea436ce552bb69b19cdafd5e0a9e2816144000d361adc9a956ce1f45",
    "subject": "indian_dance_joint_movement",
+   "width": 1376
+  },
+  {
+   "bytes": 1293484,
+   "credit": "Anvexia original AI teaching illustration · batch visual-upgrade-001-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/visual_upgrade_001_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_17_meristematic_cells.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_17_meristematic_cells",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.50"
+    }
+   ],
+   "sha256": "28eb0b5ca4cf0540f0205352983cc16a3d0da7b16f4f230f746fbe9173e67205",
+   "subject": "division_ready_meristem_cells",
+   "width": 1376
+  },
+  {
+   "bytes": 1302084,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_18_epithelial_histology.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_18_epithelial_histology",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 4,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.22"
+    }
+   ],
+   "sha256": "0117d7ccea1d2a78ca207372edcc3a8ebbf7f2d7498dd5a5d42be547a69dad1d",
+   "subject": "epithelial_tissue",
+   "width": 1376
+  },
+  {
+   "bytes": 1686384,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_19_neuron_histology.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_19_neuron_histology",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 4,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.22"
+    }
+   ],
+   "sha256": "4eaaba96e48b707620a1393cf878761289b0f28667ed1ccc80f1cbf9321a15da",
+   "subject": "neuron",
+   "width": 1376
+  },
+  {
+   "bytes": 1409156,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_20_smooth_muscle_histology.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_20_smooth_muscle_histology",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.33"
+    }
+   ],
+   "sha256": "946d53c80782084c6ce8ef7d126811a87b6068060dccb23c46dc3bd3b4b9f288",
+   "subject": "smooth_muscle",
+   "width": 1376
+  },
+  {
+   "bytes": 1655602,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_21_cardiac_muscle_histology.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_21_cardiac_muscle_histology",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 4,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.33"
+    }
+   ],
+   "sha256": "86fc2190557b4624bb5bb53801f42c4d427276327d2bcb51cd5ee322982fa6bd",
+   "subject": "cardiac_muscle",
+   "width": 1376
+  },
+  {
+   "bytes": 1392254,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-002-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_002_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_22_bone_marrow_histology.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_22_bone_marrow_histology",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.43"
+    }
+   ],
+   "sha256": "ad9e5c13e7b3a7299c1fc2b808781956c6e3c6b3d801f200317892056c050f44",
+   "subject": "bone_marrow_histology",
+   "width": 1376
+  },
+  {
+   "bytes": 1174106,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-003-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_003_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_23_levels_of_organisation.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_23_levels_of_organisation",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 4,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.3"
+    }
+   ],
+   "sha256": "655dc5a07b8d91bb30b36e12ccd7f0eda88e350911372dc796f2475b10dae8ee",
+   "subject": "levels_of_organisation",
+   "width": 1376
+  },
+  {
+   "bytes": 1104648,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-003-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_003_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_24_intercalary_meristem_histology.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_24_intercalary_meristem_histology",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.10"
+    }
+   ],
+   "sha256": "c298f9def0f3fed0ec20ee0f5955159241573b41f341f0615525a209a86a26da",
+   "subject": "intercalary_meristem",
+   "width": 1376
+  },
+  {
+   "bytes": 954000,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_25_differentiation_root.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_25_differentiation_root",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.11"
+    }
+   ],
+   "sha256": "9eab80759553ef65e514b85198a8607060afff53089d5f7a4c41b132894ab877",
+   "subject": "meristem_to_permanent_differentiation",
+   "width": 1376
+  },
+  {
+   "bytes": 1399526,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_26_epidermis_protection.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_26_epidermis_protection",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.13"
+    }
+   ],
+   "sha256": "c5f0aea0ea22e8184e7328e13e986e326b77b12bb092d814c15a3698c30162f7",
+   "subject": "epidermis_stoma_root_hair",
+   "width": 1376
+  },
+  {
+   "bytes": 1310256,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_27_epithelial_tissue.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_27_epithelial_tissue",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.23"
+    }
+   ],
+   "sha256": "dd049011aa08b27c97d451032c61e8c08b69d9734b12ec997a170328a181d418",
+   "subject": "epithelial_tissue",
+   "width": 1376
+  },
+  {
+   "bytes": 1306412,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_28_epithelial_types.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_28_epithelial_types",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.24"
+    }
+   ],
+   "sha256": "ec3f1f14ed63aa2895f7f7c57f7d5fb6ca10bea597c925510b8d468f3069f961",
+   "subject": "epithelial_tissue",
+   "width": 1376
+  },
+  {
+   "bytes": 1535502,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_29_bone_cartilage.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_29_bone_cartilage",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.27"
+    }
+   ],
+   "sha256": "87e8b8a6cbf50a42a50515ec25d89c2f23b3622e9587c7b659a6df0bba8876b8",
+   "subject": "bone_and_cartilage",
+   "width": 1376
+  },
+  {
+   "bytes": 1239874,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-004-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_004_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_30_tendon_ligament.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_30_tendon_ligament",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.28"
+    }
+   ],
+   "sha256": "f162deee721ddc765ceb9f937a5375f41814b2769901aaa9ca190509fba4a1af",
+   "subject": "tendon_and_ligament",
+   "width": 1376
+  },
+  {
+   "bytes": 1525544,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-005-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_005_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_31_plant_animal_histology.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_31_plant_animal_histology",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.2"
+    }
+   ],
+   "sha256": "6febffc35504a43df2733d90c6552c8a3220e91a31c4805fbd07a12c881776cc",
+   "subject": "plant_vs_animal_tissues",
+   "width": 1376
+  },
+  {
+   "bytes": 858266,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_32_connective_tissue_atlas.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_32_connective_tissue_atlas",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.29"
+    }
+   ],
+   "sha256": "328f939db60b3048a05599740ec2a94e133532703cb3fec20e89251b97d19449",
+   "subject": "tendon_and_ligament",
+   "width": 1376
+  },
+  {
+   "bytes": 1315056,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_33_cardiac_muscle_atlas",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.32"
+    }
+   ],
+   "sha256": "c1676ae67dae27e8f78215dbf1d6f7ef3e9e7e858fed221e2d60ae5c3b39bd28",
+   "subject": "cardiac_muscle",
+   "width": 1376
+  },
+  {
+   "bytes": 832276,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_34_neuron_atlas.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_34_neuron_atlas",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 7,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.34"
+    }
+   ],
+   "sha256": "299e50c368108c89247fbcbe236beb219747d054f7926e0607ba335f09f4f1e0",
+   "subject": "neuron",
+   "width": 1376
+  },
+  {
+   "bytes": 999664,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_35_shoulder_ball_socket_atlas",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.37"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.38"
+    }
+   ],
+   "sha256": "34bae55fdd93c3d15120849d4933318713881793ecf805ed0e7edbf4ddcee259",
+   "subject": "ball_and_socket_joint",
+   "width": 1376
+  },
+  {
+   "bytes": 1007402,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_36_pivot_joint_atlas.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_36_pivot_joint_atlas",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.37"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.40"
+    }
+   ],
+   "sha256": "ff67a24107419abf8f3292bd9a855402490fe6f85477b60e9d1ac0224933866e",
+   "subject": "pivot_joint_atlas_axis",
+   "width": 1376
+  },
+  {
+   "bytes": 889902,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_37_skull_sutures_atlas.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_37_skull_sutures_atlas",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.37"
+    },
+    {
+     "chapter": "c9_tissues",
+     "section": "3.41"
+    }
+   ],
+   "sha256": "976a0e0accfea22ce4f672ca03c06b43a0c9e3141d7b02c8803f5d5bbb1bd153",
+   "subject": "fixed_skull_sutures",
+   "width": 1376
+  },
+  {
+   "bytes": 878760,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_38_spine_ribcage_atlas.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_38_spine_ribcage_atlas",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.44"
+    }
+   ],
+   "sha256": "56306b1661f18bbc559827ec652c0c25f4306af3062aa062e350dab1a61bd071",
+   "subject": "spine_ribcage_musculoskeletal",
+   "width": 1376
+  },
+  {
+   "bytes": 845540,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_39_surya_namaskar_lunge.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_39_surya_namaskar_lunge",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.45"
+    }
+   ],
+   "sha256": "db6265778d8f468848618ed095b7922e3ec1161356dc7cef8f11f659e9fd970d",
+   "subject": "surya_namaskar_lunge_pose",
+   "width": 1376
+  },
+  {
+   "bytes": 939020,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-006-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_006_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_40_carrot_totipotency_culture.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_40_carrot_totipotency_culture",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.46"
+    }
+   ],
+   "sha256": "1692457b2943ba0cbba549b53b9a47da935d1d6952a7ec6f4a14e0cb171f83d7",
+   "subject": "carrot_totipotency_culture",
+   "width": 1376
+  },
+  {
+   "bytes": 1516348,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-007-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_007_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_41_bone_marrow_environment_atlas",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 6,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.43"
+    }
+   ],
+   "sha256": "29620920f12587df0e4bd9e049c398bb0690bc4029d0d8d0af3597f0c38d8159",
+   "subject": "bone_marrow_environment_atlas",
+   "width": 1376
+  },
+  {
+   "bytes": 1264618,
+   "credit": "Anvexia original AI teaching illustration · batch tissues-visual-upgrade-007-ai · authored from NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/tissues_visual_upgrade_007_ai.json and CREDITS.md",
+   "file": "rx/c9_tissues_ref_42_crown_gall_botanical.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "c9_tissues_ref_42_crown_gall_botanical",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_tissues",
+     "section": "3.48"
+    }
+   ],
+   "sha256": "317f201e7adf270737a0ce35407ed9e7f67fee38fdace7032891108e96218f18",
+   "subject": "crown_gall_botanical",
    "width": 1376
   },
   {
@@ -6014,37 +7031,6 @@
     }
    ],
    "sha256": "cded628a91d04f31797979f5a92f5ca922eb791215bccc8a8e36e7f155e6ad98",
-   "subject": null,
-   "width": 1408
-  },
-  {
-   "bytes": 17598,
-   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
-   "file": "rx/controlled_experiment_evidence.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "controlled_experiment_evidence",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 4,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.4"
-    }
-   ],
-   "sha256": "4855a4e31b698213a5de0772491d4ad7bea3ef9b1a91fd5872d4f420f5b88b46",
    "subject": null,
    "width": 1408
   },
@@ -7593,37 +8579,6 @@
    "width": 1408
   },
   {
-   "bytes": 19726,
-   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
-   "file": "rx/focused_testable_question.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "focused_testable_question",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 4,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.2"
-    }
-   ],
-   "sha256": "c20f1528eb72322d1586b808a164609d85c073ac823dcf378cf38e739b74ae5a",
-   "subject": null,
-   "width": 1408
-  },
-  {
    "bytes": 95494,
    "credit": "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md.",
    "file": "rx/food_pyramid.webp",
@@ -9021,130 +9976,6 @@
    "width": 1408
   },
   {
-   "bytes": 199612,
-   "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
-   "file": "rx/local_c9_exploration_1_1.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "local_c9_exploration_1_1",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 3,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.1"
-    }
-   ],
-   "sha256": "10c7e49f817b6d42015a4f1f0ae61fbaef6c6cbab3ecc76a583d5ce65988610c",
-   "subject": null,
-   "width": 1408
-  },
-  {
-   "bytes": 111716,
-   "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
-   "file": "rx/local_c9_exploration_1_2.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "local_c9_exploration_1_2",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 3,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.2"
-    }
-   ],
-   "sha256": "a7d0590d33b776575ad7d05bad2689a26522b4153a340dbd721a48f799418ba8",
-   "subject": null,
-   "width": 1408
-  },
-  {
-   "bytes": 189446,
-   "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
-   "file": "rx/local_c9_exploration_1_4.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "local_c9_exploration_1_4",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 3,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.4"
-    }
-   ],
-   "sha256": "f35c3bf1ea663b5aa1ff16587c22ffb3fdcb6599097c56a2435d85374d6d8f54",
-   "subject": null,
-   "width": 1408
-  },
-  {
-   "bytes": 144168,
-   "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
-   "file": "rx/local_c9_exploration_1_6.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "local_c9_exploration_1_6",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 3,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.6"
-    }
-   ],
-   "sha256": "98f6b7765d9a423bc52f71df8f8e8f347276a145eba82fb7b9926219bafa41e4",
-   "subject": null,
-   "width": 1408
-  },
-  {
    "bytes": 42270,
    "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
    "file": "rx/local_c9_forces_6_3.webp",
@@ -10067,6 +10898,10 @@
    "sections": [
     {
      "chapter": "c9_exploration",
+     "section": "1.1"
+    },
+    {
+     "chapter": "c9_exploration",
      "section": "1.3"
     }
    ],
@@ -10417,6 +11252,10 @@
     {
      "chapter": "c9_atoms",
      "section": "1"
+    },
+    {
+     "chapter": "c9_exploration",
+     "section": "1.4"
     }
    ],
    "sha256": "8d6d97a355a700ee242dc0fac1c9602af1cffae97d80f107a0e315e613c2b8f6",
@@ -11673,6 +12512,10 @@
    },
    "sections": [
     {
+     "chapter": "c9_exploration",
+     "section": "1.4"
+    },
+    {
      "chapter": "c9_forces",
      "section": "6.6"
     }
@@ -12380,99 +13223,6 @@
     }
    ],
    "sha256": "7057530833cf16c20134faa84d96325418703d74739917affdf8cc61dc05d554",
-   "subject": null,
-   "width": 1408
-  },
-  {
-   "bytes": 29334,
-   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
-   "file": "rx/science_math_tech_society.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "science_math_tech_society",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 4,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.6"
-    }
-   ],
-   "sha256": "9776030758f079f67ae41a6b85318c5d47efd47a4a898ed33a9e4b681a371428",
-   "subject": null,
-   "width": 1408
-  },
-  {
-   "bytes": 22824,
-   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
-   "file": "rx/science_observation_patterns.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "science_observation_patterns",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 4,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.1"
-    }
-   ],
-   "sha256": "3456ae2d84a9924ea484c527f518de6ce70494be607a06e6ba3c2fea85d252f1",
-   "subject": null,
-   "width": 1408
-  },
-  {
-   "bytes": 33108,
-   "credit": "SciVerse 3D NCERT textbook plate (CC0 / in-repo scientific illustration)",
-   "file": "rx/scientific_models_unseen.webp",
-   "format": "webp",
-   "genuine8K": false,
-   "height": 768,
-   "id": "scientific_models_unseen",
-   "labelHeight": 768,
-   "labelWidth": 1408,
-   "labels": 4,
-   "prelabeled": false,
-   "qualityClass": "legacy-frozen",
-   "review": {
-    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
-    "ownerApproval": "APPROVED",
-    "ownerApprovedAt": "2026-12-13",
-    "ownerApprovedBy": "Anvexia repository owner",
-    "teacherApproval": "PENDING",
-    "technicalVerification": "PASS"
-   },
-   "sections": [
-    {
-     "chapter": "c9_exploration",
-     "section": "1.5"
-    }
-   ],
-   "sha256": "f9a399dbc1f03f6b8808b280419b2b4a09c5f2cfdbacf645e6da6ab06161d032",
    "subject": null,
    "width": 1408
   },
@@ -13490,29 +14240,29 @@
  "scope": "All active realistic raster plates offered by the reader; byte-preserved quality holds are excluded.",
  "summary": {
   "activeNativePlates": 0,
-  "bytes": 47417188,
+  "bytes": 83724134,
   "chapters": 33,
-  "creditsRecorded": 419,
+  "creditsRecorded": 441,
   "dimensions": {
    "1258x698": 75,
-   "1376x768": 117,
-   "1408x768": 227
+   "1376x768": 148,
+   "1408x768": 218
   },
   "formats": {
-   "webp": 419
+   "webp": 441
   },
-  "labels": 1916,
+  "labels": 2045,
   "nativeDistributionClearanceRequired": 36,
   "nativeHeldPlates": 36,
-  "ownerApprovalPending": 34,
-  "ownerApproved": 385,
-  "platedSections": 340,
-  "plates": 419,
-  "policyOnlySections": 5,
+  "ownerApprovalPending": 66,
+  "ownerApproved": 375,
+  "platedSections": 345,
+  "plates": 441,
+  "policyOnlySections": 0,
   "prelabeledPlates": 10,
-  "retiredPlates": 65,
+  "retiredPlates": 75,
   "sections": 345,
-  "teacherApprovalPending": 419,
-  "uniqueSha256": 419
+  "teacherApprovalPending": 441,
+  "uniqueSha256": 441
  }
 }

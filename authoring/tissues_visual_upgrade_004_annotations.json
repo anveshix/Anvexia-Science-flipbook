@@ -1,0 +1,310 @@
+{
+  "schema": "anvexia/tissues-reference-annotations/v1",
+  "coordinateSpace": "native pixels on normalized 1376x768 masters",
+  "plates": {
+    "differentiation_root": {
+      "labels": [
+        {
+          "anchor_x": 225,
+          "anchor_y": 702,
+          "en": "Protective root cap",
+          "hi": "सुरक्षात्मक मूलाग्र टोपी",
+          "info_en": "The root cap covers the delicate root tip as it advances through soil.",
+          "info_hi": "मिट्टी में आगे बढ़ते समय मूलाग्र टोपी कोमल मूल-शीर्ष को ढककर सुरक्षित रखती है।"
+        },
+        {
+          "anchor_x": 275,
+          "anchor_y": 574,
+          "en": "Apical meristem: cell-division zone",
+          "hi": "शीर्षस्थ विभज्योतक: कोशिका-विभाजन क्षेत्र",
+          "info_en": "Small, closely packed cells just behind the cap sustain root growth by repeated division.",
+          "info_hi": "टोपी के ठीक पीछे की छोटी, सघन कोशिकाएँ बारंबार विभाजन से मूल की वृद्धि बनाए रखती हैं।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 354,
+          "en": "Elongating cells with expanding vacuoles",
+          "hi": "बढ़ती रसधानियों वाली दीर्घ होती कोशिकाएँ",
+          "info_en": "Newly produced cells enlarge and elongate as they move away from the meristematic tip.",
+          "info_hi": "नई बनी कोशिकाएँ विभज्योतक शीर्ष से दूर जाते हुए बड़ी और लंबी होती हैं।"
+        },
+        {
+          "anchor_x": 1210,
+          "anchor_y": 565,
+          "en": "Differentiated hollow xylem vessel",
+          "hi": "विभेदित खोखली जाइलम वाहिका",
+          "info_en": "A specialised lignified vessel conducts water; at maturity its conducting element is hollow and non-living.",
+          "info_hi": "विशिष्ट लिग्निनयुक्त वाहिका जल का संवहन करती है; परिपक्व संवाहक तत्व खोखला और निर्जीव होता है।"
+        },
+        {
+          "anchor_x": 1195,
+          "anchor_y": 96,
+          "en": "Root hair in the maturation zone",
+          "hi": "परिपक्वन क्षेत्र का मूलरोम",
+          "info_en": "A root hair is a tubular extension of one epidermal cell that increases contact with soil water.",
+          "info_hi": "मूलरोम एक बाह्यत्वचा कोशिका का नलिकाकार विस्तार है, जो मिट्टी के जल से संपर्क बढ़ाता है।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic educational cutaway follows a young root from its mature root-hair zone toward the tip. The root cap covers the apical meristem; cells near the tip are small and densely packed. Cells left behind elongate and enlarge their vacuoles. In the maturation zone, epidermal cells form root hairs and meristem-derived cells specialise into living ground tissue and conducting tissues such as hollow, lignified xylem vessels. The magnified progressions are schematic enlargements, not to-scale specimens. This is not a real micrograph and cannot show or prove cell division in a measured sample.",
+        "hi": "यह कृत्रिम शिक्षण-चित्र एक युवा मूल को परिपक्व मूलरोम क्षेत्र से शीर्ष की ओर काटकर दिखाता है। मूलाग्र टोपी शीर्षस्थ विभज्योतक को ढकती है; शीर्ष के पास की कोशिकाएँ छोटी और सघन होती हैं। पीछे छूटी कोशिकाएँ लंबी होती हैं और उनकी रसधानियाँ बढ़ती हैं। परिपक्वन क्षेत्र में बाह्यत्वचा की कोशिकाएँ मूलरोम बनाती हैं तथा विभज्योतक से बनी कोशिकाएँ जीवित भूतल ऊतक और खोखली, लिग्निनयुक्त जाइलम जैसी संवाहक ऊतकों में विशिष्ट होती हैं। आवर्धित क्रम योजनात्मक है, समान पैमाने का नमूना नहीं। यह वास्तविक सूक्ष्मचित्र नहीं है और किसी मापे हुए नमूने में कोशिका-विभाजन प्रमाणित नहीं करता।"
+      }
+    },
+    "epidermis_protection": {
+      "labels": [
+        {
+          "anchor_x": 370,
+          "anchor_y": 182,
+          "en": "Waxy cuticle above the leaf epidermis",
+          "hi": "पत्ती की बाह्यत्वचा के ऊपर मोमयुक्त क्यूटिकल",
+          "info_en": "The cuticle limits water loss from the aerial surface while the epidermis forms a continuous protective sheet.",
+          "info_hi": "क्यूटिकल वायवीय सतह से जल-हानि घटाती है और बाह्यत्वचा सतत सुरक्षात्मक परत बनाती है।"
+        },
+        {
+          "anchor_x": 662,
+          "anchor_y": 575,
+          "en": "Guard-cell pair and stomatal pore",
+          "hi": "रक्षक कोशिका-युग्म और वातरंध्र छिद्र",
+          "info_en": "Two specialised guard cells border one pore and regulate its opening as their turgor changes.",
+          "info_hi": "दो विशिष्ट रक्षक कोशिकाएँ एक छिद्र को घेरती हैं और स्फीति बदलकर उसका खुलना नियंत्रित करती हैं।"
+        },
+        {
+          "anchor_x": 685,
+          "anchor_y": 658,
+          "en": "Substomatal air chamber",
+          "hi": "वातरंध्र के नीचे वायु-कक्ष",
+          "info_en": "The chamber connects the pore with internal leaf air spaces for gas exchange.",
+          "info_hi": "यह कक्ष छिद्र को पत्ती के आंतरिक वायु-स्थानों से जोड़कर गैस-विनिमय में सहायक होता है।"
+        },
+        {
+          "anchor_x": 995,
+          "anchor_y": 410,
+          "en": "Root epidermal layer",
+          "hi": "मूल की बाह्यत्वचा-परत",
+          "info_en": "The absorptive root surface is formed by tightly fitted epidermal cells in contact with soil solution.",
+          "info_hi": "अवशोषी मूल-सतह मिट्टी के विलयन के संपर्क में स्थित पास-पास जुड़ी बाह्यत्वचा कोशिकाओं से बनती है।"
+        },
+        {
+          "anchor_x": 1160,
+          "anchor_y": 548,
+          "en": "Root hair contacting a soil-water film",
+          "hi": "मिट्टी की जल-परत से संपर्क करता मूलरोम",
+          "info_en": "A root hair extends from one epidermal cell between particles, enlarging the absorptive surface.",
+          "info_hi": "एक बाह्यत्वचा कोशिका का मूलरोम कणों के बीच फैलकर अवशोषण का सतही क्षेत्र बढ़ाता है।"
+        }
+      ],
+      "study": {
+        "en": "The two views show how plant epidermis protects while allowing exchange. On the leaf, a waxy cuticle covers the tightly packed outer epidermis; a pair of guard cells borders each stomatal pore, which opens to an internal air chamber. The specialised pore permits regulated gas exchange and water-vapour loss. On the root, the absorptive epidermis contacts soil water and minerals; a root hair is a long extension of an epidermal cell that increases surface contact. The surface specialisations differ with organ and function. This is a synthetic botanical teaching illustration, not a real micrograph or a measured specimen.",
+        "hi": "दोनों दृश्य दिखाते हैं कि पादप बाह्यत्वचा सुरक्षा करते हुए पदार्थों का विनिमय भी संभव बनाती है। पत्ती पर मोमयुक्त क्यूटिकल कसकर जुड़ी बाहरी बाह्यत्वचा को ढकती है; प्रत्येक वातरंध्र छिद्र के दोनों ओर रक्षक कोशिकाओं का युग्म होता है और छिद्र भीतर के वायु-कक्ष में खुलता है। यह विशिष्ट छिद्र नियंत्रित गैस-विनिमय और जल-वाष्प की हानि होने देता है। मूल पर अवशोषी बाह्यत्वचा मिट्टी के जल और खनिजों के संपर्क में रहती है; मूलरोम एक बाह्यत्वचा कोशिका का लंबा विस्तार है, जो संपर्क-क्षेत्र बढ़ाता है। अंग और कार्य के अनुसार सतही विशेषताएँ बदलती हैं। यह कृत्रिम वनस्पति-शिक्षण चित्र है, वास्तविक सूक्ष्मचित्र या मापा नमूना नहीं।"
+      }
+    },
+    "epithelial_tissue": {
+      "labels": [
+        {
+          "anchor_x": 560,
+          "anchor_y": 154,
+          "en": "Apical microvillus brush border",
+          "hi": "शीर्षीय सूक्ष्मांकुर ब्रश-किनारा",
+          "info_en": "Dense microvilli increase the absorptive surface exposed to the intestinal lumen.",
+          "info_hi": "घने सूक्ष्मांकुर आँत के अवकाश के संपर्क में आने वाला अवशोषी सतही क्षेत्र बढ़ाते हैं।"
+        },
+        {
+          "anchor_x": 655,
+          "anchor_y": 424,
+          "en": "Polarised columnar epithelial cells",
+          "hi": "ध्रुवीय स्तंभाकार उपकला कोशिकाएँ",
+          "info_en": "The continuous sheet has an apical lumen-facing surface and a basal surface resting on basement membrane.",
+          "info_hi": "सतत परत का शीर्षीय भाग अवकाश की ओर और आधार भाग आधार-झिल्ली पर टिका रहता है।"
+        },
+        {
+          "anchor_x": 1036,
+          "anchor_y": 364,
+          "en": "Mucus-secreting goblet cell",
+          "hi": "श्लेष्मा स्रावित करने वाली प्यालिका कोशिका",
+          "info_en": "A goblet cell releases mucus onto the epithelial surface among absorptive cells.",
+          "info_hi": "अवशोषी कोशिकाओं के बीच स्थित प्यालिका कोशिका उपकला-सतह पर श्लेष्मा छोड़ती है।"
+        },
+        {
+          "anchor_x": 675,
+          "anchor_y": 585,
+          "en": "Basement membrane",
+          "hi": "आधार झिल्ली",
+          "info_en": "This thin supporting interface separates the epithelium from underlying connective tissue.",
+          "info_hi": "यह पतली आधार-परत उपकला को नीचे स्थित संयोजी ऊतक से अलग करती है।"
+        },
+        {
+          "anchor_x": 706,
+          "anchor_y": 688,
+          "en": "Vascular connective tissue below",
+          "hi": "नीचे स्थित संवहनी संयोजी ऊतक",
+          "info_en": "Blood vessels lie beneath the basement membrane; epithelial tissue itself is avascular.",
+          "info_hi": "रक्त-वाहिकाएँ आधार झिल्ली के नीचे होती हैं; उपकला ऊतक स्वयं रक्तवाहिका-विहीन है।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic histology illustration shows a single columnar epithelial lining facing an intestinal lumen. The tightly joined cells are polarised: the apical microvillus brush border faces the lumen, while nuclei lie toward the basal region. A goblet cell releases mucus among absorptive cells. The sheet rests on a thin basement membrane above vascular connective tissue; epithelial tissue itself has no blood vessels and receives nutrients by diffusion from underlying tissues. Microvilli are surface projections, not separate cells. The rendering is a teaching model, not a real micrograph or diagnostic specimen.",
+        "hi": "यह कृत्रिम ऊतक-चित्र आँत के अवकाश की ओर स्थित स्तंभाकार उपकला-अस्तर दिखाता है। कसकर जुड़ी कोशिकाएँ ध्रुवीय हैं: शीर्षीय सूक्ष्मांकुर-किनारा अवकाश की ओर है और केंद्रक आधार की ओर स्थित हैं। अवशोषी कोशिकाओं के बीच प्यालिका कोशिका श्लेष्मा छोड़ती है। यह परत पतली आधार-झिल्ली पर टिकी है और उसके नीचे संवहनी संयोजी ऊतक है; उपकला में स्वयं रक्त-वाहिकाएँ नहीं होतीं और उसे पोषण नीचे के ऊतकों से विसरण द्वारा मिलता है। सूक्ष्मांकुर सतही प्रवर्ध हैं, अलग कोशिकाएँ नहीं। यह शिक्षण-प्रतिरूप है, वास्तविक सूक्ष्मचित्र या निदान-नमूना नहीं।"
+      }
+    },
+    "epithelial_types": {
+      "labels": [
+        {
+          "anchor_x": 140,
+          "anchor_y": 395,
+          "en": "Simple squamous: one thin flat-cell layer",
+          "hi": "सरल शल्की उपकला: चपटी कोशिकाओं की एक पतली परत",
+          "info_en": "A single flat layer keeps the diffusion distance short for exchange.",
+          "info_hi": "चपटी कोशिकाओं की एक परत विनिमय के लिए विसरण-दूरी कम रखती है।"
+        },
+        {
+          "anchor_x": 414,
+          "anchor_y": 392,
+          "en": "Non-keratinised stratified squamous epithelium",
+          "hi": "अ-केराटिनी बहुस्तरीय शल्की उपकला",
+          "info_en": "Multiple layers resist abrasion while superficial cells remain flattened and nucleated.",
+          "info_hi": "कई परतें घर्षण का सामना करती हैं; सतही कोशिकाएँ चपटी और केंद्रकयुक्त रहती हैं।"
+        },
+        {
+          "anchor_x": 688,
+          "anchor_y": 398,
+          "en": "Secretory glandular epithelium",
+          "hi": "स्रावी ग्रंथिल उपकला",
+          "info_en": "Cuboidal secretory cells surround small gland lumina and release their products apically.",
+          "info_hi": "घनाकार स्रावी कोशिकाएँ छोटी ग्रंथीय गुहाओं को घेरती हैं और उत्पाद शीर्ष की ओर छोड़ती हैं।"
+        },
+        {
+          "anchor_x": 962,
+          "anchor_y": 396,
+          "en": "Sensory epithelium with hair cells",
+          "hi": "रोम-कोशिकाओं वाली संवेदी उपकला",
+          "info_en": "Inner-ear hair cells detect mechanical movement through specialised apical stereocilia.",
+          "info_hi": "आंतरिक कर्ण की रोम-कोशिकाएँ विशिष्ट शीर्षीय स्थिररोमों से यांत्रिक गति ग्रहण करती हैं।"
+        },
+        {
+          "anchor_x": 1236,
+          "anchor_y": 400,
+          "en": "Absorptive columnar cells with microvilli",
+          "hi": "सूक्ष्मांकुरों वाली अवशोषी स्तंभाकार कोशिकाएँ",
+          "info_en": "A tall single layer with a brush border enlarges the intestinal absorptive surface.",
+          "info_hi": "ब्रश-किनारे वाली लंबी एकल परत आँत का अवशोषी सतही क्षेत्र बढ़ाती है।"
+        }
+      ],
+      "study": {
+        "en": "Read the five panels from left to right as structural adaptations, not as a universal scale. Simple squamous epithelium is one thin layer suited to exchange; non-keratinised stratified squamous epithelium has multiple protective layers; glandular cells form secretory units; the sensory example shows inner-ear hair cells and their basal nerve contacts; and absorptive columnar cells add a dense microvillus border. Cell shape, layering and apical specialisations relate to function. The sensory panel is one representative example, not the structure of every sensory epithelium. This is a synthetic teaching illustration, not a real micrograph.",
+        "hi": "बाएँ से दाएँ पाँचों पैनलों को संरचनात्मक अनुकूलन के रूप में पढ़ें; यह सार्वभौमिक पैमाना नहीं है। सरल शल्की उपकला विनिमय के अनुकूल एक पतली परत है; अ-केराटिनी बहुस्तरीय शल्की उपकला में सुरक्षा के लिए कई परतें हैं; ग्रंथिल कोशिकाएँ स्रावी इकाइयाँ बनाती हैं; संवेदी उदाहरण में आंतरिक कर्ण की रोम-कोशिकाएँ और उनके आधार पर तंत्रिका-संपर्क दिखते हैं; अवशोषी स्तंभाकार कोशिकाओं पर घना सूक्ष्मांकुर-किनारा होता है। कोशिका-आकार, परतों की संख्या और शीर्षीय विशिष्टताएँ कार्य से जुड़ी हैं। संवेदी पैनल एक प्रतिनिधि उदाहरण है, हर संवेदी उपकला की संरचना नहीं। यह कृत्रिम शिक्षण-चित्र है, वास्तविक सूक्ष्मचित्र नहीं।"
+      }
+    },
+    "bone_cartilage": {
+      "labels": [
+        {
+          "anchor_x": 364,
+          "anchor_y": 384,
+          "en": "Smooth articular hyaline cartilage",
+          "hi": "चिकनी संधीय काचाभ उपास्थि",
+          "info_en": "The resilient cartilage caps bone ends at the joint and provides a low-friction surface.",
+          "info_hi": "लचीली उपास्थि संधि पर अस्थि-सिरों को ढकती है और कम-घर्षण सतह देती है।"
+        },
+        {
+          "anchor_x": 803,
+          "anchor_y": 406,
+          "en": "Osteon around a central vascular canal",
+          "hi": "केंद्रीय रक्तवाहिका-नाल के चारों ओर अस्थि-इकाई",
+          "info_en": "Compact bone is organised in concentric lamellae around canals that carry small vessels and nerves.",
+          "info_hi": "संघन अस्थि में छोटी रक्त-वाहिकाएँ और तंत्रिकाएँ ले जाने वाली नालों के चारों ओर संकेंद्रित अस्थि-पट्टिकाएँ होती हैं।"
+        },
+        {
+          "anchor_x": 718,
+          "anchor_y": 590,
+          "en": "Mineralised concentric bone lamellae",
+          "hi": "खनिजीकृत संकेंद्रित अस्थि-पट्टिकाएँ",
+          "info_en": "Calcium- and phosphorus-rich mineral in the matrix gives bone its rigidity.",
+          "info_hi": "आधात्री में कैल्शियम और फॉस्फोरस-युक्त खनिज अस्थि को कठोरता देते हैं।"
+        },
+        {
+          "anchor_x": 952,
+          "anchor_y": 300,
+          "en": "Osteocyte in a lacuna",
+          "hi": "अस्थि-कोटरिका में अस्थि-कोशिका",
+          "info_en": "A living osteocyte occupies a small lacuna and maintains the surrounding bone matrix.",
+          "info_hi": "जीवित अस्थि-कोशिका छोटी कोटरिका में रहकर आसपास की अस्थि-आधात्री का रखरखाव करती है।"
+        },
+        {
+          "anchor_x": 1152,
+          "anchor_y": 363,
+          "en": "Chondrocytes within cartilage lacunae",
+          "hi": "उपास्थि-कोटरिकाओं में उपास्थि-कोशिकाएँ",
+          "info_en": "Chondrocytes sit in lacunae within a smooth, hydrated cartilage matrix.",
+          "info_hi": "उपास्थि-कोशिकाएँ चिकनी, जलयुक्त उपास्थि-आधात्री की कोटरिकाओं में रहती हैं।"
+        },
+        {
+          "anchor_x": 1202,
+          "anchor_y": 633,
+          "en": "Avascular cartilage matrix",
+          "hi": "रक्तवाहिका-विहीन उपास्थि-आधात्री",
+          "info_en": "Hyaline cartilage has a resilient matrix without the osteon system of compact bone.",
+          "info_hi": "काचाभ उपास्थि की आधात्री लचीली होती है और इसमें संघन अस्थि जैसी अस्थि-इकाइयाँ नहीं होतीं।"
+        }
+      ],
+      "study": {
+        "en": "The joint view places articular hyaline cartilage over the ends of long bones; the enlarged fields compare compact bone with cartilage. Bone has a rigid, mineralised matrix and osteons with concentric lamellae around vascular canals. Osteocytes occupy lacunae and connect through fine canaliculi. Hyaline cartilage has a hydrated, resilient matrix with chondrocytes in lacunae and no osteons or blood vessels within the tissue. These matrix differences explain strong skeletal support versus flexible, low-friction cushioning. The synthetic plate is a teaching illustration, not a real tissue micrograph or diagnostic image.",
+        "hi": "संधि-दृश्य लंबी अस्थियों के सिरों पर संधीय काचाभ उपास्थि दिखाता है; आवर्धित क्षेत्र संघन अस्थि और उपास्थि की तुलना करते हैं। अस्थि की आधात्री कठोर और खनिजीकृत होती है; अस्थि-इकाइयों में रक्तवाहिका-नालों के चारों ओर संकेंद्रित पट्टिकाएँ होती हैं। अस्थि-कोशिकाएँ कोटरिकाओं में रहती हैं और सूक्ष्म नालिकाओं से जुड़ती हैं। काचाभ उपास्थि की आधात्री जलयुक्त और लचीली होती है; उसकी कोटरिकाओं में उपास्थि-कोशिकाएँ होती हैं, पर ऊतक में अस्थि-इकाइयाँ या रक्त-वाहिकाएँ नहीं होतीं। आधात्री के ये अंतर अस्थि का मजबूत आधार और उपास्थि की लचीली, कम-घर्षण गद्दीदार भूमिका समझाते हैं। यह कृत्रिम शिक्षण-चित्र है, वास्तविक ऊतक-सूक्ष्मचित्र या निदान-चित्र नहीं।"
+      }
+    },
+    "tendon_ligament": {
+      "labels": [
+        {
+          "anchor_x": 210,
+          "anchor_y": 140,
+          "en": "Calf muscle belly",
+          "hi": "पिंडली की पेशी का मांसल भाग",
+          "info_en": "Calf-muscle contraction generates force that is transmitted through the Achilles tendon.",
+          "info_hi": "पिंडली की पेशी का संकुचन बल बनाता है, जिसे अकिलीज़ कंडरा आगे पहुँचाती है।"
+        },
+        {
+          "anchor_x": 205,
+          "anchor_y": 418,
+          "en": "Achilles tendon: muscle to bone",
+          "hi": "अकिलीज़ कंडरा: पेशी से अस्थि",
+          "info_en": "The tendon transmits force from calf muscles to the calcaneus to move the foot.",
+          "info_hi": "कंडरा पैर को चलाने के लिए पिंडली की पेशियों का बल एड़ी की अस्थि तक पहुँचाती है।"
+        },
+        {
+          "anchor_x": 168,
+          "anchor_y": 640,
+          "en": "Achilles insertion on the calcaneus",
+          "hi": "एड़ी की अस्थि पर अकिलीज़ कंडरा का जुड़ाव",
+          "info_en": "The tendon anchors on the posterior heel bone; it does not insert into the talus.",
+          "info_hi": "कंडरा एड़ी की अस्थि के पिछले भाग पर जुड़ती है; यह टेलस में नहीं जुड़ती।"
+        },
+        {
+          "anchor_x": 628,
+          "anchor_y": 452,
+          "en": "Lateral ankle ligament: bone to bone",
+          "hi": "बाहरी टखने का स्नायुबंध: अस्थि से अस्थि",
+          "info_en": "Lateral ligaments connect the fibula with the talus or calcaneus and help stabilise the ankle.",
+          "info_hi": "बाहरी स्नायुबंध फिबुला को टेलस या कैल्केनियस से जोड़कर टखने को स्थिर रखने में सहायक होते हैं।"
+        },
+        {
+          "anchor_x": 1116,
+          "anchor_y": 206,
+          "en": "Parallel collagen bundles in tendon",
+          "hi": "कंडरा में समांतर कोलेजन-पुंज",
+          "info_en": "Closely aligned collagen fascicles and elongated fibroblast nuclei support strong tensile loading.",
+          "info_hi": "पास-पास व्यवस्थित कोलेजन-रेशा-पुंज और लंबे तंतुकोशिका-केंद्रक खिंचाव सहने में सहायक होते हैं।"
+        },
+        {
+          "anchor_x": 1116,
+          "anchor_y": 575,
+          "en": "Dense collagen bundles in ligament",
+          "hi": "स्नायुबंध में सघन कोलेजन-पुंज",
+          "info_en": "Ligaments also contain dense collagen; their bone-to-bone attachments help guide and limit joint motion.",
+          "info_hi": "स्नायुबंध में भी सघन कोलेजन होता है; अस्थि से अस्थि के जुड़ाव संधि-गति को मार्गदर्शित और सीमित करते हैं।"
+        }
+      ],
+      "study": {
+        "en": "The lateral ankle view distinguishes two dense connective-tissue attachments. The Achilles tendon continues from the calf muscle and inserts into the posterior calcaneus, transmitting muscle force to bone. Lateral ankle ligaments instead connect the distal fibula with the talus or calcaneus, stabilising the joint and guiding motion. The magnified fields show collagen-rich dense connective tissue; their fibre patterns can overlap, so endpoints and mechanical roles are the reliable distinction. This synthetic medical-atlas illustration is not a real dissection, micrograph, or diagnostic image.",
+        "hi": "बाहरी टखने का दृश्य सघन संयोजी ऊतक के दो अलग जुड़ाव दिखाता है। अकिलीज़ कंडरा पिंडली की पेशी से आगे बढ़कर कैल्केनियस के पिछले भाग में जुड़ती है और पेशीय बल अस्थि तक पहुँचाती है। बाहरी टखने के स्नायुबंध इसके विपरीत निचली फिबुला को टेलस या कैल्केनियस से जोड़ते हैं; वे संधि को स्थिर रखते और गति का मार्गदर्शन करते हैं। आवर्धित क्षेत्रों में कोलेजन-समृद्ध सघन संयोजी ऊतक है; रेशों के प्रतिरूप एक-दूसरे से मिल सकते हैं, इसलिए जुड़ाव के सिरे और यांत्रिक कार्य अधिक विश्वसनीय अंतर हैं। यह कृत्रिम चिकित्सा-एटलस शिक्षण-चित्र है, वास्तविक विच्छेदन, सूक्ष्मचित्र या निदान-चित्र नहीं।"
+      }
+    }
+  }
+}

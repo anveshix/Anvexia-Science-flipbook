@@ -49,6 +49,15 @@ const result = esbuild.buildSync({
 });
 
 let js = result.outputFiles[0].text;
+// Preserve MiniSearch's error-message space without a source-line trailing space.
+// The escaped template character is identical at runtime and keeps generated HTML
+// clean under `git diff --check` when the minified library line changes.
+const miniSearchContextSpace = 'n+=" at position "+(i+1)+`: ';
+if (js.split(miniSearchContextSpace).length !== 2) {
+  throw new Error('Expected exactly one MiniSearch error-context suffix to normalize');
+}
+js = js.replace(miniSearchContextSpace, 'n+=" at position "+(i+1)+`:\\x20');
+
 // Prevent accidental inline </script> termination inside HTML
 js = js.replace(/<\/script/gi, '<\\/script');
 

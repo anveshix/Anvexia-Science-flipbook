@@ -112,7 +112,7 @@ def main() -> None:
     plates = sorted({p for policy in visual_sections.values() for p in policy["plates"]})
     missing = [p for p in plates if not (ROOT / "assets/2d" / p).is_file()]
     assert not missing, f"Missing active Tissues plates: {missing}"
-    assert len(plates) == 41, f"Expected 41 active unique Tissues plates, got {len(plates)}"
+    assert len(plates) == 66, f"Expected 66 active unique Tissues plates, got {len(plates)}"
 
     # Every explicit NCERT figure reference must name a real source element in
     # this chapter. Cross-references are valid; only ungrounded numbers fail.

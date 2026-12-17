@@ -409,11 +409,9 @@ assert(metReads[0].textContent.includes("bells"), "metals bell: " + metReads[0].
 ov.querySelector(".simmodal-close").click();
 console.log("batch39 oracle:7 ids + modes OK");
 
-/* --------------------- batch40: heart/excrete/actions/method/fertilisation/animals ---------- */
+/* --------------------- batch40: heart/excrete/actions/fertilisation/animals ---------- */
 const B40 = [
   "c10_life_5_8", "c10_life_5_9", "c10_control_6_6",
-  "c9_exploration_1_1", "c9_exploration_1_2", "c9_exploration_1_3",
-  "c9_exploration_1_5", "c9_exploration_1_6",
   "c9_reproduction9_11_2_5", "c9_reproduction9_11_3"
 ];
 B40.forEach(id => assert.strictEqual(EVSIMS.has(id), true, "b40 missing: " + id));
@@ -451,22 +449,6 @@ actR.value = "3"; actR.dispatchEvent(new window.Event("input", { bubbles: true }
 assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Autonomic", "actions autonomic: " + ov.querySelector(".sim-ctl output").textContent);
 assert(actReads[1].textContent.includes("autonomic nerves"), "actions part: " + actReads[1].textContent);
 ov.querySelector(".simmodal-close").click();
-/* method: Observation → Maths & society (shared mode ×5 ids) */
-EVSIMS.open("c9_exploration_1_1");
-ov = document.querySelector(".simmodal");
-const mthReads = ov.querySelectorAll(".sim-read b");
-assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Observation", "method default: " + ov.querySelector(".sim-ctl output").textContent);
-assert(mthReads[0].textContent.includes("describe"), "method observe: " + mthReads[0].textContent);
-const mthR = ov.querySelector('input[type="range"]');
-mthR.value = "4"; mthR.dispatchEvent(new window.Event("input", { bubbles: true }));
-assert.strictEqual(ov.querySelector(".sim-ctl output").textContent, "Maths & society", "method maths: " + ov.querySelector(".sim-ctl output").textContent);
-assert(mthReads[0].textContent.includes("society decides"), "method society: " + mthReads[0].textContent);
-ov.querySelector(".simmodal-close").click();
-["c9_exploration_1_2", "c9_exploration_1_3", "c9_exploration_1_5", "c9_exploration_1_6"].forEach(id => {
-  EVSIMS.open(id);
-  assert(document.querySelector(".simmodal"), "method alias open: " + id);
-  document.querySelector(".simmodal-close").click();
-});
 /* fertilisation: Pollination → Seed & fruit */
 EVSIMS.open("c9_reproduction9_11_2_5");
 ov = document.querySelector(".simmodal");
@@ -1815,20 +1797,14 @@ for (const rid of ["showcase_colloids_and_the_tyndall_e", "showcase_mixtures_and
 }
 assert(!document.querySelector(".simmodal"), "batch24 labs close cleanly");
 
-/* ------------- batch25: exploration variables (last zero-lab chapter) ------------ */
-assert.strictEqual(EVSIMS.has("c9_exploration_1_4"), true, "batch25 lab missing");
-EVSIMS.open("c9_exploration_1_4");
-ov = document.querySelector(".simmodal");
-let ex2Reads = ov.querySelectorAll(".sim-read b");
-assert.strictEqual(ex2Reads[0].textContent, "Light: 4 h", "IV at default");
-assert.strictEqual(ex2Reads[1].textContent, "Height: 20 cm", "DV at default");
-let ex2R = ov.querySelector('input[type="range"]');
-ex2R.value = "6"; ex2R.dispatchEvent(new window.Event("input", { bubbles: true }));
-assert.strictEqual(ex2Reads[1].textContent, "Height: 30 cm", "DV plateaus at30");
-ex2R.value = "0"; ex2R.dispatchEvent(new window.Event("input", { bubbles: true }));
-assert.strictEqual(ex2Reads[1].textContent, "Height: 0 cm", "DV zero without light");
-ov.querySelector(".simmodal-close").click();
-assert(!document.querySelector(".simmodal"), "batch25 lab closes cleanly");
+/* Exploration's six reviewed numerical/focus models run in A3/atlasModel, not
+   the retired generic method and seedling-height popup aliases. Their exact
+   formulas, controls and challenge reachability are tested in exploration_labs.js. */
+for (let i = 1; i <= 6; i++) {
+  assert.strictEqual(EVSIMS.has("c9_exploration_1_" + i), false,
+    "stale generic Exploration popup lab returned: c9_exploration_1_" + i);
+}
+console.log("Exploration popup aliases retired; six spread-specific A3 labs remain authoritative");
 
 /* ------------- batch26: tissue explorer, five kingdoms + repro reuses ------------ */
 assert.strictEqual(EVSIMS.has("c9_tissues_3_1"), true, "batch26 tissue lab missing");

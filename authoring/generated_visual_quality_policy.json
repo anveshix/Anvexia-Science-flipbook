@@ -1,0 +1,63 @@
+{
+  "schema": "anvexia/generated-visual-quality-policy/v1",
+  "version": "photorealistic-generated-v1",
+  "status": "MANDATORY_FAIL_CLOSED",
+  "scope": "All future AI-generated visual assets proposed for the app, independent of chapter or batch.",
+  "sourceRequirements": {
+    "minimumWidth": 1376,
+    "minimumHeight": 768,
+    "upscalingAllowed": false,
+    "croppingAllowed": false,
+    "stretchingAllowed": false,
+    "sharpeningAllowed": false,
+    "embeddedTextAllowed": false,
+    "runtimeLabels": "bilingual external labels only"
+  },
+  "visualScreen": {
+    "requiredBeforeIntegration": true,
+    "allChecksMustPass": true,
+    "checks": [
+      "exact section subject and educational role",
+      "clear, sharp details at reader size; no blur or pixelation",
+      "scientifically plausible anatomy or botany; no malformed or duplicated structures",
+      "no visible generation artifacts, unintended text, watermark, or border",
+      "important structures are fully in frame and composition is uncluttered",
+      "no copied textbook or third-party artwork"
+    ]
+  },
+  "detailMetric": {
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB to 704px display width, ITU-R 601 luma, 32px informative tiles, four-neighbour Laplacian variance; profile thresholds differ only for texture class.",
+    "profiles": {
+      "textured-atlas": {
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300
+      },
+      "smooth-anatomy": {
+        "minimumInformativeTiles": 50,
+        "minimumLaplacianMedian": 180,
+        "minimumLaplacianP25": 90
+      },
+      "real-photo": {
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20
+      },
+      "botanical-macro": {
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 250,
+        "minimumLaplacianP25": 10
+      }
+    }
+  },
+  "failureDisposition": {
+    "status": "REJECTED_LOW_QUALITY",
+    "activeFileAllowed": false,
+    "visualMapAllowed": false,
+    "runtimeFallbackAllowed": false,
+    "instruction": "Do not encode, register, map, or ship a failed candidate. Keep it out of the reader and regenerate only when authorized; never upscale or sharpen to force a pass."
+  }
+}

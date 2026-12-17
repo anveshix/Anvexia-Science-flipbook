@@ -1,0 +1,124 @@
+{
+  "schema": "anvexia/generated-visual-review/v1",
+  "policy": "authoring/generated_visual_quality_policy.json",
+  "reviewScope": "Agent visual screen only; not scientific, teacher, clinical, or owner approval.",
+  "images": {
+    "connective_tissues_at_ankle": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "Clear lower-leg cutaway separates calf muscle, Achilles tendon, heel attachment, and stabilising ankle ligaments; no injury or gore."
+    },
+    "cardiac_muscle_atlas": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "Branching, striated cardiomyocytes, central nuclei, and intercalated discs are visible in a coherent synthetic tissue field; not presented as a real micrograph."
+    },
+    "neuron_atlas": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "Single neuron has legible dendrites, soma, nucleus, myelinated axon, nodes, and terminals; the soft-focus background neuron is unobtrusive."
+    },
+    "shoulder_ball_socket_atlas": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "The humeral head, glenoid surface, scapula, cartilage, cuff tendons, and surrounding shoulder anatomy are clear and coherent."
+    },
+    "pivot_joint_atlas": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "C1 atlas, C2 axis, dens, and transverse ligament are visible in a plausible atlanto-axial arrangement."
+    },
+    "fixed_skull_sutures_atlas": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "Posterior cranial vault has clearly visible interlocking sutures and realistic bone texture; no brain or soft-tissue exposure."
+    },
+    "spine_ribcage_atlas": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "The thoracic cage, sternum, vertebral column, and intervertebral cartilage are in frame with no duplicated ribs or obvious structural defect."
+    },
+    "surya_namaskar_lunge_pose": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "A single, anatomically plausible Ashwa Sanchalanasana low-lunge posture is fully visible; labels and study identify it as one pose, not the complete sequence."
+    },
+    "carrot_totipotency_culture": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "A carrot-derived callus, leafy plantlet, roots, agar, and clear culture jar are visible; explanatory copy avoids claiming that one cell can be seen in the image."
+    }
+  }
+}

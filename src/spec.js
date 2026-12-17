@@ -754,10 +754,24 @@ function t(k) {
 function L(o) { return (o && typeof o === "object" && !Array.isArray(o)) ? (o[EV.lang] !== undefined ? o[EV.lang] : o.en) : o; }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function cat(id) { return CATALOGUE.find(c => c.id === id) || CATALOGUE[0]; }
+/* Clone authored chapter data for normalizeWorld without stripping function-
+   valued bilingual control labels. JSON cloning silently turned every generated
+   slider label into an empty string before the meter dock rendered. Functions
+   are pure label readers, so retaining their reference is safe; all mutable
+   arrays and plain objects still receive independent copies. */
+function cloneChapterData(value) {
+  if (Array.isArray(value)) return value.map(cloneChapterData);
+  if (value && typeof value === "object") {
+    const out = {};
+    Object.keys(value).forEach(key => { out[key] = cloneChapterData(value[key]); });
+    return out;
+  }
+  return value;
+}
 function getWorld(id) {
   const c = cat(id);
   const pack = (typeof CHAPTER_PACKS !== "undefined") ? CHAPTER_PACKS[id] : null;
-  const spreads = WORLDS[id] ? JSON.parse(JSON.stringify(WORLDS[id])) : compileChapter(c.title + ". " + c.hi, { source: c.source }).spreads;
+  const spreads = WORLDS[id] ? cloneChapterData(WORLDS[id]) : compileChapter(c.title + ". " + c.hi, { source: c.source }).spreads;
   return normalizeWorld({
     id: id, chapter: c.id, title: c.title, titleHi: c.hi, cls: c.cls, subject: c.subject,
     board: "CBSE / NCERT", source: c.source, color: c.color, lang: "en",
