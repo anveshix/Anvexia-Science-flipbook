@@ -265,22 +265,13 @@ for f in sorted(credited | set(retired)):
     if f not in creds_md:
         errors.append(f"licence/provenance credit for {f} missing from CREDITS.md")
 
-# Native NCERT mirrors are inactive quality holds. Their historical pixels and
-# metadata remain fully auditable, but none may leak back into active display.
+# Native NCERT mirrors were deleted from disk (2026-12-17); none may return as an active plate.
 native_source_path = ROOT / "authoring/tissues_source/asset_sources.json"
-held_plates = (data.get("qualityHold") or {}).get("plates") or {}
 if native_source_path.exists():
-    native_sources = json.loads(native_source_path.read_text(encoding="utf-8"))["assets"]
-    for row in native_sources:
+    for row in json.loads(native_source_path.read_text(encoding="utf-8"))["assets"]:
         f = row["file"]
-        raw = (ROOT / "assets/2d" / f).read_bytes()
-        if hashlib.sha256(raw).hexdigest() != row["sha256"] or len(raw) != row["bytes"]:
-            errors.append(f"{f}: native source bytes changed")
-        if f in active_files or (retired.get(f) or {}).get("qualityHold") != "NCERT_MIRROR_HOLD":
-            errors.append(f"{f}: NCERT mirror must be inactive in NCERT_MIRROR_HOLD")
-        meta = (held_plates.get(f) or {}).get("plateMeta") or {}
-        if meta.get("background") != "paper" or (meta.get("labelWidth"), meta.get("labelHeight")) != (meta.get("width"), meta.get("height")):
-            errors.append(f"{f}: held native plate lost paper/native-pixel audit metadata")
+        if f in active_files or (ROOT / "assets/2d" / f).exists():
+            errors.append(f"{f}: deleted NCERT mirror is active or back on disk")
 
 # Active plate lists plus explicit no-plate/hold policies cover all 345 sections.
 policy = data.get("sectionVisualPolicy") or {}

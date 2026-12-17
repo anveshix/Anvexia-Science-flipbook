@@ -1,0 +1,145 @@
+{
+ "heldNative": {
+  "status": "NCERT_MIRROR_HOLD",
+  "reason": "NCERT textbook mirror withdrawn from active display: syllabus reference only, not original Cell-direction artwork; printed labels/tiny panels/native raster detail do not meet the new visual policy.",
+  "formerPlacements": [
+   "c9_tissues/3.35",
+   "c9_tissues/3.36",
+   "c9_tissues/3.38",
+   "c9_tissues/3.44",
+   "c9_tissues/3.57"
+  ],
+  "labels": [
+   {
+    "en": "Cartilage",
+    "hi": "उपास्थि",
+    "x": 10,
+    "y": 10,
+    "w": 239,
+    "h": 66,
+    "info_en": "A firm but flexible connective tissue with cells embedded in a softer gel-like matrix.",
+    "info_hi": "दृढ़ परंतु लचीला संयोजी ऊतक जिसकी कोशिकाएँ कोमल जेल-सदृश आधात्री में धँसी होती हैं।",
+    "anchor_x": 550,
+    "anchor_y": 150
+   },
+   {
+    "en": "Bones",
+    "hi": "अस्थियाँ",
+    "x": 256,
+    "y": 10,
+    "w": 239,
+    "h": 66,
+    "info_en": "Bones is the marked feature in “Fig. 3.15”. Compare its position with the adjacent labels and the figure study.",
+    "info_hi": "अस्थियाँ: “चित्र 3.15” में अंकित भाग। आसपास के नामों और चित्र-विवरण के साथ इसका स्थान व कार्य समझें।",
+    "anchor_x": 490,
+    "anchor_y": 390
+   },
+   {
+    "en": "Skeletal muscles",
+    "hi": "कंकाल पेशियाँ",
+    "x": 502,
+    "y": 10,
+    "w": 239,
+    "h": 66,
+    "info_en": "Skeletal muscles is the marked feature in “Fig. 3.15”. Compare its position with the adjacent labels and the figure study.",
+    "info_hi": "कंकाल पेशियाँ: “चित्र 3.15” में अंकित भाग। आसपास के नामों और चित्र-विवरण के साथ इसका स्थान व कार्य समझें।",
+    "anchor_x": 400,
+    "anchor_y": 375
+   },
+   {
+    "en": "Joint",
+    "hi": "संधि",
+    "x": 748,
+    "y": 10,
+    "w": 242,
+    "h": 66,
+    "info_en": "The movable junction acting as the fulcrum around which a bone turns.",
+    "info_hi": "गतिशील संयोग-स्थल जो आलंब की तरह कार्य करता है और जिसके चारों ओर अस्थि घूमती है।",
+    "anchor_x": 590,
+    "anchor_y": 480
+   },
+   {
+    "en": "Tendon",
+    "hi": "कंडरा",
+    "x": 10,
+    "y": 94,
+    "w": 486,
+    "h": 66,
+    "info_en": "A dense collagenous band that transmits a muscle's pull to its attached bone.",
+    "info_hi": "घना कोलेजन-पट्ट जो पेशी के खिंचाव को उससे जुड़ी अस्थि तक पहुँचाता है।",
+    "anchor_x": 480,
+    "anchor_y": 885
+   },
+   {
+    "en": "Ligament",
+    "hi": "स्नायुबंध",
+    "x": 503,
+    "y": 94,
+    "w": 487,
+    "h": 66,
+    "info_en": "A strong elastic connective band joining two bones and limiting excessive joint movement.",
+    "info_hi": "मज़बूत प्रत्यास्थ संयोजी पट्ट जो दो अस्थियों को जोड़कर संधि की अत्यधिक गति रोकता है।",
+    "anchor_x": 470,
+    "anchor_y": 1125
+   }
+  ],
+  "plateMeta": {
+   "width": 1000,
+   "height": 1500,
+   "format": "png",
+   "labelWidth": 1000,
+   "labelHeight": 1500,
+   "background": "paper"
+  },
+  "study": {
+   "en": "Fig. 3.15 · Musculoskeletal coordination · The skeleton and skeletal muscles work as one movement system. Bones form levers, joints act as movement regions, and muscles pull through tendons when they contract; muscles cannot push a bone back by lengthening. Antagonistic pairs therefore reverse a movement: one muscle contracts while its partner relaxes. Posture and protection also depend on continuous coordination among bone, cartilage, tendon, ligament and muscle.",
+   "hi": "चित्र 3.15 · कंकाल-पेशी समन्वय · कंकाल और कंकाल पेशियाँ मिलकर गति-तंत्र बनाती हैं। अस्थियाँ उत्तोलक बनती हैं, संधियाँ गति के क्षेत्र होती हैं और पेशियाँ संकुचन पर कंडरा के माध्यम से खींचती हैं; पेशी लंबी होकर अस्थि को वापस धकेल नहीं सकती। इसलिए प्रतिपक्षी पेशी-युग्म गति उलटते हैं: एक पेशी संकुचित होती है तो दूसरी शिथिल होती है। मुद्रा और सुरक्षा भी अस्थि, उपास्थि, कंडरा, स्नायुबंध और पेशी के सतत समन्वय पर निर्भर हैं।"
+  },
+  "sectionStudies": {
+   "rx/c9_tissues_fig3_15_musculoskeletal.png|c9_tissues/3.35": {
+    "en": "The musculoskeletal system. A bone, a joint and a muscle are shown working together as a lever to produce movement. The musculoskeletal system is made up of bones, muscles, joints, cartilage, tendons and ligaments, and it helps us stand upright, move, maintain posture and protect delicate organs. It works under the control of the nervous system. Muscles pull on bones to produce movement, and they are attached to bones by strong, flexible bands called tendons: when a muscle contracts, the tendon transmits the force to the bone, producing movement at a joint. A joint is the junction between two or more bones — it allows movement but cannot move the bones on its own. The skeleton makes up about 12 to 15 per cent of adult body weight. A bone acts as a lever, the joint as the fulcrum and the muscle supplies the effort.",
+    "hi": "कंकाल-पेशी तंत्र. अस्थि, संधि और पेशि एक उत्तोलक की तरह मिलकर गति उत्पन्न करते हुए दिखाए गए हैं। कंकाल-पेशी तंत्र अस्थियों, पेशियों, संधियों, उपास्थि, कंडरा और स्नायुबंध से बना है। यह हमें सीधे खड़े रहने, गति करने, मुद्रा बनाए रखने और कोमल अंगों की रक्षा करने में सहायता करता है तथा तंत्रिका तंत्र के नियंत्रण में कार्य करता है। पेशियाँ कंडरा द्वारा अस्थियों से जुड़ी होती हैं और संकुचन से संधि पर गति उत्पन्न करती हैं; संधि स्वयं अस्थियों को नहीं हिला सकती। वयस्क शरीर-भार का लगभग 12 से 15 प्रतिशत कंकाल होता है। इस क्रिया में अस्थि उत्तोलक, संधि आलंब और पेशी बल का कार्य करती है।"
+   },
+   "rx/c9_tissues_fig3_15_musculoskeletal.png|c9_tissues/3.36": {
+    "en": "Activity 3.4: Estimating bone and muscle mass. Fig. 3.15 recalls the tissues being estimated; the numeric calculator applies Activity 3.4’s percentage formula. Record your body mass from a weighing scale in kilograms. Using reliable health references for your age group, sex and relevant population range, choose approximate bone- and muscle-mass percentages rather than treating one number as universal. The chapter gives adult reference ranges of about 12–15% bone for adults, roughly 40–50% muscle for adult males and 30–40% for adult females; values vary with age, body composition and population.",
+    "hi": "गतिविधि 3.4: अस्थि और पेशी द्रव्यमान का आकलन. चित्र 3.15 आकलित ऊतकों को दिखाता है; संख्यात्मक परिकलक गतिविधि 3.4 का प्रतिशत-सूत्र लागू करता है। तौल-मशीन से अपना शरीर-द्रव्यमान किलोग्राम में लिखिए। अपनी आयु-वर्ग, लिंग और संबंधित जनसंख्या-परास के लिए विश्वसनीय स्वास्थ्य-स्रोतों से अस्थि और पेशी द्रव्यमान की अनुमानित प्रतिशतता चुनिए, एक संख्या को सार्वभौमिक न मानिए। पाठ्यपुस्तक में वयस्कों के लिए अस्थि लगभग 12–15%, वयस्क पुरुषों में पेशी लगभग 40–50% और वयस्क महिलाओं में 30–40% संदर्भ-परास दिया है; आयु, शरीर-संघटन और जनसंख्या से मान बदलते हैं।"
+   },
+   "rx/c9_tissues_fig3_15_musculoskeletal.png|c9_tissues/3.38": {
+    "en": "Ball-and-socket joint: freedom in many directions. Fig. 3.16 labels the ball-and-socket joint at the shoulder; Fig. 3.15 shows its surrounding tissues. At the shoulder, the rounded head of the upper-arm bone fits into a shallow hollow in the shoulder girdle, forming a ball-and-socket joint. This shape permits the arm to move forwards and backwards, sideways away from and towards the body, and in circular combinations of those movements.",
+    "hi": "गोल-खल्ली संधि: अनेक दिशाओं में गति. चित्र 3.16 कंधे की गोल-खल्ली संधि और चित्र 3.15 उसके आसपास के ऊतक दिखाते हैं। कंधे में ऊपरी बाहु-अस्थि का गोल सिर कंधे-पिंजर की उथली खल्ली में बैठकर गोल-खल्ली संधि बनाता है। यह आकार बाहु को आगे-पीछे, शरीर से दूर और पास बगल में तथा इन गतियों के वृत्तीय संयोजन में चलने देता है। चित्र 3.15 · कंकाल-पेशी समन्वय · कंकाल और कंकाल पेशियाँ मिलकर गति-तंत्र बनाती हैं। अस्थियाँ उत्तोलक बनती हैं, संधियाँ गति के क्षेत्र होती हैं और पेशियाँ संकुचन पर कंडरा के माध्यम से खींचती हैं; पेशी लंबी होकर अस्थि को वापस धकेल नहीं सकती। इसलिए प्रतिपक्षी पेशी-युग्म गति उलटते हैं: एक पेशी संकुचित होती है तो दूसरी शिथिल होती है। मुद्रा और सुरक्षा भी अस्थि, उपास्थि, कंडरा, स्नायुबंध और पेशी के सतत समन्वय पर निर्भर हैं।"
+   },
+   "rx/c9_tissues_fig3_15_musculoskeletal.png|c9_tissues/3.44": {
+    "en": "Skeletal system: spine, cartilage discs and rib cage. Locate the skull, spine and rib cage in the musculoskeletal and skeleton plates; connect flexible joints to breathing. The skeletal system is a strong framework that supports the body and protects delicate organs. Its major components include the skull, vertebral column and rib cage. The vertebral column or spine is a flexible series of small vertebrae extending from the skull base; it supports upright posture and surrounds the spinal cord. Cartilage discs between vertebrae cushion loads and permit safe bending and twisting.",
+    "hi": "कंकाल तंत्र: रीढ़, उपास्थि-चक्रिकाएँ और वक्ष-पिंजर. कंकाल-पेशी और कंकाल चित्रों में कपाल, रीढ़ और वक्ष-पिंजर पहचानें; लचीले जोड़ों को श्वसन से जोड़ें। कंकाल तंत्र शरीर को आधार देने और कोमल अंगों की रक्षा करने वाली दृढ़ रूपरेखा है। इसके प्रमुख भाग कपाल, कशेरुक-स्तंभ और वक्ष-पिंजर हैं। कपाल के आधार से छोटी कशेरुकाओं की लचीली श्रृंखला रीढ़ बनती है; यह सीधी मुद्रा को आधार देती और मेरुदंड को घेरती है। कशेरुकाओं के बीच उपास्थि-चक्रिकाएँ भार का गद्दी-कार्य और सुरक्षित मोड़-घुमाव देती हैं।"
+   },
+   "rx/c9_tissues_fig3_15_musculoskeletal.png|c9_tissues/3.57": {
+    "en": "The Journey Beyond: Tendons, activity and gardening. Fig. 3.24 locates the Achilles tendon; the musculoskeletal and sunflower plates guide the body and garden inquiries. Ask a doctor how ligament rupture, cartilage injury and bone fracture differ in the tissue damaged, symptoms, healing and rehabilitation, and how balanced nutrition, safe training and suitable lifestyle reduce risk. Then sit with feet flat and place fingers at the back of an ankle just above the heel as in Fig. 3.24. Point the toes down and up gently to feel the strong Achilles tendon move; explore other superficial tendons without pressing painfully.",
+    "hi": "आगे की यात्रा: कंडरा, गतिविधि और बागवानी. चित्र 3.24 एकिलीज़ कंडरा बताता है; कंकाल-पेशी और सूरजमुखी चित्र शरीर तथा उद्यान जाँच का मार्गदर्शन करते हैं। चिकित्सक से पूछिए कि स्नायुबंध-क्षति, उपास्थि-क्षति और अस्थि-भंजन में क्षतिग्रस्त ऊतक, लक्षण, उपचार और पुनर्वास कैसे भिन्न हैं तथा संतुलित पोषण, सुरक्षित प्रशिक्षण और जीवनशैली जोखिम कैसे घटाते हैं। फिर पैर समतल रखकर बैठिए और चित्र 3.24 की भाँति एड़ी के ठीक ऊपर टखने के पीछे उँगलियाँ रखिए। पंजे को धीरे नीचे-ऊपर कर मजबूत एकिलीज़ कंडरा की गति महसूस कीजिए; दर्दनाक दबाव बिना अन्य सतही कंडराएँ देखिए।"
+   }
+  },
+  "credit": "NCERT Exploration Grade 9 Science, Ch. 3 Fig. 3.15, printed p. 38 · byte-preserved PNG mirror: hms2186/Litmus · https://github.com/hms2186/Litmus/tree/main/LitmusApp/Assets.xcassets/sci9_tissue_musculoskeletal.png/ · NCERT-derived diagram; upstream Litmus has no repository licence and requires permission checking; see CREDITS.md and authoring/tissues_source/license_verification.json",
+  "sha256": "0143f122c1a2d93816ecdc3126b53a1750777225df2a88ce2ec180989350ab1a",
+  "bytesPreserved": true
+ },
+ "retired": {
+  "retiredAt": "2026-12-14",
+  "chapter": "c9_tissues",
+  "reason": "Garbled lettering in the legacy synthetic annual-ring render; superseded by the native Fig. 3.4 plate.",
+  "formerPlacements": [
+   "c9_tissues/3.6"
+  ],
+  "replacementPlates": [
+   "rx/c9_tissues_3_3_annual_rings.webp"
+  ],
+  "bytesPreserved": true,
+  "bytes": 241340,
+  "sha256": "c8d6eca6d90f033eb5b1607831cf67b6da8ad568e49a99fcd1f01fba6224f28d",
+  "width": 1408,
+  "height": 768,
+  "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-12-12)",
+  "supersededReplacementsHeld": [
+   "rx/c9_tissues_fig3_4_annual_rings.png"
+  ],
+  "replacementAuditNote": "Earlier NCERT replacement plates were themselves withdrawn to visual-quality hold; only currently active original/legacy matches are listed."
+ }
+}

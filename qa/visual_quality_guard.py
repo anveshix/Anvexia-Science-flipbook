@@ -75,7 +75,8 @@ def verify(data: dict, read_bytes=None) -> list[str]:
     labels = data.get("labels") or {}
     check(not (active & set(retired)), "retired/held plate remains active")
     check(not (active & native), "one or more NCERT native mirrors were reactivated")
-    check(native <= set(retired), "not every native NCERT mirror is retired")
+    check(not retired, "retired plates were deleted from disk (2026-12-17); none may be registered")
+    check(not any((ROOT / "assets/2d" / f).exists() for f in native), "an NCERT native mirror is back on disk")
     check(set(meta_all) == active and set(labels) == active, "active/meta/label key sets differ")
 
     # Every historical plate is either byte-identical active or an explicit,
@@ -228,7 +229,7 @@ def self_tests(data: dict) -> None:
     expect("Cell byte drift", lambda _d: None, "frozen active plate bytes changed",
            lambda rel: original_reader(rel) + b" " if rel == "assets/2d/" + cell else original_reader(rel))
     pre = next(iter(load("authoring/prelabeled_plates.json")["plates"]))
-    expect("pre-labelled duplication", lambda d: d["labels"].__setitem__(pre, copy.deepcopy(d["qualityHold"]["plates"][next(iter(d["qualityHold"]["plates"]))]["labels"])),
+    expect("pre-labelled duplication", lambda d: d["labels"].__setitem__(pre, copy.deepcopy(next(v for k, v in d["labels"].items() if v and k != pre))),
            "pre-labelled artwork has duplicate runtime labels")
     native = next(iter(load("authoring/tissues_native_plates.json")["plates"]))
     expect("NCERT mirror reactivation", lambda d: d["assets"]["c9_tissues"]["3.14"].__setitem__(0, native),
@@ -257,8 +258,8 @@ def main() -> int:
         return 1
     self_tests(data)
     active = {f for group in data["assets"].values() for files in group.values() for f in files}
-    print(f"PASS visual_quality_guard: {len(active)} active plates · 443 baseline plates byte-frozen or held · "
-          "6 native lossless original candidates · 36 NCERT mirrors inactive · 14 pre-labelled plates runtime-clean · "
+    print(f"PASS visual_quality_guard: {len(active)} active plates · {len(load("qa/plate_quality_baseline.json")["files"])} baseline plates byte-frozen · "
+          "6 native lossless original candidates · 36 NCERT mirrors deleted · 14 pre-labelled plates runtime-clean · "
           "58/58 curated Tissues subject decisions")
     return 0
 
