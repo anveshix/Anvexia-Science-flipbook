@@ -304,64 +304,12 @@ Source bytes, dimensions and SHA-256 values are verified by `tools/sync_visual_p
 | `rx/c9_tissues_fig3_24_tendon.jpg` | Fig. 3.24 | 47 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
 | `rx/c9_tissues_fig3_25_tribal_dance.jpg` | Fig. 3.25 | 47 | `Hariomkr147/Group-2-DS-and-AI-Lab-Project` |
 
-#### Explicitly retired Tissues-exclusive plates (52)
+#### Explicitly retired Tissues-exclusive plates (0)
 
 These files are inactive but byte-preserved for audit/rollback; their original notices above still apply.
 
 | Retired plate | Former placement(s) | Replacement plate(s) |
 |---|---|---|
-| `rx/balanced_diet.webp` | `c9_tissues/3.45` |  |
-| `rx/c9_tissues_3_10_collenchyma.webp` | `c9_tissues/3.15`, `c9_tissues/3.55` | `rx/c9_tissues_ref_02_collenchyma.webp` |
-| `rx/c9_tissues_3_11_care_posture_yoga.webp` | `c9_tissues/3.45` |  |
-| `rx/c9_tissues_3_16_blood.webp` | `c9_tissues/3.25`, `c9_tissues/3.26`, `c9_tissues/3.43` | `rx/c9_tissues_ref_06_blood.webp` |
-| `rx/c9_tissues_3_4_fig34_annual_rings.webp` | `c9_tissues/3.6` | `rx/c9_tissues_3_3_annual_rings.webp` |
-| `rx/c9_tissues_3_5_xylem_transport.webp` | `c9_tissues/3.13` | `rx/c9_tissues_ref_04_xylem.webp` |
-| `rx/c9_tissues_3_6_phloem_transport.webp` | `c9_tissues/3.14` | `rx/phloem_translocation.webp` |
-| `rx/c9_tissues_3_7_epithelial_types.webp` | `c9_tissues/3.15` | `rx/tissue_epithelial.webp` |
-| `rx/c9_tissues_3_8_fig38_simple_permanent.webp` | `c9_tissues/3.14`, `c9_tissues/3.15`, `c9_tissues/3.16` | `rx/c9_tissues_ref_01_parenchyma.webp`, `rx/c9_tissues_ref_02_collenchyma.webp`, `rx/c9_tissues_3_11_sclerenchyma.webp` |
-| `rx/c9_tissues_3_9_fig39_vascular.webp` | `c9_tissues/3.13`, `c9_tissues/3.14` | `rx/c9_tissues_ref_04_xylem.webp`, `rx/phloem_translocation.webp` |
-| `rx/c9_tissues_3_9_parenchyma.webp` | `c9_tissues/3.14` | `rx/c9_tissues_ref_01_parenchyma.webp` |
-| `rx/c9_tissues_ch3_opener.jpg` | `c9_tissues/3.1` |  |
-| `rx/c9_tissues_fig3_10_tissue_systems.png` | `c9_tissues/3.19`, `c9_tissues/3.49` |  |
-| `rx/c9_tissues_fig3_11_epithelial_types.png` | `c9_tissues/3.22`, `c9_tissues/3.23`, `c9_tissues/3.24`, `c9_tissues/3.50`, `c9_tissues/3.52` |  |
-| `rx/c9_tissues_fig3_12_connective_tissues.png` | `c9_tissues/3.22`, `c9_tissues/3.25`, `c9_tissues/3.27`, `c9_tissues/3.28`, `c9_tissues/3.29`, `c9_tissues/3.43`, `c9_tissues/3.49`, `c9_tissues/3.52` |  |
-| `rx/c9_tissues_fig3_13_muscle_types.png` | `c9_tissues/3.22`, `c9_tissues/3.30`, `c9_tissues/3.31`, `c9_tissues/3.32`, `c9_tissues/3.33`, `c9_tissues/3.49`, `c9_tissues/3.52` |  |
-| `rx/c9_tissues_fig3_14_neuron.png` | `c9_tissues/3.22`, `c9_tissues/3.34` | `rx/c9_tissues_ref_08_neuron.webp` |
-| `rx/c9_tissues_fig3_15_musculoskeletal.png` | `c9_tissues/3.35`, `c9_tissues/3.36`, `c9_tissues/3.38`, `c9_tissues/3.44`, `c9_tissues/3.57` | `rx/c9_tissues_ref_10_musculoskeletal.webp` |
-| `rx/c9_tissues_fig3_16_joint_types.png` | `c9_tissues/3.37`, `c9_tissues/3.38`, `c9_tissues/3.39`, `c9_tissues/3.40`, `c9_tissues/3.41`, `c9_tissues/3.42`, `c9_tissues/3.51`, `c9_tissues/3.52` |  |
-| `rx/c9_tissues_fig3_17_indian_dance.jpg` | `c9_tissues/3.42` |  |
-| `rx/c9_tissues_fig3_18_surya_namaskar.png` | `c9_tissues/3.45` |  |
-| `rx/c9_tissues_fig3_19_carrot_regeneration.png` | `c9_tissues/3.46`, `c9_tissues/3.47`, `c9_tissues/3.58` |  |
-| `rx/c9_tissues_fig3_1_onion_root_setup.png` | `c9_tissues/3.5` |  |
-| `rx/c9_tissues_fig3_20_crown_gall.jpg` | `c9_tissues/3.48` |  |
-| `rx/c9_tissues_fig3_21_jumps.jpg` | `c9_tissues/3.51` |  |
-| `rx/c9_tissues_fig3_22_debarking.jpg` | `c9_tissues/3.54` |  |
-| `rx/c9_tissues_fig3_23_sugarcane.jpg` | `c9_tissues/3.55` |  |
-| `rx/c9_tissues_fig3_24_tendon.jpg` | `c9_tissues/3.57` |  |
-| `rx/c9_tissues_fig3_25_tribal_dance.jpg` | `c9_tissues/3.58` |  |
-| `rx/c9_tissues_fig3_2_onion_root_graph.jpg` | `c9_tissues/3.7` |  |
-| `rx/c9_tissues_fig3_3_apical_meristem.png` | `c9_tissues/3.8`, `c9_tissues/3.11` |  |
-| `rx/c9_tissues_fig3_4_annual_rings.png` | `c9_tissues/3.9`, `c9_tissues/3.20`, `c9_tissues/3.53` |  |
-| `rx/c9_tissues_fig3_5_new_branches.png` | `c9_tissues/3.10`, `c9_tissues/3.56` |  |
-| `rx/c9_tissues_fig3_6_lawn_mowing.jpg` | `c9_tissues/3.10` |  |
-| `rx/c9_tissues_fig3_7_sunflower_stem.png` | `c9_tissues/3.12`, `c9_tissues/3.19`, `c9_tissues/3.57` |  |
-| `rx/c9_tissues_fig3_8_simple_permanent.png` | `c9_tissues/3.11`, `c9_tissues/3.14`, `c9_tissues/3.15`, `c9_tissues/3.16`, `c9_tissues/3.50`, `c9_tissues/3.56` | `rx/c9_tissues_ref_01_parenchyma.webp`, `rx/c9_tissues_ref_02_collenchyma.webp`, `rx/c9_tissues_3_11_sclerenchyma.webp` |
-| `rx/c9_tissues_fig3_9_vascular_tissue.png` | `c9_tissues/3.17`, `c9_tissues/3.18`, `c9_tissues/3.50`, `c9_tissues/3.54`, `c9_tissues/3.55` | `rx/c9_tissues_ref_04_xylem.webp`, `rx/phloem_translocation.webp` |
-| `rx/c9_tissues_scientist_bgl_swamy.jpg` | `c9_tissues/3.6` |  |
-| `rx/c9_tissues_scientist_fc_steward.jpg` | `c9_tissues/3.46` |  |
-| `rx/c9_tissues_scientists_anther_culture.jpg` | `c9_tissues/3.21` |  |
-| `rx/c9_tissues_table3_1_root_growth.jpg` | `c9_tissues/3.7` |  |
-| `rx/c9_tissues_table3_2_epithelial_functions.jpg` | `c9_tissues/3.24` |  |
-| `rx/c9_tissues_table3_3_blood_daily_life.jpg` | `c9_tissues/3.26` |  |
-| `rx/c9_tissues_table3_4_connective_actions.jpg` | `c9_tissues/3.29` |  |
-| `rx/c9_tissues_table3_5_body_movements.jpg` | `c9_tissues/3.37` |  |
-| `rx/c9_tissues_table3_6_culture_conditions.jpg` | `c9_tissues/3.47` |  |
-| `rx/c9_tissues_table3_7_teak_rings.jpg` | `c9_tissues/3.53` |  |
-| `rx/meristematic_tissues.webp` | `c9_tissues/3.4` |  |
-| `rx/skeleton_joint--1.webp` | `c9_tissues/3.23` | `rx/c9_tissues_ref_10_musculoskeletal.webp` |
-| `rx/skeleton_joint--2.webp` | `c9_tissues/3.23` | `rx/c9_tissues_ref_10_musculoskeletal.webp` |
-| `rx/skeleton_joint.webp` | `c9_tissues/3.35`, `c9_tissues/3.44` | `rx/c9_tissues_ref_10_musculoskeletal.webp` |
-| `rx/skin.webp` | `c9_tissues/3.3` |  |
 
 <!-- END GENERATED PLATE PROVENANCE -->
 

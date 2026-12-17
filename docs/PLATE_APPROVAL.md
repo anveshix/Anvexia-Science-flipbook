@@ -10,14 +10,14 @@ Owner approval is retained for **398 byte-identical** previously approved plates
 - **Historical native pixel-overlay QA:** all 36 Tissues NCERT mirrors and 175 anchors remain in inactive byte-preserved quality hold; zero are offered by the reader. Historical technical review is not teacher sign-off.
 - **Teacher/subject approval:** PENDING for all 404 plates; technical or owner approval has never certified scientific or medical review.
 - **Distribution clearance:** 0 native mirrors are active; 36 held NCERT mirrors would still REQUIRE owner clearance before any reactivation. A code licence is not an image licence.
-- **Retirements:** 52 byte-preserved files remain on disk for audit but are not active reader plates and are not counted as approved.
+- **Retirements:** 0 byte-preserved files remain on disk; retired plates were deleted on 2026-12-17 and are not counted as approved.
 
 ## Automated checks
 
 | Check | Result |
 | --- | --- |
 | `decodeAndDimensions` | PASS — 404 plates match plateMeta |
-| `uniqueContent` | PASS — 404 unique active SHA-256; 52 retired excluded |
+| `uniqueContent` | PASS — 404 unique active SHA-256; 0 retired excluded |
 | `sectionMapping` | PASS — 33 chapters / 345 section policies (327 plated + 18 hold/text) |
 | `bilingualLabels` | PASS — 1781 external-arrow labels, all with Devanagari Hindi; 14 pre-labelled plates suppressed |
 | `labelGeometry` | PASS — all external-arrow anchors inside native label space; historical boxes audit-only; zero on-art runtime labels |
@@ -79,4 +79,4 @@ python3 qa/visual_quality_guard.py       # frozen bytes, lossless candidates, pr
 python3 qa/tissues_native_register.py     # historical 36/175 evidence + zero-active hold guard
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `51a423e57d90f1fda7bc1ef8955dcbf2394d3c3049dcef82008b88e5b56ad4ac`).
+Register: `src/plate_approval.json` (SHA-256 `016450356e11a5ff4b3946630ed29c5371ea421761a2d3c3052d9208fbef6d5f`).

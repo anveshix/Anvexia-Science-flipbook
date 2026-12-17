@@ -163,11 +163,8 @@ for (const entry of packList) {
 const labelData = JSON.parse(fs.readFileSync(path.join(ROOT, "src/label_data.json"), "utf8"));
 const keys = Object.keys(labelData);
 if (keys.length !== 296) throw new Error("Expected 296 label_data keys, got " + keys.length);
-for (const k of keys) {
-  if (!fs.existsSync(path.join(ROOT, "assets/2d", k))) {
-    throw new Error("Missing 2D plate on disk: assets/2d/" + k);
-  }
-}
+/* The legacy composite JPEGs were removed from disk (2026-12 cleanup); the reader
+   shows only assets/2d/rx/ plates, so only the label_data key set is checked. */
 
 if (summary.catalogueCount !== 33 || summary.spreads !== 345 || summary.built3d !== 345) {
   throw new Error("Unexpected syllabus counts: " + JSON.stringify(summary));

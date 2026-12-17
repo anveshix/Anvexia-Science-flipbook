@@ -40,7 +40,7 @@ All runtime libraries are vendored and bundled offline into `index.html` (`< 7.6
 | `src/` | Modular sources (`body.html`, `styles.css`, `spec.js`, `dictionary.js`, `app.js`, `sciverse.js`, `world.js`, `blocks.js`, `engines/*`, `chapters_generated.js`, `label_data.json`, etc.). |
 | `vendor/` | Vendored offline bundles & fonts (`three.min.js`, `sciverse-libs.min.js`, `sciverse-libs.css`, `qrcode.js`, `unzlib.min.js`, `devanagari.woff2`, `temml.woff2`, `THIRD_PARTY_LICENSES.txt`). |
 | `assets/2d/<33 chapters>/` | **296** preserved `1408 × 768` composite fallback JPEGs aligned to **681** legacy bilingual hotspots; `ROLLOUT_STATUS.csv` remains their historical 288-row snapshot. |
-| `assets/2d/rx/` | **443** active plates (407 WebP, 16 PNG, 20 JPEG), each stored once at native dimensions, plus 7 hash-locked byte-preserved retirements excluded from the reader. |
+| `assets/2d/rx/` | **404** active WebP plates, each stored once at native dimensions. Retired/withheld plates (incl. the 36 NCERT mirrors) were deleted from disk on 2026-12-17. |
 | `authoring/` | `syllabus_ix.txt`, `syllabus_x.txt`, `coverage.json`, and 29 EVPACK v2 bilingual chapter packs (`authoring/packs/*.json`). |
 | `tools/` | `vendor_libs.mjs`, `build_2d_plates.mjs`, `build_chapters.py`, `build_clickable_labels.py`, `sync_2d_assets.py`, `csp.py`. |
 | `qa/` | Automated verification suites: `syllabus_smoke.js`, `label_geometry.js`, `sciverse_smoke.js`, `audit_draft_integration.py`, `csp_hashes.json`. |
