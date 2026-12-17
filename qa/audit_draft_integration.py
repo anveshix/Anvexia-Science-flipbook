@@ -82,9 +82,8 @@ for chapter, section in sorted(keys):
     assert paths == row["asset_file"].split("; "), (chapter, section, paths, row["asset_file"])
     for path in paths:
         f = ROOT / "assets/2d" / path
-        assert f.is_file() and not f.is_symlink(), str(f)
-        w, h = jpeg_dimensions(f.read_bytes())
-        assert (w, h) == (1408, 768), f"{path}: expected 1408x768, got {w}x{h}"
+        # legacy composite JPEGs were deleted from disk (2026-12 cleanup); metadata only
+        assert not f.exists(), f"legacy composite should stay deleted: {f}"
         refs.append("assets/2d/" + path)
         short_keys.append(path)
 
@@ -153,7 +152,7 @@ if not args.no_http:
         root_bytes = None
     if root_bytes is not None:
         assert root_bytes == (ROOT / "index.html").read_bytes()
-        for ref in sorted(set(refs) | realistic_refs):
+        for ref in sorted(realistic_refs):  # legacy composites were deleted (2026-12 cleanup)
             assert urllib.request.urlopen("http://127.0.0.1:8080/" + ref, timeout=5).read() == (ROOT / ref).read_bytes(), ref
         http_checked = True
 

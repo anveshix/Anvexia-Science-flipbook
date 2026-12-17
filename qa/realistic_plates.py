@@ -291,10 +291,11 @@ explicit_empty = {(wid, sec) for wid, rows in policy.items() for sec, row in row
 if len(runtime_universe | policy_universe) != 345 or runtime_universe & explicit_empty:
     errors.append("active placements and explicit visual policies do not partition the 345-section universe")
 
-# generated composites stay as fallbacks
+# The legacy generated composite JPEGs were deleted from disk (2026-12 cleanup);
+# they were never shown by the reader. Make sure none is resurrected as an active plate.
 for key in labels:
-    if not (ROOT / "assets/2d" / key).exists():
-        errors.append(f"generated fallback plate missing: {key}")
+    if (ROOT / "assets/2d" / key).exists():
+        errors.append(f"legacy composite plate should stay deleted: {key}")
 
 if errors:
     print("FAIL realistic_plates:\n  " + "\n  ".join(errors[:40]))
@@ -308,4 +309,4 @@ print(f"PASS realistic_plates: {len(placements)} placements · {len(active_files
       f"{len(credited)} provenance records · {n_labels} anchored bilingual labels · "
       f"{n_study} figure studies · {prelabeled_count} pre-labelled plates with runtime labels suppressed"
       + (f" (+{n_section_study} section-scoped)" if n_section_study else "")
-      + f" · {len(labels)} generated fallbacks intact")
+      + f" · legacy composites removed")
