@@ -1,0 +1,446 @@
+{
+  "schema": "anvexia/exploration-source-map/v1",
+  "chapter": "c9_motion",
+  "primarySource": {
+    "title": "Exploration: Textbook of Science for Grade 9 — Chapter 4: Describing Motion Around Us",
+    "publisher": "NCERT",
+    "url": "https://ncert.nic.in/textbook/pdf/iesc104.pdf",
+    "retrievedAt": "2026-12-13",
+    "retrievalMethod": "Crosswalked against a local copy of iesc104.pdf. All 24 PDF pages were extracted with printed-page delimiters and reviewed; pp. 68–71 were also checked as rendered page images to confirm recap, exercise and extension boundaries.",
+    "binaryStorage": "NOT_VENDORED",
+    "sha256": "9a9299f272e2e760b7b58e4ecbf697fd65e51ab0fe181d55c0aff8ce4d19e8a4",
+    "hashStatus": "COMPUTED_FROM_LOCAL_PDF_USED_FOR_THIS_CROSSWALK",
+    "printedPagination": "Verified: PDF pages 1–24 correspond consecutively to printed textbook pages 48–71.",
+    "usage": "Concepts, examples, activities and exercise alignment only. The source PDF and NCERT artwork are not included, copied, mirrored or re-encoded by this crosswalk."
+  },
+  "numberingNote": "NCERT's printed section 4.1 is the umbrella 'Motion in a Straight Line'; NCERT 4.2 and 4.3 are graphs and kinematic equations, and NCERT 4.4 is motion in a plane. Anvexia's 4.1–4.9 are nine local topic/spread IDs, not a renumbering of those NCERT headings.",
+  "sourceHeadingIndex": [
+    {
+      "sourceSection": "4.1",
+      "title": "Motion in a Straight Line",
+      "printedPages": [49, 56],
+      "subsections": ["4.1.1 Describing position", "4.1.2 Distance travelled and displacement", "4.1.3 Average speed and average velocity", "4.1.4 Average acceleration"],
+      "anvexiaSections": ["4.1", "4.2", "4.3", "4.4", "4.5"]
+    },
+    {
+      "sourceSection": "4.2",
+      "title": "Graphical Representation of Motion",
+      "printedPages": [56, 63],
+      "subsections": ["4.2.1 Plotting graph", "4.2.2 Position-time graphs", "4.2.3 Velocity-time graphs"],
+      "anvexiaSections": ["4.6", "4.7"]
+    },
+    {
+      "sourceSection": "4.3",
+      "title": "Kinematic Equations for Motion in a Straight Line with Constant Acceleration",
+      "printedPages": [63, 65],
+      "subsections": [],
+      "anvexiaSections": ["4.8"]
+    },
+    {
+      "sourceSection": "4.4",
+      "title": "Motion in a Plane",
+      "printedPages": [66, 68],
+      "subsections": ["4.4.1 Uniform circular motion"],
+      "anvexiaSections": ["4.9"],
+      "scopeNote": "The existing 4.9 spread covers the uniform-circular-motion treatment; the source's broader motion-in-a-plane and higher-dimensional previews are not represented as a complete 2-D/3-D unit."
+    }
+  ],
+  "printedPageCrosswalk": [
+    {
+      "printedPage": 48,
+      "pdfPage": 1,
+      "sourceHeadings": ["Chapter 4 opener"],
+      "sourceElements": ["Motion in nature; linear, circular and oscillatory examples; chapter focus on straight-line and uniform circular motion; safe following distance and braking prompt."],
+      "anvexiaSections": ["4.3", "4.5", "4.8", "4.9"],
+      "disposition": "Keep as chapter framing, not a new lesson spread. The truck-safety question motivates speed, acceleration, constant-acceleration stopping distance and the later safety discussion; circular motion previews 4.9, while oscillatory motion is introductory context only."
+    },
+    {
+      "printedPage": 49,
+      "pdfPage": 2,
+      "sourceHeadings": ["4.1 Motion in a Straight Line", "4.1.1 Describing position"],
+      "sourceElements": ["Linear-motion examples; choosing a fixed reference point; position requires distance and direction; rest and motion are defined relative to that point."],
+      "anvexiaSections": ["4.1"],
+      "disposition": "Core match: reference frame, position and relative rest/motion."
+    },
+    {
+      "printedPage": 50,
+      "pdfPage": 3,
+      "sourceHeadings": ["4.1.1 Describing position", "4.1.2 Distance travelled and displacement"],
+      "sourceElements": ["Athlete on a signed straight-line coordinate; origin and positive/negative directions; instant versus interval; athlete's outward-and-return distance/displacement example."],
+      "anvexiaSections": ["4.1", "4.2"],
+      "disposition": "Core match: signed position belongs with 4.1; path length versus net position change belongs with 4.2."
+    },
+    {
+      "printedPage": 51,
+      "pdfPage": 4,
+      "sourceHeadings": ["4.1.2 Distance travelled and displacement"],
+      "sourceElements": ["Scalar/vector distinction; athlete example; vertical-ball activity and table; displacement magnitude bounded by distance; return-to-start, fuel-use and inclined-track prompts."],
+      "anvexiaSections": ["4.2"],
+      "disposition": "Core match: distance and displacement, including straight-line out-and-back cases."
+    },
+    {
+      "printedPage": 52,
+      "pdfPage": 5,
+      "sourceHeadings": ["4.1.3 Average speed and average velocity"],
+      "sourceElements": ["Average speed = total distance / elapsed time; uniform versus non-uniform straight-line motion; Aryabhatiya/Ganitakaumudi context and the two-postmen meeting example."],
+      "anvexiaSections": ["4.3"],
+      "disposition": "Core match: speed, average speed and uniform/non-uniform motion."
+    },
+    {
+      "printedPage": 53,
+      "pdfPage": 6,
+      "sourceHeadings": ["4.1.3 Average speed and average velocity"],
+      "sourceElements": ["Average velocity = displacement / elapsed time with direction and sign; SI and common units; Sarang's out-and-back swim; family road-trip and comparison questions."],
+      "anvexiaSections": ["4.3", "4.4"],
+      "disposition": "Split across the existing speed and velocity topics: 4.3 carries average speed; 4.4 carries average velocity, direction and zero average velocity on return."
+    },
+    {
+      "printedPage": 54,
+      "pdfPage": 7,
+      "sourceHeadings": ["4.1.3 Average speed and average velocity", "4.1.4 Average acceleration"],
+      "sourceElements": ["Instantaneous velocity and speedometer caveat; acceleration introduced as change in velocity per time; acceleration direction when speed increases or decreases."],
+      "anvexiaSections": ["4.4", "4.5"],
+      "disposition": "Transition page: instantaneous velocity belongs to 4.4 and the acceleration definition/direction to 4.5."
+    },
+    {
+      "printedPage": 55,
+      "pdfPage": 8,
+      "sourceHeadings": ["4.1.4 Average acceleration"],
+      "sourceElements": ["Acceleration may result from change in speed, direction or both; 0-to-100 activity; bus speeding-up/braking calculation with signed acceleration; a fast constant-velocity bus has zero acceleration."],
+      "anvexiaSections": ["4.5", "4.9"],
+      "disposition": "Core match: acceleration and sign/direction. The change-of-direction-at-constant-speed sentence previews the circular-motion treatment in 4.9."
+    },
+    {
+      "printedPage": 56,
+      "pdfPage": 9,
+      "sourceHeadings": ["4.1.4 Average acceleration", "4.2 Graphical Representation of Motion"],
+      "sourceElements": ["Constant acceleration defined; dropped-object example derives g ≈ 9.8 m/s² under the free-fall model; origin/sign choice; graphical representation introduced."],
+      "anvexiaSections": ["4.5", "4.6"],
+      "disposition": "Core match: constant acceleration/free fall in 4.5; graph unit opens here."
+    },
+    {
+      "printedPage": 57,
+      "pdfPage": 10,
+      "sourceHeadings": ["4.2 Graphical Representation of Motion", "4.2.1 Plotting graph"],
+      "sourceElements": ["Scope note: graphs are for one-direction straight-line motion; position/distance and velocity/speed equivalences require stated origin/direction conditions; axes, scales, coordinates and a vehicle data table."],
+      "anvexiaSections": ["4.6"],
+      "disposition": "Core match: plotting position-time data with suitable axes and scales; retain the source's one-direction caveat."
+    },
+    {
+      "printedPage": 58,
+      "pdfPage": 11,
+      "sourceHeadings": ["4.2.1 Plotting graph"],
+      "sourceElements": ["Plotting completed; a graph is not a route map; constant-speed straight-line data give a straight line, while accelerating-vehicle data form a curve."],
+      "anvexiaSections": ["4.6"],
+      "disposition": "Core match: interpreting position-time plots without mistaking them for physical paths."
+    },
+    {
+      "printedPage": 59,
+      "pdfPage": 12,
+      "sourceHeadings": ["4.2.2 Position-time graphs"],
+      "sourceElements": ["Straight versus curved position-time graphs; constant versus changing velocity; displacement change over equal time intervals; slope introduced as the rate of change."],
+      "anvexiaSections": ["4.6"],
+      "disposition": "Core match: shape and slope of a position-time graph."
+    },
+    {
+      "printedPage": 60,
+      "pdfPage": 13,
+      "sourceHeadings": ["4.2.2 Position-time graphs"],
+      "sourceElements": ["Secant slope gives average velocity; horizontal position-time line indicates rest at a fixed non-zero position; compare average velocities by graph slopes."],
+      "anvexiaSections": ["4.6"],
+      "disposition": "Core match: average velocity from position-time slope and rest from a horizontal trace."
+    },
+    {
+      "printedPage": 61,
+      "pdfPage": 14,
+      "sourceHeadings": ["4.2.3 Velocity-time graphs"],
+      "sourceElements": ["Constant, increasing and decreasing velocity-time examples; horizontal line, constant acceleration and acceleration opposite velocity."],
+      "anvexiaSections": ["4.7"],
+      "disposition": "Core match: velocity-time graph shapes and motion under constant acceleration."
+    },
+    {
+      "printedPage": 62,
+      "pdfPage": 15,
+      "sourceHeadings": ["4.2.3 Velocity-time graphs"],
+      "sourceElements": ["Slope of a velocity-time line gives average acceleration, including its sign; rectangular area between a positive-velocity trace and time axis gives displacement."],
+      "anvexiaSections": ["4.7", "4.5"],
+      "disposition": "Core match: slope/acceleration and area/displacement. The source examples remain in one direction with positive velocity."
+    },
+    {
+      "printedPage": 63,
+      "pdfPage": 16,
+      "sourceHeadings": ["4.2.3 Velocity-time graphs", "4.3 Kinematic Equations for Motion in a Straight Line with Constant Acceleration"],
+      "sourceElements": ["Trapezoid decomposed into rectangle and triangle to find displacement; constant-acceleration restriction; first equation v = u + at derived from graph slope."],
+      "anvexiaSections": ["4.7", "4.8"],
+      "disposition": "Bridge page: complete the velocity-time area treatment in 4.7, then begin the equation derivation in 4.8."
+    },
+    {
+      "printedPage": 64,
+      "pdfPage": 17,
+      "sourceHeadings": ["4.3 Kinematic Equations for Motion in a Straight Line with Constant Acceleration"],
+      "sourceElements": ["Area derives s = ut + ½at²; eliminating time derives v² = u² + 2as; the three equations relate displacement, time, initial/final velocity and constant acceleration."],
+      "anvexiaSections": ["4.8"],
+      "disposition": "Core match: all three kinematic equations and their constant-acceleration condition."
+    },
+    {
+      "printedPage": 65,
+      "pdfPage": 18,
+      "sourceHeadings": ["4.3 Kinematic Equations for Motion in a Straight Line with Constant Acceleration", "Transition sentence to NCERT 4.4 Motion in a Plane"],
+      "sourceElements": ["Sign/direction caveats for the equations; braking-distance example (28.1 m from 15 m/s and 112.5 m from 30 m/s at −4 m/s²); safe following distance, surface/brake/reaction-time factors and V2V; invitation to study plane motion."],
+      "anvexiaSections": ["4.5", "4.8", "4.9"],
+      "disposition": "Core braking/safety link to 4.5 and 4.8. The motion-in-a-plane sentence is a forward transition; 4.9 covers only the circular-motion case, not the full 2-D topic."
+    },
+    {
+      "printedPage": 66,
+      "pdfPage": 19,
+      "sourceHeadings": ["4.4 Motion in a Plane", "4.4.1 Uniform circular motion"],
+      "sourceElements": ["Plane-motion examples; circular path; arc versus chord; circumference 2πR; zero displacement after one revolution; average speed 2πR/T and zero average velocity for one revolution; constant-speed case introduced."],
+      "anvexiaSections": ["4.2", "4.3", "4.4", "4.9"],
+      "disposition": "Core match is 4.9; 4.2–4.4 provide the distance, displacement, speed and velocity quantities used in the circular-motion comparison."
+    },
+    {
+      "printedPage": 67,
+      "pdfPage": 20,
+      "sourceHeadings": ["4.4.1 Uniform circular motion"],
+      "sourceElements": ["Polygonal tracks approach a circle as direction changes continuously; marble-and-ring activity; release follows the tangent; changing direction means acceleration; higher-dimensional motion preview."],
+      "anvexiaSections": ["4.4", "4.5", "4.9"],
+      "disposition": "Core match: tangent velocity and acceleration in uniform circular motion. The 3-D sentence is a forward preview, not a new lesson."
+    },
+    {
+      "printedPage": 68,
+      "pdfPage": 21,
+      "sourceHeadings": ["4.4.1 Uniform circular motion", "At a Glance", "Revise, Reflect, Refine"],
+      "sourceElements": ["Idealised-model caveat; chapter recap of position, motion, distance/displacement, average speed/velocity, acceleration, kinematic equations and uniform circular motion; Exercises 1–2 on a round trip and vertical path."],
+      "anvexiaSections": ["4.1", "4.2", "4.3", "4.4", "4.5", "4.8", "4.9"],
+      "disposition": "Keep the recap as review and the two questions as assessment linked to existing concepts; neither creates a new spread."
+    },
+    {
+      "printedPage": 69,
+      "pdfPage": 22,
+      "sourceHeadings": ["Revise, Reflect, Refine — Exercises 3–10"],
+      "sourceElements": ["Q3 constant-speed scooter and acceleration; Q4–5 acceleration/braking calculations; Q6–7 position-time graph comparisons; Q8–10 deceleration, staged motion and reaction/braking distance."],
+      "anvexiaSections": ["4.3", "4.4", "4.5", "4.6", "4.8", "4.9"],
+      "disposition": "Retain as end-of-chapter practice mapped to existing speed, velocity, acceleration, graph and constant-acceleration topics; no exercise-by-exercise reader spreads are added."
+    },
+    {
+      "printedPage": 70,
+      "pdfPage": 23,
+      "sourceHeadings": ["Revise, Reflect, Refine — Exercises 11–16"],
+      "sourceElements": ["Q11 reference frames; Q12–15 velocity-time area/slope and piecewise or uniformly accelerated motion; Q16 minute-hand circular travel, displacement, speed and velocity."],
+      "anvexiaSections": ["4.1", "4.2", "4.3", "4.4", "4.5", "4.7", "4.8", "4.9"],
+      "disposition": "Retain as end-of-chapter practice. Q16 intentionally draws on the existing distance/displacement, speed/velocity and circular-motion concepts; no new spread is needed."
+    },
+    {
+      "printedPage": 71,
+      "pdfPage": 24,
+      "sourceHeadings": ["The Journey Beyond"],
+      "sourceElements": ["Rotating-disc inner/outer radii and apparent visibility; smartphone accelerometer activity; derive two additional constant-acceleration equations; compare graph scales; interview a mechanic and make a road-safety poster/skit."],
+      "anvexiaSections": ["4.3", "4.5", "4.6", "4.7", "4.8", "4.9"],
+      "disposition": "Optional extension and classroom activity bank, mapped back to existing speed, acceleration, graph, equation and circular-motion topics. Do not promote to a tenth section or a separate reader."
+    }
+  ],
+  "exerciseTrace": [
+    {
+      "printedPage": 68,
+      "exercise": 1,
+      "focus": "Shop round trip: total distance versus displacement from home.",
+      "anvexiaSections": ["4.2"]
+    },
+    {
+      "printedPage": 68,
+      "exercise": 2,
+      "focus": "Vertical trip between floors: total path distance versus net displacement.",
+      "anvexiaSections": ["4.2"]
+    },
+    {
+      "printedPage": 69,
+      "exercise": 3,
+      "focus": "Constant speedometer reading with acceleration caused by a direction change.",
+      "anvexiaSections": ["4.4", "4.5", "4.9"]
+    },
+    {
+      "printedPage": 69,
+      "exercise": 4,
+      "focus": "From rest to 24 m/s: average acceleration and distance in 6 s.",
+      "anvexiaSections": ["4.5", "4.8"]
+    },
+    {
+      "printedPage": 69,
+      "exercise": 5,
+      "focus": "Constant-deceleration motorbike stop: acceleration and time.",
+      "anvexiaSections": ["4.5", "4.8"]
+    },
+    {
+      "printedPage": 69,
+      "exercise": 6,
+      "focus": "Compare two position-time graph slopes to test for equal velocity.",
+      "anvexiaSections": ["4.6"]
+    },
+    {
+      "printedPage": 69,
+      "exercise": 7,
+      "focus": "Use position-time graphs and initial/final positions to compare average velocity and average speed.",
+      "anvexiaSections": ["4.3", "4.4", "4.6"]
+    },
+    {
+      "printedPage": 69,
+      "exercise": 8,
+      "focus": "Constant deceleration: truck distance while slowing from 54 to 36 km/h.",
+      "anvexiaSections": ["4.5", "4.8"]
+    },
+    {
+      "printedPage": 69,
+      "exercise": 9,
+      "focus": "Three-stage motion: accelerate, travel at constant speed, brake; sum the distances.",
+      "anvexiaSections": ["4.5", "4.8"]
+    },
+    {
+      "printedPage": 69,
+      "exercise": 10,
+      "focus": "Reaction distance plus braking distance before an obstacle.",
+      "anvexiaSections": ["4.5", "4.8"]
+    },
+    {
+      "printedPage": 70,
+      "exercise": 11,
+      "focus": "Rest depends on the chosen reference frame (Earth/Sun context).",
+      "anvexiaSections": ["4.1"]
+    },
+    {
+      "printedPage": 70,
+      "exercise": 12,
+      "focus": "Velocity-time graph areas for displacement and average acceleration over 120 s.",
+      "anvexiaSections": ["4.5", "4.7"]
+    },
+    {
+      "printedPage": 70,
+      "exercise": 13,
+      "focus": "Estimate distance from a velocity-time graph for a runner on a straight road.",
+      "anvexiaSections": ["4.7"]
+    },
+    {
+      "printedPage": 70,
+      "exercise": 14,
+      "focus": "Piecewise constant-velocity and constant-acceleration motion; find displacement from a velocity-time graph.",
+      "anvexiaSections": ["4.7", "4.8"]
+    },
+    {
+      "printedPage": 70,
+      "exercise": 15,
+      "focus": "Two uniformly accelerating cars: velocity-time plots and displacement from graph area.",
+      "anvexiaSections": ["4.5", "4.7", "4.8"]
+    },
+    {
+      "printedPage": 70,
+      "exercise": 16,
+      "focus": "Minute-hand tip over 90 minutes: circular distance/displacement, speed and velocity.",
+      "anvexiaSections": ["4.2", "4.3", "4.4", "4.9"]
+    }
+  ],
+  "existingSpreadMap": [
+    {
+      "sequence": 1,
+      "anvexiaSection": "4.1",
+      "title": "Rest, motion and frame of reference",
+      "printedPages": [49, 50],
+      "sourceSubsections": ["NCERT 4.1.1 Describing position"],
+      "coreCoverage": "Reference point, position, relative rest/motion and signed direction.",
+      "mainSectionPlate": "rx/c9_motion_4_1_reference_point.webp",
+      "visualRelevance": "Concept-congruent: runner, reference marker and direction arrows make relative position/direction visible."
+    },
+    {
+      "sequence": 2,
+      "anvexiaSection": "4.2",
+      "title": "Distance and displacement",
+      "printedPages": [50, 51],
+      "sourceSubsections": ["NCERT 4.1.2 Distance travelled and displacement"],
+      "coreCoverage": "Actual path length versus net straight-line change in position; scalar/vector distinction; return-to-start cases.",
+      "mainSectionPlate": "rx/c9_motion_4_2_distance_displacement.webp",
+      "visualRelevance": "Concept-congruent: winding route and straight start-to-finish arrow distinguish distance from displacement."
+    },
+    {
+      "sequence": 3,
+      "anvexiaSection": "4.3",
+      "title": "Speed and average speed",
+      "printedPages": [52, 53],
+      "sourceSubsections": ["NCERT 4.1.3 Average speed and average velocity"],
+      "coreCoverage": "Distance per time, average speed, uniform/non-uniform motion and total-time denominator.",
+      "mainSectionPlate": "rx/c9_motion_4_3_average_speed.webp",
+      "visualRelevance": "Concept-congruent: runners on a course with a stopwatch cue speed/time comparison; the image is illustrative, not measured data."
+    },
+    {
+      "sequence": 4,
+      "anvexiaSection": "4.4",
+      "title": "Velocity and uniform velocity",
+      "printedPages": [53, 54],
+      "sourceSubsections": ["NCERT 4.1.3 Average speed and average velocity", "NCERT discussion of instantaneous velocity"],
+      "coreCoverage": "Displacement per time, direction/sign, average versus instantaneous velocity and zero average velocity on an out-and-back journey.",
+      "mainSectionPlate": "rx/c9_motion_4_4_average_velocity.webp",
+      "visualRelevance": "Concept-congruent: swimmer, straight lane and opposite outbound/return arrows support direction and round-trip displacement."
+    },
+    {
+      "sequence": 5,
+      "anvexiaSection": "4.5",
+      "title": "Acceleration and retardation",
+      "printedPages": [54, 56],
+      "sourceSubsections": ["NCERT 4.1.4 Average acceleration"],
+      "coreCoverage": "Change in velocity per time, sign/direction, constant acceleration and the near-Earth free-fall example.",
+      "mainSectionPlate": "rx/c9_motion_4_5_acceleration.webp",
+      "visualRelevance": "Concept-congruent: successive falling-ball positions and arrows indicate changing velocity; read as an idealised illustration, not a measured sequence."
+    },
+    {
+      "sequence": 6,
+      "anvexiaSection": "4.6",
+      "title": "Position-time graphs",
+      "printedPages": [57, 60],
+      "sourceSubsections": ["NCERT 4.2.1 Plotting graph", "NCERT 4.2.2 Position-time graphs"],
+      "coreCoverage": "Axes/scales, graph-not-route distinction, straight versus curved traces, rest and average velocity from slope.",
+      "mainSectionPlate": "rx/c9_motion_4_6_distance_time_graph.webp",
+      "visualRelevance": "Concept-congruent: labelled time/position axes and straight/curved traces match the graph lesson. The accompanying figure study now preserves that a curve has changing instantaneous slope while average velocity/speed over an interval remains calculable."
+    },
+    {
+      "sequence": 7,
+      "anvexiaSection": "4.7",
+      "title": "Velocity-time graphs",
+      "printedPages": [61, 63],
+      "sourceSubsections": ["NCERT 4.2.3 Velocity-time graphs"],
+      "coreCoverage": "Constant/increasing/decreasing velocity; slope as acceleration; signed area as displacement, under the chapter's stated one-direction examples.",
+      "mainSectionPlate": "rx/c9_motion_4_7_velocity_time_graph.webp",
+      "visualRelevance": "Concept-congruent: flat/rising/falling traces and shaded graph areas cue the source's slope and area interpretations."
+    },
+    {
+      "sequence": 8,
+      "anvexiaSection": "4.8",
+      "title": "Kinematic equations by graphical method",
+      "printedPages": [63, 65],
+      "sourceSubsections": ["NCERT 4.3 Kinematic Equations for Motion in a Straight Line with Constant Acceleration"],
+      "coreCoverage": "v = u + at, s = ut + ½at² and v² = u² + 2as; use only for constant acceleration, with signs carrying direction.",
+      "mainSectionPlate": "rx/c9_motion_4_8_kinematic_equations.webp",
+      "visualRelevance": "Concept-congruent: initial-velocity rectangle plus acceleration triangle visualise the velocity-time-area derivation; equations remain conditional on constant acceleration."
+    },
+    {
+      "sequence": 9,
+      "anvexiaSection": "4.9",
+      "title": "Uniform circular motion",
+      "printedPages": [66, 68],
+      "sourceSubsections": ["NCERT 4.4.1 Uniform circular motion"],
+      "coreCoverage": "Constant speed with continuously changing direction; tangent velocity; circumference, period, zero displacement per revolution and idealised-model caveat.",
+      "mainSectionPlate": "rx/c9_motion_4_9_circular_motion.webp",
+      "visualRelevance": "Concept-congruent: marble on a circular ring and tangent arrow fit the release/activity concept; the figure is illustrative, not a scale diagram."
+    }
+  ],
+  "endMatterDecision": {
+    "chapterOpener": "Printed p.48 stays a chapter opener/context hook. Its braking-distance question points forward to 4.5/4.8; it does not become a new spread.",
+    "atAGlance": "Printed p.68 remains a recap of existing topics, not an additional section.",
+    "exercises": "Printed pp.68–70 remain end-of-chapter assessment mapped to the existing sections. The source's 16 numbered exercises are not asserted to be a one-to-one copy of the pack's 20 bilingual MCQs.",
+    "journeyBeyond": "Printed p.71 remains optional extension/activity material mapped to existing speed, acceleration, graph, equation and circular-motion topics, not a tenth section or separate reader.",
+    "motionInAPlane": "The source introduces broader plane motion on pp.65–67, but the current 4.9 treatment is uniform circular motion only; do not imply complete coverage of general 2-D or 3-D kinematics."
+  },
+  "readerPagination": {
+    "existingAnvexiaTopics": 9,
+    "newTopicsOrSpreadsAddedByThisCrosswalk": 0,
+    "sourcePagesAreRuntimeFolios": false,
+    "note": "The printed source pages 48–71 are alignment references, not app folio numbers. The current flipbook generates one spread per existing @T topic and keeps sequential app pagination; this source map adds no reader, page, spread or plate registrations."
+  },
+  "reviewLimitations": "The nine section-specific plates were manually checked for concept relevance only. This is not teacher/subject approval, owner approval, rights clearance, a measurement/scale validation, or a review of every shared companion plate. Existing approval and rights statuses remain unchanged."
+}
