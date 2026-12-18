@@ -45,6 +45,7 @@ CURATED_UPDATES = [
 # must enrich its declarative syllabus rows, never flatten those fields.
 CURATED_OVERLAYS = {
     "c9_tissues": json.loads((ROOT / "authoring/tissues_overlay.json").read_text(encoding="utf-8")),
+    "c9_exploration": json.loads((ROOT / "authoring/exploration_overlay.json").read_text(encoding="utf-8")),
 }
 
 ORDER_IX = ["c9_exploration", "c9_cell", "c9_tissues", "c9_motion", "c9_mixtures",
@@ -254,6 +255,14 @@ def build_spread(ch, i, t):
         if custom_lab:
             assert "controls" in reviewed_scene and "readouts" in reviewed_scene, (
                 f"{ch['id']} {t['sec']}: custom lab needs both controls and readouts")
+            controls, readouts = reviewed_scene["controls"], reviewed_scene["readouts"]
+            assert controls and readouts and len({p["id"] for p in controls}) == len(controls)
+            base_vals = {p["id"]: p["value"] for p in controls}
+            for rd in readouts:
+                safe_eval(rd["expr"], base_vals)
+                for param in controls:
+                    safe_eval(rd["expr"], dict(base_vals, **{param["id"]: param["min"]}))
+                    safe_eval(rd["expr"], dict(base_vals, **{param["id"]: param["max"]}))
         scene_controls, scene_readouts = sp["scene"]["controls"], sp["scene"]["readouts"]
         sp.update(json.loads(json.dumps(reviewed, ensure_ascii=False)))
         if custom_lab:

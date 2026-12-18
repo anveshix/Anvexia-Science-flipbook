@@ -158,6 +158,17 @@ for (const entry of packList) {
   if (parsed.schema !== "eduverse.chapter-pack/v2" && parsed.schema !== "EVPACK") {
     throw new Error("Invalid EVPACK schema in " + rel + ": " + parsed.schema);
   }
+  if (entry.id === "c9_motion") {
+    const englishStems = new Set(parsed.quiz.map(q => q.q_en.trim()));
+    const hindiStems = new Set(parsed.quiz.map(q => q.q_hi.trim()));
+    const bilingualItems = new Set(parsed.quiz.map(q => JSON.stringify([
+      q.q_en, q.q_hi, q.options_en, q.options_hi, q.a, q.why_en, q.why_hi
+    ])));
+    if (englishStems.size !== parsed.quiz.length || hindiStems.size !== parsed.quiz.length ||
+        bilingualItems.size !== parsed.quiz.length) {
+      throw new Error("c9_motion contains repeated bilingual quiz stems or items");
+    }
+  }
 }
 
 const labelData = JSON.parse(fs.readFileSync(path.join(ROOT, "src/label_data.json"), "utf8"));

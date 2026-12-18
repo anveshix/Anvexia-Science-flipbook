@@ -137,7 +137,7 @@ const options = {
         views++;
       }
     }
-    assert.equal(views, 345); assert.equal(platedViews, 327); assert.equal(holdViews, 13); assert.equal(textOnlyViews, 5);
+    assert.equal(views, 345); assert.equal(platedViews, 345); assert.equal(holdViews, 0); assert.equal(textOnlyViews, 0);
     console.log(`Checked Chromium ${browser.version()}: 33 chapters / ${platedViews} native plates + ${holdViews} original-art holds + ${textOnlyViews} text-led views (${views} total); navigation, zoom, opt-in labels, image cycle, prediction and EN/HI controls exercised`);
     if (errors.length || badResponses.length || external.size) {
       console.error('FAIL publish_browser_smoke:', JSON.stringify({ errors, badResponses, external: [...external] }, null, 2));

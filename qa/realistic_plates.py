@@ -4,7 +4,7 @@
 Checks: every mapped WebP/PNG/JPEG exists, is untruncated and matches its real
 pixel metadata; authored boxes/anchors fit the independent label space; every
 chapter/section and bilingual study is real; active plates have explicit provenance;
-retirements are hash-verified; generated composite fallbacks are never deleted.
+retired/withheld media and legacy composite fallbacks remain deleted from disk.
 """
 import hashlib
 import json
@@ -26,8 +26,12 @@ errors = []
 # their section while keeping their own bilingual metadata.
 local = json.loads((ROOT / "src/local_illustrations.json").read_text(encoding="utf-8"))
 local_files = set()
+active_file_set = {f for sections in data["assets"].values() for files in sections.values() for f in files}
+retired_register = data.get("retiredPlates") or {}
+held_register = (data.get("qualityHold") or {}).get("plates") or {}
 # ROLLOUT_STATUS.csv is a preserved 288-row legacy-composite snapshot, not the
-# active 345-section universe. Local/native plates may live in expanded sections.
+# active 345-section universe. Explicitly held local plates remain in the local
+# provenance register but must not be forced back into a managed chapter map.
 runtime_sections = {(chapter, section) for chapter, sections in data["assets"].items()
                     for section in sections}
 for chapter, sections in local["assets"].items():
@@ -35,10 +39,14 @@ for chapter, sections in local["assets"].items():
         if (chapter, section) not in runtime_sections:
             errors.append(f"unknown local section: {chapter}/{section}")
         actual = data["assets"].get(chapter, {}).get(section, [])
-        if actual[:len(names)] != names:
+        expected_active = [name for name in names if name in active_file_set]
+        if actual[:len(expected_active)] != expected_active:
             errors.append(f"local plate order/mapping mismatch: {chapter}/{section}")
         for name in names:
             local_files.add(name)
+            if name not in active_file_set:
+                errors.append(f"inactive local media must not remain in the runtime authoring map: {name}")
+                continue
             if not name.startswith("rx/local_") or data["labels"].get(name) != local["labels"].get(name):
                 errors.append(f"local plate labels mismatch: {name}")
 if local_files != set(local["labels"]):
@@ -265,7 +273,7 @@ for f in sorted(credited | set(retired)):
     if f not in creds_md:
         errors.append(f"licence/provenance credit for {f} missing from CREDITS.md")
 
-# Native NCERT mirrors were deleted from disk (2026-12-17); none may return as an active plate.
+# Native NCERT mirrors were deleted in the December 2026 cleanup; none may return as an active plate.
 native_source_path = ROOT / "authoring/tissues_source/asset_sources.json"
 if native_source_path.exists():
     for row in json.loads(native_source_path.read_text(encoding="utf-8"))["assets"]:

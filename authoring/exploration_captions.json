@@ -1,0 +1,194 @@
+{
+  "1.1": [
+    [
+      "Observation",
+      "प्रेक्षण",
+      "A direct, context-recorded detection of an object, event or property before explaining it.",
+      "किसी वस्तु, घटना या गुण की व्याख्या से पहले संदर्भ सहित की गई प्रत्यक्ष पहचान।"
+    ],
+    [
+      "Measurement",
+      "मापन",
+      "A quantitative comparison with a standard, reported with a number, unit and instrument limit.",
+      "मानक से की गई संख्यात्मक तुलना, जिसे संख्या, मात्रक और यंत्र-सीमा सहित लिखा जाता है।"
+    ],
+    [
+      "Pattern",
+      "पैटर्न",
+      "A regular relationship or repetition across ordered observations rather than a single coincidence.",
+      "एक संयोग के बजाय क्रमबद्ध प्रेक्षणों में दिखने वाली नियमितता या संबंध।"
+    ],
+    [
+      "Focused question",
+      "केन्द्रित प्रश्न",
+      "An investigable question naming measurable variables and the comparison to be made.",
+      "मापी जाने वाली राशियों और की जाने वाली तुलना को स्पष्ट करने वाला जाँच योग्य प्रश्न।"
+    ],
+    [
+      "Test and share",
+      "जाँच और साझाकरण",
+      "A traceable record of evidence and methods shared so others can test, confirm, weaken or refute a claim.",
+      "प्रमाण और पद्धतियों का जाँचा जा सकने वाला अभिलेख, जिसे साझा करने पर अन्य लोग दावे की जाँच, पुष्टि या खंडन कर सकें।"
+    ]
+  ],
+  "1.2": [
+    [
+      "Purposeful assumption",
+      "उद्देश्यपूर्ण मान्यता",
+      "An explicit simplification chosen because its neglected detail has little effect on the asked question.",
+      "स्पष्ट सरलीकरण जिसमें छोड़ा गया विवरण पूछे गए प्रश्न पर बहुत कम प्रभाव डालता है।"
+    ],
+    [
+      "Point-mass model",
+      "बिंदु-द्रव्यमान प्रतिरूप",
+      "A representation that keeps an object's mass and motion while ignoring its size, shape and surface detail.",
+      "वस्तु का द्रव्यमान और गति रखकर आकार, आकृति और सतह-विवरण छोड़ने वाला निरूपण।"
+    ],
+    [
+      "Model limit",
+      "प्रतिरूप-सीमा",
+      "A condition or scale where omitted effects become important and predictions lose reliability.",
+      "वह स्थिति या स्तर जहाँ छोड़े प्रभाव महत्त्वपूर्ण हो जाएँ और भविष्यवाणी की विश्वसनीयता घटे।"
+    ],
+    [
+      "Hot-gas stellar model",
+      "तारीय गर्म-गैस प्रतिरूप",
+      "Saha's simplification treating stellar matter as hot gas governed by temperature, pressure and ion formation.",
+      "तारीय पदार्थ को ताप, दाब और आयन-निर्माण वाली गर्म गैस मानने वाला साहा का सरलीकरण।"
+    ],
+    [
+      "Ionisation",
+      "आयनीकरण",
+      "The formation of ions and free electrons when atoms or molecules lose or gain electrons.",
+      "परमाणु या अणुओं के इलेक्ट्रॉन खोने या पाने से आयन और मुक्त इलेक्ट्रॉन बनने की प्रक्रिया।"
+    ]
+  ],
+  "1.3": [
+    [
+      "Mass versus weight",
+      "द्रव्यमान बनाम भार",
+      "Mass measures matter/inertia in kg; weight is gravitational force in newtons and varies with g.",
+      "द्रव्यमान पदार्थ/जड़त्व का kg में माप है; भार g पर निर्भर गुरुत्वीय बल है और उसका मात्रक न्यूटन है।"
+    ],
+    [
+      "Scientific symbol",
+      "वैज्ञानिक प्रतीक",
+      "A defined conventional letter or sign representing a quantity, unit or operation unambiguously.",
+      "किसी राशि, मात्रक या संक्रिया का परिभाषित और अद्वितीय अर्थ देने वाला पारंपरिक अक्षर या चिह्न।"
+    ],
+    [
+      "Equation",
+      "समीकरण",
+      "A mathematical statement of how quantities constrain and change with one another.",
+      "राशियों के परस्पर संबंध और परिवर्तन की नियमितता बताने वाला गणितीय कथन।"
+    ],
+    [
+      "SI unit",
+      "SI मात्रक",
+      "An internationally agreed coherent unit such as m, kg, s, K, A, mol or cd.",
+      "m, kg, s, K, A, mol या cd जैसा अंतरराष्ट्रीय सहमत सुसंगत मात्रक।"
+    ],
+    [
+      "Standard kilogram",
+      "मानक किलोग्राम",
+      "The shared mass reference that makes measurements comparable and exchange fair across places.",
+      "साझा द्रव्यमान-संदर्भ जो अलग स्थानों पर माप की तुलनीयता और लेन-देन की निष्पक्षता सुनिश्चित करता है।"
+    ]
+  ],
+  "1.4": [
+    [
+      "Scientific law",
+      "वैज्ञानिक नियम",
+      "A concise description of an observed regular relationship under specified conditions.",
+      "निश्चित स्थितियों में देखे गए नियमित संबंध का संक्षिप्त विवरण।"
+    ],
+    [
+      "Scientific theory",
+      "वैज्ञानिक सिद्धांत",
+      "A broad, repeatedly tested explanation of why observations and laws occur, not a casual guess.",
+      "प्रेक्षणों और नियमों के कारण की बारंबार परीक्षित विस्तृत व्याख्या, सामान्य अनुमान नहीं।"
+    ],
+    [
+      "Guiding principle",
+      "मार्गदर्शक सिद्धांत",
+      "A broad constraint or idea, such as energy conservation, that guides explanations and models.",
+      "ऊर्जा-संरक्षण जैसी विस्तृत सीमा या संकल्पना जो व्याख्या और प्रतिरूप को दिशा देती है।"
+    ],
+    [
+      "Testable prediction",
+      "जाँच योग्य भविष्यवाणी",
+      "A specific expected observation that can be compared with evidence and found wrong.",
+      "ऐसी स्पष्ट अपेक्षित घटना या माप जिसे प्रमाण से तुलना करके असत्य भी पाया जा सके।"
+    ],
+    [
+      "Model revision",
+      "प्रतिरूप-संशोधन",
+      "Changing assumptions, measurements or relationships after evidence exposes a mismatch.",
+      "प्रमाण से अंतर दिखने पर मान्यताओं, मापों या संबंधों में आधारभूत सुधार।"
+    ]
+  ],
+  "1.5": [
+    [
+      "Mechanism check",
+      "क्रिया-विधि जाँच",
+      "Asking which testable physical, chemical or biological process could produce a claimed effect.",
+      "यह पूछना कि कौन-सी जाँच योग्य भौतिक, रासायनिक या जैविक प्रक्रिया दावा किया प्रभाव पैदा कर सकती है।"
+    ],
+    [
+      "Order of magnitude",
+      "परिमाण-कोटि",
+      "The approximate scale or power-of-ten range of a quantity rather than an unjustified exact digit.",
+      "किसी राशि का अनुमानित स्तर या दस की घात वाला परिसर, अकारण सटीक अंक नहीं।"
+    ],
+    [
+      "Upper bound",
+      "उपरि-सीमा",
+      "A deliberately generous value that a quantity cannot reasonably exceed under stated assumptions.",
+      "दी गई मान्यताओं में वह उदार अधिकतम मान जिसे राशि का युक्तियुक्त होना संभव नहीं।"
+    ],
+    [
+      "Tidal volume",
+      "प्रश्वासी आयतन",
+      "The approximate air volume moved in one ordinary breath, distinct from total lung capacity.",
+      "एक सामान्य श्वास में चली वायु का अनुमानित आयतन, जो कुल फेफड़ा-धारिता से भिन्न है।"
+    ],
+    [
+      "Independent cross-check",
+      "स्वतंत्र पुनर्जाँच",
+      "A second calculation using different observations or grouping to test whether the first estimate is plausible.",
+      "दूसरे प्रेक्षण या समूहीकरण से की गई दूसरी गणना, जो पहले अनुमान की युक्तियुक्तता जाँचे।"
+    ]
+  ],
+  "1.6": [
+    [
+      "Interdisciplinary science",
+      "अंतर्विषयक विज्ञान",
+      "Integrating methods and evidence from several disciplines around one shared problem.",
+      "एक साझा समस्या के चारों ओर कई विषयों की पद्धतियों और प्रमाण को जोड़ना।"
+    ],
+    [
+      "Filtration efficiency",
+      "निस्पंदन-दक्षता",
+      "The measured fraction of specified particles removed under stated airflow, material and fit conditions.",
+      "निश्चित वायु-प्रवाह, पदार्थ और फिट स्थितियों में हटाए गए निर्दिष्ट कणों का मापा अंश।"
+    ],
+    [
+      "Mathematical model",
+      "गणितीय प्रतिरूप",
+      "Quantitative relationships connecting variables such as airflow, particle size and capture fraction.",
+      "वायु-प्रवाह, कण-आकार और पृथक्करण-अंश जैसे चरों को जोड़ने वाले संख्यात्मक संबंध।"
+    ],
+    [
+      "Scientific collaboration",
+      "वैज्ञानिक सहयोग",
+      "Sharing complementary expertise, data, methods, replication and credit across a research community.",
+      "शोध-समुदाय में पूरक विशेषज्ञता, आँकड़े, पद्धति, पुनरावृत्ति और श्रेय साझा करना।"
+    ],
+    [
+      "Self-correction",
+      "स्व-सुधार",
+      "The community process by which new evidence and criticism improve or replace earlier explanations.",
+      "सामुदायिक प्रक्रिया जिसमें नया प्रमाण और समीक्षा पुरानी व्याख्याओं को सुधार या बदल देती है।"
+    ]
+  ]
+}

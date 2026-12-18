@@ -10,7 +10,7 @@ if (!playwright) {
   console.log('SKIP visual_callout_surfaces: playwright not installed'); process.exit(0);
 }
 const base = process.env.QA_BASE || 'http://127.0.0.1:8080/';
-const file = 'rx/c9_tissues_ref_08_neuron.webp';
+const file = 'rx/c9_tissues_ref_34_neuron_atlas.webp';
 const launch = {
   headless: true,
   ...(process.env.QA_CHROMIUM_EXECUTABLE ? { executablePath: process.env.QA_CHROMIUM_EXECUTABLE } : {}),
@@ -41,7 +41,7 @@ async function auditZoomResize(browser) {
     }, file);
     const wide = await inspect();
     assert.ok(wide.side && wide.leaders === 7 && wide.railsVisible === 2 && !wide.noteHidden && wide.expandedMatchesArrow && !wide.overlap && wide.artHeight > 350, JSON.stringify(wide));
-    assert.ok(wide.note.includes('Axon terminal bouton') && wide.note.includes('एक्सॉन अंतिम बूटॉन'));
+    assert.ok(wide.note.includes('Axon terminals') && wide.note.includes('अक्षतंतु के अंतिम सिरे'));
     if (process.env.QA_SCREENSHOTS === '1') { fs.mkdirSync('.cache/qa', { recursive: true }); await page.screenshot({ path: '.cache/qa/tissues_zoom_note_desktop.png' }); }
     await page.setViewportSize({ width: 720, height: 820 }); await page.waitForTimeout(250); await settle(page);
     const narrow = await inspect();

@@ -8,12 +8,9 @@
       "title": "Chapter opener — Tissues in Action",
       "type": "cover",
       "keywords": [],
-      "plate": "rx/c9_tissues_3_1_cell_to_tissue.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_ch3_opener.jpg"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "cell_to_tissue"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "cell_to_tissue",
+      "plate": "rx/c9_tissues_3_1_cell_to_tissue.webp"
     },
     {
       "keywords": [
@@ -26,7 +23,7 @@
       "seq": 2,
       "title": "What a tissue is",
       "type": "heading",
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
       "visualSubject": "cell_to_tissue"
     },
     {
@@ -40,9 +37,12 @@
       "title": "Why plant and animal tissues differ",
       "type": "heading",
       "seq": 3,
-      "plate": "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp",
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "plant_vs_animal_tissues"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "plant_vs_animal_tissues",
+      "plate": "rx/c9_tissues_ref_31_plant_animal_histology.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_01_plant_vs_animal.webp"
+      ]
     },
     {
       "keywords": [
@@ -54,12 +54,9 @@
       "seq": 4,
       "title": "Levels of organisation in organisms",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_2_levels_of_organisation.webp",
-      "supersededPlateReferences": [
-        "rx/skin.webp"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "levels_of_organisation"
+      "visualStatus": "VISUAL_UPGRADE_003_AI_CANDIDATE",
+      "visualSubject": "levels_of_organisation",
+      "plate": "rx/c9_tissues_ref_23_levels_of_organisation.webp"
     },
     {
       "keywords": [
@@ -72,12 +69,9 @@
       "seq": 5,
       "title": "Meristematic tissues",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_3_meristem_tips.webp",
-      "supersededPlateReferences": [
-        "rx/meristematic_tissues.webp"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "apical_meristems"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "apical_meristems",
+      "plate": "rx/c9_tissues_3_3_meristem_tips.webp"
     },
     {
       "section": "3.5",
@@ -91,12 +85,9 @@
       ],
       "sourceElement": "Activity 3.1 and Fig. 3.1",
       "printedPages": "29",
-      "plate": "rx/c9_tissues_3_3_onion_root_experiment.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_1_onion_root_setup.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "onion_root_growth_setup"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "onion_root_growth_setup",
+      "plate": "rx/c9_tissues_3_3_onion_root_experiment.webp"
     },
     {
       "section": "3.6",
@@ -111,12 +102,9 @@
       ],
       "sourceElement": "Meet a Scientist: B. G. L. Swamy",
       "printedPages": "29",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_scientist_bgl_swamy.jpg"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
-      "visualSubject": "scientist_bgl_swamy",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "visualStatus": "BATCH2_ORIGINAL_CANDIDATE",
+      "visualSubject": "botanical_research_method_not_portrait",
+      "plate": "rx/c9_tissues_ref_11_botanical_research.webp"
     },
     {
       "section": "3.7",
@@ -129,13 +117,9 @@
       ],
       "sourceElement": "Table 3.1 and Fig. 3.2",
       "printedPages": "30",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_2_onion_root_graph.jpg",
-        "rx/c9_tissues_table3_1_root_growth.jpg"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "DETERMINISTIC_SVG_CANDIDATE",
       "visualSubject": "onion_root_data_table_graph",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_diag_16_onion_root_graph.webp"
     },
     {
       "section": "3.8",
@@ -148,12 +132,9 @@
       ],
       "sourceElement": "3.2.1 conclusion and Fig. 3.3",
       "printedPages": "30",
-      "plate": "rx/c9_tissues_3_3_meristem_tips.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_3_apical_meristem.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "apical_meristems"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "apical_meristems",
+      "plate": "rx/c9_tissues_3_3_meristem_tips.webp"
     },
     {
       "keywords": [
@@ -165,12 +146,9 @@
       "seq": 10,
       "title": "Lateral meristem: growth in girth",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_3_annual_rings.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_4_annual_rings.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "annual_rings_lateral_growth"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "annual_rings_lateral_growth",
+      "plate": "rx/c9_tissues_3_3_annual_rings.webp"
     },
     {
       "keywords": [
@@ -182,13 +160,9 @@
       "seq": 11,
       "title": "Intercalary meristem: regrowth after cutting",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_6_intercalary_meristem.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_5_new_branches.png",
-        "rx/c9_tissues_fig3_6_lawn_mowing.jpg"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "intercalary_meristem"
+      "visualStatus": "VISUAL_UPGRADE_003_AI_CANDIDATE",
+      "visualSubject": "intercalary_meristem",
+      "plate": "rx/c9_tissues_ref_24_intercalary_meristem_histology.webp"
     },
     {
       "section": "3.11",
@@ -202,13 +176,12 @@
       ],
       "sourceElement": "Meristematic cells and differentiation",
       "printedPages": "31",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_3_apical_meristem.png",
-        "rx/c9_tissues_fig3_8_simple_permanent.png"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
       "visualSubject": "meristem_to_permanent_differentiation",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_25_differentiation_root.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_03_differentiation.webp"
+      ]
     },
     {
       "section": "3.12",
@@ -220,12 +193,9 @@
       ],
       "sourceElement": "3.2.4 and Fig. 3.7",
       "printedPages": "31-32",
-      "plate": "rx/c9_tissues_3_4_stem_transverse_section.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_7_sunflower_stem.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "stem_tissue_systems"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "stem_tissue_systems",
+      "plate": "rx/c9_tissues_3_4_stem_transverse_section.webp"
     },
     {
       "keywords": [
@@ -238,12 +208,12 @@
       "seq": 14,
       "title": "Epidermis: the protective tissue",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_7_epidermis.webp",
-      "supersededPlateReferences": [
-        "rx/absorption_roots.webp"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "epidermis_stoma_root_hair"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "epidermis_stoma_root_hair",
+      "plate": "rx/c9_tissues_ref_26_epidermis_protection.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_04_epidermis.webp"
+      ]
     },
     {
       "keywords": [
@@ -256,14 +226,9 @@
       "title": "Parenchyma",
       "type": "heading",
       "seq": 15,
-      "plate": "rx/c9_tissues_ref_01_parenchyma.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_8_simple_permanent.png",
-        "rx/c9_tissues_3_9_parenchyma.webp",
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
-      ],
       "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "parenchyma"
+      "visualSubject": "parenchyma",
+      "plate": "rx/c9_tissues_ref_01_parenchyma.webp"
     },
     {
       "keywords": [
@@ -276,14 +241,9 @@
       "title": "Collenchyma",
       "type": "heading",
       "seq": 16,
-      "plate": "rx/c9_tissues_ref_02_collenchyma.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_8_simple_permanent.png",
-        "rx/c9_tissues_3_10_collenchyma.webp",
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
-      ],
       "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "collenchyma"
+      "visualSubject": "collenchyma",
+      "plate": "rx/c9_tissues_ref_02_collenchyma.webp"
     },
     {
       "keywords": [
@@ -296,13 +256,9 @@
       "title": "Sclerenchyma",
       "type": "heading",
       "seq": 17,
-      "plate": "rx/c9_tissues_3_11_sclerenchyma.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_8_simple_permanent.png",
-        "rx/c9_tissues_3_8_fig38_simple_permanent.webp"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "sclerenchyma"
+      "visualStatus": "BATCH2_ORIGINAL_CANDIDATE",
+      "visualSubject": "sclerenchyma",
+      "plate": "rx/c9_tissues_ref_03_sclerenchyma.webp"
     },
     {
       "keywords": [
@@ -316,13 +272,9 @@
       "seq": 18,
       "title": "Xylem: water transport",
       "type": "heading",
-      "plate": "rx/c9_tissues_ref_04_xylem.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_9_vascular_tissue.png",
-        "rx/transpiration.webp"
-      ],
       "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "xylem"
+      "visualSubject": "xylem",
+      "plate": "rx/c9_tissues_ref_04_xylem.webp"
     },
     {
       "keywords": [
@@ -335,12 +287,9 @@
       "seq": 19,
       "title": "Phloem: food transport",
       "type": "heading",
-      "plate": "rx/phloem_translocation.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_9_vascular_tissue.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "phloem"
+      "visualStatus": "BATCH2_ORIGINAL_CANDIDATE",
+      "visualSubject": "phloem",
+      "plate": "rx/c9_tissues_ref_05_phloem.webp"
     },
     {
       "section": "3.19",
@@ -354,13 +303,9 @@
       ],
       "sourceElement": "Three plant tissue systems and Fig. 3.10",
       "printedPages": "33-34",
-      "plate": "rx/c9_tissues_3_4_stem_transverse_section.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_10_tissue_systems.png",
-        "rx/c9_tissues_fig3_7_sunflower_stem.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "stem_tissue_systems"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "stem_tissue_systems",
+      "plate": "rx/c9_tissues_3_4_stem_transverse_section.webp"
     },
     {
       "section": "3.20",
@@ -373,13 +318,9 @@
       ],
       "sourceElement": "Ready to Go Beyond: cork cambium and bark",
       "printedPages": "34",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_4_annual_rings.png",
-        "rx/c9_tissues_3_4_stem_transverse_section.webp"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "BATCH2_ORIGINAL_CANDIDATE",
       "visualSubject": "cork_cambium_bark_cross_section",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_12_cork_cambium_bark.webp"
     },
     {
       "section": "3.21",
@@ -394,12 +335,9 @@
       ],
       "sourceElement": "Meet the Scientists: anther culture",
       "printedPages": "34",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_scientists_anther_culture.jpg"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "BATCH2_ORIGINAL_CANDIDATE",
       "visualSubject": "anther_culture_haploid_plantlets",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_09_anther_culture.webp"
     },
     {
       "section": "3.22",
@@ -413,15 +351,14 @@
       ],
       "sourceElement": "3.3 Animal tissues",
       "printedPages": "34",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_11_epithelial_types.png",
-        "rx/c9_tissues_fig3_12_connective_tissues.png",
-        "rx/c9_tissues_fig3_13_muscle_types.png",
-        "rx/c9_tissues_fig3_14_neuron.png"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
       "visualSubject": "four_animal_tissue_roles",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_18_epithelial_histology.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_06_blood.webp",
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp",
+        "rx/c9_tissues_ref_19_neuron_histology.webp"
+      ]
     },
     {
       "keywords": [
@@ -434,12 +371,13 @@
       "seq": 24,
       "title": "Epithelial tissue",
       "type": "heading",
-      "plate": "rx/tissue_epithelial.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_11_epithelial_types.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "epithelial_tissue"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "epithelial_tissue",
+      "plate": "rx/c9_tissues_ref_27_epithelial_tissue.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_18_animal_epithelium.webp",
+        "rx/c9_tissues_diag_05_epithelial_types.webp"
+      ]
     },
     {
       "section": "3.24",
@@ -451,13 +389,12 @@
       ],
       "sourceElement": "Table 3.2 Epithelial structure and function",
       "printedPages": "35",
-      "plate": "rx/tissue_epithelial.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_table3_2_epithelial_functions.jpg",
-        "rx/c9_tissues_fig3_11_epithelial_types.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "epithelial_tissue"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "epithelial_tissue",
+      "plate": "rx/c9_tissues_ref_28_epithelial_types.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_05_epithelial_types.webp"
+      ]
     },
     {
       "keywords": [
@@ -470,13 +407,9 @@
       "title": "Connective tissue: blood",
       "type": "heading",
       "seq": 26,
-      "plate": "rx/c9_tissues_ref_06_blood.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_12_connective_tissues.png",
-        "rx/c9_tissues_3_16_blood.webp"
-      ],
       "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "blood_components"
+      "visualSubject": "blood_components",
+      "plate": "rx/c9_tissues_ref_06_blood.webp"
     },
     {
       "section": "3.26",
@@ -486,13 +419,9 @@
       "keywords": [],
       "sourceElement": "Activity 3.2 and Table 3.3",
       "printedPages": "36",
-      "plate": "rx/c9_tissues_ref_06_blood.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_table3_3_blood_daily_life.jpg",
-        "rx/c9_tissues_3_16_blood.webp"
-      ],
       "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "blood_components"
+      "visualSubject": "blood_components",
+      "plate": "rx/c9_tissues_ref_06_blood.webp"
     },
     {
       "keywords": [
@@ -505,12 +434,12 @@
       "title": "Connective tissue: bone and cartilage",
       "type": "heading",
       "seq": 28,
-      "plate": "rx/c9_tissues_3_17_bone_cartilage.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_12_connective_tissues.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "bone_and_cartilage"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "bone_and_cartilage",
+      "plate": "rx/c9_tissues_ref_29_bone_cartilage.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_06_bone_cartilage.webp"
+      ]
     },
     {
       "keywords": [
@@ -523,12 +452,12 @@
       "title": "Connective tissue: tendon and ligament",
       "type": "heading",
       "seq": 29,
-      "plate": "rx/c9_tissues_3_18_tendon_ligament.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_12_connective_tissues.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "tendon_and_ligament"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "tendon_and_ligament",
+      "plate": "rx/c9_tissues_ref_30_tendon_ligament.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp"
+      ]
     },
     {
       "section": "3.29",
@@ -538,13 +467,12 @@
       "keywords": [],
       "sourceElement": "Activity 3.3 and Table 3.4",
       "printedPages": "37",
-      "plate": "rx/c9_tissues_3_18_tendon_ligament.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_table3_4_connective_actions.jpg",
-        "rx/c9_tissues_fig3_12_connective_tissues.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "tendon_and_ligament"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "tendon_and_ligament",
+      "plate": "rx/c9_tissues_ref_32_connective_tissue_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp"
+      ]
     },
     {
       "keywords": [
@@ -557,12 +485,9 @@
       "title": "Muscular tissue: skeletal",
       "type": "heading",
       "seq": 31,
-      "plate": "rx/c9_tissues_3_19_skeletal_muscle.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_13_muscle_types.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "skeletal_muscle"
+      "visualStatus": "BATCH2_ORIGINAL_CANDIDATE",
+      "visualSubject": "skeletal_muscle",
+      "plate": "rx/c9_tissues_ref_07_skeletal_muscle.webp"
     },
     {
       "keywords": [
@@ -575,12 +500,9 @@
       "title": "Muscular tissue: smooth",
       "type": "heading",
       "seq": 32,
-      "plate": "rx/c9_tissues_3_20_smooth_muscle.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_13_muscle_types.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "smooth_muscle"
+      "visualStatus": "BATCH2_ORIGINAL_CANDIDATE",
+      "visualSubject": "smooth_muscle",
+      "plate": "rx/c9_tissues_ref_15_smooth_muscle.webp"
     },
     {
       "keywords": [
@@ -593,12 +515,12 @@
       "title": "Muscular tissue: cardiac",
       "type": "heading",
       "seq": 33,
-      "plate": "rx/c9_tissues_3_21_cardiac_muscle.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_13_muscle_types.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "cardiac_muscle"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "cardiac_muscle",
+      "plate": "rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_08_cardiac_muscle.webp"
+      ]
     },
     {
       "section": "3.33",
@@ -608,12 +530,13 @@
       "keywords": [],
       "sourceElement": "Fig. 3.13 Comparing muscle tissues",
       "printedPages": "37-38",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_13_muscle_types.png"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
       "visualSubject": "three_muscle_types_comparison",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_07_skeletal_muscle.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_20_smooth_muscle_histology.webp",
+        "rx/c9_tissues_ref_21_cardiac_muscle_histology.webp"
+      ]
     },
     {
       "keywords": [
@@ -626,13 +549,12 @@
       "seq": 35,
       "title": "Nervous tissue",
       "type": "heading",
-      "plate": "rx/c9_tissues_ref_08_neuron.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_14_neuron.png",
-        "rx/tissue_nervous.webp"
-      ],
-      "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "neuron"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "neuron",
+      "plate": "rx/c9_tissues_ref_34_neuron_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_08_neuron.webp"
+      ]
     },
     {
       "keywords": [
@@ -646,13 +568,9 @@
       "seq": 36,
       "title": "The musculoskeletal system",
       "type": "heading",
-      "plate": "rx/c9_tissues_ref_10_musculoskeletal.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_15_musculoskeletal.png",
-        "rx/skeleton_joint.webp"
-      ],
       "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "musculoskeletal_anatomy"
+      "visualSubject": "musculoskeletal_anatomy",
+      "plate": "rx/c9_tissues_ref_10_musculoskeletal.webp"
     },
     {
       "section": "3.36",
@@ -664,12 +582,9 @@
       ],
       "sourceElement": "Activity 3.4 Bone and muscle mass",
       "printedPages": "39",
-      "plate": "rx/c9_tissues_ref_10_musculoskeletal.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_15_musculoskeletal.png"
-      ],
       "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "musculoskeletal_anatomy"
+      "visualSubject": "musculoskeletal_anatomy",
+      "plate": "rx/c9_tissues_ref_10_musculoskeletal.webp"
     },
     {
       "section": "3.37",
@@ -682,34 +597,34 @@
       ],
       "sourceElement": "Activity 3.5 and Table 3.5",
       "printedPages": "39",
-      "plate": "rx/c9_tissues_ref_10_musculoskeletal.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_table3_5_body_movements.jpg",
-        "rx/c9_tissues_fig3_16_joint_types.png"
-      ],
-      "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "musculoskeletal_anatomy"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "joint_types_and_movement_ranges",
+      "plate": "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_3_10_knee_joint.webp",
+        "rx/c9_tissues_ref_36_pivot_joint_atlas.webp",
+        "rx/c9_tissues_ref_37_skull_sutures_atlas.webp"
+      ]
     },
     {
       "section": "3.38",
       "seq": 39,
       "title": "Ball-and-socket joint: freedom in many directions",
-      "type": "heading",
+      "type": "figure",
       "keywords": [
         "Ball",
         "Socket",
-        "Collarbone",
         "Shoulder girdle"
       ],
-      "sourceElement": "3.5.1 Ball and socket joint",
+      "sourceElement": "3.5 Types of Joints · 3.5.1 Ball and socket joint and Fig. 3.16",
       "printedPages": "40",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_16_joint_types.png",
-        "rx/c9_tissues_fig3_15_musculoskeletal.png"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
       "visualSubject": "ball_and_socket_joint",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_13_hip_ball_socket.webp",
+        "rx/c9_tissues_diag_09_shoulder_ball_socket.webp"
+      ]
     },
     {
       "section": "3.39",
@@ -721,12 +636,9 @@
       ],
       "sourceElement": "3.5.2 Hinge joint",
       "printedPages": "40",
-      "plate": "rx/c9_tissues_3_10_knee_joint.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_16_joint_types.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "hinge_knee_joint"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "hinge_knee_joint",
+      "plate": "rx/c9_tissues_3_10_knee_joint.webp"
     },
     {
       "section": "3.40",
@@ -736,12 +648,12 @@
       "keywords": [],
       "sourceElement": "3.5.3 Pivot joint",
       "printedPages": "40",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_16_joint_types.png"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
       "visualSubject": "pivot_joint_atlas_axis",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_36_pivot_joint_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_10_pivot_atlas_axis.webp"
+      ]
     },
     {
       "section": "3.41",
@@ -753,12 +665,12 @@
       ],
       "sourceElement": "3.5.4 Fixed joints",
       "printedPages": "40",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_16_joint_types.png"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
       "visualSubject": "fixed_skull_sutures",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_37_skull_sutures_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_14_skull_sutures.webp"
+      ]
     },
     {
       "section": "3.42",
@@ -768,13 +680,9 @@
       "keywords": [],
       "sourceElement": "Pause and Ponder 5 and Fig. 3.17",
       "printedPages": "40",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_17_indian_dance.jpg",
-        "rx/c9_tissues_fig3_16_joint_types.png"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "BATCH2_ORIGINAL_CANDIDATE",
       "visualSubject": "indian_dance_joint_movement",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_16_indian_dance_joints.webp"
     },
     {
       "section": "3.43",
@@ -787,13 +695,14 @@
       ],
       "sourceElement": "Ready to Go Beyond: bone-marrow stem cells",
       "printedPages": "40",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_3_16_blood.webp",
-        "rx/c9_tissues_fig3_12_connective_tissues.png"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
       "visualSubject": "bone_marrow_stem_cells",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_12_bone_marrow_stem_cells.webp",
+        "rx/c9_tissues_ref_22_bone_marrow_histology.webp",
+        "rx/c9_tissues_ref_06_blood.webp"
+      ]
     },
     {
       "section": "3.44",
@@ -806,13 +715,12 @@
       ],
       "sourceElement": "3.6 Skeletal system",
       "printedPages": "41",
-      "plate": "rx/c9_tissues_ref_10_musculoskeletal.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_15_musculoskeletal.png",
-        "rx/skeleton_joint.webp"
-      ],
-      "visualStatus": "BATCH1_ORIGINAL_CANDIDATE",
-      "visualSubject": "spine_ribcage_musculoskeletal"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "spine_ribcage_musculoskeletal",
+      "plate": "rx/c9_tissues_ref_38_spine_ribcage_atlas.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_11_spine_ribcage.webp"
+      ]
     },
     {
       "section": "3.45",
@@ -827,14 +735,12 @@
       ],
       "sourceElement": "Bridging Science and Society and Fig. 3.18",
       "printedPages": "41",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_18_surya_namaskar.png",
-        "rx/c9_tissues_3_11_care_posture_yoga.webp",
-        "rx/balanced_diet.webp"
-      ],
-      "visualStatus": "ORIGINAL_REQUIRED_HOLD",
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
       "visualSubject": "complete_surya_namaskar_sequence",
-      "qualityHoldReason": "Exact-subject original artwork required; no copied, blurry or mismatched substitute is offered."
+      "plate": "rx/c9_tissues_ref_39_surya_namaskar_lunge.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_17_surya_namaskar.webp"
+      ]
     },
     {
       "keywords": [
@@ -847,13 +753,12 @@
       "seq": 47,
       "title": "Totipotency: one cell makes a whole plant",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_19_totipotency.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_19_carrot_regeneration.png",
-        "rx/c9_tissues_scientist_fc_steward.jpg"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "carrot_totipotency_culture"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "carrot_totipotency_culture",
+      "plate": "rx/c9_tissues_ref_40_carrot_totipotency_culture.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp"
+      ]
     },
     {
       "section": "3.47",
@@ -863,13 +768,12 @@
       "keywords": [],
       "sourceElement": "Table 3.6 Culture conditions",
       "printedPages": "42",
-      "plate": "rx/c9_tissues_3_19_totipotency.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_table3_6_culture_conditions.jpg",
-        "rx/c9_tissues_fig3_19_carrot_regeneration.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "carrot_totipotency_culture"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "carrot_culture_condition_table",
+      "plate": "rx/c9_tissues_diag_14_carrot_culture_conditions.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp"
+      ]
     },
     {
       "keywords": [
@@ -882,12 +786,12 @@
       "seq": 49,
       "title": "Crown gall disease and its use",
       "type": "heading",
-      "plate": "rx/c9_tissues_3_20_crown_gall.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_20_crown_gall.jpg"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "crown_gall_agrobacterium"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "crown_gall_agrobacterium",
+      "plate": "rx/c9_tissues_ref_42_crown_gall_botanical.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_15_crown_gall.webp"
+      ]
     },
     {
       "section": "3.49",
@@ -897,14 +801,13 @@
       "keywords": [],
       "sourceElement": "At a Glance",
       "printedPages": "43-44",
-      "plate": "rx/c9_tissues_3_2_levels_of_organisation.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_10_tissue_systems.png",
-        "rx/c9_tissues_fig3_12_connective_tissues.png",
-        "rx/c9_tissues_fig3_13_muscle_types.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "levels_of_organisation"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "cross_chapter_structure_function_review",
+      "plate": "rx/c9_tissues_3_4_stem_transverse_section.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_06_bone_cartilage.webp",
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp"
+      ]
     },
     {
       "section": "3.50",
@@ -914,14 +817,13 @@
       "keywords": [],
       "sourceElement": "Revise Reflect Refine 1-3",
       "printedPages": "44",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_8_simple_permanent.png",
-        "rx/c9_tissues_fig3_9_vascular_tissue.png",
-        "rx/c9_tissues_fig3_11_epithelial_types.png"
-      ],
-      "visualStatus": "TEXT_OR_EXERCISE_NO_PLATE",
-      "visualSubject": "multi_question_revision",
-      "noPlateRationale": "Intentional text/question-led spread; use the chapter’s matched figures rather than unrelated filler art."
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "curated_question_cycle",
+      "plate": "rx/c9_tissues_ref_17_meristematic_cells.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_05_phloem.webp",
+        "rx/c9_tissues_diag_18_animal_epithelium.webp"
+      ]
     },
     {
       "section": "3.51",
@@ -933,13 +835,9 @@
       ],
       "sourceElement": "Exercises 4-5 and Fig. 3.21",
       "printedPages": "44",
-      "plate": "rx/c9_tissues_3_10_knee_joint.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_21_jumps.jpg",
-        "rx/c9_tissues_fig3_16_joint_types.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "hinge_knee_joint"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "hinge_knee_joint",
+      "plate": "rx/c9_tissues_3_10_knee_joint.webp"
     },
     {
       "section": "3.52",
@@ -949,15 +847,14 @@
       "keywords": [],
       "sourceElement": "Exercise 6 Assertion-Reason",
       "printedPages": "44-45",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_11_epithelial_types.png",
-        "rx/c9_tissues_fig3_13_muscle_types.png",
-        "rx/c9_tissues_fig3_12_connective_tissues.png",
-        "rx/c9_tissues_fig3_16_joint_types.png"
-      ],
-      "visualStatus": "TEXT_OR_EXERCISE_NO_PLATE",
-      "visualSubject": "multi_tissue_assertion_reason",
-      "noPlateRationale": "Intentional text/question-led spread; use the chapter’s matched figures rather than unrelated filler art."
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "curated_question_cycle",
+      "plate": "rx/c9_tissues_diag_18_animal_epithelium.webp",
+      "also_plates": [
+        "rx/c9_tissues_diag_08_cardiac_muscle.webp",
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp",
+        "rx/c9_tissues_3_10_knee_joint.webp"
+      ]
     },
     {
       "section": "3.53",
@@ -970,13 +867,9 @@
       ],
       "sourceElement": "Exercise 7 and Table 3.7",
       "printedPages": "45",
-      "plate": "rx/c9_tissues_3_3_annual_rings.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_table3_7_teak_rings.jpg",
-        "rx/c9_tissues_fig3_4_annual_rings.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "annual_rings_lateral_growth"
+      "visualStatus": "RETAINED_REVIEWED_LEGACY_MATCH",
+      "visualSubject": "annual_rings_lateral_growth",
+      "plate": "rx/c9_tissues_3_3_annual_rings.webp"
     },
     {
       "section": "3.54",
@@ -988,13 +881,12 @@
       ],
       "sourceElement": "Exercise 8 and Fig. 3.22",
       "printedPages": "45",
-      "plate": "rx/phloem_translocation.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_22_debarking.jpg",
-        "rx/c9_tissues_fig3_9_vascular_tissue.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "phloem"
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "debarking_vascular_damage",
+      "plate": "rx/c9_tissues_ref_05_phloem.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_12_cork_cambium_bark.webp"
+      ]
     },
     {
       "section": "3.55",
@@ -1004,14 +896,14 @@
       "keywords": [],
       "sourceElement": "Exercises 9-11 and Fig. 3.23",
       "printedPages": "46",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_23_sugarcane.jpg",
-        "rx/c9_tissues_3_10_collenchyma.webp",
-        "rx/c9_tissues_fig3_9_vascular_tissue.png"
-      ],
-      "visualStatus": "TEXT_OR_EXERCISE_NO_PLATE",
-      "visualSubject": "multi_question_flexibility_complex_tissues",
-      "noPlateRationale": "Intentional text/question-led spread; use the chapter’s matched figures rather than unrelated filler art."
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "curated_question_cycle",
+      "plate": "rx/c9_tissues_ref_02_collenchyma.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_03_sclerenchyma.webp",
+        "rx/c9_tissues_diag_02_intercalary_meristem.webp",
+        "rx/c9_tissues_ref_04_xylem.webp"
+      ]
     },
     {
       "section": "3.56",
@@ -1021,14 +913,14 @@
       "keywords": [],
       "sourceElement": "Exercises 12-15",
       "printedPages": "46",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_8_simple_permanent.png",
-        "rx/c9_tissues_fig3_5_new_branches.png",
-        "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp"
-      ],
-      "visualStatus": "TEXT_OR_EXERCISE_NO_PLATE",
-      "visualSubject": "multi_question_critical_statements",
-      "noPlateRationale": "Intentional text/question-led spread; use the chapter’s matched figures rather than unrelated filler art."
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "curated_question_cycle",
+      "plate": "rx/c9_tissues_ref_03_sclerenchyma.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_01_parenchyma.webp",
+        "rx/c9_tissues_3_3_annual_rings.webp",
+        "rx/c9_tissues_diag_01_plant_vs_animal.webp"
+      ]
     },
     {
       "section": "3.57",
@@ -1038,16 +930,11 @@
       "keywords": [
         "Yoga or kabaddi"
       ],
-      "sourceElement": "The Journey Beyond: body and garden",
+      "sourceElement": "The Journey Beyond: body and garden inquiries and Fig. 3.24",
       "printedPages": "47",
-      "plate": "rx/c9_tissues_3_18_tendon_ligament.webp",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_24_tendon.jpg",
-        "rx/c9_tissues_fig3_15_musculoskeletal.png",
-        "rx/c9_tissues_fig3_7_sunflower_stem.png"
-      ],
-      "visualStatus": "LEGACY_EXACT_MATCH_PENDING_BATCH",
-      "visualSubject": "tendon_and_ligament"
+      "visualStatus": "DETERMINISTIC_SVG_CANDIDATE",
+      "visualSubject": "tendon_and_ligament",
+      "plate": "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp"
     },
     {
       "section": "3.58",
@@ -1055,18 +942,16 @@
       "title": "The Journey Beyond: Leaves, tribal dance and the next quest",
       "type": "inquiry",
       "keywords": [],
-      "sourceElement": "The Journey Beyond: leaves, dance and Quest Continues",
+      "sourceElement": "The Journey Beyond: leaves, tribal dance, Fig. 3.25 and Quest Continues",
       "printedPages": "47",
-      "supersededPlateReferences": [
-        "rx/c9_tissues_fig3_25_tribal_dance.jpg",
-        "rx/transpiration.webp",
-        "rx/c9_tissues_fig3_19_carrot_regeneration.png"
-      ],
-      "visualStatus": "TEXT_OR_EXERCISE_NO_PLATE",
-      "visualSubject": "leaves_dance_next_quest_mixed_coda",
-      "noPlateRationale": "Intentional text/question-led spread; use the chapter’s matched figures rather than unrelated filler art."
+      "visualStatus": "CURATED_MULTI_PLATE_CYCLE",
+      "visualSubject": "curated_question_cycle",
+      "plate": "rx/c9_tissues_diag_04_epidermis.webp",
+      "also_plates": [
+        "rx/c9_tissues_ref_01_parenchyma.webp",
+        "rx/c9_tissues_ref_16_indian_dance_joints.webp",
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp"
+      ]
     }
-  ],
-  "visualMap": "authoring/tissues_visual_map.json",
-  "reviewNote": "Active plate references are compiled from the curated 58-section visual map. supersededPlateReferences are historical audit evidence only and are never offered by the reader."
+  ]
 }

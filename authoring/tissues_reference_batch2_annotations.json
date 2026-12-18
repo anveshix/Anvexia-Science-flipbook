@@ -1,0 +1,574 @@
+{
+  "schema": "anvexia/tissues-reference-annotations/v1",
+  "coordinateSpace": "native pixels on 1376x768 masters",
+  "plates": {
+    "sclerenchyma": {
+      "labels": [
+        {
+          "anchor_x": 770,
+          "anchor_y": 350,
+          "en": "Thick lignified secondary wall",
+          "hi": "लिग्निन-युक्त मोटी द्वितीयक भित्ति",
+          "info_en": "Cellulose microfibrils reinforced with lignin make the mature fibre wall hard and rigid.",
+          "info_hi": "लिग्निन से दृढ़ सेल्यूलोज़-सूक्ष्मतंतु परिपक्व तंतु की भित्ति को कठोर और दृढ़ बनाते हैं।"
+        },
+        {
+          "anchor_x": 550,
+          "anchor_y": 480,
+          "en": "Very narrow central lumen",
+          "hi": "अत्यंत संकरी केंद्रीय रिक्तिका",
+          "info_en": "The massive secondary wall leaves only a hairline lumen, unlike a wide thin-walled living cell.",
+          "info_hi": "विशाल द्वितीयक भित्ति के कारण केवल बाल-जैसी संकरी रिक्तिका रहती है; पतली भित्ति वाली जीवित कोशिका में ऐसा नहीं होता।"
+        },
+        {
+          "anchor_x": 545,
+          "anchor_y": 477,
+          "en": "Lamellated wall at a cut end",
+          "hi": "कटे सिरे पर परतदार भित्ति",
+          "info_en": "The transverse cut face reveals concentric wall layers deposited around the shrinking cell cavity.",
+          "info_hi": "अनुप्रस्थ कटा पृष्ठ सिकुड़ती कोशिका-गुहा के चारों ओर जमी भित्ति-परतें दिखाता है।"
+        },
+        {
+          "anchor_x": 950,
+          "anchor_y": 380,
+          "en": "Simple pits in the fibre wall",
+          "hi": "तंतु-भित्ति के सरल छिद्र",
+          "info_en": "Small pit regions interrupt full thickening and mark where adjacent cells once exchanged materials.",
+          "info_hi": "छोटे गर्त-क्षेत्र पूरी मोटाई में व्यवधान डालते हैं और पास की कोशिकाओं के पुराने पदार्थ-विनिमय का संकेत देते हैं।"
+        },
+        {
+          "anchor_x": 210,
+          "anchor_y": 390,
+          "en": "Long tapering fibre tip",
+          "hi": "लंबा नुकीला तंतु-सिरा",
+          "info_en": "Elongated, pointed cells interlock along the organ to resist pulling and bending forces.",
+          "info_hi": "लंबी नुकीली कोशिकाएँ अंग की लंबाई में आपस में जुड़कर खिंचाव और मोड़ का प्रतिरोध करती हैं।"
+        },
+        {
+          "anchor_x": 800,
+          "anchor_y": 470,
+          "en": "Empty fibre dead at maturity",
+          "hi": "परिपक्वता पर मृत रिक्त तंतु",
+          "info_en": "Functional sclerenchyma fibres lose their living contents at maturity; the wall itself provides support.",
+          "info_hi": "कार्यशील दृढ़ोत्तक तंतु परिपक्वता पर जीवित अंतर्वस्तु खो देते हैं; सहारा उनकी शेष भित्ति देती है।"
+        }
+      ],
+      "study": {
+        "en": "Sclerenchyma is the rigid mechanical simple permanent tissue of mature plant organs. This plate emphasises long fibres with pointed interlocking ends and extremely thick, lignified secondary walls. The cut faces are diagnostic: only a very narrow central lumen remains inside each lamellated wall. Small pits preserve limited wall connections, but functional mature fibres are dead and empty. Bundles of these cells strengthen stems, leaf veins, seed coats and nut shells. Unlike collenchyma, the support does not depend on living, flexible corner thickenings.",
+        "hi": "दृढ़ोत्तक परिपक्व पादप-अंगों का कठोर यांत्रिक सरल स्थायी ऊतक है। चित्र में नुकीले आपसी-जुड़ाव वाले लंबे तंतु और अत्यंत मोटी लिग्निन-युक्त द्वितीयक भित्तियाँ स्पष्ट हैं। कटे पृष्ठ पहचान का प्रमुख संकेत हैं: परतदार भित्ति के भीतर केवल बहुत संकरी केंद्रीय रिक्तिका रहती है। छोटे गर्त सीमित भित्ति-संपर्क बनाए रखते हैं, पर परिपक्व कार्यशील तंतु मृत और रिक्त होते हैं। ऐसे तंतु-पुंज तने, पर्ण-शिराएँ, बीजांड-आवरण और कठोर फल-आवरण मजबूत बनाते हैं। यह सहारा जीवित कोशिकाओं की लचीली कोणीय मोटाई पर निर्भर नहीं है।"
+      }
+    },
+    "phloem": {
+      "labels": [
+        {
+          "anchor_x": 650,
+          "anchor_y": 330,
+          "en": "Elongated sieve-tube element",
+          "hi": "लंबा चालनी-नलिका अवयव",
+          "info_en": "Living sieve-tube elements align end to end to form the assimilate-conducting column of phloem.",
+          "info_hi": "जीवित चालनी-नलिका अवयव सिरे से सिरा जुड़कर फ्लोएम का जीवनी-पदार्थ-वाहक स्तंभ बनाते हैं।"
+        },
+        {
+          "anchor_x": 655,
+          "anchor_y": 590,
+          "en": "Transverse sieve plate and pores",
+          "hi": "अनुप्रस्थ चालनी-पट्ट और छिद्र",
+          "info_en": "Perforated end walls connect consecutive sieve-tube elements; the pores allow solution flow along the tube.",
+          "info_hi": "छिद्रयुक्त अंतिम भित्तियाँ क्रमिक अवयवों को जोड़ती हैं और उनके छिद्रों से विलयन प्रवाहित होता है।"
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 335,
+          "en": "Narrow companion cell",
+          "hi": "संकरी सहचर कोशिका",
+          "info_en": "A metabolically active companion cell lies beside each sieve-tube element and supports its loading and maintenance.",
+          "info_hi": "प्रत्येक चालनी-नलिका अवयव के पास चयापचयी सक्रिय सहचर कोशिका उसके भारण और रखरखाव में सहायता करती है।"
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 330,
+          "en": "Companion-cell nucleus",
+          "hi": "सहचर कोशिका का केंद्रक",
+          "info_en": "The prominent nucleus controls the companion cell and supports the enucleate mature sieve-tube element.",
+          "info_hi": "स्पष्ट केंद्रक सहचर कोशिका को नियंत्रित करता है और केंद्रक-रहित परिपक्व चालनी-अवयव को सहारा देता है।"
+        },
+        {
+          "anchor_x": 650,
+          "anchor_y": 350,
+          "en": "Enucleate sieve-tube lumen",
+          "hi": "केंद्रक-रहित चालनी-नलिका रिक्तिका",
+          "info_en": "Mature angiosperm sieve-tube elements lose their nucleus, leaving a low-resistance pathway while retaining living membranes.",
+          "info_hi": "परिपक्व आवृतबीजी चालनी-अवयव केंद्रक खो देते हैं, फिर भी जीवित झिल्ली रखकर कम-बाधा वाला मार्ग बनाते हैं।"
+        },
+        {
+          "anchor_x": 753,
+          "anchor_y": 350,
+          "en": "Plasmodesmatal exchange zone",
+          "hi": "प्लाज़्मोडेस्मेटा विनिमय-क्षेत्र",
+          "info_en": "Cytoplasmic strands across the shared wall couple companion cells metabolically to neighbouring sieve-tube elements.",
+          "info_hi": "साझा भित्ति के साइटोप्लाज़्मी तंतु सहचर कोशिकाओं को पास के चालनी-अवयवों से चयापचयी रूप से जोड़ते हैं।"
+        }
+      ],
+      "study": {
+        "en": "Phloem translocates dissolved food from sources such as photosynthetic leaves to sinks including roots, fruits and growing tips. Its sieve tubes are longitudinal files of living elements joined by transverse perforated sieve plates, not pores scattered over side walls. Mature angiosperm sieve-tube elements lack nuclei; adjacent narrow companion cells retain dense cytoplasm and conspicuous nuclei and support sieve-tube function. Plasmodesmatal connections coordinate exchange across their shared wall. Unrelated generated background debris was removed without altering the central specimen. The plate shows cellular anatomy; whole-plant source-to-sink direction depends on the organ and developmental stage.",
+        "hi": "फ्लोएम प्रकाश-संश्लेषी पत्तियों जैसे स्रोतों से घुला भोजन जड़ों, फलों और बढ़ते शीर्षों जैसे सिंकों तक पहुँचाता है। चालनी-नलिकाएँ अनुप्रस्थ छिद्रयुक्त चालनी-पट्टों से जुड़े जीवित अवयवों की अनुदैर्ध्य पंक्तियाँ हैं; पार्श्व भित्तियों पर बिखरे छिद्र चालनी-पट्ट नहीं होते। परिपक्व आवृतबीजी चालनी-अवयव केंद्रक-रहित होते हैं; पास की संकरी सहचर कोशिकाओं में सघन साइटोप्लाज़्म और स्पष्ट केंद्रक रहता है। साझा भित्ति के प्लाज़्मोडेस्मेटा विनिमय जोड़ते हैं। असंबंधित पृष्ठभूमि-आकृतियाँ हटाई गई हैं, केंद्रीय नमूना अपरिवर्तित है। चित्र कोशिकीय संरचना दिखाता है; स्रोत से सिंक की दिशा अंग और अवस्था पर निर्भर है।"
+      }
+    },
+    "skeletal_muscle": {
+      "labels": [
+        {
+          "anchor_x": 730,
+          "anchor_y": 365,
+          "en": "Peripheral subsarcolemmal nucleus",
+          "hi": "सार्कोलेमा के नीचे परिधीय केंद्रक",
+          "info_en": "Multiple flattened nuclei sit just beneath the fibre membrane, a hallmark of a syncytial skeletal muscle fibre.",
+          "info_hi": "अनेक चपटे केंद्रक तंतु-झिल्ली के ठीक नीचे होते हैं; यह बहुकेंद्रकी कंकाल-पेशी तंतु की पहचान है।"
+        },
+        {
+          "anchor_x": 620,
+          "anchor_y": 295,
+          "en": "Regular light–dark striations",
+          "hi": "नियमित दीप्त–अदीप्त रेखाएँ",
+          "info_en": "Aligned sarcomeres across packed myofibrils produce the repeating transverse banding visible along each fibre.",
+          "info_hi": "सुव्यवस्थित मायोफिब्रिलों में क्रमित सार्कोमियर प्रत्येक तंतु पर दोहराई जाने वाली अनुप्रस्थ रेखाएँ बनाते हैं।"
+        },
+        {
+          "anchor_x": 840,
+          "anchor_y": 285,
+          "en": "Long unbranched cylindrical fibre",
+          "hi": "लंबा अशाखित बेलनाकार तंतु",
+          "info_en": "Each skeletal fibre is a long multinucleate cell formed developmentally by fusion of precursor cells.",
+          "info_hi": "प्रत्येक कंकाल-तंतु पूर्ववर्ती कोशिकाओं के संलयन से बनी लंबी बहुकेंद्रकी कोशिका होती है।"
+        },
+        {
+          "anchor_x": 1115,
+          "anchor_y": 450,
+          "en": "Exposed parallel myofibrils",
+          "hi": "उजागर समांतर मायोफिब्रिल",
+          "info_en": "The pulled-back fibre surface reveals longitudinal contractile fibrils packed within the sarcoplasm.",
+          "info_hi": "खिंची तंतु-सतह सार्कोप्लाज़्म में भरे अनुदैर्ध्य संकुचनशील तंतुकों को दिखाती है।"
+        },
+        {
+          "anchor_x": 610,
+          "anchor_y": 500,
+          "en": "Muscle fascicle bundle",
+          "hi": "पेशी-तंतु पुंज",
+          "info_en": "Many fibres are organised into fascicles wrapped by connective tissue to coordinate force generation.",
+          "info_hi": "अनेक तंतु संयोजी ऊतक में लिपटे पुंज बनाते हैं जिससे बल समन्वित रूप से उत्पन्न होता है।"
+        },
+        {
+          "anchor_x": 85,
+          "anchor_y": 135,
+          "en": "Tendon transmitting muscle force",
+          "hi": "पेशी-बल पहुँचाती पार्श्विका",
+          "info_en": "Dense collagenous tendon anchors the muscle to bone so fibre shortening can move the skeleton.",
+          "info_hi": "सघन कोलेजनी पार्श्विका पेशी को अस्थि से जोड़ती है, जिससे तंतु-संकुचन कंकाल चला सके।"
+        }
+      ],
+      "study": {
+        "en": "Skeletal muscle moves bones under voluntary control. A fascicle contains long, cylindrical, unbranched multinucleate fibres; their many flattened nuclei lie at the periphery immediately beneath the sarcolemma. Parallel myofibrils contain aligned sarcomeres, giving the whole fibre alternating light and dark striations. The exposed fibre at the cutaway edge makes this internal fibrillar organisation visible, while the pale tendon at the end transmits force to bone. This combination distinguishes skeletal muscle from uninucleate central-nucleus smooth cells and from branched cardiac cells joined by intercalated discs.",
+        "hi": "कंकाल-पेशी ऐच्छिक नियंत्रण में अस्थियाँ चलाती है। पेशी-पुंज में लंबे, बेलनाकार, अशाखित बहुकेंद्रकी तंतु होते हैं; अनेक चपटे केंद्रक सार्कोलेमा के ठीक नीचे परिधि पर रहते हैं। समांतर मायोफिब्रिलों के सुव्यवस्थित सार्कोमियर दीप्त और अदीप्त रेखाएँ बनाते हैं। कटे भाग पर खुला तंतु भीतरी तंतुक-विन्यास दिखाता है और सिरे की हल्की पार्श्विका अस्थि तक बल पहुँचाती है। ये लक्षण इसे केंद्रीय एक-केंद्रक वाली चिकनी-पेशी कोशिकाओं तथा अंतःपट्ट-युक्त शाखित हृदय-कोशिकाओं से अलग करते हैं।"
+      }
+    },
+    "anther_culture": {
+      "labels": [
+        {
+          "anchor_x": 1060,
+          "anchor_y": 100,
+          "en": "Flower bud supplying anthers",
+          "hi": "परागकोष देने वाली पुष्प-कलिका",
+          "info_en": "A healthy flower bud at a suitable microspore stage provides sterile material for anther culture.",
+          "info_hi": "उपयुक्त सूक्ष्मबीजाणु-अवस्था की स्वस्थ पुष्प-कलिका परागकोष-संवर्धन के लिए जीवाणुरहित सामग्री देती है।"
+        },
+        {
+          "anchor_x": 245,
+          "anchor_y": 285,
+          "en": "Opened bilobed anther",
+          "hi": "खुला द्विपालीय परागकोष",
+          "info_en": "The anther lobes contain pollen sacs in which haploid microspores develop by meiosis.",
+          "info_hi": "परागकोष-पालियों की परागधानियों में अर्धसूत्रण से गुणसूत्र-आधुनिक लघुबीजाणु बनते हैं।"
+        },
+        {
+          "anchor_x": 230,
+          "anchor_y": 405,
+          "en": "Haploid pollen microspores",
+          "hi": "अगुणित लघुबीजाणु",
+          "info_en": "Immature pollen grains can switch from the gametophytic pathway toward sporophytic development under suitable culture conditions.",
+          "info_hi": "उपयुक्त संवर्धन-दशाओं में अपरिपक्व परागकण युग्मकोद्भिद-मार्ग से हटकर बीजाणुद्भिद-विकास की ओर जा सकते हैं।"
+        },
+        {
+          "anchor_x": 485,
+          "anchor_y": 320,
+          "en": "Callus and embryoid induction",
+          "hi": "कैलस और भ्रूणक-प्रेरण",
+          "info_en": "Dividing microspore-derived cells form an unorganised callus or embryo-like structures on nutrient medium.",
+          "info_hi": "पोषक माध्यम पर विभाजित लघुबीजाणु-जन्य कोशिकाएँ असंगठित कैलस या भ्रूण-सदृश संरचनाएँ बनाती हैं।"
+        },
+        {
+          "anchor_x": 745,
+          "anchor_y": 325,
+          "en": "Regenerating haploid plantlet",
+          "hi": "पुनर्जनित अगुणित पादप-अंकुर",
+          "info_en": "Shoots and roots differentiate from cultured tissue to regenerate a complete plantlet with half the parental sporophytic chromosome number.",
+          "info_hi": "संवर्धित ऊतक से प्ररोह और मूल विभेदित होकर जनक के बीजाणुद्भिद से आधी गुणसूत्र-संख्या वाला पूर्ण अंकुर बनाते हैं।"
+        },
+        {
+          "anchor_x": 890,
+          "anchor_y": 365,
+          "en": "Rooted in-vitro plantlet",
+          "hi": "मूलित अंतःवितर पादप-अंकुर",
+          "info_en": "A sterile gelled nutrient medium supports growth until the young plantlet is ready for gradual acclimatisation.",
+          "info_hi": "जीवाणुरहित जेलीयुक्त पोषक माध्यम धीरे-धीरे बाह्य-अनुकूलन तक युवा अंकुर की वृद्धि को सहारा देता है।"
+        }
+      ],
+      "study": {
+        "en": "This original sequence illustrates the tissue-culture work associated with Sipra Guha Mukherjee and S. C. Maheshwari; it does not depict or invent their portraits. An excised flower bud supplies a bilobed anther with pollen sacs and haploid microspores. Under sterile, suitable nutrient and hormonal conditions, some microspores divide to produce callus or embryoids and then rooted haploid plantlets. Because meiosis has already halved the chromosome number, the regenerated sporophyte is haploid. Subsequent chromosome doubling can produce a homozygous diploid line useful in plant breeding.",
+        "hi": "यह मूल क्रम सिप्रा गुहा मुखर्जी और एस. सी. माहेश्वरी से जुड़े ऊतक-संवर्धन कार्य को दिखाता है; यह उनके चित्र बनाता या प्रस्तुत नहीं करता। पुष्प-कलिका से परागकोष और अगुणित लघुबीजाणुओं वाला द्विपालीय परागकोष लिया जाता है। उपयुक्त जीवाणुरहित पोषक तथा वृद्धि-नियामक दशाओं में कुछ लघुबीजाणु कैलस या भ्रूणक और फिर मूलित अगुणित अंकुर बनाते हैं। अर्धसूत्रण से गुणसूत्र-संख्या पहले ही आधी हो चुकी है, इसलिए पुनर्जनित बीजाणुद्भिद अगुणित होता है। बाद में गुणसूत्र-द्विगुणन से पादप-प्रजनन में उपयोगी समयुग्मजी द्विगुणित वंश मिल सकता है।"
+      }
+    },
+    "botanical_research": {
+      "labels": [
+        {
+          "anchor_x": 655,
+          "anchor_y": 385,
+          "en": "Compound light microscope",
+          "hi": "संयुक्त प्रकाश-सूक्ष्मदर्शी",
+          "info_en": "Objective and eyepiece lenses magnify thin, stained plant sections so cellular tissues can be examined.",
+          "info_hi": "वस्तु-लेंस और नेत्र-लेंस पतले रंजित पादप-अनुभागों को बड़ा करके कोशिकीय ऊतकों के अध्ययन में सहायता करते हैं।"
+        },
+        {
+          "anchor_x": 650,
+          "anchor_y": 455,
+          "en": "Specimen slide on the stage",
+          "hi": "चौराहे पर नमूना-स्लाइड",
+          "info_en": "A very thin mounted section transmits light from below while the stage controls its position.",
+          "info_hi": "पतला आरोपित अनुभाग नीचे का प्रकाश पार करता है और चौराहा उसकी स्थिति नियंत्रित करता है।"
+        },
+        {
+          "anchor_x": 890,
+          "anchor_y": 210,
+          "en": "Illustrative stem cross-section",
+          "hi": "सांकेतिक तना-अनुप्रस्थ काट",
+          "info_en": "The enlarged graphic represents vascular bundles and ground tissue; it is a visualisation aid, not a literal hologram claim.",
+          "info_hi": "बड़ा चित्र संवहन-पुंज और मूलभूत ऊतक दर्शाता है; यह समझाने का सांकेतिक चित्र है, वास्तविक त्रिविम-प्रक्षेपण का दावा नहीं।"
+        },
+        {
+          "anchor_x": 150,
+          "anchor_y": 440,
+          "en": "Living plant reference specimens",
+          "hi": "जीवित पादप संदर्भ-नमूने",
+          "info_en": "Whole specimens link microscopic tissue patterns to the organs from which sections were taken.",
+          "info_hi": "सम्पूर्ण नमूने सूक्ष्म ऊतक-विन्यास को उन अंगों से जोड़ते हैं जिनसे अनुभाग लिए गए हैं।"
+        },
+        {
+          "anchor_x": 1035,
+          "anchor_y": 620,
+          "en": "Comparative botanical notebook",
+          "hi": "तुलनात्मक वानस्पतिक अभिलेख",
+          "info_en": "Labelled drawings and observations let a researcher compare cell organisation across specimens and repeat an investigation.",
+          "info_hi": "नामांकित आरेख और अवलोकन शोधकर्ता को नमूनों की कोशिका-संरचना की तुलना और जाँच-पुनरावृत्ति में सहायता करते हैं।"
+        },
+        {
+          "anchor_x": 430,
+          "anchor_y": 390,
+          "en": "Generic botanist — not a portrait",
+          "hi": "सामान्य वनस्पतिशास्त्री — प्रतिकृति नहीं",
+          "info_en": "This fictional rear-view researcher illustrates botanical method and is not a likeness of B. G. L. Swamy.",
+          "info_hi": "यह काल्पनिक पीठ-दृश्य शोधकर्ता वानस्पतिक विधि दिखाता है; यह बी. जी. एल. स्वामी की प्रतिकृति नहीं है।"
+        }
+      ],
+      "study": {
+        "en": "This scene illustrates how a plant anatomist investigates tissues; the fictional researcher is deliberately shown from behind and is not a portrait of B. G. L. Swamy. Thin sections on microscope slides reveal arrangements that cannot be resolved in a whole stem. Living specimens and a comparative notebook connect magnified observations back to organ structure. The floating stem section is an explanatory graphic, not a claim about equipment used by Swamy. The biographical text supplies the scientist’s actual contribution; this plate supplies only an honest visual of botanical practice.",
+        "hi": "यह दृश्य दिखाता है कि पादप-शारीरिकशास्त्री ऊतकों की जाँच कैसे करता है; काल्पनिक शोधकर्ता को जानबूझकर पीठ से दिखाया गया है और यह बी. जी. एल. स्वामी की प्रतिकृति नहीं है। स्लाइड पर रखे पतले अनुभाग वह विन्यास दिखाते हैं जो पूरे तने में नहीं दिखते। जीवित नमूने और तुलनात्मक अभिलेख सूक्ष्म अवलोकन को अंग-संरचना से जोड़ते हैं। तैरता तना-अनुभाग केवल व्याख्यात्मक चित्र है, स्वामी के उपकरण का दावा नहीं। वैज्ञानिक का वास्तविक योगदान जीवनी-पाठ देता है; यह चित्र केवल वानस्पतिक कार्यविधि दिखाता है।"
+      }
+    },
+    "cork_cambium": {
+      "labels": [
+        {
+          "anchor_x": 320,
+          "anchor_y": 330,
+          "en": "Cracked protective outer bark",
+          "hi": "दरारयुक्त सुरक्षात्मक बाहरी छाल",
+          "info_en": "Weathered dead outer tissues reduce water loss and shield the trunk from mechanical and biological injury.",
+          "info_hi": "जीवन-क्षीण मृत बाहरी ऊतक जल-हानि घटाते हैं और तने को यांत्रिक तथा जैविक क्षति से बचाते हैं।"
+        },
+        {
+          "anchor_x": 470,
+          "anchor_y": 420,
+          "en": "Radial rows of cork cells",
+          "hi": "कोर्क-कोशिकाओं की अरीय पंक्तियाँ",
+          "info_en": "Closely fitted suberised cork cells form a waterproof, insulating part of the periderm.",
+          "info_hi": "पास-पास जुड़ी सुबेरिन-युक्त कोर्क-कोशिकाएँ अबोध-वलय की जलरोधी और ऊष्मारोधी परत बनाती हैं।"
+        },
+        {
+          "anchor_x": 438,
+          "anchor_y": 430,
+          "en": "Cork cambium within the periderm",
+          "hi": "अबोध-वलय के भीतर कोर्क-कैम्बियम",
+          "info_en": "Phellogen is a lateral meristem that produces cork outward and phelloderm inward, replacing ruptured epidermis.",
+          "info_hi": "फेलोजन पार्श्व विभज्योतक है जो बाहर कोर्क और भीतर फेलोडर्म बनाकर फटी बाह्यत्वचा का स्थान लेता है।"
+        },
+        {
+          "anchor_x": 535,
+          "anchor_y": 390,
+          "en": "Secondary phloem region",
+          "hi": "द्वितीयक फ्लोएम-क्षेत्र",
+          "info_en": "Living inner-bark tissues conduct food; damage that removes a complete ring interrupts downward translocation.",
+          "info_hi": "आंतरिक छाल के जीवित ऊतक भोजन ले जाते हैं; पूरा वलय हटने से नीचे की ओर परिवहन रुक जाता है।"
+        },
+        {
+          "anchor_x": 700,
+          "anchor_y": 255,
+          "en": "Deeper vascular cambium",
+          "hi": "गहरा संवहन-कैम्बियम",
+          "info_en": "The highlighted deeper lateral meristem makes secondary xylem inward and secondary phloem outward, increasing girth.",
+          "info_hi": "चिह्नित गहरा पार्श्व विभज्योतक भीतर द्वितीयक जाइलम और बाहर द्वितीयक फ्लोएम बनाकर मोटाई बढ़ाता है।"
+        },
+        {
+          "anchor_x": 650,
+          "anchor_y": 455,
+          "en": "Radial vascular rays",
+          "hi": "अरीय संवहन-पंक्तियाँ",
+          "info_en": "Living rays transport and store materials radially between the conducting regions of a woody stem.",
+          "info_hi": "जीवित अरीय पंक्तियाँ काष्ठीय तने के संवहन-भागों के बीच पदार्थों का अरीय परिवहन और संग्रहण करती हैं।"
+        },
+        {
+          "anchor_x": 700,
+          "anchor_y": 500,
+          "en": "Secondary xylem wood",
+          "hi": "द्वितीयक जाइलम-काष्ठ",
+          "info_en": "Successive xylem increments build the strong inner wood and produce visible annual growth layers in seasonal climates.",
+          "info_hi": "क्रमिक जाइलम-वृद्धि मजबूत आंतरिक काष्ठ बनाती है और मौसमी जलवायु में वार्षिक वलय बनाती है।"
+        }
+      ],
+      "study": {
+        "en": "A woody stem adds girth through lateral meristems, but cork cambium and vascular cambium are different layers. Within the outer periderm, cork cambium or phellogen produces suberised cork outward and phelloderm inward; old outer tissues contribute to protective bark. Deeper down, living secondary phloem conducts food, while vascular cambium adds new phloem outside and secondary xylem wood inside. Radial rays cross the wood. This three-dimensional sector compresses the thin living sheets for visibility: do not confuse the outer cork cambium with the highlighted deeper vascular cambium. Removing a complete bark-and-phloem ring starves roots of transported food.",
+        "hi": "काष्ठीय तना पार्श्व विभज्योतकों से मोटा होता है, पर कोर्क-कैम्बियम और संवहन-कैम्बियम अलग परतें हैं। बाहरी अबोध-वलय में फेलोजन बाहर सुबेरिन-युक्त कोर्क और भीतर फेलोडर्म बनाता है; पुराने बाहरी ऊतक सुरक्षात्मक छाल में शामिल होते हैं। अधिक भीतर जीवित द्वितीयक फ्लोएम भोजन ले जाता है और संवहन-कैम्बियम बाहर फ्लोएम तथा भीतर द्वितीयक जाइलम बनाता है। अरीय पंक्तियाँ काष्ठ को पार करती हैं। त्रिविम-खंड में पतली परतें दृश्यता के लिए संकुचित हैं; बाहरी कोर्क-कैम्बियम को गहरे चिह्नित संवहन-कैम्बियम से न मिलाएँ। पूरा छाल-फ्लोएम वलय हटने से जड़ों तक भोजन नहीं पहुँचता।"
+      }
+    },
+    "hip_ball_socket": {
+      "labels": [
+        {
+          "anchor_x": 690,
+          "anchor_y": 300,
+          "en": "Spherical femoral head",
+          "hi": "गोल ऊर्वस्थि-शीर्ष",
+          "info_en": "The rounded proximal end of the femur forms the ball of the hip’s ball-and-socket joint.",
+          "info_hi": "ऊर्वस्थि का गोल समीपस्थ सिरा नितंब की गोल-खल्ली संधि का गोल भाग बनाता है।"
+        },
+        {
+          "anchor_x": 760,
+          "anchor_y": 305,
+          "en": "Deep acetabular socket",
+          "hi": "गहरा श्रोणि-खल्ल",
+          "info_en": "The cup-shaped acetabulum of the pelvic girdle receives the femoral head and gives stability with mobility.",
+          "info_hi": "श्रोणि-पट्टी का प्याला-सा एक्टाबुलम ऊर्वस्थि-शीर्ष को ग्रहण करके गति के साथ स्थिरता देता है।"
+        },
+        {
+          "anchor_x": 725,
+          "anchor_y": 280,
+          "en": "Smooth articular cartilage",
+          "hi": "चिकनी संधि-उपास्थि",
+          "info_en": "Hydrated hyaline cartilage covers the contacting surfaces and reduces friction during load-bearing movement.",
+          "info_hi": "जलयुक्त कांच-उपास्थि संपर्क-सतहों को ढककर भार-सहन वाली गति में घर्षण घटाती है।"
+        },
+        {
+          "anchor_x": 655,
+          "anchor_y": 395,
+          "en": "Femoral neck outside the socket",
+          "hi": "खल्ल के बाहर ऊर्वस्थि-ग्रीवा",
+          "info_en": "The narrower neck angles away from the acetabular rim, helping permit a useful range of leg movement.",
+          "info_hi": "संकरी ग्रीवा खल्ल-किनारे से कोण बनाकर निकलती है, जिससे पैर की उपयोगी गति-सीमा मिलती है।"
+        },
+        {
+          "anchor_x": 610,
+          "anchor_y": 400,
+          "en": "Reinforcing capsular ligaments",
+          "hi": "मजबूत करती संधि-पट्ट स्नायुबंधनियाँ",
+          "info_en": "Strong ligaments reinforce the capsule and restrain excessive displacement while allowing controlled motion.",
+          "info_hi": "मजबूत स्नायुबंधनियाँ संधि-पट्ट को मजबूत करती हैं और नियंत्रित गति रखते हुए अत्यधिक विस्थापन रोकती हैं।"
+        },
+        {
+          "anchor_x": 650,
+          "anchor_y": 90,
+          "en": "Pelvic girdle bearing body load",
+          "hi": "शरीर-भार सहती श्रोणि-पट्टी",
+          "info_en": "The fused hip bones transfer upper-body weight from the axial skeleton toward the lower limbs.",
+          "info_hi": "संलग्न नितंब-अस्थियाँ ऊपरी शरीर का भार अक्षीय कंकाल से निचले पादों तक पहुँचाती हैं।"
+        }
+      ],
+      "study": {
+        "en": "The hip is the comparison example of a ball-and-socket joint, not the shoulder visual itself. A spherical femoral head fits into the deep acetabulum of the pelvic girdle. Articular cartilage and synovial fluid reduce friction, while a strong capsule and ligaments stabilise this weight-bearing joint. Its rounded geometry permits flexion, extension, abduction, adduction, rotation and circumduction, although the deep socket trades some freedom for stability. Compare this deep hip socket with the shoulder’s shallower glenoid cavity, where stability is lower and range of motion is greater.",
+        "hi": "नितंब गोल-खल्ली संधि का तुलनात्मक उदाहरण है, स्वयं कंधे का चित्र नहीं। गोल ऊर्वस्थि-शीर्ष श्रोणि-पट्टी के गहरे एक्टाबुलम में बैठता है। संधि-उपास्थि और संधि-द्रव घर्षण घटाते हैं, जबकि मजबूत पट्ट और स्नायुबंधनियाँ भार-वहन करती संधि को स्थिर रखती हैं। गोल आकार से मोड़, फैलाव, दूर ले जाना, पास लाना, घूर्णन और वर्तुल-गति संभव है, पर गहरा खल्ल कुछ स्वतंत्रता के बदले स्थिरता देता है। इसकी तुलना कंधे के उथले ग्लीनॉयड खल्ल से करें, जहाँ स्थिरता कम और गति-परास अधिक है।"
+      }
+    },
+    "skull_sutures": {
+      "labels": [
+        {
+          "anchor_x": 585,
+          "anchor_y": 255,
+          "en": "Interlocking cranial suture",
+          "hi": "आपस में जुड़ती कपालीय सीवन",
+          "info_en": "Saw-toothed bony margins interdigitate tightly across a thin fibrous joint between skull bones.",
+          "info_hi": "आरी-दाँत जैसे अस्थि-किनारे कपालीय अस्थियों के बीच पतली तंतुमय संधि में कसकर जुड़ते हैं।"
+        },
+        {
+          "anchor_x": 500,
+          "anchor_y": 570,
+          "en": "Lambdoid suture at the back",
+          "hi": "पीछे लैम्ब्डॉयड सीवन",
+          "info_en": "This posterior suture joins the occipital bone with the two parietal bones across the back of the vault.",
+          "info_hi": "यह पश्चीय सीवन पश्चकपाल अस्थि को दोनों पार्श्वकपाल अस्थियों से कपाल के पिछले भाग में जोड़ती है।"
+        },
+        {
+          "anchor_x": 705,
+          "anchor_y": 365,
+          "en": "Adjacent cranial bone plate",
+          "hi": "पास की कपालीय अस्थि-पट्ट",
+          "info_en": "Broad curved cranial bones meet edge to edge rather than bending around a movable joint cavity.",
+          "info_hi": "चौड़ी वक्र कपालीय अस्थियाँ चल संधि-गुहा के बजाय किनारे से किनारा मिलती हैं।"
+        },
+        {
+          "anchor_x": 900,
+          "anchor_y": 220,
+          "en": "Thin fibrous fixed-joint seam",
+          "hi": "पतली तंतुमय अचल-संधि रेखा",
+          "info_en": "Dense fibrous connective tissue unites the suture margins and permits no deliberate movement in the mature skull.",
+          "info_hi": "सघन तंतुमय संयोजी ऊतक सीवन-किनारों को जोड़ता है और परिपक्व कपाल में स्वेच्छा से गति नहीं देता।"
+        },
+        {
+          "anchor_x": 800,
+          "anchor_y": 430,
+          "en": "Rigid protective cranial vault",
+          "hi": "दृढ़ सुरक्षात्मक कपाल-कूप",
+          "info_en": "Together the curved plates and fixed sutures form a strong case that protects the brain from mechanical injury.",
+          "info_hi": "वक्र पट्ट और अचल सीवनें मिलकर मस्तिष्क की यांत्रिक क्षति से रक्षा करने वाला मजबूत आवरण बनाती हैं।"
+        }
+      ],
+      "study": {
+        "en": "Fixed joints in the mature skull are sutures, not miniature hinge or ball-and-socket joints. Broad cranial plates meet along saw-toothed margins that interlock across a thin layer of dense fibrous connective tissue. The posterior lambdoid seam and neighbouring sutures hold the vault together without an articular cavity or deliberate movement. Their rigidity protects the brain while distributing mechanical forces across the curved shell. During fetal development and infancy, wider membranous gaps allow birth and brain growth; those fontanelles later ossify as the skull matures.",
+        "hi": "परिपक्व कपाल की अचल संधियाँ सीवनें हैं, छोटे कब्जे या गोल-खल्ल नहीं। चौड़ी कपालीय पट्टें आरी-दाँत जैसे किनारों से मिलती हैं जो पतली सघन तंतुमय संयोजी परत में कसकर जुड़ते हैं। पिछली लैम्ब्डॉयड और पास की सीवनें संधि-गुहा या स्वेच्छा-गति के बिना कपाल-कूप जोड़े रखती हैं। दृढ़ता मस्तिष्क की रक्षा करती है और यांत्रिक बल वक्र खोल में बाँटती है। शिशु-विकास में चौड़े झिल्लीदार स्थान जन्म और मस्तिष्क-वृद्धि देते हैं; परिपक्वता पर वे अस्थि-रूपित होते हैं।"
+      }
+    },
+    "indian_dance": {
+      "labels": [
+        {
+          "anchor_x": 710,
+          "anchor_y": 160,
+          "en": "Controlled head and neck turn",
+          "hi": "नियंत्रित सिर और ग्रीवा-घुमाव",
+          "info_en": "Coordinated neck movements frame facial expression while cervical joints guide the head safely.",
+          "info_hi": "समन्वित ग्रीवा-गतियाँ मुखाभिनय को सजाती हैं और ग्रीवा-संधियाँ सिर को सुरक्षित दिशा देती हैं।"
+        },
+        {
+          "anchor_x": 790,
+          "anchor_y": 210,
+          "en": "Mobile shoulder joint",
+          "hi": "गतिशील कंधा-संधि",
+          "info_en": "Ball-and-socket geometry allows the arm to lift and rotate through expressive dance lines.",
+          "info_hi": "गोल-खल्ल संरचना भुजा को अभिव्यंजक नृत्य-रेखाओं में उठाने और घुमाने देती है।"
+        },
+        {
+          "anchor_x": 515,
+          "anchor_y": 245,
+          "en": "Elbow extending in one plane",
+          "hi": "एक तल में फैलती कोहनी",
+          "info_en": "The elbow behaves mainly as a hinge, changing arm shape through flexion and extension.",
+          "info_hi": "कोहनी मुख्यतः कब्जे की तरह मोड़ और फैलाव से भुजा का आकार बदलती है।"
+        },
+        {
+          "anchor_x": 420,
+          "anchor_y": 250,
+          "en": "Wrist and finger articulation",
+          "hi": "कलाई और उँगली-संयोजन",
+          "info_en": "Small coordinated joints shape the hand gesture; avoid forcing any gesture beyond a comfortable range.",
+          "info_hi": "छोटे समन्वित जोड़ हस्त-मुद्रा बनाते हैं; किसी मुद्रा को सुविधाजनक सीमा से आगे बलपूर्वक न बढ़ाएँ।"
+        },
+        {
+          "anchor_x": 765,
+          "anchor_y": 430,
+          "en": "Hip rotation in the stance",
+          "hi": "मुद्रा में नितंब-संयोजन",
+          "info_en": "Ball-and-socket hips orient the thighs outward while muscles actively support the lowered stance.",
+          "info_hi": "गोल-खल्ल नितंब जाँघों को बाहर की ओर मोड़ते हैं और पेशियाँ नीची मुद्रा को सक्रिय सहारा देती हैं।"
+        },
+        {
+          "anchor_x": 855,
+          "anchor_y": 535,
+          "en": "Flexed knee bearing load",
+          "hi": "भार सहता मुड़ा घुटना",
+          "info_en": "Hinge-like knee flexion lowers the centre of mass; alignment over the feet and gradual conditioning protect the joint.",
+          "info_hi": "कब्जा-सदृश घुटना-मोड़ गुरुत्व-केंद्र नीचे लाता है; पैरों के अनुरूप संरेखण और क्रमिक अभ्यास संधि बचाते हैं।"
+        },
+        {
+          "anchor_x": 805,
+          "anchor_y": 680,
+          "en": "Ankle and foot balance",
+          "hi": "टखना और पैर का संतुलन",
+          "info_en": "Ankle joints and foot muscles adjust continuously to keep the turned-out half-sitting posture balanced.",
+          "info_hi": "टखने के जोड़ और पाद-पेशियाँ बाहर मुड़ी अर्ध-बैठक मुद्रा में लगातार संतुलन बनाए रखते हैं।"
+        }
+      ],
+      "study": {
+        "en": "This original illustrative Bharatanatyam-inspired half-sitting stance links visible dance posture to joint mechanics; it is not a documentary portrait or a catalogue of every Indian classical and folk form. The head turns at the neck, shoulders rotate the arms, elbows hinge, and small wrist and finger joints shape a gesture. Outward-oriented ball-and-socket hips position the thighs while flexed knees and adjusting ankles maintain balance. Muscles, tendons and ligaments must cooperate actively around every highlighted joint. Safe practice uses gradual conditioning, aligned knees and pain-free ranges rather than forcing extreme flexibility.",
+        "hi": "यह मूल भरतनाट्यम-प्रेरित अर्ध-बैठक मुद्रा नृत्य-भंगिमा को संधि-गति से जोड़ती है; यह किसी व्यक्ति का वृत्तचित्र या सभी भारतीय शास्त्रीय और लोकनृत्यों की सूची नहीं है। ग्रीवा सिर मोड़ती है, कंधे भुजाएँ घुमाते हैं, कोहनियाँ कब्जे की तरह चलती हैं और कलाई-उँगली के जोड़ मुद्रा बनाते हैं। बाहर मुड़े गोल-खल्ल नितंब जाँघें रखते हैं और मुड़े घुटने तथा समायोजित टखने संतुलन बनाते हैं। प्रत्येक जोड़ पर पेशी, पार्श्विका और स्नायुबंधनी सहयोग करते हैं। सुरक्षित अभ्यास क्रमिक तैयारी, सुसंरेखित घुटनों और दर्दरहित गति-सीमा पर आधारित है।"
+      }
+    },
+    "smooth_muscle": {
+      "labels": [
+        {
+          "anchor_x": 720,
+          "anchor_y": 330,
+          "en": "Spindle-shaped smooth muscle cell",
+          "hi": "वर्काकार चिकनी-पेशी कोशिका",
+          "info_en": "Each uninucleate cell is broad in the middle and tapers toward both ends to pack into a contractile sheet.",
+          "info_hi": "प्रत्येक एक-केंद्रक कोशिका बीच में चौड़ी और दोनों सिरों पर नुकीली होकर संकुचनशील परत में जुड़ती है।"
+        },
+        {
+          "anchor_x": 795,
+          "anchor_y": 420,
+          "en": "Single central elongated nucleus",
+          "hi": "एकल केंद्रीय लंबा केंद्रक",
+          "info_en": "One centrally placed cigar-shaped nucleus distinguishes an isolated smooth cell from a multinucleate skeletal fibre.",
+          "info_hi": "केंद्र में एक सिगार-आकार केंद्रक चिकनी कोशिका को बहुकेंद्रकी कंकाल-तंतु से अलग करता है।"
+        },
+        {
+          "anchor_x": 985,
+          "anchor_y": 300,
+          "en": "Tapered interdigitating cell end",
+          "hi": "पास की कोशिका में जुड़ता नुकीला सिरा",
+          "info_en": "Narrow tapered ends overlap neighbouring cells so force can be transmitted through the tissue layer.",
+          "info_hi": "संकरी नुकीले सिरे पास की कोशिकाओं से ओवरलैप करके ऊतक-परत में बल पहुँचाते हैं।"
+        },
+        {
+          "anchor_x": 590,
+          "anchor_y": 250,
+          "en": "Unstriated smooth cytoplasm",
+          "hi": "अरेखित चिकना साइटोप्लाज़्म",
+          "info_en": "Contractile filaments are not arranged in transversely aligned sarcomeres, so no regular cross-striations appear.",
+          "info_hi": "संकुचनशील तंतुक अनुप्रस्थ क्रमित सार्कोमियर में नहीं रहते, इसलिए नियमित अनुप्रस्थ रेखाएँ नहीं दिखतीं।"
+        },
+        {
+          "anchor_x": 450,
+          "anchor_y": 480,
+          "en": "Closely packed involuntary sheet",
+          "hi": "पास-पास जुड़ी अनैच्छिक परत",
+          "info_en": "Sheets of smooth cells line hollow organs and contract involuntarily to propel contents or regulate diameter.",
+          "info_hi": "चिकनी कोशिकाओं की परतें खोखले अंगों की आस्तर बनाती हैं और अनैच्छिक संकुचन से अंतर्वस्तु चलाती या व्यास घटाती-बढ़ाती हैं।"
+        },
+        {
+          "anchor_x": 1180,
+          "anchor_y": 565,
+          "en": "Oblique cut faces of tapered cells",
+          "hi": "नुकीली कोशिकाओं के तिरछे कटे पृष्ठ",
+          "info_en": "Because spindle cells are cut at different distances from their centres, their sectional profiles vary in size and shape.",
+          "info_hi": "वर्काकार कोशिकाएँ केंद्र से अलग दूरियों पर कटती हैं, इसलिए उनके अनुभागीय आकार और आकार-स्तर भिन्न दिखते हैं।"
+        }
+      ],
+      "study": {
+        "en": "Smooth muscle consists of separate spindle-shaped cells, each with one central elongated nucleus and no visible striations. Unlike a skeletal muscle fibre, a smooth cell is not a giant multinucleate syncytium; unlike cardiac muscle, it does not form a branched striated network with intercalated discs. Overlapping tapered ends pack the cells into sheets in walls of the digestive tract, blood vessels and other hollow organs. Involuntary contractions move food by peristalsis or adjust vessel diameter. The cutaway edge is a sectional view of this tissue sheet, not a tendon or an attached skeletal muscle.",
+        "hi": "चिकनी-पेशी अलग वर्काकार कोशिकाओं से बनती है; प्रत्येक में केंद्र पर एक लंबा केंद्रक होता है और रेखाएँ नहीं दिखतीं। कंकाल-तंतु के विपरीत चिकनी कोशिका विशाल बहुकेंद्रकी संयुक्त-कोशिका नहीं है; हृदय-पेशी के विपरीत यह अंतःपट्ट-युक्त शाखित रेखित जाल नहीं बनाती। ओवरलैप करते नुकीले सिरे पाचन-नाल, रक्त-वाहिकाओं और अन्य खोखले अंगों की भित्ति में परतें बनाते हैं। अनैच्छिक संकुचन क्रमाकुंचन से भोजन चलाता या वाहिका-व्यास बदलता है। किनारे की काट इस ऊतक-परत का अनुभाग है, पार्श्विका या जुड़ी कंकाल-पेशी नहीं।"
+      }
+    }
+  }
+}

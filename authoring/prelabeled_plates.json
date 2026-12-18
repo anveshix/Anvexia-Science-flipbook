@@ -793,6 +793,50 @@
           "info_hi": "जीन-स्थानांतरण: “क्राउन गैल रोग और उसका उपयोग” चित्र का अंकित भाग। सांकेतिक चित्र, पैमाने पर नहीं।"
         }
       ]
+    },
+    "rx/c9_tissues_diag_05_epithelial_types.webp": {
+      "evidence": "Intrinsic printed English text is required for this data table/graph/numbered pose sequence; bilingual figure study remains external.",
+      "sha256": "564603988be3f2bad298e1e5e3f6293085c03ce35be42add725929334bc96e50",
+      "archivedRuntimeLabels": [],
+      "sourceSvg": "authoring/tissues_diagrams/epithelial_types.svg",
+      "sourceSvgSha256": "eaff35a54e228146d29d9722ed6a4ab5368996f865136f19624bd5c4b3509e34",
+      "embeddedFonts": [
+        "vendor/diagram-sans-regular.woff2",
+        "vendor/diagram-sans-bold.woff2"
+      ]
+    },
+    "rx/c9_tissues_diag_14_carrot_culture_conditions.webp": {
+      "evidence": "Intrinsic printed English text is required for this data table/graph/numbered pose sequence; bilingual figure study remains external.",
+      "sha256": "da61fea33e787b8c3b67598a7b9bbfc370134d0047996389e71fda8ec6366ffe",
+      "archivedRuntimeLabels": [],
+      "sourceSvg": "authoring/tissues_diagrams/carrot_culture_conditions.svg",
+      "sourceSvgSha256": "727da0291badb30d78cf4b08be4ac1dc5e9697874a0b8be70f4ff6d1c79008e4",
+      "embeddedFonts": [
+        "vendor/diagram-sans-regular.woff2",
+        "vendor/diagram-sans-bold.woff2"
+      ]
+    },
+    "rx/c9_tissues_diag_16_onion_root_graph.webp": {
+      "evidence": "Intrinsic printed English text is required for this data table/graph/numbered pose sequence; bilingual figure study remains external.",
+      "sha256": "697b58027eaf702cea7360264221c215104b66795fcd8fcc775148c7f69ecde0",
+      "archivedRuntimeLabels": [],
+      "sourceSvg": "authoring/tissues_diagrams/onion_root_graph.svg",
+      "sourceSvgSha256": "0ebe8bcc75b35a69530f22912a0e6d29953b7d823207ad7cfd52c448d9983a83",
+      "embeddedFonts": [
+        "vendor/diagram-sans-regular.woff2",
+        "vendor/diagram-sans-bold.woff2"
+      ]
+    },
+    "rx/c9_tissues_diag_17_surya_namaskar.webp": {
+      "evidence": "Intrinsic printed English text is required for this data table/graph/numbered pose sequence; bilingual figure study remains external.",
+      "sha256": "b1f780d355ba43f07cdf28d083db1171246d89a7c4957f6ce12566fa72819ed4",
+      "archivedRuntimeLabels": [],
+      "sourceSvg": "authoring/tissues_diagrams/surya_namaskar.svg",
+      "sourceSvgSha256": "22f7dc6d28a601f24a2ea7f9a32414e181058b5402a6f61877b7c6c6ba3c6d52",
+      "embeddedFonts": [
+        "vendor/diagram-sans-regular.woff2",
+        "vendor/diagram-sans-bold.woff2"
+      ]
     }
   }
 }

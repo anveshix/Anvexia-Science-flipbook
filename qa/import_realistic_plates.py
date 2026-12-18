@@ -18,12 +18,14 @@ spec.loader.exec_module(mod)
 actual = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
 local = json.loads((ROOT / "src/local_illustrations.json").read_text(encoding="utf-8"))
 chapter, section = "c9_exploration", "1.1"
-local_file = local["assets"][chapter][section][0]
-studio_file = "rx/science_observation_patterns.webp"
+active_files = {f for sections in actual["assets"].values() for files in sections.values() for f in files}
+local_file = next(f for f in sorted(f for ss in local["assets"].values() for files in ss.values() for f in files)
+                  if f in active_files and f in actual["credits"])
+studio_file = "rx/c9_tissues_ref_11_botanical_research.webp"
 native_file = "rx/c9_tissues_fig3_15_musculoskeletal.png"
 retired_file = "rx/c9_tissues_3_4_fig34_annual_rings.webp"
 _fx = json.loads((ROOT / "qa/fixtures/import_plate_fixtures.json").read_text(encoding="utf-8"))
-held_native = _fx["heldNative"]  # the real NCERT mirror files were deleted from disk (2026-12-17); synthetic bytes below
+held_native = _fx["heldNative"]  # real NCERT mirror files were deleted in the December 2026 cleanup; synthetic bytes below
 assert studio_file in actual["assets"][chapter][section]
 help_run = subprocess.run([sys.executable, str(ROOT / "tools/import_realistic_plates.py"), "--help"],
                           capture_output=True, text=True)
@@ -85,8 +87,8 @@ with tempfile.TemporaryDirectory() as tmp:
                     native_file: held_native["credit"]},
         "figureStudy": {native_file: held_native["study"]},
         "plateMeta": {
-            local_file: {"width": 1408, "height": 768, "format": "webp", "labelWidth": 1408, "labelHeight": 768},
-            studio_file: {"width": 1408, "height": 768, "format": "webp", "labelWidth": 1408, "labelHeight": 768},
+            local_file: dict(actual["plateMeta"][local_file]),
+            studio_file: dict(actual["plateMeta"][studio_file]),
             native_file: held_native["plateMeta"],
         },
         "retiredPlates": {retired_file: {
@@ -121,7 +123,7 @@ with tempfile.TemporaryDirectory() as tmp:
     baseline["labels"][imported_file] = imported_specs
     baseline["credits"][imported_file] = mod.UPSTREAM_RIGHTS_NOTICE
     baseline["plateMeta"][imported_file] = {"width": imported_w, "height": imported_h, "format": "webp",
-                                            "labelWidth": 1408, "labelHeight": 768}
+                                            "labelWidth": imported_w, "labelHeight": imported_h}
     mod.OUT_JSON.write_text(json.dumps(baseline), encoding="utf-8")
     before = tree_hashes(project)
     for _ in range(2):
@@ -156,9 +158,10 @@ with tempfile.TemporaryDirectory() as tmp:
     changed_labels["class9/biology"]["test"]["marks"][0]["en"] = "Changed upstream label"
     write_upstream(changed_labels)
     assert_refused("labelDrift", imported_file)
-    collision = {"class9/biology": {"science_observation_patterns": data["class9/biology"]["test"]}}
+    collision_key = Path(studio_file).stem
+    collision = {"class9/biology": {collision_key: data["class9/biology"]["test"]}}
     write_upstream(collision)
-    mod.MAP = {chapter: {section: ["class9/biology/science_observation_patterns"]}}
+    mod.MAP = {chapter: {section: ["class9/biology/" + collision_key]}}
     assert_refused("filenameCollisions", studio_file)
 
     # Bootstrap is still available for a new register, is idempotent, and never overwrites collisions.

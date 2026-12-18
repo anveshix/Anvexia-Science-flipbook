@@ -1,0 +1,99 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "tissues-visual-upgrade-005-ai",
+  "chapter": "c9_tissues",
+  "generator": "One original AI teaching illustration created to directly correct the user's reported unchanged section 3.2 preview; this builder makes no generation calls.",
+  "normalizer": "tools/build_tissues_visual_upgrade_005.py",
+  "generationBudget": {
+    "userAuthorizedSectionImages": 1,
+    "generatedOutputs": 1,
+    "technicalCandidatesIntegrated": 1,
+    "detailGateHolds": 0
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Ignored original and normalized PNG review masters; tracked lossless VP8L, source/normalized hashes, decoded RGB/RGBA hashes, and deterministic contain/edge-padding geometry provide reproducibility evidence."
+  },
+  "artDirection": "High-detail synthetic comparison of a photosynthetic plant leaf tissue/cell with a contractile animal skeletal-muscle tissue/fibre. These are representative examples, not universal cell types, actual micrographs, clinical specimens, diagnostic images, or medical advice. No textbook artwork or third-party art was copied.",
+  "syllabusReference": "NCERT Class IX Science Chapter 3 Tissues, section 3.2 Why plant and animal tissues differ: concepts only; no NCERT artwork or specimen image copied.",
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "minimumInformativeTileLaplacianMedian": 900,
+    "minimumInformativeTileLaplacianP25": 300,
+    "minimumInformativeTiles": 40,
+    "note": "Generated textured biology teaching plates are center-cropped to the standard 1376x768 reader canvas and downsampled only; native-detail floor is median >=900 and p25 >=300 over >=40 informative tiles.",
+    "metric": "Pillow RGB -> LANCZOS resize to 704px width -> ITU-R 601 luma; 32x32 informative tiles (luma stddev >=8); 4-neighbour Laplacian variance",
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "profile": "textured-generated-v1"
+  },
+  "review": {
+    "agentVisualScreen": "COMPLETE_ONE_CORRECTIVE_CANDIDATE_SCREENED_FOR_OBVIOUS_RENDERING_OR_ANATOMY_DEFECTS",
+    "screenLimitation": "Visual screening is not independent scientific, clinical, or teacher validation; the plate is synthetic.",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_AI_ASSET_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "id": "31",
+      "key": "plant_animal_histology",
+      "annotationKey": "plant_animal_histology",
+      "subject": "plant_vs_animal_tissues",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_005/source/plant_animal_tissue.png",
+      "originMasterSha256": "7bf35c9ab38521da0e7a53915608d59ad2537f0f94f0dab31ce317bbbada7b39",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "master": "assets/2d/gen/tissues_visual_upgrade_005/final/plant_animal_histology.png",
+      "masterSha256": "e048b89d962c37065b715e930e9371309fa960805bc52d084d5cab76ddd105b1",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_31_plant_animal_histology.webp",
+      "sha256": "6febffc35504a43df2733d90c6552c8a3220e91a31c4805fbd07a12c881776cc",
+      "bytes": 1525544,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "8f362e6fc3226c2e0d08ff8c7512173c1904a5464e45d03ebc47df262c80b756",
+      "decodedRgbaSha256": "7546b8090bcfde609ac1c700ae4a3f44be547a9f1de444a1f32f55987f712ed7",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "RGB conversion; proportional LANCZOS downsample to standard 1376x768 reader canvas; nearest-edge padding only; no crop, stretch, upscaling, sharpening, or painting; lossless-VP8L",
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 235,
+          "laplacianMedian": 3612.0,
+          "laplacianP25": 1677.6
+        }
+      }
+    }
+  ]
+}

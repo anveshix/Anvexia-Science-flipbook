@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The 36 NCERT-mirror Tissues plates were deleted from disk (2026-12-17).
+"""The 36 NCERT-mirror Tissues plates were deleted in the December 2026 cleanup.
 
 The authoring register (authoring/tissues_native_plates.json) is kept as a text
 record of the historical 36 plates / 175 pins only. This gate guarantees that the

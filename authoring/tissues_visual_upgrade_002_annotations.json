@@ -1,0 +1,190 @@
+{
+  "schema": "anvexia/tissues-reference-annotations/v1",
+  "coordinateSpace": "native pixels on 1376x768 masters",
+  "plates": {
+    "epithelial_histology": {
+      "labels": [
+        {
+          "anchor_x": 680,
+          "anchor_y": 210,
+          "en": "Ciliated apical surface",
+          "hi": "पक्ष्माभी शीर्षीय सतह",
+          "info_en": "The fine cilia project from the exposed apical edge; their coordinated beating moves mucus and trapped particles along this airway lining.",
+          "info_hi": "सूक्ष्म पक्ष्माभ खुले शीर्षीय किनारे से निकलते हैं; उनका समन्वित स्पंदन श्वसन-पथ की परत पर श्लेष्मा और फँसे कणों को आगे बढ़ाता है।"
+        },
+        {
+          "anchor_x": 220,
+          "anchor_y": 285,
+          "en": "Mucus-secreting goblet cell",
+          "hi": "श्लेष्मा-स्रावी प्यालिका कोशिका",
+          "info_en": "Pale goblet cells release mucus onto the airway surface, where cilia help carry trapped dust and microbes away.",
+          "info_hi": "हल्की प्यालिका कोशिकाएँ श्वसन-पथ की सतह पर श्लेष्मा छोड़ती हैं; पक्ष्माभ उसमें फँसी धूल और सूक्ष्मजीवों को हटाने में सहायता करते हैं।"
+        },
+        {
+          "anchor_x": 770,
+          "anchor_y": 360,
+          "en": "Tall columnar epithelial cells",
+          "hi": "लंबी स्तंभाकार उपकला कोशिकाएँ",
+          "info_en": "Closely packed columnar cells form the lining; their nuclei lie at different heights in this pseudostratified appearance.",
+          "info_hi": "पास-पास लगी स्तंभाकार कोशिकाएँ आवरण बनाती हैं; इस आभासी-स्तरीय रूप में उनके केंद्रक अलग-अलग ऊँचाइयों पर दिखते हैं।"
+        },
+        {
+          "anchor_x": 770,
+          "anchor_y": 640,
+          "en": "Underlying connective tissue",
+          "hi": "अधोस्थित संयोजी ऊतक",
+          "info_en": "The looser supporting tissue beneath the epithelial lining contains cells and extracellular matrix; it is not a second epithelial layer.",
+          "info_hi": "उपकला-आवरण के नीचे का ढीला सहायक ऊतक कोशिकाओं और बाह्यकोशिकीय आधात्री से बना है; यह दूसरी उपकला-परत नहीं है।"
+        }
+      ],
+      "study": {
+        "en": "This AI-generated histology-style illustration is a teaching reference, not a clinical micrograph. It depicts a ciliated columnar airway lining: tall epithelial cells form the surface, pale goblet cells secrete mucus, and apical cilia help move mucus and trapped particles. The nuclei occupy different heights, giving a pseudostratified appearance, while connective tissue lies beneath the lining. It is one specialised epithelial example, not a complete survey of all epithelial types or a scale-calibrated specimen.",
+        "hi": "यह एआई-निर्मित ऊतक-अनुभाग शैली का शिक्षण-चित्र है, चिकित्सीय सूक्ष्मचित्र नहीं। इसमें पक्ष्माभी स्तंभाकार श्वसन-मार्ग का आवरण दिखाया गया है: लंबी उपकला कोशिकाएँ सतह बनाती हैं, हल्की प्यालिका कोशिकाएँ श्लेष्मा स्रावित करती हैं और शीर्षीय पक्ष्माभ श्लेष्मा व फँसे कणों को आगे बढ़ाते हैं। केंद्रकों की अलग-अलग ऊँचाई आभासी-स्तरीय रूप देती है, जबकि आवरण के नीचे संयोजी ऊतक है। यह उपकला का एक विशिष्ट उदाहरण है, सभी प्रकारों का सर्वेक्षण या माप-अंशांकित नमूना नहीं।"
+      }
+    },
+    "neuron_histology": {
+      "labels": [
+        {
+          "anchor_x": 690,
+          "anchor_y": 300,
+          "en": "Neuron cell body (soma)",
+          "hi": "न्यूरॉन का कोशिका-काय",
+          "info_en": "The soma contains most of the neuron's cytoplasm and supports its metabolism while incoming signals are integrated.",
+          "info_hi": "कोशिका-काय में न्यूरॉन का अधिकांश कोशिकाद्रव्य होता है; यह उपापचय को सहारा देता और आने वाले संकेतों के समाकलन में भाग लेता है।"
+        },
+        {
+          "anchor_x": 700,
+          "anchor_y": 350,
+          "en": "Nucleus within the soma",
+          "hi": "कोशिका-काय के भीतर केंद्रक",
+          "info_en": "The prominent nucleus contains the neuron's genetic material; the surrounding stained soma is the cell body, not an axon.",
+          "info_hi": "स्पष्ट केंद्रक में न्यूरॉन का आनुवंशिक पदार्थ रहता है; उसके चारों ओर रंजित कोशिका-काय है, अक्षतंतु नहीं।"
+        },
+        {
+          "anchor_x": 450,
+          "anchor_y": 160,
+          "en": "Branching neuronal processes",
+          "hi": "शाखित तंत्रिका-प्रवर्ध",
+          "info_en": "The illustrated processes extend from the cell body; this view does not reliably distinguish every dendrite from the axon.",
+          "info_hi": "चित्रित प्रवर्ध कोशिका-काय से निकलते हैं; इस दृश्य से प्रत्येक द्रुमिका और अक्षतंतु को विश्वसनीय रूप से अलग नहीं पहचाना जा सकता।"
+        },
+        {
+          "anchor_x": 1100,
+          "anchor_y": 580,
+          "en": "Surrounding nervous tissue",
+          "hi": "आसपास का तंत्रिका ऊतक",
+          "info_en": "Smaller stained cells and fine processes fill the field around the large neuron; the generated image is illustrative rather than diagnostic.",
+          "info_hi": "बड़े न्यूरॉन के आसपास छोटे रंजित कोशिकाएँ और सूक्ष्म प्रवर्ध क्षेत्र भरते हैं; यह निर्मित चित्र उदाहरणार्थ है, निदान हेतु नहीं।"
+        }
+      ],
+      "study": {
+        "en": "This AI-generated histology-style illustration is an educational reference, not a real tissue slide. A large neuron cell body contains a prominent nucleus and gives rise to branching processes that connect it with other parts of nervous tissue. The image supports recognition of the soma and its extensions; it does not establish a measured scale or reliably identify every process as dendrite or axon. Neurons receive and conduct electrical signals, while specialised junctions communicate with other neurons, muscles or glands.",
+        "hi": "यह एआई-निर्मित ऊतक-अनुभाग शैली का शैक्षिक संदर्भ है, वास्तविक ऊतक-स्लाइड नहीं। बड़े न्यूरॉन कोशिका-काय में स्पष्ट केंद्रक है और उससे शाखित प्रवर्ध निकलते हैं जो इसे तंत्रिका ऊतक के अन्य भागों से जोड़ते हैं। चित्र कोशिका-काय और उसके विस्तार पहचानने में सहायक है; यह माप-अंशांकित पैमाना नहीं देता और हर प्रवर्ध को द्रुमिका या अक्षतंतु के रूप में विश्वसनीय ढंग से निश्चित नहीं करता। न्यूरॉन विद्युत संकेत ग्रहण और संचारित करते हैं; विशेष संधियाँ अन्य न्यूरॉन, पेशी या ग्रंथि से संवाद करती हैं।"
+      }
+    },
+    "smooth_muscle_histology": {
+      "labels": [
+        {
+          "anchor_x": 690,
+          "anchor_y": 420,
+          "en": "Elongated smooth muscle cells",
+          "hi": "लंबी तकुआकार चिकनी-पेशी कोशिकाएँ",
+          "info_en": "Smooth muscle cells taper at both ends and align in sheets within the walls of many hollow organs.",
+          "info_hi": "चिकनी-पेशी कोशिकाएँ दोनों सिरों पर पतली होती हैं और अनेक खोखले अंगों की भित्तियों में परतों के रूप में व्यवस्थित रहती हैं।"
+        },
+        {
+          "anchor_x": 830,
+          "anchor_y": 320,
+          "en": "Single central elongated nucleus",
+          "hi": "एक केंद्रीय लंबाकार केंद्रक",
+          "info_en": "Each smooth muscle cell typically has one centrally placed nucleus, unlike the many peripheral nuclei of a skeletal fibre.",
+          "info_hi": "प्रत्येक चिकनी-पेशी कोशिका में सामान्यतः एक केंद्रीय केंद्रक होता है; कंकालीय तंतु के अनेक परिधीय केंद्रकों से यह अलग है।"
+        },
+        {
+          "anchor_x": 510,
+          "anchor_y": 550,
+          "en": "Non-striated contractile tissue",
+          "hi": "अरेखित संकुचनशील ऊतक",
+          "info_en": "The fibres lack the repeating light–dark bands seen in striated skeletal and cardiac muscle; smooth muscle contracts involuntarily.",
+          "info_hi": "इन तंतुओं में रेखित कंकालीय और हृदय-पेशी जैसी दोहराती दीप्त–अदीप्त पट्टियाँ नहीं हैं; चिकनी-पेशी अनैच्छिक रूप से सिकुड़ती है।"
+        }
+      ],
+      "study": {
+        "en": "This AI-generated histology-style image is a learning illustration, not an actual diagnostic micrograph. It shows elongated, tapering smooth muscle cells with centrally placed nuclei and no regular transverse striations. Smooth muscle forms sheets in the walls of organs such as the intestine and blood vessels, where it contracts involuntarily. Its cell shape and single central nucleus distinguish it from long multinucleate skeletal fibres and branched cardiac muscle, although this synthetic image does not represent a measured tissue specimen.",
+        "hi": "यह एआई-निर्मित ऊतक-अनुभाग शैली का शिक्षण-चित्र है, वास्तविक निदानात्मक सूक्ष्मचित्र नहीं। इसमें केंद्रीय केंद्रक वाली लंबी, सिरों पर पतली चिकनी-पेशी कोशिकाएँ और नियमित अनुप्रस्थ रेखाओं का अभाव दिखता है। चिकनी-पेशी आँत और रक्तवाहिनियों जैसे अंगों की भित्तियों में परतें बनाती है और अनैच्छिक रूप से सिकुड़ती है। कोशिका का आकार और एक केंद्रीय केंद्रक इसे लंबे बहुकेंद्रकी कंकालीय तंतुओं तथा शाखित हृदय-पेशी से अलग करता है, यद्यपि यह कृत्रिम चित्र मापे गए ऊतक-नमूने का प्रतिनिधित्व नहीं करता।"
+      }
+    },
+    "cardiac_muscle_histology": {
+      "labels": [
+        {
+          "anchor_x": 700,
+          "anchor_y": 430,
+          "en": "Branching cardiac muscle fibres",
+          "hi": "शाखित हृदय-पेशी तंतु",
+          "info_en": "Cardiac muscle cells connect in branching networks, allowing the myocardium to contract as a coordinated sheet.",
+          "info_hi": "हृदय-पेशी कोशिकाएँ शाखित जाल में जुड़ती हैं, जिससे हृदय-पेशी समन्वित परत के रूप में सिकुड़ती है।"
+        },
+        {
+          "anchor_x": 600,
+          "anchor_y": 390,
+          "en": "Centrally placed nucleus",
+          "hi": "केंद्रीय स्थित केंद्रक",
+          "info_en": "A cardiac muscle cell usually has one central nucleus, in contrast with the many peripheral nuclei in a skeletal muscle fibre.",
+          "info_hi": "हृदय-पेशी कोशिका में सामान्यतः एक केंद्रीय केंद्रक होता है; यह कंकालीय पेशी-तंतु के अनेक परिधीय केंद्रकों से भिन्न है।"
+        },
+        {
+          "anchor_x": 760,
+          "anchor_y": 360,
+          "en": "Intercalated disc",
+          "hi": "अंतर्वर्ती चकती",
+          "info_en": "Dark transverse junctions mark intercalated-disc sites that mechanically and electrically couple neighbouring cardiac cells.",
+          "info_hi": "गहरे अनुप्रस्थ संधि-चिह्न अंतर्वर्ती चकतियों के स्थल हैं, जो पड़ोसी हृदय-कोशिकाओं को यांत्रिक और विद्युत रूप से जोड़ते हैं।"
+        },
+        {
+          "anchor_x": 1000,
+          "anchor_y": 240,
+          "en": "Fine transverse striations",
+          "hi": "सूक्ष्म अनुप्रस्थ रेखाएँ",
+          "info_en": "Sarcomeres create subtle transverse banding; cardiac muscle is striated but its cells are branched and centrally nucleated.",
+          "info_hi": "सार्कोमियर सूक्ष्म अनुप्रस्थ पट्टियाँ बनाते हैं; हृदय-पेशी रेखित होती है, पर इसकी कोशिकाएँ शाखित और केंद्रीय केंद्रक वाली हैं।"
+        }
+      ],
+      "study": {
+        "en": "This AI-generated histology-style illustration is an educational reference rather than a clinical micrograph. It depicts branched cardiac muscle cells with central nuclei, fine striations and dark intercalated-disc-like junctions. Cardiac tissue is involuntary and contracts rhythmically; intercalated discs help neighbouring cells transmit force and electrical activity. The generated scene is not scale-calibrated and should be used to compare broad tissue features, not to diagnose a specimen or infer exact cell counts.",
+        "hi": "यह एआई-निर्मित ऊतक-अनुभाग शैली का शैक्षिक संदर्भ है, चिकित्सीय सूक्ष्मचित्र नहीं। इसमें केंद्रीय केंद्रक, सूक्ष्म रेखाओं और गहरे अंतर्वर्ती-चकती-सदृश संधियों वाली शाखित हृदय-पेशी कोशिकाएँ दिखाई गई हैं। हृदय-ऊतक अनैच्छिक रूप से लयबद्ध संकुचन करता है; अंतर्वर्ती चकतियाँ पड़ोसी कोशिकाओं में बल और विद्युत सक्रियता के संचार में सहायता करती हैं। निर्मित दृश्य माप-अंशांकित नहीं है; इसे ऊतकों के व्यापक लक्षणों की तुलना के लिए उपयोग करें, नमूने का निदान या सटीक कोशिका-संख्या बताने के लिए नहीं।"
+      }
+    },
+    "bone_marrow_histology": {
+      "labels": [
+        {
+          "anchor_x": 570,
+          "anchor_y": 440,
+          "en": "Blood-forming marrow cells",
+          "hi": "रक्त-निर्माण करने वाली मज्जा-कोशिकाएँ",
+          "info_en": "Many small nucleated cells occupy the hematopoietic marrow field; this generated view does not identify their individual lineages.",
+          "info_hi": "अनेक छोटी केंद्रकयुक्त कोशिकाएँ रक्त-निर्माणकारी मज्जा-क्षेत्र में हैं; यह निर्मित दृश्य उनकी अलग-अलग वंश-रेखाएँ नहीं पहचानता।"
+        },
+        {
+          "anchor_x": 1040,
+          "anchor_y": 320,
+          "en": "Adipocyte (fat cell)",
+          "hi": "वसाकोशिका",
+          "info_en": "The large pale vacuole-like spaces represent marrow adipocytes, which store lipid and occupy part of the marrow environment.",
+          "info_hi": "बड़ी हल्की रिक्तिका-सदृश जगहें मज्जा की वसाकोशिकाएँ दर्शाती हैं, जो वसा संचित कर मज्जा-पर्यावरण का कुछ भाग घेरती हैं।"
+        },
+        {
+          "anchor_x": 850,
+          "anchor_y": 405,
+          "en": "Large multinucleated marrow cell",
+          "hi": "बड़ी बहुकेंद्रकी मज्जा-कोशिका",
+          "info_en": "A large cell with multiple nuclear lobes is illustrated; the synthetic image cannot confirm its exact identity or developmental lineage.",
+          "info_hi": "कई केंद्रकीय खंडों वाली बड़ी कोशिका दिखाई गई है; कृत्रिम चित्र उसकी सटीक पहचान या विकास-वंश की पुष्टि नहीं करता।"
+        }
+      ],
+      "study": {
+        "en": "This AI-generated histology-style plate is a conceptual marrow reference, not a real clinical sample. It shows a dense field of blood-forming cells, pale adipocytes and one large multinucleated cell, but it cannot identify exact cell lineages or demonstrate stem-cell potency. Keep the adjacent diagram as the primary explanation of how marrow stem cells can produce specialised blood cells. Use this image only to connect that diagram with the varied cellular environment of bone marrow; teacher and scientific review remain pending.",
+        "hi": "यह एआई-निर्मित ऊतक-अनुभाग शैली की पट्टिका मज्जा का वैचारिक संदर्भ है, वास्तविक चिकित्सीय नमूना नहीं। इसमें रक्त-निर्माणकारी कोशिकाओं का सघन क्षेत्र, हल्की वसाकोशिकाएँ और एक बड़ी बहुकेंद्रकी कोशिका दिखाई गई हैं, पर इससे कोशिकाओं की सटीक वंश-रेखा पहचानी या स्टेम-कोशिका की बहुक्षमता सिद्ध नहीं होती। अस्थि-मज्जा स्टेम कोशिकाओं से विशिष्ट रक्त-कोशिकाएँ बनने की मुख्य व्याख्या के लिए साथ का आरेख प्राथमिक रखें। इस चित्र का उपयोग केवल उस आरेख को मज्जा के विविध कोशिकीय वातावरण से जोड़ने के लिए करें; शिक्षक और वैज्ञानिक समीक्षा लंबित हैं।"
+      }
+    }
+  }
+}

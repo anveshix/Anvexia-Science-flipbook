@@ -11,6 +11,7 @@ import copy
 import json
 import math
 import re
+import sys
 from pathlib import Path
 import build_chapters
 
@@ -114,8 +115,13 @@ def main() -> None:
     assert retained_parts == expected_retained, "A retained 3D part was dropped or renamed"
     assert len(used_parts) == sum(len(rows) for rows in captions.values()) == 280
     pack["generated_by"] = "EVPACK surgical Tissues 58-spread source-order compiler · tools/sync_tissues_pack.py"
-    PACK.write_text(json.dumps(pack, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Tissues EVPACK synchronised: 58 sections/quizzes/scenes, {len(used_parts)} bilingual part captions")
+    encoded = json.dumps(pack, ensure_ascii=False, indent=2) + "\n"
+    if "--check" in sys.argv[1:]:
+        assert PACK.read_text(encoding="utf-8") == encoded, "Tissues EVPACK drift; run tools/sync_tissues_pack.py"
+        print(f"PASS Tissues EVPACK: 58 sections/quizzes/scenes, {len(used_parts)} bilingual part captions")
+    else:
+        PACK.write_text(encoded, encoding="utf-8")
+        print(f"Tissues EVPACK synchronised: 58 sections/quizzes/scenes, {len(used_parts)} bilingual part captions")
 
 
 if __name__ == "__main__":

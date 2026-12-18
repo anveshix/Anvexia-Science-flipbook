@@ -1,0 +1,73 @@
+{
+  "schema": "anvexia/diagram-plate-batch/v1",
+  "batchId": "visual-upgrade-001-diagrams",
+  "chapter": "c9_exploration",
+  "generator": "tools/author_exploration_diagrams.py",
+  "rasteriser": "tools/render_exploration_diagrams.js",
+  "masterStorage": {
+    "repositoryTracked": true,
+    "reason": "Deterministic vector geometry is reviewable source; optional Chromium PNG render is ignored."
+  },
+  "artDirection": "Original tangent-exact dark-field eclipse geometry; no embedded labels and no scale deception.",
+  "syllabusReference": "NCERT Class IX Exploration Chapter 1 Fig. 1.2 concept: an eclipse is a play of shadows, not a food-contamination mechanism.",
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "minimumInformativeTileLaplacianMedian": 900,
+    "minimumInformativeTileLaplacianP25": 300,
+    "minimumInformativeTiles": 40,
+    "note": "Tracked vector master retains the same >=40 informative-tile, median >=900 and p25 >=300 native-detail floor.",
+    "metric": "Pillow RGB -> LANCZOS resize to 704px width -> ITU-R 601 luma; 32x32 informative tiles (luma stddev >=8); 4-neighbour Laplacian variance",
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "profile": "authored-vector-v1"
+  },
+  "review": {
+    "agentVisualAndGeometryScreen": "COMPLETE_1_PASS",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_DETERMINISTIC_VECTOR_SOURCE_TRACKED"
+  },
+  "items": [
+    {
+      "activeFile": "rx/c9_exploration_1_5_solar_eclipse_shadows.webp",
+      "sha256": "f5d37517dbffb16bb8b7f5324aa74b5fa10b793f94071416dfcd06082359714a",
+      "bytes": 227906,
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "7d1647371f50d01765b9e428f3d0a0fa68fb1a94c09d28d91ec7110abd39ec2e",
+      "decodedRgbaSha256": "430704057fb25a7e1a07eed616a0c36ea8cd5cd2c223cdf8248fd10e0749c6f9",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "detailGate": {
+        "profile": "authored-vector-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 48,
+          "laplacianMedian": 2078.7,
+          "laplacianP25": 1696.8
+        }
+      },
+      "id": "01",
+      "subject": "solar_eclipse_tangent_shadow_model",
+      "source": "authoring/exploration_diagrams/solar_eclipse_shadows.svg",
+      "sourceSha256": "9dd524042e48956989c28c6a325b8f511a328f8fba73a0ea616a2c7d401fc7a4",
+      "renderedPng": "assets/2d/gen/exploration_diagrams/solar_eclipse_shadows.png",
+      "renderedPngSha256": "3216e6799e0b133487b70a3413b5857c80d8e1a6bc963170dea6cfc0f3ff8c1e",
+      "printedTextPolicy": "No printed text; all callouts are external bilingual arrows.",
+      "embeddedFont": [],
+      "annotationKey": "solar_eclipse"
+    }
+  ]
+}

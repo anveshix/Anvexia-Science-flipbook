@@ -9,7 +9,7 @@
   "reference": 3,
   "quizPerPack": 20,
   "quizTotal": 619,
-  "totalPackBytes": 1615807,
+  "totalPackBytes": 1629222,
   "initialPayloadBudget": 7600000,
   "lazy": "inert <script type=application/json> parsed on demand, 0 fetch/XHR",
   "formats": [
@@ -328,7 +328,7 @@
       "sections": 6,
       "blocks": 6,
       "quiz": 20,
-      "bytes": 45406,
+      "bytes": 63920,
       "file": "authoring/packs/c9_exploration.json"
     },
     {
@@ -370,7 +370,7 @@
       "sections": 9,
       "blocks": 6,
       "quiz": 20,
-      "bytes": 40027,
+      "bytes": 34527,
       "file": "authoring/packs/c9_motion.json"
     },
     {
@@ -412,7 +412,7 @@
       "sections": 58,
       "blocks": 58,
       "quiz": 58,
-      "bytes": 406667,
+      "bytes": 407068,
       "file": "authoring/packs/c9_tissues.json"
     },
     {

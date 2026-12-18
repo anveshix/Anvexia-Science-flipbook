@@ -1,0 +1,94 @@
+{
+  "schema": "anvexia/tissues-reference-annotations/v1",
+  "coordinateSpace": "native pixels on normalized 1376x768 master",
+  "plates": {
+    "bone_marrow_atlas": {
+      "labels": [
+        {
+          "anchor_x": 690,
+          "anchor_y": 115,
+          "en": "Trabecular bone",
+          "hi": "स्पंजी अस्थि का ट्रैबेक्युला",
+          "info_en": "Trabeculae form supportive bony struts around the marrow spaces.",
+          "info_hi": "ट्रैबेक्युला मज्जा-स्थानों के चारों ओर सहायक अस्थि-स्तंभ बनाते हैं।"
+        },
+        {
+          "anchor_x": 705,
+          "anchor_y": 360,
+          "en": "Red bone marrow",
+          "hi": "लाल अस्थि-मज्जा",
+          "info_en": "Red marrow contains blood-forming cells in a supportive tissue environment.",
+          "info_hi": "लाल मज्जा में सहायक ऊतक-परिवेश के भीतर रक्त-निर्माणकारी कोशिकाएँ होती हैं।"
+        },
+        {
+          "anchor_x": 315,
+          "anchor_y": 405,
+          "en": "Hematopoietic cells",
+          "hi": "रक्त-निर्माणकारी कोशिकाएँ",
+          "info_en": "Many developing blood-cell forms occupy the marrow; a static image cannot identify a stem cell by appearance alone.",
+          "info_hi": "मज्जा में रक्त-कोशिकाओं के कई विकसित होते रूप होते हैं; स्थिर चित्र में केवल आकार से स्टेम कोशिका की पहचान नहीं की जा सकती।"
+        },
+        {
+          "anchor_x": 500,
+          "anchor_y": 205,
+          "en": "Megakaryocyte",
+          "hi": "मेगाकारियोसाइट",
+          "info_en": "This large multinucleated marrow cell can release platelets.",
+          "info_hi": "यह बड़ी बहुकेंद्रकीय मज्जा-कोशिका प्लेटलेट्स मुक्त कर सकती है।"
+        },
+        {
+          "anchor_x": 1115,
+          "anchor_y": 545,
+          "en": "Marrow adipocyte",
+          "hi": "मज्जा की वसा कोशिका",
+          "info_en": "Pale adipocytes are part of the marrow environment; their abundance varies with age and location.",
+          "info_hi": "हल्की वसा कोशिकाएँ मज्जा-परिवेश का भाग हैं; उनकी मात्रा आयु और स्थान के अनुसार बदलती है।"
+        },
+        {
+          "anchor_x": 1000,
+          "anchor_y": 500,
+          "en": "Sinusoidal vessel",
+          "hi": "साइनुसॉइड रक्तवाहिका",
+          "info_en": "Marrow sinusoids provide a route between the marrow and circulating blood.",
+          "info_hi": "मज्जा के साइनुसॉइड मज्जा और संचरित रक्त के बीच मार्ग देते हैं।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic atlas image shows red marrow occupying spaces between trabecular bone. The marrow includes many developing blood-cell forms, pale adipocytes and a sinusoidal vessel; the conspicuous very large cell represents a megakaryocyte, which can release platelets. This is an educational rendering, not a real micrograph or tissue specimen. Individual hematopoietic stem cells cannot be identified by appearance here; stem-cell renewal and blood-cell lineages are explained by the text and lineage schematic.",
+        "hi": "यह कृत्रिम एटलस-चित्र ट्रैबेक्युलर अस्थि के बीच के स्थानों में लाल मज्जा दिखाता है। मज्जा में रक्त-कोशिकाओं के विकसित होते अनेक रूप, हल्की वसा कोशिकाएँ और एक साइनुसॉइड रक्तवाहिका हैं; दिखाई गई बहुत बड़ी कोशिका मेगाकारियोसाइट का रूपांकन है, जो प्लेटलेट्स मुक्त कर सकती है। यह शैक्षिक रूपांकन है, वास्तविक सूक्ष्मचित्र या ऊतक-नमूना नहीं। यहाँ केवल रूप देखकर किसी रक्त-निर्माणकारी स्टेम कोशिका की पहचान नहीं की जा सकती; स्टेम-कोशिका नवीकरण और रक्त-कोशिका वंश पाठ तथा वंश-चित्र में समझाए गए हैं।"
+      }
+    },
+    "crown_gall_botanical": {
+      "labels": [
+        {
+          "anchor_x": 635,
+          "anchor_y": 500,
+          "en": "Crown-gall swelling",
+          "hi": "क्राउन गैल की गाँठ",
+          "info_en": "This rough swelling is a tumour-like plant overgrowth; the visible form does not show bacteria or DNA transfer.",
+          "info_hi": "यह खुरदरी गाँठ ट्यूमर-जैसी पादप-वृद्धि है; दिखाई देने वाला रूप जीवाणु या DNA स्थानांतरण नहीं दिखाता।"
+        },
+        {
+          "anchor_x": 655,
+          "anchor_y": 325,
+          "en": "Healthy stem above the gall",
+          "hi": "गाँठ के ऊपर स्वस्थ तना",
+          "info_en": "The intact stem above the swelling provides context for the abnormal growth at its base.",
+          "info_hi": "गाँठ के ऊपर का अखंड तना आधार पर हुई असामान्य वृद्धि का संदर्भ देता है।"
+        },
+        {
+          "anchor_x": 260,
+          "anchor_y": 165,
+          "en": "Plant leaf",
+          "hi": "पादप की पत्ती",
+          "info_en": "Leaves show that this is a whole-plant disease setting; the infection mechanism is microscopic.",
+          "info_hi": "पत्तियाँ दिखाती हैं कि यह पूरे पादप से जुड़ा रोग-दृश्य है; संक्रमण-क्रिया सूक्ष्म स्तर पर होती है।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic botanical macro shows one crown-gall swelling attached near the base of a young plant stem. Crown gall is caused by Agrobacterium tumefaciens; the visible gall is abnormal plant growth, not the bacterium itself. A macro view cannot show infection or T-DNA transfer. The companion schematic explains how Ti-plasmid DNA enters plant cells and how that natural mechanism became a tool in plant genetic engineering. This is synthetic teaching artwork, not a field photograph or diagnostic sample.",
+        "hi": "यह युवा पादप तने के आधार के पास जुड़ी क्राउन गैल की एक गाँठ का कृत्रिम निकट-दृश्य है। क्राउन गैल एग्रोबैक्टीरियम ट्यूमेफेशिएंस से होता है; दिखाई देने वाली गाँठ असामान्य पादप-वृद्धि है, स्वयं जीवाणु नहीं। निकट-दृश्य संक्रमण या T-DNA स्थानांतरण नहीं दिखा सकता। साथ का योजनाचित्र बताता है कि Ti-प्लाज्मिड का DNA पादप कोशिकाओं में कैसे पहुँचता है और यह प्राकृतिक क्रिया पादप आनुवंशिक अभियांत्रिकी का साधन कैसे बनी। यह कृत्रिम शैक्षिक चित्र है, खेत की वास्तविक तस्वीर या निदान-नमूना नहीं।"
+      }
+    }
+  }
+}

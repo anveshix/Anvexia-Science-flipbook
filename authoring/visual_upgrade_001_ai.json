@@ -1,0 +1,286 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "visual-upgrade-001-ai",
+  "chapter": [
+    "c9_tissues",
+    "c9_exploration"
+  ],
+  "generator": "tools/build_visual_upgrade_001.py",
+  "generationBudget": {
+    "aiOutputsIncludingRejectedAndEdits": 10,
+    "acceptedAiCandidates": 6,
+    "rejectedAiOutputs": 4,
+    "additionalAiCallsAllowed": false
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Ignored local PNG review masters; frozen shipped VP8L/RGB/RGBA hashes remain mandatory."
+  },
+  "artDirection": "Cell-direction dark-field scientific/medical-atlas plates; no printed labels, logos or copied NCERT artwork.",
+  "syllabusReference": "NCERT Class IX Exploration Chapter 1 (iesc101.pdf) and Chapter 3 Tissues: concepts only.",
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "minimumInformativeTileLaplacianMedian": 900,
+    "minimumInformativeTileLaplacianP25": 300,
+    "minimumInformativeTiles": 40,
+    "note": "Cell-direction textured plates retain median >=900 and p25 >=300 over >=40 informative native tiles.",
+    "metric": "Pillow RGB -> LANCZOS resize to 704px width -> ITU-R 601 luma; 32x32 informative tiles (luma stddev >=8); 4-neighbour Laplacian variance",
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "profile": "textured-generated-v1"
+  },
+  "review": {
+    "agentVisualAndScientificScreen": "COMPLETE_6_PASS_4_REJECT_AFTER_DETERMINISTIC_CORRECTION",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_AI_ASSET_PROVENANCE_RECORDED_NO_THIRD_PARTY_ART"
+  },
+  "items": [
+    {
+      "activeFile": "rx/c9_tissues_ref_17_meristematic_cells.webp",
+      "sha256": "28eb0b5ca4cf0540f0205352983cc16a3d0da7b16f4f230f746fbe9173e67205",
+      "bytes": 1293484,
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "aadeb7427648c5f3a2fcd7082526e7a237413e245ee33389cc9cf7c374a4302e",
+      "decodedRgbaSha256": "6fdc2d3fa4af7a47338eca2f2eabefbf9a7001d26f01bf8828e17f4060b70f57",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 199,
+          "laplacianMedian": 2330.0,
+          "laplacianP25": 1954.3
+        }
+      },
+      "subject": "division_ready_meristem_cells",
+      "master": "assets/2d/gen/visual_upgrade_001/final/meristematic_cells.png",
+      "masterSha256": "c50869ae04c4296046f6ac4586691cfebfa294923771898f01b09f9abde902d7",
+      "originMaster": "assets/2d/gen/visual_upgrade_001/meristematic_cells.png",
+      "originMasterSha256": "447ea5b2f2939d538d5fe149dac8847573088f4d74fb220241ead389674fed5d",
+      "deterministicTransform": "native-copy",
+      "annotationKey": "meristematic_cells"
+    },
+    {
+      "activeFile": "rx/c9_exploration_1_4_weather_prediction.webp",
+      "sha256": "09d7b849b0f60d7b93e74f5b8183cc14647ea8ebe54a20cdf9b089cba5bd61e3",
+      "bytes": 1203124,
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "18a356d6ed3d8b9ade4386fa2b4c92d9275ae2f3fca4c8070ef1370ba98cc0b8",
+      "decodedRgbaSha256": "210d25789264e33f78581ddb3a650c30a16167b75673a02c66376a855fe398b4",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 213,
+          "laplacianMedian": 995.6,
+          "laplacianP25": 390.7
+        }
+      },
+      "subject": "weather_observation_prediction_uncertainty",
+      "master": "assets/2d/gen/visual_upgrade_001/final/weather_prediction.png",
+      "masterSha256": "71dab0707b0869c70be77b2a99dfdd573d47adef57bc23f5787c34f5af5e30c2",
+      "originMaster": "assets/2d/gen/visual_upgrade_001/weather_prediction.png",
+      "originMasterSha256": "3308db8b08409037f349247d742b2bea9f58fd79d6233326d9d2021ec1fe6d6e",
+      "deterministicTransform": "downsample-1679x937-to-1376x768; mild-unsharp-r0.7-p60-t2",
+      "annotationKey": "weather_prediction"
+    },
+    {
+      "activeFile": "rx/c9_exploration_1_2_cricket_point_mass.webp",
+      "sha256": "29fcf0cd5c5c8900e61b77658f15f1e00cf70c7ef2df195e33cfbb9c41b188f7",
+      "bytes": 1189194,
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "a8d01c8e933e4dbfd06a4f26fac5c3f8ea1956b56770f536d8eaf661eb9d1e34",
+      "decodedRgbaSha256": "8467510937f16e0733c7953a6d8d1663724c688a34ffa54738f7112449b4d675",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 168,
+          "laplacianMedian": 1254.2,
+          "laplacianP25": 497.6
+        }
+      },
+      "subject": "cricket_point_mass_simplification",
+      "master": "assets/2d/gen/visual_upgrade_001/final/cricket_ball_model.png",
+      "masterSha256": "5b58d2b54f5499ba3323490010768778ebc15cd2868bf3ef905a61b3fa713e9c",
+      "originMaster": "assets/2d/gen/visual_upgrade_001/cricket_ball_model.png",
+      "originMasterSha256": "97787f8689a3734d7de08545bffdbdaa8c4b4ee3a2314b81d8bab297a7e5b6a7",
+      "deterministicTransform": "remove-offset-nontangent-launch-arrow-and-dashed-reference; downsample",
+      "annotationKey": "cricket_ball_model"
+    },
+    {
+      "activeFile": "rx/c9_exploration_1_2_bicycle_commute.webp",
+      "sha256": "a1d7df831a72eb1031ceeeb918f19e9d3e0fc4232ebb320534aaa996c12fa38d",
+      "bytes": 1099518,
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "7278797e0090143efb8bd6ddcb19722cd0540d4f741b5ecab50260c759556d94",
+      "decodedRgbaSha256": "0483792703f85a310ab7882e54c04514868fbfdf7223884ebee6058943c325fd",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 140,
+          "laplacianMedian": 1361.7,
+          "laplacianP25": 762.0
+        }
+      },
+      "subject": "bicycle_commute_time_model",
+      "master": "assets/2d/gen/visual_upgrade_001/final/bicycle_commute_model.png",
+      "masterSha256": "7e26262380fc237fb00db1d87bba0f1cb81b830135bf13f9008d5bb8970dcdd1",
+      "originMaster": "assets/2d/gen/visual_upgrade_001/bicycle_commute_model.png",
+      "originMasterSha256": "a52766496d0ff3cd72b2bb6b8e7ac78e1e3f835674ecdebd1e2330f8ae831749",
+      "deterministicTransform": "remove-tailwind-streamlines; draw-leftward-headwind; downsample",
+      "annotationKey": "bicycle_commute_model"
+    },
+    {
+      "activeFile": "rx/c9_exploration_1_2_saha_stellar_model.webp",
+      "sha256": "eb241e93bfe25c19a0f8b306028304c8b7f09f5368c05b96bd8a8cad7cd3d99a",
+      "bytes": 687266,
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "26d4c176fd254051a03bf3670f48350c56c7be9797117bcdd477e5fd0af703df",
+      "decodedRgbaSha256": "a9b398e91b62d4d0ad2b489926b5cd3c8cb11615f69a8504a16f098a8921cb76",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 115,
+          "laplacianMedian": 2471.0,
+          "laplacianP25": 1605.2
+        }
+      },
+      "subject": "saha_hot_gas_ionisation_schematic",
+      "master": "assets/2d/gen/visual_upgrade_001/final/saha_star_model.png",
+      "masterSha256": "ec3c39007f55d74607fbf90018a0a8360157bea7f08754edb1de351ebfa5aa13",
+      "originMaster": "assets/2d/gen/visual_upgrade_001/saha_star_model.png",
+      "originMasterSha256": "7d44a48b6e00dc1a0d70e893296855df8ee8d01653cb818bdce6f9f3fdf3f5b0",
+      "deterministicTransform": "crop-out-rainbow-fan; feathered-downsampled-star-on-dark-field",
+      "annotationKey": "saha_star_model"
+    },
+    {
+      "activeFile": "rx/c9_exploration_1_6_mask_filtration.webp",
+      "sha256": "bcc9ad5d99734bf557024ee561c5d736ce0f5e05fc589934d6de948867f27aa3",
+      "bytes": 1138754,
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "f2dc2d95e307636161d3add9d9b1e683412563f28402065a4c7dbf03ecab1643",
+      "decodedRgbaSha256": "1a294a85f7f8abedbf928802d39756a844fdc421778f6e1f0c297b791f3fa3ee",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 159,
+          "laplacianMedian": 2287.0,
+          "laplacianP25": 520.0
+        }
+      },
+      "subject": "interdisciplinary_mask_filtration",
+      "master": "assets/2d/gen/visual_upgrade_001/final/mask_filtration.png",
+      "masterSha256": "f9eb1a635c15152de287eeab33295c0e075163dc62001dec3fe166a25fe80b74",
+      "originMaster": "assets/2d/gen/visual_upgrade_001/mask_filtration_science_v2.png",
+      "originMasterSha256": "2df0a38b71270736bfa6bb700e02171538bcba4026304ccf29c0825fa4d0ff6e",
+      "deterministicTransform": "native-copy-of-reviewed-v2-edit",
+      "annotationKey": "mask_filtration",
+      "editParent": "assets/2d/gen/visual_upgrade_001/mask_filtration_science.png",
+      "editParentSha256": "3cab9bf5d922e78cd3169939e40bff883b61b10bfcf7b043f68d7a74f25a1a7a"
+    },
+    {
+      "id": "07",
+      "master": "assets/2d/gen/visual_upgrade_001/lotus_leaf_adaptation.png",
+      "masterSha256": "63dcfce131325b2ee0cdff85708a083389f801ba85a79f84077eb0876ff7c810",
+      "status": "REJECTED_ANATOMY_HOLD",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "rejectionReason": "Duplicate/competing petiole-cutaway anatomy and crater-like surface rings cannot honestly serve as a clean leaf-adaptation reference; existing focused epidermis/parenchyma plates are used instead."
+    },
+    {
+      "id": "08",
+      "master": "assets/2d/gen/visual_upgrade_001/lotus_leaf_adaptation_v2.png",
+      "masterSha256": "e22518bb3cec4e35350a3cf415f2756ceca43e354c87b2aa79e77be25a78a9f1",
+      "status": "REJECTED_ANATOMY_HOLD",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "rejectionReason": "Plankton/bacteria-like debris and a severed block-cutaway appearance introduce misleading biological structures."
+    },
+    {
+      "id": "09",
+      "master": "assets/2d/gen/visual_upgrade_001/breathing_volume_estimation.png",
+      "masterSha256": "e38254ca5e71b1905db4cd470beea7332fc4913d7045762e70b1e46787dd2a40",
+      "status": "REJECTED_ANATOMY_HOLD",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "rejectionReason": "The oversized spherical lower-lung cluster resembles a pathological mass rather than an honestly scaled alveolar sac; the breathing estimate is taught numerically without this render."
+    },
+    {
+      "id": "10",
+      "master": "assets/2d/gen/visual_upgrade_001/mask_filtration_science.png",
+      "masterSha256": "3cab9bf5d922e78cd3169939e40bff883b61b10bfcf7b043f68d7a74f25a1a7a",
+      "status": "REJECTED_ANATOMY_HOLD",
+      "embeddedText": null,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "rejectionReason": "Gold tadpole/worm-like particle cues are biologically misleading; superseded by separately screened mask_filtration_science_v2.png with smooth spherical aerosols."
+    }
+  ]
+}

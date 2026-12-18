@@ -1,20 +1,22 @@
 {
-  "schema": "anvexia/tissues-visual-map/v1",
+  "schema": "anvexia/tissues-visual-map/v2",
   "chapter": "c9_tissues",
-  "policy": "NCERT is syllabus evidence only; no native NCERT mirror is active. Every placement is an explicit single-subject decision. Technical curation is not scientific or owner approval.",
+  "policy": "NCERT is syllabus evidence only; no native NCERT mirror is active. Every placement and every comparison companion has an explicit subject decision. Seven strong dark-field legacy plates are retained; white/flat/unmatched legacy art is held. Technical curation is not scientific or owner approval. Six user-authorized synthetic medical-atlas plates lead the cycles for sections 3.11, 3.13, 3.23, 3.24, 3.27 and 3.28. A high-detail synthetic plant/animal tissue plate leads section 3.2. Nine user-authorized, visually screened photorealistic teaching plates now lead the requested cycles for 3.29, 3.32, 3.34, 3.38, 3.40, 3.41, 3.44, 3.45 and 3.46; section 3.37 cycles realistic shoulder, knee, pivot and fixed-skull views. Supporting diagrams remain explicitly secondary where useful; new generated plates must pass the fail-closed visual and native-detail quality policy before mapping. No human sign-off is claimed. Two additional original synthetic teaching plates are visually screened and lead only the requested sections 3.43 and 3.48: a marrow-environment atlas (not a stem-cell identification or real micrograph) and a crown-gall botanical macro (paired with the Agrobacterium mechanism schematic). Both passed the generated-visual source, visual-screen and native-detail gates; human scientific, teacher and owner approval remain pending.",
   "subjectAliases": {
-    "blood_components": "blood",
-    "spine_ribcage_musculoskeletal": "musculoskeletal_anatomy"
+    "blood_components": "blood"
   },
   "plateSubjects": {
     "rx/c9_tissues_3_1_cell_to_tissue.webp": [
       "cell_to_tissue"
     ],
-    "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp": [
-      "plant_vs_animal_tissues"
-    ],
     "rx/c9_tissues_3_2_levels_of_organisation.webp": [
       "levels_of_organisation"
+    ],
+    "rx/c9_tissues_ref_23_levels_of_organisation.webp": [
+      "levels_of_organisation"
+    ],
+    "rx/c9_tissues_ref_24_intercalary_meristem_histology.webp": [
+      "intercalary_meristem"
     ],
     "rx/c9_tissues_3_3_meristem_tips.webp": [
       "apical_meristems"
@@ -25,14 +27,11 @@
     "rx/c9_tissues_3_3_annual_rings.webp": [
       "annual_rings_lateral_growth"
     ],
-    "rx/c9_tissues_3_6_intercalary_meristem.webp": [
-      "intercalary_meristem"
-    ],
     "rx/c9_tissues_3_4_stem_transverse_section.webp": [
       "stem_tissue_systems"
     ],
-    "rx/c9_tissues_3_7_epidermis.webp": [
-      "epidermis_stoma_root_hair"
+    "rx/c9_tissues_3_10_knee_joint.webp": [
+      "hinge_knee_joint"
     ],
     "rx/c9_tissues_ref_01_parenchyma.webp": [
       "parenchyma"
@@ -40,35 +39,11 @@
     "rx/c9_tissues_ref_02_collenchyma.webp": [
       "collenchyma"
     ],
-    "rx/c9_tissues_3_11_sclerenchyma.webp": [
-      "sclerenchyma"
-    ],
     "rx/c9_tissues_ref_04_xylem.webp": [
       "xylem"
     ],
-    "rx/phloem_translocation.webp": [
-      "phloem"
-    ],
-    "rx/tissue_epithelial.webp": [
-      "epithelial_tissue"
-    ],
     "rx/c9_tissues_ref_06_blood.webp": [
       "blood"
-    ],
-    "rx/c9_tissues_3_17_bone_cartilage.webp": [
-      "bone_and_cartilage"
-    ],
-    "rx/c9_tissues_3_18_tendon_ligament.webp": [
-      "tendon_and_ligament"
-    ],
-    "rx/c9_tissues_3_19_skeletal_muscle.webp": [
-      "skeletal_muscle"
-    ],
-    "rx/c9_tissues_3_20_smooth_muscle.webp": [
-      "smooth_muscle"
-    ],
-    "rx/c9_tissues_3_21_cardiac_muscle.webp": [
-      "cardiac_muscle"
     ],
     "rx/c9_tissues_ref_08_neuron.webp": [
       "neuron"
@@ -76,14 +51,162 @@
     "rx/c9_tissues_ref_10_musculoskeletal.webp": [
       "musculoskeletal_anatomy"
     ],
-    "rx/c9_tissues_3_10_knee_joint.webp": [
-      "hinge_knee_joint"
+    "rx/c9_tissues_ref_03_sclerenchyma.webp": [
+      "sclerenchyma"
     ],
-    "rx/c9_tissues_3_19_totipotency.webp": [
+    "rx/c9_tissues_ref_05_phloem.webp": [
+      "phloem"
+    ],
+    "rx/c9_tissues_ref_07_skeletal_muscle.webp": [
+      "skeletal_muscle"
+    ],
+    "rx/c9_tissues_ref_09_anther_culture.webp": [
+      "anther_culture_haploid_plantlets"
+    ],
+    "rx/c9_tissues_ref_11_botanical_research.webp": [
+      "botanical_research_method_not_portrait"
+    ],
+    "rx/c9_tissues_ref_12_cork_cambium_bark.webp": [
+      "cork_cambium_bark_cross_section"
+    ],
+    "rx/c9_tissues_ref_13_hip_ball_socket.webp": [
+      "hip_ball_and_socket_comparison"
+    ],
+    "rx/c9_tissues_ref_14_skull_sutures.webp": [
+      "fixed_skull_sutures"
+    ],
+    "rx/c9_tissues_ref_15_smooth_muscle.webp": [
+      "smooth_muscle"
+    ],
+    "rx/c9_tissues_ref_16_indian_dance_joints.webp": [
+      "indian_dance_joint_movement"
+    ],
+    "rx/c9_tissues_diag_01_plant_vs_animal.webp": [
+      "plant_vs_animal_tissues"
+    ],
+    "rx/c9_tissues_diag_02_intercalary_meristem.webp": [
+      "intercalary_meristem"
+    ],
+    "rx/c9_tissues_diag_03_differentiation.webp": [
+      "meristem_to_permanent_differentiation"
+    ],
+    "rx/c9_tissues_diag_04_epidermis.webp": [
+      "epidermis_stoma_root_hair"
+    ],
+    "rx/c9_tissues_diag_05_epithelial_types.webp": [
+      "epithelial_tissue"
+    ],
+    "rx/c9_tissues_diag_06_bone_cartilage.webp": [
+      "bone_and_cartilage"
+    ],
+    "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp": [
+      "tendon_and_ligament"
+    ],
+    "rx/c9_tissues_diag_08_cardiac_muscle.webp": [
+      "cardiac_muscle"
+    ],
+    "rx/c9_tissues_diag_09_shoulder_ball_socket.webp": [
+      "ball_and_socket_joint"
+    ],
+    "rx/c9_tissues_diag_10_pivot_atlas_axis.webp": [
+      "pivot_joint_atlas_axis"
+    ],
+    "rx/c9_tissues_diag_11_spine_ribcage.webp": [
+      "spine_ribcage_musculoskeletal"
+    ],
+    "rx/c9_tissues_diag_12_bone_marrow_stem_cells.webp": [
+      "bone_marrow_stem_cells"
+    ],
+    "rx/c9_tissues_diag_13_carrot_totipotency.webp": [
       "carrot_totipotency_culture"
     ],
-    "rx/c9_tissues_3_20_crown_gall.webp": [
+    "rx/c9_tissues_diag_14_carrot_culture_conditions.webp": [
+      "carrot_culture_condition_table"
+    ],
+    "rx/c9_tissues_diag_15_crown_gall.webp": [
       "crown_gall_agrobacterium"
+    ],
+    "rx/c9_tissues_diag_16_onion_root_graph.webp": [
+      "onion_root_data_table_graph"
+    ],
+    "rx/c9_tissues_diag_17_surya_namaskar.webp": [
+      "complete_surya_namaskar_sequence"
+    ],
+    "rx/c9_tissues_diag_18_animal_epithelium.webp": [
+      "epithelial_tissue"
+    ],
+    "rx/c9_tissues_ref_17_meristematic_cells.webp": [
+      "division_ready_meristem_cells"
+    ],
+    "rx/c9_tissues_ref_18_epithelial_histology.webp": [
+      "epithelial_tissue"
+    ],
+    "rx/c9_tissues_ref_19_neuron_histology.webp": [
+      "neuron"
+    ],
+    "rx/c9_tissues_ref_20_smooth_muscle_histology.webp": [
+      "smooth_muscle"
+    ],
+    "rx/c9_tissues_ref_21_cardiac_muscle_histology.webp": [
+      "cardiac_muscle"
+    ],
+    "rx/c9_tissues_ref_22_bone_marrow_histology.webp": [
+      "bone_marrow_histology"
+    ],
+    "rx/c9_tissues_ref_25_differentiation_root.webp": [
+      "meristem_to_permanent_differentiation"
+    ],
+    "rx/c9_tissues_ref_26_epidermis_protection.webp": [
+      "epidermis_stoma_root_hair"
+    ],
+    "rx/c9_tissues_ref_27_epithelial_tissue.webp": [
+      "epithelial_tissue"
+    ],
+    "rx/c9_tissues_ref_28_epithelial_types.webp": [
+      "epithelial_tissue"
+    ],
+    "rx/c9_tissues_ref_29_bone_cartilage.webp": [
+      "bone_and_cartilage"
+    ],
+    "rx/c9_tissues_ref_30_tendon_ligament.webp": [
+      "tendon_and_ligament"
+    ],
+    "rx/c9_tissues_ref_31_plant_animal_histology.webp": [
+      "plant_vs_animal_tissues"
+    ],
+    "rx/c9_tissues_ref_32_connective_tissue_atlas.webp": [
+      "tendon_and_ligament"
+    ],
+    "rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp": [
+      "cardiac_muscle"
+    ],
+    "rx/c9_tissues_ref_34_neuron_atlas.webp": [
+      "neuron"
+    ],
+    "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp": [
+      "ball_and_socket_joint"
+    ],
+    "rx/c9_tissues_ref_36_pivot_joint_atlas.webp": [
+      "pivot_joint_atlas_axis"
+    ],
+    "rx/c9_tissues_ref_37_skull_sutures_atlas.webp": [
+      "fixed_skull_sutures"
+    ],
+    "rx/c9_tissues_ref_38_spine_ribcage_atlas.webp": [
+      "spine_ribcage_musculoskeletal"
+    ],
+    "rx/c9_tissues_ref_39_surya_namaskar_lunge.webp": [
+      "surya_namaskar_lunge_pose",
+      "complete_surya_namaskar_sequence"
+    ],
+    "rx/c9_tissues_ref_40_carrot_totipotency_culture.webp": [
+      "carrot_totipotency_culture"
+    ],
+    "rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp": [
+      "bone_marrow_environment_atlas"
+    ],
+    "rx/c9_tissues_ref_42_crown_gall_botanical.webp": [
+      "crown_gall_botanical"
     ]
   },
   "sections": {
@@ -92,88 +215,136 @@
         "rx/c9_tissues_3_1_cell_to_tissue.webp"
       ],
       "subject": "cell_to_tissue",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.2": {
       "plates": [
-        "rx/c9_tissues_3_2_plant_vs_animal_tissues.webp"
+        "rx/c9_tissues_ref_31_plant_animal_histology.webp",
+        "rx/c9_tissues_diag_01_plant_vs_animal.webp"
       ],
       "subject": "plant_vs_animal_tissues",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_31_plant_animal_histology.webp": "plant_vs_animal_tissues",
+        "rx/c9_tissues_diag_01_plant_vs_animal.webp": "plant_vs_animal_tissues"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_31_plant_animal_histology.webp": {
+          "en": "leaf and skeletal-muscle tissues — high-detail histology illustration",
+          "hi": "पत्ती और कंकालीय पेशी ऊतक — उच्च-विवरण ऊतक-चित्र"
+        },
+        "rx/c9_tissues_diag_01_plant_vs_animal.webp": {
+          "en": "plant and animal cell comparison — schematic overview",
+          "hi": "पादप और जन्तु कोशिका तुलना — योजनात्मक अवलोकन"
+        }
+      }
     },
     "3.3": {
       "plates": [
-        "rx/c9_tissues_3_2_levels_of_organisation.webp"
+        "rx/c9_tissues_ref_23_levels_of_organisation.webp"
       ],
       "subject": "levels_of_organisation",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "VISUAL_UPGRADE_003_AI_CANDIDATE"
     },
     "3.4": {
       "plates": [
         "rx/c9_tissues_3_3_meristem_tips.webp"
       ],
       "subject": "apical_meristems",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.5": {
       "plates": [
         "rx/c9_tissues_3_3_onion_root_experiment.webp"
       ],
       "subject": "onion_root_growth_setup",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.6": {
-      "plates": [],
-      "subject": "scientist_bgl_swamy",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Do not fabricate a likeness of B. G. L. Swamy; requires a rights-cleared portrait or an original scientist-at-work feature."
+      "plates": [
+        "rx/c9_tissues_ref_11_botanical_research.webp"
+      ],
+      "subject": "botanical_research_method_not_portrait",
+      "status": "BATCH2_ORIGINAL_CANDIDATE"
     },
     "3.7": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_diag_16_onion_root_graph.webp"
+      ],
       "subject": "onion_root_data_table_graph",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Replace the copied NCERT table/graph with an original accessible data visualisation authored from the syllabus data."
+      "status": "DETERMINISTIC_SVG_CANDIDATE"
     },
     "3.8": {
       "plates": [
         "rx/c9_tissues_3_3_meristem_tips.webp"
       ],
       "subject": "apical_meristems",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.9": {
       "plates": [
         "rx/c9_tissues_3_3_annual_rings.webp"
       ],
       "subject": "annual_rings_lateral_growth",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.10": {
       "plates": [
-        "rx/c9_tissues_3_6_intercalary_meristem.webp"
+        "rx/c9_tissues_ref_24_intercalary_meristem_histology.webp"
       ],
       "subject": "intercalary_meristem",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "VISUAL_UPGRADE_003_AI_CANDIDATE"
     },
     "3.11": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_25_differentiation_root.webp",
+        "rx/c9_tissues_diag_03_differentiation.webp"
+      ],
       "subject": "meristem_to_permanent_differentiation",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Requires one coherent original differentiation sequence from meristematic to permanent cells."
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_25_differentiation_root.webp": "meristem_to_permanent_differentiation",
+        "rx/c9_tissues_diag_03_differentiation.webp": "meristem_to_permanent_differentiation"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_25_differentiation_root.webp": {
+          "en": "root growth zones and cell differentiation — histology illustration",
+          "hi": "मूल के वृद्धि-क्षेत्र और कोशिका-विभेदन — ऊतक-चित्र"
+        },
+        "rx/c9_tissues_diag_03_differentiation.webp": {
+          "en": "differentiation pathway — schematic overview",
+          "hi": "विभेदन-पथ — योजनात्मक अवलोकन"
+        }
+      }
     },
     "3.12": {
       "plates": [
         "rx/c9_tissues_3_4_stem_transverse_section.webp"
       ],
       "subject": "stem_tissue_systems",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.13": {
       "plates": [
-        "rx/c9_tissues_3_7_epidermis.webp"
+        "rx/c9_tissues_ref_26_epidermis_protection.webp",
+        "rx/c9_tissues_diag_04_epidermis.webp"
       ],
       "subject": "epidermis_stoma_root_hair",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_26_epidermis_protection.webp": "epidermis_stoma_root_hair",
+        "rx/c9_tissues_diag_04_epidermis.webp": "epidermis_stoma_root_hair"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_26_epidermis_protection.webp": {
+          "en": "leaf protection and root absorption — histology illustration",
+          "hi": "पत्ती की सुरक्षा और मूल का अवशोषण — ऊतक-चित्र"
+        },
+        "rx/c9_tissues_diag_04_epidermis.webp": {
+          "en": "epidermis, stoma and root hair — schematic overview",
+          "hi": "बाह्यत्वचा, वातरंध्र और मूलरोम — योजनात्मक अवलोकन"
+        }
+      }
     },
     "3.14": {
       "plates": [
@@ -191,10 +362,10 @@
     },
     "3.16": {
       "plates": [
-        "rx/c9_tissues_3_11_sclerenchyma.webp"
+        "rx/c9_tissues_ref_03_sclerenchyma.webp"
       ],
       "subject": "sclerenchyma",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "BATCH2_ORIGINAL_CANDIDATE"
     },
     "3.17": {
       "plates": [
@@ -205,49 +376,115 @@
     },
     "3.18": {
       "plates": [
-        "rx/phloem_translocation.webp"
+        "rx/c9_tissues_ref_05_phloem.webp"
       ],
       "subject": "phloem",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "BATCH2_ORIGINAL_CANDIDATE"
     },
     "3.19": {
       "plates": [
         "rx/c9_tissues_3_4_stem_transverse_section.webp"
       ],
       "subject": "stem_tissue_systems",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.20": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_12_cork_cambium_bark.webp"
+      ],
       "subject": "cork_cambium_bark_cross_section",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Requires a dedicated bark and cork-cambium cross-section; annual rings alone do not resolve cork cambium."
+      "status": "BATCH2_ORIGINAL_CANDIDATE"
     },
     "3.21": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_09_anther_culture.webp"
+      ],
       "subject": "anther_culture_haploid_plantlets",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Batch-1 anther-culture draft rejected: seed-like objects lacked a clear bilobed anther, filament, callus/embryoids and haploid plantlets; v2 pending."
+      "status": "BATCH2_ORIGINAL_CANDIDATE"
     },
     "3.22": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_18_epithelial_histology.webp",
+        "rx/c9_tissues_ref_06_blood.webp",
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp",
+        "rx/c9_tissues_ref_19_neuron_histology.webp"
+      ],
       "subject": "four_animal_tissue_roles",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Four tiny NCERT mirrors withdrawn; requires one coherent original four-role animal-tissue plate."
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_06_blood.webp": "blood_components",
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp": "skeletal_muscle",
+        "rx/c9_tissues_ref_18_epithelial_histology.webp": "epithelial_tissue",
+        "rx/c9_tissues_ref_19_neuron_histology.webp": "neuron"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_06_blood.webp": {
+          "en": "connective — transport and defence",
+          "hi": "संयोजी — परिवहन और रक्षा"
+        },
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp": {
+          "en": "muscular — voluntary contraction",
+          "hi": "पेशी — ऐच्छिक संकुचन"
+        },
+        "rx/c9_tissues_ref_18_epithelial_histology.webp": {
+          "en": "epithelial — ciliated lining and mucus transport",
+          "hi": "उपकला — पक्ष्माभी आवरण और श्लेष्मा परिवहन"
+        },
+        "rx/c9_tissues_ref_19_neuron_histology.webp": {
+          "en": "nervous — neuron cell body and branching processes",
+          "hi": "तंत्रिका — न्यूरॉन कोशिका-काय और शाखित प्रवर्ध"
+        }
+      }
     },
     "3.23": {
       "plates": [
-        "rx/tissue_epithelial.webp"
+        "rx/c9_tissues_ref_27_epithelial_tissue.webp",
+        "rx/c9_tissues_diag_18_animal_epithelium.webp",
+        "rx/c9_tissues_diag_05_epithelial_types.webp"
       ],
       "subject": "epithelial_tissue",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_27_epithelial_tissue.webp": "epithelial_tissue",
+        "rx/c9_tissues_diag_18_animal_epithelium.webp": "epithelial_tissue",
+        "rx/c9_tissues_diag_05_epithelial_types.webp": "epithelial_tissue"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_27_epithelial_tissue.webp": {
+          "en": "columnar epithelial lining — histology illustration",
+          "hi": "स्तंभाकार उपकला-अस्तर — ऊतक-चित्र"
+        },
+        "rx/c9_tissues_diag_18_animal_epithelium.webp": {
+          "en": "columnar epithelium — three-dimensional section",
+          "hi": "स्तंभाकार उपकला — त्रिविमीय अनुभाग"
+        },
+        "rx/c9_tissues_diag_05_epithelial_types.webp": {
+          "en": "epithelial key — five structure–function types",
+          "hi": "उपकला कुंजी — पाँच संरचना–कार्य प्रकार"
+        }
+      }
     },
     "3.24": {
       "plates": [
-        "rx/tissue_epithelial.webp"
+        "rx/c9_tissues_ref_28_epithelial_types.webp",
+        "rx/c9_tissues_diag_05_epithelial_types.webp"
       ],
       "subject": "epithelial_tissue",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_28_epithelial_types.webp": "epithelial_tissue",
+        "rx/c9_tissues_diag_05_epithelial_types.webp": "epithelial_tissue"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_28_epithelial_types.webp": {
+          "en": "five epithelial adaptations — medical-atlas comparison",
+          "hi": "पाँच उपकला-अनुकूलन — चिकित्सा-एटलस तुलना"
+        },
+        "rx/c9_tissues_diag_05_epithelial_types.webp": {
+          "en": "Table 3.2 epithelial structure–function key",
+          "hi": "तालिका 3.2 उपकला संरचना–कार्य कुंजी"
+        }
+      }
     },
     "3.25": {
       "plates": [
@@ -265,58 +502,155 @@
     },
     "3.27": {
       "plates": [
-        "rx/c9_tissues_3_17_bone_cartilage.webp"
+        "rx/c9_tissues_ref_29_bone_cartilage.webp",
+        "rx/c9_tissues_diag_06_bone_cartilage.webp"
       ],
       "subject": "bone_and_cartilage",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_29_bone_cartilage.webp": "bone_and_cartilage",
+        "rx/c9_tissues_diag_06_bone_cartilage.webp": "bone_and_cartilage"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_29_bone_cartilage.webp": {
+          "en": "articular cartilage and compact bone — histology illustration",
+          "hi": "संधीय उपास्थि और संघन अस्थि — ऊतक-चित्र"
+        },
+        "rx/c9_tissues_diag_06_bone_cartilage.webp": {
+          "en": "bone and cartilage — structural schematic",
+          "hi": "अस्थि और उपास्थि — संरचनात्मक योजना"
+        }
+      }
     },
     "3.28": {
       "plates": [
-        "rx/c9_tissues_3_18_tendon_ligament.webp"
+        "rx/c9_tissues_ref_30_tendon_ligament.webp",
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp"
       ],
       "subject": "tendon_and_ligament",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_30_tendon_ligament.webp": "tendon_and_ligament",
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp": "tendon_and_ligament"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_30_tendon_ligament.webp": {
+          "en": "Achilles tendon and ankle ligaments — medical-atlas illustration",
+          "hi": "अकिलीज़ कंडरा और टखने के स्नायुबंध — चिकित्सा-एटलस चित्र"
+        },
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp": {
+          "en": "tendon versus ligament — attachment schematic",
+          "hi": "कंडरा और स्नायुबंध — जुड़ाव की योजना"
+        }
+      }
     },
     "3.29": {
       "plates": [
-        "rx/c9_tissues_3_18_tendon_ligament.webp"
+        "rx/c9_tissues_ref_32_connective_tissue_atlas.webp",
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp"
       ],
       "subject": "tendon_and_ligament",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_32_connective_tissue_atlas.webp": "tendon_and_ligament",
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp": "tendon_and_ligament"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_32_connective_tissue_atlas.webp": {
+          "en": "photorealistic anatomy — Achilles tendon and ankle ligaments",
+          "hi": "यथार्थपरक शरीर-रचना — अकिलीज़ कंडरा और टखने के स्नायुबंध"
+        },
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp": {
+          "en": "clean schematic reference — tendon versus ligament attachments",
+          "hi": "स्पष्ट रेखाचित्र संदर्भ — कंडरा और स्नायुबंध के जुड़ाव"
+        }
+      }
     },
     "3.30": {
       "plates": [
-        "rx/c9_tissues_3_19_skeletal_muscle.webp"
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp"
       ],
       "subject": "skeletal_muscle",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "BATCH2_ORIGINAL_CANDIDATE"
     },
     "3.31": {
       "plates": [
-        "rx/c9_tissues_3_20_smooth_muscle.webp"
+        "rx/c9_tissues_ref_15_smooth_muscle.webp"
       ],
       "subject": "smooth_muscle",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "BATCH2_ORIGINAL_CANDIDATE"
     },
     "3.32": {
       "plates": [
-        "rx/c9_tissues_3_21_cardiac_muscle.webp"
+        "rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp",
+        "rx/c9_tissues_diag_08_cardiac_muscle.webp"
       ],
       "subject": "cardiac_muscle",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp": "cardiac_muscle",
+        "rx/c9_tissues_diag_08_cardiac_muscle.webp": "cardiac_muscle"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_33_cardiac_muscle_atlas.webp": {
+          "en": "photorealistic tissue view — branching cardiac muscle",
+          "hi": "यथार्थपरक ऊतक-दृश्य — शाखित हृदय-पेशी"
+        },
+        "rx/c9_tissues_diag_08_cardiac_muscle.webp": {
+          "en": "schematic reference — cardiac muscle structure",
+          "hi": "रेखाचित्र संदर्भ — हृदय-पेशी की संरचना"
+        }
+      }
     },
     "3.33": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp",
+        "rx/c9_tissues_ref_20_smooth_muscle_histology.webp",
+        "rx/c9_tissues_ref_21_cardiac_muscle_histology.webp"
+      ],
       "subject": "three_muscle_types_comparison",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Copied three-muscle panel withdrawn; requires an original matched skeletal/smooth/cardiac comparison."
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp": "skeletal_muscle",
+        "rx/c9_tissues_ref_20_smooth_muscle_histology.webp": "smooth_muscle",
+        "rx/c9_tissues_ref_21_cardiac_muscle_histology.webp": "cardiac_muscle"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp": {
+          "en": "skeletal — striated, peripheral nuclei",
+          "hi": "कंकाल-पेशी — रेखित, परिधीय केंद्रक"
+        },
+        "rx/c9_tissues_ref_20_smooth_muscle_histology.webp": {
+          "en": "smooth — non-striated spindle cells, central nuclei",
+          "hi": "चिकनी पेशी — अरेखित तकुआकार कोशिकाएँ, केंद्रीय केंद्रक"
+        },
+        "rx/c9_tissues_ref_21_cardiac_muscle_histology.webp": {
+          "en": "cardiac — branched fibres, central nuclei, intercalated discs",
+          "hi": "हृदय-पेशी — शाखित तंतु, केंद्रीय केंद्रक, अंतर्वर्ती चकतियाँ"
+        }
+      }
     },
     "3.34": {
       "plates": [
+        "rx/c9_tissues_ref_34_neuron_atlas.webp",
         "rx/c9_tissues_ref_08_neuron.webp"
       ],
       "subject": "neuron",
-      "status": "BATCH1_ORIGINAL_CANDIDATE"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_34_neuron_atlas.webp": "neuron",
+        "rx/c9_tissues_ref_08_neuron.webp": "neuron"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_34_neuron_atlas.webp": {
+          "en": "photorealistic neuron — cell body to axon terminals",
+          "hi": "यथार्थपरक न्यूरॉन — कोशिका-काय से अक्षतंतु के सिरों तक"
+        },
+        "rx/c9_tissues_ref_08_neuron.webp": {
+          "en": "second realistic neuron view — external labels",
+          "hi": "दूसरा यथार्थपरक न्यूरॉन-दृश्य — बाहरी नामांकन"
+        }
+      }
     },
     "3.35": {
       "plates": [
@@ -334,146 +668,502 @@
     },
     "3.37": {
       "plates": [
-        "rx/c9_tissues_ref_10_musculoskeletal.webp"
+        "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp",
+        "rx/c9_tissues_3_10_knee_joint.webp",
+        "rx/c9_tissues_ref_36_pivot_joint_atlas.webp",
+        "rx/c9_tissues_ref_37_skull_sutures_atlas.webp"
       ],
-      "subject": "musculoskeletal_anatomy",
-      "status": "BATCH1_ORIGINAL_CANDIDATE"
+      "subject": "joint_types_and_movement_ranges",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp": "ball_and_socket_joint",
+        "rx/c9_tissues_3_10_knee_joint.webp": "hinge_knee_joint",
+        "rx/c9_tissues_ref_36_pivot_joint_atlas.webp": "pivot_joint_atlas_axis",
+        "rx/c9_tissues_ref_37_skull_sutures_atlas.webp": "fixed_skull_sutures"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp": {
+          "en": "ball-and-socket — realistic shoulder anatomy",
+          "hi": "गोल-खल्ली — यथार्थपरक कंधा-रचना"
+        },
+        "rx/c9_tissues_3_10_knee_joint.webp": {
+          "en": "hinge — detailed knee tissues",
+          "hi": "कब्जा — घुटने के ऊतकों का विस्तृत दृश्य"
+        },
+        "rx/c9_tissues_ref_36_pivot_joint_atlas.webp": {
+          "en": "pivot — realistic atlas–axis anatomy",
+          "hi": "धुरा — यथार्थपरक एटलस–एक्सिस रचना"
+        },
+        "rx/c9_tissues_ref_37_skull_sutures_atlas.webp": {
+          "en": "fixed — realistic cranial sutures",
+          "hi": "अचल — यथार्थपरक कपालीय सीवनें"
+        }
+      }
     },
     "3.38": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp",
+        "rx/c9_tissues_ref_13_hip_ball_socket.webp",
+        "rx/c9_tissues_diag_09_shoulder_ball_socket.webp"
+      ],
       "subject": "ball_and_socket_joint",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Requires a dedicated ball-and-socket joint plate; knee/skeleton art is not a substitute."
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp": "ball_and_socket_joint",
+        "rx/c9_tissues_ref_13_hip_ball_socket.webp": "hip_ball_and_socket_comparison",
+        "rx/c9_tissues_diag_09_shoulder_ball_socket.webp": "ball_and_socket_joint"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_35_shoulder_ball_socket_atlas.webp": {
+          "en": "photorealistic primary — shoulder glenohumeral joint",
+          "hi": "यथार्थपरक मुख्य दृश्य — कंधे की ग्लीनोह्यूमरल संधि"
+        },
+        "rx/c9_tissues_ref_13_hip_ball_socket.webp": {
+          "en": "realistic comparison — deeper hip socket",
+          "hi": "यथार्थपरक तुलना — गहरी नितंब-खल्ली"
+        },
+        "rx/c9_tissues_diag_09_shoulder_ball_socket.webp": {
+          "en": "schematic reference — shoulder ball-and-socket structure",
+          "hi": "रेखाचित्र संदर्भ — कंधे की गोल-खल्ली संरचना"
+        }
+      }
     },
     "3.39": {
       "plates": [
         "rx/c9_tissues_3_10_knee_joint.webp"
       ],
       "subject": "hinge_knee_joint",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.40": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_36_pivot_joint_atlas.webp",
+        "rx/c9_tissues_diag_10_pivot_atlas_axis.webp"
+      ],
       "subject": "pivot_joint_atlas_axis",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Requires an atlas-axis pivot-joint original; generic joint panels are not substitutes."
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_36_pivot_joint_atlas.webp": "pivot_joint_atlas_axis",
+        "rx/c9_tissues_diag_10_pivot_atlas_axis.webp": "pivot_joint_atlas_axis"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_36_pivot_joint_atlas.webp": {
+          "en": "photorealistic atlas–axis pivot anatomy",
+          "hi": "यथार्थपरक एटलस–एक्सिस धुरी-संधि"
+        },
+        "rx/c9_tissues_diag_10_pivot_atlas_axis.webp": {
+          "en": "schematic reference — pivot joint",
+          "hi": "रेखाचित्र संदर्भ — धुरी-संधि"
+        }
+      }
     },
     "3.41": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_37_skull_sutures_atlas.webp",
+        "rx/c9_tissues_ref_14_skull_sutures.webp"
+      ],
       "subject": "fixed_skull_sutures",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Requires a skull-sutures original; generic joint panels do not show fixed joints."
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_37_skull_sutures_atlas.webp": "fixed_skull_sutures",
+        "rx/c9_tissues_ref_14_skull_sutures.webp": "fixed_skull_sutures"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_37_skull_sutures_atlas.webp": {
+          "en": "photorealistic cranial sutures",
+          "hi": "यथार्थपरक कपालीय सीवनें"
+        },
+        "rx/c9_tissues_ref_14_skull_sutures.webp": {
+          "en": "second realistic skull-suture view",
+          "hi": "दूसरा यथार्थपरक कपाल-सीवन दृश्य"
+        }
+      }
     },
     "3.42": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_16_indian_dance_joints.webp"
+      ],
       "subject": "indian_dance_joint_movement",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Requires original/rights-cleared Indian-dance movement art with anatomically explicit joint cues."
+      "status": "BATCH2_ORIGINAL_CANDIDATE"
     },
     "3.43": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp",
+        "rx/c9_tissues_diag_12_bone_marrow_stem_cells.webp",
+        "rx/c9_tissues_ref_22_bone_marrow_histology.webp",
+        "rx/c9_tissues_ref_06_blood.webp"
+      ],
       "subject": "bone_marrow_stem_cells",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Blood-cell art does not show bone-marrow stem cells; dedicated original required."
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp": "bone_marrow_environment_atlas",
+        "rx/c9_tissues_diag_12_bone_marrow_stem_cells.webp": "bone_marrow_stem_cells",
+        "rx/c9_tissues_ref_22_bone_marrow_histology.webp": "bone_marrow_histology",
+        "rx/c9_tissues_ref_06_blood.webp": "blood_components"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_41_bone_marrow_environment_atlas.webp": {
+          "en": "synthetic marrow-environment atlas — cell types and vessel context; not a real micrograph or stem-cell identification",
+          "hi": "कृत्रिम मज्जा-परिवेश एटलस — कोशिका-प्रकार और रक्तवाहिका संदर्भ; वास्तविक सूक्ष्मचित्र या स्टेम-कोशिका पहचान नहीं"
+        },
+        "rx/c9_tissues_diag_12_bone_marrow_stem_cells.webp": {
+          "en": "lineage schematic — stem-cell self-renewal and blood-cell differentiation",
+          "hi": "वंश-योजनाचित्र — स्टेम-कोशिका स्व-नवीनीकरण और रक्त-कोशिका विभेदन"
+        },
+        "rx/c9_tissues_ref_22_bone_marrow_histology.webp": {
+          "en": "second synthetic marrow reference — cell field and adipocytes",
+          "hi": "दूसरा कृत्रिम मज्जा-संदर्भ — कोशिका-क्षेत्र और वसाकोशिकाएँ"
+        },
+        "rx/c9_tissues_ref_06_blood.webp": {
+          "en": "comparison — mature circulating blood cells",
+          "hi": "तुलना — परिपक्व संचरित रक्त कोशिकाएँ"
+        }
+      }
     },
     "3.44": {
       "plates": [
-        "rx/c9_tissues_ref_10_musculoskeletal.webp"
+        "rx/c9_tissues_ref_38_spine_ribcage_atlas.webp",
+        "rx/c9_tissues_diag_11_spine_ribcage.webp"
       ],
       "subject": "spine_ribcage_musculoskeletal",
-      "status": "BATCH1_ORIGINAL_CANDIDATE"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_38_spine_ribcage_atlas.webp": "spine_ribcage_musculoskeletal",
+        "rx/c9_tissues_diag_11_spine_ribcage.webp": "spine_ribcage_musculoskeletal"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_38_spine_ribcage_atlas.webp": {
+          "en": "photorealistic thoracic cage and vertebral column",
+          "hi": "यथार्थपरक वक्ष-पिंजर और कशेरुका-स्तंभ"
+        },
+        "rx/c9_tissues_diag_11_spine_ribcage.webp": {
+          "en": "schematic reference — ribs, discs and spine",
+          "hi": "रेखाचित्र संदर्भ — पसलियाँ, चक्रिकाएँ और रीढ़"
+        }
+      }
     },
     "3.45": {
-      "plates": [],
+      "plates": [
+        "rx/c9_tissues_ref_39_surya_namaskar_lunge.webp",
+        "rx/c9_tissues_diag_17_surya_namaskar.webp"
+      ],
       "subject": "complete_surya_namaskar_sequence",
-      "status": "ORIGINAL_REQUIRED_HOLD",
-      "holdReason": "Existing yoga plate shows tree pose rather than the complete Surya Namaskar sequence; mismatched art withdrawn."
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_39_surya_namaskar_lunge.webp": "surya_namaskar_lunge_pose",
+        "rx/c9_tissues_diag_17_surya_namaskar.webp": "complete_surya_namaskar_sequence"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_39_surya_namaskar_lunge.webp": {
+          "en": "photorealistic Ashwa Sanchalanasana — one sequence posture",
+          "hi": "यथार्थपरक अश्व-संचलनासन — क्रम का एक आसन"
+        },
+        "rx/c9_tissues_diag_17_surya_namaskar.webp": {
+          "en": "schematic reference — complete twelve-position sequence",
+          "hi": "रेखाचित्र संदर्भ — बारह स्थितियों का पूरा क्रम"
+        }
+      }
     },
     "3.46": {
       "plates": [
-        "rx/c9_tissues_3_19_totipotency.webp"
+        "rx/c9_tissues_ref_40_carrot_totipotency_culture.webp",
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp"
       ],
       "subject": "carrot_totipotency_culture",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_40_carrot_totipotency_culture.webp": "carrot_totipotency_culture",
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp": "carrot_totipotency_culture"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_40_carrot_totipotency_culture.webp": {
+          "en": "photorealistic carrot tissue culture — callus to plantlet",
+          "hi": "यथार्थपरक गाजर ऊतक-संवर्धन — कैलस से पौध तक"
+        },
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp": {
+          "en": "schematic reference — totipotency process",
+          "hi": "रेखाचित्र संदर्भ — पूर्णक्षमता की प्रक्रिया"
+        }
+      }
     },
     "3.47": {
       "plates": [
-        "rx/c9_tissues_3_19_totipotency.webp"
+        "rx/c9_tissues_diag_14_carrot_culture_conditions.webp",
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp"
       ],
-      "subject": "carrot_totipotency_culture",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "subject": "carrot_culture_condition_table",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_diag_14_carrot_culture_conditions.webp": "carrot_culture_condition_table",
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp": "carrot_totipotency_culture"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_diag_14_carrot_culture_conditions.webp": {
+          "en": "primary — Table 3.6 combined treatments",
+          "hi": "मुख्य — तालिका 3.6 की संयुक्त दशाएँ"
+        },
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp": {
+          "en": "process context — carrot regeneration sequence",
+          "hi": "प्रक्रिया-संदर्भ — गाजर पुनर्जनन क्रम"
+        }
+      }
     },
     "3.48": {
       "plates": [
-        "rx/c9_tissues_3_20_crown_gall.webp"
+        "rx/c9_tissues_ref_42_crown_gall_botanical.webp",
+        "rx/c9_tissues_diag_15_crown_gall.webp"
       ],
       "subject": "crown_gall_agrobacterium",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_42_crown_gall_botanical.webp": "crown_gall_botanical",
+        "rx/c9_tissues_diag_15_crown_gall.webp": "crown_gall_agrobacterium"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_42_crown_gall_botanical.webp": {
+          "en": "synthetic botanical macro — visible crown-gall swelling on a plant stem",
+          "hi": "कृत्रिम वनस्पति-निकट दृश्य — पादप तने पर दिखाई देती क्राउन गैल की गाँठ"
+        },
+        "rx/c9_tissues_diag_15_crown_gall.webp": {
+          "en": "mechanism schematic — Agrobacterium Ti-plasmid DNA transfer and plant-engineering use",
+          "hi": "क्रिया-योजनाचित्र — एग्रोबैक्टीरियम Ti-प्लास्मिड DNA स्थानांतरण और पादप-अभियांत्रिकी में उपयोग"
+        }
+      }
     },
     "3.49": {
       "plates": [
-        "rx/c9_tissues_3_2_levels_of_organisation.webp"
+        "rx/c9_tissues_3_4_stem_transverse_section.webp",
+        "rx/c9_tissues_diag_06_bone_cartilage.webp",
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp"
       ],
-      "subject": "levels_of_organisation",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "subject": "cross_chapter_structure_function_review",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_3_4_stem_transverse_section.webp": "stem_tissue_systems",
+        "rx/c9_tissues_diag_06_bone_cartilage.webp": "bone_and_cartilage",
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp": "skeletal_muscle"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_3_4_stem_transverse_section.webp": {
+          "en": "plant tissue systems",
+          "hi": "पादप ऊतक-तंत्र"
+        },
+        "rx/c9_tissues_diag_06_bone_cartilage.webp": {
+          "en": "supportive connective tissues",
+          "hi": "आधार-देने वाले संयोजी ऊतक"
+        },
+        "rx/c9_tissues_ref_07_skeletal_muscle.webp": {
+          "en": "contractile muscular tissue",
+          "hi": "संकुचनशील पेशी ऊतक"
+        }
+      }
     },
     "3.50": {
-      "plates": [],
-      "subject": "multi_question_revision",
-      "status": "TEXT_OR_EXERCISE_NO_PLATE",
-      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+      "plates": [
+        "rx/c9_tissues_ref_17_meristematic_cells.webp",
+        "rx/c9_tissues_ref_05_phloem.webp",
+        "rx/c9_tissues_diag_18_animal_epithelium.webp"
+      ],
+      "subject": "curated_question_cycle",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_17_meristematic_cells.webp": "division_ready_meristem_cells",
+        "rx/c9_tissues_ref_05_phloem.webp": "phloem",
+        "rx/c9_tissues_diag_18_animal_epithelium.webp": "epithelial_tissue"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_17_meristematic_cells.webp": {
+          "en": "Q1 evidence: thin walls, dense cytoplasm, prominent nuclei and tiny vacuoles permit repeated division.",
+          "hi": "प्रश्न 1 का प्रमाण: पतली भित्ति, सघन कोशिकाद्रव्य, स्पष्ट केंद्रक और छोटी रिक्तिकाएँ बारंबार विभाजन साध्य करती हैं।"
+        },
+        "rx/c9_tissues_ref_05_phloem.webp": {
+          "en": "Q2 evidence: sieve tubes and companion cells translocate organic food from leaves toward roots and other sinks.",
+          "hi": "प्रश्न 2 का प्रमाण: चालनी-नलिकाएँ और सहचर कोशिकाएँ पत्तियों से जड़ों व अन्य सिंकों तक भोजन पहुँचाती हैं।"
+        },
+        "rx/c9_tissues_diag_18_animal_epithelium.webp": {
+          "en": "Q3 evidence: a thin epithelial barrier shortens the diffusion path across exchange surfaces.",
+          "hi": "प्रश्न 3 का प्रमाण: पतली उपकला-परत विनिमय-सतहों के पार विसरण-पथ छोटा करती है।"
+        }
+      }
     },
     "3.51": {
       "plates": [
         "rx/c9_tissues_3_10_knee_joint.webp"
       ],
       "subject": "hinge_knee_joint",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.52": {
-      "plates": [],
-      "subject": "multi_tissue_assertion_reason",
-      "status": "TEXT_OR_EXERCISE_NO_PLATE",
-      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+      "plates": [
+        "rx/c9_tissues_diag_18_animal_epithelium.webp",
+        "rx/c9_tissues_diag_08_cardiac_muscle.webp",
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp",
+        "rx/c9_tissues_3_10_knee_joint.webp"
+      ],
+      "subject": "curated_question_cycle",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_diag_18_animal_epithelium.webp": "epithelial_tissue",
+        "rx/c9_tissues_diag_08_cardiac_muscle.webp": "cardiac_muscle",
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp": "tendon_and_ligament",
+        "rx/c9_tissues_3_10_knee_joint.webp": "hinge_knee_joint"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_diag_18_animal_epithelium.webp": {
+          "en": "Case A: thin exchange epithelium makes the assertion true and the many-tall-layers reason false.",
+          "hi": "स्थिति A: पतली विनिमय-उपकला से अभिकथन सत्य और अनेक लंबी परतों वाला कारण असत्य है।"
+        },
+        "rx/c9_tissues_diag_08_cardiac_muscle.webp": {
+          "en": "Case B: branching cardiac fibres and rich aerobic supply explain sustained, fatigue-resistant contraction.",
+          "hi": "स्थिति B: शाखित हृदय-तंतु और प्रचुर वायवीय आपूर्ति सतत अथक संकुचन समझाते हैं।"
+        },
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp": {
+          "en": "Case C: contrast muscle-to-bone tendon with bone-to-bone ligament before judging truth and explanation.",
+          "hi": "स्थिति C: सत्यता और कारण जाँचने से पहले पेशी-अस्थि कंडरा तथा अस्थि-अस्थि स्नायुबंध में अंतर करें।"
+        },
+        "rx/c9_tissues_3_10_knee_joint.webp": {
+          "en": "Case D: hinge geometry permits mainly one-plane movement, not all-direction ball-and-socket sliding.",
+          "hi": "स्थिति D: कब्जा-संधि मुख्यतः एक तल में गति देती है, गोल-खल्ल संधि जैसी सर्वदिश गति नहीं।"
+        }
+      }
     },
     "3.53": {
       "plates": [
         "rx/c9_tissues_3_3_annual_rings.webp"
       ],
       "subject": "annual_rings_lateral_growth",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "RETAINED_REVIEWED_LEGACY_MATCH"
     },
     "3.54": {
       "plates": [
-        "rx/phloem_translocation.webp"
+        "rx/c9_tissues_ref_05_phloem.webp",
+        "rx/c9_tissues_ref_12_cork_cambium_bark.webp"
       ],
-      "subject": "phloem",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "subject": "debarking_vascular_damage",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_05_phloem.webp": "phloem",
+        "rx/c9_tissues_ref_12_cork_cambium_bark.webp": "cork_cambium_bark_cross_section"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_05_phloem.webp": {
+          "en": "primary — sieve tubes injured beneath bark",
+          "hi": "मुख्य — छाल के नीचे क्षतिग्रस्त चालनी-नलिकाएँ"
+        },
+        "rx/c9_tissues_ref_12_cork_cambium_bark.webp": {
+          "en": "location — bark, phloem and cambial layers",
+          "hi": "स्थिति — छाल, फ्लोएम और कैम्बियम परतें"
+        }
+      }
     },
     "3.55": {
-      "plates": [],
-      "subject": "multi_question_flexibility_complex_tissues",
-      "status": "TEXT_OR_EXERCISE_NO_PLATE",
-      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+      "plates": [
+        "rx/c9_tissues_ref_02_collenchyma.webp",
+        "rx/c9_tissues_ref_03_sclerenchyma.webp",
+        "rx/c9_tissues_diag_02_intercalary_meristem.webp",
+        "rx/c9_tissues_ref_04_xylem.webp"
+      ],
+      "subject": "curated_question_cycle",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_02_collenchyma.webp": "collenchyma",
+        "rx/c9_tissues_ref_03_sclerenchyma.webp": "sclerenchyma",
+        "rx/c9_tissues_diag_02_intercalary_meristem.webp": "intercalary_meristem",
+        "rx/c9_tissues_ref_04_xylem.webp": "xylem"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_02_collenchyma.webp": {
+          "en": "Q9: living corner-thickened collenchyma lets the young mango stem bend without lignified brittleness.",
+          "hi": "प्रश्न 9: जीवित कोणीय-मोटाई वाला मृदुलोत्तक युवा आम के तने को लिग्निन-भंगुरता के बिना झुकने देता है।"
+        },
+        "rx/c9_tissues_ref_03_sclerenchyma.webp": {
+          "en": "Q9 contrast: thick lignified walls and narrow lumens give rigid support, unsuitable as a like-for-like flexible replacement.",
+          "hi": "प्रश्न 9 विरोधाभास: मोटी लिग्निन-भित्ति और संकरी रिक्तिका कठोर सहारा देती हैं, समान लचीला विकल्प नहीं।"
+        },
+        "rx/c9_tissues_diag_02_intercalary_meristem.webp": {
+          "en": "Q10: node/internode-base meristematic regions explain why node-bearing sugarcane cutting B can sprout.",
+          "hi": "प्रश्न 10: गाँठ/अंतर्वर्ध-आधार के विभज्योतक क्षेत्र बताते हैं कि गाँठदार गन्ना कटिंग B क्यों अंकुरित होती है।"
+        },
+        "rx/c9_tissues_ref_04_xylem.webp": {
+          "en": "Q11: vessels, tracheids, fibres and parenchyma cooperate in one complex conducting-and-supporting tissue.",
+          "hi": "प्रश्न 11: वाहिकाएँ, ट्रेकिड, तंतु और मृदूतक मिलकर एक जटिल चालन-सहारा ऊतक बनाते हैं।"
+        }
+      }
     },
     "3.56": {
-      "plates": [],
-      "subject": "multi_question_critical_statements",
-      "status": "TEXT_OR_EXERCISE_NO_PLATE",
-      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+      "plates": [
+        "rx/c9_tissues_ref_03_sclerenchyma.webp",
+        "rx/c9_tissues_ref_01_parenchyma.webp",
+        "rx/c9_tissues_3_3_annual_rings.webp",
+        "rx/c9_tissues_diag_01_plant_vs_animal.webp"
+      ],
+      "subject": "curated_question_cycle",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_ref_03_sclerenchyma.webp": "sclerenchyma",
+        "rx/c9_tissues_ref_01_parenchyma.webp": "parenchyma",
+        "rx/c9_tissues_3_3_annual_rings.webp": "annual_rings_lateral_growth",
+        "rx/c9_tissues_diag_01_plant_vs_animal.webp": "plant_vs_animal_tissues"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_ref_03_sclerenchyma.webp": {
+          "en": "Q12: lignified, narrow-lumened husk fibres explain the tensile toughness of coconut-husk mats.",
+          "hi": "प्रश्न 12: लिग्निन-युक्त संकरी-रिक्तिका वाले नारियल-तंतु चटाई की खिंचाव-दृढ़ता समझाते हैं।"
+        },
+        "rx/c9_tissues_ref_01_parenchyma.webp": {
+          "en": "Q12 and Q15: living thin-walled parenchyma contrasts with fibres and can store, photosynthesise or provide buoyancy.",
+          "hi": "प्रश्न 12 और 15: जीवित पतली-भित्ति मृदूतक तंतुओं से भिन्न संचय, प्रकाश-संश्लेषण या प्लवन कर सकता है।"
+        },
+        "rx/c9_tissues_3_3_annual_rings.webp": {
+          "en": "Q13 counterexample: successive secondary xylem rings record lateral-meristem growth in girth beyond root/shoot apices.",
+          "hi": "प्रश्न 13 प्रत्युदाहरण: द्वितीयक जाइलम-वलय शीर्षों के अतिरिक्त पार्श्व-विभज्योतक से मोटाई-वृद्धि दर्शाते हैं।"
+        },
+        "rx/c9_tissues_diag_01_plant_vs_animal.webp": {
+          "en": "Q14 with stated assumptions: compare a mature non-meristematic plant cell and a typical animal cell of equal total volume.",
+          "hi": "प्रश्न 14 मान्यताओं सहित: समान कुल आयतन की परिपक्व अविभज्योतक पादप कोशिका और सामान्य जन्तु कोशिका की तुलना करें।"
+        }
+      }
     },
     "3.57": {
       "plates": [
-        "rx/c9_tissues_3_18_tendon_ligament.webp"
+        "rx/c9_tissues_diag_07_achilles_tendon_ligament.webp"
       ],
       "subject": "tendon_and_ligament",
-      "status": "LEGACY_EXACT_MATCH_PENDING_BATCH"
+      "status": "DETERMINISTIC_SVG_CANDIDATE"
     },
     "3.58": {
-      "plates": [],
-      "subject": "leaves_dance_next_quest_mixed_coda",
-      "status": "TEXT_OR_EXERCISE_NO_PLATE",
-      "holdReason": "Intentionally text/exercise-led: forcing one unrelated plate across several questions creates a mismatched pair."
+      "plates": [
+        "rx/c9_tissues_diag_04_epidermis.webp",
+        "rx/c9_tissues_ref_01_parenchyma.webp",
+        "rx/c9_tissues_ref_16_indian_dance_joints.webp",
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp"
+      ],
+      "subject": "curated_question_cycle",
+      "status": "CURATED_MULTI_PLATE_CYCLE",
+      "subjectsByPlate": {
+        "rx/c9_tissues_diag_04_epidermis.webp": "epidermis_stoma_root_hair",
+        "rx/c9_tissues_ref_01_parenchyma.webp": "parenchyma",
+        "rx/c9_tissues_ref_16_indian_dance_joints.webp": "indian_dance_joint_movement",
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp": "carrot_totipotency_culture"
+      },
+      "rolesByPlate": {
+        "rx/c9_tissues_diag_04_epidermis.webp": {
+          "en": "Leaf-survey variables: inspect cuticle, epidermal protection and stomatal exchange across contrasting habitats.",
+          "hi": "पत्ती-सर्वेक्षण चर: भिन्न आवासों में क्यूटिकल, बाह्यत्वचीय सुरक्षा और रंध्रीय गैस-विनिमय देखें।"
+        },
+        "rx/c9_tissues_ref_01_parenchyma.webp": {
+          "en": "Leaf ground-tissue comparison: living parenchyma and intercellular spaces support photosynthesis, storage or buoyancy according to habitat.",
+          "hi": "पत्ती के मूलभूत ऊतक की तुलना: आवासानुसार जीवित मृदूतक और अंतराकोशिकीय स्थान प्रकाश-संश्लेषण, संचय या प्लवन में सहायक हैं।"
+        },
+        "rx/c9_tissues_ref_16_indian_dance_joints.webp": {
+          "en": "Dance project: map culturally guided steps to specific joint types and the tissues producing each movement.",
+          "hi": "नृत्य-परियोजना: सांस्कृतिक मार्गदर्शन में सीखी मुद्राओं को संधि-प्रकारों और गति कराने वाले ऊतकों से जोड़ें।"
+        },
+        "rx/c9_tissues_diag_13_carrot_totipotency.webp": {
+          "en": "Quest contrast: demonstrated carrot-cell totipotency is evidence for plants, not proof that an ordinary differentiated animal cell regenerates a whole animal.",
+          "hi": "खोज का विरोधाभास: गाजर-कोशिका की सिद्ध सर्वक्षमता पादप-प्रमाण है, यह साक्ष्य नहीं कि सामान्य विभेदित जन्तु कोशिका से पूरा जन्तु बनता है।"
+        }
+      }
     }
   }
 }

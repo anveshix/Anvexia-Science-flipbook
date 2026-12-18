@@ -200,7 +200,7 @@
       "quiz": 20,
       "sections": 6,
       "blocks": 6,
-      "bytes": 45406,
+      "bytes": 63920,
       "pass_": true
     },
     {
@@ -227,7 +227,7 @@
       "quiz": 20,
       "sections": 9,
       "blocks": 6,
-      "bytes": 40027,
+      "bytes": 34527,
       "pass_": true
     },
     {
@@ -254,7 +254,7 @@
       "quiz": 58,
       "sections": 58,
       "blocks": 58,
-      "bytes": 406667,
+      "bytes": 407068,
       "pass_": true
     },
     {

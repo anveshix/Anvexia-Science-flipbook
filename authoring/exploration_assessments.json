@@ -1,0 +1,133 @@
+{
+  "schema": "anvexia/exploration-assessments/v1",
+  "chapter": "c9_exploration",
+  "purpose": "Fourteen additional non-repetitive EVPACK items combine with the six spread predictions to preserve the 20-MCQ bilingual assessment baseline.",
+  "items": [
+    {
+      "id": "ex_1_1_measurement_record", "spread": "1.1", "a": 0,
+      "q_en": "Which record is complete enough for another group to repeat a length measurement?",
+      "q_hi": "लंबाई का माप दोहराने के लिए कौन-सा अभिलेख दूसरे दल के लिए पर्याप्त पूर्ण है?",
+      "options_en": ["Leaf 3: 8.4 cm, ruler with 0.1 cm divisions, 10:30 a.m., same marked leaf", "Leaf 3 was quite long in the morning", "Several leaves looked about eight"],
+      "options_hi": ["पत्ती 3: 8.4 cm, 0.1 cm विभाजन वाला पैमाना, प्रातः 10:30, वही चिह्नित पत्ती", "पत्ती 3 सुबह काफी लंबी थी", "कई पत्तियाँ लगभग आठ दिखीं"],
+      "why_en": "A repeatable record identifies the object, value, unit, instrument resolution and conditions.",
+      "why_hi": "दोहराने योग्य अभिलेख में वस्तु, मान, मात्रक, यंत्र-विभेदन और स्थितियाँ स्पष्ट होती हैं।"
+    },
+    {
+      "id": "ex_1_1_focused_question", "spread": "1.1", "a": 1,
+      "q_en": "Which is the most focused, measurable investigation question?",
+      "q_hi": "सबसे केन्द्रित और मापने योग्य जाँच-प्रश्न कौन-सा है?",
+      "options_en": ["Why are plants wonderful?", "How does changing daily light from 4 h to 8 h affect a bean seedling's height gain over 10 days?", "Will nature surprise us?"],
+      "options_hi": ["पौधे अद्भुत क्यों हैं?", "दैनिक प्रकाश 4 h से 8 h करने पर 10 दिनों में सेम के पौधे की ऊँचाई-वृद्धि कैसे बदलती है?", "क्या प्रकृति हमें आश्चर्यचकित करेगी?"],
+      "why_en": "It names the independent variable, measured response, organism and time interval.",
+      "why_hi": "इसमें स्वतंत्र चर, मापा परिणाम, जीव और समय-अंतराल स्पष्ट हैं।"
+    },
+    {
+      "id": "ex_1_2_commute_calculation", "spread": "1.2", "a": 2,
+      "q_en": "A cyclist covers 3.0 km at an average moving speed of 15 km/h and stops for 5 min. What total commute does the model predict?",
+      "q_hi": "साइकिल-सवार 15 km/h औसत चाल से 3.0 km चलता है और 5 min रुकता है। प्रतिरूप कुल कितना समय बताता है?",
+      "options_en": ["12 min", "15 min", "17 min"],
+      "options_hi": ["12 min", "15 min", "17 min"],
+      "why_en": "Moving time is 3/15 h = 0.20 h = 12 min; adding 5 stopped minutes gives 17 min.",
+      "why_hi": "चलने का समय 3/15 h = 0.20 h = 12 min है; 5 min विराम जोड़ने पर 17 min होता है।"
+    },
+    {
+      "id": "ex_1_2_saha_variables", "spread": "1.2", "a": 0,
+      "q_en": "Which set of variables was central to Saha's hot-gas model of stars?",
+      "q_hi": "साहा के तारीय गर्म-गैस प्रतिरूप में कौन-सा चर-समूह केन्द्रीय था?",
+      "options_en": ["Temperature, pressure and ion formation", "Crater depth, ocean tides and soil colour", "Leaf area, rainfall and bone length"],
+      "options_hi": ["ताप, दाब और आयन-निर्माण", "गर्त-गहराई, ज्वार और मिट्टी का रंग", "पर्ण-क्षेत्र, वर्षा और अस्थि-लंबाई"],
+      "why_en": "Saha simplified stellar matter to hot gas so temperature, pressure and ionisation could explain stellar evidence.",
+      "why_hi": "साहा ने तारीय पदार्थ को गर्म गैस माना ताकि ताप, दाब और आयनीकरण से तारीय प्रमाण समझाए जा सकें।"
+    },
+    {
+      "id": "ex_1_3_mass_weight", "spread": "1.3", "a": 1,
+      "q_en": "Which statement uses mass and weight precisely?",
+      "q_hi": "कौन-सा कथन द्रव्यमान और भार का सटीक प्रयोग करता है?",
+      "options_en": ["Both mass and weight are forces measured in newtons.", "Mass is measured in kg; weight is gravitational force measured in N.", "Mass changes wherever g changes, but weight never changes."],
+      "options_hi": ["द्रव्यमान और भार दोनों न्यूटन में मापे बल हैं।", "द्रव्यमान kg में मापा जाता है; भार N में मापा गुरुत्वीय बल है।", "g बदलने पर द्रव्यमान बदलता है, परंतु भार कभी नहीं बदलता।"],
+      "why_en": "Mass and weight are different quantities with different SI units; weight is mg near a uniform surface.",
+      "why_hi": "द्रव्यमान और भार अलग राशियाँ और SI मात्रक रखते हैं; समान गुरुत्व-क्षेत्र के निकट भार mg है।"
+    },
+    {
+      "id": "ex_1_3_exact_c", "spread": "1.3", "a": 2,
+      "q_en": "How far does light travel in vacuum in exactly 1 s?",
+      "q_hi": "निर्वात में प्रकाश ठीक 1 s में कितनी दूरी तय करता है?",
+      "options_en": ["About 300 m", "Exactly 299 792 km", "Exactly 299 792 458 m"],
+      "options_hi": ["लगभग 300 m", "ठीक 299 792 km", "ठीक 299 792 458 m"],
+      "why_en": "The defined exact value c = 299 792 458 m/s gives d = c×1 s = 299 792 458 m.",
+      "why_hi": "परिभाषित सटीक मान c = 299 792 458 m/s से d = c×1 s = 299 792 458 m मिलता है।"
+    },
+    {
+      "id": "ex_1_3_unit_safety", "spread": "1.3", "a": 0,
+      "q_en": "Which habit most directly prevents the aircraft-fuel density conversion error?",
+      "q_hi": "विमान-ईंधन घनत्व की रूपांतरण-त्रुटि रोकने की सबसे प्रत्यक्ष आदत कौन-सी है?",
+      "options_en": ["Write each value's unit, convert to one coherent unit system and check units before calculating", "Round every measurement to the nearest hundred before reading its unit", "Use whichever density unit produces the larger fuel number"],
+      "options_hi": ["हर मान का मात्रक लिखें, एक सुसंगत मात्रक-प्रणाली में बदलें और गणना से पहले मात्रक जाँचें", "मात्रक पढ़ने से पहले हर माप को निकटतम सौ तक पूर्णांकित करें", "घनत्व का वही मात्रक लें जिससे ईंधन की संख्या सबसे बड़ी आए"],
+      "why_en": "Explicit unit conversion and dimensional checking expose a lb/L versus kg/L mismatch before substitution.",
+      "why_hi": "स्पष्ट मात्रक-रूपांतरण और विमीय जाँच प्रतिस्थापन से पहले lb/L बनाम kg/L का अंतर पकड़ लेती है।"
+    },
+    {
+      "id": "ex_1_4_law_theory", "spread": "1.4", "a": 1,
+      "q_en": "Which pairing correctly distinguishes a law from a theory?",
+      "q_hi": "कौन-सा युग्म नियम और सिद्धांत का सही अंतर बताता है?",
+      "options_en": ["A law is a guess; a theory is an opinion that can never change.", "A law describes a regular pattern; a theory gives a tested explanation of why it occurs.", "A theory becomes a law only when it is written using symbols."],
+      "options_hi": ["नियम अनुमान है; सिद्धांत ऐसा मत है जो कभी नहीं बदल सकता।", "नियम नियमित पैटर्न बताता है; सिद्धांत उसके कारण की परीक्षित व्याख्या देता है।", "सिद्धांत प्रतीकों में लिखने पर ही नियम बन जाता है।"],
+      "why_en": "Laws and theories do different scientific jobs; one is not merely an unproven version of the other.",
+      "why_hi": "नियम और सिद्धांत अलग वैज्ञानिक कार्य करते हैं; एक दूसरे का असिद्ध रूप नहीं है।"
+    },
+    {
+      "id": "ex_1_4_energy_principle", "spread": "1.4", "a": 2,
+      "q_en": "Climbing stairs leaves you tired but does not destroy energy. Which guiding idea applies?",
+      "q_hi": "सीढ़ियाँ चढ़ने से थकान होती है परंतु ऊर्जा नष्ट नहीं होती। कौन-सा मार्गदर्शक सिद्धांत लागू है?",
+      "options_en": ["Energy disappears whenever fatigue appears", "Chemical energy is created only at the top step", "Conservation of energy: chemical energy transforms into gravitational potential energy and thermal effects"],
+      "options_hi": ["थकान आते ही ऊर्जा गायब हो जाती है", "रासायनिक ऊर्जा केवल सबसे ऊपरी सीढ़ी पर बनती है", "ऊर्जा-संरक्षण: रासायनिक ऊर्जा गुरुत्वीय स्थितिज ऊर्जा और तापीय प्रभावों में रूपांतरित होती है"],
+      "why_en": "A conservation principle tracks transformations across the whole system rather than equating tiredness with energy loss.",
+      "why_hi": "संरक्षण-सिद्धांत पूरे तंत्र में रूपांतरण देखता है, थकान को ऊर्जा-नष्ट होना नहीं मानता।"
+    },
+    {
+      "id": "ex_1_4_weather_variables", "spread": "1.4", "a": 0,
+      "q_en": "Which dataset best tests the claim 'dark clouds now mean rain this afternoon'?",
+      "q_hi": "'अभी काले बादल हैं तो दोपहर वर्षा होगी' दावे की जाँच के लिए सर्वोत्तम आँकड़े कौन-से हैं?",
+      "options_en": ["Dated cloud, humidity, wind, pressure and temperature records followed by measured rainfall", "Only a yes/no opinion poll taken before lunch", "Cloud colour on one holiday with no rainfall record"],
+      "options_hi": ["तिथि सहित बादल, आर्द्रता, पवन, दाब और ताप के अभिलेख तथा बाद में मापी वर्षा", "दोपहर-भोजन से पहले केवल हाँ/नहीं की राय-पूछ", "बिना वर्षा-अभिलेख के एक अवकाश पर बादल का रंग"],
+      "why_en": "A prediction test needs relevant initial variables and an independent measured outcome over repeated cases.",
+      "why_hi": "भविष्यवाणी-जाँच में संबंधित प्रारंभिक चर और कई स्थितियों में स्वतंत्र मापा परिणाम चाहिए।"
+    },
+    {
+      "id": "ex_1_5_eclipse_claim", "spread": "1.5", "a": 1,
+      "q_en": "Why does eclipse shadow geometry fail to support the claim that food becomes contaminated during an eclipse?",
+      "q_hi": "ग्रहण की छाया-ज्यामिति भोजन दूषित होने के दावे का समर्थन क्यों नहीं करती?",
+      "options_en": ["Because the Moon adds a chemical preservative to food", "Because blocking sunlight explains umbra/penumbra shadows but supplies no contaminating physical, chemical or biological agent", "Because food cannot be measured during daytime"],
+      "options_hi": ["क्योंकि चन्द्रमा भोजन में रासायनिक परिरक्षक मिला देता है", "क्योंकि सूर्य-प्रकाश रुकना छाया/उपछाया समझाता है, परंतु कोई दूषित करने वाला भौतिक, रासायनिक या जैविक कारक नहीं देता", "क्योंकि दिन में भोजन को मापा नहीं जा सकता"],
+      "why_en": "A shadow mechanism changes illumination; the food-spoilage claim needs an independent causal agent and evidence.",
+      "why_hi": "छाया-क्रिया प्रकाश बदलती है; भोजन-खराबी के दावे को स्वतंत्र कारक और प्रमाण चाहिए।"
+    },
+    {
+      "id": "ex_1_5_rice_bound", "spread": "1.5", "a": 2,
+      "q_en": "Using 2500 kcal/day for four adults, 30 days and 3600 kcal/kg uncooked rice, what is the deliberately impossible all-rice upper bound?",
+      "q_hi": "चार वयस्कों के लिए 2500 kcal/day, 30 दिन और 3600 kcal/kg कच्चा चावल लेने पर असंभव केवल-चावल उपरि-सीमा क्या है?",
+      "options_en": ["About 8 kg/month", "About 830 kg/month", "About 83 kg/month"],
+      "options_hi": ["लगभग 8 kg/month", "लगभग 830 kg/month", "लगभग 83 kg/month"],
+      "why_en": "4×2500×30 =300 000 kcal; dividing by 3600 kcal/kg gives about 83.3 kg, already an unrealistically high all-rice bound.",
+      "why_hi": "4×2500×30 =300 000 kcal; 3600 kcal/kg से भाग देने पर लगभग 83.3 kg आता है, जो स्वयं असंभव केवल-चावल उच्च सीमा है।"
+    },
+    {
+      "id": "ex_1_6_exact_estimate", "spread": "1.6", "a": 0,
+      "q_en": "Which situation most clearly requires an exact specified value within instrument tolerance rather than an order-of-magnitude estimate?",
+      "q_hi": "किस स्थिति में परिमाण-कोटि अनुमान के बजाय यंत्र-सीमा के भीतर सटीक निर्दिष्ट मान अधिक आवश्यक है?",
+      "options_en": ["Preparing the labelled dose of a medicine", "Estimating this month's rice purchase for a family", "Making a first estimate of a bicycle commute"],
+      "options_hi": ["दवा की चिह्नित मात्रा तैयार करना", "परिवार के इस माह के चावल का अनुमान लगाना", "साइकिल-यात्रा का प्रथम समय-अनुमान बनाना"],
+      "why_en": "A medicine dose requires the prescribed exact quantity and tolerance; food and first commute models can state assumptions and ranges.",
+      "why_hi": "दवा की मात्रा में निर्धारित सटीक राशि और सहन-सीमा चाहिए; भोजन और प्रथम यात्रा-प्रतिरूप में मान्यताओं सहित परिसर उपयुक्त है।"
+    },
+    {
+      "id": "ex_1_6_self_correction", "spread": "1.6", "a": 1,
+      "q_en": "Which team practice best demonstrates science as collaborative and self-correcting?",
+      "q_hi": "दल की कौन-सी पद्धति विज्ञान को सहयोगी और स्व-सुधारशील सर्वोत्तम दिखाती है?",
+      "options_en": ["Hide methods so nobody can replicate the result", "Share data and methods, credit contributors and revise the explanation when repeated evidence disagrees", "Keep the first explanation unchanged because the senior member proposed it"],
+      "options_hi": ["पद्धति छिपाएँ ताकि कोई परिणाम न दोहरा सके", "आँकड़े और पद्धति साझा करें, योगदान को श्रेय दें और दोहराए प्रमाण में असंगति पर व्याख्या सुधारें", "वरिष्ठ सदस्य ने प्रस्तावित किया इसलिए पहली व्याख्या कभी न बदलें"],
+      "why_en": "Open replication, attribution and evidence-based revision make scientific knowledge reliable across a community.",
+      "why_hi": "खुली पुनरावृत्ति, श्रेय और प्रमाण-आधारित संशोधन सामुदायिक वैज्ञानिक ज्ञान को विश्वसनीय बनाते हैं।"
+    }
+  ]
+}

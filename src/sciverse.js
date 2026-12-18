@@ -166,6 +166,19 @@ const SCIVERSE = (function () {
   /* Only realistic 2D plates are shown in the flipbook. The generated
      composite JPEGs are line diagrams; they are never offered as a page
      image, so the old diagram can never reappear through the ↻ cycle. */
+  /* Comparison spreads keep one section note but give every companion its own
+     bilingual role in the caption, alt text and zoom title. */
+  const plateRole = (w, sp, file) => {
+    const policy = typeof EVRASTER !== "undefined" && EVRASTER.policyFor
+      ? EVRASTER.policyFor(w.id, sp.section) : null;
+    return (policy && policy.rolesByPlate && policy.rolesByPlate[file]) || { en: sp.title, hi: sp.titleHi };
+  };
+  const plateTitle = (w, sp, file) => {
+    const role = plateRole(w, sp, file);
+    return BI(role.en, role.hi);
+  };
+  const nextPlateTitle = (w, sp, files, index) =>
+    files.length > 1 ? plateTitle(w, sp, files[(index + 1) % files.length]) : "";
   const plateFiles = (w, sp) => {
     const all = (typeof EVRASTER !== "undefined" && EVRASTER.filesFor) ? EVRASTER.filesFor(w.id, sp.section) : [];
     return all.filter(f => String(f).indexOf("rx/") === 0);
@@ -536,15 +549,15 @@ const SCIVERSE = (function () {
         <div class="svf-page-inner">
           <div class="svf-phead">
             <span class="svf-sec">${fig}</span>
-            ${files.length > 1 ? `<button type="button" class="svf-cycle svf-interactive" data-svf-cycle="${i}" aria-label="${esc(BI("Next illustration", "अगला चित्र"))}">${curIdx + 1} / ${files.length} ↻</button>` : ""}
+            ${files.length > 1 ? `<button type="button" class="svf-cycle svf-interactive" data-svf-cycle="${i}" aria-label="${esc(BI("Next illustration", "अगला चित्र") + ": " + nextPlateTitle(w, sp, files, curIdx))}">${curIdx + 1} / ${files.length} ↻</button>` : ""}
           </div>
           ${imgSrc ? `
             <figure class="svf-plate-wrap svf-interactive">
               <div class="svf-plate-host ${curMeta.background === "paper" ? "ev-plate-paper" : ""}" data-svf-sp="${i}" data-ev-plate="${esc(curFile)}" style="${EVRASTER.hostStyle(curFile, 340)}">
-                <img src="${imgSrc}" alt="${esc(BI(sp.title, sp.titleHi))}" decoding="async" draggable="false" width="${curMeta.width}" height="${curMeta.height}" data-ev-plate="${esc(curFile)}">
+                <img src="${imgSrc}" alt="${esc(plateTitle(w, sp, curFile))}" decoding="async" draggable="false" width="${curMeta.width}" height="${curMeta.height}" data-ev-plate="${esc(curFile)}">
               </div>
               <figcaption class="svf-caption">
-                <span class="svf-caption-text"><b>${fig}</b> ${EV.lang === "both" ? BX(sp.title, sp.titleHi) : esc(BI(sp.title, sp.titleHi))}</span>
+                <span class="svf-caption-text" data-svf-caption="${i}" aria-live="polite"><b>${fig}</b> ${EV.lang === "both" ? BX(plateRole(w, sp, curFile).en, plateRole(w, sp, curFile).hi) : esc(plateTitle(w, sp, curFile))}</span>
                 <span class="svf-caption-actions" data-svf-actions="${i}">
                   ${typeof EVLABEL !== "undefined" && typeof EVPLATE_KEY === "function" && EVLABEL.has(EVPLATE_KEY(w.id, curFile)) ? `<button type="button" class="svf-labels svf-interactive" data-ev-labels data-svf-labels="${i}" aria-pressed="false">${esc(BI("Labels", "लेबल"))}</button>` : ""}
                   <button type="button" class="svf-zoom svf-interactive" data-svf-zoom="${i}">${esc(BI("Enlarge", "बड़ा करें"))}</button>
@@ -704,11 +717,19 @@ const SCIVERSE = (function () {
           const img = host && host.querySelector("img");
           const src = plateSrc(w.id, files[n]);
           btn.textContent = `${n + 1} / ${files.length} ↻`;
+          btn.setAttribute("aria-label", BI("Next illustration", "अगला चित्र") + ": " + nextPlateTitle(w, sp, files, n));
+          const caption = book.querySelector(`[data-svf-caption="${sIdx}"]`);
+          if (caption) {
+            const role = plateRole(w, sp, files[n]);
+            const figLabel = `<b>${esc(BI("Figure", "चित्र"))} ${esc(sp.section)}</b> `;
+            caption.innerHTML = figLabel + (EV.lang === "both" ? BX(role.en, role.hi) : esc(BI(role.en, role.hi)));
+          }
           if (img && host) {
             Promise.resolve(warmImage(src)).then(() => {
               if ((flipPlateIdx[sIdx] || 0) !== n) return;
               if (typeof EVLABEL !== "undefined") EVLABEL.destroy(host);
               EVRASTER.applyImage(host, img, files[n], { maxHeight: 340 });
+              img.alt = plateTitle(w, sp, files[n]);
               img.src = src;
               if (typeof EVLABEL !== "undefined") EVLABEL.render(host, EVPLATE_KEY(w.id, files[n]), { keyHost: host.parentElement, keyBefore: host.nextElementSibling });
               /* keep this spread's Labels toggle in step with the plate it now shows */
@@ -722,12 +743,16 @@ const SCIVERSE = (function () {
                 lb.setAttribute("aria-pressed", "false"); lb.textContent = BI("Labels", "लेबल");
                 lbActions.insertBefore(lb, lbActions.firstChild);
               }
-              if (lb) lb.hidden = !hasLb;
+              if (lb) {
+                if (hasLb) lb.hidden = false;
+                else lb.remove();
+              }
               if (typeof EVLABEL !== "undefined") EVLABEL.syncToggles();
               const studyBox = book.querySelector(`.svf-figstudy[data-svf-study="${sIdx}"]`);
               const spNow = w.spreads[sIdx] || {};
               fillFigureStudy(studyBox, EVPLATE_KEY(w.id, files[n]), w.id, spNow.section);
               fitLive(studyBox && studyBox.closest(".svf-page"));
+              fitLive(host.closest(".svf-page"));
             });
           }
         }
@@ -744,7 +769,7 @@ const SCIVERSE = (function () {
         const files = plateFiles(w, sp);
         const file = files[flipPlateIdx[sIdx] || 0];
         if (img && typeof EVZOOM !== "undefined" && EVZOOM.openImg) {
-          EVZOOM.openImg(img.src, BI(sp.title, sp.titleHi), file ? EVPLATE_KEY(w.id, file) : "");
+          EVZOOM.openImg(img.src, plateTitle(w, sp, file), file ? EVPLATE_KEY(w.id, file) : "");
         } else if (img) {
           window.open(img.src, "_blank", "noopener");
         }

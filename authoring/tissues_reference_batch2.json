@@ -1,0 +1,362 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "tissues-reference-002",
+  "chapter": "c9_tissues",
+  "artDirection": "Original dark-field three-dimensional reference illustration, coherent cyan/coral biological palette, no printed text, one scientifically matched subject. Cell plates are style references only, never image templates.",
+  "syllabusReference": "NCERT Class IX Science Chapter 3 Tissues: concepts and sequence only; no NCERT artwork copied, mirrored, enlarged or re-encoded.",
+  "styleReferences": [
+    "rx/c9_cell_2_7_mitochondria_chloroplast.webp",
+    "rx/c9_cell_2_8_er_golgi_lysosome.webp"
+  ],
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "minimumInformativeTileLaplacianMedian": 800,
+    "minimumInformativeTileLaplacianP25": 180,
+    "note": "Smooth laboratory glass, dark-field background and polished bone are valid content. This separately declared Batch-2 profile uses median >=800 and p25 >=180 over >=40 informative tiles; it was not applied retroactively to Batch 1 or vector plates. Full-size anatomy review remains mandatory.",
+    "metric": "Pillow RGB -> LANCZOS resize to 704px width -> ITU-R 601 luma; non-overlapping 32x32 tiles; informative tile luma stddev >= 8; 4-neighbour discrete Laplacian variance; median and p25 over informative tiles",
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "profile": "smooth-generated-v1",
+    "minimumInformativeTiles": 40
+  },
+  "review": {
+    "agentVisualAndAnatomyScreen": "COMPLETE_10_PASS_AFTER_FULL_RESOLUTION_REVIEW_AND_PHLOEM_BACKGROUND_CLEANUP",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_AI_ASSET_PROVENANCE_RECORDED_NO_THIRD_PARTY_ART",
+    "rejectedV1Policy": "Batch-1 items 03, 05, 07 and 09 remain REJECTED_ANATOMY_HOLD and are never displayed; only the separately reviewed v2 masters here may be mapped.",
+    "nonPortraitPolicy": "The botanical researcher is explicitly generic and rear-view, not B. G. L. Swamy. Guha Mukherjee and Maheshwari are represented by anther-culture science, not invented portraits."
+  },
+  "items": [
+    {
+      "id": "03",
+      "subject": "sclerenchyma",
+      "master": "assets/2d/gen/tissues_reference_batch2/sclerenchyma_v2.png",
+      "masterSha256": "03c7f533a6f9bfd3c70d264f6f4996076b9747ee199512e4afa2c757930288f8",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_03_sclerenchyma.webp",
+      "sha256": "ea410b3fb3bf89bfbf54bc6ffa64b6865d1c76e6b0eb0ae7e62fa84d43112a39",
+      "bytes": 1286292,
+      "decodedRgbSha256": "42f2300a30001ac0e000ae5b46e2cf13aa8797c546411919aa81f8f737ec0b05",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "sclerenchyma",
+      "decodedRgbaSha256": "758f9500772bc99e444694a2aeadac1a956fae122e021a0a21c35802d2428ff8",
+      "supersedesBatch1Item": "03",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 191,
+          "laplacianMedian": 1828.3,
+          "laplacianP25": 1075.4
+        }
+      }
+    },
+    {
+      "id": "05",
+      "subject": "phloem",
+      "master": "assets/2d/gen/tissues_reference_batch2/phloem_v2_clean.png",
+      "masterSha256": "126880e509ad3b5297275b470da9e862d005306662106b3e33ceed4e2ef0fd42",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_05_phloem.webp",
+      "sha256": "3f9b7303b271cf89d27a546f788d04874495d34aeaed2cdd4e0f20abd93426c9",
+      "bytes": 383092,
+      "decodedRgbSha256": "86cdb2239973533c01c9ac8c4028813ce6900d9c76a4e4d1e7b786efb1bb496f",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "phloem",
+      "decodedRgbaSha256": "358243bf878da1c2df8b372a5d457ad79930404491ff6c70533c7c3004ad1dcd",
+      "supersedesBatch1Item": "05",
+      "generationMaster": "assets/2d/gen/tissues_reference_batch2/phloem_v2.png",
+      "generationMasterSha256": "a7e82d61f7a4c532685cc5f672433d66bb7f62ea4d4156bfa775373c8e11ca0c",
+      "postProcess": "tools/clean_tissues_batch2.py: deterministic background-only cleanup; specimen core x=540..907 preserved byte-for-byte; no rescaling",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 80,
+          "laplacianMedian": 1826.6,
+          "laplacianP25": 1535.5
+        }
+      }
+    },
+    {
+      "id": "07",
+      "subject": "skeletal_muscle",
+      "master": "assets/2d/gen/tissues_reference_batch2/skeletal_muscle_v2.png",
+      "masterSha256": "bf51cedd8ad8b503b5ab8928f016a05f89b63e539c91f3b2c6fa2001ff8c6d42",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_07_skeletal_muscle.webp",
+      "sha256": "ff9508a453c1ce01045b98d6cb0ba13d488d9f8334156218e883666e80835750",
+      "bytes": 1076680,
+      "decodedRgbSha256": "70db51c7ccf4bd9414646c4cfa605bb5832b9525e9872b3d4aa857d844d2d791",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "skeletal_muscle",
+      "decodedRgbaSha256": "5533c0b1fca6d68c6fbab1de0fec227ebbf715f3545fd8334fc4fc7443699630",
+      "supersedesBatch1Item": "07",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 172,
+          "laplacianMedian": 1264.5,
+          "laplacianP25": 677.0
+        }
+      }
+    },
+    {
+      "id": "09",
+      "subject": "anther_culture_haploid_plantlets",
+      "master": "assets/2d/gen/tissues_reference_batch2/anther_culture_v2.png",
+      "masterSha256": "3696a29f91aa7aada124993bac83d304894a32075f4b6e5028519a5d278c3acd",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_09_anther_culture.webp",
+      "sha256": "74991bff9ffbac2645e40086e23ae78923d48a48d84a1e3b41774345ae485e3e",
+      "bytes": 968492,
+      "decodedRgbSha256": "a37e9558cb566448587820135a50e30bd982849627169e9d5fad079eaf7cc25b",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "anther_culture",
+      "decodedRgbaSha256": "6e8a742d5a94e590f8da9fdc5d6d07a21281c3f2da69cdeece36ca712d26b6df",
+      "supersedesBatch1Item": "09",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 192,
+          "laplacianMedian": 1015.8,
+          "laplacianP25": 313.9
+        }
+      }
+    },
+    {
+      "id": "11",
+      "subject": "botanical_research_method_not_portrait",
+      "master": "assets/2d/gen/tissues_reference_batch2/botanical_scientist_at_work.png",
+      "masterSha256": "4b00b4dad4a4d1beaf38c08ec1ef76f14f913bc28dd921b521692e20befcc7bb",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_11_botanical_research.webp",
+      "sha256": "585844ce2af167e6c4e4cf4708e9fbb47065befd50ba723387c35c1e30a233ea",
+      "bytes": 1137930,
+      "decodedRgbSha256": "951bd354c8631990aa74a09d6c5d3929545d096408711fe79a56a8ef3c88b2a3",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "botanical_research",
+      "decodedRgbaSha256": "c055a0f46e202c92cf42611d965bdd4b2f31614ea9d75e238cfa364f0c781d5b",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 205,
+          "laplacianMedian": 1121.8,
+          "laplacianP25": 194.9
+        }
+      }
+    },
+    {
+      "id": "12",
+      "subject": "cork_cambium_bark_cross_section",
+      "master": "assets/2d/gen/tissues_reference_batch2/cork_cambium_bark.png",
+      "masterSha256": "fbcdf1d66e175294283ff265e5812df4f83be633d930b25e59f855ab4071da77",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_12_cork_cambium_bark.webp",
+      "sha256": "22189e5458b72e37bb1082a6a970ee1f32cade002fa565770970123b11245371",
+      "bytes": 1295806,
+      "decodedRgbSha256": "97ca45fed7555027d0b72db3fa2026f1c505f56f8fee9998e0bb07b94e603cbb",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "cork_cambium",
+      "decodedRgbaSha256": "b5b83efa507a05146092700abbc1d981d9bc7b861ed51e65d9e62490cb0097cd",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 166,
+          "laplacianMedian": 6164.4,
+          "laplacianP25": 3857.9
+        }
+      }
+    },
+    {
+      "id": "13",
+      "subject": "hip_ball_and_socket_comparison",
+      "master": "assets/2d/gen/tissues_reference_batch2/ball_and_socket_hip.png",
+      "masterSha256": "7838b955317ba8c562ddf8c25b0ebd6e5aa13a0e861f4f0fac4d2c56d74eac09",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_13_hip_ball_socket.webp",
+      "sha256": "c31fe8f23b91ecb657cef4f223f56e0aa7ff622085a5c0a8080354a0c0a871b5",
+      "bytes": 1034954,
+      "decodedRgbSha256": "02de1047c79cdd6d999fc462b7e24b4c7e8cf1b17566b23b4447cd4c7fdc5074",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "hip_ball_socket",
+      "decodedRgbaSha256": "3627d8895465ac27122bb9bea2bba4e73c247cc26546cb3551843a927b73768b",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 118,
+          "laplacianMedian": 843.6,
+          "laplacianP25": 493.0
+        }
+      }
+    },
+    {
+      "id": "14",
+      "subject": "fixed_skull_sutures",
+      "master": "assets/2d/gen/tissues_reference_batch2/fixed_skull_sutures.png",
+      "masterSha256": "93b9ecf81b1624b7f2ca886a930f47721591e0329ab700c4464b33cc2bd5c21c",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_14_skull_sutures.webp",
+      "sha256": "5016ba2a99b379cee4a5e4608fe513af8acf5c76667e4bcf8d898a5a7ee3da4f",
+      "bytes": 1033822,
+      "decodedRgbSha256": "400aabd2677335c4013f33598b858138fae8d2d8bdf76bfa1e60a4dc2bef7aa7",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "skull_sutures",
+      "decodedRgbaSha256": "d86f515ca24d6e0b7c7521ce6cf07785fd23eb933a3d91106d28274cc0114086",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 112,
+          "laplacianMedian": 1459.3,
+          "laplacianP25": 501.1
+        }
+      }
+    },
+    {
+      "id": "15",
+      "subject": "smooth_muscle",
+      "master": "assets/2d/gen/tissues_reference_batch2/smooth_muscle.png",
+      "masterSha256": "31448d47496b3b0a56c2ebf9b65f1791e28aca7a3df96ee0851cdb1ce19bfcb9",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_15_smooth_muscle.webp",
+      "sha256": "62c060a88215229005697fe82435308c7b3e47c25b0a8c2fae84ff5237fbd146",
+      "bytes": 1125016,
+      "decodedRgbSha256": "d31072eb310f4e91b2a8fadb754b04fa93c3fef5dc77f15faf28add5ca9b9018",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "smooth_muscle",
+      "decodedRgbaSha256": "976261647a979978a116bb8af3a19b3947aa4e2e88db3c1b539dba119e22c41c",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 177,
+          "laplacianMedian": 1708.1,
+          "laplacianP25": 1143.2
+        }
+      }
+    },
+    {
+      "id": "16",
+      "subject": "indian_dance_joint_movement",
+      "master": "assets/2d/gen/tissues_reference_batch2/indian_dance_joint_movement.png",
+      "masterSha256": "f92a63831fc9ce9437ba45ee5d91e7afd3cd2aac97f8216ffa0a570b756a6dea",
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "activeFile": "rx/c9_tissues_ref_16_indian_dance_joints.webp",
+      "sha256": "296e8ee8ea436ce552bb69b19cdafd5e0a9e2816144000d361adc9a956ce1f45",
+      "bytes": 784730,
+      "decodedRgbSha256": "d531dac10a67032dc634dcb9268b92f228cb317f57359692cacceb09cbc4bdf3",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "annotationKey": "indian_dance",
+      "decodedRgbaSha256": "1fb657f7fa7028d01b02a13aa3bd82328d8788cc277edb0399d6519ff7c50067",
+      "detailGate": {
+        "profile": "smooth-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 800,
+        "minimumLaplacianP25": 180,
+        "reviewBaseline": {
+          "informativeTiles": 73,
+          "laplacianMedian": 3510.6,
+          "laplacianP25": 1590.3
+        }
+      }
+    }
+  ],
+  "masterStorage": {
+    "policy": "local-uncompressed-authoring-master",
+    "repositoryTracked": false,
+    "ignoreRule": "assets/2d/gen/",
+    "freshCheckoutVerification": "Shipped VP8L bytes plus frozen decoded RGB/RGBA SHA-256; exact master comparison runs automatically whenever the local PNG master is present.",
+    "sizeNote": "Uncompressed source masters are review evidence, not shipped runtime assets."
+  }
+}

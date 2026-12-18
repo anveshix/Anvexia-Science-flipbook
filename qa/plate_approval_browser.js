@@ -39,10 +39,10 @@ const register = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'p
     const s = register.summary;
     assert.equal(register.schema, 'anvexia/plate-approval/v3');
     assert.equal(s.ownerApproved + s.ownerApprovalPending, register.plates.length);
-    assert.equal(s.ownerApprovalPending, 6);
-    assert.equal(s.activeNativePlates, 0); assert.equal(s.nativeHeldPlates, 36); assert.equal(s.prelabeledPlates, 14);
+    assert.equal(s.ownerApprovalPending, 34);
+    assert.equal(s.activeNativePlates, 0); assert.equal(s.nativeHeldPlates, 36); assert.equal(s.prelabeledPlates, 10);
     const pending = register.plates.filter(p => p.review.ownerApproval === 'PENDING');
-    assert(pending.every(p => p.qualityClass === 'cell-direction-original-candidate' &&
+    assert(pending.every(p => ['cell-direction-original-candidate', 'deterministic-svg-original-candidate'].includes(p.qualityClass) &&
       p.genuine8K === false && p.review.technicalVerification === 'PASS' &&
       p.review.teacherApproval === 'PENDING' &&
       p.review.distributionClearance === 'NOT_CERTIFIED_BY_THIS_REGISTER'),

@@ -1,0 +1,365 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "tissues-visual-upgrade-004-ai",
+  "chapter": "c9_tissues",
+  "generator": "Six original AI teaching illustrations generated for the user's explicitly authorized Tissues sections; this build script makes no generation calls.",
+  "normalizer": "tools/build_tissues_visual_upgrade_004.py",
+  "generationBudget": {
+    "userAuthorizedSectionImages": 6,
+    "generatedOutputs": 6,
+    "technicalCandidatesIntegrated": 6,
+    "detailGateHolds": 0,
+    "correctionOutputs": 0
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Ignored original and normalized PNG review masters; tracked lossless VP8L, source/normalized hashes, browser-decoded RGB/RGBA hashes, and deterministic crop/resample geometry provide reproducibility evidence."
+  },
+  "artDirection": "Six original synthetic, high-detail botanical and medical-atlas teaching illustrations, one per requested section. They are illustrations, not real micrographs, clinical specimens, diagnostic images, or medical advice. No NCERT artwork or third-party art was copied.",
+  "syllabusReference": "NCERT Class IX Science Chapter 3 Tissues: concepts and figure roles only; no NCERT artwork or specimen image copied.",
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "minimumInformativeTileLaplacianMedian": 900,
+    "minimumInformativeTileLaplacianP25": 300,
+    "minimumInformativeTiles": 40,
+    "note": "Generated textured biology teaching plates are center-cropped to the standard 1376x768 reader canvas and downsampled only; native-detail floor is median >=900 and p25 >=300 over >=40 informative tiles.",
+    "metric": "Pillow RGB -> LANCZOS resize to 704px width -> ITU-R 601 luma; 32x32 informative tiles (luma stddev >=8); 4-neighbour Laplacian variance",
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "profile": "textured-generated-v1"
+  },
+  "review": {
+    "agentVisualScreen": "COMPLETE_SIX_CANDIDATES_SCREENED_FOR_OBVIOUS_RENDERING_OR_ANATOMY_DEFECTS",
+    "screenLimitation": "Visual screening is not independent scientific, clinical, or teacher validation; illustrations are synthetic.",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_AI_ASSETS_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "id": "25",
+      "key": "differentiation_root",
+      "annotationKey": "differentiation_root",
+      "subject": "meristem_to_permanent_differentiation",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_004/source/differentiation.png",
+      "originMasterSha256": "063e3cd09e302b90c2fe3172c234d14a8b82eb1a9cb30de3d8a6dc83275c1af1",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "master": "assets/2d/gen/tissues_visual_upgrade_004/final/differentiation_root.png",
+      "masterSha256": "93401f0eaf84c1d040659bc2f952f1095e4f5dc2bb33c0b621a783c7bf8ee081",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_25_differentiation_root.webp",
+      "sha256": "9eab80759553ef65e514b85198a8607060afff53089d5f7a4c41b132894ab877",
+      "bytes": 954000,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "ba8ed779b0d14b927d106a4ad426c5b92ebe4ccb93ee262619078db2e70231e6",
+      "decodedRgbaSha256": "3a69f95b130ea10686e866e9566ffb5c88f37251b3612e8e8b27804ade367ff8",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "RGB conversion; centered aspect crop to the standard 1376x768 reader canvas; LANCZOS downsample only; no upscaling, sharpening, or painting; lossless-VP8L",
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 166,
+          "laplacianMedian": 4309.9,
+          "laplacianP25": 2432.7
+        }
+      }
+    },
+    {
+      "id": "26",
+      "key": "epidermis_protection",
+      "annotationKey": "epidermis_protection",
+      "subject": "epidermis_stoma_root_hair",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_004/source/epidermis.png",
+      "originMasterSha256": "3e90cff38d898fec7df3d3b121d5e3de0d0c13975b24dc8cc63a6905bcafa403",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "master": "assets/2d/gen/tissues_visual_upgrade_004/final/epidermis_protection.png",
+      "masterSha256": "93b3269b0a2d282d8982344713e15e45a68e96eb47b686751eb260671c47ba0b",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_26_epidermis_protection.webp",
+      "sha256": "c5f0aea0ea22e8184e7328e13e986e326b77b12bb092d814c15a3698c30162f7",
+      "bytes": 1399526,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "d36db9f586667b3810972125334e6e032716bf83d0e9cc70481215286307401f",
+      "decodedRgbaSha256": "4c8f8be1b2ca425366a2a9eae6ef8239a453c8abfb1b55757f403d4e0b54bc49",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "RGB conversion; centered aspect crop to the standard 1376x768 reader canvas; LANCZOS downsample only; no upscaling, sharpening, or painting; lossless-VP8L",
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1364,
+        "contentHeight": 768,
+        "padding": {
+          "left": 6,
+          "top": 0,
+          "right": 6,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 202,
+          "laplacianMedian": 3733.8,
+          "laplacianP25": 2390.1
+        }
+      }
+    },
+    {
+      "id": "27",
+      "key": "epithelial_tissue",
+      "annotationKey": "epithelial_tissue",
+      "subject": "epithelial_tissue",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_004/source/epithelial_tissue.png",
+      "originMasterSha256": "138822933667cac3a7761dbb10d7c9a8448b6dc48d1ee860c94398901b2a22b2",
+      "originWidth": 1678,
+      "originHeight": 937,
+      "master": "assets/2d/gen/tissues_visual_upgrade_004/final/epithelial_tissue.png",
+      "masterSha256": "aa3ef8fdf47475411696173476681b652b9e4911a666081d59fceb2994bc93b8",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_27_epithelial_tissue.webp",
+      "sha256": "dd049011aa08b27c97d451032c61e8c08b69d9734b12ec997a170328a181d418",
+      "bytes": 1310256,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "7fa7833bea03b92d3f22190ac8d151eb2dcee4142025fe565fb6df338fb4b8fe",
+      "decodedRgbaSha256": "3906fe63b08b60193880a38d5ee607d579ead45ca297321466680c240a806775",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "RGB conversion; centered aspect crop to the standard 1376x768 reader canvas; LANCZOS downsample only; no upscaling, sharpening, or painting; lossless-VP8L",
+      "normalization": {
+        "inputWidth": 1678,
+        "inputHeight": 937,
+        "contentWidth": 1375,
+        "contentHeight": 768,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 1,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 227,
+          "laplacianMedian": 2457.1,
+          "laplacianP25": 1324.6
+        }
+      }
+    },
+    {
+      "id": "28",
+      "key": "epithelial_types",
+      "annotationKey": "epithelial_types",
+      "subject": "epithelial_tissue",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_004/source/epithelial_types.png",
+      "originMasterSha256": "99aaf6575e4b0cf5f572577a31e5efa534b21e57ca140f3b468eba81a02be077",
+      "originWidth": 1678,
+      "originHeight": 937,
+      "master": "assets/2d/gen/tissues_visual_upgrade_004/final/epithelial_types.png",
+      "masterSha256": "9139eece14976b8e0d2e7457a071de0560f0d58b742c35612c0d1286a54646cc",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_28_epithelial_types.webp",
+      "sha256": "ec3f1f14ed63aa2895f7f7c57f7d5fb6ca10bea597c925510b8d468f3069f961",
+      "bytes": 1306412,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "5eb97099da6b05fd5e1253e77535d746e2468a33ddff9c5b98fb8b29daac6558",
+      "decodedRgbaSha256": "e73c219865e90c148267bd4c16a906d704f6b873bec52ab8be6bb9f896bb7715",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "RGB conversion; centered aspect crop to the standard 1376x768 reader canvas; LANCZOS downsample only; no upscaling, sharpening, or painting; lossless-VP8L",
+      "normalization": {
+        "inputWidth": 1678,
+        "inputHeight": 937,
+        "contentWidth": 1375,
+        "contentHeight": 768,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 1,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 224,
+          "laplacianMedian": 2765.4,
+          "laplacianP25": 1516.5
+        }
+      }
+    },
+    {
+      "id": "29",
+      "key": "bone_cartilage",
+      "annotationKey": "bone_cartilage",
+      "subject": "bone_and_cartilage",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_004/source/bone_cartilage.png",
+      "originMasterSha256": "5880c7a3fb2465b48ac267991b64b3e8adabe211b5433905cc53727bd658451f",
+      "originWidth": 1678,
+      "originHeight": 937,
+      "master": "assets/2d/gen/tissues_visual_upgrade_004/final/bone_cartilage.png",
+      "masterSha256": "2e6c1b569cd18263c506c7e11b5d2a2fb63249e8f66d3bf9a3a5a31b433a20c4",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_29_bone_cartilage.webp",
+      "sha256": "87e8b8a6cbf50a42a50515ec25d89c2f23b3622e9587c7b659a6df0bba8876b8",
+      "bytes": 1535502,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "6c56b02a4a40369abf154a7d6351b1c1b6d6b908cc42fcc2e3bbf436e0a03522",
+      "decodedRgbaSha256": "58221beb1697815be8488b9167eecf81942209b083e5ea4fe9945613fd6b2dbc",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "RGB conversion; centered aspect crop to the standard 1376x768 reader canvas; LANCZOS downsample only; no upscaling, sharpening, or painting; lossless-VP8L",
+      "normalization": {
+        "inputWidth": 1678,
+        "inputHeight": 937,
+        "contentWidth": 1375,
+        "contentHeight": 768,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 1,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 238,
+          "laplacianMedian": 4058.4,
+          "laplacianP25": 1883.1
+        }
+      }
+    },
+    {
+      "id": "30",
+      "key": "tendon_ligament",
+      "annotationKey": "tendon_ligament",
+      "subject": "tendon_and_ligament",
+      "originMaster": "assets/2d/gen/tissues_visual_upgrade_004/source/tendon_ligament.png",
+      "originMasterSha256": "6ebe40d2330f26758bc1a8f38bf69a822df25eb4be20fac35d50272b8acd3112",
+      "originWidth": 1678,
+      "originHeight": 937,
+      "master": "assets/2d/gen/tissues_visual_upgrade_004/final/tendon_ligament.png",
+      "masterSha256": "583654ef7e8dc79868557f2618eccb23f13661ba8a11a3f9f20e6a5e15364b4d",
+      "width": 1376,
+      "height": 768,
+      "activeFile": "rx/c9_tissues_ref_30_tendon_ligament.webp",
+      "sha256": "f162deee721ddc765ceb9f937a5375f41814b2769901aaa9ca190509fba4a1af",
+      "bytes": 1239874,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "c81e8d6ecf6d0c409e96d083a10b02dc1dd3c9ef49a071550befa3a0ae867e1a",
+      "decodedRgbaSha256": "4db42c49f0996fba67a670211988ffbe4b148b348def524b8df2383bc3af68c1",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "deterministicTransform": "RGB conversion; centered aspect crop to the standard 1376x768 reader canvas; LANCZOS downsample only; no upscaling, sharpening, or painting; lossless-VP8L",
+      "normalization": {
+        "inputWidth": 1678,
+        "inputHeight": 937,
+        "contentWidth": 1375,
+        "contentHeight": 768,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 1,
+          "bottom": 0
+        },
+        "outputWidth": 1376,
+        "outputHeight": 768,
+        "resampling": "Pillow LANCZOS proportional downsample; nearest-edge padding; source not cropped or stretched"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 196,
+          "laplacianMedian": 4319.7,
+          "laplacianP25": 2039.7
+        }
+      }
+    }
+  ]
+}

@@ -625,8 +625,8 @@
     [
       "Anther culture",
       "परागकोष-संवर्धन",
-      "Laboratory culture of the pollen-bearing anther to regenerate plantlets on nutrient medium.",
-      "पोषक माध्यम पर पादप-अंकुर पुनः बनाने के लिए परागधारी परागकोष का प्रयोगशाला-संवर्धन।"
+      "Culture of anthers on nutrient medium so haploid microspores can regenerate complete plantlets.",
+      "पोषक माध्यम पर परागकोषों का संवर्धन जिससे अगुणित लघुबीजाणु सम्पूर्ण पादप-अंकुर बना सकें।"
     ],
     [
       "Artificial nutrient medium",
@@ -689,8 +689,8 @@
     [
       "Sensory",
       "संवेदी उपकला",
-      "Ciliated epithelial cells specialised to detect stimuli such as odour molecules.",
-      "गंध के अणुओं जैसे उद्दीपन पहचानने के लिए विशिष्ट पक्ष्माभयुक्त उपकला कोशिकाएँ।"
+      "Receptor epithelial cells with specialised apical projections that detect stimuli such as odour molecules.",
+      "गंध-अणुओं जैसे उद्दीपन पहचानने वाली विशिष्ट शीर्षीय प्रवर्धों युक्त ग्राही उपकला कोशिकाएँ।"
     ],
     [
       "Absorption",
@@ -721,8 +721,8 @@
     [
       "Sensory epithelium",
       "संवेदी उपकला",
-      "Ciliated receptor cells in nostrils, taste buds and inner ear specialised for sensory detection.",
-      "नासिका, स्वाद-कलिका और आंतरिक कर्ण में संवेदन के लिए पक्ष्माभ ग्राही कोशिकाएँ।"
+      "Receptor cells in olfactory lining, taste buds and inner ear; their specialised apical projections differ by receptor type.",
+      "घ्राण-अस्तर, स्वाद-कलिका और आंतरिक कर्ण की ग्राही कोशिकाएँ; उनके विशिष्ट शीर्षीय प्रवर्ध ग्राही-प्रकार के अनुसार भिन्न होते हैं।"
     ],
     [
       "Absorptive epithelium",
@@ -1355,8 +1355,8 @@
     [
       "Sternum and costal cartilage",
       "उरोस्थि और पर्शुका-उपास्थि",
-      "The anterior breastbone connection whose flexibility permits respiratory cage movement.",
-      "अग्र उरोस्थि-संयोग जिसकी लचीली उपास्थि श्वसन-गति संभव बनाती है।"
+      "Upper seven rib pairs join the sternum directly, the next three join the costal margin, and the last two float.",
+      "ऊपरी सात पसली-जोड़े उपास्थि से सीधे उरोस्थि से, अगले तीन पसली-उपास्थि किनारे से जुड़ते हैं और अंतिम दो मुक्त रहते हैं।"
     ],
     [
       "Chest-volume change",

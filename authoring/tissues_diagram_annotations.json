@@ -1,0 +1,882 @@
+{
+  "schema": "anvexia/tissues-diagram-annotations/v1",
+  "coordinateSpace": "native pixels on 1376x768 deterministic SVG masters",
+  "plates": {
+    "plant_vs_animal": {
+      "labels": [
+        {
+          "anchor_x": 155,
+          "anchor_y": 260,
+          "en": "Rigid cellulose cell wall",
+          "hi": "कठोर सेल्यूलोज़ कोशिका भित्ति",
+          "info_en": "The outer cellulose wall gives plant cells a fixed shape and mechanical support.",
+          "info_hi": "बाहरी सेल्यूलोज़ भित्ति पादप कोशिका को स्थिर आकार और यांत्रिक सहारा देती है।"
+        },
+        {
+          "anchor_x": 205,
+          "anchor_y": 215,
+          "en": "Large central vacuole",
+          "hi": "बड़ी केंद्रीय रसधानी",
+          "info_en": "A large sap-filled vacuole maintains turgor in a mature plant cell.",
+          "info_hi": "परिपक्व पादप कोशिका की बड़ी रसधानी कोशिका-रस भरकर तनाव बनाए रखती है।"
+        },
+        {
+          "anchor_x": 430,
+          "anchor_y": 230,
+          "en": "Chloroplasts for photosynthesis",
+          "hi": "प्रकाश-संश्लेषण के क्लोरोप्लास्ट",
+          "info_en": "Chloroplasts contain chlorophyll and enable plant cells to manufacture food.",
+          "info_hi": "क्लोरोप्लास्ट में क्लोरोफिल होता है जिससे पादप कोशिका भोजन बनाती है।"
+        },
+        {
+          "anchor_x": 490,
+          "anchor_y": 555,
+          "en": "Closely fitted plant tissue",
+          "hi": "पास-पास संगठित पादप ऊतक",
+          "info_en": "Walled cells fit into a comparatively rigid tissue suited to support and storage.",
+          "info_hi": "भित्तियुक्त कोशिकाएँ मिलकर सहारा और संग्रहण के लिए अपेक्षाकृत कठोर ऊतक बनाती हैं।"
+        },
+        {
+          "anchor_x": 1015,
+          "anchor_y": 320,
+          "en": "Animal-cell nucleus",
+          "hi": "जन्तु-कोशिका का केंद्रक",
+          "info_en": "The nucleus controls cell activities in both plant and animal cells.",
+          "info_hi": "केंद्रक पादप और जन्तु दोनों कोशिकाओं की क्रियाओं को नियंत्रित करता है।"
+        },
+        {
+          "anchor_x": 890,
+          "anchor_y": 205,
+          "en": "Flexible plasma membrane",
+          "hi": "लचीली प्लाज़्मा झिल्ली",
+          "info_en": "An animal cell has a plasma membrane but no rigid cellulose wall outside it.",
+          "info_hi": "जन्तु कोशिका में प्लाज़्मा झिल्ली होती है, किंतु उसके बाहर कठोर सेल्यूलोज़ भित्ति नहीं होती।"
+        },
+        {
+          "anchor_x": 1130,
+          "anchor_y": 400,
+          "en": "Mitochondrion releasing usable energy",
+          "hi": "ऊर्जा मुक्त करने वाला माइटोकॉन्ड्रियन",
+          "info_en": "Mitochondria release usable energy during respiration in both cell types.",
+          "info_hi": "दोनों प्रकार की कोशिकाओं में माइटोकॉन्ड्रियन श्वसन के दौरान उपयोगी ऊर्जा मुक्त करते हैं।"
+        },
+        {
+          "anchor_x": 1065,
+          "anchor_y": 565,
+          "en": "Flexible animal tissue",
+          "hi": "लचीला जन्तु ऊतक",
+          "info_en": "Closely packed wall-free cells can form flexible linings and other specialised animal tissues.",
+          "info_hi": "बिना भित्ति वाली पास-पास रखी कोशिकाएँ लचीली आस्तर और अन्य विशिष्ट जन्तु ऊतक बना सकती हैं।"
+        }
+      ],
+      "study": {
+        "en": "Plant and animal tissues begin with cells adapted to different ways of life. A plant cell has a cellulose wall outside its membrane, a large vacuole and often chloroplasts; walled cells pack into tissues suited to support, storage and transport. An animal cell lacks a cellulose wall, so its flexible membrane encloses a less rigid shape. Both cells possess nuclei, cytoplasm and mitochondria, but their tissues specialise for different organism-level needs such as photosynthesis and stationary support in plants or movement, sensation and digestion in animals.",
+        "hi": "पादप और जन्तु ऊतक अपने जीवन-तरीके के अनुरूप कोशिकाओं से बनते हैं। पादप कोशिका की झिल्ली के बाहर सेल्यूलोज़ भित्ति, बड़ी रसधानी और प्रायः क्लोरोप्लास्ट होते हैं; भित्तियुक्त कोशिकाएँ सहारा, संग्रहण और संवहन के अनुरूप ऊतक बनाती हैं। जन्तु कोशिका में सेल्यूलोज़ भित्ति नहीं होती, इसलिए लचीली झिल्ली अपेक्षाकृत नरम आकार को घेरती है। दोनों में केंद्रक, साइटोप्लाज़्म और माइटोकॉन्ड्रियन होते हैं, पर ऊतक क्रमशः प्रकाश-संश्लेषण एवं स्थिर सहारा अथवा गति, संवेदना और पाचन के लिए विशिष्ट होते हैं।"
+      }
+    },
+    "intercalary_meristem": {
+      "labels": [
+        {
+          "anchor_x": 345,
+          "anchor_y": 300,
+          "en": "Node with leaf attachment",
+          "hi": "पर्ण-संलग्न ग्रंथि",
+          "info_en": "A node is the stem region where a leaf or branch arises.",
+          "info_hi": "ग्रंथि तने का वह भाग है जहाँ से पत्ती या शाखा निकलती है।"
+        },
+        {
+          "anchor_x": 355,
+          "anchor_y": 405,
+          "en": "Internode between two nodes",
+          "hi": "दो ग्रंथियों के बीच अंतर्ग्रंथि",
+          "info_en": "The stem segment separating successive nodes is an internode.",
+          "info_hi": "क्रमिक दो ग्रंथियों के बीच तने के खंड को अंतर्ग्रंथि कहते हैं।"
+        },
+        {
+          "anchor_x": 345,
+          "anchor_y": 492,
+          "en": "Intercalary meristem band",
+          "hi": "अंतर्वेशी विभज्योतक पट्टी",
+          "info_en": "Dividing cells near the base of an internode, just above a node, add length and enable regrowth.",
+          "info_hi": "अंतर्ग्रंथि के आधार के निकट, ग्रंथि के ऊपर स्थित विभाजनशील कोशिकाएँ लंबाई और पुनर्वृद्धि कराती हैं।"
+        },
+        {
+          "anchor_x": 470,
+          "anchor_y": 340,
+          "en": "New shoot from a node",
+          "hi": "ग्रंथि से नई शाखा",
+          "info_en": "After tip removal, buds at nodes can produce new lateral shoots.",
+          "info_hi": "शीर्ष कटने के बाद ग्रंथियों की कलिकाएँ नई पार्श्व शाखाएँ बना सकती हैं।"
+        },
+        {
+          "anchor_x": 1010,
+          "anchor_y": 360,
+          "en": "Mown grass blade above the cut",
+          "hi": "कटे घास-पत्त का ऊपरी भाग",
+          "info_en": "Mowing removes exposed blade tips while leaving basal growth regions behind.",
+          "info_hi": "घास काटने से ऊपरी सिरे हटते हैं, पर आधार के वृद्धि-भाग सुरक्षित रहते हैं।"
+        },
+        {
+          "anchor_x": 930,
+          "anchor_y": 470,
+          "en": "Regenerating basal shoot",
+          "hi": "आधार से पुनः बढ़ती पत्र-शाखा",
+          "info_en": "Fresh blades elongate from surviving intercalary meristems near the plant base.",
+          "info_hi": "पौधे के आधार के सुरक्षित अंतर्वेशी विभज्योतकों से नई पत्तियाँ बढ़ती हैं।"
+        }
+      ],
+      "study": {
+        "en": "Intercalary meristem is meristematic tissue retained near the base of an internode, commonly just above a node. Its cells continue dividing after nearby cells have matured, so internodes lengthen and cut or grazed grass can regrow from its base. The cutaway stem also shows how nodes bear leaves and lateral shoots: removing an apical tip can release node buds to make a hedge bushy. Regrowth therefore depends on which meristem remains after cutting, not on the severed tip growing back by itself.",
+        "hi": "अंतर्वेशी विभज्योतक अंतर्ग्रंथि के आधार के निकट, प्रायः ग्रंथि के ठीक ऊपर बचा रहने वाला विभज्योतकी ऊतक है। पास की कोशिकाओं के परिपक्व होने के बाद भी इसकी कोशिकाएँ विभाजित होती हैं, जिससे अंतर्ग्रंथि लंबा होता है और कटी या चरी घास आधार से फिर उगती है। तने की काट में ग्रंथियों पर पत्तियाँ और पार्श्व शाखाएँ भी दिखती हैं; शीर्ष हटने से ग्रंथि-कलिकाएँ झाड़ी को गुछेदार बनाती हैं। पुनर्वृद्धि इस पर निर्भर है कि कटने के बाद कौन-सा विभज्योतक शेष बचा है।"
+      }
+    },
+    "differentiation": {
+      "labels": [
+        {
+          "anchor_x": 115,
+          "anchor_y": 410,
+          "en": "Protective root cap",
+          "hi": "सुरक्षात्मक मूलाग्र-टोपी",
+          "info_en": "The root cap protects the delicate dividing zone as the tip pushes through soil.",
+          "info_hi": "मिट्टी में आगे बढ़ते समय मूलाग्र-टोपी कोमल विभाजन क्षेत्र की रक्षा करती है।"
+        },
+        {
+          "anchor_x": 285,
+          "anchor_y": 385,
+          "en": "Small dividing meristematic cell",
+          "hi": "छोटी विभाजनशील विभज्योतकी कोशिका",
+          "info_en": "Meristematic cells are small, tightly packed and thin-walled, with dense cytoplasm and a large nucleus.",
+          "info_hi": "विभज्योतकी कोशिकाएँ छोटी, पास-पास और पतली भित्ति वाली होती हैं; साइटोप्लाज़्म सघन और केंद्रक बड़ा होता है।"
+        },
+        {
+          "anchor_x": 280,
+          "anchor_y": 340,
+          "en": "Prominent nucleus, no large vacuole",
+          "hi": "प्रमुख केंद्रक, बड़ी रसधानी नहीं",
+          "info_en": "Rapidly dividing cells generally lack the large central vacuole typical of mature storage cells.",
+          "info_hi": "शीघ्र विभाजन वाली कोशिकाओं में सामान्यतः परिपक्व संग्रहण कोशिकाओं जैसी बड़ी केंद्रीय रसधानी नहीं होती।"
+        },
+        {
+          "anchor_x": 565,
+          "anchor_y": 350,
+          "en": "Cell elongation and vacuole growth",
+          "hi": "कोशिका-दीर्घीकरण और रसधानी-वृद्धि",
+          "info_en": "Newly formed cells enlarge and develop vacuoles as they stop rapid division and change structure.",
+          "info_hi": "नई कोशिकाओं के विभाजन धीमा होने पर वे बड़ी होती हैं और रसधानी बनाते हुए संरचना बदलती हैं।"
+        },
+        {
+          "anchor_x": 1045,
+          "anchor_y": 345,
+          "en": "Differentiated xylem vessel",
+          "hi": "विभेदित जाइलम वाहिका",
+          "info_en": "Specialised hollow, reinforced vessels differentiate inside the vascular cylinder for water conduction.",
+          "info_hi": "संवहन-खंड में जल-संवहन के लिए विशिष्ट खोखली और मजबूत भित्ति वाली वाहिकाएँ विभेदित होती हैं।"
+        },
+        {
+          "anchor_x": 920,
+          "anchor_y": 560,
+          "en": "Living permanent ground tissue",
+          "hi": "जीवित स्थायी भूतल ऊतक",
+          "info_en": "Vacuolated living cells form permanent ground tissue for storage, photosynthesis or support.",
+          "info_hi": "रसधानी-युक्त जीवित कोशिकाएँ संग्रहण, प्रकाश-संश्लेषण या सहारे का स्थायी भूतल ऊतक बनाती हैं।"
+        },
+        {
+          "anchor_x": 1270,
+          "anchor_y": 175,
+          "en": "Root hair in the maturation zone",
+          "hi": "परिपक्वता क्षेत्र का मूलरोम",
+          "info_en": "An epidermal cell differentiates a long projection that increases absorptive surface area.",
+          "info_hi": "बाह्यत्वचा की कोशिका लंबा विस्तार बनाकर जल-अवशोषण का पृष्ठ-क्षेत्र बढ़ाती है।"
+        }
+      ],
+      "study": {
+        "en": "Differentiation is the structural and functional specialisation of cells produced by a meristem. The continuous root model begins with a protective cap and small, densely cytoplasmic apical cells with large nuclei and no large vacuoles. Daughter cells left behind elongate, enlarge their vacuoles and acquire distinct wall and organelle features. In the maturation region they form permanent ground and vascular tissues, while selected epidermal cells extend root hairs. Permanent tissue is therefore a differentiated state, not a synonym for dead tissue: ground cells can remain alive while xylem vessels lose living contents.",
+        "hi": "विभेदन विभज्योतक से बनी कोशिकाओं का संरचना और कार्य के अनुसार विशिष्टीकरण है। सतत मूल-प्रतिरूप में सुरक्षात्मक टोपी और छोटी, सघन साइटोप्लाज़्म वाली शीर्षस्थ कोशिकाएँ हैं, जिनमें बड़ा केंद्रक तथा बड़ी रसधानी नहीं होती। पीछे रहने वाली नई कोशिकाएँ लंबी होती हैं, रसधानी बढ़ाती हैं और भित्ति तथा अंगकों में विशिष्ट परिवर्तन करती हैं। परिपक्वता भाग में वे स्थायी भूतल और संवहन ऊतक बनाती हैं तथा चुनी बाह्यत्वचा-कोशिकाएँ मूलरोम निकालती हैं। स्थायी ऊतक का अर्थ मृत ऊतक नहीं है; भूतल कोशिकाएँ जीवित रह सकती हैं।"
+      }
+    },
+    "epidermis": {
+      "labels": [
+        {
+          "anchor_x": 250,
+          "anchor_y": 205,
+          "en": "Waxy water-resistant cuticle",
+          "hi": "मोमयुक्त जलरोधी क्यूटिकल",
+          "info_en": "Cutin forms a surface coating that limits evaporation from aerial plant parts.",
+          "info_hi": "क्यूटिन की सतही परत वायवीय भागों से जल-वाष्पीकरण घटाती है।"
+        },
+        {
+          "anchor_x": 235,
+          "anchor_y": 340,
+          "en": "Single-layered leaf epidermis",
+          "hi": "एकल-स्तरीय पर्ण बाह्यत्वचा",
+          "info_en": "Closely fitted epidermal cells create a continuous protective outer sheet.",
+          "info_hi": "पास-पास जुड़ी बाह्यत्वचा-कोशिकाएँ सतत सुरक्षात्मक बाहरी परत बनाती हैं।"
+        },
+        {
+          "anchor_x": 390,
+          "anchor_y": 250,
+          "en": "Pair of kidney-shaped guard cells",
+          "hi": "गुर्दे-आकारी रक्षी कोशिकाओं का युग्म",
+          "info_en": "Two guard cells change turgor to regulate the size of a stomatal pore.",
+          "info_hi": "दो रक्षी कोशिकाएँ तनाव बदलकर वातरंध्र के छिद्र का आकार नियंत्रित करती हैं।"
+        },
+        {
+          "anchor_x": 430,
+          "anchor_y": 280,
+          "en": "Open stomatal pore",
+          "hi": "खुला वातरंध्र-छिद्र",
+          "info_en": "The pore permits carbon dioxide, oxygen and water vapour exchange.",
+          "info_hi": "यह छिद्र कार्बन डाइऑक्साइड, ऑक्सीजन और जल-वाष्प के विनिमय की अनुमति देता है।"
+        },
+        {
+          "anchor_x": 445,
+          "anchor_y": 135,
+          "en": "Water vapour leaving by transpiration",
+          "hi": "वाष्पोत्सर्जन से निकलता जल-वाष्प",
+          "info_en": "Evaporation through stomata contributes to the upward transpiration pull.",
+          "info_hi": "वातरंध्रों से वाष्पीकरण ऊपर की ओर लगने वाले वाष्पोत्सर्जन-खिंचाव में योगदान देता है।"
+        },
+        {
+          "anchor_x": 925,
+          "anchor_y": 410,
+          "en": "Root epidermal layer",
+          "hi": "मूल की बाह्यत्वचा-परत",
+          "info_en": "The outermost root layer contacts soil water and mineral solutions.",
+          "info_hi": "मूल की सबसे बाहरी परत मिट्टी के जल और खनिज-विलयन के संपर्क में रहती है।"
+        },
+        {
+          "anchor_x": 795,
+          "anchor_y": 390,
+          "en": "Long absorptive root hair",
+          "hi": "लंबा जल-अवशोषी मूलरोम",
+          "info_en": "A slender epidermal extension greatly enlarges contact with water films between soil particles.",
+          "info_hi": "बाह्यत्वचा का पतला विस्तार मिट्टी-कणों के बीच जल-परतों के संपर्क-क्षेत्र को बहुत बढ़ा देता है।"
+        }
+      ],
+      "study": {
+        "en": "Epidermis is the outer protective tissue of plant organs, usually one tightly packed cell layer thick. On the leaf, a waxy cuticle restricts water loss while specialised pairs of guard cells surround stomatal pores for gas exchange and transpiration. Beneath the surface, photosynthetic mesophyll is protected without sealing the leaf completely. On the root, the epidermis lacks a heavy waterproof cuticle where absorption occurs; long root hairs extend between soil particles to absorb water and dissolved minerals. One tissue therefore modifies its surface specialisations according to organ and habitat.",
+        "hi": "बाह्यत्वचा पादप-अंगों का बाहरी सुरक्षात्मक ऊतक है, जो सामान्यतः पास-पास जुड़ी कोशिकाओं की एक परत होता है। पत्ती पर मोमयुक्त क्यूटिकल जल-हानि घटाता है और रक्षी-कोशिका युग्मों के बीच वातरंध्र गैस-विनिमय तथा वाष्पोत्सर्जन कराते हैं। सतह के नीचे का प्रकाश-संश्लेषी मध्योतक सुरक्षित रहता है, पर पत्ती पूरी तरह सील नहीं होती। मूल के अवशोषी भाग में भारी जलरोधी क्यूटिकल नहीं होता; लंबे मूलरोम मिट्टी-कणों के बीच जल और खनिज अवशोषित करते हैं।"
+      }
+    },
+    "animal_epithelium": {
+      "labels": [
+        {
+          "anchor_x": 440,
+          "anchor_y": 218,
+          "en": "Dense apical microvilli",
+          "hi": "शीर्षीय सूक्ष्मरोम-पंक्ति",
+          "info_en": "Closely packed apical projections enlarge the absorptive surface of intestinal columnar cells.",
+          "info_hi": "आंत की स्तंभाकार कोशिकाओं के शीर्ष पर स्थित घने सूक्ष्मरोम अवशोषण-पृष्ठ को बहुत बढ़ा देते हैं।"
+        },
+        {
+          "anchor_x": 680,
+          "anchor_y": 300,
+          "en": "Apical tight junction",
+          "hi": "शीर्षीय सघन संधि",
+          "info_en": "Junctional complexes seal neighbouring cells near their apical ends and help maintain tissue polarity.",
+          "info_hi": "शीर्ष के पास संधि-संकुल पास की कोशिकाओं को सील करके ऊतक की ध्रुवीयता बनाए रखते हैं।"
+        },
+        {
+          "anchor_x": 392,
+          "anchor_y": 365,
+          "en": "Mucus-secreting goblet cell",
+          "hi": "श्लेष्मा-स्रावी प्याला कोशिका",
+          "info_en": "Specialised goblet cells release mucus that lubricates and protects the epithelial surface.",
+          "info_hi": "विशिष्ट प्याला कोशिकाएँ श्लेष्मा छोड़ती हैं जो उपकला-सतह को चिकनाई और सुरक्षा देता है।"
+        },
+        {
+          "anchor_x": 520,
+          "anchor_y": 455,
+          "en": "Basally placed nucleus",
+          "hi": "आधार की ओर स्थित केंद्रक",
+          "info_en": "The elongated nucleus lies toward the basal end of this polarised columnar epithelial cell.",
+          "info_hi": "ध्रुवीकृत स्तंभाकार उपकला-कोशिका का लंबा केंद्रक उसके आधारीय सिरे की ओर रहता है।"
+        },
+        {
+          "anchor_x": 880,
+          "anchor_y": 548,
+          "en": "Delicate basement membrane",
+          "hi": "सूक्ष्म आधार-झिल्ली",
+          "info_en": "A thin non-cellular basement membrane anchors the epithelial sheet to underlying connective tissue.",
+          "info_hi": "पतली अकोशिकीय आधार-झिल्ली उपकला-परत को नीचे के संयोजी ऊतक से जोड़कर टिकाए रखती है।"
+        },
+        {
+          "anchor_x": 760,
+          "anchor_y": 644,
+          "en": "Capillary in connective tissue",
+          "hi": "संयोजी ऊतक की रक्त-केशिका",
+          "info_en": "Epithelium lacks blood vessels; dissolved nutrients diffuse from nearby capillaries across the basement membrane.",
+          "info_hi": "उपकला में रक्त-वाहिकाएँ नहीं होतीं; पोषक तत्व पास की केशिकाओं से आधार-झिल्ली पार करके विसरित होते हैं।"
+        }
+      ],
+      "study": {
+        "en": "This dark-field section shows one specialised animal epithelium in structural context rather than a white-background textbook trace. Tall columnar cells pack into a continuous polar sheet with almost no intercellular space. Their apical microvilli expand absorptive area, goblet cells secrete protective mucus, and apical junctions join neighbouring cells. Elongated nuclei lie toward the basal ends. Every cell rests on a thin basement membrane above vascular connective tissue. Epithelial tissue itself is avascular, so oxygen and nutrients diffuse from capillaries below. Other organs modify this basic plan into flat exchange layers, many-layered protective linings, glands or sensory epithelia.",
+        "hi": "यह गहरे पृष्ठभूमि वाला अनुभाग एक विशिष्ट जन्तु उपकला को उसके संरचनात्मक संदर्भ में दिखाता है। लंबी स्तंभाकार कोशिकाएँ लगभग बिना अंतराकोशिकीय स्थान के सतत ध्रुवीय परत बनाती हैं। शीर्षीय सूक्ष्मरोम अवशोषण-क्षेत्र बढ़ाते हैं, प्याला कोशिकाएँ सुरक्षात्मक श्लेष्मा बनाती हैं और शीर्षीय संधियाँ कोशिकाओं को जोड़ती हैं। लंबे केंद्रक आधारीय सिरे की ओर होते हैं। सभी कोशिकाएँ संवहनी संयोजी ऊतक के ऊपर पतली आधार-झिल्ली पर टिकी हैं। उपकला स्वयं अवाहिकीय होती है, इसलिए ऑक्सीजन और पोषक नीचे की केशिकाओं से विसरित होते हैं। अन्य अंगों में यही योजना चपटी विनिमय परत, बहुस्तरीय आस्तर, ग्रंथि या संवेदी उपकला बनती है।"
+      }
+    },
+    "epithelial_types": {
+      "labels": [],
+      "study": {
+        "en": "This printed five-panel key matches epithelial cell arrangement to function. Simple squamous epithelium forms a very short diffusion path for exchange in lungs and blood vessels. Stratified squamous epithelium stacks many cell layers to resist friction and entry of microbes. Glandular cuboidal or columnar cells manufacture and release secretions. Sensory epithelium places receptor cells and their nerve connections near incoming stimuli. Absorptive columnar epithelium adds a dense microvillus border to increase intestinal surface area. All panels show closely joined cells resting on a delicate basement membrane with very little intercellular space.",
+        "hi": "मुद्रित पाँच-भागीय कुंजी उपकला-संरचना को कार्य से जोड़ती है। एकल चपटी उपकला फेफड़ों और रक्त-वाहिकाओं में विनिमय के लिए अत्यंत छोटा विसरण-पथ देती है। स्तरित चपटी उपकला की अनेक परतें घर्षण और सूक्ष्मजीवों के प्रवेश का प्रतिरोध करती हैं। ग्रंथिल घनाकार या स्तंभाकार कोशिकाएँ स्राव बनाकर मुक्त करती हैं। संवेदी उपकला में ग्राही कोशिकाएँ और तंत्रिका-संबंध उद्दीपनों के निकट होते हैं। अवशोषी स्तंभाकार उपकला का सूक्ष्मरोम-किनारा आंत का पृष्ठ-क्षेत्र बढ़ाता है। सभी में कोशिकाएँ पास-पास होकर पतली आधार-झिल्ली पर टिकी हैं।"
+      }
+    },
+    "bone_cartilage": {
+      "labels": [
+        {
+          "anchor_x": 205,
+          "anchor_y": 215,
+          "en": "Mineral-hardened bone matrix",
+          "hi": "खनिज-कठोरित अस्थि मूलद्रव्य",
+          "info_en": "Calcium and phosphorus salts embedded in matrix make bone solid and rigid.",
+          "info_hi": "मूलद्रव्य में जमे कैल्शियम और फॉस्फोरस लवण अस्थि को ठोस और कठोर बनाते हैं।"
+        },
+        {
+          "anchor_x": 270,
+          "anchor_y": 285,
+          "en": "Central canal of an osteon",
+          "hi": "अस्थि-इकाई की केंद्रीय नाल",
+          "info_en": "Concentric mineralised lamellae surround a canal carrying small blood vessels and nerves.",
+          "info_hi": "केंद्रीय नाल जिसमें छोटी रक्त-वाहिकाएँ और तंत्रिकाएँ हैं, के चारों ओर संकेंद्रित कठोर परतें होती हैं।"
+        },
+        {
+          "anchor_x": 390,
+          "anchor_y": 430,
+          "en": "Osteocyte inside a lacuna",
+          "hi": "कोटरिका में स्थित अस्थि-कोशिका",
+          "info_en": "Living bone cells occupy tiny spaces and maintain the surrounding matrix.",
+          "info_hi": "जीवित अस्थि-कोशिकाएँ छोटे रिक्त स्थानों में रहकर आसपास के मूलद्रव्य का रखरखाव करती हैं।"
+        },
+        {
+          "anchor_x": 300,
+          "anchor_y": 370,
+          "en": "Fine canaliculi between cells",
+          "hi": "कोशिकाओं को जोड़ती सूक्ष्म नालिकाएँ",
+          "info_en": "Tiny channels connect lacunae so bone cells can exchange nutrients and signals.",
+          "info_hi": "सूक्ष्म नालिकाएँ कोटरिकाओं को जोड़कर पोषक तत्वों और संकेतों का आदान-प्रदान कराती हैं।"
+        },
+        {
+          "anchor_x": 1110,
+          "anchor_y": 410,
+          "en": "Soft hydrated cartilage matrix",
+          "hi": "मृदु जलयुक्त उपास्थि मूलद्रव्य",
+          "info_en": "A firm but flexible gel-like matrix cushions and supports without mineral rigidity.",
+          "info_hi": "दृढ़ किंतु लचीला जेली-सा मूलद्रव्य बिना खनिज-कठोरता के सहारा और गद्दीदार सुरक्षा देता है।"
+        },
+        {
+          "anchor_x": 1010,
+          "anchor_y": 245,
+          "en": "Chondrocyte in cartilage lacuna",
+          "hi": "उपास्थि-कोटरिका की कोशिका",
+          "info_en": "Cartilage cells sit in lacunae, sometimes in small isogenous groups after division.",
+          "info_hi": "उपास्थि-कोशिकाएँ कोटरिकाओं में रहती हैं और विभाजन के बाद कभी-कभी छोटे समूह बनाती हैं।"
+        },
+        {
+          "anchor_x": 1000,
+          "anchor_y": 160,
+          "en": "Smooth protective surface",
+          "hi": "चिकनी सुरक्षात्मक सतह",
+          "info_en": "A smooth cartilage surface reduces friction where it covers articulating bone ends.",
+          "info_hi": "संधि पर अस्थि-सिरों को ढकने वाली चिकनी उपास्थि घर्षण कम करती है।"
+        }
+      ],
+      "study": {
+        "en": "Bone and cartilage are supportive connective tissues whose cells live in lacunae but secrete very different matrices. Compact bone contains calcium- and phosphorus-hardened lamellae arranged around vascular canals; fine canaliculi link osteocytes through the rigid material. Hyaline cartilage instead has a smooth, hydrated, flexible matrix around chondrocytes, without the dense osteon system of bone. These material differences explain their functions: bone supplies strong leverage and protection, whereas cartilage provides resilient support, shapes flexible structures such as the ear and nose, and forms low-friction cushioning surfaces at joints.",
+        "hi": "अस्थि और उपास्थि सहारा देने वाले संयोजी ऊतक हैं; दोनों की कोशिकाएँ कोटरिकाओं में रहती हैं पर अलग मूलद्रव्य बनाती हैं। संघन अस्थि में रक्त-वाहिका नालों के चारों ओर कैल्शियम और फॉस्फोरस से कठोर परतें होती हैं तथा सूक्ष्म नालिकाएँ अस्थि-कोशिकाओं को जोड़ती हैं। कांच-उपास्थि में कोशिकाओं के चारों ओर चिकना, जलयुक्त और लचीला मूलद्रव्य होता है। इसीलिए अस्थि मजबूत उत्तोलन और सुरक्षा देती है, जबकि उपास्थि लचीला सहारा, कान-नाक का आकार और संधियों पर कम-घर्षण गद्दीदार सतह देती है।"
+      }
+    },
+    "achilles_tendon_ligament": {
+      "labels": [
+        {
+          "anchor_x": 440,
+          "anchor_y": 190,
+          "en": "Calf muscle belly",
+          "hi": "पिंडली की पेशी-उदर",
+          "info_en": "Calf muscle contraction generates the pulling force used to lift the heel.",
+          "info_hi": "पिंडली की पेशी के संकुचन से एड़ी उठाने के लिए आवश्यक खिंचाव बनता है।"
+        },
+        {
+          "anchor_x": 510,
+          "anchor_y": 455,
+          "en": "Achilles tendon: muscle to bone",
+          "hi": "अकिलीज पार्श्विका: पेशी से अस्थि",
+          "info_en": "This thick collagen-rich tendon transmits calf-muscle force to the calcaneus.",
+          "info_hi": "कोलेजन-युक्त मोटी पार्श्विका पिंडली-पेशी का बल एड़ी की अस्थि तक पहुँचाती है।"
+        },
+        {
+          "anchor_x": 535,
+          "anchor_y": 500,
+          "en": "Parallel collagen fascicles",
+          "hi": "समांतर कोलेजन-रेशा-पुंज",
+          "info_en": "Aligned collagen bundles give a tendon high tensile strength along the pull direction.",
+          "info_hi": "एक ही दिशा में व्यवस्थित कोलेजन-पुंज खिंचाव की दिशा में पार्श्विका को अत्यंत मजबूत बनाते हैं।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 640,
+          "en": "Calcaneal tendon insertion",
+          "hi": "एड़ी-अस्थि पर पार्श्विका-संलग्नता",
+          "info_en": "The Achilles tendon anchors firmly into the heel bone so contraction can move the foot.",
+          "info_hi": "अकिलीज पार्श्विका एड़ी की अस्थि में मजबूती से जुड़कर संकुचन को पैर की गति में बदलती है।"
+        },
+        {
+          "anchor_x": 790,
+          "anchor_y": 530,
+          "en": "Ankle ligament: bone to bone",
+          "hi": "टखने की स्नायुबंधनी: अस्थि से अस्थि",
+          "info_en": "Collateral ankle ligaments connect neighbouring bones and limit destabilising movement.",
+          "info_hi": "टखने की स्नायुबंधनियाँ पास की अस्थियों को जोड़ती हैं और अस्थिर करने वाली गति को सीमित करती हैं।"
+        },
+        {
+          "anchor_x": 680,
+          "anchor_y": 475,
+          "en": "Smooth joint contact at the ankle",
+          "hi": "टखने की चिकनी संधि-सतह",
+          "info_en": "Articular cartilage allows the aligned ankle bones to move with low friction.",
+          "info_hi": "संधि-उपास्थि व्यवस्थित टखने की अस्थियों को कम घर्षण से चलने देती है।"
+        }
+      ],
+      "study": {
+        "en": "One ankle dissection view separates two connective-tissue attachments that are often confused. Coral calf fibres narrow into the pale, longitudinally striated Achilles tendon, which crosses the back of the ankle and inserts into the calcaneus: the connection is muscle to bone. Cyan ligament bands instead run from the fibula or tibia to neighbouring ankle bones, holding the joint in alignment: their connection is bone to bone. Both contain dense collagen, but their endpoints and mechanical roles differ. Tendons transmit muscle force for movement; ligaments guide and stabilise that movement.",
+        "hi": "टखने के एक ही शारीरिक दृश्य में दो अक्सर भ्रमित होने वाले संयोजी-ऊतक जोड़ अलग दिखे हैं। पिंडली के मांसल रेशे पतले होकर रंगीन रेखायुक्त अकिलीज पार्श्विका बनाते हैं, जो एड़ी की अस्थि में जुड़ती है; यह जोड़ पेशी से अस्थि का है। नीली स्नायुबंधनियाँ पास की टखने-अस्थियों को एक-दूसरे से जोड़ती हैं; यह जोड़ अस्थि से अस्थि का है। दोनों में सघन कोलेजन होता है, पर सिरे और कार्य अलग हैं। पार्श्विका पेशी का बल गति के लिए पहुँचाती है, जबकि स्नायुबंधनी संधि को स्थिर रखती है।"
+      }
+    },
+    "cardiac_muscle": {
+      "labels": [
+        {
+          "anchor_x": 700,
+          "anchor_y": 145,
+          "en": "Branched cardiac muscle cell",
+          "hi": "शाखित हृदय-पेशी कोशिका",
+          "info_en": "Cardiac cells are cylindrical but branch to join neighbouring cells into one functional network.",
+          "info_hi": "हृदय-पेशी कोशिकाएँ बेलनाकार और शाखित होकर पास की कोशिकाओं से कार्यात्मक जाल बनाती हैं।"
+        },
+        {
+          "anchor_x": 300,
+          "anchor_y": 220,
+          "en": "Single central nucleus",
+          "hi": "एकल केंद्रीय केंद्रक",
+          "info_en": "A typical cardiac muscle cell has one centrally placed nucleus, unlike peripheral skeletal-fibre nuclei.",
+          "info_hi": "सामान्य हृदय-पेशी कोशिका में एक केंद्रीय केंद्रक होता है, जबकि कंकाल-रेशे के केंद्रक परिधीय होते हैं।"
+        },
+        {
+          "anchor_x": 240,
+          "anchor_y": 430,
+          "en": "Faint repeating striations",
+          "hi": "हल्की दोहराई अनुप्रस्थ धारियाँ",
+          "info_en": "Actin and myosin sarcomeres produce striations, so cardiac muscle is striated but involuntary.",
+          "info_hi": "एक्टिन और मायोसिन सार्कोमियर धारियाँ बनाते हैं, इसलिए हृदय-पेशी धारीदार होते हुए भी अनैच्छिक है।"
+        },
+        {
+          "anchor_x": 500,
+          "anchor_y": 430,
+          "en": "Step-like intercalated disc",
+          "hi": "सीढ़ीनुमा अंतर्वर्ती चकती",
+          "info_en": "Intercalated discs bind cell ends and carry low-resistance junctions that spread excitation rapidly.",
+          "info_hi": "अंतर्वर्ती चकतियाँ कोशिका-सिरों को जोड़ती हैं और आवेग शीघ्र फैलाने वाले निम्न-प्रतिरोध संधन रखती हैं।"
+        },
+        {
+          "anchor_x": 1050,
+          "anchor_y": 170,
+          "en": "End-to-end cellular junction",
+          "hi": "सिरे-से-सिरा कोशिका-संधन",
+          "info_en": "Electrical coupling lets connected cells contract almost together as a functional syncytium.",
+          "info_hi": "विद्युत-युग्मन से जुड़ी कोशिकाएँ लगभग एक साथ संकुचित होती हैं।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 340,
+          "en": "Branch point linking neighbouring cells",
+          "hi": "पास की कोशिकाओं को जोड़ता शाखा-बिंदु",
+          "info_en": "Side branches let one cardiomyocyte connect with more than one neighbour, spreading contraction through the wall.",
+          "info_hi": "पार्श्व शाखाएँ एक हृदय-पेशी कोशिका को एक से अधिक पड़ोसी कोशिकाओं से जोड़कर संकुचन भित्ति में फैलने देती हैं।"
+        }
+      ],
+      "study": {
+        "en": "Cardiac muscle combines striated contractile machinery with a branching, involuntary cellular network found only in the heart. Each cell is cylindrical, usually has one central nucleus and connects end to end through stepped intercalated discs. Branches link many cells, while specialised membrane junctions in the discs resist separation and allow electrical excitation to pass quickly from cell to cell. The myocardium can therefore contract in a coordinated wave during every heartbeat. Faint cross-striations reflect sarcomeres shared with skeletal muscle, but branching, central nuclei, intercalated discs and automatic rhythmic control distinguish cardiac tissue.",
+        "hi": "हृदय-पेशी धारीदार संकुचन-तंत्र को शाखित अनैच्छिक कोशिका-जाल से जोड़ती है और केवल हृदय में पाई जाती है। प्रत्येक कोशिका बेलनाकार, सामान्यतः एकल केंद्रीय केंद्रक वाली होती है तथा सीढ़ीनुमा अंतर्वर्ती चकतियों से जुड़ती है। शाखाएँ अनेक कोशिकाओं को मिलाती हैं और चकतियों के विशिष्ट झिल्ली-संधन कोशिकाओं को मजबूती से जोड़ते हुए विद्युत-आवेग शीघ्र पहुँचाते हैं। इससे हृदय-भित्ति हर धड़कन में समन्वित तरंग की तरह संकुचित होती है। हल्की धारियाँ सार्कोमियर दिखाती हैं, पर शाखाएँ, केंद्रीय केंद्रक और चकतियाँ इसे कंकाल-पेशी से अलग करती हैं।"
+      }
+    },
+    "shoulder_ball_socket": {
+      "labels": [
+        {
+          "anchor_x": 765,
+          "anchor_y": 335,
+          "en": "Rounded humeral head — the ball",
+          "hi": "गोल ऊर्ध्वबाहु-अस्थि शीर्ष — गोल भाग",
+          "info_en": "The nearly spherical upper end of the humerus rotates within the shoulder socket.",
+          "info_hi": "ऊर्ध्वबाहु-अस्थि का लगभग गोल ऊपरी सिरा कंधे के खोखले भाग में घूमता है।"
+        },
+        {
+          "anchor_x": 635,
+          "anchor_y": 335,
+          "en": "Shallow glenoid cavity — the socket",
+          "hi": "उथला ग्लीनॉइड खोह — कप जैसा भाग",
+          "info_en": "The scapula's shallow socket permits wide mobility but offers less bony enclosure than the hip.",
+          "info_hi": "कंधे-अस्थि का उथला खोह अधिक गति देता है, किंतु कूल्हे की तुलना में अस्थि-आवरण कम देता है।"
+        },
+        {
+          "anchor_x": 695,
+          "anchor_y": 285,
+          "en": "Low-friction articular cartilage",
+          "hi": "कम-घर्षण संधि-उपास्थि",
+          "info_en": "Smooth cartilage covers the humeral head and glenoid contact surface.",
+          "info_hi": "चिकनी उपास्थि ऊर्ध्वबाहु-शीर्ष और ग्लीनॉइड स्पर्श-सतह को ढकती है।"
+        },
+        {
+          "anchor_x": 650,
+          "anchor_y": 420,
+          "en": "Deepening glenoid labrum",
+          "hi": "खोह को गहरा करती लैब्रम-किनारी",
+          "info_en": "A fibrocartilage rim slightly deepens the shallow cavity and improves joint fit.",
+          "info_hi": "तंतुमय उपास्थि की किनारी उथले खोह को कुछ गहरा करके संधि का मेल सुधारती है।"
+        },
+        {
+          "anchor_x": 850,
+          "anchor_y": 390,
+          "en": "Flexible capsule and ligaments",
+          "hi": "लचीला संधि-आवरण और स्नायुबंधनियाँ",
+          "info_en": "The capsule and reinforcing ligaments stabilise the joint without preventing multi-directional motion.",
+          "info_hi": "संधि-आवरण और स्नायुबंधनियाँ बहु-दिशा गति रोके बिना संधि को स्थिर रखते हैं।"
+        },
+        {
+          "anchor_x": 520,
+          "anchor_y": 145,
+          "en": "Clavicle of the shoulder girdle",
+          "hi": "कंधे-पिंजर की हंसली अस्थि",
+          "info_en": "The clavicle and scapula form the shoulder girdle linking the arm to the axial skeleton.",
+          "info_hi": "हंसली और कंधे-अस्थि कंधे-पिंजर बनाकर भुजा को अक्षीय कंकाल से जोड़ते हैं।"
+        }
+      ],
+      "study": {
+        "en": "The shoulder is a ball-and-socket joint built for an exceptionally wide range of arm movement. The spherical head of the humerus forms the ball, while the glenoid cavity of the scapula forms a relatively shallow socket. Articular cartilage reduces friction, and a fibrocartilage labrum plus the capsule, ligaments and surrounding muscles maintain alignment during flexion, abduction and rotation. A shallow bony cup sacrifices some enclosure for mobility; this differs from the hip's deep acetabulum, which encloses the femoral head more strongly for weight-bearing stability. Both share the ball-and-socket principle, tuned to different demands.",
+        "hi": "कंधा भुजा को बहुत अधिक गति देने वाली गोल-और-खोह संधि है। ऊर्ध्वबाहु-अस्थि का गोल शीर्ष गेंद जैसा भाग है और कंधे-अस्थि का ग्लीनॉइड खोह अपेक्षाकृत उथला कप है। संधि-उपास्थि घर्षण घटाती है तथा लैब्रम, आवरण, स्नायुबंधनियाँ और पेशियाँ घुमाव के दौरान संरेखण बनाए रखती हैं। उथला कप अस्थि-आवरण घटाकर गतिशीलता बढ़ाता है; कूल्हे का गहरा एसीटाबुलम भार सहते हुए अधिक स्थिरता देता है। दोनों में गोल-और-खोह सिद्धांत एक है, पर उनकी संरचना अलग जरूरतों के अनुरूप है।"
+      }
+    },
+    "pivot_atlas_axis": {
+      "labels": [
+        {
+          "anchor_x": 875,
+          "anchor_y": 320,
+          "en": "Ring-shaped atlas (first cervical vertebra)",
+          "hi": "वलयाकार एटलस — प्रथम ग्रीवा-कशेरुका",
+          "info_en": "The atlas forms a bony ring that supports the skull and surrounds the dens of the axis.",
+          "info_hi": "एटलस अस्थि-वलय बनाकर खोपड़ी को सहारा देता है और द्वितीय कशेरुका के दंश को घेरता है।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 250,
+          "en": "Odontoid dens — the vertical pivot",
+          "hi": "दंश — ऊर्ध्वाधर धुरी-स्तंभ",
+          "info_en": "The dens projects upward from the axis and acts as the post around which the atlas and skull rotate.",
+          "info_hi": "दंश द्वितीय कशेरुका से ऊपर उठकर वह स्तंभ बनता है जिसके चारों ओर एटलस और खोपड़ी घूमते हैं।"
+        },
+        {
+          "anchor_x": 620,
+          "anchor_y": 355,
+          "en": "Transverse ligament holding the dens",
+          "hi": "दंश को स्थिर रखती अनुप्रस्थ स्नायुबंधनी",
+          "info_en": "This strong band holds the dens against the anterior arch while preserving rotation and protecting the cord.",
+          "info_hi": "मजबूत पट्टी दंश को अग्र-चाप से जोड़े रखती है; घुमाव बना रहता है और तंत्रिका-रज्जु सुरक्षित रहता है।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 520,
+          "en": "Axis body below the joint",
+          "hi": "संधि के नीचे द्वितीय कशेरुका-काय",
+          "info_en": "The second cervical vertebra provides the dens and transfers head loads down the vertebral column.",
+          "info_hi": "द्वितीय ग्रीवा-कशेरुका दंश बनाती है और सिर का भार नीचे कशेरुकदंड तक पहुँचाती है।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 515,
+          "en": "Protected vertebral canal",
+          "hi": "सुरक्षित कशेरुक-नाल",
+          "info_en": "The aligned bony rings preserve a passage for the delicate spinal cord during gentle rotation.",
+          "info_hi": "सुसंरेखित अस्थि-वलय सौम्य घुमाव के दौरान भी कोमल सुषुम्ना-रज्जु के लिए मार्ग सुरक्षित रखते हैं।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 105,
+          "en": "Skull base turning with the atlas",
+          "hi": "एटलस के साथ घूमती खोपड़ी-पेंदी",
+          "info_en": "When the atlas and attached skull turn around the dens, the head rotates left or right as in saying no.",
+          "info_hi": "जब एटलस और जुड़ी खोपड़ी दंश के चारों ओर घूमते हैं, तब ना कहने जैसी बाएँ-दाएँ गति होती है।"
+        }
+      ],
+      "study": {
+        "en": "The neck pivot is shown at its actual atlanto-axial level rather than as a generic door hinge. The first cervical vertebra, the atlas, is a ring supporting the skull. The second vertebra, the axis, sends a vertical odontoid process called the dens up into that ring. A transverse ligament secures the dens against the front arch while leaving a smooth rotational bearing; the vertebral canal remains aligned behind it. Rotation of the atlas together with the skull around this post turns the head from side to side. Nodding and sideways tilting involve additional joints and are not the same movement.",
+        "hi": "ग्रीवा की धुरी-संधि को सामान्य कब्जे के बजाय उसके वास्तविक एटलस-एक्सिस स्तर पर दिखाया गया है। पहली ग्रीवा-कशेरुका एटलस खोपड़ी का सहारा देने वाला वलय है। दूसरी कशेरुका एक्सिस से ऊपर उठा दंश उस वलय में आता है। अनुप्रस्थ स्नायुबंधनी दंश को अग्र-चाप से स्थिर जोड़े रखती है और घूमने देती है; पीछे कशेरुक-नाल सुरक्षित रहती है। खोपड़ी सहित एटलस का इस स्तंभ के चारों ओर घूमना सिर को बाएँ-दाएँ मोड़ता है। आगे झुकना और कंधे की ओर झुकना अन्य संधियों की भिन्न गतियाँ हैं।"
+      }
+    },
+    "spine_ribcage": {
+      "labels": [
+        {
+          "anchor_x": 695,
+          "anchor_y": 236,
+          "en": "Stacked thoracic vertebrae",
+          "hi": "क्रमित वक्षीय कशेरुकाएँ",
+          "info_en": "Separate vertebrae bear load while allowing limited movement between levels.",
+          "info_hi": "अलग कशेरुकाएँ भार सहती हैं और स्तरों के बीच सीमित गति की अनुमति देती हैं।"
+        },
+        {
+          "anchor_x": 695,
+          "anchor_y": 257,
+          "en": "Flexible intervertebral disc",
+          "hi": "लचीली अंतःकशेरुक चकती",
+          "info_en": "Fibrocartilage discs cushion compression and allow safe bending between adjacent vertebrae.",
+          "info_hi": "तंतुमय उपास्थि की चकतियाँ दबाव की गद्दी बनती हैं और पास की कशेरुकाओं के बीच सुरक्षित मोड़ देती हैं।"
+        },
+        {
+          "anchor_x": 696,
+          "anchor_y": 340,
+          "en": "Spinal cord within the vertebral canal",
+          "hi": "कशेरुक-नाल में सुषुम्ना-रज्जु",
+          "info_en": "Aligned vertebral arches surround and protect the spinal cord behind the bodies.",
+          "info_hi": "सुसंरेखित कशेरुक-चाप काय के पीछे कोमल सुषुम्ना-रज्जु को घेरकर सुरक्षित रखते हैं।"
+        },
+        {
+          "anchor_x": 445,
+          "anchor_y": 310,
+          "en": "Curved rib pair attached behind",
+          "hi": "पीछे कशेरुका से जुड़ी वक्र पसली",
+          "info_en": "A rib articulates with the thoracic vertebral region and curves around the chest cavity.",
+          "info_hi": "पसली वक्षीय कशेरुका-भाग से जुड़कर वक्ष-गुहा के चारों ओर वक्र बनाती है।"
+        },
+        {
+          "anchor_x": 555,
+          "anchor_y": 395,
+          "en": "Flexible costal cartilage",
+          "hi": "लचीली पसली-उपास्थि",
+          "info_en": "Hyaline cartilage connects anterior ribs toward the sternum and permits breathing movements.",
+          "info_hi": "कांच-उपास्थि अग्र पसलियों को ह्रदयास्थि से जोड़ती है और श्वास-गति देती है।"
+        },
+        {
+          "anchor_x": 692,
+          "anchor_y": 350,
+          "en": "Protective sternum in front",
+          "hi": "आगे सुरक्षात्मक ह्रदयास्थि",
+          "info_en": "The breastbone anchors costal cartilages and shields the front of the chest.",
+          "info_hi": "वक्ष-अस्थि पसली-उपास्थियों को आधार देकर छाती के अग्र भाग की रक्षा करती है।"
+        },
+        {
+          "anchor_x": 525,
+          "anchor_y": 592,
+          "en": "Shorter floating rib end",
+          "hi": "छोटी प्लवमान पसली का सिरा",
+          "info_en": "The eleventh and twelfth rib pairs end freely in the body wall rather than joining the sternum.",
+          "info_hi": "ग्यारहवीं और बारहवीं पसली-जोड़ी ह्रदयास्थि से न जुड़कर शरीर-भित्ति में मुक्त समाप्त होती हैं।"
+        },
+        {
+          "anchor_x": 800,
+          "anchor_y": 400,
+          "en": "Shielded heart and lung region",
+          "hi": "सुरक्षित हृदय और फेफड़ा-क्षेत्र",
+          "info_en": "The bony-cartilaginous cage surrounds vital thoracic organs without preventing respiration.",
+          "info_hi": "अस्थि-उपास्थि पिंजर महत्वपूर्ण वक्षीय अंगों को घेरता है, पर श्वसन को नहीं रोकता।"
+        }
+      ],
+      "study": {
+        "en": "The thoracic framework combines flexibility with protection. Twelve thoracic vertebral levels support the posterior rib attachments, while intervertebral fibrocartilage discs cushion loads and permit controlled trunk movement. Twelve pairs of ribs curve forward; the upper seven connect by costal cartilage to the sternum, the next three join that cartilage indirectly, and the final two remain floating anteriorly. Elastic costal cartilage lets the cage expand and recoil during breathing. Behind the rib cage, the vertebral canal protects the spinal cord; inside it, the heart and lungs receive mechanical protection while retaining the movement required for circulation and ventilation.",
+        "hi": "वक्षीय ढाँचा लचीलेपन और सुरक्षा को जोड़ता है। बारह वक्षीय कशेरुका-स्तर पीछे पसलियों का आधार हैं और अंतःकशेरुक उपास्थि-चकतियाँ भार की गद्दी तथा नियंत्रित मोड़ देती हैं। बारह पसली-जोड़ियाँ आगे मुड़ती हैं; ऊपरी सात उपास्थि द्वारा ह्रदयास्थि से, अगली तीन अप्रत्यक्ष रूप से जुड़ती हैं और अंतिम दो आगे प्लवमान रहती हैं। लचीली उपास्थि श्वास में पिंजर को फैलने देती है। पीछे कशेरुक-नाल सुषुम्ना-रज्जु को और भीतर पिंजर हृदय तथा फेफड़ों को सुरक्षित रखता है।"
+      }
+    },
+    "bone_marrow_stem_cells": {
+      "labels": [
+        {
+          "anchor_x": 155,
+          "anchor_y": 355,
+          "en": "Dense compact bone wall",
+          "hi": "संघन अस्थि-भित्ति",
+          "info_en": "The hard outer cortex provides mechanical strength around the marrow space.",
+          "info_hi": "कठोर बाहरी परत मज्जा-गुहा के चारों ओर यांत्रिक मजबूती देती है।"
+        },
+        {
+          "anchor_x": 240,
+          "anchor_y": 365,
+          "en": "Living red bone marrow",
+          "hi": "जीवित लाल अस्थि-मज्जा",
+          "info_en": "Red marrow contains blood-forming cells supported by a rich tissue microenvironment.",
+          "info_hi": "लाल मज्जा में समृद्ध सूक्ष्म-वातावरण के भीतर रक्त-निर्माण करने वाली कोशिकाएँ होती हैं।"
+        },
+        {
+          "anchor_x": 650,
+          "anchor_y": 380,
+          "en": "Blood-forming stem cell",
+          "hi": "रक्त-निर्माण करने वाली स्टेम कोशिका",
+          "info_en": "A haematopoietic stem cell can self-renew and produce precursors of several blood lineages.",
+          "info_hi": "रक्तजनन स्टेम कोशिका स्वयं की संख्या बनाए रख सकती है और कई रक्त-वंशों की पूर्ववर्ती कोशिकाएँ बना सकती है।"
+        },
+        {
+          "anchor_x": 705,
+          "anchor_y": 245,
+          "en": "Self-renewing daughter cell",
+          "hi": "स्व-नवीनीकरण करती संतति कोशिका",
+          "info_en": "Some divisions retain stem-cell capacity so blood formation can continue throughout life.",
+          "info_hi": "कुछ विभाजन स्टेम-क्षमता बनाए रखते हैं, जिससे जीवन भर रक्त-निर्माण जारी रह सकता है।"
+        },
+        {
+          "anchor_x": 1120,
+          "anchor_y": 145,
+          "en": "Red blood cell lineage",
+          "hi": "लाल रक्त-कोशिका वंश",
+          "info_en": "Specialised precursors lose their nuclei and become haemoglobin-rich oxygen carriers.",
+          "info_hi": "विशिष्ट पूर्ववर्ती कोशिकाएँ केंद्रक खोकर हीमोग्लोबिन-युक्त ऑक्सीजन-वाहक बनती हैं।"
+        },
+        {
+          "anchor_x": 1160,
+          "anchor_y": 380,
+          "en": "White blood cell lineage",
+          "hi": "श्वेत रक्त-कोशिका वंश",
+          "info_en": "Other regulated branches produce nucleated defence cells of several immune types.",
+          "info_hi": "अन्य नियंत्रित शाखाएँ केंद्रकयुक्त रक्षा-कोशिकाओं के विभिन्न प्रतिरक्षा प्रकार बनाती हैं।"
+        },
+        {
+          "anchor_x": 1160,
+          "anchor_y": 580,
+          "en": "Platelet-producing lineage",
+          "hi": "प्लेटलेट बनाने वाला वंश",
+          "info_en": "Marrow megakaryocytes release small anucleate platelet fragments that support clotting.",
+          "info_hi": "मज्जा की विशालकाय कोशिकाएँ छोटे बिना-केंद्रक प्लेटलेट-खंड मुक्त करती हैं जो थक्का बनाने में सहायता करते हैं।"
+        }
+      ],
+      "study": {
+        "en": "Bone marrow is living tissue protected inside bone, not an inert filler. Haematopoietic stem cells within red marrow divide in two complementary ways: self-renewal preserves the stem-cell pool, while differentiation generates restricted progenitors for red cells, multiple white-cell types and platelet-producing cells. Mature red blood cells and platelets lack nuclei, whereas white blood cells retain them and serve immune defence. This is multipotent blood-lineage potency, not the whole-organism totipotency of a cultured carrot cell. Clinically collected suitable donor stem cells can rebuild blood formation after specialist transplant treatment, but suitability and risk are medical decisions.",
+        "hi": "अस्थि-मज्जा अस्थि के भीतर सुरक्षित जीवित ऊतक है, निष्क्रिय भराव नहीं। लाल मज्जा की रक्तजनन स्टेम कोशिकाएँ दो तरह से विभाजित होती हैं: स्व-नवीनीकरण से स्टेम-कोशिका भंडार बना रहता है और विभेदन से लाल कोशिकाओं, कई श्वेत-कोशिका प्रकारों तथा प्लेटलेट बनाने वाली कोशिकाओं के पूर्ववर्ती बनते हैं। परिपक्व लाल कोशिकाओं और प्लेटलेट में केंद्रक नहीं होता, जबकि श्वेत कोशिकाओं में रहता है। यह सीमित रक्त-वंश बहुक्षमता है, गाजर-कोशिका जैसी पूर्ण-पादप पूर्णक्षमता नहीं। उपयुक्त दाता कोशिकाएँ विशेषज्ञ प्रत्यारोपण के बाद रक्त-निर्माण पुनः स्थापित कर सकती हैं।"
+      }
+    },
+    "carrot_totipotency": {
+      "labels": [
+        {
+          "anchor_x": 230,
+          "anchor_y": 185,
+          "en": "Carrot root vascular phloem ring",
+          "hi": "गाजर-मूल का संवहन फ्लोएम वलय",
+          "info_en": "Steward's classic work used mature living cells associated with carrot phloem tissue.",
+          "info_hi": "स्टीवर्ड के प्रसिद्ध प्रयोग में गाजर के फ्लोएम ऊतक से जुड़ी परिपक्व जीवित कोशिकाएँ ली गईं।"
+        },
+        {
+          "anchor_x": 535,
+          "anchor_y": 260,
+          "en": "Isolated mature plant cell",
+          "hi": "पृथक की गई परिपक्व पादप कोशिका",
+          "info_en": "A differentiated cell retains the complete genetic instruction set of the plant.",
+          "info_hi": "विभेदित कोशिका में भी पौधे के समस्त आनुवंशिक निर्देश सुरक्षित रहते हैं।"
+        },
+        {
+          "anchor_x": 680,
+          "anchor_y": 500,
+          "en": "Controlled nutrient medium",
+          "hi": "नियंत्रित पोषक माध्यम",
+          "info_en": "Simple nutrients and appropriately regulated growth substances support cultured cells.",
+          "info_hi": "सरल पोषक तत्व और नियंत्रित वृद्धि-पदार्थ संवर्धित कोशिकाओं का पोषण करते हैं।"
+        },
+        {
+          "anchor_x": 680,
+          "anchor_y": 430,
+          "en": "Dedifferentiated dividing callus",
+          "hi": "पुनः विभाजनशील अविभेदित कैलस",
+          "info_en": "Mature cells regain division and form an unspecialised cell mass before organ development.",
+          "info_hi": "परिपक्व कोशिकाएँ फिर विभाजन-क्षमता पाकर अंग-निर्माण से पहले अविशिष्ट कोशिका-समूह बनाती हैं।"
+        },
+        {
+          "anchor_x": 1100,
+          "anchor_y": 255,
+          "en": "Redifferentiated leafy shoot",
+          "hi": "पुनर्विभेदित पर्णीय प्ररोह",
+          "info_en": "Under suitable conditions, organised meristems establish a new shoot with leaves.",
+          "info_hi": "उपयुक्त दशाओं में संगठित विभज्योतक पत्तियों वाला नया प्ररोह बनाते हैं।"
+        },
+        {
+          "anchor_x": 1100,
+          "anchor_y": 560,
+          "en": "Regenerated root system",
+          "hi": "पुनर्निर्मित मूल-तंत्र",
+          "info_en": "New roots complete the young plantlet and allow it to function as a whole organism.",
+          "info_hi": "नई जड़ें पौधे को पूर्ण बनाकर उसे एक संपूर्ण जीव की तरह कार्य करने देती हैं।"
+        }
+      ],
+      "study": {
+        "en": "Totipotency is demonstrated as a connected developmental pathway rather than by simply placing a carrot slice in water. Mature carrot phloem-associated cells retain the plant's genome. In a suitable sterile nutrient and hormonal environment they can dedifferentiate, resume division and produce an unorganised callus. Changed culture conditions then favour redifferentiation: organised shoot and root meristems arise and generate a complete plantlet. The regenerated plant therefore originates from somatic tissue rather than a zygote. Successful regeneration still depends on viable cells, sterile technique, aeration, nutrients and appropriate growth regulation; totipotency does not mean growth under every condition.",
+        "hi": "पूर्णक्षमता गाजर का टुकड़ा पानी में रखने से नहीं, बल्कि जुड़ी हुई विकास-प्रक्रिया से दिखाई जाती है। गाजर के फ्लोएम से जुड़ी परिपक्व कोशिकाओं में पौधे का समस्त जीनोम रहता है। उपयुक्त जीवाणुरहित पोषक और वृद्धि-नियामक वातावरण में वे पुनः विभाजन कर अविभेदित कैलस बना सकती हैं। बदली संवर्धन-दशाएँ फिर पुनर्विभेदन कराकर संगठित प्ररोह और मूल विभज्योतक बनाती हैं, जिससे पूरा पादप विकसित होता है। यह पौधा युग्मक के बजाय दैहिक ऊतक से बनता है, फिर भी सफलता के लिए जीवित कोशिकाएँ, वायु, पोषण और उचित वृद्धि-नियंत्रण आवश्यक हैं।"
+      }
+    },
+    "carrot_culture_conditions": {
+      "labels": [],
+      "study": {
+        "en": "The printed condition matrix reproduces the chapter's qualitative logic without inventing missing measurements. Row 1 combines light with no air on solid nutrient medium and reports reduced fresh weight. Row 2 combines light, air and liquid nutrient medium and reports a twenty-percent fresh-weight increase. Row 3 supplies air and liquid nutrients but withholds light, again reporting reduced fresh weight. Only Row 2 supplies the successful combined treatment in this comparison. Because Rows 1 and 3 are both labelled only reduced, their relative decrease cannot be ranked from the table alone. The result shows that cellular totipotency still requires appropriate environmental and nutritional support.",
+        "hi": "मुद्रित दशा-सारणी अनुपलब्ध माप न बनाते हुए अध्याय का गुणात्मक तर्क दिखाती है। पहली पंक्ति में प्रकाश है पर वायु नहीं और ठोस पोषक माध्यम पर ताज़ा भार घटता है। दूसरी पंक्ति में प्रकाश, वायु और द्रव पोषक माध्यम से ताज़ा भार बीस प्रतिशत बढ़ता है। तीसरी पंक्ति में वायु और द्रव पोषक हैं पर प्रकाश नहीं, और भार फिर घटता है। इस तुलना में केवल दूसरी पंक्ति का संयोजन सफल है। पहली और तीसरी दोनों में केवल कमी बताई गई है, इसलिए केवल सारणी से यह नहीं बताया जा सकता कि किसमें कमी अधिक थी।"
+      }
+    },
+    "crown_gall": {
+      "labels": [
+        {
+          "anchor_x": 320,
+          "anchor_y": 555,
+          "en": "Tumour-like crown gall",
+          "hi": "ग्रंथि के पास फूलाव-जैसा क्राउन गॉल",
+          "info_en": "A swollen gall forms near the stem base after infection disrupts normal control of division.",
+          "info_hi": "संक्रमण से विभाजन-नियंत्रण बिगड़ने पर तने के आधार के निकट सूजन जैसा गॉल बनता है।"
+        },
+        {
+          "anchor_x": 355,
+          "anchor_y": 355,
+          "en": "Rapidly dividing gall tissue",
+          "hi": "तेज़ी से विभाजित गॉल ऊतक",
+          "info_en": "Transformed plant cells proliferate abnormally and enlarge the tumour-like stem swelling.",
+          "info_hi": "रूपांतरित पादप कोशिकाएँ असामान्य रूप से बढ़कर तने पर फूलाव बढ़ाती हैं।"
+        },
+        {
+          "anchor_x": 845,
+          "anchor_y": 270,
+          "en": "Rod-shaped Agrobacterium",
+          "hi": "दंडाकार एग्रोबैक्टीरियम",
+          "info_en": "The soil bacterium approaches a wounded plant and transfers part of its plasmid DNA.",
+          "info_hi": "मिट्टी का जीवाणु घाव वाले पौधे के पास पहुँचकर अपने प्लाज़्मिड का एक भाग स्थानांतरित करता है।"
+        },
+        {
+          "anchor_x": 870,
+          "anchor_y": 260,
+          "en": "Circular tumour-inducing plasmid",
+          "hi": "वृत्तीय ट्यूमर-कारक प्लाज़्मिड",
+          "info_en": "The bacterial Ti plasmid carries the transferable DNA region used in natural genetic transformation.",
+          "info_hi": "जीवाणु का प्लाज़्मिड वह स्थानांतरणीय डीएनए खंड रखता है जो प्राकृतिक आनुवंशिक रूपांतरण कराता है।"
+        },
+        {
+          "anchor_x": 990,
+          "anchor_y": 360,
+          "en": "Transferred T-DNA segment",
+          "hi": "स्थानांतरित टी-डीएनए खंड",
+          "info_en": "A defined T-DNA segment moves from bacterium into the plant cell through a regulated transfer process.",
+          "info_hi": "निश्चित डीएनए खंड नियंत्रित प्रक्रिया से जीवाणु से पादप कोशिका में पहुँचता है।"
+        },
+        {
+          "anchor_x": 1100,
+          "anchor_y": 500,
+          "en": "Plant-cell genome receiving DNA",
+          "hi": "डीएनए ग्रहण करता पादप-केंद्रक",
+          "info_en": "Transferred DNA can integrate into a plant chromosome and alter gene expression in descendant cells.",
+          "info_hi": "स्थानांतरित डीएनए पादप गुणसूत्र में समाहित होकर संतति कोशिकाओं की जीन-अभिव्यक्ति बदल सकता है।"
+        }
+      ],
+      "study": {
+        "en": "Crown gall connects a visible plant disease with natural genetic engineering. After Agrobacterium infects susceptible wounded tissue, a defined T-DNA region from its tumour-inducing plasmid is transferred into plant cells and can integrate into a plant chromosome. Altered growth regulation drives uncontrolled cell division and tumour-like galls on the stem or crown. The magnified chamber separates the rod-shaped bacterium, circular plasmid, transferred DNA segment and plant nucleus so the mechanism is not mistaken for a bacterium physically becoming a plant cell. Researchers later adapted disarmed versions of this transfer system to deliver useful genes for crop improvement and phytochemical production.",
+        "hi": "क्राउन गॉल पादप-रोग को प्राकृतिक आनुवंशिक अभियांत्रिकी से जोड़ता है। एग्रोबैक्टीरियम घाव वाले संवेदनशील ऊतक के संक्रमण के बाद अपने प्लाज़्मिड का निश्चित डीएनए खंड पादप कोशिका में पहुँचाता है, जो गुणसूत्र में समाहित हो सकता है। बदला वृद्धि-नियंत्रण असामान्य विभाजन और तने या ग्रंथि पर गॉल बनाता है। आवर्धित भाग में जीवाणु, वृत्तीय प्लाज़्मिड, स्थानांतरित खंड और पादप-केंद्रक अलग दिखे हैं। वैज्ञानिकों ने बाद में इसी स्थानांतरण-व्यवस्था के अहानिकारक रूपों से उपयोगी जीन पहुँचाकर बेहतर फसलें बनाईं।"
+      }
+    },
+    "onion_root_graph": {
+      "labels": [],
+      "study": {
+        "en": "The graph separates the two experimental treatments without inventing a learner's record. Both intact Jar A and tip-cut Jar B follow the same representative rise through Day three. After the planned tip removal, Jar B remains horizontal near one-point-eight centimetres: its measured remaining length stops increasing, which does not mean the root vanished or every remaining cell died. Jar A continues rising to about five-point-seven centimetres on Day seven because its apical meristem remains intact. The blank table beneath is deliberately empty for Days one to seven so students can enter their own measurements rather than copy illustrative values as observations.",
+        "hi": "आलेख दोनों प्रयोगिक स्थितियों को अलग करता है और विद्यार्थी का अभिलेख नहीं बनाता। तीसरे दिन तक जार क और जार ख का प्रतिनिधि उत्थान लगभग एक समान है। नियोजित मूलाग्र-काट के बाद जार ख की रेखा लगभग एक दशमलव आठ सेंटीमीटर पर समक्षैतिज रहती है; शेष लंबाई नहीं बढ़ती, पर मूल गायब नहीं होती और सारी कोशिकाएँ मर नहीं जातीं। जार क का अक्षुण्ण मूलाग्र-विभज्योतक सातवें दिन लगभग पाँच दशमलव सात सेंटीमीटर तक वृद्धि कराता है। नीचे रिक्त सारणी विद्यार्थियों के स्वयं के सात-दिवसीय माप के लिए है।"
+      }
+    },
+    "surya_namaskar": {
+      "labels": [],
+      "study": {
+        "en": "The numbered plate presents one complete twelve-position Surya Namaskar cycle in order: prayer, raised arms, forward fold, low lunge, plank support, eight-limbed salute, cobra, mountain, returning lunge, forward fold, raised arms and prayer. Linked postures change joint angles while different muscles alternately stabilise, lengthen and contract; weight-bearing positions also load bones and connective tissues. The sequence is a movement guide, not a demand to force maximum flexibility. Practitioners should move within a comfortable range, learn alignment from suitable guidance and stop rather than push into pain. Balanced nutrition, everyday upright posture and regular safe activity complement yoga for tissue care.",
+        "hi": "क्रमांकित चित्र सूर्य नमस्कार के बारह जुड़े हुए आसन दिखाता है: प्रणामासन, हस्त उत्तानासन, पादहस्तासन, अश्व संचलनासन, दंडासन, अष्टांग नमस्कार, भुजंगासन, पर्वतासन, लौटता अश्व संचलनासन, पादहस्तासन, हस्त उत्तानासन और प्रणामासन। क्रम में संधि-कोण बदलते हैं और पेशियाँ स्थिरता, विस्तार तथा संकुचन करती हैं; भार-सहने वाले आसनों में अस्थि और संयोजी ऊतक भी कार्य करते हैं। यह मार्गदर्शन है, अत्यधिक लचीलेपन को जबरन पाने की शर्त नहीं। उपयुक्त मार्गदर्शन में सुविधाजनक सीमा के भीतर अभ्यास करें और दर्द को बलपूर्वक न बढ़ाएँ। संतुलित भोजन, सीधी मुद्रा और सुरक्षित नियमित गतिविधि भी ऊतक-देखभाल करती है।"
+      }
+    }
+  }
+}

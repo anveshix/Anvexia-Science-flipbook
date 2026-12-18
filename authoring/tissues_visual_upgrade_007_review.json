@@ -1,0 +1,33 @@
+{
+  "schema": "anvexia/generated-visual-review/v1",
+  "policy": "authoring/generated_visual_quality_policy.json",
+  "reviewScope": "Agent visual screen only; not scientific, teacher, clinical, or owner approval.",
+  "images": {
+    "bone_marrow_atlas": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "Crisp synthetic marrow atlas view with trabecular bone, a dense but legible field of hematopoietic forms, pale adipocytes, sinusoidal vessel and one coherent large megakaryocyte-like cell. It does not label or claim that a particular cell is a stem cell; not represented as a real micrograph."
+    },
+    "crown_gall_botanical": {
+      "status": "PASS",
+      "checks": {
+        "subjectMatch": true,
+        "sharpAtReaderSize": true,
+        "scientificallyPlausible": true,
+        "noVisibleGenerationArtifacts": true,
+        "noEmbeddedTextOrWatermark": true,
+        "importantStructuresInFrame": true,
+        "originalArtwork": true
+      },
+      "notes": "A sharply rendered, single irregular crown-gall swelling is visibly continuous with the lower stem; healthy stem and leaves provide context. No malformed duplicate growth, embedded labels, watermark or false claim that bacteria are visible."
+    }
+  }
+}

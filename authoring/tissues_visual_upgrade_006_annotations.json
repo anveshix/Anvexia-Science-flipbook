@@ -1,0 +1,478 @@
+{
+  "schema": "anvexia/tissues-reference-annotations/v1",
+  "coordinateSpace": "native pixels on normalized 1376x768 master",
+  "plates": {
+    "connective_tissues_at_ankle": {
+      "labels": [
+        {
+          "anchor_x": 720,
+          "anchor_y": 110,
+          "en": "Calf muscle",
+          "hi": "पिंडली की पेशी",
+          "info_en": "The calf muscle generates force that is transmitted through the Achilles tendon.",
+          "info_hi": "पिंडली की पेशी बल बनाती है, जो अकिलीज़ कंडरा से आगे पहुँचता है।"
+        },
+        {
+          "anchor_x": 520,
+          "anchor_y": 385,
+          "en": "Achilles tendon",
+          "hi": "अकिलीज़ कंडरा",
+          "info_en": "This strong tendon connects calf muscle to the heel bone.",
+          "info_hi": "यह मजबूत कंडरा पिंडली की पेशी को एड़ी की अस्थि से जोड़ती है।"
+        },
+        {
+          "anchor_x": 575,
+          "anchor_y": 660,
+          "en": "Calcaneus (heel bone)",
+          "hi": "कैल्केनियस (एड़ी की अस्थि)",
+          "info_en": "The Achilles tendon attaches to the calcaneus at the back of the heel.",
+          "info_hi": "अकिलीज़ कंडरा एड़ी के पीछे कैल्केनियस से जुड़ती है।"
+        },
+        {
+          "anchor_x": 755,
+          "anchor_y": 515,
+          "en": "Ankle ligament bands",
+          "hi": "टखने की स्नायुबंध पट्टियाँ",
+          "info_en": "Ligaments connect neighbouring bones and help stabilise the ankle joint.",
+          "info_hi": "स्नायुबंध पास की अस्थियों को जोड़कर टखने की संधि को स्थिर रखने में मदद करते हैं।"
+        },
+        {
+          "anchor_x": 625,
+          "anchor_y": 545,
+          "en": "Tendon-to-bone attachment",
+          "hi": "कंडरा-अस्थि जुड़ाव",
+          "info_en": "A tendon joins muscle to bone; a ligament joins bone to bone.",
+          "info_hi": "कंडरा पेशी को अस्थि से जोड़ती है; स्नायुबंध अस्थि को अस्थि से जोड़ता है।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic atlas-style view distinguishes two collagen-rich connective tissues at the ankle. The calf muscle narrows into the Achilles tendon, which attaches to the calcaneus and transmits muscle force to the foot. Nearby ankle ligaments connect bone to bone and help stabilise the joint. The illustration is not a real specimen or a diagnosis; the key comparison is the attachment: tendon joins muscle to bone, while ligament joins bone to bone.",
+        "hi": "यह कृत्रिम एटलस-दृश्य टखने के दो कोलेजन-समृद्ध संयोजी ऊतकों का अंतर दिखाता है। पिंडली की पेशी पतली होकर अकिलीज़ कंडरा बनाती है, जो कैल्केनियस से जुड़कर पेशीय बल को पैर तक पहुँचाती है। पास के टखना-स्नायुबंध अस्थि को अस्थि से जोड़कर संधि को स्थिर रखने में मदद करते हैं। यह वास्तविक नमूना या रोग-निदान नहीं है; मुख्य अंतर जुड़ाव का है—कंडरा पेशी को अस्थि से और स्नायुबंध अस्थि को अस्थि से जोड़ता है।"
+      }
+    },
+    "cardiac_muscle_atlas": {
+      "labels": [
+        {
+          "anchor_x": 255,
+          "anchor_y": 205,
+          "en": "Branching cardiomyocyte",
+          "hi": "शाखित हृदय-पेशी कोशिका",
+          "info_en": "Cardiac muscle cells branch and connect with neighbouring cells.",
+          "info_hi": "हृदय-पेशी कोशिकाएँ शाखित होकर पास की कोशिकाओं से जुड़ती हैं।"
+        },
+        {
+          "anchor_x": 500,
+          "anchor_y": 205,
+          "en": "Intercalated disc",
+          "hi": "अंतरास्थापित डिस्क",
+          "info_en": "Intercalated discs join cardiac cells end to end and help them work together.",
+          "info_hi": "अंतरास्थापित डिस्क हृदय-पेशी कोशिकाओं को सिरा-सिरा जोड़ती हैं और समन्वय में मदद करती हैं।"
+        },
+        {
+          "anchor_x": 1010,
+          "anchor_y": 280,
+          "en": "Central nucleus",
+          "hi": "केंद्रीय केंद्रक",
+          "info_en": "A cardiac muscle cell typically has a centrally placed nucleus.",
+          "info_hi": "हृदय-पेशी कोशिका में सामान्यतः बीच में स्थित केंद्रक होता है।"
+        },
+        {
+          "anchor_x": 855,
+          "anchor_y": 475,
+          "en": "Fine striations",
+          "hi": "सूक्ष्म अनुप्रस्थ धारियाँ",
+          "info_en": "Repeating contractile units produce the visible striated pattern.",
+          "info_hi": "दोहराई गई संकुचनशील इकाइयाँ दिखाई देने वाला धारियों का पैटर्न बनाती हैं।"
+        },
+        {
+          "anchor_x": 280,
+          "anchor_y": 650,
+          "en": "Small capillary",
+          "hi": "सूक्ष्म केशिका",
+          "info_en": "Fine blood vessels pass between many cardiac muscle cells.",
+          "info_hi": "अनेक हृदय-पेशी कोशिकाओं के बीच बारीक रक्त-वाहिकाएँ जाती हैं।"
+        },
+        {
+          "anchor_x": 1130,
+          "anchor_y": 620,
+          "en": "Surrounding connective matrix",
+          "hi": "आसपास का संयोजी आधार-द्रव्य",
+          "info_en": "A small amount of extracellular tissue supports the cells and vessels.",
+          "info_hi": "थोड़ा बाह्यकोशिकीय ऊतक कोशिकाओं और वाहिकाओं को सहारा देता है।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic histology-inspired image shows cardiac muscle, not a whole heart or a real micrograph. Its cells are striated, branch into a connected network, and typically have a central nucleus. Intercalated discs join neighbouring cells and support coordinated contraction. Cardiac muscle contracts involuntarily and rhythmically in the heart wall; the illustration is not to scale.",
+        "hi": "यह कृत्रिम ऊतक-विज्ञान-प्रेरित चित्र हृदय-पेशी दिखाता है, पूरा हृदय या वास्तविक सूक्ष्मचित्र नहीं। इसकी कोशिकाओं में धारियाँ होती हैं, वे शाखित होकर जुड़ा जाल बनाती हैं और सामान्यतः उनमें केंद्रीय केंद्रक होता है। अंतरास्थापित डिस्क पास की कोशिकाओं को जोड़कर समन्वित संकुचन में मदद करती हैं। हृदय-भित्ति की हृदय-पेशी अनैच्छिक और लयबद्ध रूप से संकुचित होती है; चित्र समान पैमाने पर नहीं है।"
+      }
+    },
+    "neuron_atlas": {
+      "labels": [
+        {
+          "anchor_x": 155,
+          "anchor_y": 190,
+          "en": "Dendrites",
+          "hi": "डेंड्राइट शाखाएँ",
+          "info_en": "Dendrites receive signals and carry them toward the cell body.",
+          "info_hi": "डेंड्राइट संकेत ग्रहण करके कोशिका-काय की ओर ले जाते हैं।"
+        },
+        {
+          "anchor_x": 270,
+          "anchor_y": 360,
+          "en": "Cell body (soma)",
+          "hi": "कोशिका-काय (सोमा)",
+          "info_en": "The soma contains the nucleus and much of the cell's working machinery.",
+          "info_hi": "सोमा में केंद्रक और कोशिका का अधिकांश कार्यकारी तंत्र होता है।"
+        },
+        {
+          "anchor_x": 290,
+          "anchor_y": 300,
+          "en": "Nucleus",
+          "hi": "केंद्रक",
+          "info_en": "The nucleus is located within the neuron's cell body.",
+          "info_hi": "केंद्रक न्यूरॉन के कोशिका-काय के भीतर स्थित होता है।"
+        },
+        {
+          "anchor_x": 590,
+          "anchor_y": 400,
+          "en": "Axon",
+          "hi": "अक्षतंतु",
+          "info_en": "The axon carries nerve impulses away from the cell body.",
+          "info_hi": "अक्षतंतु तंत्रिका-आवेग को कोशिका-काय से दूर ले जाता है।"
+        },
+        {
+          "anchor_x": 850,
+          "anchor_y": 405,
+          "en": "Myelin sheath segment",
+          "hi": "माइलिन आवरण का खंड",
+          "info_en": "Myelin insulates many axons and helps impulses travel efficiently.",
+          "info_hi": "माइलिन अनेक अक्षतंतुओं का रोधन करके आवेग के कुशल संचरण में मदद करता है।"
+        },
+        {
+          "anchor_x": 735,
+          "anchor_y": 405,
+          "en": "Node of Ranvier",
+          "hi": "रैन्वियर की गाँठ",
+          "info_en": "A narrow gap between myelin segments along the axon.",
+          "info_hi": "अक्षतंतु पर माइलिन खंडों के बीच का संकरा अंतराल।"
+        },
+        {
+          "anchor_x": 1220,
+          "anchor_y": 405,
+          "en": "Axon terminals",
+          "hi": "अक्षतंतु के अंतिम सिरे",
+          "info_en": "Terminal branches pass signals onward to another cell.",
+          "info_hi": "अंतिम शाखाएँ संकेत को अगली कोशिका तक पहुँचाती हैं।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic neuron visualization is not a real micrograph and is not to scale. Branched dendrites receive signals toward the cell body, which contains the nucleus. A long axon carries impulses away from the soma; myelin segments insulate it, with nodes of Ranvier between segments. Axon terminals pass signals onward to another cell. The background neuron is contextual and is not connected to the foreground cell.",
+        "hi": "यह कृत्रिम न्यूरॉन-दृश्य वास्तविक सूक्ष्मचित्र नहीं है और समान पैमाने पर नहीं है। शाखित डेंड्राइट संकेत ग्रहण करके केंद्रक वाले कोशिका-काय की ओर लाते हैं। लंबा अक्षतंतु आवेग को सोमा से दूर ले जाता है; माइलिन खंड उसका रोधन करते हैं और उनके बीच रैन्वियर की गाँठें होती हैं। अक्षतंतु के अंतिम सिरे संकेत अगली कोशिका तक पहुँचाते हैं। पृष्ठभूमि का न्यूरॉन केवल संदर्भ है और सामने की कोशिका से जुड़ा नहीं है।"
+      }
+    },
+    "shoulder_ball_socket_atlas": {
+      "labels": [
+        {
+          "anchor_x": 705,
+          "anchor_y": 455,
+          "en": "Scapula (shoulder blade)",
+          "hi": "स्कैपुला (कंधे की अस्थि)",
+          "info_en": "The scapula forms the shallow socket of the shoulder joint.",
+          "info_hi": "स्कैपुला कंधे की संधि का उथला खल्ल बनाता है।"
+        },
+        {
+          "anchor_x": 815,
+          "anchor_y": 385,
+          "en": "Glenoid cavity",
+          "hi": "ग्लीनॉइड गुहा",
+          "info_en": "This shallow socket receives the rounded head of the humerus.",
+          "info_hi": "यह उथली गुहा ह्यूमरस के गोल शीर्ष को धारण करती है।"
+        },
+        {
+          "anchor_x": 920,
+          "anchor_y": 390,
+          "en": "Humeral head",
+          "hi": "ह्यूमरस का शीर्ष",
+          "info_en": "The rounded humeral head is the ball in this joint.",
+          "info_hi": "ह्यूमरस का गोल शीर्ष इस संधि का गेंद-जैसा भाग है।"
+        },
+        {
+          "anchor_x": 860,
+          "anchor_y": 410,
+          "en": "Articular cartilage",
+          "hi": "संधि-उपास्थि",
+          "info_en": "Smooth cartilage covers the meeting bone surfaces and reduces friction.",
+          "info_hi": "चिकनी उपास्थि मिलती हुई अस्थि-सतहों को ढककर घर्षण घटाती है।"
+        },
+        {
+          "anchor_x": 965,
+          "anchor_y": 255,
+          "en": "Rotator-cuff tendons",
+          "hi": "रोटेटर-कफ कंडराएँ",
+          "info_en": "These tendons help move and stabilise the shoulder.",
+          "info_hi": "ये कंडराएँ कंधे की गति और स्थिरता में मदद करती हैं।"
+        },
+        {
+          "anchor_x": 1010,
+          "anchor_y": 540,
+          "en": "Upper arm bone",
+          "hi": "ऊपरी भुजा की अस्थि",
+          "info_en": "The humerus articulates with the scapula at the shoulder.",
+          "info_hi": "ह्यूमरस कंधे पर स्कैपुला के साथ संधि बनाता है।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic medical-atlas view shows the glenohumeral ball-and-socket joint. The rounded head of the humerus meets the shallow glenoid cavity of the scapula. Articular cartilage reduces friction, while the capsule, ligaments and rotator-cuff muscles help maintain alignment. The shallow socket permits movement in several directions but provides less bony enclosure than the hip. It is an educational rendering, not a real specimen or diagnostic image.",
+        "hi": "यह कृत्रिम चिकित्सा-एटलस दृश्य ग्लीनोह्यूमरल गोल-खल्ली संधि दिखाता है। ह्यूमरस का गोल शीर्ष स्कैपुला की उथली ग्लीनॉइड गुहा से मिलता है। संधि-उपास्थि घर्षण घटाती है, जबकि आवरण, स्नायुबंध और रोटेटर-कफ पेशियाँ संरेखण बनाए रखने में मदद करती हैं। उथली गुहा कई दिशाओं में गति देती है, लेकिन कूल्हे की तुलना में अस्थि-आवरण कम होता है। यह शैक्षिक दृश्यांकन है, वास्तविक नमूना या रोग-निदान चित्र नहीं।"
+      }
+    },
+    "pivot_joint_atlas": {
+      "labels": [
+        {
+          "anchor_x": 690,
+          "anchor_y": 145,
+          "en": "Base of the skull",
+          "hi": "खोपड़ी का आधार",
+          "info_en": "The skull rests on the first cervical vertebra, the atlas.",
+          "info_hi": "खोपड़ी पहली ग्रीवा-कशेरुका, एटलस, पर टिकी होती है।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 360,
+          "en": "Dens of the axis",
+          "hi": "एक्सिस का डेंस",
+          "info_en": "The dens projects upward from C2 and acts as the pivot post.",
+          "info_hi": "डेंस C2 से ऊपर निकलता है और धुरी-स्तंभ की तरह कार्य करता है।"
+        },
+        {
+          "anchor_x": 700,
+          "anchor_y": 440,
+          "en": "Atlas ring (C1)",
+          "hi": "एटलस का वलय (C1)",
+          "info_en": "The ring of C1 rotates around the dens with the skull.",
+          "info_hi": "C1 का वलय खोपड़ी के साथ डेंस के चारों ओर घूमता है।"
+        },
+        {
+          "anchor_x": 690,
+          "anchor_y": 405,
+          "en": "Transverse ligament",
+          "hi": "अनुप्रस्थ स्नायुबंध",
+          "info_en": "This ligament holds the dens against the front of the atlas ring.",
+          "info_hi": "यह स्नायुबंध डेंस को एटलस-वलय के आगे के भाग के पास थामता है।"
+        },
+        {
+          "anchor_x": 700,
+          "anchor_y": 600,
+          "en": "Axis vertebra (C2)",
+          "hi": "एक्सिस कशेरुका (C2)",
+          "info_en": "The axis supports the dens around which the pivot movement occurs.",
+          "info_hi": "एक्सिस डेंस को सहारा देता है, जिसके चारों ओर धुरी-गति होती है।"
+        },
+        {
+          "anchor_x": 910,
+          "anchor_y": 500,
+          "en": "Intervertebral joint surface",
+          "hi": "अंतरकशेरुकीय संधि-सतह",
+          "info_en": "Joint surfaces around C1 and C2 guide the head-turning movement.",
+          "info_hi": "C1 और C2 के आसपास की संधि-सतहें सिर घुमाने की गति को दिशा देती हैं।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic anatomy-atlas view focuses on the atlanto-axial pivot joint. The dens projects upward from the axis (C2) into the ring-shaped atlas (C1), while the transverse ligament helps hold it in position. The atlas rotates with the skull around this pivot, turning the head from side to side. Nodding and tilting use additional joints and are different movements. The rendering is not to scale and is not a real specimen.",
+        "hi": "यह कृत्रिम शरीर-रचना एटलस दृश्य एटलस-एक्सिस धुरी-संधि पर केंद्रित है। एक्सिस (C2) का डेंस ऊपर उठकर वलयाकार एटलस (C1) में आता है और अनुप्रस्थ स्नायुबंध उसे स्थिति में थामने में मदद करता है। एटलस खोपड़ी के साथ इस धुरी के चारों ओर घूमकर सिर को दाएँ-बाएँ मोड़ता है। सिर को आगे झुकाना या बगल में झुकाना अलग गतियाँ हैं और उनमें अन्य संधियाँ भी शामिल होती हैं। दृश्यांकन समान पैमाने पर नहीं है और वास्तविक नमूना नहीं है।"
+      }
+    },
+    "fixed_skull_sutures_atlas": {
+      "labels": [
+        {
+          "anchor_x": 680,
+          "anchor_y": 300,
+          "en": "Sagittal suture",
+          "hi": "धनु सीवन",
+          "info_en": "This fibrous suture joins the right and left parietal bones.",
+          "info_hi": "यह तंतुमय सीवन दाएँ और बाएँ पार्श्विका अस्थियों को जोड़ती है।"
+        },
+        {
+          "anchor_x": 650,
+          "anchor_y": 565,
+          "en": "Lambdoid suture",
+          "hi": "लैम्ब्डॉइड सीवन",
+          "info_en": "The lambdoid suture lies between the parietal and occipital bones.",
+          "info_hi": "लैम्ब्डॉइड सीवन पार्श्विका और पश्चकपाल अस्थियों के बीच होती है।"
+        },
+        {
+          "anchor_x": 420,
+          "anchor_y": 400,
+          "en": "Parietal bone",
+          "hi": "पार्श्विका अस्थि",
+          "info_en": "The paired parietal bones form much of the roof and sides of the skull.",
+          "info_hi": "जोड़ीदार पार्श्विका अस्थियाँ खोपड़ी की छत और पार्श्व भाग का बड़ा हिस्सा बनाती हैं।"
+        },
+        {
+          "anchor_x": 830,
+          "anchor_y": 515,
+          "en": "Occipital bone",
+          "hi": "पश्चकपाल अस्थि",
+          "info_en": "The occipital bone forms the back and lower part of the skull.",
+          "info_hi": "पश्चकपाल अस्थि खोपड़ी का पिछला और निचला भाग बनाती है।"
+        },
+        {
+          "anchor_x": 525,
+          "anchor_y": 575,
+          "en": "Interlocking suture edges",
+          "hi": "आपस में फँसे सीवन-किनारे",
+          "info_en": "Interlocking edges and fibrous tissue hold mature skull bones firmly together.",
+          "info_hi": "आपस में फँसे किनारे और तंतुमय ऊतक परिपक्व कपाल-अस्थियों को दृढ़ता से जोड़ते हैं।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic view shows sutures on the back and roof of an adult skull. A suture is a fibrous, fixed joint where neighbouring cranial bones meet along interlocking edges; it has no freely moving joint cavity. Sutures help hold the skull vault together to protect the brain. The image is a teaching rendering rather than a real skull specimen, and it does not show the brain or every cranial suture.",
+        "hi": "यह कृत्रिम दृश्य वयस्क खोपड़ी की छत और पिछले भाग की सीवनें दिखाता है। सीवन तंतुमय अचल संधि है, जहाँ पड़ोसी कपालीय अस्थियाँ आपस में फँसे किनारों पर मिलती हैं; इसमें स्वतंत्र रूप से चलने वाली संधि-गुहा नहीं होती। सीवनें मस्तिष्क की रक्षा के लिए कपाल-कूप को जोड़कर रखती हैं। यह शैक्षिक दृश्यांकन है, वास्तविक खोपड़ी का नमूना नहीं; इसमें मस्तिष्क या सभी कपालीय सीवनें नहीं दिखाई गई हैं।"
+      }
+    },
+    "spine_ribcage_atlas": {
+      "labels": [
+        {
+          "anchor_x": 690,
+          "anchor_y": 420,
+          "en": "Thoracic vertebrae",
+          "hi": "वक्षीय कशेरुकाएँ",
+          "info_en": "The thoracic vertebrae form the back of the rib cage.",
+          "info_hi": "वक्षीय कशेरुकाएँ पसली-पिंजर का पिछला भाग बनाती हैं।"
+        },
+        {
+          "anchor_x": 700,
+          "anchor_y": 340,
+          "en": "Intervertebral discs",
+          "hi": "अंतरकशेरुकीय चक्रिकाएँ",
+          "info_en": "Cartilage-rich discs lie between neighbouring vertebrae.",
+          "info_hi": "उपास्थि-समृद्ध चक्रिकाएँ पास-पास की कशेरुकाओं के बीच होती हैं।"
+        },
+        {
+          "anchor_x": 980,
+          "anchor_y": 390,
+          "en": "Rib cage",
+          "hi": "पसली-पिंजर",
+          "info_en": "Curved ribs help protect organs in the chest.",
+          "info_hi": "वक्र पसलियाँ वक्ष के अंगों की रक्षा करने में मदद करती हैं।"
+        },
+        {
+          "anchor_x": 815,
+          "anchor_y": 430,
+          "en": "Sternum",
+          "hi": "उरोस्थि",
+          "info_en": "The sternum is the breastbone at the front of the chest.",
+          "info_hi": "उरोस्थि वक्ष के सामने की अस्थि है।"
+        },
+        {
+          "anchor_x": 840,
+          "anchor_y": 340,
+          "en": "Costal cartilage",
+          "hi": "पर्शुका उपास्थि",
+          "info_en": "Costal cartilage connects many ribs to the sternum and adds flexibility.",
+          "info_hi": "पर्शुका उपास्थि अनेक पसलियों को उरोस्थि से जोड़कर लचीलापन देती है।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic atlas rendering brings the thoracic rib cage and vertebral column into one view. Vertebrae support the posterior rib attachments, with cartilage-rich intervertebral discs between neighbouring bones. Ribs curve forward toward the sternum, and costal cartilage gives the chest wall flexibility during breathing. The figure is a simplified teaching view, not a clinical image or a complete count of every rib and vertebra.",
+        "hi": "यह कृत्रिम एटलस-दृश्य वक्षीय पसली-पिंजर और कशेरुका-स्तंभ को एक साथ दिखाता है। कशेरुकाएँ पीछे पसलियों को सहारा देती हैं और पास की अस्थियों के बीच उपास्थि-समृद्ध अंतरकशेरुकीय चक्रिकाएँ होती हैं। पसलियाँ आगे उरोस्थि की ओर मुड़ती हैं और पर्शुका उपास्थि श्वास के दौरान वक्ष-भित्ति को लचीला बनाती है। यह सरल शैक्षिक दृश्य है, रोग-नैदानिक चित्र या सभी पसलियों-कशेरुकाओं की पूर्ण गणना नहीं।"
+      }
+    },
+    "surya_namaskar_lunge_pose": {
+      "labels": [
+        {
+          "anchor_x": 815,
+          "anchor_y": 145,
+          "en": "Raised arm and shoulder line",
+          "hi": "उठी भुजा और कंधे की रेखा",
+          "info_en": "The arms reach upward while the shoulders stay relaxed.",
+          "info_hi": "कंधों को सहज रखते हुए भुजाएँ ऊपर की ओर उठती हैं।"
+        },
+        {
+          "anchor_x": 775,
+          "anchor_y": 345,
+          "en": "Upright trunk",
+          "hi": "सीधा धड़",
+          "info_en": "A long, steady trunk helps maintain balance in this lunge.",
+          "info_hi": "लंबा और स्थिर धड़ इस लंज में संतुलन बनाए रखने में मदद करता है।"
+        },
+        {
+          "anchor_x": 930,
+          "anchor_y": 520,
+          "en": "Front knee over the foot",
+          "hi": "पैर के ऊपर आगे का घुटना",
+          "info_en": "The bent front knee is kept comfortably aligned with the foot.",
+          "info_hi": "आगे का मुड़ा घुटना पैर के साथ सहज संरेखण में रखा गया है।"
+        },
+        {
+          "anchor_x": 505,
+          "anchor_y": 610,
+          "en": "Extended rear leg",
+          "hi": "पीछे की ओर फैला पैर",
+          "info_en": "The back leg reaches behind while the posture remains controlled.",
+          "info_hi": "मुद्रा को नियंत्रित रखते हुए पीछे का पैर पीछे की ओर फैला है।"
+        },
+        {
+          "anchor_x": 445,
+          "anchor_y": 680,
+          "en": "One Surya Namaskar pose",
+          "hi": "सूर्य नमस्कार का एक आसन",
+          "info_en": "This is Ashwa Sanchalanasana, one posture in the sequence—not the complete sequence.",
+          "info_hi": "यह अश्व-संचलनासन है—क्रम का एक आसन, पूरी सूर्य नमस्कार शृंखला नहीं।"
+        }
+      ],
+      "study": {
+        "en": "This photorealistic teaching image shows one posture from Surya Namaskar: Ashwa Sanchalanasana, or the low lunge. It highlights a stable front knee, an extended rear leg, a controlled trunk and a comfortable arm reach. It is not the full sequence of poses and is not medical or exercise-prescription advice. Move only within a comfortable range and use suitable instruction when learning the sequence.",
+        "hi": "यह यथार्थपरक शैक्षिक चित्र सूर्य नमस्कार का एक आसन दिखाता है—अश्व-संचलनासन या नीचा लंज। इसमें स्थिर आगे का घुटना, पीछे फैला पैर, नियंत्रित धड़ और सहज भुजा-विस्तार प्रमुख हैं। यह सभी आसनों का पूरा क्रम नहीं है और न ही चिकित्सकीय या व्यायाम-निर्देश है। क्रम सीखते समय सहज सीमा में गति करें और उपयुक्त मार्गदर्शन लें।"
+      }
+    },
+    "carrot_totipotency_culture": {
+      "labels": [
+        {
+          "anchor_x": 705,
+          "anchor_y": 270,
+          "en": "Regenerated leafy shoot",
+          "hi": "पुनर्जनित पर्णयुक्त प्ररोह",
+          "info_en": "A growing shoot has formed above the cultured carrot tissue.",
+          "info_hi": "संवर्धित गाजर ऊतक के ऊपर बढ़ता हुआ प्ररोह बना है।"
+        },
+        {
+          "anchor_x": 660,
+          "anchor_y": 555,
+          "en": "Carrot tissue and callus",
+          "hi": "गाजर ऊतक और कैलस",
+          "info_en": "A callus is an unorganised mass of dividing plant cells; the image does not show a single cell.",
+          "info_hi": "कैलस विभाजित होती पादप कोशिकाओं का अव्यवस्थित समूह है; चित्र में एक अकेली कोशिका नहीं दिखाई गई है।"
+        },
+        {
+          "anchor_x": 675,
+          "anchor_y": 655,
+          "en": "New roots",
+          "hi": "नई जड़ें",
+          "info_en": "Roots develop as the cultured tissue differentiates into an organised plantlet.",
+          "info_hi": "संवर्धित ऊतक के संगठित पौध में विभेदित होने पर जड़ें विकसित होती हैं।"
+        },
+        {
+          "anchor_x": 820,
+          "anchor_y": 700,
+          "en": "Nutrient agar medium",
+          "hi": "पोषक अगर माध्यम",
+          "info_en": "The sterile gel supplies water and nutrients under suitable culture conditions.",
+          "info_hi": "उपयुक्त संवर्धन दशाओं में जीवाणुरहित जेल जल और पोषक पदार्थ देता है।"
+        },
+        {
+          "anchor_x": 1030,
+          "anchor_y": 125,
+          "en": "Culture vessel",
+          "hi": "संवर्धन पात्र",
+          "info_en": "The clear container helps maintain a controlled culture environment.",
+          "info_hi": "पारदर्शी पात्र नियंत्रित संवर्धन वातावरण बनाए रखने में मदद करता है।"
+        }
+      ],
+      "study": {
+        "en": "This synthetic botanical image shows a carrot-derived callus and a regenerated plantlet growing in nutrient agar inside a culture vessel. Totipotency is the capacity of a plant cell, under suitable conditions, to give rise to a complete plant. The callus and shoots are visible tissue stages; an individual starting cell cannot be identified in this image. Sterility, nutrients and growth conditions matter, so regeneration does not occur in every environment.",
+        "hi": "यह कृत्रिम वनस्पति-चित्र संवर्धन-पात्र के पोषक अगर में गाजर से बने कैलस और पुनर्जनित पौध को दिखाता है। पूर्णक्षमता उपयुक्त दशाओं में किसी पादप कोशिका से पूरा पौधा बनने की क्षमता है। चित्र में कैलस और प्ररोह जैसे ऊतक-स्तर दिखते हैं; आरंभिक अकेली कोशिका की पहचान इस चित्र में नहीं की जा सकती। जीवाणुरहितता, पोषण और वृद्धि-दशाएँ महत्त्वपूर्ण हैं, इसलिए हर वातावरण में पुनर्जनन नहीं होता।"
+      }
+    }
+  }
+}

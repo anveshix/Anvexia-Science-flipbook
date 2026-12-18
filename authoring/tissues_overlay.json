@@ -1811,7 +1811,7 @@
       "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
       "challenge": {
         "text": "Reach card 5 of 5 (Strength), then touch two diagram cards.",
-        "textHi": "कार्ड 5/5 (शक्ति) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "textHi": "कार्ड 5/5 (यांत्रिक शक्ति) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
         "target": {
           "key": "r0",
           "value": 5,
@@ -1858,7 +1858,7 @@
         "लिग्निन",
         "मोटी भित्ति",
         "तंतु",
-        "शक्ति"
+        "यांत्रिक शक्ति"
       ],
       "groupDesc": "Thick lignified walls, dead at maturity, giving strength."
     },
@@ -2080,7 +2080,7 @@
         ]
       },
       "labelsHi": [
-        "पत्ती",
+        "स्रोत पत्ती",
         "चालनी नलिका",
         "सहचर कोशिका",
         "तना",
@@ -2351,7 +2351,7 @@
         ],
         [
           "Anther culture",
-          "Laboratory culture of the pollen-bearing anther to regenerate plantlets on nutrient medium."
+          "Culture of anthers on nutrient medium so haploid microspores can regenerate complete plantlets."
         ]
       ],
       "vocabHi": [
@@ -2365,7 +2365,7 @@
         ],
         [
           "परागकोष-संवर्धन",
-          "पोषक माध्यम पर पादप-अंकुर पुनः बनाने के लिए परागधारी परागकोष का प्रयोगशाला-संवर्धन।"
+          "पोषक माध्यम पर परागकोषों का संवर्धन जिससे अगुणित लघुबीजाणु सम्पूर्ण पादप-अंकुर बना सकें।"
         ]
       ],
       "fig": "3D flow · Meet the Scientists: Guha Mukherjee and Maheshwari · Sipra Guha Mukherjee → S. C. Maheshwari → Anther culture → Artificial nutrient medium",
@@ -2641,10 +2641,10 @@
         ]
       },
       "labelsHi": [
-        "विनिमय",
+        "पदार्थ-विनिमय",
         "सुरक्षा",
         "स्रावण",
-        "संवेदन",
+        "संवेदी उपकला",
         "अवशोषण"
       ],
       "groupDesc": "The covering tissue, adapted for exchange, protection, secretion and absorption."
@@ -2824,7 +2824,7 @@
       "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
       "challenge": {
         "text": "Reach card 5 of 5 (Clotting), then touch two diagram cards.",
-        "textHi": "कार्ड 5/5 (थक्का) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "textHi": "कार्ड 5/5 (रक्त का थक्का जमना) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
         "target": {
           "key": "r0",
           "value": 5,
@@ -2871,7 +2871,7 @@
         "लाल रक्त कोशिका",
         "श्वेत रक्त कोशिका",
         "प्लेटलेट",
-        "थक्का"
+        "रक्त का थक्का जमना"
       ],
       "groupDesc": "Blood: a fluid connective tissue with plasma, RBCs, WBCs and platelets."
     },
@@ -3389,7 +3389,7 @@
       "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
       "challenge": {
         "text": "Reach card 5 of 5 (Skeleton), then touch two diagram cards.",
-        "textHi": "कार्ड 5/5 (कंकाल से जुड़ी) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "textHi": "कार्ड 5/5 (कंकाल) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
         "target": {
           "key": "r0",
           "value": 5,
@@ -3432,11 +3432,11 @@
         ]
       },
       "labelsHi": [
-        "कंकाल",
+        "कंकाल पेशी",
         "रेखित",
         "ऐच्छिक",
         "बहुकेंद्रकीय",
-        "कंकाल से जुड़ी"
+        "कंकाल"
       ],
       "groupDesc": "Skeletal muscle: voluntary, striated, attached to the skeleton."
     },
@@ -3545,9 +3545,9 @@
         ]
       },
       "labelsHi": [
-        "चिकनी",
+        "चिकनी पेशी",
         "अनैच्छिक",
-        "वर्काकार",
+        "वर्काकार कोशिका",
         "एक केंद्रक",
         "पाचन"
       ],
@@ -3658,8 +3658,8 @@
         ]
       },
       "labelsHi": [
+        "हृदय पेशी",
         "हृदय",
-        "हृदय-भित्ति",
         "अनैच्छिक",
         "शाखित",
         "इंटरकैलेटेड डिस्क"
@@ -5421,7 +5421,7 @@
       "hintHi": "फ़ोकस कार्ड से सभी 5 लेबल देखें; दो चित्र-कार्ड छूएँ।",
       "challenge": {
         "text": "Reach card 5 of 5 (Plant), then touch two diagram cards.",
-        "textHi": "कार्ड 5/5 (उन्नत पादप) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
+        "textHi": "कार्ड 5/5 (रूपांतरित पादप) तक पहुँचें और फिर दो चित्र-कार्ड छूएँ।",
         "target": {
           "key": "r0",
           "value": 5,
@@ -5464,11 +5464,11 @@
         ]
       },
       "labelsHi": [
-        "जीवाणु",
+        "एग्रोबैक्टीरियम जीवाणु",
         "गाँठ",
         "जीन",
-        "स्थानांतरण",
-        "उन्नत पादप"
+        "जीन-स्थानांतरण",
+        "रूपांतरित पादप"
       ],
       "groupDesc": "A plant disease turned into a tool for genetic engineering."
     },

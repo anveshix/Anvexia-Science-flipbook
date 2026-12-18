@@ -17,18 +17,20 @@
     "codec": "webp-lossless-vp8l",
     "minimumInformativeTileLaplacianMedian": 900,
     "minimumInformativeTileLaplacianP25": 300,
-    "note": "Native 1376x768 is honestly recorded and is NOT genuine 8K. Quality is evaluated by source pixels, anatomy, clarity and coherence; filenames never certify 8K.",
+    "note": "Textured AI biomaterial plates: retain the PR #117 floor (median >=900, p25 >=300), plus >=40 informative native tiles.",
     "metric": "Pillow RGB -> LANCZOS resize to 704px width -> ITU-R 601 luma; non-overlapping 32x32 tiles; informative tile luma stddev >= 8; 4-neighbour discrete Laplacian variance; median and p25 over informative tiles",
     "displayWidth": 704,
     "tileSize": 32,
-    "informativeLumaStddev": 8
+    "informativeLumaStddev": 8,
+    "profile": "textured-generated-v1",
+    "minimumInformativeTiles": 40
   },
   "review": {
     "agentVisualAndAnatomyScreen": "COMPLETE_6_PASS_4_REJECT",
     "scientificTeacherApproval": "PENDING",
     "ownerApproval": "PENDING",
     "rightsStatus": "ORIGINAL_AI_ASSET_PROVENANCE_RECORDED_NO_THIRD_PARTY_ART",
-    "perTurnCorrectionLimit": "Four v2 corrections remain blocked: session-wide 10-image cap still active; retry only in a fresh generation-capable turn."
+    "perTurnCorrectionLimit": "Resolved by separately reviewed v2 replacements in tissues-reference-002 for items 03, 05, 07 and 09; all four rejected v1 masters remain forbidden."
   },
   "items": [
     {
@@ -49,7 +51,18 @@
       "encoding": "VP8L",
       "upscaled": false,
       "annotationKey": "parenchyma",
-      "decodedRgbaSha256": "ddb2421cb046bdb531110e723bbe2f5134f959d36d227a1d44283bbac048dcaa"
+      "decodedRgbaSha256": "ddb2421cb046bdb531110e723bbe2f5134f959d36d227a1d44283bbac048dcaa",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 195,
+          "laplacianMedian": 1196.6,
+          "laplacianP25": 501.1
+        }
+      }
     },
     {
       "id": "02",
@@ -69,7 +82,18 @@
       "encoding": "VP8L",
       "upscaled": false,
       "annotationKey": "collenchyma",
-      "decodedRgbaSha256": "981ed9db248933f26743ad7e2420498dd0b5515e8a3fa892c4e6b0973cf01090"
+      "decodedRgbaSha256": "981ed9db248933f26743ad7e2420498dd0b5515e8a3fa892c4e6b0973cf01090",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 209,
+          "laplacianMedian": 4903.3,
+          "laplacianP25": 2173.6
+        }
+      }
     },
     {
       "id": "03",
@@ -102,7 +126,18 @@
       "encoding": "VP8L",
       "upscaled": false,
       "annotationKey": "xylem",
-      "decodedRgbaSha256": "f1f8ccc93863dea9e0800ed629357448865a36768e30239951da8c9d136586e3"
+      "decodedRgbaSha256": "f1f8ccc93863dea9e0800ed629357448865a36768e30239951da8c9d136586e3",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 165,
+          "laplacianMedian": 2387.8,
+          "laplacianP25": 1462.1
+        }
+      }
     },
     {
       "id": "05",
@@ -135,7 +170,18 @@
       "encoding": "VP8L",
       "upscaled": false,
       "annotationKey": "blood",
-      "decodedRgbaSha256": "8d75cc53f04aa26480c00f49babc47fbc7ba121616f8d9dc28dbd79153ef9754"
+      "decodedRgbaSha256": "8d75cc53f04aa26480c00f49babc47fbc7ba121616f8d9dc28dbd79153ef9754",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 241,
+          "laplacianMedian": 1093.7,
+          "laplacianP25": 336.4
+        }
+      }
     },
     {
       "id": "07",
@@ -168,7 +214,18 @@
       "encoding": "VP8L",
       "upscaled": false,
       "annotationKey": "neuron",
-      "decodedRgbaSha256": "df390abd1105e46e3f72c045227455d1a8d500ea0e5e7adf44d5c87cc9344e37"
+      "decodedRgbaSha256": "df390abd1105e46e3f72c045227455d1a8d500ea0e5e7adf44d5c87cc9344e37",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 120,
+          "laplacianMedian": 2809.7,
+          "laplacianP25": 1410.0
+        }
+      }
     },
     {
       "id": "09",
@@ -201,7 +258,18 @@
       "encoding": "VP8L",
       "upscaled": false,
       "annotationKey": "musculoskeletal",
-      "decodedRgbaSha256": "e3c9fc64d42627b71976a54b177270650d094dc9a7888cea674d426f89a9a661"
+      "decodedRgbaSha256": "e3c9fc64d42627b71976a54b177270650d094dc9a7888cea674d426f89a9a661",
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 52,
+          "laplacianMedian": 2226.2,
+          "laplacianP25": 1107.4
+        }
+      }
     }
   ],
   "masterStorage": {
