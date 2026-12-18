@@ -132,7 +132,7 @@
 | 3.57 | The Journey Beyond: Tendons, activity and gardening | आगे की यात्रा: कंडरा, गतिविधि और बागवानी | assessed |
 | 3.58 | The Journey Beyond: Leaves, tribal dance and the next quest | आगे की यात्रा: पत्तियाँ, जनजातीय नृत्य और अगली खोज | assessed |
 
-### IX · Describing मोटीon Around Us (`c9_motion`) — 9 spreads · STUDENT
+### IX · Describing Motion Around Us (`c9_motion`) — 9 spreads · STUDENT
 
 *हमारे चारों ओर गति का वर्णन* · NCERT Exploration IX · Ch 4 · pp 48-71 · figure grammar `graph` · formula `v = u + at   ·   s = ut + ½at²`
 
@@ -143,7 +143,7 @@
 | 4.3 | Speed and average speed | चाल और औसत चाल | assessed |
 | 4.4 | Velocity and uniform velocity | वेग और एकसमान वेग | assessed |
 | 4.5 | Acceleration and retardation | त्वरण और मंदन | assessed |
-| 4.6 | Distance-time graphs | दूरी-समय आलेख | assessed |
+| 4.6 | Position-time graphs | स्थिति-समय आलेख | assessed |
 | 4.7 | Velocity-time graphs | वेग-समय आलेख | assessed |
 | 4.8 | Kinematic equations by graphical method | आलेखी विधि से गति के समीकरण | assessed |
 | 4.9 | Uniform circular motion | एकसमान वृत्तीय गति | assessed |

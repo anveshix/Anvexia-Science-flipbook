@@ -568,7 +568,7 @@
     },
     "c9_motion": {
       "cls": "IX",
-      "title": "Describing मोटीon Around Us",
+      "title": "Describing Motion Around Us",
       "source": "NCERT Exploration IX · Ch 4 · pp 48-71",
       "sections": [
         {
@@ -603,8 +603,8 @@
         },
         {
           "id": "4.6",
-          "en": "Distance-time graphs",
-          "hi": "दूरी-समय आलेख",
+          "en": "Position-time graphs",
+          "hi": "स्थिति-समय आलेख",
           "status": "assessed"
         },
         {
