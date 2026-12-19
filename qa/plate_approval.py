@@ -31,9 +31,9 @@ REGISTER = ROOT / "src/plate_approval.json"
 NATIVE_REGISTER = ROOT / "authoring/tissues_native_plates.json"
 REPORT = ROOT / "docs/PLATE_APPROVAL.md"
 EXPECTED_CHAPTERS = 33
-EXPECTED_SECTIONS = 345
-EXPECTED_PLATES = 441
-EXPECTED_PLATED_SECTIONS = 345
+EXPECTED_SECTIONS = 371
+EXPECTED_PLATES = 451
+EXPECTED_PLATED_SECTIONS = 371
 ALLOWED_SUFFIXES = {".webp", ".png", ".jpg", ".jpeg"}
 DEVANAGARI = lambda s: any("\u0900" <= c <= "\u097f" for c in s)
 
@@ -177,7 +177,8 @@ def verify(prior: dict[str, dict]) -> dict:
         "scope": "All active realistic raster plates offered by the reader; retired/withheld media are deleted from the runtime store.",
         "approvalPolicy": (
             "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval "
-            "is carried forward only when SHA-256 is unchanged. New/changed plates remain PENDING."
+            "is carried forward only when SHA-256 is unchanged; new/changed plates default to PENDING "
+            "until an explicit owner decision is recorded."
         ),
         "nativeSourceNotice": (
             "The 36 historical Tissues NCERT mirrors were deleted from disk in the December 2026 cleanup (text register only). Their pixel-overlay "
@@ -226,8 +227,9 @@ def render_report(register: dict, register_sha256: str) -> str:
         f"**{s['platedSections']} plated sections** in **{s['chapters']} chapters**, plus **{s['policyOnlySections']}** "
         f"explicit hold/text-led Tissues sections (**{s['sections']}** total), with **{s['labels']}** external-arrow "
         f"bilingual labels, **{s['prelabeledPlates']}** pre-labelled plates kept runtime-clean and **{s['creditsRecorded']}** provenance records.", "",
-        f"Owner approval is retained for **{s['ownerApproved']} byte-identical** previously approved "
-        f"plates. **{s['ownerApprovalPending']}** active plates are PENDING owner approval; regenerating this report does not approve them.", "",
+        f"Owner approval is recorded for **{s['ownerApproved']} active plates**; **{s['ownerApprovalPending']}** "
+        "remain PENDING owner approval. Only byte-identical prior approvals are carried forward; new/changed plates "
+        "default to PENDING until an explicit owner decision is recorded.", "",
         "## Independent review tracks", "",
         "- **Technical QA:** file decode, native dimensions/metadata, unique hash, active section mapping, "
         "bilingual labels in each plate's own label space, and provenance.",
@@ -278,7 +280,7 @@ def main() -> int:
     register_sha256 = hashlib.sha256(payload.encode("utf-8")).hexdigest()
     s = register["summary"]
     status = (f"{s['plates']} plates / {s['sections']} sections / {s['labels']} labels · "
-              f"owner approval {s['ownerApproved']} retained + {s['ownerApprovalPending']} PENDING · "
+              f"owner approval {s['ownerApproved']} APPROVED / {s['ownerApprovalPending']} PENDING · "
               f"teacher approval PENDING · native rights clearance REQUIRED")
     if args.check:
         if not REGISTER.exists():

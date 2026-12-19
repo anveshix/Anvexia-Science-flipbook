@@ -215,19 +215,19 @@
     {
       "id": "c9_mixtures",
       "problems": [],
-      "quiz": 20,
-      "sections": 10,
+      "quiz": 30,
+      "sections": 20,
       "blocks": 6,
-      "bytes": 40819,
+      "bytes": 52138,
       "pass_": true
     },
     {
       "id": "c9_motion",
       "problems": [],
-      "quiz": 20,
-      "sections": 9,
+      "quiz": 36,
+      "sections": 25,
       "blocks": 6,
-      "bytes": 34527,
+      "bytes": 64694,
       "pass_": true
     },
     {

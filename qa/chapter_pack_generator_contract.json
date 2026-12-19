@@ -54,16 +54,16 @@
     "X"
   ],
   "quizPerPack": 20,
-  "quizTotal": 619,
+  "quizTotal": 645,
   "bilingual": true,
-  "totalPackBytes": 1629222,
-  "initialPayloadBudget": 7600000,
+  "totalPackBytes": 1670708,
+  "initialPayloadBudget": 7700000,
   "lazy": "inert <script type=application/json> parsed on demand, 0 fetch/XHR",
   "output": "authoring/packs/<chapter_name>.json",
   "outputSchema": "eduverse.chapter-pack/v2",
   "guarantees": [
     "PDF/Markdown/TXT text -> one validated EVPACK v2 JSON pack",
-    "at least 20 bilingual MCQs per chapter with EN+HI questions, options and why; expanded packs record their higher count in quizExceptions (c9_cell: 21, c9_tissues: 58)",
+    "at least 20 bilingual MCQs per chapter with EN+HI questions, options and why; expanded packs record their higher count in quizExceptions (c9_cell: 21, c9_mixtures: 30, c9_motion: 36, c9_tissues: 58)",
     "every section, part and caption has a Devanagari Hindi value",
     "deterministic output; no network, no OCR, no GLB/GLTF, no React",
     "all 26 assessed IX/X chapters + 3 reference chapters covered",
@@ -73,6 +73,8 @@
   "deferred": [],
   "quizExceptions": {
     "c9_cell": 21,
+    "c9_mixtures": 30,
+    "c9_motion": 36,
     "c9_tissues": 58
   },
   "metadataTool": "tools/sync_pack_metadata.py"

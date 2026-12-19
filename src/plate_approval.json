@@ -1,12 +1,12 @@
 {
- "approvalPolicy": "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval is carried forward only when SHA-256 is unchanged. New/changed plates remain PENDING.",
+ "approvalPolicy": "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval is carried forward only when SHA-256 is unchanged; new/changed plates default to PENDING until an explicit owner decision is recorded.",
  "checks": {
   "bilingualLabels": {
-   "detail": "2045 external-arrow labels, all with Devanagari Hindi; 10 pre-labelled plates suppressed",
+   "detail": "2075 external-arrow labels, all with Devanagari Hindi; 10 pre-labelled plates suppressed",
    "ok": true
   },
   "decodeAndDimensions": {
-   "detail": "441 plates match plateMeta",
+   "detail": "451 plates match plateMeta",
    "ok": true
   },
   "labelGeometry": {
@@ -18,15 +18,15 @@
    "ok": true
   },
   "provenance": {
-   "detail": "441 active credits recorded in CREDITS.md",
+   "detail": "451 active credits recorded in CREDITS.md",
    "ok": true
   },
   "sectionMapping": {
-   "detail": "33 chapters / 345 section policies (345 plated + 0 hold/text)",
+   "detail": "33 chapters / 371 section policies (371 plated + 0 hold/text)",
    "ok": true
   },
   "uniqueContent": {
-   "detail": "441 unique active SHA-256; 0 retired excluded",
+   "detail": "451 unique active SHA-256; 0 retired excluded",
    "ok": true
   }
  },
@@ -2848,6 +2848,285 @@
    "width": 1376
   },
   {
+   "bytes": 1544188,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_11_choose_separation.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_11_choose_separation",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.11"
+    }
+   ],
+   "sha256": "1869cdd609f09021162d0db388cd80a4f0c7d64c67b137f083b2b367c29b5d73",
+   "subject": "method_selection_lab",
+   "width": 1672
+  },
+  {
+   "bytes": 1489890,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_12_saturated_solution.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_12_saturated_solution",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.12"
+    }
+   ],
+   "sha256": "15b00d3275b9feccd3e9ff8f375e3fdd6f96a102fb3d52517b9f29bbfaaee956",
+   "subject": "saturated_solution_stirring",
+   "width": 1672
+  },
+  {
+   "bytes": 1398390,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_13_concentration_measurement.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_13_concentration_measurement",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.13"
+    }
+   ],
+   "sha256": "98d927a8630afd0d12a22b07d4fad2c7b49379cc3baa5c04015109c1d77d853c",
+   "subject": "concentration_measurement",
+   "width": 1672
+  },
+  {
+   "bytes": 1570294,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_14_trace_dilution.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_14_trace_dilution",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.14"
+    }
+   ],
+   "sha256": "a8b712886b72a22ba7bdbc9c4f4cf34599af566fe78034136c2b7eb3ecbf5abb",
+   "subject": "serial_dilution_flasks",
+   "width": 1672
+  },
+  {
+   "bytes": 1755100,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_15_winnowing_sieving.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_15_winnowing_sieving",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.15"
+    }
+   ],
+   "sha256": "d39ca00fad682c2d83ab2c7a9e903a330e39894b20bd88c17dcde08dc574b537",
+   "subject": "indian_grain_winnowing_sieving",
+   "width": 1672
+  },
+  {
+   "bytes": 1512278,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_16_magnetic_separation.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_16_magnetic_separation",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.16"
+    }
+   ],
+   "sha256": "48d371d4a1f3603cbcd3c013f27388b8efcea23f447794ddbae1db772d4a5ec3",
+   "subject": "iron_filings_magnetic_separation",
+   "width": 1672
+  },
+  {
+   "bytes": 1435572,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_17_separating_funnel.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_17_separating_funnel",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.17"
+    }
+   ],
+   "sha256": "51ed3a7a87ce932f3130a1452c9ac6dc33718030259b84a2a040000c0b900f56",
+   "subject": "oil_water_separating_funnel",
+   "width": 1672
+  },
+  {
+   "bytes": 1495194,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_18_salt_crystallisation.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_18_salt_crystallisation",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.18"
+    }
+   ],
+   "sha256": "8e698d95dda7cc0615361d959bee39728641a2cbc8e9279de7387f7971680f6d",
+   "subject": "crystallisation_crystal_sample",
+   "width": 1672
+  },
+  {
+   "bytes": 1537544,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_19_simple_distillation.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_19_simple_distillation",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.19"
+    }
+   ],
+   "sha256": "bae47ffd559fe5c2c388cdaccdc759cb9e825a755e90c761ff2a6fa5375e1912",
+   "subject": "simple_distillation_school_lab",
+   "width": 1672
+  },
+  {
    "bytes": 36986,
    "credit": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
    "file": "rx/c9_mixtures_5_1_three_beakers.webp",
@@ -2877,6 +3156,37 @@
    "sha256": "548e20decf0cbfe3ee7cb27681de61fb082e469c037e2486c2de7b9bf3bc8ab2",
    "subject": null,
    "width": 1376
+  },
+  {
+   "bytes": 1589528,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+   "file": "rx/c9_mixtures_5_20_separation_sequence.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "c9_mixtures_5_20_separation_sequence",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "APPROVED",
+    "ownerApprovedAt": "2026-12-13",
+    "ownerApprovedBy": "Anvexia repository owner",
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.20"
+    }
+   ],
+   "sha256": "4065885f81503ef647c6859047c23bdbf6d6ebe08aa25dacde12a1bf2188b718",
+   "subject": "iron_sand_salt_separation_sequence",
+   "width": 1672
   },
   {
    "bytes": 75688,
@@ -3151,6 +3461,10 @@
     {
      "chapter": "c9_motion",
      "section": "4.1"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.10"
     }
    ],
    "sha256": "e5eade31f7ff4f302fb100024237f8402f4dfd945a1bc8f4e917babcbed13b7b",
@@ -3182,6 +3496,14 @@
     {
      "chapter": "c9_motion",
      "section": "4.2"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.11"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.20"
     }
    ],
    "sha256": "c2041a43f5acee14d913736b36dcf559f89c0f441a6ebce7af90ac1301f213a1",
@@ -3213,6 +3535,10 @@
     {
      "chapter": "c9_motion",
      "section": "4.3"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.12"
     }
    ],
    "sha256": "78a96cceec351faa56c61c6eed54aa9b1e0c3ff0ef63303a48d1637759c1f7a1",
@@ -3244,6 +3570,10 @@
     {
      "chapter": "c9_motion",
      "section": "4.4"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.13"
     }
    ],
    "sha256": "44e782d32a14ca99a958618c456b015fd709f87affaaabae62dea577ad9b0910",
@@ -3275,6 +3605,10 @@
     {
      "chapter": "c9_motion",
      "section": "4.5"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.14"
     }
    ],
    "sha256": "3365469905529c9a173d5f54107a083137dea716e387972a618db98da6e177b4",
@@ -3306,6 +3640,18 @@
     {
      "chapter": "c9_motion",
      "section": "4.6"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.15"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.16"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.21"
     }
    ],
    "sha256": "b356aa065567d18052c3a43b7cc35eab6e62dfd366e0b26ef6720ad611b157ee",
@@ -3337,6 +3683,22 @@
     {
      "chapter": "c9_motion",
      "section": "4.7"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.17"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.18"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.21"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.22"
     }
    ],
    "sha256": "fe4d45bb140e4d9b2fba285d54aa15f090dcfb7257cdf7c0f85473a51ce4e2a6",
@@ -3368,6 +3730,14 @@
     {
      "chapter": "c9_motion",
      "section": "4.8"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.19"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.20"
     }
    ],
    "sha256": "909e7ad3f73a28b3ed19e69ca7a12a5fe0cac0efb754ceef444bcbe4474675f0",
@@ -3399,6 +3769,22 @@
     {
      "chapter": "c9_motion",
      "section": "4.9"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.22"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.23"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.24"
+    },
+    {
+     "chapter": "c9_motion",
+     "section": "4.25"
     }
    ],
    "sha256": "36fd6b992c705c556c6b7eac8fc76bc6680ad8bef9ac1802b5969e6ae317b367",
@@ -14240,29 +14626,30 @@
  "scope": "All active realistic raster plates offered by the reader; retired/withheld media are deleted from the runtime store.",
  "summary": {
   "activeNativePlates": 0,
-  "bytes": 83724134,
+  "bytes": 99052112,
   "chapters": 33,
-  "creditsRecorded": 441,
+  "creditsRecorded": 451,
   "dimensions": {
    "1258x698": 75,
    "1376x768": 148,
-   "1408x768": 218
+   "1408x768": 218,
+   "1672x941": 10
   },
   "formats": {
-   "webp": 441
+   "webp": 451
   },
-  "labels": 2045,
+  "labels": 2075,
   "nativeDistributionClearanceRequired": 36,
   "nativeHeldPlates": 36,
   "ownerApprovalPending": 66,
-  "ownerApproved": 375,
-  "platedSections": 345,
-  "plates": 441,
+  "ownerApproved": 385,
+  "platedSections": 371,
+  "plates": 451,
   "policyOnlySections": 0,
   "prelabeledPlates": 10,
   "retiredPlates": 0,
-  "sections": 345,
-  "teacherApprovalPending": 441,
-  "uniqueSha256": 441
+  "sections": 371,
+  "teacherApprovalPending": 451,
+  "uniqueSha256": 451
  }
 }

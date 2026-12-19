@@ -91,7 +91,7 @@ const EVDICT = (function () {
     "sv.pillar3": { en: "Interactive Experiments", hi: "इंटरैक्टिव प्रयोग", both: "Interactive Experiments · प्रयोग" },
     "sv.pillar4": { en: "Hindi–English Learning", hi: "हिंदी–अंग्रेज़ी शिक्षण", both: "Hindi–English · द्विभाषी" },
     "sv.searchBtn": { en: "Search concepts, formulas, experiments (Ctrl+K)", hi: "अवधारणाएँ, सूत्र, प्रयोग खोजें (Ctrl+K)", both: "Search · विज्ञान खोजें (Ctrl+K)" },
-    "sv.searchPlaceholder": { en: "Search 345 concepts, formulas, experiments in English or हिंदी…", hi: "अंग्रेज़ी या हिंदी में 345 अवधारणाएँ, सूत्र, प्रयोग खोजें…" },
+    "sv.searchPlaceholder": { en: "Search concepts, formulas, experiments in English or हिंदी…", hi: "अंग्रेज़ी या हिंदी में अवधारणाएँ, सूत्र, प्रयोग खोजें…" },
     "sv.flipbookBtn": { en: "2D Flipbook", hi: "2D फ़्लिपबुक", both: "2D Flipbook · फ़्लिपबुक" },
     "sv.flipbookSub": { en: "Interactive two-page illustrated Science Flipbook · synced with 3D model", hi: "इंटरैक्टिव द्वि-पृष्ठ सचित्र विज्ञान फ़्लिपबुक · 3D मॉडल से जुड़ा" },
     "sv.open3d": { en: "Launch 3D Experiment ↗", hi: "3D प्रयोग खोलें ↗", both: "3D Experiment · 3D प्रयोग ↗" },

@@ -1,0 +1,326 @@
+{
+  "schema": "anvexia/plate-annotations/v1",
+  "coordinateSpace": "native-pixel-anchor",
+  "plates": {
+    "mixtures_5_11": {
+      "labels": [
+        {
+          "anchor_x": 710,
+          "anchor_y": 700,
+          "en": "Sample jars",
+          "hi": "नमूना-पात्र",
+          "info_en": "The jars invite comparison of different solid samples; their compositions are not labelled or measured.",
+          "info_hi": "पात्र अलग ठोस नमूनों की तुलना के लिए हैं; उनका संघटन न तो लिखा है, न मापा गया है।"
+        },
+        {
+          "anchor_x": 930,
+          "anchor_y": 790,
+          "en": "Bar magnet",
+          "hi": "छड़-चुंबक",
+          "info_en": "A magnet can test whether a component such as iron filings is attracted.",
+          "info_hi": "चुंबक जाँच सकता है कि लौह-चूर्ण जैसा कोई घटक आकर्षित होता है या नहीं।"
+        },
+        {
+          "anchor_x": 1010,
+          "anchor_y": 380,
+          "en": "Teacher-guided comparison",
+          "hi": "शिक्षक के साथ तुलना",
+          "info_en": "The learners inspect the samples before selecting a suitable separation method.",
+          "info_hi": "विद्यार्थी उपयुक्त पृथक्करण-विधि चुनने से पहले नमूनों का निरीक्षण करते हैं।"
+        }
+      ],
+      "study": {
+        "en": "A teacher guides two learners as they compare sample jars, beakers and a bar magnet. The scene introduces a useful question: which physical property differs between the components? Particle size, solubility, density, magnetism and boiling point can each suggest a different method. This is a staged classroom illustration, not a decision chart or a record of measured results. Identify the mixture and the component to recover before choosing a method; some mixtures need a sequence of steps.",
+        "hi": "शिक्षक दो विद्यार्थियों के साथ नमूना-पात्रों, बीकरों और छड़-चुंबक की तुलना कर रहे हैं। दृश्य एक उपयोगी प्रश्न उठाता है: घटकों के बीच कौन-सा भौतिक गुण अलग है? कण-आकार, विलेयता, घनत्व, चुंबकत्व और क्वथनांक अलग-अलग विधियाँ सुझा सकते हैं। यह विद्यालयी कक्षा का उदाहरणात्मक दृश्य है, निर्णय-आलेख या मापे गए परिणामों का अभिलेख नहीं। विधि चुनने से पहले मिश्रण और प्राप्त किए जाने वाले घटक की पहचान करें; कुछ मिश्रणों के लिए कई चरण चाहिए।"
+      }
+    },
+    "mixtures_5_12": {
+      "labels": [
+        {
+          "anchor_x": 875,
+          "anchor_y": 570,
+          "en": "Stirring rod",
+          "hi": "हिलाने की काँच-छड़",
+          "info_en": "Stirring helps bring the solute and solvent into contact; it does not necessarily raise the final solubility.",
+          "info_hi": "हिलाने से विलेय और विलायक का संपर्क बढ़ता है; इससे अंतिम विलेयता आवश्यक नहीं कि बढ़े।"
+        },
+        {
+          "anchor_x": 930,
+          "anchor_y": 720,
+          "en": "Beaker solution",
+          "hi": "बीकर का विलयन",
+          "info_en": "The liquid is shown as an illustrative solution, with no stated concentration.",
+          "info_hi": "द्रव उदाहरणात्मक विलयन है; इसकी सांद्रता नहीं बताई गई है।"
+        },
+        {
+          "anchor_x": 910,
+          "anchor_y": 820,
+          "en": "Undissolved material",
+          "hi": "अघुला ठोस",
+          "info_en": "Remaining solid can suggest saturation after enough time at a fixed temperature.",
+          "info_hi": "स्थिर ताप पर पर्याप्त समय बाद बचा ठोस संतृप्ति का संकेत हो सकता है।"
+        }
+      ],
+      "study": {
+        "en": "The student stirs a beaker while some pale material remains near its bottom, a useful prompt for discussing a saturated solution. At a fixed temperature, excess solute can remain undissolved after equilibrium is reached. The photograph does not identify the solute, state the temperature, or measure a solubility limit. In a real comparison, keep the solvent amount and temperature known, allow the mixture to settle, and check whether additional solid still dissolves.",
+        "hi": "छात्रा बीकर में द्रव हिला रही है और तले के पास कुछ हल्का ठोस बचा दिखता है; यह संतृप्त विलयन पर चर्चा का उपयोगी संकेत है। स्थिर ताप पर संतुलन बनने के बाद अतिरिक्त विलेय बिना घुला रह सकता है। फोटो विलेय की पहचान नहीं करती, ताप नहीं बताती और विलेयता-सीमा नहीं मापती। वास्तविक तुलना में विलायक की मात्रा और ताप ज्ञात रखें, मिश्रण को संतुलन तक रहने दें और जाँचें कि अतिरिक्त ठोस अब भी घुलता है या नहीं।"
+      }
+    },
+    "mixtures_5_13": {
+      "labels": [
+        {
+          "anchor_x": 430,
+          "anchor_y": 780,
+          "en": "Digital balance",
+          "hi": "डिजिटल तुला",
+          "info_en": "The balance is used to measure mass; the display is not a recorded numerical result here.",
+          "info_hi": "तुला द्रव्यमान मापती है; यहाँ डिस्प्ले का कोई संख्यात्मक परिणाम दर्ज नहीं है।"
+        },
+        {
+          "anchor_x": 880,
+          "anchor_y": 710,
+          "en": "Graduated cylinder",
+          "hi": "अंशांकित मापक-सिलिंडर",
+          "info_en": "Graduated glassware measures volume when read at eye level.",
+          "info_hi": "अंशांकित काँच-पात्र में आयतन आँख के स्तर पर पढ़कर मापा जाता है।"
+        },
+        {
+          "anchor_x": 1280,
+          "anchor_y": 760,
+          "en": "Solution flasks",
+          "hi": "विलयन-फ्लास्क",
+          "info_en": "The flasks hold illustrative solutions; their colours do not encode a concentration value.",
+          "info_hi": "फ्लास्क उदाहरणात्मक विलयन रखते हैं; उनका रंग सांद्रता का मान नहीं बताता।"
+        }
+      ],
+      "study": {
+        "en": "A student weighs a solid sample beside a graduated cylinder and solution flasks. These tools prompt a comparison of concentration bases: mass by mass, mass by volume, and volume by volume do not use the same denominator. The photograph gives no numerical readings and is not a concentration result. For a calculation, record the solute amount and the total solution mass or final solution volume required by the chosen basis, then keep the units explicit.",
+        "hi": "विद्यार्थी अंशांकित मापक-पात्र और विलयन-फ्लास्क के पास ठोस नमूना तौल रहा है। ये उपकरण सांद्रता के अलग आधारों—द्रव्यमान-द्रव्यमान, द्रव्यमान-आयतन और आयतन-आयतन—की तुलना का संकेत देते हैं; इनके हर समान नहीं होते। फोटो में कोई संख्यात्मक रीडिंग नहीं है और यह सांद्रता का मापा परिणाम नहीं दिखाती। गणना में विलेय की मात्रा और चुने आधार के अनुसार पूरे विलयन का द्रव्यमान या अंतिम आयतन दर्ज करें, फिर मात्रक स्पष्ट रखें।"
+      }
+    },
+    "mixtures_5_14": {
+      "labels": [
+        {
+          "anchor_x": 500,
+          "anchor_y": 730,
+          "en": "Starting solution",
+          "hi": "प्रारंभिक विलयन",
+          "info_en": "The first flask represents the more concentrated starting sample in this qualitative sequence.",
+          "info_hi": "इस गुणात्मक क्रम में पहला फ्लास्क अधिक सान्द्र शुरुआती नमूना दर्शाता है।"
+        },
+        {
+          "anchor_x": 870,
+          "anchor_y": 390,
+          "en": "Transfer pipette",
+          "hi": "स्थानांतरण पिपेट",
+          "info_en": "A measured aliquot can be transferred before adding solvent for a dilution.",
+          "info_hi": "तनुकरण में विलायक जोड़ने से पहले मापा हुआ भाग पिपेट से लिया जा सकता है।"
+        },
+        {
+          "anchor_x": 1190,
+          "anchor_y": 760,
+          "en": "Dilution series",
+          "hi": "तनुकरण-क्रम",
+          "info_en": "Paler colour suggests dilution but does not give an exact concentration.",
+          "info_hi": "हल्का रंग तनुकरण का संकेत देता है, पर सटीक सांद्रता नहीं बताता।"
+        }
+      ],
+      "study": {
+        "en": "A student transfers blue liquid into a row of flasks whose colour becomes progressively paler. The scene works as a qualitative dilution series: adding solvent to a measured portion lowers concentration while the solute remains in that portion. Colour alone is not a calibrated ppm scale, and the image supplies no exact volumes. For reliable dilution, use calibrated glassware, record the aliquot and final volume, and state any density assumption when relating milligrams per litre to mass-based ppm.",
+        "hi": "विद्यार्थी नीले द्रव को एक के बाद एक फ्लास्क में डाल रही है और रंग हल्का होता जाता है। यह गुणात्मक तनुकरण-क्रम दिखाता है: मापे हुए भाग में विलायक जोड़ने से सांद्रता घटती है, पर उस भाग का विलेय बना रहता है। केवल रंग से अंशांकन किया हुआ ppm पैमाना नहीं मिलता और चित्र कोई निश्चित आयतन नहीं बताता। सही तनुकरण के लिए अंशांकित काँच-पात्र लें, लिए गए भाग और अंतिम आयतन लिखें, तथा mg/L को द्रव्यमान-आधारित ppm से जोड़ते समय घनत्व की मान्यता बताएँ।"
+      }
+    },
+    "mixtures_5_15": {
+      "labels": [
+        {
+          "anchor_x": 1030,
+          "anchor_y": 460,
+          "en": "Winnowing basket",
+          "hi": "फटकने की टोकरी",
+          "info_en": "Moving the tray helps air carry lighter chaff farther than heavier grain.",
+          "info_hi": "टोकरी को हिलाने से हवा हल्की भूसी को भारी दाने से अधिक दूर ले जाती है।"
+        },
+        {
+          "anchor_x": 520,
+          "anchor_y": 790,
+          "en": "Grain and chaff",
+          "hi": "अनाज और भूसी",
+          "info_en": "The mixture contains grain and lighter plant fragments before separation.",
+          "info_hi": "पृथक्करण से पहले मिश्रण में दाना और हल्के पौध-अवशेष हैं।"
+        },
+        {
+          "anchor_x": 1450,
+          "anchor_y": 660,
+          "en": "Airborne chaff",
+          "hi": "हवा में उड़ती भूसी",
+          "info_en": "Lighter chaff is carried farther by moving air in winnowing.",
+          "info_hi": "फटकने में चलती हवा हल्की भूसी को अधिक दूर ले जाती है।"
+        }
+      ],
+      "study": {
+        "en": "In this rural grain-cleaning scene, a woman works with a woven tray and a sieve while light chaff moves away from heavier grain. Winnowing depends on air drag and differences in mass; sieving instead sorts particles by whether they pass through mesh openings. The two methods can appear together in everyday grain preparation but are not the same process. The image is an illustrative Indian setting, not a measured yield or a guarantee that every grain impurity can be removed this way.",
+        "hi": "इस ग्रामीण अनाज-सफाई के दृश्य में महिला बुनी हुई टोकरी और छलनी से काम कर रही है; हल्की भूसी भारी दाने से दूर उड़ती है। फटकना वायु-प्रतिरोध और द्रव्यमान के अंतर पर निर्भर है, जबकि चालना जाली के छिद्रों से गुजरने के आधार पर कण छाँटता है। दैनिक अनाज-सफाई में दोनों विधियाँ साथ दिख सकती हैं, पर वे एक प्रक्रिया नहीं हैं। यह भारतीय परिवेश का उदाहरणात्मक चित्र है, मापी हुई उपज या हर अशुद्धि हटने की गारंटी नहीं।"
+      }
+    },
+    "mixtures_5_16": {
+      "labels": [
+        {
+          "anchor_x": 500,
+          "anchor_y": 530,
+          "en": "Bar magnet",
+          "hi": "छड़-चुंबक",
+          "info_en": "The magnet attracts the iron-rich fraction from the mixture.",
+          "info_hi": "चुंबक मिश्रण से लौह-युक्त अंश को आकर्षित करता है।"
+        },
+        {
+          "anchor_x": 560,
+          "anchor_y": 760,
+          "en": "Iron filings",
+          "hi": "लौह-चूर्ण",
+          "info_en": "The dark particles collected beneath the magnet represent the magnetic fraction.",
+          "info_hi": "चुंबक के नीचे जमा गहरे कण चुंबकीय अंश दर्शाते हैं।"
+        },
+        {
+          "anchor_x": 1080,
+          "anchor_y": 830,
+          "en": "Sand",
+          "hi": "रेत",
+          "info_en": "Ordinary sand remains in the tray when the magnet is used.",
+          "info_hi": "चुंबक चलाने पर साधारण रेत पात्र में रह जाती है।"
+        }
+      ],
+      "study": {
+        "en": "A student holds a bar magnet above a mixture of dark filings and pale sand while a teacher observes. The filings collect near the magnet, illustrating how a magnetic component can be separated from non-magnetic sand. The method works only when the components have different magnetic responses; it does not separate every metal. The photograph is illustrative and not to scale. A removable paper or plastic cover can help release the iron without leaving particles stuck to the magnet.",
+        "hi": "विद्यार्थी हल्की रेत और गहरे कणों के मिश्रण के ऊपर छड़-चुंबक रखता है और शिक्षक देख रहे हैं। चुंबक के पास जमा कण दिखाते हैं कि चुंबकीय घटक को अचुंबकीय रेत से कैसे अलग किया जा सकता है। यह विधि तभी काम करती है जब घटकों की चुंबकीय प्रतिक्रिया अलग हो; इससे हर धातु अलग नहीं होती। फोटो उदाहरणात्मक है और पैमाने पर नहीं। चुंबक पर कागज़ या प्लास्टिक की हटाने योग्य परत लगाने से लोहा आसानी से छोड़ा जा सकता है।"
+      }
+    },
+    "mixtures_5_17": {
+      "labels": [
+        {
+          "anchor_x": 1020,
+          "anchor_y": 230,
+          "en": "Upper oil layer",
+          "hi": "तेल की ऊपरी परत",
+          "info_en": "In this illustrative oil–water pair, the less-dense oil forms the upper layer.",
+          "info_hi": "इस उदाहरणात्मक तेल-पानी युग्म में कम घना तेल ऊपर की परत बनाता है।"
+        },
+        {
+          "anchor_x": 1030,
+          "anchor_y": 370,
+          "en": "Lower water layer",
+          "hi": "पानी की निचली परत",
+          "info_en": "The denser water layer settles below the oil and drains first.",
+          "info_hi": "अधिक घना पानी तेल के नीचे बैठता है और पहले निकलता है।"
+        },
+        {
+          "anchor_x": 1030,
+          "anchor_y": 500,
+          "en": "Stopcock",
+          "hi": "स्टॉपकॉक",
+          "info_en": "Open carefully and close before the boundary between layers reaches the outlet.",
+          "info_hi": "सावधानी से खोलें और परतों की सीमा निकास तक आने से पहले बंद करें।"
+        }
+      ],
+      "study": {
+        "en": "The funnel contains a yellow upper layer and a clear lower layer, as in a typical oil–water demonstration. Because the liquids are immiscible, they form separate phases; the denser layer settles at the bottom and leaves first when the stopcock is opened. The identity of the lower layer is determined by density, not by colour in general. Close the stopcock as the interface approaches the outlet. The staged photograph is illustrative and does not establish exact densities or purity.",
+        "hi": "कीप में पीली ऊपरी और साफ़ निचली परत है, जैसा तेल-पानी के सामान्य प्रदर्शन में होता है। अमिश्रणीय द्रव अलग प्रावस्थाएँ बनाते हैं; अधिक घनी परत नीचे बैठती है और स्टॉपकॉक खोलने पर पहले निकलती है। सामान्यतः निचली परत की पहचान घनत्व से होती है, केवल रंग से नहीं। सीमा-परत निकास के पास आने पर स्टॉपकॉक बंद करें। यह मंचित फोटो उदाहरणात्मक है; इससे सटीक घनत्व या शुद्धता सिद्ध नहीं होती।"
+      }
+    },
+    "mixtures_5_18": {
+      "labels": [
+        {
+          "anchor_x": 840,
+          "anchor_y": 790,
+          "en": "Crystal sample",
+          "hi": "क्रिस्टल नमूना",
+          "info_en": "The clear pieces are an illustrative crystal sample; identity and purity are not established.",
+          "info_hi": "साफ़ कण उदाहरणात्मक क्रिस्टल नमूना हैं; पहचान और शुद्धता प्रमाणित नहीं है।"
+        },
+        {
+          "anchor_x": 780,
+          "anchor_y": 840,
+          "en": "Shallow dish",
+          "hi": "उथली तश्तरी",
+          "info_en": "The dish holds crystals for inspection after separation from the remaining solution.",
+          "info_hi": "विलयन से अलग किए गए क्रिस्टलों को देखने के लिए तश्तरी में रखा गया है।"
+        },
+        {
+          "anchor_x": 620,
+          "anchor_y": 330,
+          "en": "Student observation",
+          "hi": "विद्यार्थी का निरीक्षण",
+          "info_en": "The learner examines the recovered solid rather than measuring a stated yield.",
+          "info_hi": "विद्यार्थी प्राप्त ठोस देख रहा है, कोई बताई हुई उपज नहीं माप रहा।"
+        }
+      ],
+      "study": {
+        "en": "A student examines clear, angular crystals collected in a shallow dish. Their appearance supports a discussion of crystallisation: crystals can grow as a concentrated or saturated solution cools, or as solvent is lost slowly. The image alone cannot identify the substance, show how the crystals were prepared, or certify purity. A mother liquor may still contain dissolved impurities. In a school demonstration, use a known low-risk solute and allow the crystals to dry before comparing their shapes.",
+        "hi": "विद्यार्थी उथली तश्तरी में जमा साफ़, कोणीय क्रिस्टलों को देख रहा है। यह दृश्य क्रिस्टलीकरण पर चर्चा में सहायक है: सान्द्र या संतृप्त विलयन ठंडा होने पर, अथवा विलायक धीरे निकलने पर क्रिस्टल बढ़ सकते हैं। केवल रूप से पदार्थ की पहचान, तैयारी-विधि या शुद्धता प्रमाणित नहीं होती। मातृ-द्रव में कुछ अशुद्धियाँ घुली रह सकती हैं। विद्यालयी प्रदर्शन में ज्ञात सुरक्षित विलेय लें और क्रिस्टलों का आकार तुलना करने से पहले उन्हें सूखने दें।"
+      }
+    },
+    "mixtures_5_19": {
+      "labels": [
+        {
+          "anchor_x": 390,
+          "anchor_y": 680,
+          "en": "Boiling flask",
+          "hi": "उबलने का फ्लास्क",
+          "info_en": "The mixture is heated in the flask so its volatile liquid forms vapour.",
+          "info_hi": "फ्लास्क में मिश्रण गर्म करने से वाष्पशील द्रव वाष्प बनता है।"
+        },
+        {
+          "anchor_x": 830,
+          "anchor_y": 460,
+          "en": "Condenser",
+          "hi": "संघनित्र",
+          "info_en": "Cooling changes vapour back into liquid as it travels through the condenser.",
+          "info_hi": "संघनित्र से गुजरते समय शीतलन वाष्प को फिर द्रव बनाता है।"
+        },
+        {
+          "anchor_x": 1230,
+          "anchor_y": 810,
+          "en": "Distillate receiver",
+          "hi": "आसव-ग्राही पात्र",
+          "info_en": "The receiver collects the condensed liquid separately from the flask contents.",
+          "info_hi": "ग्राही पात्र संघनित द्रव को फ्लास्क की सामग्री से अलग एकत्र करता है।"
+        }
+      ],
+      "study": {
+        "en": "A teacher and student inspect a simple distillation setup: liquid is heated in a flask, vapour passes into a condenser, and the cooled distillate is collected separately. This arrangement can recover water from salt solution because water is volatile and dissolved salt is not. The photograph is a staged classroom illustration, not a validated operating protocol or a purity test. In a real laboratory, secure the apparatus, use controlled heating and cooling water, and follow teacher supervision.",
+        "hi": "शिक्षक और विद्यार्थी सरल आसवन का उपकरण देख रहे हैं: फ्लास्क में द्रव गर्म होता है, वाष्प संघनित्र तक जाती है और ठंडा आसव अलग एकत्र होता है। नमक-विलयन से पानी वापस पाने में यह व्यवस्था उपयोगी है, क्योंकि पानी वाष्पशील है और घुला नमक नहीं। फोटो मंचित कक्षा-दृश्य है, मान्य संचालन-विधि या शुद्धता-जाँच नहीं। वास्तविक प्रयोगशाला में उपकरण स्थिर बाँधें, नियंत्रित ऊष्मा और शीतलन जल रखें, तथा शिक्षक की निगरानी में काम करें।"
+      }
+    },
+    "mixtures_5_20": {
+      "labels": [
+        {
+          "anchor_x": 400,
+          "anchor_y": 660,
+          "en": "Magnetic separation",
+          "hi": "चुंबकीय पृथक्करण",
+          "info_en": "The magnet removes the iron-rich fraction before water is added.",
+          "info_hi": "पानी डालने से पहले चुंबक लौह-युक्त अंश हटाता है।"
+        },
+        {
+          "anchor_x": 940,
+          "anchor_y": 590,
+          "en": "Filtration setup",
+          "hi": "छानने की व्यवस्था",
+          "info_en": "Filtering retains insoluble sand while salt solution passes through.",
+          "info_hi": "छानने पर अघुलनशील रेत रुकती है और नमक-विलयन निकलता है।"
+        },
+        {
+          "anchor_x": 1450,
+          "anchor_y": 800,
+          "en": "Solid recovery",
+          "hi": "ठोस की पुनर्प्राप्ति",
+          "info_en": "Evaporation or crystallisation can recover salt from the filtrate.",
+          "info_hi": "निस्पंद से वाष्पन या क्रिस्टलीकरण द्वारा नमक प्राप्त किया जा सकता है।"
+        }
+      ],
+      "study": {
+        "en": "The bench combines several possible steps for a mixture of iron, sand and salt. A magnet removes iron first; water then dissolves salt while sand stays insoluble, so filtration can collect the sand as a wet residue and salt solution as filtrate. Crystallisation or evaporation can recover salt from that filtrate, while distillation can also collect water. This staged photograph illustrates the sequence but is not a measured mass balance or a complete laboratory protocol.",
+        "hi": "मेज़ पर लौह-चूर्ण, रेत और नमक अलग करने के कई संभावित चरण साथ दिखते हैं। पहले चुंबक लोहा हटाता है; फिर पानी नमक घोलता है जबकि रेत अघुलनशील रहती है, इसलिए छानने पर रेत गीले अवशेष और नमक-विलयन निस्पंद बनता है। निस्पंद से क्रिस्टलीकरण या वाष्पन द्वारा नमक मिल सकता है; आसवन पानी भी एकत्र कर सकता है। यह मंचित फोटो क्रम समझाती है, पर मापा द्रव्यमान-संतुलन या पूरी प्रयोग-विधि नहीं है।"
+      }
+    }
+  }
+}
