@@ -30,7 +30,7 @@ active_file_set = {f for sections in data["assets"].values() for files in sectio
 retired_register = data.get("retiredPlates") or {}
 held_register = (data.get("qualityHold") or {}).get("plates") or {}
 # ROLLOUT_STATUS.csv is a preserved 288-row legacy-composite snapshot, not the
-# active 345-section universe. Explicitly held local plates remain in the local
+# active 371-section universe. Explicitly held local plates remain in the local
 # provenance register but must not be forced back into a managed chapter map.
 runtime_sections = {(chapter, section) for chapter, sections in data["assets"].items()
                     for section in sections}
@@ -281,14 +281,14 @@ if native_source_path.exists():
         if f in active_files or (ROOT / "assets/2d" / f).exists():
             errors.append(f"{f}: deleted NCERT mirror is active or back on disk")
 
-# Active plate lists plus explicit no-plate/hold policies cover all 345 sections.
+# Active plate lists plus explicit no-plate/hold policies cover all 371 sections.
 policy = data.get("sectionVisualPolicy") or {}
 policy_universe = {(wid, sec) for wid, rows in policy.items() for sec in rows}
 runtime_universe = {(wid, sec) for wid, rows in data["assets"].items() for sec in rows}
 explicit_empty = {(wid, sec) for wid, rows in policy.items() for sec, row in rows.items()
                   if row.get("status") in {"ORIGINAL_REQUIRED_HOLD", "TEXT_OR_EXERCISE_NO_PLATE"}}
-if len(runtime_universe | policy_universe) != 345 or runtime_universe & explicit_empty:
-    errors.append("active placements and explicit visual policies do not partition the 345-section universe")
+if len(runtime_universe | policy_universe) != 371 or runtime_universe & explicit_empty:
+    errors.append("active placements and explicit visual policies do not partition the 371-section universe")
 
 # The legacy generated composite JPEGs were deleted from disk (2026-12 cleanup);
 # they were never shown by the reader. Make sure none is resurrected as an active plate.

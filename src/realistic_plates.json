@@ -877,6 +877,36 @@
       "5.9": [
         "rx/c9_mixtures_5_9_chromatography.webp",
         "rx/column_chromatography.webp"
+      ],
+      "5.11": [
+        "rx/c9_mixtures_5_11_choose_separation.webp"
+      ],
+      "5.12": [
+        "rx/c9_mixtures_5_12_saturated_solution.webp"
+      ],
+      "5.13": [
+        "rx/c9_mixtures_5_13_concentration_measurement.webp"
+      ],
+      "5.14": [
+        "rx/c9_mixtures_5_14_trace_dilution.webp"
+      ],
+      "5.15": [
+        "rx/c9_mixtures_5_15_winnowing_sieving.webp"
+      ],
+      "5.16": [
+        "rx/c9_mixtures_5_16_magnetic_separation.webp"
+      ],
+      "5.17": [
+        "rx/c9_mixtures_5_17_separating_funnel.webp"
+      ],
+      "5.18": [
+        "rx/c9_mixtures_5_18_salt_crystallisation.webp"
+      ],
+      "5.19": [
+        "rx/c9_mixtures_5_19_simple_distillation.webp"
+      ],
+      "5.20": [
+        "rx/c9_mixtures_5_20_separation_sequence.webp"
       ]
     },
     "c9_motion": {
@@ -917,6 +947,57 @@
       "4.9": [
         "rx/c9_motion_4_9_circular_motion.webp",
         "rx/circular_motion.webp"
+      ],
+      "4.10": [
+        "rx/c9_motion_4_1_reference_point.webp"
+      ],
+      "4.11": [
+        "rx/c9_motion_4_2_distance_displacement.webp"
+      ],
+      "4.12": [
+        "rx/c9_motion_4_3_average_speed.webp"
+      ],
+      "4.13": [
+        "rx/c9_motion_4_4_average_velocity.webp"
+      ],
+      "4.14": [
+        "rx/c9_motion_4_5_acceleration.webp"
+      ],
+      "4.15": [
+        "rx/c9_motion_4_6_distance_time_graph.webp"
+      ],
+      "4.16": [
+        "rx/c9_motion_4_6_distance_time_graph.webp"
+      ],
+      "4.17": [
+        "rx/c9_motion_4_7_velocity_time_graph.webp"
+      ],
+      "4.18": [
+        "rx/c9_motion_4_7_velocity_time_graph.webp"
+      ],
+      "4.19": [
+        "rx/c9_motion_4_8_kinematic_equations.webp"
+      ],
+      "4.20": [
+        "rx/c9_motion_4_2_distance_displacement.webp",
+        "rx/c9_motion_4_8_kinematic_equations.webp"
+      ],
+      "4.21": [
+        "rx/c9_motion_4_7_velocity_time_graph.webp",
+        "rx/c9_motion_4_6_distance_time_graph.webp"
+      ],
+      "4.22": [
+        "rx/c9_motion_4_7_velocity_time_graph.webp",
+        "rx/c9_motion_4_9_circular_motion.webp"
+      ],
+      "4.23": [
+        "rx/c9_motion_4_9_circular_motion.webp"
+      ],
+      "4.24": [
+        "rx/c9_motion_4_9_circular_motion.webp"
+      ],
+      "4.25": [
+        "rx/c9_motion_4_9_circular_motion.webp"
       ]
     },
     "c9_pure": {
@@ -1421,7 +1502,17 @@
     "rx/c9_forces_6_8_third_law.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_forces_6_9_rocket.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_mixtures_5_10_centrifuge.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+    "rx/c9_mixtures_5_11_choose_separation.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+    "rx/c9_mixtures_5_12_saturated_solution.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+    "rx/c9_mixtures_5_13_concentration_measurement.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+    "rx/c9_mixtures_5_14_trace_dilution.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+    "rx/c9_mixtures_5_15_winnowing_sieving.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+    "rx/c9_mixtures_5_16_magnetic_separation.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+    "rx/c9_mixtures_5_17_separating_funnel.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+    "rx/c9_mixtures_5_18_salt_crystallisation.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
+    "rx/c9_mixtures_5_19_simple_distillation.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
     "rx/c9_mixtures_5_1_three_beakers.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
+    "rx/c9_mixtures_5_20_separation_sequence.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_001_ai.json and CREDITS.md",
     "rx/c9_mixtures_5_2_solution.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_mixtures_5_3_suspension.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
     "rx/c9_mixtures_5_4_tyndall.webp": "Anvexia Class IX chapter plate · original AI illustration authored in-repo (2026-11-24)",
@@ -2131,9 +2222,49 @@
       "en": "Spin beats waiting, and the four pins show why the same separation that takes hours to settle takes minutes in a rotor. Blood tubes are placed opposite each other so that the rotor stays balanced. Spinning throws the denser parts outward, and the separated layers are the result: cells pack at the bottom as a pellet while the lighter.",
       "hi": "घुमाना प्रतीक्षा से जीत जाता है, और चार चिह्न बताते हैं कि जो पृथक्करण बैठने में घंटे लेता है वह घूर्णक में मिनटों में हो जाता है। रक्त की नलियाँ आमने-सामने इसलिए लगाई जाती हैं कि घूर्णक संतुलित रहे। घुमाव भारी भागों को बाहर फेंकता है, और अलग परतें परिणाम हैं: कोशिकाएँ तले पर पिंड बनकर जम जाती हैं।"
     },
+    "rx/c9_mixtures_5_11_choose_separation.webp": {
+      "en": "A teacher guides two learners as they compare sample jars, beakers and a bar magnet. The scene introduces a useful question: which physical property differs between the components? Particle size, solubility, density, magnetism and boiling point can each suggest a different method. This is a staged classroom illustration, not a decision chart or a record of measured results. Identify the mixture and the component to recover before choosing a method; some mixtures need a sequence of steps.",
+      "hi": "शिक्षक दो विद्यार्थियों के साथ नमूना-पात्रों, बीकरों और छड़-चुंबक की तुलना कर रहे हैं। दृश्य एक उपयोगी प्रश्न उठाता है: घटकों के बीच कौन-सा भौतिक गुण अलग है? कण-आकार, विलेयता, घनत्व, चुंबकत्व और क्वथनांक अलग-अलग विधियाँ सुझा सकते हैं। यह विद्यालयी कक्षा का उदाहरणात्मक दृश्य है, निर्णय-आलेख या मापे गए परिणामों का अभिलेख नहीं। विधि चुनने से पहले मिश्रण और प्राप्त किए जाने वाले घटक की पहचान करें; कुछ मिश्रणों के लिए कई चरण चाहिए।"
+    },
+    "rx/c9_mixtures_5_12_saturated_solution.webp": {
+      "en": "The student stirs a beaker while some pale material remains near its bottom, a useful prompt for discussing a saturated solution. At a fixed temperature, excess solute can remain undissolved after equilibrium is reached. The photograph does not identify the solute, state the temperature, or measure a solubility limit. In a real comparison, keep the solvent amount and temperature known, allow the mixture to settle, and check whether additional solid still dissolves.",
+      "hi": "छात्रा बीकर में द्रव हिला रही है और तले के पास कुछ हल्का ठोस बचा दिखता है; यह संतृप्त विलयन पर चर्चा का उपयोगी संकेत है। स्थिर ताप पर संतुलन बनने के बाद अतिरिक्त विलेय बिना घुला रह सकता है। फोटो विलेय की पहचान नहीं करती, ताप नहीं बताती और विलेयता-सीमा नहीं मापती। वास्तविक तुलना में विलायक की मात्रा और ताप ज्ञात रखें, मिश्रण को संतुलन तक रहने दें और जाँचें कि अतिरिक्त ठोस अब भी घुलता है या नहीं।"
+    },
+    "rx/c9_mixtures_5_13_concentration_measurement.webp": {
+      "en": "A student weighs a solid sample beside a graduated cylinder and solution flasks. These tools prompt a comparison of concentration bases: mass by mass, mass by volume, and volume by volume do not use the same denominator. The photograph gives no numerical readings and is not a concentration result. For a calculation, record the solute amount and the total solution mass or final solution volume required by the chosen basis, then keep the units explicit.",
+      "hi": "विद्यार्थी अंशांकित मापक-पात्र और विलयन-फ्लास्क के पास ठोस नमूना तौल रहा है। ये उपकरण सांद्रता के अलग आधारों—द्रव्यमान-द्रव्यमान, द्रव्यमान-आयतन और आयतन-आयतन—की तुलना का संकेत देते हैं; इनके हर समान नहीं होते। फोटो में कोई संख्यात्मक रीडिंग नहीं है और यह सांद्रता का मापा परिणाम नहीं दिखाती। गणना में विलेय की मात्रा और चुने आधार के अनुसार पूरे विलयन का द्रव्यमान या अंतिम आयतन दर्ज करें, फिर मात्रक स्पष्ट रखें।"
+    },
+    "rx/c9_mixtures_5_14_trace_dilution.webp": {
+      "en": "A student transfers blue liquid into a row of flasks whose colour becomes progressively paler. The scene works as a qualitative dilution series: adding solvent to a measured portion lowers concentration while the solute remains in that portion. Colour alone is not a calibrated ppm scale, and the image supplies no exact volumes. For reliable dilution, use calibrated glassware, record the aliquot and final volume, and state any density assumption when relating milligrams per litre to mass-based ppm.",
+      "hi": "विद्यार्थी नीले द्रव को एक के बाद एक फ्लास्क में डाल रही है और रंग हल्का होता जाता है। यह गुणात्मक तनुकरण-क्रम दिखाता है: मापे हुए भाग में विलायक जोड़ने से सांद्रता घटती है, पर उस भाग का विलेय बना रहता है। केवल रंग से अंशांकन किया हुआ ppm पैमाना नहीं मिलता और चित्र कोई निश्चित आयतन नहीं बताता। सही तनुकरण के लिए अंशांकित काँच-पात्र लें, लिए गए भाग और अंतिम आयतन लिखें, तथा mg/L को द्रव्यमान-आधारित ppm से जोड़ते समय घनत्व की मान्यता बताएँ।"
+    },
+    "rx/c9_mixtures_5_15_winnowing_sieving.webp": {
+      "en": "In this rural grain-cleaning scene, a woman works with a woven tray and a sieve while light chaff moves away from heavier grain. Winnowing depends on air drag and differences in mass; sieving instead sorts particles by whether they pass through mesh openings. The two methods can appear together in everyday grain preparation but are not the same process. The image is an illustrative Indian setting, not a measured yield or a guarantee that every grain impurity can be removed this way.",
+      "hi": "इस ग्रामीण अनाज-सफाई के दृश्य में महिला बुनी हुई टोकरी और छलनी से काम कर रही है; हल्की भूसी भारी दाने से दूर उड़ती है। फटकना वायु-प्रतिरोध और द्रव्यमान के अंतर पर निर्भर है, जबकि चालना जाली के छिद्रों से गुजरने के आधार पर कण छाँटता है। दैनिक अनाज-सफाई में दोनों विधियाँ साथ दिख सकती हैं, पर वे एक प्रक्रिया नहीं हैं। यह भारतीय परिवेश का उदाहरणात्मक चित्र है, मापी हुई उपज या हर अशुद्धि हटने की गारंटी नहीं।"
+    },
+    "rx/c9_mixtures_5_16_magnetic_separation.webp": {
+      "en": "A student holds a bar magnet above a mixture of dark filings and pale sand while a teacher observes. The filings collect near the magnet, illustrating how a magnetic component can be separated from non-magnetic sand. The method works only when the components have different magnetic responses; it does not separate every metal. The photograph is illustrative and not to scale. A removable paper or plastic cover can help release the iron without leaving particles stuck to the magnet.",
+      "hi": "विद्यार्थी हल्की रेत और गहरे कणों के मिश्रण के ऊपर छड़-चुंबक रखता है और शिक्षक देख रहे हैं। चुंबक के पास जमा कण दिखाते हैं कि चुंबकीय घटक को अचुंबकीय रेत से कैसे अलग किया जा सकता है। यह विधि तभी काम करती है जब घटकों की चुंबकीय प्रतिक्रिया अलग हो; इससे हर धातु अलग नहीं होती। फोटो उदाहरणात्मक है और पैमाने पर नहीं। चुंबक पर कागज़ या प्लास्टिक की हटाने योग्य परत लगाने से लोहा आसानी से छोड़ा जा सकता है।"
+    },
+    "rx/c9_mixtures_5_17_separating_funnel.webp": {
+      "en": "The funnel contains a yellow upper layer and a clear lower layer, as in a typical oil–water demonstration. Because the liquids are immiscible, they form separate phases; the denser layer settles at the bottom and leaves first when the stopcock is opened. The identity of the lower layer is determined by density, not by colour in general. Close the stopcock as the interface approaches the outlet. The staged photograph is illustrative and does not establish exact densities or purity.",
+      "hi": "कीप में पीली ऊपरी और साफ़ निचली परत है, जैसा तेल-पानी के सामान्य प्रदर्शन में होता है। अमिश्रणीय द्रव अलग प्रावस्थाएँ बनाते हैं; अधिक घनी परत नीचे बैठती है और स्टॉपकॉक खोलने पर पहले निकलती है। सामान्यतः निचली परत की पहचान घनत्व से होती है, केवल रंग से नहीं। सीमा-परत निकास के पास आने पर स्टॉपकॉक बंद करें। यह मंचित फोटो उदाहरणात्मक है; इससे सटीक घनत्व या शुद्धता सिद्ध नहीं होती।"
+    },
+    "rx/c9_mixtures_5_18_salt_crystallisation.webp": {
+      "en": "A student examines clear, angular crystals collected in a shallow dish. Their appearance supports a discussion of crystallisation: crystals can grow as a concentrated or saturated solution cools, or as solvent is lost slowly. The image alone cannot identify the substance, show how the crystals were prepared, or certify purity. A mother liquor may still contain dissolved impurities. In a school demonstration, use a known low-risk solute and allow the crystals to dry before comparing their shapes.",
+      "hi": "विद्यार्थी उथली तश्तरी में जमा साफ़, कोणीय क्रिस्टलों को देख रहा है। यह दृश्य क्रिस्टलीकरण पर चर्चा में सहायक है: सान्द्र या संतृप्त विलयन ठंडा होने पर, अथवा विलायक धीरे निकलने पर क्रिस्टल बढ़ सकते हैं। केवल रूप से पदार्थ की पहचान, तैयारी-विधि या शुद्धता प्रमाणित नहीं होती। मातृ-द्रव में कुछ अशुद्धियाँ घुली रह सकती हैं। विद्यालयी प्रदर्शन में ज्ञात सुरक्षित विलेय लें और क्रिस्टलों का आकार तुलना करने से पहले उन्हें सूखने दें।"
+    },
+    "rx/c9_mixtures_5_19_simple_distillation.webp": {
+      "en": "A teacher and student inspect a simple distillation setup: liquid is heated in a flask, vapour passes into a condenser, and the cooled distillate is collected separately. This arrangement can recover water from salt solution because water is volatile and dissolved salt is not. The photograph is a staged classroom illustration, not a validated operating protocol or a purity test. In a real laboratory, secure the apparatus, use controlled heating and cooling water, and follow teacher supervision.",
+      "hi": "शिक्षक और विद्यार्थी सरल आसवन का उपकरण देख रहे हैं: फ्लास्क में द्रव गर्म होता है, वाष्प संघनित्र तक जाती है और ठंडा आसव अलग एकत्र होता है। नमक-विलयन से पानी वापस पाने में यह व्यवस्था उपयोगी है, क्योंकि पानी वाष्पशील है और घुला नमक नहीं। फोटो मंचित कक्षा-दृश्य है, मान्य संचालन-विधि या शुद्धता-जाँच नहीं। वास्तविक प्रयोगशाला में उपकरण स्थिर बाँधें, नियंत्रित ऊष्मा और शीतलन जल रखें, तथा शिक्षक की निगरानी में काम करें।"
+    },
     "rx/c9_mixtures_5_1_three_beakers.webp": {
       "en": "Three beakers under one light beam settle the whole classification, and the four pins are the test rather than the definition. In the solution the dissolved particles are so small that the beam passes through unseen. In the suspension the particles are large enough to block it and are heavy enough to settle when the stirring stops. The colloid sits between.",
       "hi": "एक ही प्रकाश किरण के नीचे तीन बीकर पूरा वर्गीकरण तय कर देते हैं, और चार चिह्न परिभाषा नहीं, परीक्षण हैं। विलयन में घुले कण इतने छोटे हैं कि किरण बिना दिखे पार निकल जाती है। निलंबन के कण इतने बड़े हैं कि उसे रोक दें और इतने भारी कि मिलाना बंद करते ही बैठ जाएँ। कोलॉइड इनके बीच है:।"
+    },
+    "rx/c9_mixtures_5_20_separation_sequence.webp": {
+      "en": "The bench combines several possible steps for a mixture of iron, sand and salt. A magnet removes iron first; water then dissolves salt while sand stays insoluble, so filtration can collect the sand as a wet residue and salt solution as filtrate. Crystallisation or evaporation can recover salt from that filtrate, while distillation can also collect water. This staged photograph illustrates the sequence but is not a measured mass balance or a complete laboratory protocol.",
+      "hi": "मेज़ पर लौह-चूर्ण, रेत और नमक अलग करने के कई संभावित चरण साथ दिखते हैं। पहले चुंबक लोहा हटाता है; फिर पानी नमक घोलता है जबकि रेत अघुलनशील रहती है, इसलिए छानने पर रेत गीले अवशेष और नमक-विलयन निस्पंद बनता है। निस्पंद से क्रिस्टलीकरण या वाष्पन द्वारा नमक मिल सकता है; आसवन पानी भी एकत्र कर सकता है। यह मंचित फोटो क्रम समझाती है, पर मापा द्रव्यमान-संतुलन या पूरी प्रयोग-विधि नहीं है।"
     },
     "rx/c9_mixtures_5_2_solution.webp": {
       "en": "The same dissolving seen at two scales at once, and the four pins connect them. The stirring spoon is not chemistry; it only moves fresh water to the sugar faster, so it shortens the time without changing what dissolves. At the particle scale, water molecules surround each sugar particle and pull it away from the crystal, and the solute particles.",
@@ -4260,6 +4391,118 @@
     "rx/pseudo_force.webp|c9_forces/6.6": {
       "en": "Newton's first law and inertia. Read the accelerating bus in two frames: the seat pulls the passenger's lower body forward while the upper body tends to retain its earlier velocity and appears to lean back. In the non-inertial bus frame that tendency can be represented by a pseudo-force; in the ground frame no additional backward interaction is needed. This is the concrete inertia example reused for Chapter 1's comparison of descriptions and explanations, not a claim that a backward force acts in every frame.",
       "hi": "न्यूटन का प्रथम नियम और जड़त्व। त्वरित बस को दो निर्देश-तंत्रों में पढ़ें: सीट यात्री के निचले शरीर को आगे खींचती है, जबकि ऊपरी शरीर पूर्व वेग बनाए रखने की प्रवृत्ति के कारण पीछे झुका प्रतीत होता है। अजड़त्वीय बस-तंत्र में इस प्रवृत्ति को आभासी बल से निरूपित किया जा सकता है; भूमि-तंत्र में किसी अतिरिक्त पश्चगामी अंतःक्रिया की आवश्यकता नहीं है। यह अध्याय 1 में वर्णन और व्याख्या की तुलना के लिए पुनः प्रयुक्त जड़त्व-उदाहरण है, यह दावा नहीं कि हर तंत्र में पीछे की ओर बल लगता है।"
+    },
+    "rx/c9_motion_4_1_reference_point.webp|c9_motion/4.1": {
+      "en": "Rest, motion and frame of reference. The same object is marked against two different reference points, giving two different positions. The runner is not moving or still in any absolute sense, and the four pins exist to make that uncomfortable fact usable. A reference point is chosen first, and only then does a direction mean anything. The runner in motion moves forward from that point and leaves it behind; the same runner moves backward relative to a point ahead of him. Both. An object is in motion only when its position changes with time with respect to a reference point. A passenger sitting in a moving train is at rest with respect to the train but in motion with respect to the platform, so motion is always described relative to a chosen point.",
+      "hi": "विराम, गति और सन्दर्भ फ़्रेम. यही वस्तु दो अलग-अलग संदर्भ बिंदुओं के सापेक्ष दिखाई गई है, जिससे दो अलग स्थितियाँ बनती हैं।. धावक न किसी निरपेक्ष अर्थ में चल रहा है न स्थिर, और चार चिह्न इस असहज तथ्य को काम में लाने के लिए हैं। पहले संदर्भ बिंदु चुना जाता है, और तभी किसी दिशा का अर्थ बनता है। चलता धावक उस बिंदु से आगे बढ़ता है और उसे पीछे छोड़ जाता है; वही धावक उसके आगे रखे बिंदु के सापेक्ष पीछे जाता है। दोनों।. कोई वस्तु तभी गति में है जब उसकी स्थिति किसी संदर्भ बिंदु के सापेक्ष समय के साथ बदले। चलती ट्रेन में बैठा यात्री ट्रेन के सापेक्ष विराम में है पर प्लेटफॉर्म के सापेक्ष गति में, इसलिए गति हमेशा संदर्भ के सापेक्ष बताई जाती है।"
+    },
+    "rx/c9_motion_4_1_reference_point.webp|c9_motion/4.10": {
+      "en": "Position on a signed line: origin, direction and time intervals. The reference-point plate anchors position to a chosen origin; the signed O–B–A sequence is read in the text, not to scale on the artwork. The runner is not moving or still in any absolute sense, and the four pins exist to make that uncomfortable fact usable. A reference point is chosen first, and only then does a direction mean anything. The runner in motion moves forward from that point and leaves it behind; the same runner moves backward relative to a point ahead of him. Both. Position needs a chosen reference point, an origin and a direction, not distance alone. Set O = 0 and choose the athlete’s forward/right direction as positive: B is +40 m and A is +100 m; a point left of O would be negative. Keep this sign convention fixed throughout a calculation.",
+      "hi": "चिह्नित सरल रेखा पर स्थिति: मूलबिंदु, दिशा और समयांतराल. संदर्भ-बिंदु चित्र स्थिति को चुने मूलबिंदु से जोड़ता है; चिह्नित O–B–A क्रम पाठ में दिया है, चित्र पर मापानुसार नहीं।. धावक न किसी निरपेक्ष अर्थ में चल रहा है न स्थिर, और चार चिह्न इस असहज तथ्य को काम में लाने के लिए हैं। पहले संदर्भ बिंदु चुना जाता है, और तभी किसी दिशा का अर्थ बनता है। चलता धावक उस बिंदु से आगे बढ़ता है और उसे पीछे छोड़ जाता है; वही धावक उसके आगे रखे बिंदु के सापेक्ष पीछे जाता है। दोनों।. स्थिति के लिए केवल दूरी नहीं, चुना हुआ संदर्भ-बिंदु, मूलबिंदु और दिशा चाहिए। O = 0 रखकर धाविका की आगे/दाईं दिशा धनात्मक लें: B की स्थिति +40 m और A की +100 m है; O के बाईं ओर स्थिति ऋणात्मक होगी। गणना में चुने चिह्न-नियम को स्थिर रखें।"
+    },
+    "rx/c9_motion_4_2_distance_displacement.webp|c9_motion/4.2": {
+      "en": "Distance and displacement. The curved path is the distance and the straight arrow from start to end is the displacement. Two flags, a winding path and one straight arrow: the whole distinction between distance and displacement fits in this frame. The winding path is what the traveller actually covered, and it is always at least as long as the straight line between the ends. The straight arrow is displacement, which records only where the journey finished relative. Distance is the total path covered by an object, and it is a scalar. Displacement is the shortest straight-line change from the starting point to the end point, and it is a vector, so a round trip of 5 km back home has distance 10 km but displacement zero.",
+      "hi": "दूरी और विस्थापन. मुड़ा हुआ पथ दूरी है और आरंभ से अंत तक का सीधा तीर विस्थापन है।. दो झंडे, एक घुमावदार पथ और एक सीधा तीर: दूरी और विस्थापन का पूरा अंतर इसी फ्रेम में आ जाता है। घुमावदार पथ वह है जो यात्री ने वास्तव में तय किया, और वह सिरों के बीच की सीधी रेखा से सदा कम से कम उतना ही लंबा होता है। सीधा तीर विस्थापन है, जो केवल यह दर्ज करता है कि यात्रा शुरुआत के सापेक्ष।. दूरी वस्तु द्वारा तय किया गया कुल पथ है, यह अदिश है। विस्थापन प्रारंभिक बिंदु से अंतिम बिंदु तक सबसे छोटा सरल रेखीय परिवर्तन है, यह सदिश है, इसलिए 5 km जाकर घर लौटने पर दूरी 10 km पर विस्थापन शून्य होता है।"
+    },
+    "rx/c9_motion_4_2_distance_displacement.webp|c9_motion/4.11": {
+      "en": "Activity 4.1: Trace a straight-line out-and-back path. The distance–displacement plate separates a winding route from its start-to-finish arrow; use it as a visual reminder while completing the source table. Two flags, a winding path and one straight arrow: the whole distinction between distance and displacement fits in this frame. The winding path is what the traveller actually covered, and it is always at least as long as the straight line between the ends. The straight arrow is displacement, which records only where the journey finished relative. A ball thrown vertically from O travels up the same straight line to A and B, then descends through C and returns to O. Complete Table 4.1 by recording the cumulative path length and the signed displacement from O at each marked position; distance keeps adding along the actual route, while displacement depends only on…",
+      "hi": "क्रियाकलाप 4.1: सरल रेखा में आगे-पीछे का पथ दर्ज करें. दूरी–विस्थापन चित्र घुमावदार पथ को आरंभ-अंत तीर से अलग करता है; स्रोत-तालिका भरते समय इसे दृश्य संकेत मानें।. दो झंडे, एक घुमावदार पथ और एक सीधा तीर: दूरी और विस्थापन का पूरा अंतर इसी फ्रेम में आ जाता है। घुमावदार पथ वह है जो यात्री ने वास्तव में तय किया, और वह सिरों के बीच की सीधी रेखा से सदा कम से कम उतना ही लंबा होता है। सीधा तीर विस्थापन है, जो केवल यह दर्ज करता है कि यात्रा शुरुआत के सापेक्ष।. O से ऊपर फेंकी गेंद उसी सरल रेखा पर A और B तक जाती है, फिर C से उतरकर O लौटती है। तालिका 4.1 में हर चिह्नित स्थिति तक पथ की संचयी लंबाई और O से चिह्नित विस्थापन भरें; वास्तविक पथ पर दूरी जुड़ती रहती है, जबकि विस्थापन केवल O के सापेक्ष वर्तमान स्थिति पर निर्भर है।"
+    },
+    "rx/c9_motion_4_2_distance_displacement.webp|c9_motion/4.20": {
+      "en": "Exercises 1–5: journeys, direction change and braking. The equation-area plate is reused for the worked constant-acceleration questions; the home/shop and floor paths are stated text problems, not drawn to scale. Two flags, a winding path and one straight arrow: the whole distinction between distance and displacement fits in this frame. The winding path is what the traveller actually covered, and it is always at least as long as the straight line between the ends. The straight arrow is displacement, which records only where the journey finished relative. Work Exercises 1–5 by writing path length and net position change separately before choosing an equation. In Exercise 1, the 250-m shop trip is made twice out and twice homeward: total distance 1,000 m, displacement zero. In Exercise 2, reaching the fourth floor (12 m) and returning to the second (6 m) gives 18 m…",
+      "hi": "अभ्यास 1–5: यात्राएँ, दिशा-परिवर्तन और ब्रेक लगना. आलेख-क्षेत्रफल चित्र स्थिर-त्वरण प्रश्नों में पुनः प्रयुक्त है; घर-दुकान और मंज़िल-पथ पाठ-प्रश्न हैं, मापानुसार चित्र नहीं।. दो झंडे, एक घुमावदार पथ और एक सीधा तीर: दूरी और विस्थापन का पूरा अंतर इसी फ्रेम में आ जाता है। घुमावदार पथ वह है जो यात्री ने वास्तव में तय किया, और वह सिरों के बीच की सीधी रेखा से सदा कम से कम उतना ही लंबा होता है। सीधा तीर विस्थापन है, जो केवल यह दर्ज करता है कि यात्रा शुरुआत के सापेक्ष।. अभ्यास 1–5 में समीकरण चुनने से पहले पथ-लंबाई और स्थिति में कुल परिवर्तन अलग लिखें। प्रश्न 1 में 250-m दुकान-यात्रा दो बार जाना और दो बार लौटना है: कुल दूरी 1,000 m, विस्थापन शून्य। प्रश्न 2 में चौथी मंज़िल (12 m) तक जाकर दूसरी मंज़िल (6 m) लौटने पर दूरी 18 m और विस्थापन +6 m है। मोड़ पर दिशा बदलने से स्थिर चाल वाली स्कूटर भी त्वरित हो सकती है।"
+    },
+    "rx/c9_motion_4_3_average_speed.webp|c9_motion/4.3": {
+      "en": "Speed and average speed. Three trips of different distance and time give the same average speed when distance divided by time is equal. Three runners and a stopwatch, and the pins are laid out to separate total time from any single moment. The stopwatch supplies the interval, which is the denominator of every average. The leading, middle and trailing runners each took a different total time over the same course, so the same distance divided by three different times gives three different. The speed of an object is the distance it covers in unit time, and average speed is the total distance divided by the total time taken. In uniform straight-line motion, equal distances are covered in equal time intervals; unequal distances in equal intervals indicate non-uniform motion. A car that covers 120 km in 3 hours has an average speed of 40 km/h, even if its speedometer…",
+      "hi": "चाल और औसत चाल. अलग दूरी और समय वाली तीन यात्राएँ एक ही औसत चाल देती हैं जब दूरी को समय से भाग देने पर मान बराबर हो।. तीन धावक और एक स्टॉपवॉच, और चिह्न कुल समय को किसी एक क्षण से अलग करने के लिए रखे हैं। स्टॉपवॉच अंतराल देती है, जो हर औसत का हर होता है। अग्रणी, मध्य और पिछड़े धावक ने एक ही दूरी पर अलग-अलग कुल समय लिया, अतः वही दूरी तीन भिन्न समयों से भाग देने पर तीन भिन्न औसत चाल देती है। यह।. वस्तु की चाल प्रति इकाई समय में तय की गई दूरी है, और औसत चाल कुल दूरी को कुल समय से भाग देने पर मिलती है। सरल रेखा में एकसमान गति के दौरान वस्तु समान समयांतरालों में समान दूरियाँ तय करती है; समान अंतरालों में असमान दूरियाँ गैर-एकसमान गति बताती हैं। 3 घंटे में 120 km चली कार की औसत चाल 40 km/h है, भले ही रास्ते में स्पीडोमीटर का पाठ्यांक बदलता रहा हो।"
+    },
+    "rx/c9_motion_4_3_average_speed.webp|c9_motion/4.12": {
+      "en": "Example 4.1: Two postmen meet in fifteen days. The average-speed track image is illustrative; the 210-yojana calculation and its historical attribution are supplied in the text. Three runners and a stopwatch, and the pins are laid out to separate total time from any single moment. The stopwatch supplies the interval, which is the denominator of every average. The leading, middle and trailing runners each took a different total time over the same course, so the same distance divided by three different times gives three different. The Ganitakaumudi example begins with two postmen 210 yojanas apart, walking toward each other at 9 and 5 yojanas per day. In one day their closing distance is 9 + 5 = 14 yojanas; dividing the separation by this relative closing rate gives 210/14 = 15 days. In that time the first postman covers 135 yojanas and the second 75.",
+      "hi": "उदाहरण 4.1: दो डाकिये पंद्रह दिन में मिलते हैं. औसत-चाल पथ-चित्र केवल उदाहरणात्मक है; 210-योजन गणना और उसका ऐतिहासिक संदर्भ पाठ में दिया है।. तीन धावक और एक स्टॉपवॉच, और चिह्न कुल समय को किसी एक क्षण से अलग करने के लिए रखे हैं। स्टॉपवॉच अंतराल देती है, जो हर औसत का हर होता है। अग्रणी, मध्य और पिछड़े धावक ने एक ही दूरी पर अलग-अलग कुल समय लिया, अतः वही दूरी तीन भिन्न समयों से भाग देने पर तीन भिन्न औसत चाल देती है। यह।. गणितकौमुदी के उदाहरण में 210 योजन दूर दो डाकिये एक-दूसरे की ओर 9 और 5 योजन प्रतिदिन चलते हैं। एक दिन में उनके बीच की दूरी 9 + 5 = 14 योजन घटती है; आरंभिक अंतर को इस सापेक्ष निकटता-दर से भाग देने पर 210/14 = 15 दिन मिलते हैं। इस समय में पहला डाकिया 135 योजन और दूसरा 75 योजन चलता है।"
+    },
+    "rx/c9_motion_4_4_average_velocity.webp|c9_motion/4.4": {
+      "en": "Velocity and uniform velocity. The three positions t0, t1 and t2 lie on one straight line, so the velocity is uniform. A swimmer who goes out and comes back empties the distinction that distance alone cannot make. The forward velocity and the return direction are opposite, and the lane rope marks a straight course so that direction is unambiguous. Over a full out-and-back swim the total distance is large, the average speed is high, and the average velocity is zero,. Velocity is displacement per unit time in a given direction; average velocity is the net displacement divided by the time interval and points in the displacement’s direction. On a straight line, + and − show direction relative to the chosen positive axis; the SI unit is m/s. A body that returns to its starting point has zero average velocity even after travelling a long distance.",
+      "hi": "वेग और एकसमान वेग. तीन स्थितियाँ t0, t1 और t2 एक ही सरल रेखा पर हैं, इसलिए वेग एकसमान है।. जो तैराक निकलकर लौट आता है वह वह अंतर साफ़ कर देता है जो केवल दूरी नहीं कर सकती। आगे का वेग और लौटने की दिशा विपरीत हैं, और लेन की रस्सी सीधा मार्ग दिखाती है ताकि दिशा में कोई भ्रम न रहे। पूरे जाने-आने में कुल दूरी बड़ी है, औसत चाल ऊँची है, और औसत वेग शून्य है, क्योंकि विस्थापन।. वेग किसी दी गई दिशा में प्रति इकाई समय विस्थापन है; औसत वेग कुल विस्थापन को समयांतराल से भाग देने पर मिलता है और इसकी दिशा विस्थापन की दिशा होती है। सरल रेखा पर चुनी धनात्मक धुरी के सापेक्ष दिशा + या − से दिखाएँ; SI मात्रक m/s है। अपने आरंभिक बिंदु पर लौटती वस्तु का औसत वेग शून्य होता है, भले ही उसने लंबी दूरी तय की हो।"
+    },
+    "rx/c9_motion_4_4_average_velocity.webp|c9_motion/4.13": {
+      "en": "Average velocity: signed trips and the instant reading. The swimmer plate follows the same out-and-back logic; the source supplies the family-trip values and speedometer caveat in the reading. A swimmer who goes out and comes back empties the distinction that distance alone cannot make. The forward velocity and the return direction are opposite, and the lane rope marks a straight course so that direction is unambiguous. Over a full out-and-back swim the total distance is large, the average speed is high, and the average velocity is zero,. Average velocity is net displacement divided by elapsed time and carries direction; average speed is total path divided by elapsed time. Sarang swims 50 m in 50 s and returns to his starting end: average speed is 1 m/s, but average velocity is zero because displacement is zero. On the textbook family trip, 200 km north in 3 h and…",
+      "hi": "औसत वेग: चिह्नित यात्रा और क्षणिक पाठ. तैराक-चित्र इसी आगे-पीछे के तर्क को दिखाता है; पारिवारिक यात्रा के आँकड़े और स्पीडोमीटर की सावधानी स्रोत-पाठ में हैं।. जो तैराक निकलकर लौट आता है वह वह अंतर साफ़ कर देता है जो केवल दूरी नहीं कर सकती। आगे का वेग और लौटने की दिशा विपरीत हैं, और लेन की रस्सी सीधा मार्ग दिखाती है ताकि दिशा में कोई भ्रम न रहे। पूरे जाने-आने में कुल दूरी बड़ी है, औसत चाल ऊँची है, और औसत वेग शून्य है, क्योंकि विस्थापन।. औसत वेग = कुल विस्थापन ÷ बीता समय और इसकी दिशा होती है; औसत चाल = कुल पथ ÷ बीता समय। सारंग 50 s में 50 m तैरकर प्रारंभिक छोर लौटता है: औसत चाल 1 m/s, पर विस्थापन शून्य होने से औसत वेग शून्य है। पाठ्यपुस्तक की पारिवारिक यात्रा में 3 h उत्तर के 200 km और 2 h दक्षिण के 200 km तय करने पर औसत चाल 400/5 = 80 km/h और औसत वेग शून्य है।"
+    },
+    "rx/c9_motion_4_5_acceleration.webp|c9_motion/4.5": {
+      "en": "Acceleration and retardation. The three lines compare a body slowing down, a body in uniform motion and a body speeding up. A ball released and four pins, and the arrows grow because the speed grows. The ball at the start is at rest, and the downward pull is the one force acting on it throughout. As it falls, its speed rises, so the arrow drawn for each successive moment is longer, and the longest arrow is at the bottom where the ball is fastest. This is acceleration: a. Average acceleration is change in velocity divided by time interval, a_av = (v − u)/(t₂ − t₁), with SI unit m/s². It has a direction, and its sign depends on the chosen positive axis—not simply on whether an object is speeding up or slowing down. In straight-line motion, when speed increases, acceleration points in the direction of velocity; when speed decreases, it points opposite to velocity. In…",
+      "hi": "त्वरण और मंदन. तीन रेखाएँ धीमी होती वस्तु, एकसमान गति वाली वस्तु और तेज़ होती वस्तु की तुलना करती हैं।. छोड़ी गई गेंद और चार चिह्न, और तीर बड़े होते हैं क्योंकि चाल बढ़ती है। शुरुआत में गेंद विराम में है, और नीचे का खिंचाव ही वह एक बल है जो पूरे समय उस पर लगा है। गिरते हुए उसकी चाल बढ़ती है, अतः हर अगले क्षण के लिए बना तीर लंबा है, और सबसे लंबा तीर नीचे है जहाँ गेंद सबसे तेज़ है। यही।. औसत त्वरण समयांतराल में वेग-परिवर्तन को भाग देने पर मिलता है, a_av = (v − u)/(t₂ − t₁), और इसका SI मात्रक m/s² है। इसकी दिशा होती है और उसका चिह्न चुनी हुई धनात्मक धुरी के सापेक्ष है, केवल यह नहीं बताता कि चाल बढ़ रही है या घट रही है। सरल रेखा में चाल बढ़े तो त्वरण वेग की दिशा में और चाल घटे तो उसके विपरीत होता है। स्रोत के बस उदाहरण में 10 s में 36 से 54 km/h (10 से 15 m/s) होने पर +0.5 m/s² मिलता है; 54 km/h (15 m/s) से 5 s में रुकने पर −3 m/s² मिलता है, जहाँ ऋण चिह्न वेग के विपरीत…"
+    },
+    "rx/c9_motion_4_5_acceleration.webp|c9_motion/4.14": {
+      "en": "Acceleration in examples: a bus, a test and free fall. The falling-ball plate shows successive downward positions and acceleration direction; use its spacing qualitatively, not as measured time data. A ball released and four pins, and the arrows grow because the speed grows. The ball at the start is at rest, and the downward pull is the one force acting on it throughout. As it falls, its speed rises, so the arrow drawn for each successive moment is longer, and the longest arrow is at the bottom where the ball is fastest. This is acceleration: a. Average acceleration is a = (v − u)/Δt. On the straight road, the bus changes from 36 km/h = 10 m/s to 54 km/h = 15 m/s in 10 s, so a = +0.5 m/s²; braking from 15 m/s to rest in 5 s gives −3 m/s² when forward is positive. The sign reports direction relative to the chosen axis, not simply “fast” or “slow”.",
+      "hi": "उदाहरणों में त्वरण: बस, परीक्षण और मुक्त पतन. गिरती गेंद का चित्र क्रमिक नीचे की स्थितियाँ और त्वरण-दिशा दिखाता है; अंतर को गुणात्मक मानें, मापा समय-आँकड़ा नहीं।. छोड़ी गई गेंद और चार चिह्न, और तीर बड़े होते हैं क्योंकि चाल बढ़ती है। शुरुआत में गेंद विराम में है, और नीचे का खिंचाव ही वह एक बल है जो पूरे समय उस पर लगा है। गिरते हुए उसकी चाल बढ़ती है, अतः हर अगले क्षण के लिए बना तीर लंबा है, और सबसे लंबा तीर नीचे है जहाँ गेंद सबसे तेज़ है। यही।. औसत त्वरण a = (v − u)/Δt है। सरल सड़क पर बस 10 s में 36 km/h = 10 m/s से 54 km/h = 15 m/s होती है, इसलिए a = +0.5 m/s²; आगे को धनात्मक लेने पर 5 s में 15 m/s से रुकते समय a = −3 m/s² है। चिह्न चुनी धुरी के सापेक्ष दिशा बताता है, केवल “तेज़” या “धीमा” नहीं।"
+    },
+    "rx/c9_motion_4_6_distance_time_graph.webp|c9_motion/4.6": {
+      "en": "Position-time graphs. The position-time line’s slope gives average velocity; in the chapter’s one-direction motion from the origin, its magnitude is speed. Two lines on one set of axes, and the fourth pin carries the comparison. On a position–time graph, a straight line has constant slope (horizontal if the object is at rest), so velocity is constant; on a distance–time graph it indicates uniform speed. A curve means the instantaneous slope—and therefore velocity, or speed for one-direction motion—changes with time. But a curved graph still yields average velocity over an interval from net displacement divided by elapsed time; for one-direction motion, average speed is total distance divided by total time. Read the axes first. A position-time graph shows an object’s position relative to the origin at each instant; it is not a map of its route. Plot time on the…",
+      "hi": "स्थिति-समय आलेख. स्थिति-समय रेखा की ढाल औसत वेग देती है; अध्याय की मूलबिंदु से एक दिशा की गति में उसका परिमाण चाल होता है।. एक ही अक्षों पर दो रेखाएँ, और चौथा चिह्न तुलना स्पष्ट करता है। स्थिति–समय आलेख पर सीधी रेखा की स्थिर ढाल स्थिर वेग दिखाती है (क्षैतिज रेखा विराम दर्शाती है); दूरी–समय आलेख पर यह एकसमान चाल दिखाती है। वक्र बताता है कि तात्कालिक ढाल—और इसलिए वेग, या एक दिशा की गति में चाल—समय के साथ बदलती है। फिर भी, वक्र पर किसी अंतराल का औसत वेग कुल विस्थापन को बीते समय से भाग देकर मिलता है; एक दिशा की गति में औसत चाल कुल दूरी को कुल समय से भाग देकर मिलती है। पहले अक्ष पढ़ें।. स्थिति-समय आलेख हर क्षण मूलबिंदु के सापेक्ष वस्तु की स्थिति दिखाता है; यह उसके मार्ग का नक्शा नहीं है। क्षैतिज X-अक्ष पर समय और ऊर्ध्वाधर Y-अक्ष पर स्थिति रखें, उपयुक्त पैमाने चुनें, (समय, स्थिति) के युग्म अंकित करें और उन्हें उचित रेखा या वक्र से जोड़ें। झुकी सीधी रेखा एकसमान वेग और वक्र…"
+    },
+    "rx/c9_motion_4_6_distance_time_graph.webp|c9_motion/4.15": {
+      "en": "Activity 4.3: Plot position–time data with a chosen scale. The retained graph plate distinguishes straight and curved traces; the exact axes, scales and source coordinates are given in this lesson. Two lines on one set of axes, and the fourth pin carries the comparison. On a position–time graph, a straight line has constant slope (horizontal if the object is at rest), so velocity is constant; on a distance–time graph it indicates uniform speed. A curve means the instantaneous slope—and therefore velocity, or speed for one-direction motion—changes with time. But a curved graph still yields average velocity over an interval from net displacement divided by elapsed time; for one-direction motion, average speed is total distance divided by total time. Read the axes first. For Table 4.3, put time 0–6 s on the horizontal X-axis and position 0–120 m on the vertical…",
+      "hi": "क्रियाकलाप 4.3: चुने पैमाने से स्थिति–समय आँकड़े अंकित करें. रखा गया आलेख-चित्र सीधी और वक्र रेखाएँ अलग करता है; सटीक अक्ष, पैमाने और स्रोत-निर्देशांक इस पाठ में हैं।. एक ही अक्षों पर दो रेखाएँ, और चौथा चिह्न तुलना स्पष्ट करता है। स्थिति–समय आलेख पर सीधी रेखा की स्थिर ढाल स्थिर वेग दिखाती है (क्षैतिज रेखा विराम दर्शाती है); दूरी–समय आलेख पर यह एकसमान चाल दिखाती है। वक्र बताता है कि तात्कालिक ढाल—और इसलिए वेग, या एक दिशा की गति में चाल—समय के साथ बदलती है। फिर भी, वक्र पर किसी अंतराल का औसत वेग कुल विस्थापन को बीते समय से भाग देकर मिलता है; एक दिशा की गति में औसत चाल कुल दूरी को कुल समय से भाग देकर मिलती है। पहले अक्ष पढ़ें।. तालिका 4.3 के लिए क्षैतिज X-अक्ष पर 0–6 s समय और ऊर्ध्वाधर Y-अक्ष पर 0–120 m स्थिति रखें। मूलबिंदु O से परस्पर लंबवत अक्ष बनाएँ, स्रोत के सुविधाजनक पैमाने चुनें (X पर पाँच divisions = 1 s और Y पर पाँच divisions = 20 m), प्रत्येक क्रमित युग्म…"
+    },
+    "rx/c9_motion_4_6_distance_time_graph.webp|c9_motion/4.16": {
+      "en": "Reading position–time graphs: slope, rest and comparison. The distance–time plate’s horizontal, straight and curved traces cue rest and changing slope; read signed position and its units from the axes. Two lines on one set of axes, and the fourth pin carries the comparison. On a position–time graph, a straight line has constant slope (horizontal if the object is at rest), so velocity is constant; on a distance–time graph it indicates uniform speed. A curve means the instantaneous slope—and therefore velocity, or speed for one-direction motion—changes with time. But a curved graph still yields average velocity over an interval from net displacement divided by elapsed time; for one-direction motion, average speed is total distance divided by total time. Read the axes first.",
+      "hi": "स्थिति–समय आलेख पढ़ना: ढाल, विराम और तुलना. दूरी–समय चित्र की क्षैतिज, सीधी और वक्र रेखाएँ विराम तथा बदलती ढाल का संकेत हैं; चिह्नित स्थिति और मात्रक अक्षों से पढ़ें।. एक ही अक्षों पर दो रेखाएँ, और चौथा चिह्न तुलना स्पष्ट करता है। स्थिति–समय आलेख पर सीधी रेखा की स्थिर ढाल स्थिर वेग दिखाती है (क्षैतिज रेखा विराम दर्शाती है); दूरी–समय आलेख पर यह एकसमान चाल दिखाती है। वक्र बताता है कि तात्कालिक ढाल—और इसलिए वेग, या एक दिशा की गति में चाल—समय के साथ बदलती है। फिर भी, वक्र पर किसी अंतराल का औसत वेग कुल विस्थापन को बीते समय से भाग देकर मिलता है; एक दिशा की गति में औसत चाल कुल दूरी को कुल समय से भाग देकर मिलती है। पहले अक्ष पढ़ें।. झुकी सीधी स्थिति–समय रेखा की ढाल स्थिर होती है और वेग एकसमान; वक्र की ढाल बदलती है, इसलिए वेग बदलता है। दो चिह्नित क्षणों के बीच secant ढाल Δस्थिति/Δसमय औसत वेग देती है। पाठ्यपुस्तक उदाहरण में 2 s पर स्थिति 40 m और 4 s पर 80 m है, इसलिए v̄ = (80…"
+    },
+    "rx/c9_motion_4_7_velocity_time_graph.webp|c9_motion/4.7": {
+      "en": "Velocity-time graphs. The shaded area under the line is the displacement and its slope is the acceleration. Three kinds of line on a velocity-time graph, and the shaded area is the pin that ties all of them to distance. A flat line means speed is not changing, and the rectangle under it is the displacement. A rising line means acceleration, and the triangle added under it is the extra displacement that acceleration bought. A falling line. A velocity-time graph plots velocity against time; this chapter’s examples are for straight-line motion in one direction. The slope Δv/Δt gives average acceleration; a horizontal line means constant velocity and zero acceleration. The signed area between the graph and time axis over an interval gives displacement; for motion that continues in one direction, its magnitude is distance. In the source graphs, velocity remains…",
+      "hi": "वेग-समय आलेख. रेखा के नीचे छायांकित क्षेत्र विस्थापन है और उसकी ढाल त्वरण है।. वेग-समय ग्राफ़ पर तीन प्रकार की रेखाएँ, और छायांकित क्षेत्रफल वह चिह्न है जो सबको दूरी से जोड़ता है। सपाट रेखा का अर्थ है चाल नहीं बदल रही, और उसके नीचे का आयत विस्थापन है। चढ़ती रेखा का अर्थ त्वरण, और उसके नीचे जुड़ता त्रिभुज वह अतिरिक्त विस्थापन है जो त्वरण ने दिया। गिरती रेखा का अर्थ मंदन, और।. वेग-समय आलेख समय के साथ वेग दिखाता है; इस अध्याय के उदाहरण सरल रेखा में एक दिशा की गति के हैं। ढाल Δv/Δt औसत त्वरण देती है; क्षैतिज रेखा स्थिर वेग और शून्य त्वरण दिखाती है। किसी अंतराल में आलेख और समय-अक्ष के बीच का चिह्नित क्षेत्रफल विस्थापन देता है; वस्तु एक दिशा में चलती रहे तो इसका परिमाण दूरी है। स्रोत के आलेखों में वेग धनात्मक रहता है, इसलिए शून्य की ओर गिरती रेखा घटती चाल बताती है। यदि वेग ऋणात्मक भी हो सकता है, तो केवल ऋणात्मक ढाल से चाल बढ़ने या घटने का पता नहीं चलता; वेग और त्वरण की…"
+    },
+    "rx/c9_motion_4_7_velocity_time_graph.webp|c9_motion/4.17": {
+      "en": "Velocity–time graph shapes: steady, speeding up and slowing down. The retained velocity–time plate compares flat, rising and falling traces; its slopes are schematic, while the source table gives the numerical values. Three kinds of line on a velocity-time graph, and the shaded area is the pin that ties all of them to distance. A flat line means speed is not changing, and the rectangle under it is the displacement. A rising line means acceleration, and the triangle added under it is the extra displacement that acceleration bought. A falling line. A velocity–time graph shows velocity at each instant. The source compares a horizontal 20 m/s trace with a car whose velocity rises by 2.5 m/s every 5 s and another whose positive velocity falls by 2.5 m/s every 5 s. The rising straight line has constant positive acceleration +0.5 m/s²; the falling line has −0.5 m/s²; the…",
+      "hi": "वेग–समय आलेख के रूप: स्थिर, तेज़ और धीमी गति. रखा गया वेग–समय चित्र क्षैतिज, चढ़ती और गिरती रेखाएँ तुलना करता है; ढालें सांकेतिक हैं, संख्याएँ स्रोत-तालिका में हैं।. वेग-समय ग्राफ़ पर तीन प्रकार की रेखाएँ, और छायांकित क्षेत्रफल वह चिह्न है जो सबको दूरी से जोड़ता है। सपाट रेखा का अर्थ है चाल नहीं बदल रही, और उसके नीचे का आयत विस्थापन है। चढ़ती रेखा का अर्थ त्वरण, और उसके नीचे जुड़ता त्रिभुज वह अतिरिक्त विस्थापन है जो त्वरण ने दिया। गिरती रेखा का अर्थ मंदन, और।. वेग–समय आलेख हर क्षण का वेग दिखाता है। स्रोत 20 m/s की क्षैतिज रेखा, हर 5 s में 2.5 m/s बढ़ते वेग वाली कार और हर 5 s में 2.5 m/s घटते धनात्मक वेग वाली कार की तुलना करता है। चढ़ती सीधी रेखा का स्थिर धनात्मक त्वरण +0.5 m/s² है; गिरती रेखा का −0.5 m/s²; क्षैतिज रेखा का त्वरण शून्य है।"
+    },
+    "rx/c9_motion_4_7_velocity_time_graph.webp|c9_motion/4.18": {
+      "en": "Velocity–time skills: gradient and signed area. The velocity–time plate shades the region beneath its schematic trace; the lesson works the 120-m rectangle and 75-m trapezium numerically. Three kinds of line on a velocity-time graph, and the shaded area is the pin that ties all of them to distance. A flat line means speed is not changing, and the rectangle under it is the displacement. A rising line means acceleration, and the triangle added under it is the extra displacement that acceleration bought. A falling line. The slope of a velocity–time graph, Δv/Δt, is average acceleration. Its signed area over a time interval is displacement. For a constant 20 m/s over 6 s, the rectangle gives 20 × 6 = 120 m. For the textbook rising line from 5 to 10 m/s over 10 s, split the trapezium into a 5 × 10 rectangle (50 m) and a triangle ½ × 10 × 5 (25 m): displacement is 75 m.",
+      "hi": "वेग–समय कौशल: ढाल और चिह्नित क्षेत्रफल. वेग–समय चित्र सांकेतिक रेखा के नीचे क्षेत्र छायांकित करता है; पाठ में 120-m आयत और 75-m समलम्ब की गणना है।. वेग-समय ग्राफ़ पर तीन प्रकार की रेखाएँ, और छायांकित क्षेत्रफल वह चिह्न है जो सबको दूरी से जोड़ता है। सपाट रेखा का अर्थ है चाल नहीं बदल रही, और उसके नीचे का आयत विस्थापन है। चढ़ती रेखा का अर्थ त्वरण, और उसके नीचे जुड़ता त्रिभुज वह अतिरिक्त विस्थापन है जो त्वरण ने दिया। गिरती रेखा का अर्थ मंदन, और।. वेग–समय आलेख की ढाल Δv/Δt औसत त्वरण है। किसी समयांतराल में उसका चिह्नित क्षेत्रफल विस्थापन देता है। 6 s तक स्थिर 20 m/s पर आयत 20 × 6 = 120 m देता है। 10 s में 5 से 10 m/s तक बढ़ती पाठ्यपुस्तक रेखा के समलम्ब को 5 × 10 आयत (50 m) और ½ × 10 × 5 त्रिभुज (25 m) में बाँटें: विस्थापन 75 m है।"
+    },
+    "rx/c9_motion_4_7_velocity_time_graph.webp|c9_motion/4.21": {
+      "en": "Exercises 6–10: graph evidence and stopping distance. The graph plate supports slope and area reading; answers for Exercises 8–10 use the source values and stated constant-acceleration assumptions. Three kinds of line on a velocity-time graph, and the shaded area is the pin that ties all of them to distance. A flat line means speed is not changing, and the rectangle under it is the displacement. A rising line means acceleration, and the triangle added under it is the extra displacement that acceleration bought. A falling line. Exercise 6 asks whether the objects in Fig. 4.27 ever have equal velocity. Compare the slopes of their position–time lines: both are straight but have different slopes, so their meeting at 5 s marks equal position, not equal velocity. In Fig. 4.28 for Exercise 7, both traces rise from the same start to the same finish without reversing.…",
+      "hi": "अभ्यास 6–10: आलेख-प्रमाण और रुकने की दूरी. आलेख-चित्र ढाल और क्षेत्रफल पढ़ने में सहायक है; प्रश्न 8–10 के उत्तर स्रोत-आँकड़ों और दी गई स्थिर-त्वरण मान्यताओं पर आधारित हैं।. वेग-समय ग्राफ़ पर तीन प्रकार की रेखाएँ, और छायांकित क्षेत्रफल वह चिह्न है जो सबको दूरी से जोड़ता है। सपाट रेखा का अर्थ है चाल नहीं बदल रही, और उसके नीचे का आयत विस्थापन है। चढ़ती रेखा का अर्थ त्वरण, और उसके नीचे जुड़ता त्रिभुज वह अतिरिक्त विस्थापन है जो त्वरण ने दिया। गिरती रेखा का अर्थ मंदन, और।. प्रश्न 6 पूछता है कि चित्र 4.27 के पिंडों का वेग कभी बराबर है या नहीं। उनकी स्थिति–समय रेखाओं की ढाल तुलना करें: दोनों सीधी हैं पर ढाल अलग है; 5 s पर मिलना समान स्थिति बताता है, समान वेग नहीं। प्रश्न 7 के चित्र 4.28 में दोनों रेखाएँ समान आरंभ से समान अंत तक बिना दिशा बदले बढ़ती हैं। विकल्प (i) और (ii) सही हैं: औसत वेग बराबर है और इन एक-दिशीय पथों की औसत चाल भी बराबर है।"
+    },
+    "rx/c9_motion_4_7_velocity_time_graph.webp|c9_motion/4.22": {
+      "en": "Exercises 11–16: reference frames, graph areas and a clock hand. The velocity–time plate supports graph-area exercises; the circular plate helps distinguish the clock-hand arc from its straight downward displacement. Three kinds of line on a velocity-time graph, and the shaded area is the pin that ties all of them to distance. A flat line means speed is not changing, and the rectangle under it is the displacement. A rising line means acceleration, and the triangle added under it is the extra displacement that acceleration bought. A falling line. Exercise 11 is frame-dependent: an object on the ground is at rest relative to Earth but moving relative to the Sun. In Exercise 12, read Fig. 4.30 as (t, v) = (0 s, 0), (20 s, 3 m/s), (100 s, 3 m/s), (120 s, 2 m/s). The areas are 30 + 240 + 50 = 320 m displacement; average acceleration is (2 − 0)/120 = 1/60 ≈ 0.0167 m/s².…",
+      "hi": "अभ्यास 11–16: संदर्भ-फ़्रेम, आलेख-क्षेत्रफल और घड़ी की सुई. वेग–समय चित्र आलेख-क्षेत्र अभ्यास में सहायक है; वृत्तीय चित्र घड़ी-सुई के चाप को सीधे नीचे के विस्थापन से अलग करता है।. वेग-समय ग्राफ़ पर तीन प्रकार की रेखाएँ, और छायांकित क्षेत्रफल वह चिह्न है जो सबको दूरी से जोड़ता है। सपाट रेखा का अर्थ है चाल नहीं बदल रही, और उसके नीचे का आयत विस्थापन है। चढ़ती रेखा का अर्थ त्वरण, और उसके नीचे जुड़ता त्रिभुज वह अतिरिक्त विस्थापन है जो त्वरण ने दिया। गिरती रेखा का अर्थ मंदन, और।. प्रश्न 11 संदर्भ पर निर्भर है: भूमि पर रखी वस्तु पृथ्वी के सापेक्ष विराम में और सूर्य के सापेक्ष गतिमान है। प्रश्न 12 में चित्र 4.30 को (t, v) = (0 s, 0), (20 s, 3 m/s), (100 s, 3 m/s), (120 s, 2 m/s) पढ़ें। क्षेत्रफल 30 + 240 + 50 = 320 m विस्थापन देते हैं; औसत त्वरण (2 − 0)/120 = 1/60 ≈ 0.0167 m/s² है। प्रश्न 13 में चित्र 4.31 के नीचे का क्षेत्रफल लेकर धाविका की दूरी लगभग 46 km आँकें।"
+    },
+    "rx/c9_motion_4_8_kinematic_equations.webp|c9_motion/4.8": {
+      "en": "Kinematic equations by graphical method. The three equations are read off one velocity-time diagram — its slope, its area and the eliminated time. The equations are drawn as areas instead of written as symbols, and that is the point of the plate. The rectangle under the velocity line is the displacement the car would cover at its initial velocity alone. The triangle added on top is the extra displacement that acceleration contributed, because the velocity increased steadily from its first value. The car. For straight-line motion with constant acceleration, let u be the velocity at t = 0, v the velocity after time t, a the acceleration and s the displacement. The slope of the velocity-time graph gives v = u + at; its rectangle-and-triangle area gives s = ut + ½at²; eliminating t gives v² = u² + 2as. These equations are valid only when acceleration is constant. For…",
+      "hi": "आलेखी विधि से गति के समीकरण. तीनों समीकरण एक ही वेग-समय आरेख से पढ़े जाते हैं — उसकी ढाल, क्षेत्रफल और हटाया गया समय।. समीकरण यहाँ प्रतीकों में नहीं, क्षेत्रफलों के रूप में बनाए गए हैं, और यही चित्र का मर्म है। वेग रेखा के नीचे का आयत वह विस्थापन है जो कार केवल अपने आरंभिक वेग से तय करती। ऊपर जुड़ता त्रिभुज वह अतिरिक्त विस्थापन है जो त्वरण ने दिया, क्योंकि वेग अपने पहले मान से लगातार बढ़ा।।. स्थिर त्वरण से सरल रेखा में गति के लिए u को t = 0 पर वेग, v को t समय बाद वेग, a को त्वरण और s को विस्थापन मानें। वेग-समय आलेख की ढाल v = u + at देती है; उसके आयत और त्रिभुज का क्षेत्रफल s = ut + ½at² देता है; t हटाने पर v² = u² + 2as मिलता है। ये समीकरण केवल स्थिर त्वरण पर मान्य हैं। दोनों दिशाओं में गति के लिए u, v, a और s के चिह्न उनकी दिशाएँ बताते हैं। स्रोत के ब्रेकिंग उदाहरण में a = −4 m/s² है: 15 m/s से रुकने की दूरी 28.1 m और 30 m/s से 112.5 m है।"
+    },
+    "rx/c9_motion_4_8_kinematic_equations.webp|c9_motion/4.19": {
+      "en": "Derive the three kinematic equations from one graph. The retained equation plate represents the velocity–time slope and area; read the constant-acceleration condition and solved stopping distances in the text. The equations are drawn as areas instead of written as symbols, and that is the point of the plate. The rectangle under the velocity line is the displacement the car would cover at its initial velocity alone. The triangle added on top is the extra displacement that acceleration contributed, because the velocity increased steadily from its first value. The car. For straight-line motion with constant acceleration, define initial velocity u, final velocity v after time t, acceleration a and displacement s. The velocity–time graph’s slope gives v = u + at. Its rectangle of area ut plus the added triangle ½(v − u)t gives s = ut + ½at². Substituting t = (v − u)/a…",
+      "hi": "एक आलेख से गति के तीन समीकरण निकालें. रखा गया समीकरण-चित्र वेग–समय ढाल और क्षेत्रफल दिखाता है; स्थिर-त्वरण शर्त और रुकने की गणनाएँ पाठ में पढ़ें।. समीकरण यहाँ प्रतीकों में नहीं, क्षेत्रफलों के रूप में बनाए गए हैं, और यही चित्र का मर्म है। वेग रेखा के नीचे का आयत वह विस्थापन है जो कार केवल अपने आरंभिक वेग से तय करती। ऊपर जुड़ता त्रिभुज वह अतिरिक्त विस्थापन है जो त्वरण ने दिया, क्योंकि वेग अपने पहले मान से लगातार बढ़ा।।. स्थिर त्वरण वाली सरल रेखीय गति में प्रारंभिक वेग u, t समय बाद अंतिम वेग v, त्वरण a और विस्थापन s लें। वेग–समय आलेख की ढाल v = u + at देती है। उसके ut क्षेत्रफल वाले आयत में ½(v − u)t क्षेत्रफल का त्रिभुज जोड़ने से s = ut + ½at² मिलता है। t = (v − u)/a रखने और समय हटाने पर v² = u² + 2as मिलता है।"
+    },
+    "rx/c9_motion_4_9_circular_motion.webp|c9_motion/4.9": {
+      "en": "Uniform circular motion. At release, the marble’s instantaneous velocity points along the tangent; once it leaves the ring, it no longer follows the circular path. A marble on a ring is moving at a steady speed and still accelerating, and the four pins show why. The marble travels the circle at constant speed, so nothing about its speed changes. The tangent arrow shows the direction it would fly off in if the ring were removed at that instant. The centre and the circular ring are what keep it turning,. Uniform circular motion is motion on a circular path at constant speed. Speed stays constant, but velocity changes because direction changes continuously, so the motion is accelerated. At every point, instantaneous velocity is tangent to the circle and points along the direction of motion. When the ring is lifted from a moving marble, the marble travels in a straight…",
+      "hi": "एकसमान वृत्तीय गति. छूटने के क्षण संगमरमर का तात्कालिक वेग स्पर्शरेखा के अनुदिश होता है; वलय से निकलने पर वह वृत्तीय पथ पर नहीं चलता।. वलय पर घूमती संगमरमरी स्थिर चाल से चल भी रही है और त्वरित भी हो रही है, और चार चिह्न कारण बताते हैं। वह संगमरमरी वृत्त पर नियत चाल से चलती है, अतः उसकी चाल में कुछ नहीं बदलता। स्पर्शरेखा तीर वह दिशा दिखाता है जिसमें वह उसी क्षण उड़ जाती यदि वलय हटा दिया जाए। केंद्र और वलय ही उसे मोड़ते रहते।. एकसमान वृत्तीय गति वह गति है जिसमें वस्तु वृत्तीय पथ पर स्थिर चाल से चलती है। चाल स्थिर रहती है, पर दिशा लगातार बदलने से वेग बदलता है और गति त्वरित होती है। हर बिंदु पर तात्कालिक वेग गति की दिशा वाली स्पर्शरेखा के अनुदिश होता है। चलते संगमरमर से वलय उठाने पर वह उसी स्पर्शरेखा के अनुदिश सीधी रेखा में चलता है। एक चक्कर में 2πR परिधि जितनी दूरी तय कर वस्तु आरंभ पर लौटती है: पूरे चक्कर का विस्थापन और औसत वेग शून्य होते हैं। यदि आवर्तकाल T हो तो एक…"
+    },
+    "rx/c9_motion_4_9_circular_motion.webp|c9_motion/4.23": {
+      "en": "Motion in a plane: circular arc, chord and one revolution. The retained circular-motion plate shows a loop and tangent arrow; its artwork is illustrative rather than a measured circle or scale diagram. A marble on a ring is moving at a steady speed and still accelerating, and the four pins show why. The marble travels the circle at constant speed, so nothing about its speed changes. The tangent arrow shows the direction it would fly off in if the ring were removed at that instant. The centre and the circular ring are what keep it turning,. Motion in a plane has two dimensions; the chapter names overtaking vehicles, a kicked ball and a satellite as examples, then develops uniform circular motion as its focused case. On a circle, the distance from A through B to C is the curved arc, while displacement is the straight chord AC. One full revolution covers circumference…",
+      "hi": "समतल में गति: वृत्तीय चाप, जीवा और एक चक्कर. रखा गया वृत्तीय गति-चित्र पथ और स्पर्शरेखा तीर दिखाता है; कला-चित्रण है, मापित वृत्त या पैमाना नहीं।. वलय पर घूमती संगमरमरी स्थिर चाल से चल भी रही है और त्वरित भी हो रही है, और चार चिह्न कारण बताते हैं। वह संगमरमरी वृत्त पर नियत चाल से चलती है, अतः उसकी चाल में कुछ नहीं बदलता। स्पर्शरेखा तीर वह दिशा दिखाता है जिसमें वह उसी क्षण उड़ जाती यदि वलय हटा दिया जाए। केंद्र और वलय ही उसे मोड़ते रहते।. समतल में गति दो आयामी है; अध्याय आगे निकलते वाहन, किक की गई गेंद और उपग्रह के उदाहरण देकर केन्द्रित रूप में एकसमान वृत्तीय गति विकसित करता है। वृत्त पर A से B होते हुए C तक दूरी वक्र चाप है, जबकि विस्थापन सीधी जीवा AC है। एक पूरा चक्कर 2πR परिधि तय कर आरंभ पर लौटता है, इसलिए उस चक्कर का विस्थापन और औसत वेग शून्य हैं।"
+    },
+    "rx/c9_motion_4_9_circular_motion.webp|c9_motion/4.24": {
+      "en": "Activity 4.5: Tangent velocity and acceleration in a circle. The marble-and-tangent plate matches Activity 4.5; release is an idealised illustration, not a force measurement. A marble on a ring is moving at a steady speed and still accelerating, and the four pins show why. The marble travels the circle at constant speed, so nothing about its speed changes. The tangent arrow shows the direction it would fly off in if the ring were removed at that instant. The centre and the circular ring are what keep it turning,. Place a marble inside a flat adhesive-tape ring and let it move around the inner boundary; predict and then observe its path when the ring is lifted without disturbing the marble. At release it travels straight along the tangent, the direction of its instantaneous velocity at that point. It does not continue around the circle once the boundary is removed.",
+      "hi": "क्रियाकलाप 4.5: वृत्त में स्पर्शरेखीय वेग और त्वरण. संगमरमर-स्पर्शरेखा चित्र क्रियाकलाप 4.5 से मेल खाता है; छूटना आदर्श चित्रण है, बल-मापन नहीं।. वलय पर घूमती संगमरमरी स्थिर चाल से चल भी रही है और त्वरित भी हो रही है, और चार चिह्न कारण बताते हैं। वह संगमरमरी वृत्त पर नियत चाल से चलती है, अतः उसकी चाल में कुछ नहीं बदलता। स्पर्शरेखा तीर वह दिशा दिखाता है जिसमें वह उसी क्षण उड़ जाती यदि वलय हटा दिया जाए। केंद्र और वलय ही उसे मोड़ते रहते।. समतल चिपकने वाले वलय में संगमरमर को भीतरी सीमा पर चलाएँ; संगमरमर को बिना झटका दिए वलय उठाने पर पथ का अनुमान लगाकर देखें। छूटते ही वह स्पर्शरेखा के अनुदिश सीधा चलता है—उस बिंदु पर तात्कालिक वेग की दिशा यही है। सीमा हटने पर वह वृत्त में घूमता नहीं रहता।"
+    },
+    "rx/c9_motion_4_9_circular_motion.webp|c9_motion/4.25": {
+      "en": "The Journey Beyond: rotation, sensors and graph scales. The circular plate anchors the rotating-disc comparison; phone readings and graph-scale tests are learner investigations, not simulated measurements. A marble on a ring is moving at a steady speed and still accelerating, and the four pins show why. The marble travels the circle at constant speed, so nothing about its speed changes. The tangent arrow shows the direction it would fly off in if the ring were removed at that instant. The centre and the circular ring are what keep it turning,. In the source’s spinning-disc activity, place numbers at radius 7 cm and letters at radius 4 cm, then compare their visibility as the disc turns. At the same period T, v = 2πr/T, so the outer marks move 7/4 times as fast as the inner ones. A teacher-facilitated group can compare an accelerometer app’s “without g” readings on…",
+      "hi": "आगे की यात्रा: घूर्णन, संवेदी यंत्र और आलेख-पैमाने. वृत्तीय चित्र घूमती डिस्क की तुलना का आधार है; फ़ोन-पाठ और आलेख-पैमाना जाँच विद्यार्थी-अन्वेषण हैं, सिमुलेटेड मापन नहीं।. वलय पर घूमती संगमरमरी स्थिर चाल से चल भी रही है और त्वरित भी हो रही है, और चार चिह्न कारण बताते हैं। वह संगमरमरी वृत्त पर नियत चाल से चलती है, अतः उसकी चाल में कुछ नहीं बदलता। स्पर्शरेखा तीर वह दिशा दिखाता है जिसमें वह उसी क्षण उड़ जाती यदि वलय हटा दिया जाए। केंद्र और वलय ही उसे मोड़ते रहते।. स्रोत की घूमती-डिस्क गतिविधि में 7 cm त्रिज्या पर अंक और 4 cm पर अक्षर रखकर घूर्णन के दौरान उनकी दृश्यता तुलना करें। समान आवर्तकाल T में v = 2πr/T, इसलिए बाहरी चिह्न भीतरी से 7/4 गुना तेज़ चलते हैं। शिक्षक-सुविधायुक्त समूह फैली हथेली और फर्श पर रखे फ़ोन के accelerometer ऐप के “without g” पाठ तुलना कर दशाएँ और मात्रक लिख सकता है; सूक्ष्म अनैच्छिक गति प्रेक्षण है, निदान नहीं।"
+    },
+    "rx/c9_motion_4_8_kinematic_equations.webp|c9_motion/4.20": {
+      "en": "Exercises 1–5: journeys, direction change and braking. Companion plates separate the distance/displacement round trips from the constant-acceleration graphs; the home/shop and floor paths remain text problems, not diagrams to scale. The equations are drawn as areas instead of written as symbols, and that is the point of the plate. The rectangle under the velocity line is the displacement the car would cover at its initial velocity alone. The triangle added on top is the extra displacement that acceleration contributed, because the velocity increased steadily from its first value. The car. Work Exercises 1–5 by writing path length and net position change separately before choosing an equation. In Exercise 1, the 250-m shop trip is made twice out and twice homeward: total distance 1,000 m, displacement zero. In Exercise 2, reaching the fourth floor (12 m) and…",
+      "hi": "अभ्यास 1–5: यात्राएँ, दिशा-परिवर्तन और ब्रेक लगना. सहायक चित्र वापसी-यात्राओं की दूरी/विस्थापन को स्थिर-त्वरण आलेखों से अलग दिखाते हैं; घर-दुकान और मंज़िल के पथ पाठ-प्रश्न हैं, मापानुसार चित्र नहीं।. समीकरण यहाँ प्रतीकों में नहीं, क्षेत्रफलों के रूप में बनाए गए हैं, और यही चित्र का मर्म है। वेग रेखा के नीचे का आयत वह विस्थापन है जो कार केवल अपने आरंभिक वेग से तय करती। ऊपर जुड़ता त्रिभुज वह अतिरिक्त विस्थापन है जो त्वरण ने दिया, क्योंकि वेग अपने पहले मान से लगातार बढ़ा।।. अभ्यास 1–5 में समीकरण चुनने से पहले पथ-लंबाई और स्थिति में कुल परिवर्तन अलग लिखें। प्रश्न 1 में 250-m दुकान-यात्रा दो बार जाना और दो बार लौटना है: कुल दूरी 1,000 m, विस्थापन शून्य। प्रश्न 2 में चौथी मंज़िल (12 m) तक जाकर दूसरी मंज़िल (6 m) लौटने पर दूरी 18 m और विस्थापन +6 m है। मोड़ पर दिशा बदलने से स्थिर चाल वाली स्कूटर भी त्वरित हो सकती है।"
+    },
+    "rx/c9_motion_4_6_distance_time_graph.webp|c9_motion/4.21": {
+      "en": "Exercises 6–10: graph evidence and stopping distance. The position-time plate supports Figs. 4.27–4.28, while the velocity-time plate supports the staged-speed and stopping calculations; read each source graph from its own axes. Two lines on one set of axes, and the fourth pin carries the comparison. On a position–time graph, a straight line has constant slope (horizontal if the object is at rest), so velocity is constant; on a distance–time graph it indicates uniform speed. A curve means the instantaneous slope—and therefore velocity, or speed for one-direction motion—changes with time. But a curved graph still yields average velocity over an interval from net displacement divided by elapsed time; for one-direction motion, average speed is total distance divided by total time. Read the axes first.",
+      "hi": "अभ्यास 6–10: आलेख-प्रमाण और रुकने की दूरी. स्थिति–समय चित्र 4.27–4.28 के लिए और वेग–समय चित्र चरणबद्ध चाल तथा रुकने की गणनाओं के लिए है; प्रत्येक स्रोत-आलेख को उसके अपने अक्षों से पढ़ें।. एक ही अक्षों पर दो रेखाएँ, और चौथा चिह्न तुलना स्पष्ट करता है। स्थिति–समय आलेख पर सीधी रेखा की स्थिर ढाल स्थिर वेग दिखाती है (क्षैतिज रेखा विराम दर्शाती है); दूरी–समय आलेख पर यह एकसमान चाल दिखाती है। वक्र बताता है कि तात्कालिक ढाल—और इसलिए वेग, या एक दिशा की गति में चाल—समय के साथ बदलती है। फिर भी, वक्र पर किसी अंतराल का औसत वेग कुल विस्थापन को बीते समय से भाग देकर मिलता है; एक दिशा की गति में औसत चाल कुल दूरी को कुल समय से भाग देकर मिलती है। पहले अक्ष पढ़ें।. प्रश्न 6 पूछता है कि चित्र 4.27 के पिंडों का वेग कभी बराबर है या नहीं। उनकी स्थिति–समय रेखाओं की ढाल तुलना करें: दोनों सीधी हैं पर ढाल अलग है; 5 s पर मिलना समान स्थिति बताता है, समान वेग नहीं। प्रश्न 7 के चित्र 4.28 में दोनों…"
+    },
+    "rx/c9_motion_4_9_circular_motion.webp|c9_motion/4.22": {
+      "en": "Exercises 11–16: reference frames, graph areas and a clock hand. The velocity-time plate supports graph areas in questions 12–15; the circular-motion plate is a visual companion for the minute-hand arc, while question 11’s reference-frame distinction is explained in text. A marble on a ring is moving at a steady speed and still accelerating, and the four pins show why. The marble travels the circle at constant speed, so nothing about its speed changes. The tangent arrow shows the direction it would fly off in if the ring were removed at that instant. The centre and the circular ring are what keep it turning,. Exercise 11 is frame-dependent: an object on the ground is at rest relative to Earth but moving relative to the Sun. In Exercise 12, read Fig. 4.30 as (t, v) = (0 s, 0), (20 s, 3 m/s), (100 s, 3 m/s), (120 s, 2 m/s). The areas are 30 + 240 + 50 = 320 m…",
+      "hi": "अभ्यास 11–16: संदर्भ-फ़्रेम, आलेख-क्षेत्रफल और घड़ी की सुई. वेग–समय चित्र प्रश्न 12–15 के क्षेत्रफल के लिए है; वृत्तीय-गति चित्र मिनट-सुई के चाप का दृश्य साथी है, जबकि प्रश्न 11 का संदर्भ-फ़्रेम अंतर पाठ में समझाया है।. वलय पर घूमती संगमरमरी स्थिर चाल से चल भी रही है और त्वरित भी हो रही है, और चार चिह्न कारण बताते हैं। वह संगमरमरी वृत्त पर नियत चाल से चलती है, अतः उसकी चाल में कुछ नहीं बदलता। स्पर्शरेखा तीर वह दिशा दिखाता है जिसमें वह उसी क्षण उड़ जाती यदि वलय हटा दिया जाए। केंद्र और वलय ही उसे मोड़ते रहते।. प्रश्न 11 संदर्भ पर निर्भर है: भूमि पर रखी वस्तु पृथ्वी के सापेक्ष विराम में और सूर्य के सापेक्ष गतिमान है। प्रश्न 12 में चित्र 4.30 को (t, v) = (0 s, 0), (20 s, 3 m/s), (100 s, 3 m/s), (120 s, 2 m/s) पढ़ें। क्षेत्रफल 30 + 240 + 50 = 320 m विस्थापन देते हैं; औसत त्वरण (2 − 0)/120 = 1/60 ≈ 0.0167 m/s² है। प्रश्न 13 में चित्र 4.31 के नीचे का क्षेत्रफल लेकर धाविका…"
     },
     "rx/c9_tissues_3_1_cell_to_tissue.webp|c9_tissues/3.1": {
       "en": "What a tissue is. Each arrow moves one level up: cell → tissue → organ → system, the hierarchy that divides labour. The four pins follow organisation from one cell to an organ system. A single cell has its own nucleus and boundary; similar cells joined edge to edge form a tissue sheet. Different tissues then cooperate in an organ, and related organs coordinate in an organ system, increasing division of labour at every level. A tissue is a group of cells of similar structure and function that work together to perform one specific job. Cells first specialise, then group into tissues, organs and organ systems — a division of labour that makes the body far more efficient than a single cell could be. Plant and animal tissues differ because of their needs: plants have rigid cell walls, cannot move, and make their own food by photosynthesis, so they build stiff…",
@@ -9732,6 +9975,240 @@
         "y": 14
       }
     ],
+    "rx/c9_mixtures_5_11_choose_separation.webp": [
+      {
+        "anchor_x": 710,
+        "anchor_y": 700,
+        "en": "Sample jars",
+        "hi": "नमूना-पात्र",
+        "info_en": "The jars invite comparison of different solid samples; their compositions are not labelled or measured.",
+        "info_hi": "पात्र अलग ठोस नमूनों की तुलना के लिए हैं; उनका संघटन न तो लिखा है, न मापा गया है।"
+      },
+      {
+        "anchor_x": 930,
+        "anchor_y": 790,
+        "en": "Bar magnet",
+        "hi": "छड़-चुंबक",
+        "info_en": "A magnet can test whether a component such as iron filings is attracted.",
+        "info_hi": "चुंबक जाँच सकता है कि लौह-चूर्ण जैसा कोई घटक आकर्षित होता है या नहीं।"
+      },
+      {
+        "anchor_x": 1010,
+        "anchor_y": 380,
+        "en": "Teacher-guided comparison",
+        "hi": "शिक्षक के साथ तुलना",
+        "info_en": "The learners inspect the samples before selecting a suitable separation method.",
+        "info_hi": "विद्यार्थी उपयुक्त पृथक्करण-विधि चुनने से पहले नमूनों का निरीक्षण करते हैं।"
+      }
+    ],
+    "rx/c9_mixtures_5_12_saturated_solution.webp": [
+      {
+        "anchor_x": 875,
+        "anchor_y": 570,
+        "en": "Stirring rod",
+        "hi": "हिलाने की काँच-छड़",
+        "info_en": "Stirring helps bring the solute and solvent into contact; it does not necessarily raise the final solubility.",
+        "info_hi": "हिलाने से विलेय और विलायक का संपर्क बढ़ता है; इससे अंतिम विलेयता आवश्यक नहीं कि बढ़े।"
+      },
+      {
+        "anchor_x": 930,
+        "anchor_y": 720,
+        "en": "Beaker solution",
+        "hi": "बीकर का विलयन",
+        "info_en": "The liquid is shown as an illustrative solution, with no stated concentration.",
+        "info_hi": "द्रव उदाहरणात्मक विलयन है; इसकी सांद्रता नहीं बताई गई है।"
+      },
+      {
+        "anchor_x": 910,
+        "anchor_y": 820,
+        "en": "Undissolved material",
+        "hi": "अघुला ठोस",
+        "info_en": "Remaining solid can suggest saturation after enough time at a fixed temperature.",
+        "info_hi": "स्थिर ताप पर पर्याप्त समय बाद बचा ठोस संतृप्ति का संकेत हो सकता है।"
+      }
+    ],
+    "rx/c9_mixtures_5_13_concentration_measurement.webp": [
+      {
+        "anchor_x": 430,
+        "anchor_y": 780,
+        "en": "Digital balance",
+        "hi": "डिजिटल तुला",
+        "info_en": "The balance is used to measure mass; the display is not a recorded numerical result here.",
+        "info_hi": "तुला द्रव्यमान मापती है; यहाँ डिस्प्ले का कोई संख्यात्मक परिणाम दर्ज नहीं है।"
+      },
+      {
+        "anchor_x": 880,
+        "anchor_y": 710,
+        "en": "Graduated cylinder",
+        "hi": "अंशांकित मापक-सिलिंडर",
+        "info_en": "Graduated glassware measures volume when read at eye level.",
+        "info_hi": "अंशांकित काँच-पात्र में आयतन आँख के स्तर पर पढ़कर मापा जाता है।"
+      },
+      {
+        "anchor_x": 1280,
+        "anchor_y": 760,
+        "en": "Solution flasks",
+        "hi": "विलयन-फ्लास्क",
+        "info_en": "The flasks hold illustrative solutions; their colours do not encode a concentration value.",
+        "info_hi": "फ्लास्क उदाहरणात्मक विलयन रखते हैं; उनका रंग सांद्रता का मान नहीं बताता।"
+      }
+    ],
+    "rx/c9_mixtures_5_14_trace_dilution.webp": [
+      {
+        "anchor_x": 500,
+        "anchor_y": 730,
+        "en": "Starting solution",
+        "hi": "प्रारंभिक विलयन",
+        "info_en": "The first flask represents the more concentrated starting sample in this qualitative sequence.",
+        "info_hi": "इस गुणात्मक क्रम में पहला फ्लास्क अधिक सान्द्र शुरुआती नमूना दर्शाता है।"
+      },
+      {
+        "anchor_x": 870,
+        "anchor_y": 390,
+        "en": "Transfer pipette",
+        "hi": "स्थानांतरण पिपेट",
+        "info_en": "A measured aliquot can be transferred before adding solvent for a dilution.",
+        "info_hi": "तनुकरण में विलायक जोड़ने से पहले मापा हुआ भाग पिपेट से लिया जा सकता है।"
+      },
+      {
+        "anchor_x": 1190,
+        "anchor_y": 760,
+        "en": "Dilution series",
+        "hi": "तनुकरण-क्रम",
+        "info_en": "Paler colour suggests dilution but does not give an exact concentration.",
+        "info_hi": "हल्का रंग तनुकरण का संकेत देता है, पर सटीक सांद्रता नहीं बताता।"
+      }
+    ],
+    "rx/c9_mixtures_5_15_winnowing_sieving.webp": [
+      {
+        "anchor_x": 1030,
+        "anchor_y": 460,
+        "en": "Winnowing basket",
+        "hi": "फटकने की टोकरी",
+        "info_en": "Moving the tray helps air carry lighter chaff farther than heavier grain.",
+        "info_hi": "टोकरी को हिलाने से हवा हल्की भूसी को भारी दाने से अधिक दूर ले जाती है।"
+      },
+      {
+        "anchor_x": 520,
+        "anchor_y": 790,
+        "en": "Grain and chaff",
+        "hi": "अनाज और भूसी",
+        "info_en": "The mixture contains grain and lighter plant fragments before separation.",
+        "info_hi": "पृथक्करण से पहले मिश्रण में दाना और हल्के पौध-अवशेष हैं।"
+      },
+      {
+        "anchor_x": 1450,
+        "anchor_y": 660,
+        "en": "Airborne chaff",
+        "hi": "हवा में उड़ती भूसी",
+        "info_en": "Lighter chaff is carried farther by moving air in winnowing.",
+        "info_hi": "फटकने में चलती हवा हल्की भूसी को अधिक दूर ले जाती है।"
+      }
+    ],
+    "rx/c9_mixtures_5_16_magnetic_separation.webp": [
+      {
+        "anchor_x": 500,
+        "anchor_y": 530,
+        "en": "Bar magnet",
+        "hi": "छड़-चुंबक",
+        "info_en": "The magnet attracts the iron-rich fraction from the mixture.",
+        "info_hi": "चुंबक मिश्रण से लौह-युक्त अंश को आकर्षित करता है।"
+      },
+      {
+        "anchor_x": 560,
+        "anchor_y": 760,
+        "en": "Iron filings",
+        "hi": "लौह-चूर्ण",
+        "info_en": "The dark particles collected beneath the magnet represent the magnetic fraction.",
+        "info_hi": "चुंबक के नीचे जमा गहरे कण चुंबकीय अंश दर्शाते हैं।"
+      },
+      {
+        "anchor_x": 1080,
+        "anchor_y": 830,
+        "en": "Sand",
+        "hi": "रेत",
+        "info_en": "Ordinary sand remains in the tray when the magnet is used.",
+        "info_hi": "चुंबक चलाने पर साधारण रेत पात्र में रह जाती है।"
+      }
+    ],
+    "rx/c9_mixtures_5_17_separating_funnel.webp": [
+      {
+        "anchor_x": 1020,
+        "anchor_y": 230,
+        "en": "Upper oil layer",
+        "hi": "तेल की ऊपरी परत",
+        "info_en": "In this illustrative oil–water pair, the less-dense oil forms the upper layer.",
+        "info_hi": "इस उदाहरणात्मक तेल-पानी युग्म में कम घना तेल ऊपर की परत बनाता है।"
+      },
+      {
+        "anchor_x": 1030,
+        "anchor_y": 370,
+        "en": "Lower water layer",
+        "hi": "पानी की निचली परत",
+        "info_en": "The denser water layer settles below the oil and drains first.",
+        "info_hi": "अधिक घना पानी तेल के नीचे बैठता है और पहले निकलता है।"
+      },
+      {
+        "anchor_x": 1030,
+        "anchor_y": 500,
+        "en": "Stopcock",
+        "hi": "स्टॉपकॉक",
+        "info_en": "Open carefully and close before the boundary between layers reaches the outlet.",
+        "info_hi": "सावधानी से खोलें और परतों की सीमा निकास तक आने से पहले बंद करें।"
+      }
+    ],
+    "rx/c9_mixtures_5_18_salt_crystallisation.webp": [
+      {
+        "anchor_x": 840,
+        "anchor_y": 790,
+        "en": "Crystal sample",
+        "hi": "क्रिस्टल नमूना",
+        "info_en": "The clear pieces are an illustrative crystal sample; identity and purity are not established.",
+        "info_hi": "साफ़ कण उदाहरणात्मक क्रिस्टल नमूना हैं; पहचान और शुद्धता प्रमाणित नहीं है।"
+      },
+      {
+        "anchor_x": 780,
+        "anchor_y": 840,
+        "en": "Shallow dish",
+        "hi": "उथली तश्तरी",
+        "info_en": "The dish holds crystals for inspection after separation from the remaining solution.",
+        "info_hi": "विलयन से अलग किए गए क्रिस्टलों को देखने के लिए तश्तरी में रखा गया है।"
+      },
+      {
+        "anchor_x": 620,
+        "anchor_y": 330,
+        "en": "Student observation",
+        "hi": "विद्यार्थी का निरीक्षण",
+        "info_en": "The learner examines the recovered solid rather than measuring a stated yield.",
+        "info_hi": "विद्यार्थी प्राप्त ठोस देख रहा है, कोई बताई हुई उपज नहीं माप रहा।"
+      }
+    ],
+    "rx/c9_mixtures_5_19_simple_distillation.webp": [
+      {
+        "anchor_x": 390,
+        "anchor_y": 680,
+        "en": "Boiling flask",
+        "hi": "उबलने का फ्लास्क",
+        "info_en": "The mixture is heated in the flask so its volatile liquid forms vapour.",
+        "info_hi": "फ्लास्क में मिश्रण गर्म करने से वाष्पशील द्रव वाष्प बनता है।"
+      },
+      {
+        "anchor_x": 830,
+        "anchor_y": 460,
+        "en": "Condenser",
+        "hi": "संघनित्र",
+        "info_en": "Cooling changes vapour back into liquid as it travels through the condenser.",
+        "info_hi": "संघनित्र से गुजरते समय शीतलन वाष्प को फिर द्रव बनाता है।"
+      },
+      {
+        "anchor_x": 1230,
+        "anchor_y": 810,
+        "en": "Distillate receiver",
+        "hi": "आसव-ग्राही पात्र",
+        "info_en": "The receiver collects the condensed liquid separately from the flask contents.",
+        "info_hi": "ग्राही पात्र संघनित द्रव को फ्लास्क की सामग्री से अलग एकत्र करता है।"
+      }
+    ],
     "rx/c9_mixtures_5_1_three_beakers.webp": [
       {
         "anchor_x": 350,
@@ -9780,6 +10257,32 @@
         "w": 250,
         "x": 788,
         "y": 14
+      }
+    ],
+    "rx/c9_mixtures_5_20_separation_sequence.webp": [
+      {
+        "anchor_x": 400,
+        "anchor_y": 660,
+        "en": "Magnetic separation",
+        "hi": "चुंबकीय पृथक्करण",
+        "info_en": "The magnet removes the iron-rich fraction before water is added.",
+        "info_hi": "पानी डालने से पहले चुंबक लौह-युक्त अंश हटाता है।"
+      },
+      {
+        "anchor_x": 940,
+        "anchor_y": 590,
+        "en": "Filtration setup",
+        "hi": "छानने की व्यवस्था",
+        "info_en": "Filtering retains insoluble sand while salt solution passes through.",
+        "info_hi": "छानने पर अघुलनशील रेत रुकती है और नमक-विलयन निकलता है।"
+      },
+      {
+        "anchor_x": 1450,
+        "anchor_y": 800,
+        "en": "Solid recovery",
+        "hi": "ठोस की पुनर्प्राप्ति",
+        "info_en": "Evaporation or crystallisation can recover salt from the filtrate.",
+        "info_hi": "निस्पंद से वाष्पन या क्रिस्टलीकरण द्वारा नमक प्राप्त किया जा सकता है।"
       }
     ],
     "rx/c9_mixtures_5_2_solution.webp": [
@@ -28756,7 +29259,7 @@
       "NCERT Exploration Grade 9 Science Ch. 3 pp. 28-47 — verified Drive PDF (authoring/tissues_source/pdf_verification.json)",
       "36 historical Tissues NCERT mirror records; extracted files deleted and source/page/right-status evidence retained as text in authoring/tissues_source/asset_sources.json and license_verification.json"
     ],
-    "visualPolicy": "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate curated subject mapping and bilingual roles. Across all batches: 47 accepted AI candidates, 19 tracked SVG candidates, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed legacy Tissues plates. Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ",
+    "visualPolicy": "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate curated subject mapping and bilingual roles. Across all batches: 57 accepted AI candidates (including ten Indian-context Class IX mixtures plates), 19 tracked SVG candidates, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed legacy Tissues plates. Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ",
     "originalBatches": [
       "authoring/tissues_reference_batch1.json",
       "authoring/tissues_reference_batch2.json",
@@ -28768,7 +29271,8 @@
       "authoring/tissues_visual_upgrade_004_ai.json",
       "authoring/tissues_visual_upgrade_005_ai.json",
       "authoring/tissues_visual_upgrade_006_ai.json",
-      "authoring/tissues_visual_upgrade_007_ai.json"
+      "authoring/tissues_visual_upgrade_007_ai.json",
+      "authoring/c9_mixtures_batch_001_ai.json"
     ]
   },
   "plateMeta": {
@@ -29659,6 +30163,213 @@
       "prelabeled": false,
       "labelMode": "external-arrows-v1"
     },
+    "rx/c9_mixtures_5_11_choose_separation.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "method_selection_lab",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_11_choose_separation_method.png",
+      "sourceMasterSha256": "79d1a57b451cc50f51c58ef020c206249d608dadb4b4eb0ee013ef8c245020e8",
+      "decodedRgbSha256": "e293308f50ba7b84fc5bb5f14efb6b0ddb327a1009ee9ea8ad78d77f6c3d32b3",
+      "decodedRgbaSha256": "ddd6ef41acd830f1cdd3abceae886cac97b31c216851afe4ed48efa8c6feb8dc",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/c9_mixtures_5_12_saturated_solution.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "saturated_solution_stirring",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_12_saturated_solution.png",
+      "sourceMasterSha256": "e7994ec8bdc30c00d2ffe533ba528182029d443caca6f376a6fde88c741cd1c9",
+      "decodedRgbSha256": "7feea226a6665d81041e3242645765a2055c350202a21ca34e49a4a4fd4dabed",
+      "decodedRgbaSha256": "e8b422c04877f7fbec133c9609cc9532d8e8adb452672881a5ad11d718a644ca",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/c9_mixtures_5_13_concentration_measurement.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "concentration_measurement",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_13_concentration_measurement.png",
+      "sourceMasterSha256": "6f82e912c942dc9c8cc9839b8914b4df03b18d3a55b3889d15b14ae35bdeb10a",
+      "decodedRgbSha256": "346c37d440400c3b007b766f60e79449db4874f292f54f5a52daa82b97498548",
+      "decodedRgbaSha256": "e91748e0ad04fa5ef612feb1e34248959302c43cbfdd2c556196cea688cda9c0",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/c9_mixtures_5_14_trace_dilution.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "serial_dilution_flasks",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_14_trace_concentration_dilution.png",
+      "sourceMasterSha256": "0d5d0aa57fa6139c1b9e1d1477ab29fe99bc22616f50767e65de4f4a91ff5228",
+      "decodedRgbSha256": "0bb84ef82d50832bbf9173c70dd955502a31df9377ed7176a0ee3a70b1aedae7",
+      "decodedRgbaSha256": "b5a9af133941fbf9b42f288c01f5e754f022983ebd557a67366ecff81ccf6274",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/c9_mixtures_5_15_winnowing_sieving.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "indian_grain_winnowing_sieving",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_15_winnowing_sieving_indian_grain.png",
+      "sourceMasterSha256": "13efd8cb444a2759fe3cf120a2a6bced2481fac98295fd28fd7b1ac23aa90880",
+      "decodedRgbSha256": "8329e9cd7768d87f4dc5336f25c7efdc54c09e6737f6110fc847d874d5fa4ecb",
+      "decodedRgbaSha256": "0dbb851f1cb5b4665801d60143b24a8f27b8e03b11093325effb0ebdf271bdd7",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/c9_mixtures_5_16_magnetic_separation.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "iron_filings_magnetic_separation",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_16_magnetic_separation.png",
+      "sourceMasterSha256": "220eebc14ade7a44588a0415585cfe415a455a2ca78d85e1784f6dac0982b560",
+      "decodedRgbSha256": "82be439a6235c8e902397812090b7b90b22e4a6108b3cb50669cb19f41614dc8",
+      "decodedRgbaSha256": "08e58811e848f7c80322aa2e8ae2cff687347db188f3945b1f544e39217f7d45",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/c9_mixtures_5_17_separating_funnel.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "oil_water_separating_funnel",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_17_separating_funnel_oil_water.png",
+      "sourceMasterSha256": "b34ef4aa8b582531ee3d0990a66d88e388e6209138c2a139b2cc7a78a0626637",
+      "decodedRgbSha256": "2bf8aefe50f107382ba54346080556a04cb24a044f0a1a84d885747e27a36347",
+      "decodedRgbaSha256": "73683ce71ab606c2482dca221748cf0c350b989f2b617c3448add39819bbb992",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/c9_mixtures_5_18_salt_crystallisation.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "crystallisation_crystal_sample",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_18_salt_crystallisation.png",
+      "sourceMasterSha256": "3b12e98f2f7060c06aafb3756943e6c6e21561dc43fb4fa862bf2b03473245e1",
+      "decodedRgbSha256": "d04c9f6393062a7b359507980f59c920a15ee158279fcc4fca9ad3595baa8f7e",
+      "decodedRgbaSha256": "4cc40a26531d1cae44820a7a5488fbb4407a46c038d26d6ba78aeff4154a4001",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/c9_mixtures_5_19_simple_distillation.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "simple_distillation_school_lab",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_19_distillation_indian_lab.png",
+      "sourceMasterSha256": "31accc925a954b035185d70d1552737d8e7d6a577c0910967ee359c86c868497",
+      "decodedRgbSha256": "4db202b5345e04d06d24241c89ea4b1c1013ebb2848ab75de6a5e52af1c655de",
+      "decodedRgbaSha256": "76db24af876af327b6ce87314ed8656e4146d1bda64ffc93e0e48c72f145e22e",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
     "rx/c9_mixtures_5_1_three_beakers.webp": {
       "width": 1376,
       "height": 768,
@@ -29667,6 +30378,29 @@
       "labelHeight": 768,
       "prelabeled": false,
       "labelMode": "external-arrows-v1"
+    },
+    "rx/c9_mixtures_5_20_separation_sequence.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-001",
+      "subject": "iron_sand_salt_separation_sequence",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_20_separation_train_indian_students.png",
+      "sourceMasterSha256": "84ca63326034059c8fd74361acc51c66eebd2b3e22504b7654f32f9540103ae2",
+      "decodedRgbSha256": "1644e5a2736b319c3c3a092646365eec9abec731578376367ecf0bac3ac99f73",
+      "decodedRgbaSha256": "d1b72255fc440aec674ecd6bca3613b8198a1464e3f2d1aba71847d8c5f9dc3d",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
     },
     "rx/c9_mixtures_5_2_solution.webp": {
       "width": 1376,

@@ -624,13 +624,109 @@
           "en": "Uniform circular motion",
           "hi": "एकसमान वृत्तीय गति",
           "status": "assessed"
+        },
+        {
+          "id": "4.10",
+          "en": "Position on a signed line: origin, direction and time intervals",
+          "hi": "चिह्नित सरल रेखा पर स्थिति: मूलबिंदु, दिशा और समयांतराल",
+          "status": "assessed"
+        },
+        {
+          "id": "4.11",
+          "en": "Activity 4.1: Trace a straight-line out-and-back path",
+          "hi": "क्रियाकलाप 4.1: सरल रेखा में आगे-पीछे का पथ दर्ज करें",
+          "status": "assessed"
+        },
+        {
+          "id": "4.12",
+          "en": "Example 4.1: Two postmen meet in fifteen days",
+          "hi": "उदाहरण 4.1: दो डाकिये पंद्रह दिन में मिलते हैं",
+          "status": "assessed"
+        },
+        {
+          "id": "4.13",
+          "en": "Average velocity: signed trips and the instant reading",
+          "hi": "औसत वेग: चिह्नित यात्रा और क्षणिक पाठ",
+          "status": "assessed"
+        },
+        {
+          "id": "4.14",
+          "en": "Acceleration in examples: a bus, a test and free fall",
+          "hi": "उदाहरणों में त्वरण: बस, परीक्षण और मुक्त पतन",
+          "status": "assessed"
+        },
+        {
+          "id": "4.15",
+          "en": "Activity 4.3: Plot position–time data with a chosen scale",
+          "hi": "क्रियाकलाप 4.3: चुने पैमाने से स्थिति–समय आँकड़े अंकित करें",
+          "status": "assessed"
+        },
+        {
+          "id": "4.16",
+          "en": "Reading position–time graphs: slope, rest and comparison",
+          "hi": "स्थिति–समय आलेख पढ़ना: ढाल, विराम और तुलना",
+          "status": "assessed"
+        },
+        {
+          "id": "4.17",
+          "en": "Velocity–time graph shapes: steady, speeding up and slowing down",
+          "hi": "वेग–समय आलेख के रूप: स्थिर, तेज़ और धीमी गति",
+          "status": "assessed"
+        },
+        {
+          "id": "4.18",
+          "en": "Velocity–time skills: gradient and signed area",
+          "hi": "वेग–समय कौशल: ढाल और चिह्नित क्षेत्रफल",
+          "status": "assessed"
+        },
+        {
+          "id": "4.19",
+          "en": "Derive the three kinematic equations from one graph",
+          "hi": "एक आलेख से गति के तीन समीकरण निकालें",
+          "status": "assessed"
+        },
+        {
+          "id": "4.20",
+          "en": "Exercises 1–5: journeys, direction change and braking",
+          "hi": "अभ्यास 1–5: यात्राएँ, दिशा-परिवर्तन और ब्रेक लगना",
+          "status": "assessed"
+        },
+        {
+          "id": "4.21",
+          "en": "Exercises 6–10: graph evidence and stopping distance",
+          "hi": "अभ्यास 6–10: आलेख-प्रमाण और रुकने की दूरी",
+          "status": "assessed"
+        },
+        {
+          "id": "4.22",
+          "en": "Exercises 11–16: reference frames, graph areas and a clock hand",
+          "hi": "अभ्यास 11–16: संदर्भ-फ़्रेम, आलेख-क्षेत्रफल और घड़ी की सुई",
+          "status": "assessed"
+        },
+        {
+          "id": "4.23",
+          "en": "Motion in a plane: circular arc, chord and one revolution",
+          "hi": "समतल में गति: वृत्तीय चाप, जीवा और एक चक्कर",
+          "status": "assessed"
+        },
+        {
+          "id": "4.24",
+          "en": "Activity 4.5: Tangent velocity and acceleration in a circle",
+          "hi": "क्रियाकलाप 4.5: वृत्त में स्पर्शरेखीय वेग और त्वरण",
+          "status": "assessed"
+        },
+        {
+          "id": "4.25",
+          "en": "The Journey Beyond: rotation, sensors and graph scales",
+          "hi": "आगे की यात्रा: घूर्णन, संवेदी यंत्र और आलेख-पैमाने",
+          "status": "assessed"
         }
       ]
     },
     "c9_mixtures": {
       "cls": "IX",
       "title": "Exploring Mixtures and their Separation",
-      "source": "NCERT Exploration IX · Ch 5 · pp 72-93",
+      "source": "NCERT Exploration IX · Ch 5 · pp 72-93; Anvexia app-authored extension §§5.11-5.20",
       "sections": [
         {
           "id": "5.1",
@@ -691,6 +787,66 @@
           "en": "Centrifugation and coagulation",
           "hi": "अपकेन्द्रण और स्कंदन",
           "status": "assessed"
+        },
+        {
+          "id": "5.11",
+          "en": "Choose a separation method from the property",
+          "hi": "गुण के आधार पर पृथक्करण-विधि चुनें",
+          "status": "formative"
+        },
+        {
+          "id": "5.12",
+          "en": "Solubility and saturated solutions",
+          "hi": "विलेयता और संतृप्त विलयन",
+          "status": "formative"
+        },
+        {
+          "id": "5.13",
+          "en": "Concentration calculations across units",
+          "hi": "विभिन्न इकाइयों में सांद्रता की गणना",
+          "status": "formative"
+        },
+        {
+          "id": "5.14",
+          "en": "Parts per million and careful dilution",
+          "hi": "प्रति दस लाख भाग और सावधान तनुकरण",
+          "status": "formative"
+        },
+        {
+          "id": "5.15",
+          "en": "Handpicking, sieving and winnowing",
+          "hi": "हाथ से चुनना, चालना और फटकना",
+          "status": "formative"
+        },
+        {
+          "id": "5.16",
+          "en": "Magnetic separation",
+          "hi": "चुंबकीय पृथक्करण",
+          "status": "formative"
+        },
+        {
+          "id": "5.17",
+          "en": "Separating funnel for immiscible liquids",
+          "hi": "अमिश्रणीय द्रवों के लिए पृथक्कारी कीप",
+          "status": "formative"
+        },
+        {
+          "id": "5.18",
+          "en": "Evaporation and crystallisation compared",
+          "hi": "वाष्पन और क्रिस्टलीकरण की तुलना",
+          "status": "formative"
+        },
+        {
+          "id": "5.19",
+          "en": "Simple and fractional distillation",
+          "hi": "सरल और प्रभाजी आसवन",
+          "status": "formative"
+        },
+        {
+          "id": "5.20",
+          "en": "Plan a multi-step separation",
+          "hi": "बहु-चरणीय पृथक्करण की योजना",
+          "status": "formative"
         }
       ]
     },
@@ -2063,9 +2219,9 @@
   },
   "totals": {
     "packs": 27,
-    "spreads": 306,
-    "assessed": 290,
-    "formative": 8,
+    "spreads": 332,
+    "assessed": 306,
+    "formative": 18,
     "archive": 8
   }
 }

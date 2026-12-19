@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * qa/syllabus_smoke.js
- * Headless smoke verification across all 33 chapters, 345 spreads, 29 EVPACK v2
+ * Headless smoke verification across all 33 chapters, 371 spreads, 29 EVPACK v2
  * chapter packs, bilingual strings, Three.js 3D rebuilds, and 296 2D plates.
  */
 const fs = require("fs");
@@ -164,7 +164,8 @@ for (const entry of packList) {
     const bilingualItems = new Set(parsed.quiz.map(q => JSON.stringify([
       q.q_en, q.q_hi, q.options_en, q.options_hi, q.a, q.why_en, q.why_hi
     ])));
-    if (englishStems.size !== parsed.quiz.length || hindiStems.size !== parsed.quiz.length ||
+    if (parsed.sections.length !== 25 || parsed.quiz.length !== 36 ||
+        englishStems.size !== parsed.quiz.length || hindiStems.size !== parsed.quiz.length ||
         bilingualItems.size !== parsed.quiz.length) {
       throw new Error("c9_motion contains repeated bilingual quiz stems or items");
     }
@@ -177,22 +178,23 @@ if (keys.length !== 296) throw new Error("Expected 296 label_data keys, got " + 
 /* The legacy composite JPEGs were removed from disk (2026-12 cleanup); the reader
    shows only assets/2d/rx/ plates, so only the label_data key set is checked. */
 
-if (summary.catalogueCount !== 33 || summary.spreads !== 345 || summary.built3d !== 345) {
+if (summary.catalogueCount !== 33 || summary.spreads !== 371 || summary.built3d !== 371) {
   throw new Error("Unexpected syllabus counts: " + JSON.stringify(summary));
 }
 const syllabusMeta = vm.runInContext(`({
   total: EV_SYLLABUS.total_spreads,
   tissues: EV_SYLLABUS.packs.c9_tissues,
+  packs: EV_SYLLABUS.packs,
   mismatches: Object.entries(EV_SYLLABUS.packs)
     .filter(([id, n]) => !Array.isArray(WORLDS[id]) || WORLDS[id].length !== n)
     .map(([id]) => id)
 })`, ctx);
-if (syllabusMeta.total !== 306 || syllabusMeta.tissues !== 58 || syllabusMeta.mismatches.length) {
+if (syllabusMeta.total !== 332 || syllabusMeta.tissues !== 58 || syllabusMeta.packs.c9_motion !== 25 || syllabusMeta.mismatches.length) {
   throw new Error("EV_SYLLABUS summary drift: " + JSON.stringify(syllabusMeta));
 }
 
 console.log(
   `PASS syllabus_smoke: ${summary.catalogueCount} chapters · ${summary.spreads} spreads · ` +
-  `${summary.built3d}/345 3D scenes rebuilt · ${packList.length} EVPACK v2 files · EV_SYLLABUS 306 generated spreads in sync · ` +
+  `${summary.built3d}/371 3D scenes rebuilt · ${packList.length} EVPACK v2 files · EV_SYLLABUS 332 generated spreads in sync · ` +
   `${keys.length}/296 2D plates verified`
 );

@@ -1,0 +1,814 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "c9-mixtures-visual-batch-001",
+  "chapter": "c9_mixtures",
+  "generator": "Arena image-generation tool; original synthetic visuals for user-directed Class IX Chapter 5 enrichment.",
+  "normalizer": "Pillow RGB conversion and lossless VP8L WebP encoding at generated source dimensions; no crop, resize or upscale.",
+  "qualityPolicyVersion": "photorealistic-generated-v1",
+  "qualityPolicyFile": "authoring/generated_visual_quality_policy.json",
+  "generationBudget": {
+    "userAuthorizedSections": 10,
+    "generatedOutputs": 10,
+    "technicalCandidatesIntegrated": 10,
+    "rejectedLowQuality": 0,
+    "scope": [
+      "5.11",
+      "5.12",
+      "5.13",
+      "5.14",
+      "5.15",
+      "5.16",
+      "5.17",
+      "5.18",
+      "5.19",
+      "5.20"
+    ]
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Generated PNG masters are ignored local review evidence under assets/2d/gen/; shipped lossless WebP bytes and frozen decoded RGB/RGBA hashes are tracked. Fresh-checkout tests verify shipped bytes even when optional PNG masters are absent."
+  },
+  "artDirection": "Ten separate unlabelled photorealistic teaching scenes: Indian school laboratories and one rural Indian grain-cleaning setting. Subjects include method selection, solution saturation, measurement, dilution, grain separation, magnetic separation, separating funnel, crystallisation, distillation and a multi-step separation sequence. No source images, textbook artwork, embedded labels or watermarks were supplied or requested.",
+  "syllabusReference": "Class IX Chapter 5, Exploring Mixtures and their Separation, sections 5.11–5.20 in authoring/syllabus_ix.txt; visual examples are illustrative and carry no measured data.",
+  "nativeDetailPolicy": {
+    "width": 1672,
+    "height": 941,
+    "pixels": 1573352,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "profile": "photorealistic-generated-v1",
+    "profiles": {
+      "real-photo": {
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20
+      }
+    },
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB resized with LANCZOS to 704px display width, converted to L luma, 32px informative tiles, four-neighbour Laplacian variance; real-photo profile floors are separately declared.",
+    "note": "Candidate-resolution assets remain at their native 1672x941 pixels; no upscaling or 4K claim. Per-image detail metrics are screening evidence only, not scientific, teacher, rights or owner approval."
+  },
+  "review": {
+    "agentVisualScreen": "PASS_10_OF_10_SUBJECT_AND_COMPOSITION_CANDIDATES",
+    "technicalScreen": "PASS_10_OF_10_NATIVE_DIMENSION_AND_REAL_PHOTO_DETAIL_GATES",
+    "screenLimitation": "Visual and pixel-detail screening are technical editorial checks only; scientific/teacher, owner and distribution approval remain pending.",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_GENERATED_ASSETS_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "individualImageAnnotationCrosscheck": {
+      "date": "2026-12-13",
+      "reviewer": "Arena agent visual inspection",
+      "result": "PASS_10_OF_10_SUBJECT_FILENAME_AND_BILINGUAL_CONTEXT_MATCHES",
+      "method": "Opened every native WebP separately and cross-checked its visible scene against the candidate filename and subject, target spread, all three bilingual label descriptions/anchors, and the English and Hindi figure study.",
+      "items": [
+        {
+          "id": "5.11",
+          "file": "rx/c9_mixtures_5_11_choose_separation.webp",
+          "result": "MATCH",
+          "note": "Teacher and two learners compare sample jars and glassware beside a bar magnet; labels and method-selection study match."
+        },
+        {
+          "id": "5.12",
+          "file": "rx/c9_mixtures_5_12_saturated_solution.webp",
+          "result": "MATCH",
+          "note": "Student stirs a beaker with pale undissolved material near the bottom; saturation prompt and caveats match."
+        },
+        {
+          "id": "5.13",
+          "file": "rx/c9_mixtures_5_13_concentration_measurement.webp",
+          "result": "MATCH",
+          "note": "Balance, graduated cylinder, sample and solution flasks are visible; the study correctly says no numeric result is shown."
+        },
+        {
+          "id": "5.14",
+          "file": "rx/c9_mixtures_5_14_trace_dilution.webp",
+          "result": "MATCH",
+          "note": "Pipette transfer and progressively paler blue flasks match the qualitative dilution-series labels and study."
+        },
+        {
+          "id": "5.15",
+          "file": "rx/c9_mixtures_5_15_winnowing_sieving.webp",
+          "result": "MATCH",
+          "note": "Rural grain-cleaning scene shows a woven winnowing tray, sieve and airborne chaff; the study distinguishes winnowing from sieving."
+        },
+        {
+          "id": "5.16",
+          "file": "rx/c9_mixtures_5_16_magnetic_separation.webp",
+          "result": "MATCH",
+          "note": "Bar magnet lifts dark particles from pale sand; bilingual labels and magnetic-separation study match."
+        },
+        {
+          "id": "5.17",
+          "file": "rx/c9_mixtures_5_17_separating_funnel.webp",
+          "result": "MATCH",
+          "note": "Separating funnel shows two layers and stopcock with lower layer draining; oil/water is framed as an illustrative example, not identified by colour alone."
+        },
+        {
+          "id": "5.18",
+          "file": "rx/c9_mixtures_5_18_salt_crystallisation.webp",
+          "result": "MATCH",
+          "note": "Student inspects angular crystals in a shallow dish; the annotation and study avoid claiming substance identity or purity."
+        },
+        {
+          "id": "5.19",
+          "file": "rx/c9_mixtures_5_19_simple_distillation.webp",
+          "result": "MATCH",
+          "note": "Heated flask, condenser and receiving vessel are present in a staged simple-distillation classroom scene; safety caveats match."
+        },
+        {
+          "id": "5.20",
+          "file": "rx/c9_mixtures_5_20_separation_sequence.webp",
+          "result": "MATCH",
+          "note": "Magnet, filtration setup and recovered-solid scene are visible together; the study identifies this as an illustrative sequence, not a measured mass balance."
+        }
+      ],
+      "limitations": "This visual pairing check confirms visible subject/context alignment only. It is not independent scientific validation, teacher approval, language approval, rights clearance, owner approval, or distribution clearance; those remain pending."
+    }
+  },
+  "items": [
+    {
+      "id": "5.11",
+      "annotationKey": "mixtures_5_11",
+      "subject": "method_selection_lab",
+      "targetSections": [
+        "5.11"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_11_choose_separation_method.png",
+      "originMasterSha256": "79d1a57b451cc50f51c58ef020c206249d608dadb4b4eb0ee013ef8c245020e8",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3699914,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Teacher and two Indian students compare material jars, glassware and a bar magnet, making this a relevant scene for choosing among physical separation properties. The image suggests inquiry rather than a decision chart and does not show measured outcomes."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 230,
+          "laplacianMedian": 569.4,
+          "laplacianP25": 233.4
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_11_choose_separation_method.png",
+      "masterSha256": "79d1a57b451cc50f51c58ef020c206249d608dadb4b4eb0ee013ef8c245020e8",
+      "activeFile": "rx/c9_mixtures_5_11_choose_separation.webp",
+      "sha256": "1869cdd609f09021162d0db388cd80a4f0c7d64c67b137f083b2b367c29b5d73",
+      "bytes": 1544188,
+      "decodedRgbSha256": "e293308f50ba7b84fc5bb5f14efb6b0ddb327a1009ee9ea8ad78d77f6c3d32b3",
+      "decodedRgbaSha256": "ddd6ef41acd830f1cdd3abceae886cac97b31c216851afe4ed48efa8c6feb8dc",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.12",
+      "annotationKey": "mixtures_5_12",
+      "subject": "saturated_solution_stirring",
+      "targetSections": [
+        "5.12"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_12_saturated_solution.png",
+      "originMasterSha256": "e7994ec8bdc30c00d2ffe533ba528182029d443caca6f376a6fde88c741cd1c9",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3986005,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "An Indian student stirs a beaker; undissolved material remains near the bottom, giving a visual prompt for saturation. The image contains no temperature, composition or solubility measurement."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 237,
+          "laplacianMedian": 131.0,
+          "laplacianP25": 52.6
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_12_saturated_solution.png",
+      "masterSha256": "e7994ec8bdc30c00d2ffe533ba528182029d443caca6f376a6fde88c741cd1c9",
+      "activeFile": "rx/c9_mixtures_5_12_saturated_solution.webp",
+      "sha256": "15b00d3275b9feccd3e9ff8f375e3fdd6f96a102fb3d52517b9f29bbfaaee956",
+      "bytes": 1489890,
+      "decodedRgbSha256": "7feea226a6665d81041e3242645765a2055c350202a21ca34e49a4a4fd4dabed",
+      "decodedRgbaSha256": "e8b422c04877f7fbec133c9609cc9532d8e8adb452672881a5ad11d718a644ca",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.13",
+      "annotationKey": "mixtures_5_13",
+      "subject": "concentration_measurement",
+      "targetSections": [
+        "5.13"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_13_concentration_measurement.png",
+      "originMasterSha256": "6f82e912c942dc9c8cc9839b8914b4df03b18d3a55b3889d15b14ae35bdeb10a",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3595759,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A student weighs a solid and works beside graduated glassware and flasks. No numeric concentration or measured result is shown."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 236,
+          "laplacianMedian": 449.4,
+          "laplacianP25": 54.9
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_13_concentration_measurement.png",
+      "masterSha256": "6f82e912c942dc9c8cc9839b8914b4df03b18d3a55b3889d15b14ae35bdeb10a",
+      "activeFile": "rx/c9_mixtures_5_13_concentration_measurement.webp",
+      "sha256": "98d927a8630afd0d12a22b07d4fad2c7b49379cc3baa5c04015109c1d77d853c",
+      "bytes": 1398390,
+      "decodedRgbSha256": "346c37d440400c3b007b766f60e79449db4874f292f54f5a52daa82b97498548",
+      "decodedRgbaSha256": "e91748e0ad04fa5ef612feb1e34248959302c43cbfdd2c556196cea688cda9c0",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.14",
+      "annotationKey": "mixtures_5_14",
+      "subject": "serial_dilution_flasks",
+      "targetSections": [
+        "5.14"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_14_trace_concentration_dilution.png",
+      "originMasterSha256": "0d5d0aa57fa6139c1b9e1d1477ab29fe99bc22616f50767e65de4f4a91ff5228",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3970753,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A student transfers blue liquid into a row of progressively paler flasks. It reads as a qualitative dilution series, not a calibrated ppm scale."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 243,
+          "laplacianMedian": 388.8,
+          "laplacianP25": 81.1
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_14_trace_concentration_dilution.png",
+      "masterSha256": "0d5d0aa57fa6139c1b9e1d1477ab29fe99bc22616f50767e65de4f4a91ff5228",
+      "activeFile": "rx/c9_mixtures_5_14_trace_dilution.webp",
+      "sha256": "a8b712886b72a22ba7bdbc9c4f4cf34599af566fe78034136c2b7eb3ecbf5abb",
+      "bytes": 1570294,
+      "decodedRgbSha256": "0bb84ef82d50832bbf9173c70dd955502a31df9377ed7176a0ee3a70b1aedae7",
+      "decodedRgbaSha256": "b5a9af133941fbf9b42f288c01f5e754f022983ebd557a67366ecff81ccf6274",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.15",
+      "annotationKey": "mixtures_5_15",
+      "subject": "indian_grain_winnowing_sieving",
+      "targetSections": [
+        "5.15"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_15_winnowing_sieving_indian_grain.png",
+      "originMasterSha256": "13efd8cb444a2759fe3cf120a2a6bced2481fac98295fd28fd7b1ac23aa90880",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 4021318,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A rural Indian grain-cleaning scene shows a woven winnowing tray, a sieve and light chaff carried by air. The image is illustrative, not a yield measurement."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 237,
+          "laplacianMedian": 500.9,
+          "laplacianP25": 109.1
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_15_winnowing_sieving_indian_grain.png",
+      "masterSha256": "13efd8cb444a2759fe3cf120a2a6bced2481fac98295fd28fd7b1ac23aa90880",
+      "activeFile": "rx/c9_mixtures_5_15_winnowing_sieving.webp",
+      "sha256": "d39ca00fad682c2d83ab2c7a9e903a330e39894b20bd88c17dcde08dc574b537",
+      "bytes": 1755100,
+      "decodedRgbSha256": "8329e9cd7768d87f4dc5336f25c7efdc54c09e6737f6110fc847d874d5fa4ecb",
+      "decodedRgbaSha256": "0dbb851f1cb5b4665801d60143b24a8f27b8e03b11093325effb0ebdf271bdd7",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.16",
+      "annotationKey": "mixtures_5_16",
+      "subject": "iron_filings_magnetic_separation",
+      "targetSections": [
+        "5.16"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_16_magnetic_separation.png",
+      "originMasterSha256": "220eebc14ade7a44588a0415585cfe415a455a2ca78d85e1784f6dac0982b560",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3798438,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A teacher and student lift dark iron filings from a tray of pale sand with a bar magnet; the attracted fraction is clear."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 227,
+          "laplacianMedian": 305.0,
+          "laplacianP25": 60.5
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_16_magnetic_separation.png",
+      "masterSha256": "220eebc14ade7a44588a0415585cfe415a455a2ca78d85e1784f6dac0982b560",
+      "activeFile": "rx/c9_mixtures_5_16_magnetic_separation.webp",
+      "sha256": "48d371d4a1f3603cbcd3c013f27388b8efcea23f447794ddbae1db772d4a5ec3",
+      "bytes": 1512278,
+      "decodedRgbSha256": "82be439a6235c8e902397812090b7b90b22e4a6108b3cb50669cb19f41614dc8",
+      "decodedRgbaSha256": "08e58811e848f7c80322aa2e8ae2cff687347db188f3945b1f544e39217f7d45",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.17",
+      "annotationKey": "mixtures_5_17",
+      "subject": "oil_water_separating_funnel",
+      "targetSections": [
+        "5.17"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_17_separating_funnel_oil_water.png",
+      "originMasterSha256": "b34ef4aa8b582531ee3d0990a66d88e388e6209138c2a139b2cc7a78a0626637",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3623436,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A student opens a separating funnel containing two immiscible layers; the visibly denser lower water layer drains first."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 240,
+          "laplacianMedian": 320.1,
+          "laplacianP25": 67.9
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_17_separating_funnel_oil_water.png",
+      "masterSha256": "b34ef4aa8b582531ee3d0990a66d88e388e6209138c2a139b2cc7a78a0626637",
+      "activeFile": "rx/c9_mixtures_5_17_separating_funnel.webp",
+      "sha256": "51ed3a7a87ce932f3130a1452c9ac6dc33718030259b84a2a040000c0b900f56",
+      "bytes": 1435572,
+      "decodedRgbSha256": "2bf8aefe50f107382ba54346080556a04cb24a044f0a1a84d885747e27a36347",
+      "decodedRgbaSha256": "73683ce71ab606c2482dca221748cf0c350b989f2b617c3448add39819bbb992",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.18",
+      "annotationKey": "mixtures_5_18",
+      "subject": "crystallisation_crystal_sample",
+      "targetSections": [
+        "5.18"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_18_salt_crystallisation.png",
+      "originMasterSha256": "3b12e98f2f7060c06aafb3756943e6c6e21561dc43fb4fa862bf2b03473245e1",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3649531,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A student inspects clear crystals in a dish. The image supports a crystallisation discussion but does not certify salt identity or purity."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 235,
+          "laplacianMedian": 286.8,
+          "laplacianP25": 123.1
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_18_salt_crystallisation.png",
+      "masterSha256": "3b12e98f2f7060c06aafb3756943e6c6e21561dc43fb4fa862bf2b03473245e1",
+      "activeFile": "rx/c9_mixtures_5_18_salt_crystallisation.webp",
+      "sha256": "8e698d95dda7cc0615361d959bee39728641a2cbc8e9279de7387f7971680f6d",
+      "bytes": 1495194,
+      "decodedRgbSha256": "d04c9f6393062a7b359507980f59c920a15ee158279fcc4fca9ad3595baa8f7e",
+      "decodedRgbaSha256": "4cc40a26531d1cae44820a7a5488fbb4407a46c038d26d6ba78aeff4154a4001",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.19",
+      "annotationKey": "mixtures_5_19",
+      "subject": "simple_distillation_school_lab",
+      "targetSections": [
+        "5.19"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_19_distillation_indian_lab.png",
+      "originMasterSha256": "31accc925a954b035185d70d1552737d8e7d6a577c0910967ee359c86c868497",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3549660,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "An Indian teacher and student inspect a simple distillation setup with a heated flask, condenser and receiving flask."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 210,
+          "laplacianMedian": 537.9,
+          "laplacianP25": 218.3
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_19_distillation_indian_lab.png",
+      "masterSha256": "31accc925a954b035185d70d1552737d8e7d6a577c0910967ee359c86c868497",
+      "activeFile": "rx/c9_mixtures_5_19_simple_distillation.webp",
+      "sha256": "bae47ffd559fe5c2c388cdaccdc759cb9e825a755e90c761ff2a6fa5375e1912",
+      "bytes": 1537544,
+      "decodedRgbSha256": "4db202b5345e04d06d24241c89ea4b1c1013ebb2848ab75de6a5e52af1c655de",
+      "decodedRgbaSha256": "76db24af876af327b6ce87314ed8656e4146d1bda64ffc93e0e48c72f145e22e",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.20",
+      "annotationKey": "mixtures_5_20",
+      "subject": "iron_sand_salt_separation_sequence",
+      "targetSections": [
+        "5.20"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_001/ch5_20_separation_train_indian_students.png",
+      "originMasterSha256": "84ca63326034059c8fd74361acc51c66eebd2b3e22504b7654f32f9540103ae2",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3834359,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Two Indian students show magnetic separation, filtration and solid recovery at a laboratory bench; the staged sequence is illustrative, not a mass balance."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only; no resizing, crop, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 241,
+          "laplacianMedian": 517.5,
+          "laplacianP25": 187.1
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_001/ch5_20_separation_train_indian_students.png",
+      "masterSha256": "84ca63326034059c8fd74361acc51c66eebd2b3e22504b7654f32f9540103ae2",
+      "activeFile": "rx/c9_mixtures_5_20_separation_sequence.webp",
+      "sha256": "4065885f81503ef647c6859047c23bdbf6d6ebe08aa25dacde12a1bf2188b718",
+      "bytes": 1589528,
+      "decodedRgbSha256": "1644e5a2736b319c3c3a092646365eec9abec731578376367ecf0bac3ac99f73",
+      "decodedRgbaSha256": "d1b72255fc440aec674ecd6bca3613b8198a1464e3f2d1aba71847d8c5f9dc3d",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, exact decoded pixels; no crop, resize, upscale, sharpening or painting."
+    }
+  ]
+}

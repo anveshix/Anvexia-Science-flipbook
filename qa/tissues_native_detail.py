@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducible per-plate native-detail gates for original Tissues candidates.
+"""Reproducible per-plate native-detail gates for original teaching-image candidates.
 
 This is a blur/detail diagnostic, never anatomy or approval evidence. Each batch
 declares its content profile before integration and every plate freezes its own
@@ -29,6 +29,7 @@ BATCH_FILES = (
     "authoring/tissues_visual_upgrade_005_ai.json",
     "authoring/tissues_visual_upgrade_006_ai.json",
     "authoring/tissues_visual_upgrade_007_ai.json",
+    "authoring/c9_mixtures_batch_001_ai.json",
 )
 try:
     import numpy as np
@@ -109,7 +110,7 @@ def main() -> int:
                                "scientificApproval": "PENDING", "teacherApproval": "PENDING",
                                "results": rows}, indent=2) + "\n", encoding="utf-8")
     print(f"PASS tissues_native_detail: {len(rows)}/{len(rows)} candidates meet their declared per-plate "
-          "tile/median/p25 gates; native 1376x768 is NOT genuine 8K; scientific/teacher approval remains PENDING")
+          "tile/median/p25 gates at declared native dimensions; no 4K/8K claim; scientific/teacher approval remains PENDING")
     return 0
 
 

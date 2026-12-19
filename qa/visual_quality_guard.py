@@ -4,7 +4,7 @@
 The frozen baseline prevents silent byte/dimension degradation of every retained
 plate that existed at f81cb2d. Retired/withheld media remain absent from the runtime
 store, with historical rights/review evidence kept as text. New active plates must
-belong to one of eleven reviewed candidate registers: forty-seven AI originals with
+belong to one of twelve reviewed candidate registers: fifty-seven AI originals with
 optional local PNG review masters, or nineteen deterministic SVGs whose vector
 masters are tracked and mandatory. Chromium independently proves decoded RGB/RGBA
 hashes; native-detail gates are declared per plate.
@@ -35,8 +35,9 @@ BATCH_FILES = (
     ("authoring/tissues_visual_upgrade_005_ai.json", 1, 0),
     ("authoring/tissues_visual_upgrade_006_ai.json", 9, 0),
     ("authoring/tissues_visual_upgrade_007_ai.json", 2, 0),
+    ("authoring/c9_mixtures_batch_001_ai.json", 10, 0),
 )
-ORIGINAL_CLASSES = {"cell-direction-original-candidate", "deterministic-svg-original-candidate"}
+ORIGINAL_CLASSES = {"cell-direction-original-candidate", "photographic-original-candidate", "deterministic-svg-original-candidate"}
 DEVA = re.compile(r"[\u0900-\u097f]")
 
 
@@ -139,8 +140,8 @@ def verify(data: dict, read_bytes=None) -> list[str]:
             batches[row["activeFile"]] = batch
         rejected.extend(held)
         deferred_rows.extend(deferred)
-    check(len(candidates) == 66 and len(rejected) == 12 and len(deferred_rows) == 1,
-          "candidate universe must be 66 passes + 12 rejected holds + 1 deferred scope item")
+    check(len(candidates) == 76 and len(rejected) == 12 and len(deferred_rows) == 1,
+          "candidate universe must be 76 passes + 12 rejected holds + 1 deferred scope item")
     new_files = active - set(baseline["files"])
     check(new_files == set(candidates), f"unregistered new active plates: {sorted(new_files - set(candidates))}")
     for row in rejected:
@@ -234,7 +235,7 @@ def verify(data: dict, read_bytes=None) -> list[str]:
         check(meta.get("allowUpscale") is False and meta.get("upscaled") is False,
               f"{file}: runtime upscaling must be blocked")
         check(meta.get("genuine8K") is False and "_8k" not in file,
-              f"{file}: native 1376x768 must not masquerade as genuine 8K")
+              f"{file}: native candidate must not masquerade as genuine 8K")
         check(meta.get("qualityClass") in ORIGINAL_CLASSES and meta.get("qualityBatch") == batch["batchId"],
               f"{file}: candidate quality class/batch drift")
         check(meta.get("decodedRgbSha256") == row["decodedRgbSha256"] and
@@ -295,8 +296,8 @@ def verify(data: dict, read_bytes=None) -> list[str]:
           "expected all 58 curated Tissues spreads plated")
     all_policies = {(w, s) for w, rows in (data.get("sectionVisualPolicy") or {}).items() for s in rows}
     plated_sections = {(w, s) for w, group in data.get("assets", {}).items() for s in group}
-    check(len(plated_sections) == 345 and len(plated_sections | all_policies) == 345,
-          "345 plated-section universe drift")
+    check(len(plated_sections) == 371 and len(plated_sections | all_policies) == 371,
+          "371 plated-section universe drift")
 
     # Runtime code-level contract: no legacy on-art label widgets may return.
     app = (ROOT / "src/app.js").read_text(encoding="utf-8")
@@ -363,7 +364,7 @@ def main() -> int:
     active = {f for group in data["assets"].values() for files in group.values() for f in files}
     baseline_count = len(load("qa/plate_quality_baseline.json")["files"])
     print(f"PASS visual_quality_guard: {len(active)} active plates · {baseline_count} retained baseline plates byte-frozen · "
-          "66 native lossless original candidates (47 AI + 19 tracked SVG), 12 rejected holds + 1 scope deferral · "
+          "76 native lossless original candidates (57 AI + 19 tracked SVG), 12 rejected holds + 1 scope deferral · "
           "36 NCERT mirrors deleted and absent · 10 active pre-labelled plates runtime-clean · "
           "58/58 Tissues + 6/6 Exploration spreads plated")
     return 0

@@ -39,12 +39,14 @@ BATCH_SPECS = (
     ("authoring/tissues_visual_upgrade_005_ai.json", "authoring/tissues_visual_upgrade_005_annotations.json", 1, 0),
     ("authoring/tissues_visual_upgrade_006_ai.json", "authoring/tissues_visual_upgrade_006_annotations.json", 9, 0),
     ("authoring/tissues_visual_upgrade_007_ai.json", "authoring/tissues_visual_upgrade_007_annotations.json", 2, 0),
+    ("authoring/c9_mixtures_batch_001_ai.json", "authoring/c9_mixtures_batch_001_annotations.json", 10, 0),
 )
 PRELABELED_FILE = ROOT / "authoring/prelabeled_plates.json"
 NATIVE_FILE = ROOT / "authoring/tissues_native_plates.json"
 DEVA = re.compile(r"[\u0900-\u097f]")
 HOLD_DATE = "2026-12-13"
 ORIGINAL_AI_CLASS = "cell-direction-original-candidate"
+ORIGINAL_PHOTO_CLASS = "photographic-original-candidate"
 ORIGINAL_SVG_CLASS = "deterministic-svg-original-candidate"
 
 def load(path: Path):
@@ -151,7 +153,7 @@ def main(check: bool = False) -> None:
             master = ROOT / row["master"]
             if master.is_file():
                 assert digest(master.read_bytes()) == row["masterSha256"], f"rejected master drift: {row['master']}"
-    assert len(candidates) == 66 and len(rejected) == 12
+    assert len(candidates) == 76 and len(rejected) == 12
 
     def compile_map(chapter_map, expected_sections):
         compiled = {}
@@ -217,8 +219,8 @@ def main(check: bool = False) -> None:
     active_sections = {(w, s) for w, g in out["assets"].items() for s in g}
     policy_sections = {(w, s) for w, rows in out["sectionVisualPolicy"].items() for s in rows}
     placement_count = sum(len(files) for files in placements.values())
-    assert len(active_files) == 441 and placement_count == 574
-    assert len(active_sections) == 345 and len(active_sections | policy_sections) == 345
+    assert len(active_files) == 451 and placement_count == 603
+    assert len(active_sections) == 371 and len(active_sections | policy_sections) == 371
 
     # Rebuild every active-only runtime table; deleted historical media stay text-only.
     out["labels"], out["plateMeta"], out["credits"], out["figureStudy"] = {}, {}, {}, {}
@@ -249,7 +251,7 @@ def main(check: bool = False) -> None:
             meta.update({
                 "labelWidth": width, "labelHeight": height,
                 "allowUpscale": False, "upscaled": False, "genuine8K": False,
-                "qualityClass": ORIGINAL_SVG_CLASS if is_svg else ORIGINAL_AI_CLASS,
+                "qualityClass": ORIGINAL_SVG_CLASS if is_svg else (ORIGINAL_PHOTO_CLASS if batch.get("chapter") == "c9_mixtures" else ORIGINAL_AI_CLASS),
                 "qualityBatch": batch["batchId"], "subject": row["subject"],
                 "sourceKind": "tracked-svg" if is_svg else "local-png",
                 "sourceMaster": source_master, "sourceMasterSha256": source_hash,
@@ -272,7 +274,7 @@ def main(check: bool = False) -> None:
             else:
                 out["credits"][file] = (
                     f"Anvexia original AI teaching illustration · batch {batch['batchId']} · authored from "
-                    "NCERT syllabus concepts without copying NCERT artwork · native 1376x768 PNG master and "
+                    f"NCERT syllabus concepts without copying NCERT artwork · native {width}x{height} PNG master and "
                     "decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher "
                     f"and owner approval PENDING · see {batch_name_for(batch)} and CREDITS.md")
         else:
@@ -383,8 +385,9 @@ def main(check: bool = False) -> None:
     source = dict(out.get("source") or {})
     source["visualPolicy"] = (
         "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate "
-        "curated subject mapping and bilingual roles. Across all batches: 47 accepted AI candidates, 19 tracked SVG "
-        "candidates, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed "
+        "curated subject mapping and bilingual roles. Across all batches: 57 accepted AI candidates (including ten "
+        "Indian-context Class IX mixtures plates), 19 tracked SVG candidates, 12 rejected visual-upgrade/Tissues "
+        "holds, one diagrammatic-scope deferral and seven reviewed "
         "legacy Tissues plates. "
         "Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ")
     source["originalBatches"] = [spec[0] for spec in BATCH_SPECS]
@@ -401,7 +404,7 @@ def main(check: bool = False) -> None:
         f"{len(active_sections)} plated sections + {len(policy_sections-active_sections)} explicit no-plate/hold sections · "
         f"Tissues {len(mapped_tissues)} unique / {sum(map(len, new_tissues.values()))} placements across {len(new_tissues)} spreads · "
         f"Exploration {len(mapped_exploration)} unique / {sum(map(len, new_exploration.values()))} placements across {len(new_exploration)} spreads · "
-        f"{len(candidates)} registered original candidates across both chapters · "
+        f"{len(candidates)} registered original candidates across curated chapters · "
         f"{len(retired)} retired/withheld media files retained in the runtime store · "
         f"{len(native_files)} native NCERT mirrors absent")
 

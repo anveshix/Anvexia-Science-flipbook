@@ -39,10 +39,19 @@ const register = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'p
     const s = register.summary;
     assert.equal(register.schema, 'anvexia/plate-approval/v3');
     assert.equal(s.ownerApproved + s.ownerApprovalPending, register.plates.length);
-    assert.equal(s.ownerApprovalPending, 34);
+    assert.equal(s.ownerApproved, 385);
+    assert.equal(s.ownerApprovalPending, 66);
     assert.equal(s.activeNativePlates, 0); assert.equal(s.nativeHeldPlates, 36); assert.equal(s.prelabeledPlates, 10);
+    const approvalScope = register.plates.filter(p => p.sections.some(where =>
+      where.chapter === 'c9_mixtures' && /^5\.(?:1[1-9]|20)$/.test(where.section)));
+    assert.equal(approvalScope.length, 10, 'Chapter 5 sections 5.11–5.20 must map to exactly ten plates');
+    assert(approvalScope.every(p => p.review.ownerApproval === 'APPROVED' &&
+      p.review.ownerApprovedAt === '2026-12-13' && p.review.ownerApprovedBy === 'Anvexia repository owner' &&
+      p.review.technicalVerification === 'PASS' && p.review.teacherApproval === 'PENDING' &&
+      p.review.distributionClearance === 'NOT_CERTIFIED_BY_THIS_REGISTER'),
+    'Chapter 5 owner approval must stay limited to 5.11–5.20 with teacher and distribution tracks separate');
     const pending = register.plates.filter(p => p.review.ownerApproval === 'PENDING');
-    assert(pending.every(p => ['cell-direction-original-candidate', 'deterministic-svg-original-candidate'].includes(p.qualityClass) &&
+    assert(pending.every(p => ['cell-direction-original-candidate', 'photographic-original-candidate', 'deterministic-svg-original-candidate'].includes(p.qualityClass) &&
       p.genuine8K === false && p.review.technicalVerification === 'PASS' &&
       p.review.teacherApproval === 'PENDING' &&
       p.review.distributionClearance === 'NOT_CERTIFIED_BY_THIS_REGISTER'),
@@ -78,6 +87,6 @@ const register = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'p
     }
     assert.deepEqual(errors, [], `page errors: ${errors.join(' | ')}`);
     assert.deepEqual(badResponses, [], `HTTP errors: ${badResponses.join(' | ')}`);
-    console.log(`PASS plate_approval_browser: ${decoded.length} plates decoded in Chromium at registered sizes · ${s.ownerApproved} owner approvals retained / ${s.ownerApprovalPending} PENDING · TECH-QA badge is non-misleading · no page or HTTP errors`);
+    console.log(`PASS plate_approval_browser: ${decoded.length} plates decoded in Chromium at registered sizes · ${s.ownerApproved} owner-approved / ${s.ownerApprovalPending} PENDING · TECH-QA badge is non-misleading · no page or HTTP errors`);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

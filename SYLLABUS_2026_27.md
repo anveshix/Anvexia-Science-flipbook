@@ -10,8 +10,8 @@
 | Student chapters | 26 (all live, one 3D spread per topic/subtopic) |
 | Reference packs | 3 (formative-only / outside syllabus, clearly labelled, Tools shelf only) |
 | Generated packs | 27 |
-| Generated spreads | 306 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
-| Topic status | assessed 290 · formative-only 8 · archive 8 |
+| Generated spreads | 332 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
+| Topic status | assessed 306 · formative-only 18 · archive 8 |
 | Compiler | `python3 tools/build_chapters.py` → `src/chapters_generated.js` |
 | Validator | `node qa/syllabus_smoke.js` asserts one section per topic, bilingual parity, model + challenge reachability |
 
@@ -132,7 +132,7 @@
 | 3.57 | The Journey Beyond: Tendons, activity and gardening | आगे की यात्रा: कंडरा, गतिविधि और बागवानी | assessed |
 | 3.58 | The Journey Beyond: Leaves, tribal dance and the next quest | आगे की यात्रा: पत्तियाँ, जनजातीय नृत्य और अगली खोज | assessed |
 
-### IX · Describing Motion Around Us (`c9_motion`) — 9 spreads · STUDENT
+### IX · Describing Motion Around Us (`c9_motion`) — 25 spreads · STUDENT
 
 *हमारे चारों ओर गति का वर्णन* · NCERT Exploration IX · Ch 4 · pp 48-71 · figure grammar `graph` · formula `v = u + at   ·   s = ut + ½at²`
 
@@ -147,10 +147,26 @@
 | 4.7 | Velocity-time graphs | वेग-समय आलेख | assessed |
 | 4.8 | Kinematic equations by graphical method | आलेखी विधि से गति के समीकरण | assessed |
 | 4.9 | Uniform circular motion | एकसमान वृत्तीय गति | assessed |
+| 4.10 | Position on a signed line: origin, direction and time intervals | चिह्नित सरल रेखा पर स्थिति: मूलबिंदु, दिशा और समयांतराल | assessed |
+| 4.11 | Activity 4.1: Trace a straight-line out-and-back path | क्रियाकलाप 4.1: सरल रेखा में आगे-पीछे का पथ दर्ज करें | assessed |
+| 4.12 | Example 4.1: Two postmen meet in fifteen days | उदाहरण 4.1: दो डाकिये पंद्रह दिन में मिलते हैं | assessed |
+| 4.13 | Average velocity: signed trips and the instant reading | औसत वेग: चिह्नित यात्रा और क्षणिक पाठ | assessed |
+| 4.14 | Acceleration in examples: a bus, a test and free fall | उदाहरणों में त्वरण: बस, परीक्षण और मुक्त पतन | assessed |
+| 4.15 | Activity 4.3: Plot position–time data with a chosen scale | क्रियाकलाप 4.3: चुने पैमाने से स्थिति–समय आँकड़े अंकित करें | assessed |
+| 4.16 | Reading position–time graphs: slope, rest and comparison | स्थिति–समय आलेख पढ़ना: ढाल, विराम और तुलना | assessed |
+| 4.17 | Velocity–time graph shapes: steady, speeding up and slowing down | वेग–समय आलेख के रूप: स्थिर, तेज़ और धीमी गति | assessed |
+| 4.18 | Velocity–time skills: gradient and signed area | वेग–समय कौशल: ढाल और चिह्नित क्षेत्रफल | assessed |
+| 4.19 | Derive the three kinematic equations from one graph | एक आलेख से गति के तीन समीकरण निकालें | assessed |
+| 4.20 | Exercises 1–5: journeys, direction change and braking | अभ्यास 1–5: यात्राएँ, दिशा-परिवर्तन और ब्रेक लगना | assessed |
+| 4.21 | Exercises 6–10: graph evidence and stopping distance | अभ्यास 6–10: आलेख-प्रमाण और रुकने की दूरी | assessed |
+| 4.22 | Exercises 11–16: reference frames, graph areas and a clock hand | अभ्यास 11–16: संदर्भ-फ़्रेम, आलेख-क्षेत्रफल और घड़ी की सुई | assessed |
+| 4.23 | Motion in a plane: circular arc, chord and one revolution | समतल में गति: वृत्तीय चाप, जीवा और एक चक्कर | assessed |
+| 4.24 | Activity 4.5: Tangent velocity and acceleration in a circle | क्रियाकलाप 4.5: वृत्त में स्पर्शरेखीय वेग और त्वरण | assessed |
+| 4.25 | The Journey Beyond: rotation, sensors and graph scales | आगे की यात्रा: घूर्णन, संवेदी यंत्र और आलेख-पैमाने | assessed |
 
-### IX · Exploring Mixtures and their Separation (`c9_mixtures`) — 10 spreads · STUDENT
+### IX · Exploring Mixtures and their Separation (`c9_mixtures`) — 20 spreads · STUDENT
 
-*मिश्रणों की खोज और पृथक्करण* · NCERT Exploration IX · Ch 5 · pp 72-93 · figure grammar `layers` · formula `mass % = (solute / solution) × 100`
+*मिश्रणों की खोज और पृथक्करण* · NCERT Exploration IX · Ch 5 · pp 72-93; Anvexia app-authored extension §§5.11-5.20 · figure grammar `layers` · formula `mass % = (solute / solution) × 100`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
@@ -164,6 +180,16 @@
 | 5.8 | Crystallisation and distillation | क्रिस्टलीकरण और आसवन | assessed |
 | 5.9 | Chromatography and sublimation | वर्णलेखन और ऊर्ध्वपातन | assessed |
 | 5.10 | Centrifugation and coagulation | अपकेन्द्रण और स्कंदन | assessed |
+| 5.11 | Choose a separation method from the property | गुण के आधार पर पृथक्करण-विधि चुनें | formative |
+| 5.12 | Solubility and saturated solutions | विलेयता और संतृप्त विलयन | formative |
+| 5.13 | Concentration calculations across units | विभिन्न इकाइयों में सांद्रता की गणना | formative |
+| 5.14 | Parts per million and careful dilution | प्रति दस लाख भाग और सावधान तनुकरण | formative |
+| 5.15 | Handpicking, sieving and winnowing | हाथ से चुनना, चालना और फटकना | formative |
+| 5.16 | Magnetic separation | चुंबकीय पृथक्करण | formative |
+| 5.17 | Separating funnel for immiscible liquids | अमिश्रणीय द्रवों के लिए पृथक्कारी कीप | formative |
+| 5.18 | Evaporation and crystallisation compared | वाष्पन और क्रिस्टलीकरण की तुलना | formative |
+| 5.19 | Simple and fractional distillation | सरल और प्रभाजी आसवन | formative |
+| 5.20 | Plan a multi-step separation | बहु-चरणीय पृथक्करण की योजना | formative |
 
 ### IX · How Forces Affect मोटीon (`c9_forces`) — 9 spreads · STUDENT
 
