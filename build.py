@@ -276,6 +276,7 @@ def main():
 
     pack_tags, pack_stats = inert_packs()
     body = read("src/body.html")
+    shield = read("src/pp-shield.head.html")  # © PP Developers: anti-clone block
     full_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -285,7 +286,7 @@ def main():
 <meta name="color-scheme" content="dark light">
 <meta name="author" content="Paras Pranav">
 <meta name="copyright" content="Copyright / Developer : Paras Pranav">
-<title>Anvexia — Science, brought to life.</title>
+{shield}<title>Anvexia — Science, brought to life.</title>
 <meta name="description" content="Anvexia — Science, brought to life. 2D Flipbooks • 3D Models • Interactive Experiments • Hindi–English Learning for Class IX–X Science (extensible to Class XI–XII).">
 <!--
 Anvexia vendored third-party licence notices (offline, no external request).
