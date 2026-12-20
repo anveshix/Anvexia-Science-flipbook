@@ -1,0 +1,117 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "c9-mixtures-graph-001",
+  "chapter": "c9_mixtures",
+  "generator": "Anvexia authored educational graph; raster drawn by a deterministic Pillow script from the same tracked SVG geometry.",
+  "normalizer": "Pillow RGB graph rendering at native dimensions; lossless VP8L WebP at 1376×768; no crop or upscale.",
+  "qualityPolicyVersion": "authored-vector-v1",
+  "qualityPolicyFile": "authoring/generated_visual_quality_policy.json",
+  "generationBudget": {
+    "userAuthorizedSections": 1,
+    "generatedOutputs": 1,
+    "technicalCandidatesIntegrated": 1,
+    "scope": [
+      "5.22"
+    ],
+    "rejectedLowQuality": 0
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "localRasterMasters": true,
+    "reason": "The PNG pixel master is local-only review evidence; graph design source SVG is tracked and its hash is frozen; shipped WebP and decoded pixel hashes are tracked."
+  },
+  "artDirection": "Two-point solubility example graph for compound B. It labels axes and units and plots only the two values explicitly stated in the source text; it does not draw an interpolated curve.",
+  "syllabusReference": "NCERT Exploration Grade 9, Chapter 5, pp. 72–93, Drive source iesc105.pdf; bilingual extension section 5.22.",
+  "nativeDetailPolicy": {
+    "width": 1376,
+    "height": 768,
+    "pixels": 1056768,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "profile": "authored-vector-v1",
+    "profiles": {
+      "authored-vector-v1": {
+        "profile": "authored-vector-v1",
+        "width": 1376,
+        "height": 768,
+        "pixels": 1056768,
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300
+      }
+    },
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB resized with LANCZOS to 704px display width, converted to L luma, 32px informative tiles, four-neighbour Laplacian variance.",
+    "note": "Native 1376×768 authored vector rendering, not 4K/8K or clinical evidence."
+  },
+  "review": {
+    "agentVisualScreen": "PASS_GRAPH_AXES_UNITS_AND_TWO_POINT_ONLY",
+    "technicalScreen": "PASS_NATIVE_DIMENSIONS_AND_AUTHORED_VECTOR_DETAIL",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_TRACKED_SVG",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "activeFile": "rx/local_c9_mixtures_5_22_solubility_graph.webp",
+      "sha256": "ad83586b314fb67a3b772853b96ba9d2739e09113803327efb844a00cb6f79ee",
+      "bytes": 13396,
+      "width": 1376,
+      "height": 768,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": true,
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "decodedRgbSha256": "fc849e5db57cefcda6fbdf989e33d0482f84723d6e0de0fe7b6134548a35fffa",
+      "decodedRgbaSha256": "e02f6cb9fe8ccfbfa0aea9a88e617c655971365fc3f5f23a41d3a15d4777efc8",
+      "encoding": "VP8L",
+      "upscaled": false,
+      "detailGate": {
+        "profile": "authored-vector-v1",
+        "minimumInformativeTiles": 40,
+        "minimumLaplacianMedian": 900,
+        "minimumLaplacianP25": 300,
+        "reviewBaseline": {
+          "informativeTiles": 82,
+          "laplacianMedian": 3263.4,
+          "laplacianP25": 2911.8
+        },
+        "thresholdProfile": "authored-vector-v1"
+      },
+      "id": "04",
+      "subject": "two_point_solubility_example_graph",
+      "printedTextPolicy": "Graph has intrinsic axis titles, tick labels and the two explicitly supplied example values; no runtime labels.",
+      "embeddedFont": [
+        "DejaVu Sans"
+      ],
+      "annotationKey": "solubility_graph",
+      "artType": "deterministic-raster",
+      "master": "assets/2d/gen/c9_mixtures_batch_002/solubility_graph_render.png",
+      "masterSha256": "e7de6734dbc163d0c62569ef7ae66eaf08bd7ef33b206094fc265aef8d6a465c",
+      "originWidth": 1376,
+      "originHeight": 768,
+      "originBytes": 38639,
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_002/solubility_graph_render.png",
+      "originMasterSha256": "e7de6734dbc163d0c62569ef7ae66eaf08bd7ef33b206094fc265aef8d6a465c",
+      "designSource": "authoring/chapter5_solubility_example.svg",
+      "designSourceSha256": "5da5edc0ae12a2ef67b762fa4ae8f5f87232be14c4686f1c0bc843e4078b1625",
+      "normalization": {
+        "inputWidth": 1376,
+        "inputHeight": 768,
+        "contentWidth": 1376,
+        "contentHeight": 768,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "Authored Pillow raster from graph geometry in tracked SVG; exact native-size lossless VP8L WebP, no crop/upscale."
+      }
+    }
+  ]
+}

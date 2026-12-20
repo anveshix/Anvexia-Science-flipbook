@@ -2,11 +2,11 @@
  "approvalPolicy": "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval is carried forward only when SHA-256 is unchanged; new/changed plates default to PENDING until an explicit owner decision is recorded.",
  "checks": {
   "bilingualLabels": {
-   "detail": "2075 external-arrow labels, all with Devanagari Hindi; 10 pre-labelled plates suppressed",
+   "detail": "2125 external-arrow labels, all with Devanagari Hindi; 11 pre-labelled plates suppressed",
    "ok": true
   },
   "decodeAndDimensions": {
-   "detail": "451 plates match plateMeta",
+   "detail": "468 plates match plateMeta",
    "ok": true
   },
   "labelGeometry": {
@@ -18,15 +18,15 @@
    "ok": true
   },
   "provenance": {
-   "detail": "451 active credits recorded in CREDITS.md",
+   "detail": "468 active credits recorded in CREDITS.md",
    "ok": true
   },
   "sectionMapping": {
-   "detail": "33 chapters / 371 section policies (371 plated + 0 hold/text)",
+   "detail": "33 chapters / 389 section policies (389 plated + 0 hold/text)",
    "ok": true
   },
   "uniqueContent": {
-   "detail": "451 unique active SHA-256; 0 retired excluded",
+   "detail": "468 unique active SHA-256; 0 retired excluded",
    "ok": true
   }
  },
@@ -2655,6 +2655,10 @@
     {
      "chapter": "c9_forces",
      "section": "6.5"
+    },
+    {
+     "chapter": "c9_forces",
+     "section": "6.11"
     }
    ],
    "sha256": "c829d03364d50276498401cafcab116f0d5a347ae00ca7a64cc9b0a922640786",
@@ -2748,6 +2752,10 @@
     {
      "chapter": "c9_forces",
      "section": "6.7"
+    },
+    {
+     "chapter": "c9_forces",
+     "section": "6.12"
     }
    ],
    "sha256": "c63886e5845e3076abefda15a1515ad234fb526e731ab50c526f0b69a2398fab",
@@ -10362,6 +10370,378 @@
    "width": 1408
   },
   {
+   "bytes": 1272662,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_10_inertia_mass.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_10_inertia_mass",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.10"
+    }
+   ],
+   "sha256": "643127192fc24dfb9da356ca86a85ee4c8ff91c67970c07fb70964fa43990514",
+   "subject": "mass_inertia_trolleys",
+   "width": 1672
+  },
+  {
+   "bytes": 1273516,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_13_momentum_collision.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_13_momentum_collision",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.13"
+    }
+   ],
+   "sha256": "0416a10e036b64c43ebea7b320adfde5dd7528f742c2eb673d595fcfd7e71feb",
+   "subject": "momentum_cart_collision",
+   "width": 1672
+  },
+  {
+   "bytes": 1138182,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_14_spring_balance_measurement.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_14_spring_balance_measurement",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.14"
+    }
+   ],
+   "sha256": "937c9edd7fe61c0246ef4c608c3e6f8612e9c95fd4cc8fa1bf31af31d4ce8d61",
+   "subject": "force_measurement",
+   "width": 1672
+  },
+  {
+   "bytes": 1371098,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_15_friction_surface_test.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_15_friction_surface_test",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.15"
+    }
+   ],
+   "sha256": "babae890556e82039849971f4e03a8ae47cab1f4cdeb7bbc172dbb10a0c1e093",
+   "subject": "friction_investigation",
+   "width": 1672
+  },
+  {
+   "bytes": 1278756,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_16_galileo_inertia_track.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_16_galileo_inertia_track",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.16"
+    }
+   ],
+   "sha256": "a15c997d63bdfaa5b990a8a1147d92d877df55bc0718290b6add6f1db035c408",
+   "subject": "galileo_inertia",
+   "width": 1672
+  },
+  {
+   "bytes": 1192288,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_17_cart_pulley_test.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_17_cart_pulley_test",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.17"
+    }
+   ],
+   "sha256": "d6880c55851ccb8010fcadbda0a696b781fbed3ce24622de8bbfb5095aa59f1b",
+   "subject": "cart_pulley",
+   "width": 1672
+  },
+  {
+   "bytes": 1270448,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_18_weight_barbell_balance.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_18_weight_barbell_balance",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.18"
+    }
+   ],
+   "sha256": "7f3078cf945abb532ae26c862330440aba8fd54a3232e886fd947ce4222e7e66",
+   "subject": "weight_balance",
+   "width": 1672
+  },
+  {
+   "bytes": 1188728,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_19_velocity_time_car_graph.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_19_velocity_time_car_graph",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 5,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.19"
+    }
+   ],
+   "sha256": "ad0b55fcfd7f748c8349123265bcc335cdf5f926db177a52d86afb3c06e2ba07",
+   "subject": "velocity_time_graph",
+   "width": 1672
+  },
+  {
+   "bytes": 1257338,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_20_catching_ball_impulse.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_20_catching_ball_impulse",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.20"
+    }
+   ],
+   "sha256": "de9cd0db96caacc34265f3b497b0b3ffc60013ec2643bf389a3c4a3f6f3861b6",
+   "subject": "catching_impulse",
+   "width": 1672
+  },
+  {
+   "bytes": 1296632,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_21_third_law_spring_balances.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_21_third_law_spring_balances",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.21"
+    }
+   ],
+   "sha256": "59c522ac9146b7f15c2368f69ea53f7fe325faab25b945c5a6e3a56b6f482a2c",
+   "subject": "third_law_balances",
+   "width": 1672
+  },
+  {
+   "bytes": 1202180,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_22_connected_boxes_system.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_22_connected_boxes_system",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.22"
+    }
+   ],
+   "sha256": "827fa967521e738de404c52739ee251a6efc99d29a629b41e492d49ef2b5e131",
+   "subject": "connected_system",
+   "width": 1672
+  },
+  {
+   "bytes": 1308154,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_23_force_diagram_review.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_23_force_diagram_review",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.23"
+    }
+   ],
+   "sha256": "8d586552e05510af1f6ca55e68f0f40a3487d5495b73746ed3be15eae581435e",
+   "subject": "force_diagram_review",
+   "width": 1672
+  },
+  {
    "bytes": 42270,
    "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
    "file": "rx/local_c9_forces_6_3.webp",
@@ -10393,6 +10773,37 @@
    "width": 1408
   },
   {
+   "bytes": 1565932,
+   "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
+   "file": "rx/local_c9_forces_6_8_walking_action_reaction.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_forces_6_8_walking_action_reaction",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_forces",
+     "section": "6.8"
+    }
+   ],
+   "sha256": "e40d8c1672d0dc81e5452dbf3ba47fd41aa276a2cccfa7d241c6828c94b8ce12",
+   "subject": "walking_action_reaction",
+   "width": 1672
+  },
+  {
    "bytes": 40696,
    "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
    "file": "rx/local_c9_mixtures_5_2.webp",
@@ -10422,6 +10833,130 @@
    "sha256": "53228cda8a3aa70f28ec7c26fd1fc47be65fba6b5b969fa953e6f5cc0d2fdcb5",
    "subject": null,
    "width": 1408
+  },
+  {
+   "bytes": 1328162,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_mixtures_5_21_clinical_solutions.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_mixtures_5_21_clinical_solutions",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.21"
+    }
+   ],
+   "sha256": "486f24bf7da64f271916b9cd6605f0498c4a4068f3336fd04c4bd007a16b8a0a",
+   "subject": "clinical_concentration_bench",
+   "width": 1672
+  },
+  {
+   "bytes": 13396,
+   "credit": "Anvexia original deterministic graph raster · batch c9-mixtures-graph-001 · design geometry in tracked SVG `authoring/chapter5_solubility_example.svg` (hash-verified); native 1376x768 lossless VP8L matches its PNG master · scientific/teacher and owner approval PENDING · see CREDITS.md",
+   "file": "rx/local_c9_mixtures_5_22_solubility_graph.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "local_c9_mixtures_5_22_solubility_graph",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 0,
+   "prelabeled": true,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.22"
+    }
+   ],
+   "sha256": "ad83586b314fb67a3b772853b96ba9d2739e09113803327efb844a00cb6f79ee",
+   "subject": "two_point_solubility_example_graph",
+   "width": 1376
+  },
+  {
+   "bytes": 1736788,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_mixtures_5_23_crystallisation.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_mixtures_5_23_crystallisation",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.23"
+    }
+   ],
+   "sha256": "2918b961d1c42036ac6e2513e7277e79d12a7ca7b4ca1484a4abee44e0a9e8b6",
+   "subject": "sugar_crystallisation_context",
+   "width": 1672
+  },
+  {
+   "bytes": 1393776,
+   "credit": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_002_ai.json and CREDITS.md",
+   "file": "rx/local_c9_mixtures_5_24_chromatography.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_mixtures_5_24_chromatography",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 3,
+   "prelabeled": false,
+   "qualityClass": "photographic-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_mixtures",
+     "section": "5.24"
+    }
+   ],
+   "sha256": "f8fde175fc1c8716ba7930ae4247fe696be02a78f93fb2f29f20bb5781dd189b",
+   "subject": "paper_chromatography_pigments",
+   "width": 1672
   },
   {
    "bytes": 41142,
@@ -14626,30 +15161,30 @@
  "scope": "All active realistic raster plates offered by the reader; retired/withheld media are deleted from the runtime store.",
  "summary": {
   "activeNativePlates": 0,
-  "bytes": 99052112,
+  "bytes": 120140148,
   "chapters": 33,
-  "creditsRecorded": 451,
+  "creditsRecorded": 468,
   "dimensions": {
    "1258x698": 75,
-   "1376x768": 148,
+   "1376x768": 149,
    "1408x768": 218,
-   "1672x941": 10
+   "1672x941": 26
   },
   "formats": {
-   "webp": 451
+   "webp": 468
   },
-  "labels": 2075,
+  "labels": 2125,
   "nativeDistributionClearanceRequired": 36,
   "nativeHeldPlates": 36,
-  "ownerApprovalPending": 66,
+  "ownerApprovalPending": 83,
   "ownerApproved": 385,
-  "platedSections": 371,
-  "plates": 451,
+  "platedSections": 389,
+  "plates": 468,
   "policyOnlySections": 0,
-  "prelabeledPlates": 10,
+  "prelabeledPlates": 11,
   "retiredPlates": 0,
-  "sections": 371,
-  "teacherApprovalPending": 451,
-  "uniqueSha256": 451
+  "sections": 389,
+  "teacherApprovalPending": 468,
+  "uniqueSha256": 468
  }
 }

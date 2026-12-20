@@ -454,7 +454,7 @@ def main():
         lines.append(f"  LAB[{js(c['id'])}] = " + emit_lab(ctrl, rd) + ";")
         def emit(v, ind=2):
             # Compact chapter text keeps the offline single-file payload within
-            # build.py's 7,700,000-byte budget.
+            # build.py's 7,800,000-byte budget.
             pad = ""
             if isinstance(v, dict):
                 if "__ref__" in v:

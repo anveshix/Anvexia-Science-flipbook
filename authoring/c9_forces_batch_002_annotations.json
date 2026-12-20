@@ -1,0 +1,342 @@
+{
+  "schema": "anvexia/plate-annotations/v1",
+  "coordinateSpace": "native-pixel-anchor",
+  "plates": {
+    "spring_balance_measurement": {
+      "labels": [
+        {
+          "anchor_x": 784,
+          "anchor_y": 268,
+          "en": "Spring balance",
+          "hi": "स्प्रिंग तुला",
+          "info_en": "Its calibrated spring extends when a force is applied; read along the scale axis.",
+          "info_hi": "बल लगाने पर इसकी अंशांकित स्प्रिंग खिंचती है; पाठ मापनी की धुरी के अनुदिश लें।"
+        },
+        {
+          "anchor_x": 795,
+          "anchor_y": 540,
+          "en": "Test mass",
+          "hi": "परीक्षण द्रव्यमान",
+          "info_en": "The hanging object pulls downward; at rest its weight is balanced by the support force through the scale.",
+          "info_hi": "लटकी वस्तु नीचे खींचती है; विराम में उसका भार तुला द्वारा लगाए सहारा-बल से संतुलित है।"
+        },
+        {
+          "anchor_x": 768,
+          "anchor_y": 289,
+          "en": "Pointer",
+          "hi": "सूचक",
+          "info_en": "The pointer indicates extension, but no readable calibrated value is supplied in this illustration.",
+          "info_hi": "सूचक खिंचाव बताता है, पर इस चित्र में कोई पढ़ने योग्य अंशांकित मान नहीं दिया गया है।"
+        }
+      ],
+      "study": {
+        "en": "A spring balance hangs from a support with a small mass attached below. The spring extends under the applied force and its pointer moves along the scale. Use this scene to discuss zero-checking, axial loading and reading at eye level. At rest the balance tension and the object's weight have equal magnitude in the ideal vertical setup. No numerical reading is legible, so the image is not measurement data and cannot determine the object's mass or weight.",
+        "hi": "स्प्रिंग तुला आधार से लटकी है और नीचे छोटा द्रव्यमान जुड़ा है। लगाए गए बल से स्प्रिंग खिंचती है और सूचक मापनी पर चलता है। इस दृश्य से शून्य-पाठ जाँच, धुरी के अनुदिश बल और आँख के स्तर पर पाठ लेने पर चर्चा करें। आदर्श ऊर्ध्वाधर व्यवस्था में विराम के समय तुला का तनाव और वस्तु का भार बराबर परिमाण के होते हैं। कोई संख्यात्मक पाठ पढ़ने योग्य नहीं है, इसलिए चित्र मापन-आँकड़ा नहीं और इससे वस्तु का द्रव्यमान या भार निर्धारित नहीं किया जा सकता।"
+      }
+    },
+    "friction_surface_test": {
+      "labels": [
+        {
+          "anchor_x": 811,
+          "anchor_y": 608,
+          "en": "Coin stack",
+          "hi": "सिक्कों का ढेर",
+          "info_en": "Keep the same stack for every trial; the picture supplies no measured travel distance.",
+          "info_hi": "हर परीक्षण में यही ढेर रखें; चित्र कोई मापी हुई यात्रा-दूरी नहीं देता।"
+        },
+        {
+          "anchor_x": 830,
+          "anchor_y": 595,
+          "en": "Stretched band",
+          "hi": "तनी रबर-बैंड",
+          "info_en": "Release from the same marked extension without adding a separate push.",
+          "info_hi": "अलग धक्का दिए बिना समान चिह्नित खिंचाव से छोड़ें।"
+        },
+        {
+          "anchor_x": 1102,
+          "anchor_y": 805,
+          "en": "Surface samples",
+          "hi": "सतह के नमूने",
+          "info_en": "Compare surfaces while holding stack, extension, release and level conditions constant.",
+          "info_hi": "ढेर, खिंचाव, छोड़ने और समतलता की दशाएँ समान रखकर सतहों की तुलना करें।"
+        }
+      ],
+      "study": {
+        "en": "A stack of coins is held by a stretched rubber band above a work surface, with different surface samples set out for comparison. In a fair investigation, keep the stack, band extension, release method and surface level the same; change only the surface. Repeat each trial and record travel distance after the band loses contact. Distance is indirect evidence about resistance in this setup, not a direct force measurement, and the illustration contains no experimental results.",
+        "hi": "कार्य-सतह के ऊपर सिक्कों का ढेर तनी रबर-बैंड से पकड़ा है और तुलना के लिए अलग सतह-नमूने रखे हैं। निष्पक्ष जाँच में सिक्के, बैंड का खिंचाव, छोड़ने की विधि और सतह की समतलता समान रखें; केवल सतह बदलें। हर परीक्षण दोहराएँ और बैंड से संपर्क टूटने के बाद चली दूरी लिखें। दूरी इस व्यवस्था में प्रतिरोध का अप्रत्यक्ष प्रमाण है, बल का सीधा मापन नहीं; चित्र में कोई प्रयोगात्मक परिणाम नहीं है।"
+      }
+    },
+    "galileo_inertia_track": {
+      "labels": [
+        {
+          "anchor_x": 294,
+          "anchor_y": 736,
+          "en": "Inclined section",
+          "hi": "ढलुआ भाग",
+          "info_en": "The cart rolls down the ramp; the scene is a conceptual model, not a measured trial.",
+          "info_hi": "ट्रॉली ढलान से नीचे लुढ़कती है; दृश्य वैचारिक मॉडल है, मापा परीक्षण नहीं।"
+        },
+        {
+          "anchor_x": 1042,
+          "anchor_y": 733,
+          "en": "Level track",
+          "hi": "समतल रेल",
+          "info_en": "On a level low-friction path, reducing resistance lets the cart travel farther before slowing.",
+          "info_hi": "समतल कम-घर्षण मार्ग पर प्रतिरोध घटाने से ट्रॉली धीमी होने से पहले अधिक दूर जा सकती है।"
+        },
+        {
+          "anchor_x": 577,
+          "anchor_y": 700,
+          "en": "Cart",
+          "hi": "ट्रॉली",
+          "info_en": "The cart's motion illustrates Galileo's limiting thought experiment; friction is reduced, not magically absent.",
+          "info_hi": "ट्रॉली की गति गैलीलियो के सीमा-विचार प्रयोग को दिखाती है; घर्षण घटता है, जादुई रूप से गायब नहीं होता।"
+        }
+      ],
+      "study": {
+        "en": "A small cart descends a short incline and enters a long level track while an observer watches. The arrangement suggests Galileo's thought experiment: as friction and other impediments are reduced, the cart travels farther. In the ideal zero-net-force limit, an object already moving continues at constant velocity. Do not read the scene as proof that real tracks have no friction, or as data for a stopping distance; it is a qualitative model for Newton's first law and inertia.",
+        "hi": "एक छोटी ट्रॉली ढलान से उतरकर लंबी समतल रेल पर आती है और एक प्रेक्षक उसे देखता है। व्यवस्था गैलीलियो के विचार-प्रयोग का संकेत देती है: घर्षण और दूसरी बाधाएँ घटाने पर ट्रॉली अधिक दूर चलती है। शून्य नेट बल की आदर्श सीमा में पहले से गतिमान वस्तु नियत वेग से चलती रहती है। दृश्य को वास्तविक रेल पर घर्षण न होने का प्रमाण या रुकने की दूरी का आँकड़ा न मानें; यह न्यूटन के प्रथम नियम और जड़त्व का गुणात्मक मॉडल है।"
+      }
+    },
+    "cart_pulley_test": {
+      "labels": [
+        {
+          "anchor_x": 331,
+          "anchor_y": 501,
+          "en": "Cart on track",
+          "hi": "रेल पर ट्रॉली",
+          "info_en": "Keep cart mass, track and start condition controlled when comparing trials.",
+          "info_hi": "परीक्षण तुलना में ट्रॉली-द्रव्यमान, रेल और आरंभिक दशा नियंत्रित रखें।"
+        },
+        {
+          "anchor_x": 1292,
+          "anchor_y": 540,
+          "en": "Pulley and thread",
+          "hi": "पुली और धागा",
+          "info_en": "The thread redirects the pull from the hanging cup to the cart; real pulley friction remains.",
+          "info_hi": "धागा लटके कप का खिंचाव ट्रॉली तक मोड़ता है; वास्तविक पुली का घर्षण बना रहता है।"
+        },
+        {
+          "anchor_x": 1378,
+          "anchor_y": 703,
+          "en": "Hanging cup",
+          "hi": "लटका कप",
+          "info_en": "Changing the cup load changes the driving conditions; its weight is not automatically the system net force.",
+          "info_hi": "कप का भार बदलने से प्रेरक दशाएँ बदलती हैं; उसका भार अपने-आप पूरे निकाय का नेट बल नहीं।"
+        }
+      ],
+      "study": {
+        "en": "A wheeled cart on a level bench is connected by a thread over a pulley to a cup hanging at the edge. The cup's weight pulls the connected system, providing a classroom way to compare acceleration when the hanging load or cart mass is changed in separate trials. Keep the track and release conditions fixed, record time and distance, and repeat. The cup's weight is not automatically the net force on the whole moving system because tension, friction and the cup's own acceleration matter. The illustration contains no numerical measurements.",
+        "hi": "समतल मेज पर पहियों वाली ट्रॉली धागे से पुली के ऊपर किनारे पर लटके कप से जुड़ी है। कप का भार जुड़े निकाय को खींचता है और अलग परीक्षणों में लटका भार या ट्रॉली-द्रव्यमान बदलकर त्वरण तुलना का कक्षा-तरीका देता है। रेल और छोड़ने की दशाएँ स्थिर रखें, समय और दूरी दर्ज करें, और परीक्षण दोहराएँ। कप का भार पूरे गतिशील निकाय का नेट बल अपने-आप नहीं है, क्योंकि तनाव, घर्षण और कप का अपना त्वरण भी महत्त्व रखते हैं। चित्र में कोई संख्यात्मक मापन नहीं है।"
+      }
+    },
+    "weight_barbell_balance": {
+      "labels": [
+        {
+          "anchor_x": 835,
+          "anchor_y": 330,
+          "en": "Held barbell",
+          "hi": "पकड़ी बारबेल",
+          "info_en": "The barbell is shown momentarily steady; no mass value is encoded by the plate colours.",
+          "info_hi": "बारबेल क्षण भर स्थिर दिखाई गई है; प्लेटों के रंग कोई द्रव्यमान-मूल्य नहीं बताते।"
+        },
+        {
+          "anchor_x": 803,
+          "anchor_y": 470,
+          "en": "Upward support",
+          "hi": "ऊपरमुखी सहारा",
+          "info_en": "The athlete's hands exert an upward force on the steady barbell.",
+          "info_hi": "खिलाड़ी के हाथ स्थिर बारबेल पर ऊपरमुखी बल लगाते हैं।"
+        },
+        {
+          "anchor_x": 840,
+          "anchor_y": 325,
+          "en": "Weight downward",
+          "hi": "नीचे की ओर भार",
+          "info_en": "Earth's gravitational force acts downward; if the barbell is steady, the upward support balances it.",
+          "info_hi": "पृथ्वी का गुरुत्वीय बल नीचे लगता है; बारबेल स्थिर हो तो ऊपर का सहारा इसे संतुलित करता है।"
+        }
+      ],
+      "study": {
+        "en": "A weightlifter holds a loaded barbell still at chest height. The barbell has downward gravitational force and upward support from the athlete's hands. In this steady moment its acceleration is zero, so the vertical forces balance in the simplified model. The image does not specify plate masses and is not a lifting-safety guide. If the barbell accelerates upward, the upward force must exceed its weight; constant speed while lowering again corresponds to zero vertical net force.",
+        "hi": "भारोत्तोलक छाती की ऊँचाई पर भारित बारबेल स्थिर पकड़े है। बारबेल पर नीचे गुरुत्वीय बल और खिलाड़ी के हाथों से ऊपर सहारा लगता है। इस स्थिर क्षण में त्वरण शून्य है, इसलिए सरल मॉडल में ऊर्ध्वाधर बल संतुलित हैं। चित्र प्लेटों का द्रव्यमान नहीं बताता और भार उठाने की सुरक्षा-निर्देशिका नहीं है। बारबेल ऊपर त्वरित हो तो ऊपर का बल भार से अधिक होना चाहिए; नीचे नियत चाल से उतारना फिर शून्य ऊर्ध्वाधर नेट बल के अनुरूप है।"
+      }
+    },
+    "velocity_time_car_graph": {
+      "labels": [
+        {
+          "anchor_x": 773,
+          "anchor_y": 327,
+          "en": "Rising segment",
+          "hi": "ऊर्ध्वमुखी खंड",
+          "info_en": "On a velocity-time graph, positive slope represents acceleration in the chosen positive direction.",
+          "info_hi": "वेग-समय आलेख में धन ढाल चुनी धन दिशा में त्वरण दर्शाती है।"
+        },
+        {
+          "anchor_x": 795,
+          "anchor_y": 250,
+          "en": "Flat segment",
+          "hi": "समतल खंड",
+          "info_en": "A horizontal velocity-time segment means constant velocity and zero net force in an inertial frame.",
+          "info_hi": "क्षैतिज वेग-समय खंड नियत वेग और जड़त्वीय तंत्र में शून्य नेट बल बताता है।"
+        },
+        {
+          "anchor_x": 1210,
+          "anchor_y": 364,
+          "en": "Falling segment",
+          "hi": "अधोमुखी खंड",
+          "info_en": "Negative slope means acceleration opposite the chosen positive direction; no numeric scale is shown.",
+          "info_hi": "ऋण ढाल चुनी धन दिशा के विपरीत त्वरण बताती है; कोई संख्यात्मक पैमाना नहीं दिखाया गया।"
+        },
+        {
+          "anchor_x": 284,
+          "anchor_y": 145,
+          "en": "Velocity axis",
+          "hi": "वेग-अक्ष",
+          "info_en": "The vertical axis represents velocity; no numerical scale or units are printed in this qualitative graph.",
+          "info_hi": "ऊर्ध्वाधर अक्ष वेग दर्शाता है; इस गुणात्मक आलेख में कोई संख्यात्मक मापनी या इकाई नहीं दी गई है।"
+        },
+        {
+          "anchor_x": 1300,
+          "anchor_y": 827,
+          "en": "Time axis",
+          "hi": "समय-अक्ष",
+          "info_en": "The horizontal axis represents time; without a scale, only the sequence of acceleration, constant velocity and slowing can be discussed.",
+          "info_hi": "क्षैतिज अक्ष समय दर्शाता है; मापनी के बिना केवल त्वरण, नियत वेग और धीमे होने का क्रम समझा जा सकता है।"
+        }
+      ],
+      "study": {
+        "en": "The board shows an unlabeled velocity-time graph with a rising segment, a flat segment above zero and a falling segment returning to zero; a model car provides context. The graph's slope represents acceleration: positive, zero and negative over the three intervals for the chosen direction. For a car of stated mass, F_net = ma gives the corresponding force. This illustration has no numeric axes or time values, so it cannot supply a numerical acceleration or force without additional data.",
+        "hi": "बोर्ड पर बिना नाम का वेग-समय आलेख है: ऊपर उठता खंड, शून्य से ऊपर समतल खंड और शून्य तक लौटता नीचे जाता खंड; मॉडल कार संदर्भ देती है। चुनी दिशा के लिए तीन अंतरालों में आलेख की ढाल क्रमशः धन, शून्य और ऋण त्वरण बताती है। दी गई कार के द्रव्यमान पर F_net = ma से संगत बल मिलेगा। इस चित्र में अक्षों के संख्यात्मक मान या समय नहीं हैं, इसलिए अतिरिक्त आँकड़ों के बिना संख्यात्मक त्वरण या बल नहीं निकाला जा सकता।"
+      }
+    },
+    "catching_ball_impulse": {
+      "labels": [
+        {
+          "anchor_x": 1016,
+          "anchor_y": 278,
+          "en": "Cricket ball",
+          "hi": "क्रिकेट गेंद",
+          "info_en": "The incoming ball's velocity changes during the catch; the scene gives no speed.",
+          "info_hi": "कैच में आती गेंद का वेग बदलता है; दृश्य कोई चाल नहीं बताता।"
+        },
+        {
+          "anchor_x": 1044,
+          "anchor_y": 325,
+          "en": "Cushioning hands",
+          "hi": "गति के साथ पीछे जाते हाथ",
+          "info_en": "Moving the hands back increases the time over which the ball is brought to rest.",
+          "info_hi": "हाथ पीछे ले जाने से गेंद को रोकने का समय बढ़ता है।"
+        },
+        {
+          "anchor_x": 799,
+          "anchor_y": 698,
+          "en": "Safe field setting",
+          "hi": "सुरक्षित मैदान",
+          "info_en": "This is a contextual catching illustration, not an impact experiment or protective-equipment test.",
+          "info_hi": "यह कैच का संदर्भ-चित्र है, टक्कर-प्रयोग या सुरक्षा-साधन परीक्षण नहीं।"
+        }
+      ],
+      "study": {
+        "en": "A fielder receives a cricket ball with both hands. In a real catch, moving the hands backward with the ball increases the stopping time. For the same momentum change, average force is smaller when the time interval is longer, as expressed by F_avg = Δp/Δt. The image shows a catching moment only; it does not provide ball mass, speed, stopping time or a measured force. It is not a safety certification, and no high-impact trial on a person should be performed.",
+        "hi": "क्षेत्ररक्षक दोनों हाथों से क्रिकेट गेंद पकड़ता है। वास्तविक कैच में गेंद के साथ हाथ पीछे ले जाने से रुकने का समय बढ़ता है। समान संवेग-परिवर्तन पर समयांतराल लंबा हो तो औसत बल कम होता है, जैसा F_avg = Δp/Δt बताता है। चित्र केवल कैच का क्षण दिखाता है; गेंद का द्रव्यमान, चाल, रुकने का समय या मापा बल नहीं देता। यह सुरक्षा-प्रमाणन नहीं है और व्यक्ति पर उच्च-प्रभाव परीक्षण नहीं करना चाहिए।"
+      }
+    },
+    "third_law_spring_balances": {
+      "labels": [
+        {
+          "anchor_x": 601,
+          "anchor_y": 433,
+          "en": "Connected hooks",
+          "hi": "जुड़े हुए हुक",
+          "info_en": "The connected hooks transmit the interaction between the two spring balances.",
+          "info_hi": "जुड़े हुक दोनों स्प्रिंग तुलाओं के बीच अंतःक्रिया संचारित करते हैं।"
+        },
+        {
+          "anchor_x": 963,
+          "anchor_y": 431,
+          "en": "Second balance",
+          "hi": "दूसरी तुला",
+          "info_en": "Each balance reads the magnitude of the same tension, within calibration and reading uncertainty.",
+          "info_hi": "अंशांकन और पाठ-अनिश्चितता की सीमा में हर तुला उसी तनाव का परिमाण पढ़ती है।"
+        },
+        {
+          "anchor_x": 1374,
+          "anchor_y": 395,
+          "en": "Applied pull",
+          "hi": "लगाया गया खिंचाव",
+          "info_en": "The hand pulls one end; the fixed support provides the opposing interaction at the other end.",
+          "info_hi": "हाथ एक सिरा खींचता है; स्थिर आधार दूसरे सिरे पर विपरीत अंतःक्रिया देता है।"
+        }
+      ],
+      "study": {
+        "en": "Two spring balances are joined hook-to-hook, with one end secured and the other gently pulled. Each instrument measures the interaction force along its axis; ideal readings have equal magnitude, subject to calibration and reading uncertainty. The equal and opposite forces act on different balances, so they are a Newton's third-law pair, not two forces on one object. No numerical scale values are legible, and the image is not measurement evidence.",
+        "hi": "दो स्प्रिंग तुलाएँ हुक से जुड़ी हैं; एक सिरा स्थिर है और दूसरा धीरे खींचा जाता है। हर यंत्र अपनी धुरी के अनुदिश अंतःक्रिया बल मापता है; अंशांकन और पाठ-अनिश्चितता के अधीन आदर्श पाठ बराबर परिमाण के होते हैं। बराबर और विपरीत बल अलग तुलाओं पर लगते हैं, इसलिए वे न्यूटन के तृतीय नियम का युग्म हैं, एक वस्तु पर दो बल नहीं। कोई संख्यात्मक पाठ पढ़ने योग्य नहीं है और चित्र मापन-प्रमाण नहीं।"
+      }
+    },
+    "connected_boxes_system": {
+      "labels": [
+        {
+          "anchor_x": 291,
+          "anchor_y": 455,
+          "en": "First cart",
+          "hi": "पहली ट्रॉली",
+          "info_en": "The first cart is part of the chosen two-cart system; its individual force diagram would include the string force.",
+          "info_hi": "पहली ट्रॉली चुने दो-ट्रॉली निकाय का भाग है; उसके अलग बल-चित्र में धागे का बल होगा।"
+        },
+        {
+          "anchor_x": 871,
+          "anchor_y": 458,
+          "en": "Connecting string",
+          "hi": "जोड़ने वाला धागा",
+          "info_en": "Tension is internal when both carts and the string are treated as one system.",
+          "info_hi": "दोनों ट्रॉलियों और धागे को एक निकाय मानने पर तनाव आंतरिक बल है।"
+        },
+        {
+          "anchor_x": 1289,
+          "anchor_y": 444,
+          "en": "External pull",
+          "hi": "बाहरी खिंचाव",
+          "info_en": "A force applied from outside accelerates the combined mass; no calibrated force value is shown.",
+          "info_hi": "बाहर से लगाया बल संयुक्त द्रव्यमान को त्वरित करता है; कोई अंशांकित बल-मूल्य नहीं दिखाया गया।"
+        }
+      ],
+      "study": {
+        "en": "Two small carts are joined by a string on a level track while an external pull is applied at one end. If both carts and the connector are chosen as the system, tension is internal and the external pull determines the system acceleration, a = F_net/(m₁ + m₂) when friction is negligible. Analysing one cart at a time instead requires the tension in each force diagram. The picture contains no calibrated force or mass values and does not prove a frictionless surface.",
+        "hi": "समतल रेल पर दो छोटी ट्रॉलियाँ धागे से जुड़ी हैं और एक छोर पर बाहरी खिंचाव लगता है। दोनों ट्रॉलियों और जोड़ को निकाय मानें तो तनाव आंतरिक है और घर्षण नगण्य होने पर बाहरी खिंचाव निकाय का त्वरण a = F_net/(m₁ + m₂) तय करता है। प्रत्येक ट्रॉली अलग विश्लेषित करें तो उसके बल-चित्र में तनाव शामिल करना होगा। चित्र में अंशांकित बल या द्रव्यमान-मूल्य नहीं हैं और यह घर्षणरहित सतह का प्रमाण नहीं।"
+      }
+    },
+    "force_diagram_review": {
+      "labels": [
+        {
+          "anchor_x": 792,
+          "anchor_y": 459,
+          "en": "Chosen object",
+          "hi": "चुनी हुई वस्तु",
+          "info_en": "Draw arrows only for forces acting on this one object; do not combine unrelated bodies.",
+          "info_hi": "केवल इसी वस्तु पर लगने वाले बलों के तीर बनाएँ; असंबंधित पिंड न जोड़ें।"
+        },
+        {
+          "anchor_x": 890,
+          "anchor_y": 354,
+          "en": "Upward force",
+          "hi": "ऊपरमुखी बल",
+          "info_en": "The arrow marks a force direction, not its magnitude; the diagram has no scale.",
+          "info_hi": "तीर बल की दिशा बताता है, परिमाण नहीं; चित्र में कोई पैमाना नहीं।"
+        },
+        {
+          "anchor_x": 504,
+          "anchor_y": 491,
+          "en": "Opposing horizontal forces",
+          "hi": "विपरीत क्षैतिज बल",
+          "info_en": "The arrows point in opposite directions; balance can be concluded only if their magnitudes are equal.",
+          "info_hi": "तीर विपरीत दिशाओं में हैं; संतुलन तभी कहेंगे जब उनके परिमाण बराबर हों।"
+        }
+      ],
+      "study": {
+        "en": "A notebook contains a block with four unlabelled force arrows, two vertical and two horizontal. Start a solution by naming the object, identifying what each arrow represents and choosing a positive direction. Opposite arrows cancel only when their magnitudes are equal; the sketch alone gives no magnitudes and therefore cannot establish balance. Add a surface or string only if it actually interacts with the chosen object. The picture is a study prompt, not a completed free-body diagram for a specified physical situation.",
+        "hi": "कॉपी में एक ब्लॉक और चार बिना नाम वाले बल-तीर हैं—दो ऊर्ध्वाधर और दो क्षैतिज। हल की शुरुआत वस्तु का नाम, हर तीर की अंतःक्रिया और धन दिशा चुनकर करें। विपरीत तीर तभी निरस्त होते हैं जब उनके परिमाण बराबर हों; केवल रेखाचित्र परिमाण नहीं देता, इसलिए संतुलन सिद्ध नहीं होता। सतह या धागा तभी जोड़ें जब वह चुनी वस्तु से वास्तव में अंतःक्रिया करे। चित्र अभ्यास-प्रश्न है, किसी निश्चित भौतिक स्थिति का पूरा मुक्त-पिंड आरेख नहीं।"
+      }
+    }
+  }
+}

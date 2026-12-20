@@ -8,9 +8,9 @@
   "assessed": 26,
   "reference": 3,
   "quizPerPack": 20,
-  "quizTotal": 645,
-  "totalPackBytes": 1670708,
-  "initialPayloadBudget": 7700000,
+  "quizTotal": 653,
+  "totalPackBytes": 1690509,
+  "initialPayloadBudget": 7900000,
   "lazy": "inert <script type=application/json> parsed on demand, 0 fetch/XHR",
   "formats": [
     "md",
@@ -339,10 +339,10 @@
       "title_hi": "बल गति को कैसे बदलते हैं",
       "subject": "physics",
       "engine": "phys",
-      "sections": 9,
+      "sections": 23,
       "blocks": 6,
-      "quiz": 20,
-      "bytes": 38432,
+      "quiz": 28,
+      "bytes": 46188,
       "file": "authoring/packs/c9_forces.json"
     },
     {
@@ -353,10 +353,10 @@
       "title_hi": "मिश्रणों की खोज और पृथक्करण",
       "subject": "chemistry",
       "engine": "chem",
-      "sections": 20,
+      "sections": 24,
       "blocks": 6,
       "quiz": 30,
-      "bytes": 52138,
+      "bytes": 64183,
       "file": "authoring/packs/c9_mixtures.json"
     },
     {
@@ -432,6 +432,7 @@
   ],
   "quizExceptions": {
     "c9_cell": 21,
+    "c9_forces": 28,
     "c9_mixtures": 30,
     "c9_motion": 36,
     "c9_tissues": 58

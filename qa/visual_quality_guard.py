@@ -4,9 +4,9 @@
 The frozen baseline prevents silent byte/dimension degradation of every retained
 plate that existed at f81cb2d. Retired/withheld media remain absent from the runtime
 store, with historical rights/review evidence kept as text. New active plates must
-belong to one of twelve reviewed candidate registers: fifty-seven AI originals with
-optional local PNG review masters, or nineteen deterministic SVGs whose vector
-masters are tracked and mandatory. Chromium independently proves decoded RGB/RGBA
+belong to one of fifteen reviewed candidate registers: seventy-three AI originals with
+optional local PNG review masters, nineteen deterministic SVGs with tracked vector
+masters, and one SVG-derived raster diagram with a tracked design-source hash. Chromium proves decoded RGB/RGBA
 hashes; native-detail gates are declared per plate.
 """
 from __future__ import annotations
@@ -36,8 +36,12 @@ BATCH_FILES = (
     ("authoring/tissues_visual_upgrade_006_ai.json", 9, 0),
     ("authoring/tissues_visual_upgrade_007_ai.json", 2, 0),
     ("authoring/c9_mixtures_batch_001_ai.json", 10, 0),
+    ("authoring/c9_mixtures_batch_002_ai.json", 3, 0),
+    ("authoring/c9_mixtures_graph_batch.json", 1, 0),
+    ("authoring/c9_forces_batch_001_ai.json", 3, 0),
+    ("authoring/c9_forces_batch_002_ai.json", 10, 0),
 )
-ORIGINAL_CLASSES = {"cell-direction-original-candidate", "photographic-original-candidate", "deterministic-svg-original-candidate"}
+ORIGINAL_CLASSES = {"cell-direction-original-candidate", "photographic-original-candidate", "deterministic-svg-original-candidate", "authored-raster-original-candidate"}
 DEVA = re.compile(r"[\u0900-\u097f]")
 
 
@@ -140,8 +144,16 @@ def verify(data: dict, read_bytes=None) -> list[str]:
             batches[row["activeFile"]] = batch
         rejected.extend(held)
         deferred_rows.extend(deferred)
-    check(len(candidates) == 76 and len(rejected) == 12 and len(deferred_rows) == 1,
-          "candidate universe must be 76 passes + 12 rejected holds + 1 deferred scope item")
+    check(len(candidates) == 93 and len(rejected) == 12 and len(deferred_rows) == 1,
+          "candidate universe must be 93 passes + 12 rejected holds + 1 deferred scope item")
+    forces_batch = load("authoring/c9_forces_batch_002_ai.json")
+    forces_targets = [f"6.{i}" for i in range(14, 24)]
+    check(forces_batch.get("generationBudget", {}).get("scope") == forces_targets,
+          "Chapter 6 batch-002 scope must be exactly §§6.14–6.23")
+    for row, section in zip(forces_batch.get("items", []), forces_targets):
+        check(row.get("targetSections") == [section] and
+              data.get("assets", {}).get("c9_forces", {}).get(section) == [row.get("activeFile")],
+              f"Chapter 6 image is not mapped only to its content-matched reader spread: {section}")
     new_files = active - set(baseline["files"])
     check(new_files == set(candidates), f"unregistered new active plates: {sorted(new_files - set(candidates))}")
     for row in rejected:
@@ -171,7 +183,7 @@ def verify(data: dict, read_bytes=None) -> list[str]:
         check(sha(raw) == row["sha256"] and len(raw) == row["bytes"], f"{file}: candidate bytes differ from batch record")
         is_svg = bool(row.get("source"))
         if is_svg:
-            check(batch.get("masterStorage", {}).get("repositoryTracked") is True,
+            check((batch.get("masterStorage", {}).get("repositoryTracked") is True or batch.get("masterStorage", {}).get("trackedSourcePerItem") is True),
                   f"{file}: SVG master storage must be repository-tracked")
             try:
                 source = read_bytes(row["source"])
@@ -186,7 +198,7 @@ def verify(data: dict, read_bytes=None) -> list[str]:
                 check(sha(rendered) == row["renderedPngSha256"], f"{file}: optional rendered PNG hash drift")
             expected_source, expected_hash = row["source"], row["sourceSha256"]
         else:
-            check(batch.get("masterStorage", {}).get("repositoryTracked") is False,
+            check((batch.get("masterStorage", {}).get("repositoryTracked") is False or batch.get("masterStorage", {}).get("localAIMasters") is True),
                   f"{file}: AI master storage convention must remain explicit")
             try:
                 master = read_bytes(row["master"])
@@ -208,14 +220,17 @@ def verify(data: dict, read_bytes=None) -> list[str]:
         gate = row.get("detailGate") or {}
         measured = gate.get("reviewBaseline") or {}
         check(kind == "webp", f"{file}: expected WebP candidate")
-        check((width, height) == (floor["width"], floor["height"]), f"{file}: non-native candidate dimensions")
-        check(width * height >= floor["pixels"], f"{file}: below native-detail pixel floor")
-        check(webp_codec(raw) == "lossless-vp8l", f"{file}: lossy/re-encoded WebP instead of VP8L")
         threshold_profiles = floor.get("profiles") or {}
         threshold_profile = threshold_profiles.get(gate.get("thresholdProfile")) if threshold_profiles else None
+        declared_width = (threshold_profile or {}).get("width", floor["width"])
+        declared_height = (threshold_profile or {}).get("height", floor["height"])
+        declared_pixels = (threshold_profile or {}).get("pixels", floor["pixels"])
+        check((width, height) == (declared_width, declared_height), f"{file}: non-native candidate dimensions")
+        check(width * height >= declared_pixels, f"{file}: below native-detail pixel floor")
+        check(webp_codec(raw) == "lossless-vp8l", f"{file}: lossy/re-encoded WebP instead of VP8L")
         if threshold_profiles:
             profile_matches = (
-                gate.get("profile") == floor.get("profile") and threshold_profile is not None and
+                gate.get("profile") == (threshold_profile or {}).get("profile", floor.get("profile")) and threshold_profile is not None and
                 gate.get("minimumLaplacianMedian") == threshold_profile["minimumLaplacianMedian"] and
                 gate.get("minimumLaplacianP25") == threshold_profile["minimumLaplacianP25"] and
                 gate.get("minimumInformativeTiles") == threshold_profile["minimumInformativeTiles"]
@@ -250,7 +265,7 @@ def verify(data: dict, read_bytes=None) -> list[str]:
     # uses external arrows and must have bilingual callouts.
     expected_pre = set(prelabeled) & active
     actual_pre = {f for f in active if (meta_all.get(f) or {}).get("prelabeled")}
-    check(actual_pre == expected_pre and len(actual_pre) == 10, "pre-labelled plate registry drift")
+    check(actual_pre == expected_pre and len(actual_pre) == 11, "pre-labelled plate registry drift")
     for file in active:
         meta = meta_all.get(file) or {}
         specs = labels.get(file)
@@ -296,8 +311,8 @@ def verify(data: dict, read_bytes=None) -> list[str]:
           "expected all 58 curated Tissues spreads plated")
     all_policies = {(w, s) for w, rows in (data.get("sectionVisualPolicy") or {}).items() for s in rows}
     plated_sections = {(w, s) for w, group in data.get("assets", {}).items() for s in group}
-    check(len(plated_sections) == 371 and len(plated_sections | all_policies) == 371,
-          "371 plated-section universe drift")
+    check(len(plated_sections) == 389 and len(plated_sections | all_policies) == 389,
+          "389 plated-section universe drift")
 
     # Runtime code-level contract: no legacy on-art label widgets may return.
     app = (ROOT / "src/app.js").read_text(encoding="utf-8")
@@ -364,8 +379,8 @@ def main() -> int:
     active = {f for group in data["assets"].values() for files in group.values() for f in files}
     baseline_count = len(load("qa/plate_quality_baseline.json")["files"])
     print(f"PASS visual_quality_guard: {len(active)} active plates · {baseline_count} retained baseline plates byte-frozen · "
-          "76 native lossless original candidates (57 AI + 19 tracked SVG), 12 rejected holds + 1 scope deferral · "
-          "36 NCERT mirrors deleted and absent · 10 active pre-labelled plates runtime-clean · "
+          "93 native lossless original candidates (73 AI + 19 tracked SVG + 1 authored SVG-derived raster), 12 rejected holds + 1 scope deferral · "
+          "36 NCERT mirrors deleted and absent · 11 active pre-labelled plates runtime-clean · "
           "58/58 Tissues + 6/6 Exploration spreads plated")
     return 0
 

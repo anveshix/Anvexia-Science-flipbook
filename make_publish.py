@@ -128,6 +128,8 @@ def main() -> None:
             ("authoring/tissues_visual_upgrade_007_review.json", "review/tissues/tissues_visual_upgrade_007_review.json"),
             ("authoring/c9_mixtures_batch_001_ai.json", "review/mixtures/c9_mixtures_batch_001_ai.json"),
             ("authoring/c9_mixtures_batch_001_annotations.json", "review/mixtures/c9_mixtures_batch_001_annotations.json"),
+            ("authoring/c9_forces_batch_002_ai.json", "review/forces/c9_forces_batch_002_ai.json"),
+            ("authoring/c9_forces_batch_002_annotations.json", "review/forces/c9_forces_batch_002_annotations.json"),
             ("authoring/tissues_source/license_verification.json", "review/tissues/license_verification.json"),
             ("authoring/tissues_source/asset_sources.json", "review/tissues/asset_sources.json"),
             ("vendor/diagram-sans-LICENSE.txt", "review/tissues/diagram-sans-LICENSE.txt"),

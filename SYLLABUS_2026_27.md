@@ -10,8 +10,8 @@
 | Student chapters | 26 (all live, one 3D spread per topic/subtopic) |
 | Reference packs | 3 (formative-only / outside syllabus, clearly labelled, Tools shelf only) |
 | Generated packs | 27 |
-| Generated spreads | 332 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
-| Topic status | assessed 306 · formative-only 18 · archive 8 |
+| Generated spreads | 350 authored + 26 curated (Ch4 Carbon 16 + Ch9 Light 10) |
+| Topic status | assessed 324 · formative-only 18 · archive 8 |
 | Compiler | `python3 tools/build_chapters.py` → `src/chapters_generated.js` |
 | Validator | `node qa/syllabus_smoke.js` asserts one section per topic, bilingual parity, model + challenge reachability |
 
@@ -164,9 +164,9 @@
 | 4.24 | Activity 4.5: Tangent velocity and acceleration in a circle | क्रियाकलाप 4.5: वृत्त में स्पर्शरेखीय वेग और त्वरण | assessed |
 | 4.25 | The Journey Beyond: rotation, sensors and graph scales | आगे की यात्रा: घूर्णन, संवेदी यंत्र और आलेख-पैमाने | assessed |
 
-### IX · Exploring Mixtures and their Separation (`c9_mixtures`) — 20 spreads · STUDENT
+### IX · Exploring Mixtures and their Separation (`c9_mixtures`) — 24 spreads · STUDENT
 
-*मिश्रणों की खोज और पृथक्करण* · NCERT Exploration IX · Ch 5 · pp 72-93; Anvexia app-authored extension §§5.11-5.20 · figure grammar `layers` · formula `mass % = (solute / solution) × 100`
+*मिश्रणों की खोज और पृथक्करण* · NCERT Exploration IX · Ch 5 · pp 72-93 (Drive source: iesc105.pdf); Anvexia bilingual extension §§5.11-5.24 · figure grammar `layers` · formula `mass % = (solute / solution) × 100`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
@@ -190,22 +190,40 @@
 | 5.18 | Evaporation and crystallisation compared | वाष्पन और क्रिस्टलीकरण की तुलना | formative |
 | 5.19 | Simple and fractional distillation | सरल और प्रभाजी आसवन | formative |
 | 5.20 | Plan a multi-step separation | बहु-चरणीय पृथक्करण की योजना | formative |
+| 5.21 | Concentration in health and laboratory contexts | स्वास्थ्य और प्रयोगशाला में सांद्रता | assessed |
+| 5.22 | Read a solubility curve | विलेयता-वक्र पढ़ना | assessed |
+| 5.23 | From plant juice to crystals | पौधों के रस से क्रिस्टल तक | assessed |
+| 5.24 | Chromatography reveals mixture components | वर्णलेखन मिश्रण के घटक दिखाता है | assessed |
 
-### IX · How Forces Affect मोटीon (`c9_forces`) — 9 spreads · STUDENT
+### IX · How Forces Affect Motion (`c9_forces`) — 23 spreads · STUDENT
 
-*बल गति को कैसे बदलते हैं* · NCERT Exploration IX · Ch 6 · pp 94-115 · figure grammar `field` · formula `F = ma   ·   p = mv`
+*बल गति को कैसे बदलते हैं* · NCERT Exploration IX · Ch 6 · pp 94-115 (Drive source: iesc106.pdf; latest copy modified 2026-12-12) · figure grammar `field` · formula `F = ma   ·   p = mv`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
 | 6.1 | Force as a push or a pull | धक्का या खिंचाव के रूप में बल | assessed |
 | 6.2 | Effects of force | बल के प्रभाव | assessed |
 | 6.3 | Balanced forces | संतुलित बल | assessed |
-| 6.4 | Unbalanced forces change motion | असंतुलित बल गति बदलते हैं | assessed |
-| 6.5 | Friction opposes relative motion | घर्षण सापेक्ष गति का विरोध करता है | assessed |
+| 6.4 | Unbalanced forces and net force | असंतुलित बल और परिणामी बल | assessed |
+| 6.5 | Friction: useful and opposing | घर्षण: उपयोगी और विरोधी | assessed |
 | 6.6 | Newton's first law and inertia | न्यूटन का प्रथम नियम और जड़त्व | assessed |
-| 6.7 | Newton's second law and momentum | न्यूटन का दूसरा नियम और संवेग | assessed |
-| 6.8 | Newton's third law | न्यूटन का तृतीय नियम | assessed |
+| 6.7 | Newton's second law, force and momentum | न्यूटन का दूसरा नियम, बल और संवेग | assessed |
+| 6.8 | Newton's third law: paired interactions | न्यूटन का तृतीय नियम: युग्मित अंतःक्रियाएँ | assessed |
 | 6.9 | Conservation of momentum | संवेग संरक्षण | assessed |
+| 6.10 | Mass measures inertia | द्रव्यमान जड़त्व का माप है | assessed |
+| 6.11 | Friction in motion: grip, rolling and drag | गति में घर्षण: पकड़, लोटन और ड्रैग | assessed |
+| 6.12 | Impulse: the same momentum change over time | आवेग: समान संवेग-परिवर्तन और समय | assessed |
+| 6.13 | Work a one-dimensional momentum collision | एक-आयामी संवेग-टक्कर हल करें | assessed |
+| 6.14 | Measuring force: direction, unit and spring balance | बल का मापन: दिशा, मात्रक और स्प्रिंग तुला | assessed |
+| 6.15 | Investigating friction: compare surfaces fairly | घर्षण की जाँच: सतहों की निष्पक्ष तुलना | assessed |
+| 6.16 | From Galileo to Newton: what zero net force means | गैलीलियो से न्यूटन तक: शून्य परिणामी बल का अर्थ | assessed |
+| 6.17 | Testing Newton’s second law with a cart and hanging load | ट्रॉली और लटके भार से न्यूटन के दूसरे नियम की जाँच | assessed |
+| 6.18 | Weight, mass and the meaning of one newton | भार, द्रव्यमान और एक न्यूटन का अर्थ | assessed |
+| 6.19 | Applying F = ma: blocks, graphs and signed direction | F = ma का प्रयोग: ब्लॉक, आलेख और दिशा-चिह्न | assessed |
+| 6.20 | Changing momentum safely: catching, cushions and impact time | संवेग सुरक्षित ढंग से बदलना: कैच, कुशन और प्रभाव-अवधि | assessed |
+| 6.21 | Testing action and reaction: balances, balloon and rocket | क्रिया-प्रतिक्रिया की जाँच: तुला, गुब्बारा और रॉकेट | assessed |
+| 6.22 | Forces on a system: internal and external | निकाय पर बल: आंतरिक और बाह्य | assessed |
+| 6.23 | Chapter review: evidence, laws and problem-solving checks | अध्याय पुनरावलोकन: प्रमाण, नियम और प्रश्न-जाँच | assessed |
 
 ### IX · Work, Energy, and Simple Machines (`c9_work_energy`) — 9 spreads · STUDENT
 

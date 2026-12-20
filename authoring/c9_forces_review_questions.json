@@ -1,0 +1,154 @@
+[
+  [
+    "An object hangs at rest from a spring balance. What does the reading represent?",
+    "वस्तु स्प्रिंग तुला से विराम में लटकी है। पाठ क्या दर्शाता है?",
+    [
+      "Its weight, a gravitational force",
+      "Its mass in kilograms directly",
+      "Its acceleration",
+      "The net force on every object nearby"
+    ],
+    [
+      "उसका भार, एक गुरुत्वीय बल",
+      "सीधे किलोग्राम में उसका द्रव्यमान",
+      "उसका त्वरण",
+      "पास की हर वस्तु पर नेट बल"
+    ],
+    0,
+    "The spring balance measures the tension balancing the object’s weight; the unit is newton.",
+    "स्प्रिंग तुला वस्तु के भार को संतुलित करने वाला तनाव मापती है; मात्रक न्यूटन है।"
+  ],
+  [
+    "A 30 kg barbell is held steady near Earth where g = 9.8 m/s². What upward force balances its weight?",
+    "पृथ्वी के पास g = 9.8 m/s² पर 30 kg बारबेल स्थिर पकड़ा है। भार को संतुलित करने वाला ऊपरमुखी बल क्या है?",
+    [
+      "294 N",
+      "30 N",
+      "9.8 N",
+      "0 N"
+    ],
+    [
+      "294 N",
+      "30 N",
+      "9.8 N",
+      "0 N"
+    ],
+    0,
+    "At rest, net force is zero; W = mg = 30 × 9.8 = 294 N downward.",
+    "विराम में नेट बल शून्य है; W = mg = 30 × 9.8 = 294 N नीचे की ओर।"
+  ],
+  [
+    "A cart starts from rest and travels 2 m in 2 s with constant acceleration. What is its acceleration?",
+    "ट्रॉली विराम से चलकर नियत त्वरण से 2 s में 2 m जाती है। त्वरण कितना है?",
+    [
+      "1 m/s²",
+      "2 m/s²",
+      "0.5 m/s²",
+      "4 m/s²"
+    ],
+    [
+      "1 m/s²",
+      "2 m/s²",
+      "0.5 m/s²",
+      "4 m/s²"
+    ],
+    0,
+    "Using s = ½at², a = 2s/t² = 4/4 = 1 m/s².",
+    "s = ½at² से a = 2s/t² = 4/4 = 1 m/s²।"
+  ],
+  [
+    "A velocity–time graph is horizontal above zero. What does this say about net force in an inertial frame?",
+    "वेग-समय आलेख शून्य से ऊपर क्षैतिज है। जड़त्वीय संदर्भ-तंत्र में नेट बल के बारे में क्या कहता है?",
+    [
+      "It is zero",
+      "It is constant and non-zero",
+      "It points along the velocity",
+      "It must equal the object’s weight"
+    ],
+    [
+      "वह शून्य है",
+      "वह नियत और अशून्य है",
+      "वह वेग की दिशा में है",
+      "वह वस्तु के भार के बराबर है"
+    ],
+    0,
+    "A horizontal velocity–time graph has zero slope, hence zero acceleration and zero net force.",
+    "क्षैतिज वेग-समय आलेख की ढाल शून्य है, इसलिए त्वरण और नेट बल शून्य हैं।"
+  ],
+  [
+    "Two connected spring balances are pulled and remain stationary. What should their ideal readings show?",
+    "दो जुड़ी स्प्रिंग तुलाओं को खींचा जाता है और वे स्थिर हैं। आदर्श पाठ क्या दिखाएँगे?",
+    [
+      "Equal magnitudes",
+      "Opposite numerical readings",
+      "One zero and one non-zero",
+      "Their readings equal the masses"
+    ],
+    [
+      "बराबर परिमाण",
+      "विपरीत संख्यात्मक पाठ",
+      "एक शून्य और एक अशून्य",
+      "उनके पाठ द्रव्यमान के बराबर"
+    ],
+    0,
+    "Each balance measures the same tension magnitude in the interaction, within measurement uncertainty.",
+    "मापन-अनिश्चितता की सीमा में प्रत्येक तुला अंतःक्रिया का वही तनाव-परिमाण मापती है।"
+  ],
+  [
+    "A 0.1 kg bullet and a 5 kg gun exert equal 2 N forces on each other. Which initial accelerations follow?",
+    "0.1 kg गोली और 5 kg बंदूक एक-दूसरे पर बराबर 2 N बल लगाते हैं। आरंभिक त्वरण क्या होंगे?",
+    [
+      "Bullet 20 m/s²; gun 0.4 m/s²",
+      "Both 2 m/s²",
+      "Bullet 0.4 m/s²; gun 20 m/s²",
+      "Both 20 m/s²"
+    ],
+    [
+      "गोली 20 m/s²; बंदूक 0.4 m/s²",
+      "दोनों 2 m/s²",
+      "गोली 0.4 m/s²; बंदूक 20 m/s²",
+      "दोनों 20 m/s²"
+    ],
+    0,
+    "Equal interaction forces give different accelerations: a = F/m for each object.",
+    "बराबर अंतःक्रिया बल अलग त्वरण देते हैं: हर वस्तु के लिए a = F/m।"
+  ],
+  [
+    "Two boxes of total mass 5 kg are pulled together on a frictionless surface by 10 N. What is their acceleration?",
+    "कुल 5 kg द्रव्यमान के दो बक्से घर्षणरहित सतह पर 10 N से साथ खींचे जाते हैं। त्वरण कितना है?",
+    [
+      "2 m/s²",
+      "0.5 m/s²",
+      "10 m/s²",
+      "50 m/s²"
+    ],
+    [
+      "2 m/s²",
+      "0.5 m/s²",
+      "10 m/s²",
+      "50 m/s²"
+    ],
+    0,
+    "Treat the boxes as one system: a = F/(m₁ + m₂) = 10/5 = 2 m/s².",
+    "बक्सों को एक निकाय मानें: a = F/(m₁ + m₂) = 10/5 = 2 m/s²।"
+  ],
+  [
+    "A ball has the same momentum change in two catches, but one catch takes longer. Which has the smaller average force?",
+    "गेंद का संवेग-परिवर्तन दो कैचों में समान है, पर एक कैच अधिक समय लेता है। किसमें औसत बल कम है?",
+    [
+      "The longer-duration catch",
+      "The shorter-duration catch",
+      "Both necessarily have the same force",
+      "Cannot compare without the ball’s colour"
+    ],
+    [
+      "अधिक अवधि वाला कैच",
+      "कम अवधि वाला कैच",
+      "दोनों में बल अनिवार्यतः समान",
+      "गेंद का रंग जाने बिना तुलना नहीं"
+    ],
+    0,
+    "For the same Δp, F_avg = Δp/Δt is smaller for the longer time interval.",
+    "समान Δp पर F_avg = Δp/Δt में अधिक समयांतराल के लिए औसत बल कम है।"
+  ]
+]

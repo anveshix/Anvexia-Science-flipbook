@@ -1,0 +1,266 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "c9-mixtures-visual-batch-002",
+  "chapter": "c9_mixtures",
+  "generator": "Arena image-generation tool; original synthetic visuals for the user-directed Class IX Chapter 5 expansion.",
+  "normalizer": "Pillow RGB conversion and lossless VP8L WebP encoding at generated source dimensions; no crop or upscale.",
+  "qualityPolicyVersion": "photorealistic-generated-v1",
+  "qualityPolicyFile": "authoring/generated_visual_quality_policy.json",
+  "generationBudget": {
+    "userAuthorizedSections": 3,
+    "generatedOutputs": 3,
+    "technicalCandidatesIntegrated": 3,
+    "rejectedLowQuality": 0,
+    "scope": [
+      "5.21",
+      "5.23",
+      "5.24"
+    ]
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Generated PNG masters are local-only review evidence under assets/2d/gen; shipped lossless WebP and pixel hashes are tracked."
+  },
+  "artDirection": "Three standalone, unlabelled, high-resolution educational scientific scenes: precise laboratory concentration context; sugarcane-associated solution crystallisation; school paper chromatography of pigments. No patients, treatment instructions, clinical diagnosis, measured data, textbook art, labels or watermarks.",
+  "syllabusReference": "NCERT Exploration Grade 9, Chapter 5, pp. 72–93, Drive source iesc105.pdf; visual topics 5.21–5.24 are bilingual extensions from concentrations, crystallisation and chromatography.",
+  "nativeDetailPolicy": {
+    "width": 1672,
+    "height": 941,
+    "pixels": 1573352,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "profile": "photorealistic-generated-v1",
+    "profiles": {
+      "real-photo": {
+        "profile": "photorealistic-generated-v1",
+        "width": 1672,
+        "height": 941,
+        "pixels": 1573352,
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20
+      }
+    },
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB resized with LANCZOS to 704px display width, converted to L luma, 32px informative tiles, four-neighbour Laplacian variance.",
+    "note": "Native images are candidate-resolution educational illustrations, not 4K/8K or medical documentation. Detail screening is technical only."
+  },
+  "review": {
+    "agentVisualScreen": "PASS_3_OF_3_SUBJECT_AND_COMPOSITION_CANDIDATES",
+    "technicalScreen": "PASS_3_OF_3_NATIVE_DIMENSION_AND_REAL_PHOTO_DETAIL_GATES",
+    "screenLimitation": "Visual and pixel-detail screens do not constitute scientific, teacher, medical, language, owner, rights or distribution approval.",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_GENERATED_ASSETS_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "id": "5.21",
+      "annotationKey": "clinical_concentration_bench",
+      "subject": "clinical_concentration_bench",
+      "targetSections": [
+        "5.21"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_002/clinical_solutions_original.png",
+      "originMasterSha256": "6c055be76219d95894452d76b08dd40dbc4aeff4b3c3dc7788da90e6144aed08",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3092902,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Clinical concentration context only; it is not a procedure, product instruction or medical guidance."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 228,
+          "laplacianMedian": 303.9,
+          "laplacianP25": 69.9
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_002/clinical_solutions_original.png",
+      "masterSha256": "6c055be76219d95894452d76b08dd40dbc4aeff4b3c3dc7788da90e6144aed08",
+      "activeFile": "rx/local_c9_mixtures_5_21_clinical_solutions.webp",
+      "sha256": "486f24bf7da64f271916b9cd6605f0498c4a4068f3336fd04c4bd007a16b8a0a",
+      "bytes": 1328162,
+      "decodedRgbSha256": "cdd1699f60f8e7478a4d4f534a0a5d6dcf684dd50c531f764a42531bfde11e97",
+      "decodedRgbaSha256": "4e8f95eb315ec65aa29dc483e7d22c8a498a6e554e22134ee12c6818d1289f10",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.23",
+      "annotationKey": "sugar_crystallisation_context",
+      "subject": "sugar_crystallisation_context",
+      "targetSections": [
+        "5.23"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_002/crystallisation_industry_original.png",
+      "originMasterSha256": "97ce9a7927630e5afde3fac32b113c7fb65d55208c098b9b104babc3656fde39",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 4021468,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Sugarcane context and crystal-growing dish are illustrative, not a measured industrial yield."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 242,
+          "laplacianMedian": 723.3,
+          "laplacianP25": 337.5
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_002/crystallisation_industry_original.png",
+      "masterSha256": "97ce9a7927630e5afde3fac32b113c7fb65d55208c098b9b104babc3656fde39",
+      "activeFile": "rx/local_c9_mixtures_5_23_crystallisation.webp",
+      "sha256": "2918b961d1c42036ac6e2513e7277e79d12a7ca7b4ca1484a4abee44e0a9e8b6",
+      "bytes": 1736788,
+      "decodedRgbSha256": "65a2b2d7f249b96851075dd19cb17a5c53a54802a21f01640d02090771b73714",
+      "decodedRgbaSha256": "e33250f61f8826add6911ae44257b27c2fdfb13e932ead32e1cfd9014f4e6dc3",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "5.24",
+      "annotationKey": "paper_chromatography_pigments",
+      "subject": "paper_chromatography_pigments",
+      "targetSections": [
+        "5.24"
+      ],
+      "originMaster": "assets/2d/gen/c9_mixtures_batch_002/chromatography_lab_original.png",
+      "originMasterSha256": "542ae84f585f673988dcf9f167a3286f5291e3532f94464c22be683656a6a892",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3408450,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A classroom pigment separation example; band colours do not establish chemical identity or diagnosis."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 216,
+          "laplacianMedian": 149.2,
+          "laplacianP25": 27.1
+        }
+      },
+      "master": "assets/2d/gen/c9_mixtures_batch_002/chromatography_lab_original.png",
+      "masterSha256": "542ae84f585f673988dcf9f167a3286f5291e3532f94464c22be683656a6a892",
+      "activeFile": "rx/local_c9_mixtures_5_24_chromatography.webp",
+      "sha256": "f8fde175fc1c8716ba7930ae4247fe696be02a78f93fb2f29f20bb5781dd189b",
+      "bytes": 1393776,
+      "decodedRgbSha256": "c8ce49b25733874ec3c95b20af2fbc33ab07ab4e8f502be5939fba9a25294fdb",
+      "decodedRgbaSha256": "5a50b117f4efe89ef1793595ad7cf660a666d15a69c3f3728cc162e9292c20bf",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    }
+  ]
+}

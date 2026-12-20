@@ -1,0 +1,102 @@
+{
+  "schema": "anvexia/plate-annotations/v1",
+  "coordinateSpace": "native-pixel-anchor",
+  "plates": {
+    "mass_inertia_trolleys": {
+      "labels": [
+        {
+          "anchor_x": 1000,
+          "anchor_y": 462,
+          "en": "Added masses",
+          "hi": "अतिरिक्त द्रव्यमान",
+          "info_en": "The stacked metal masses make the right-hand cart more massive in this qualitative comparison. The image gives no numerical mass.",
+          "info_hi": "धातु के अतिरिक्त भार इस गुणात्मक तुलना में दाईं ट्रॉली का द्रव्यमान बढ़ाते हैं। चित्र कोई संख्यात्मक द्रव्यमान नहीं देता।"
+        },
+        {
+          "anchor_x": 1280,
+          "anchor_y": 528,
+          "en": "Spring balance",
+          "hi": "स्प्रिंग तुला",
+          "info_en": "A spring balance measures force along its spring. Compare acceleration only when net force is measured or controlled.",
+          "info_hi": "स्प्रिंग तुला अपने स्प्रिंग के अनुदिश बल मापती है। त्वरण तभी तुलना करें जब नेट बल मापा या नियंत्रित हो।"
+        },
+        {
+          "anchor_x": 645,
+          "anchor_y": 585,
+          "en": "Common track",
+          "hi": "साझा रेल",
+          "info_en": "A shared level track helps keep the cart comparison controlled; wheel friction and release conditions still matter.",
+          "info_hi": "साझी समतल रेल ट्रॉली तुलना नियंत्रित रखने में मदद करती है; पहियों का घर्षण और छोड़ने की दशाएँ फिर भी महत्त्वपूर्ण हैं।"
+        }
+      ],
+      "study": {
+        "en": "Two carts carry different added masses on the same horizontal track and are connected to spring balances. Use the scene to predict that for the same net force the cart with greater total mass has smaller acceleration, as expressed by a = F_net/m. A fair test should measure or control the net force, start both carts from rest, use the same track and compare repeated acceleration measurements. The pictured scales do not show readable values; this is not experimental data.",
+        "hi": "दो ट्रॉलियों पर समान क्षैतिज रेल में अलग अतिरिक्त द्रव्यमान हैं और वे स्प्रिंग तुलाओं से जुड़ी हैं। दृश्य से अनुमान करें कि समान नेट बल पर अधिक कुल द्रव्यमान वाली ट्रॉली का त्वरण कम होगा, जैसा a = F_net/m बताता है। निष्पक्ष परीक्षण में नेट बल मापें या नियंत्रित करें, दोनों ट्रॉलियों को विराम से शुरू करें, समान रेल रखें और दोहराए त्वरण-मापन तुलना करें। चित्र की तुलाओं पर पढ़ने योग्य मान नहीं हैं; यह प्रयोगात्मक आँकड़ा नहीं है।"
+      }
+    },
+    "walking_action_reaction": {
+      "labels": [
+        {
+          "anchor_x": 435,
+          "anchor_y": 578,
+          "en": "Planted shoe",
+          "hi": "जमाया हुआ जूता",
+          "info_en": "The shoe is in contact with the track during this step. The photo itself does not measure contact force.",
+          "info_hi": "इस कदम में जूता ट्रैक के संपर्क में है। फोटो स्वयं संपर्क-बल नहीं मापती।"
+        },
+        {
+          "anchor_x": 750,
+          "anchor_y": 612,
+          "en": "Ground contact",
+          "hi": "जमीन का संपर्क",
+          "info_en": "The planted foot pushes the ground backward; the ground exerts a forward static-friction force on the foot.",
+          "info_hi": "रखा हुआ पैर जमीन को पीछे धकेलता है; जमीन पैर पर आगेमुखी स्थैतिक घर्षण बल लगाती है।"
+        },
+        {
+          "anchor_x": 1270,
+          "anchor_y": 520,
+          "en": "Swinging foot",
+          "hi": "आगे झूलता पैर",
+          "info_en": "The other foot swings forward as the body advances. Walking depends on repeated contact and grip.",
+          "info_hi": "शरीर आगे बढ़ने पर दूसरा पैर आगे झूलता है। चलने में बार-बार का संपर्क और पकड़ आवश्यक है।"
+        }
+      ],
+      "study": {
+        "en": "The runner’s planted shoe contacts the track while the other foot swings forward. During walking the planted foot pushes the ground backward; the ground exerts a forward static-friction force on the foot. This interaction illustrates how friction can provide useful grip rather than simply oppose a person’s forward progress. The photograph is a contextual illustration only: it is not a force sensor reading, a complete free-body diagram, or a safety assessment. Force directions should be identified for named interacting bodies.",
+        "hi": "दौड़ते व्यक्ति का रखा हुआ जूता ट्रैक से संपर्क में है जबकि दूसरा पैर आगे झूलता है। चलने में रखा हुआ पैर जमीन को पीछे धकेलता है; जमीन पैर पर आगेमुखी स्थैतिक घर्षण बल लगाती है। यह अंतःक्रिया बताती है कि घर्षण केवल आगे बढ़ने का विरोध नहीं, उपयोगी पकड़ भी दे सकता है। फोटो केवल संदर्भात्मक उदाहरण है: यह बल-सेंसर पाठ, पूरा मुक्त-पिंड आरेख या सुरक्षा-मूल्यांकन नहीं। बल-दिशाएँ नामित अंतःक्रिया करने वाले पिंडों के लिए पहचानें।"
+      }
+    },
+    "momentum_cart_collision": {
+      "labels": [
+        {
+          "anchor_x": 520,
+          "anchor_y": 430,
+          "en": "First cart",
+          "hi": "पहली ट्रॉली",
+          "info_en": "The first cart is one member of the two-cart system. Its mass and speed must be supplied or measured separately.",
+          "info_hi": "पहली ट्रॉली दो-ट्रॉली निकाय का एक सदस्य है। उसका द्रव्यमान और चाल अलग से दिए या मापे जाने चाहिए।"
+        },
+        {
+          "anchor_x": 790,
+          "anchor_y": 420,
+          "en": "Bumper contact",
+          "hi": "बम्पर संपर्क",
+          "info_en": "The carts interact through their bumpers. The image does not specify whether they stick together or rebound.",
+          "info_hi": "ट्रॉलियाँ बम्पर से अंतःक्रिया करती हैं। चित्र नहीं बताता कि वे साथ चिपकती हैं या लौटती हैं।"
+        },
+        {
+          "anchor_x": 1180,
+          "anchor_y": 438,
+          "en": "Second cart",
+          "hi": "दूसरी ट्रॉली",
+          "info_en": "Include both carts in the system when comparing total momentum before and after, if external impulse is negligible.",
+          "info_hi": "बाहरी आवेग नगण्य हो तो कुल संवेग तुलना में दोनों ट्रॉलियाँ निकाय में शामिल करें।"
+        }
+      ],
+      "study": {
+        "en": "Two loaded carts meet bumper-to-bumper on a level laboratory track. Use the scene to identify the interacting objects and choose a two-cart system before applying momentum conservation. In a suitable model with negligible external horizontal impulse, total momentum before the interaction equals total momentum after it, even though each cart’s momentum may change. The picture supplies no calibrated masses, initial velocities, rebound or sticking outcome, or timing measurements. Those values and the system assumptions must be stated in a worked problem.",
+        "hi": "दो भारित ट्रॉलियाँ समतल प्रयोगशाला रेल पर बम्पर से मिलती हैं। संवेग-संरक्षण लगाने से पहले अंतःक्रिया करने वाली वस्तुएँ पहचानें और दो-ट्रॉली निकाय चुनें। नगण्य बाहरी क्षैतिज आवेग वाले उपयुक्त मॉडल में अंतःक्रिया से पहले का कुल संवेग बाद के कुल संवेग के बराबर रहता है, जबकि हर ट्रॉली का संवेग बदल सकता है। चित्र अंशांकित द्रव्यमान, आरंभिक वेग, लौटने या चिपकने का परिणाम, या समय-मापन नहीं देता। हल उदाहरण में ये मान और निकाय-मान्यताएँ स्पष्ट लिखें।"
+      }
+    }
+  }
+}

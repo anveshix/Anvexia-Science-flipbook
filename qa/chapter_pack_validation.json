@@ -206,19 +206,19 @@
     {
       "id": "c9_forces",
       "problems": [],
-      "quiz": 20,
-      "sections": 9,
+      "quiz": 28,
+      "sections": 23,
       "blocks": 6,
-      "bytes": 38432,
+      "bytes": 46188,
       "pass_": true
     },
     {
       "id": "c9_mixtures",
       "problems": [],
       "quiz": 30,
-      "sections": 20,
+      "sections": 24,
       "blocks": 6,
-      "bytes": 52138,
+      "bytes": 64183,
       "pass_": true
     },
     {
