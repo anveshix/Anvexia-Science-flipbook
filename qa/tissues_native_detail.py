@@ -30,6 +30,10 @@ BATCH_FILES = (
     "authoring/tissues_visual_upgrade_006_ai.json",
     "authoring/tissues_visual_upgrade_007_ai.json",
     "authoring/c9_mixtures_batch_001_ai.json",
+    "authoring/c9_mixtures_batch_002_ai.json",
+    "authoring/c9_mixtures_graph_batch.json",
+    "authoring/c9_forces_batch_001_ai.json",
+    "authoring/c9_forces_batch_002_ai.json",
 )
 try:
     import numpy as np

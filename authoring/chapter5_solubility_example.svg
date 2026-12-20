@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1376" height="768" viewBox="0 0 1376 768">
+<rect width="1376" height="768" fill="#fff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#17324d">
+<text x="688" y="72" text-anchor="middle" font-size="32" font-weight="bold">Solubility of compound B</text>
+<text x="688" y="111" text-anchor="middle" font-size="20">Two example values · not a continuous curve</text>
+</g>
+<g stroke="#243b53" stroke-width="4" fill="none"><path d="M190 610V170M190 610H1210"/></g>
+<g stroke="#cad5df" stroke-width="2"><path d="M190 510H1210M190 410H1210M190 310H1210M190 210H1210"/></g>
+<g font-family="DejaVu Sans, sans-serif" fill="#243b53" font-size="20" text-anchor="end">
+<text x="170" y="618">0</text><text x="170" y="518">80</text><text x="170" y="418">160</text><text x="170" y="318">240</text><text x="170" y="218">320</text></g>
+<g font-family="DejaVu Sans, sans-serif" fill="#243b53" font-size="20" text-anchor="middle">
+<text x="400" y="644">20</text><text x="600" y="644">30</text><text x="800" y="644">40</text><text x="1000" y="644">50</text><text x="1200" y="644">60</text>
+<text x="700" y="700" font-size="23">Temperature (°C)</text>
+</g>
+<text x="54" y="390" transform="rotate(-90 54 390)" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243b53" text-anchor="middle">Solubility (g solute / 100 g water)</text>
+<g fill="#0b7285" stroke="#fff" stroke-width="4"><circle cx="800" cy="308.75" r="13"/><circle cx="1200" cy="251.25" r="13"/></g>
+<g font-family="DejaVu Sans, sans-serif" font-weight="bold" font-size="20" fill="#075985"><text x="800" y="278" text-anchor="middle">241</text><text x="1196" y="220" text-anchor="middle">287</text></g>
+<text x="688" y="748" font-family="DejaVu Sans, sans-serif" font-size="17" text-anchor="middle" fill="#52677a">Only the two stated example points are plotted; no interpolated trend is shown.</text>
+</svg>

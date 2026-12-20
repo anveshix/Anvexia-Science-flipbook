@@ -1,0 +1,747 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "c9-forces-visual-batch-002",
+  "chapter": "c9_forces",
+  "generator": "Arena image-generation tool; original synthetic educational illustrations.",
+  "normalizer": "RGB conversion and lossless VP8L WebP at generated 1672x941 dimensions; no crop or upscale.",
+  "generationBudget": {
+    "userAuthorizedSections": 10,
+    "generatedOutputs": 10,
+    "technicalCandidatesIntegrated": 10,
+    "rejectedLowQuality": 0,
+    "scope": [
+      "6.14",
+      "6.15",
+      "6.16",
+      "6.17",
+      "6.18",
+      "6.19",
+      "6.20",
+      "6.21",
+      "6.22",
+      "6.23"
+    ]
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Ignored PNG masters are local review evidence under assets/2d/gen; shipped lossless WebP, pixel hashes and authoring provenance are tracked."
+  },
+  "artDirection": "Ten standalone, unlabelled Grade IX physics teaching scenes mapped to §§6.14–6.23 in source order: spring balance, friction comparison, low-friction track, cart-pulley apparatus, steady barbell, velocity-time graph, cricket catch, joined balances, connected carts and a generic force-diagram review. No values or results are encoded.",
+  "syllabusReference": "NCERT Exploration Grade 9, Chapter 6, How Forces Affect Motion, pp. 94–115; source iesc106.pdf, three byte-identical Drive copies.",
+  "nativeDetailPolicy": {
+    "width": 1672,
+    "height": 941,
+    "pixels": 1573352,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "profile": "photorealistic-generated-v1",
+    "profiles": {
+      "photo-teaching": {
+        "profile": "photorealistic-generated-v1",
+        "width": 1672,
+        "height": 941,
+        "pixels": 1573352,
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10
+      }
+    },
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB resized with LANCZOS to 704px display width, converted to L luma, 32px informative tiles, four-neighbour Laplacian variance.",
+    "note": "Native candidate-resolution educational art, not 4K/8K, data, product testing or safety/medical documentation. Per-plate detail threshold is 60/10 for median/P25; recorded measurements are in each item. No scientific or teacher approval is implied."
+  },
+  "review": {
+    "agentVisualScreen": "PASS_10_OF_10_CONTEXTUAL_CANDIDATES",
+    "technicalScreen": "PASS_NATIVE_DIMENSIONS_AND_LOSSLESS_CONVERSION",
+    "screenLimitation": "Visual and pixel-detail screens do not constitute scientific, teacher, language, owner, rights or distribution approval.",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_GENERATED_ASSETS_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "id": "6.14",
+      "annotationKey": "spring_balance_measurement",
+      "subject": "force_measurement",
+      "targetSections": [
+        "6.14"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/spring_balance_measurement.png",
+      "originMasterSha256": "b365b2bb289da6f470d6647cd962c732b0e950271178c753c7265c6ea82f3880",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2594430,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A spring balance measuring a hanging mass in a classroom laboratory. No numerical scale reading is claimed."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 170,
+          "laplacianMedian": 167.3,
+          "laplacianP25": 45.3
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/spring_balance_measurement.png",
+      "masterSha256": "b365b2bb289da6f470d6647cd962c732b0e950271178c753c7265c6ea82f3880",
+      "activeFile": "rx/local_c9_forces_6_14_spring_balance_measurement.webp",
+      "sha256": "937c9edd7fe61c0246ef4c608c3e6f8612e9c95fd4cc8fa1bf31af31d4ce8d61",
+      "bytes": 1138182,
+      "decodedRgbSha256": "086dcf8d919fb5e3277beddccc087594734c405e41ce7ed54431a57772e05a37",
+      "decodedRgbaSha256": "ba82e96096c8e9c1c518b885e2541f2c291d4873a2f8cf1a7aee0519ebc699ce",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.15",
+      "annotationKey": "friction_surface_test",
+      "subject": "friction_investigation",
+      "targetSections": [
+        "6.15"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/friction_surface_test.png",
+      "originMasterSha256": "d2132af73ad802b6e501d2bba602aa977cf67662f2a9ba95fc9285846a6b7c8f",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3432614,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A coin stack, stretched band and different surface samples set out for a fair friction comparison; the picture is not measured data."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 183,
+          "laplacianMedian": 257.8,
+          "laplacianP25": 92.1
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/friction_surface_test.png",
+      "masterSha256": "d2132af73ad802b6e501d2bba602aa977cf67662f2a9ba95fc9285846a6b7c8f",
+      "activeFile": "rx/local_c9_forces_6_15_friction_surface_test.webp",
+      "sha256": "babae890556e82039849971f4e03a8ae47cab1f4cdeb7bbc172dbb10a0c1e093",
+      "bytes": 1371098,
+      "decodedRgbSha256": "eda582e3c0601c16baf098a4acbda76746b071ebe007e713d7f25fcfb167cc53",
+      "decodedRgbaSha256": "bc49dcfd9e732071e25b57ec4c647813e414164987c682174d1ee07dd00fe6ce",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.16",
+      "annotationKey": "galileo_inertia_track",
+      "subject": "galileo_inertia",
+      "targetSections": [
+        "6.16"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/galileo_inertia_track.png",
+      "originMasterSha256": "9274a2a2908e13385621beace2b8d5c1b7f15361dd16c2546ddb24bc94abff1f",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3091645,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A cart rolling from a slope onto a level low-friction track to motivate an idealised inertia thought experiment."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 210,
+          "laplacianMedian": 149.8,
+          "laplacianP25": 44.5
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/galileo_inertia_track.png",
+      "masterSha256": "9274a2a2908e13385621beace2b8d5c1b7f15361dd16c2546ddb24bc94abff1f",
+      "activeFile": "rx/local_c9_forces_6_16_galileo_inertia_track.webp",
+      "sha256": "a15c997d63bdfaa5b990a8a1147d92d877df55bc0718290b6add6f1db035c408",
+      "bytes": 1278756,
+      "decodedRgbSha256": "79d40585ef94a8e04031ce6e3c121674c92332840eb901dd003595f4cd1c7279",
+      "decodedRgbaSha256": "439c2293417f940ae020e1b15df4d8bd8ed75e83791448b526e6eb67a36cd6d2",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.17",
+      "annotationKey": "cart_pulley_test",
+      "subject": "cart_pulley",
+      "targetSections": [
+        "6.17"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/cart_pulley_test.png",
+      "originMasterSha256": "a0a5a163e61521d1d89073dd6de24b8fabd6b9643633570d9379d5e8a6a2ae6c",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2812361,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A level-track cart connected over a pulley to a hanging cup, matching the source classroom second-law demonstration."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 200,
+          "laplacianMedian": 191.1,
+          "laplacianP25": 87.3
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/cart_pulley_test.png",
+      "masterSha256": "a0a5a163e61521d1d89073dd6de24b8fabd6b9643633570d9379d5e8a6a2ae6c",
+      "activeFile": "rx/local_c9_forces_6_17_cart_pulley_test.webp",
+      "sha256": "d6880c55851ccb8010fcadbda0a696b781fbed3ce24622de8bbfb5095aa59f1b",
+      "bytes": 1192288,
+      "decodedRgbSha256": "e6651e5bd4e0e0e1e3aecd11943c0a0d8cda559624708512265c54172481ef72",
+      "decodedRgbaSha256": "374729daba54fdb5afba4e8f67ec89131cc71f10eca0185ed401cef344109557",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.18",
+      "annotationKey": "weight_barbell_balance",
+      "subject": "weight_balance",
+      "targetSections": [
+        "6.18"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/weight_barbell_balance.png",
+      "originMasterSha256": "e1e6fefc8576d3f28417d506a5c5f1a21a10d9d3fe7a7b53c54d71693264d0ee",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2496151,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A weightlifter holding a barbell steady, illustrating vertical force balance without encoded mass values."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 172,
+          "laplacianMedian": 580.4,
+          "laplacianP25": 299.6
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/weight_barbell_balance.png",
+      "masterSha256": "e1e6fefc8576d3f28417d506a5c5f1a21a10d9d3fe7a7b53c54d71693264d0ee",
+      "activeFile": "rx/local_c9_forces_6_18_weight_barbell_balance.webp",
+      "sha256": "7f3078cf945abb532ae26c862330440aba8fd54a3232e886fd947ce4222e7e66",
+      "bytes": 1270448,
+      "decodedRgbSha256": "b548bf1991287f6e37421d61a8f1406e98444e21ae5ffe5b0f211339d0dd54f8",
+      "decodedRgbaSha256": "292135929d7d48bfa63b076887db45030d9547d0ce457dc08ecec87e16cfbc16",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.19",
+      "annotationKey": "velocity_time_car_graph",
+      "subject": "velocity_time_graph",
+      "targetSections": [
+        "6.19"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/velocity_time_car_graph.png",
+      "originMasterSha256": "7078666e0ed3882e70f92009400c11787ca7eb978d7398bc480368b8eed58932",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2403622,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "An unlabeled velocity-time graph with rising, flat and falling phases; it encodes no numeric scale."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 138,
+          "laplacianMedian": 427.3,
+          "laplacianP25": 156.3
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/velocity_time_car_graph.png",
+      "masterSha256": "7078666e0ed3882e70f92009400c11787ca7eb978d7398bc480368b8eed58932",
+      "activeFile": "rx/local_c9_forces_6_19_velocity_time_car_graph.webp",
+      "sha256": "ad0b55fcfd7f748c8349123265bcc335cdf5f926db177a52d86afb3c06e2ba07",
+      "bytes": 1188728,
+      "decodedRgbSha256": "8f332676d9aae107636a6296e123e70c9f2f7d3421f3a5fc7cc87c3070f246af",
+      "decodedRgbaSha256": "7db12c30002cd13c5c6e8523d32dd6606c12df111f8636eb6d9cf5dfc1bb3823",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.20",
+      "annotationKey": "catching_ball_impulse",
+      "subject": "catching_impulse",
+      "targetSections": [
+        "6.20"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/catching_ball_impulse.png",
+      "originMasterSha256": "9a709813f48ba49e90a5d3ccb2eeab6ac2eef88c9fb973a801179f628d6f8d94",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2813280,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A cricket fielder receiving a ball, used to discuss contact time; not impact measurements or safety evidence."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 158,
+          "laplacianMedian": 102.8,
+          "laplacianP25": 13.0
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/catching_ball_impulse.png",
+      "masterSha256": "9a709813f48ba49e90a5d3ccb2eeab6ac2eef88c9fb973a801179f628d6f8d94",
+      "activeFile": "rx/local_c9_forces_6_20_catching_ball_impulse.webp",
+      "sha256": "de9cd0db96caacc34265f3b497b0b3ffc60013ec2643bf389a3c4a3f6f3861b6",
+      "bytes": 1257338,
+      "decodedRgbSha256": "e488cc24331521aafcfa76a12426b7366fbed454f04213f92637700464319e9c",
+      "decodedRgbaSha256": "c9378a6de567de5c8352e78e83c81198b3c568a46d14c13ea378eba65cd6388e",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.21",
+      "annotationKey": "third_law_spring_balances",
+      "subject": "third_law_balances",
+      "targetSections": [
+        "6.21"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/third_law_spring_balances.png",
+      "originMasterSha256": "92ad602b046232d3111a4df4318cf4ca52bb2a55d469911e6932c2e429f865e6",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2986767,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Two joined spring balances pulled gently, illustrating an interaction pair without readable measurements."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 197,
+          "laplacianMedian": 140.9,
+          "laplacianP25": 44.0
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/third_law_spring_balances.png",
+      "masterSha256": "92ad602b046232d3111a4df4318cf4ca52bb2a55d469911e6932c2e429f865e6",
+      "activeFile": "rx/local_c9_forces_6_21_third_law_spring_balances.webp",
+      "sha256": "59c522ac9146b7f15c2368f69ea53f7fe325faab25b945c5a6e3a56b6f482a2c",
+      "bytes": 1296632,
+      "decodedRgbSha256": "ae7ddc82bd2dde811c7ff42eb17139431c0794b2d7b4e59d35bdc7593e2e1763",
+      "decodedRgbaSha256": "8ec9e53db7b3b2de92b49d360d82336fd71210d16406454687b3ddadc597dd9d",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.22",
+      "annotationKey": "connected_boxes_system",
+      "subject": "connected_system",
+      "targetSections": [
+        "6.22"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/connected_boxes_system.png",
+      "originMasterSha256": "46cc621b6eafb51d3c9773f1e04467bdb540ab1dd315a30a41fd4c1234da8b7b",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2105066,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Two connected carts on a level track with an external pull, illustrating a chosen system boundary."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 127,
+          "laplacianMedian": 65.2,
+          "laplacianP25": 36.2
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/connected_boxes_system.png",
+      "masterSha256": "46cc621b6eafb51d3c9773f1e04467bdb540ab1dd315a30a41fd4c1234da8b7b",
+      "activeFile": "rx/local_c9_forces_6_22_connected_boxes_system.webp",
+      "sha256": "827fa967521e738de404c52739ee251a6efc99d29a629b41e492d49ef2b5e131",
+      "bytes": 1202180,
+      "decodedRgbSha256": "7b043390ee7a1a48e9180d06883b756ab1e1b238f1f3d40c9fc2de9e29331ea5",
+      "decodedRgbaSha256": "bd061c9048f78e35b0c3b9475eaaae96eb9d1a8752129acc9a868037b4a5b8ba",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.23",
+      "annotationKey": "force_diagram_review",
+      "subject": "force_diagram_review",
+      "targetSections": [
+        "6.23"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_002/force_diagram_review.png",
+      "originMasterSha256": "d676b3aa6501eaaec3949ca417b5103630c02d7e0468aceb94e05fac5dfac454",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2739733,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A generic block force-arrow sketch for review; arrow magnitudes and the physical situation are unspecified."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "photo-teaching",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 60,
+        "minimumLaplacianP25": 10,
+        "reviewBaseline": {
+          "informativeTiles": 144,
+          "laplacianMedian": 487.8,
+          "laplacianP25": 163.7
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_002/force_diagram_review.png",
+      "masterSha256": "d676b3aa6501eaaec3949ca417b5103630c02d7e0468aceb94e05fac5dfac454",
+      "activeFile": "rx/local_c9_forces_6_23_force_diagram_review.webp",
+      "sha256": "8d586552e05510af1f6ca55e68f0f40a3487d5495b73746ed3be15eae581435e",
+      "bytes": 1308154,
+      "decodedRgbSha256": "ad66ff75d0ea460b68425c856a771a3d8a28e871f3047305ef8202e5671301d6",
+      "decodedRgbaSha256": "4f25d446655280a21330e009c6c61ad40cdd7c71d86baa83eaa211bdc2fd1d15",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    }
+  ]
+}

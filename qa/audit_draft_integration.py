@@ -4,7 +4,7 @@
 Checks two deliberately different scopes:
 - Historical metadata snapshot: 288 ROLLOUT_STATUS.csv rows across 33 chapters,
   exact legacy EVRASTER keys/order, 296 deleted JPEG references and 681 hotspots.
-- Active reader: all 451 realistic WebP plates across 371 plated sections,
+- Active reader: all 468 realistic plates across 389 plated sections,
   decoded against plateMeta, plus optional ZIP and local HTTP byte parity.
 ROLLOUT_STATUS.csv is a metadata-only historical snapshot (26 curated Carbon/Light,
 31 expanded Tissues, and 16 expanded Motion sections are intentionally outside its
@@ -90,11 +90,11 @@ for chapter, sections in realistic["assets"].items():
             realistic_refs.add(ref)
 policy_universe = {(w, sec) for w, rows in (realistic.get("sectionVisualPolicy") or {}).items() for sec in rows}
 realistic_universe = realistic_sections | policy_universe
-assert len(realistic["assets"]) == 33 and len(realistic_universe) == 371 and len(realistic_sections) == 371
-assert len(realistic_refs) == 451, f"Expected 451 active plates, got {len(realistic_refs)}"
+assert len(realistic["assets"]) == 33 and len(realistic_universe) == 389 and len(realistic_sections) == 389
+assert len(realistic_refs) == 468, f"Expected 468 active plates, got {len(realistic_refs)}"
 assert keys <= realistic_universe, "Legacy snapshot contains a section absent from the active/policy register"
 outside_snapshot = len(realistic_universe - keys)
-assert outside_snapshot == 83, f"Expected 26 curated + 31 expanded Tissues + 16 Motion + 10 Chapter 5 mixtures sections outside snapshot, got {outside_snapshot}"
+assert outside_snapshot == 101, f"Expected 26 curated + 31 expanded Tissues + 16 Motion + 14 Chapter 5 mixtures + 12 Chapter 6 forces sections outside snapshot, got {outside_snapshot}"
 
 zpath = args.zip
 if args.require_zip:
@@ -145,7 +145,7 @@ if not args.no_http:
 print(
     f"PASS audit_draft_integration: legacy snapshot {len(keys)} spreads / {len(assets)} chapters · "
     f"{len(refs)} deleted JPEG references retained as metadata · {sum(len(v) for v in label_data.values())} hotspots · "
-    f"{outside_snapshot} active sections intentionally outside snapshot (26 curated + 31 expanded Tissues + 16 Motion + 10 mixtures); "
+    f"{outside_snapshot} active sections intentionally outside snapshot (26 curated + 31 expanded Tissues + 16 Motion + 14 mixtures + 12 forces); "
     f"active reader {len(realistic_refs)} native-format plates / {len(realistic_sections)} plated + {len(realistic_universe-realistic_sections)} hold/text sections; "
     f"ZIP={'verified (active plates + review metadata)' if zpath.exists() else 'skipped'}; "
     f"HTTP(:8080)={'verified' if http_checked else 'skipped'}."

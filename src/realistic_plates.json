@@ -810,6 +810,7 @@
         "rx/newton_laws--2.webp"
       ],
       "6.8": [
+        "rx/local_c9_forces_6_8_walking_action_reaction.webp",
         "rx/c9_forces_6_8_third_law.webp",
         "rx/newton_laws.webp",
         "rx/newton_laws--3.webp"
@@ -817,6 +818,48 @@
       "6.9": [
         "rx/c9_forces_6_9_rocket.webp",
         "rx/newton_laws--3.webp"
+      ],
+      "6.10": [
+        "rx/local_c9_forces_6_10_inertia_mass.webp"
+      ],
+      "6.13": [
+        "rx/local_c9_forces_6_13_momentum_collision.webp"
+      ],
+      "6.11": [
+        "rx/c9_forces_6_5b_friction_surfaces.webp"
+      ],
+      "6.12": [
+        "rx/c9_forces_6_7_momentum.webp"
+      ],
+      "6.14": [
+        "rx/local_c9_forces_6_14_spring_balance_measurement.webp"
+      ],
+      "6.15": [
+        "rx/local_c9_forces_6_15_friction_surface_test.webp"
+      ],
+      "6.16": [
+        "rx/local_c9_forces_6_16_galileo_inertia_track.webp"
+      ],
+      "6.17": [
+        "rx/local_c9_forces_6_17_cart_pulley_test.webp"
+      ],
+      "6.18": [
+        "rx/local_c9_forces_6_18_weight_barbell_balance.webp"
+      ],
+      "6.19": [
+        "rx/local_c9_forces_6_19_velocity_time_car_graph.webp"
+      ],
+      "6.20": [
+        "rx/local_c9_forces_6_20_catching_ball_impulse.webp"
+      ],
+      "6.21": [
+        "rx/local_c9_forces_6_21_third_law_spring_balances.webp"
+      ],
+      "6.22": [
+        "rx/local_c9_forces_6_22_connected_boxes_system.webp"
+      ],
+      "6.23": [
+        "rx/local_c9_forces_6_23_force_diagram_review.webp"
       ]
     },
     "c9_matter": {
@@ -907,6 +950,18 @@
       ],
       "5.20": [
         "rx/c9_mixtures_5_20_separation_sequence.webp"
+      ],
+      "5.21": [
+        "rx/local_c9_mixtures_5_21_clinical_solutions.webp"
+      ],
+      "5.23": [
+        "rx/local_c9_mixtures_5_23_crystallisation.webp"
+      ],
+      "5.24": [
+        "rx/local_c9_mixtures_5_24_chromatography.webp"
+      ],
+      "5.22": [
+        "rx/local_c9_mixtures_5_22_solubility_graph.webp"
       ]
     },
     "c9_motion": {
@@ -1732,8 +1787,25 @@
     "rx/local_c10_sources_s_2.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
     "rx/local_c10_sustainable_m_2.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
     "rx/local_c10_sustainable_m_3.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
+    "rx/local_c9_forces_6_10_inertia_mass.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_13_momentum_collision.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_14_spring_balance_measurement.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_15_friction_surface_test.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_16_galileo_inertia_track.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_17_cart_pulley_test.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_18_weight_barbell_balance.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_19_velocity_time_car_graph.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_20_catching_ball_impulse.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_21_third_law_spring_balances.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_22_connected_boxes_system.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_forces_6_23_force_diagram_review.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
     "rx/local_c9_forces_6_3.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
+    "rx/local_c9_forces_6_8_walking_action_reaction.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
     "rx/local_c9_mixtures_5_2.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
+    "rx/local_c9_mixtures_5_21_clinical_solutions.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_mixtures_5_22_solubility_graph.webp": "Anvexia original deterministic graph raster · batch c9-mixtures-graph-001 · design geometry in tracked SVG `authoring/chapter5_solubility_example.svg` (hash-verified); native 1376x768 lossless VP8L matches its PNG master · scientific/teacher and owner approval PENDING · see CREDITS.md",
+    "rx/local_c9_mixtures_5_23_crystallisation.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_002_ai.json and CREDITS.md",
+    "rx/local_c9_mixtures_5_24_chromatography.webp": "Anvexia original AI teaching illustration · batch c9-mixtures-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_mixtures_batch_002_ai.json and CREDITS.md",
     "rx/local_c9_reproduction9_01_asexual_reproduction.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
     "rx/local_c9_reproduction9_02_vegetative_propagation_methods.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
     "rx/local_c9_reproduction9_03_sexual_reproduction_meiosis.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
@@ -3142,13 +3214,81 @@
       "en": "Three pins and a caveat that matters more than the diagram: roof, gutter and tank. Rain falling on a roof can be collected, gutters can carry the runoff to a tank, and stored rainwater is useful for many purposes. Read the third pin exactly as written, because it says drinking requires appropriate treatment and that this is not a guarantee; a.",
       "hi": "तीन चिह्न और एक चेतावनी जो चित्र से अधिक मायने रखती है: छत, गटर और टंकी। छत पर गिरता जल इकट्ठा किया जा सकता है, गटर उसे टंकी तक पहुँचा सकते हैं, और संचित वर्षाजल कई कामों में उपयोगी है। तीसरा चिह्न ठीक वैसे ही पढ़ें जैसे लिखा है, क्योंकि वह कहता है कि पीने के लिए उपयुक्त शोधन चाहिए और यह कोई।"
     },
+    "rx/local_c9_forces_6_10_inertia_mass.webp": {
+      "en": "Two carts carry different added masses on the same horizontal track and are connected to spring balances. Use the scene to predict that for the same net force the cart with greater total mass has smaller acceleration, as expressed by a = F_net/m. A fair test should measure or control the net force, start both carts from rest, use the same track and compare repeated acceleration measurements. The pictured scales do not show readable values; this is not experimental data.",
+      "hi": "दो ट्रॉलियों पर समान क्षैतिज रेल में अलग अतिरिक्त द्रव्यमान हैं और वे स्प्रिंग तुलाओं से जुड़ी हैं। दृश्य से अनुमान करें कि समान नेट बल पर अधिक कुल द्रव्यमान वाली ट्रॉली का त्वरण कम होगा, जैसा a = F_net/m बताता है। निष्पक्ष परीक्षण में नेट बल मापें या नियंत्रित करें, दोनों ट्रॉलियों को विराम से शुरू करें, समान रेल रखें और दोहराए त्वरण-मापन तुलना करें। चित्र की तुलाओं पर पढ़ने योग्य मान नहीं हैं; यह प्रयोगात्मक आँकड़ा नहीं है।"
+    },
+    "rx/local_c9_forces_6_13_momentum_collision.webp": {
+      "en": "Two loaded carts meet bumper-to-bumper on a level laboratory track. Use the scene to identify the interacting objects and choose a two-cart system before applying momentum conservation. In a suitable model with negligible external horizontal impulse, total momentum before the interaction equals total momentum after it, even though each cart’s momentum may change. The picture supplies no calibrated masses, initial velocities, rebound or sticking outcome, or timing measurements. Those values and the system assumptions must be stated in a worked problem.",
+      "hi": "दो भारित ट्रॉलियाँ समतल प्रयोगशाला रेल पर बम्पर से मिलती हैं। संवेग-संरक्षण लगाने से पहले अंतःक्रिया करने वाली वस्तुएँ पहचानें और दो-ट्रॉली निकाय चुनें। नगण्य बाहरी क्षैतिज आवेग वाले उपयुक्त मॉडल में अंतःक्रिया से पहले का कुल संवेग बाद के कुल संवेग के बराबर रहता है, जबकि हर ट्रॉली का संवेग बदल सकता है। चित्र अंशांकित द्रव्यमान, आरंभिक वेग, लौटने या चिपकने का परिणाम, या समय-मापन नहीं देता। हल उदाहरण में ये मान और निकाय-मान्यताएँ स्पष्ट लिखें।"
+    },
+    "rx/local_c9_forces_6_14_spring_balance_measurement.webp": {
+      "en": "A spring balance hangs from a support with a small mass attached below. The spring extends under the applied force and its pointer moves along the scale. Use this scene to discuss zero-checking, axial loading and reading at eye level. At rest the balance tension and the object's weight have equal magnitude in the ideal vertical setup. No numerical reading is legible, so the image is not measurement data and cannot determine the object's mass or weight.",
+      "hi": "स्प्रिंग तुला आधार से लटकी है और नीचे छोटा द्रव्यमान जुड़ा है। लगाए गए बल से स्प्रिंग खिंचती है और सूचक मापनी पर चलता है। इस दृश्य से शून्य-पाठ जाँच, धुरी के अनुदिश बल और आँख के स्तर पर पाठ लेने पर चर्चा करें। आदर्श ऊर्ध्वाधर व्यवस्था में विराम के समय तुला का तनाव और वस्तु का भार बराबर परिमाण के होते हैं। कोई संख्यात्मक पाठ पढ़ने योग्य नहीं है, इसलिए चित्र मापन-आँकड़ा नहीं और इससे वस्तु का द्रव्यमान या भार निर्धारित नहीं किया जा सकता।"
+    },
+    "rx/local_c9_forces_6_15_friction_surface_test.webp": {
+      "en": "A stack of coins is held by a stretched rubber band above a work surface, with different surface samples set out for comparison. In a fair investigation, keep the stack, band extension, release method and surface level the same; change only the surface. Repeat each trial and record travel distance after the band loses contact. Distance is indirect evidence about resistance in this setup, not a direct force measurement, and the illustration contains no experimental results.",
+      "hi": "कार्य-सतह के ऊपर सिक्कों का ढेर तनी रबर-बैंड से पकड़ा है और तुलना के लिए अलग सतह-नमूने रखे हैं। निष्पक्ष जाँच में सिक्के, बैंड का खिंचाव, छोड़ने की विधि और सतह की समतलता समान रखें; केवल सतह बदलें। हर परीक्षण दोहराएँ और बैंड से संपर्क टूटने के बाद चली दूरी लिखें। दूरी इस व्यवस्था में प्रतिरोध का अप्रत्यक्ष प्रमाण है, बल का सीधा मापन नहीं; चित्र में कोई प्रयोगात्मक परिणाम नहीं है।"
+    },
+    "rx/local_c9_forces_6_16_galileo_inertia_track.webp": {
+      "en": "A small cart descends a short incline and enters a long level track while an observer watches. The arrangement suggests Galileo's thought experiment: as friction and other impediments are reduced, the cart travels farther. In the ideal zero-net-force limit, an object already moving continues at constant velocity. Do not read the scene as proof that real tracks have no friction, or as data for a stopping distance; it is a qualitative model for Newton's first law and inertia.",
+      "hi": "एक छोटी ट्रॉली ढलान से उतरकर लंबी समतल रेल पर आती है और एक प्रेक्षक उसे देखता है। व्यवस्था गैलीलियो के विचार-प्रयोग का संकेत देती है: घर्षण और दूसरी बाधाएँ घटाने पर ट्रॉली अधिक दूर चलती है। शून्य नेट बल की आदर्श सीमा में पहले से गतिमान वस्तु नियत वेग से चलती रहती है। दृश्य को वास्तविक रेल पर घर्षण न होने का प्रमाण या रुकने की दूरी का आँकड़ा न मानें; यह न्यूटन के प्रथम नियम और जड़त्व का गुणात्मक मॉडल है।"
+    },
+    "rx/local_c9_forces_6_17_cart_pulley_test.webp": {
+      "en": "A wheeled cart on a level bench is connected by a thread over a pulley to a cup hanging at the edge. The cup's weight pulls the connected system, providing a classroom way to compare acceleration when the hanging load or cart mass is changed in separate trials. Keep the track and release conditions fixed, record time and distance, and repeat. The cup's weight is not automatically the net force on the whole moving system because tension, friction and the cup's own acceleration matter. The illustration contains no numerical measurements.",
+      "hi": "समतल मेज पर पहियों वाली ट्रॉली धागे से पुली के ऊपर किनारे पर लटके कप से जुड़ी है। कप का भार जुड़े निकाय को खींचता है और अलग परीक्षणों में लटका भार या ट्रॉली-द्रव्यमान बदलकर त्वरण तुलना का कक्षा-तरीका देता है। रेल और छोड़ने की दशाएँ स्थिर रखें, समय और दूरी दर्ज करें, और परीक्षण दोहराएँ। कप का भार पूरे गतिशील निकाय का नेट बल अपने-आप नहीं है, क्योंकि तनाव, घर्षण और कप का अपना त्वरण भी महत्त्व रखते हैं। चित्र में कोई संख्यात्मक मापन नहीं है।"
+    },
+    "rx/local_c9_forces_6_18_weight_barbell_balance.webp": {
+      "en": "A weightlifter holds a loaded barbell still at chest height. The barbell has downward gravitational force and upward support from the athlete's hands. In this steady moment its acceleration is zero, so the vertical forces balance in the simplified model. The image does not specify plate masses and is not a lifting-safety guide. If the barbell accelerates upward, the upward force must exceed its weight; constant speed while lowering again corresponds to zero vertical net force.",
+      "hi": "भारोत्तोलक छाती की ऊँचाई पर भारित बारबेल स्थिर पकड़े है। बारबेल पर नीचे गुरुत्वीय बल और खिलाड़ी के हाथों से ऊपर सहारा लगता है। इस स्थिर क्षण में त्वरण शून्य है, इसलिए सरल मॉडल में ऊर्ध्वाधर बल संतुलित हैं। चित्र प्लेटों का द्रव्यमान नहीं बताता और भार उठाने की सुरक्षा-निर्देशिका नहीं है। बारबेल ऊपर त्वरित हो तो ऊपर का बल भार से अधिक होना चाहिए; नीचे नियत चाल से उतारना फिर शून्य ऊर्ध्वाधर नेट बल के अनुरूप है।"
+    },
+    "rx/local_c9_forces_6_19_velocity_time_car_graph.webp": {
+      "en": "The board shows an unlabeled velocity-time graph with a rising segment, a flat segment above zero and a falling segment returning to zero; a model car provides context. The graph's slope represents acceleration: positive, zero and negative over the three intervals for the chosen direction. For a car of stated mass, F_net = ma gives the corresponding force. This illustration has no numeric axes or time values, so it cannot supply a numerical acceleration or force without additional data.",
+      "hi": "बोर्ड पर बिना नाम का वेग-समय आलेख है: ऊपर उठता खंड, शून्य से ऊपर समतल खंड और शून्य तक लौटता नीचे जाता खंड; मॉडल कार संदर्भ देती है। चुनी दिशा के लिए तीन अंतरालों में आलेख की ढाल क्रमशः धन, शून्य और ऋण त्वरण बताती है। दी गई कार के द्रव्यमान पर F_net = ma से संगत बल मिलेगा। इस चित्र में अक्षों के संख्यात्मक मान या समय नहीं हैं, इसलिए अतिरिक्त आँकड़ों के बिना संख्यात्मक त्वरण या बल नहीं निकाला जा सकता।"
+    },
+    "rx/local_c9_forces_6_20_catching_ball_impulse.webp": {
+      "en": "A fielder receives a cricket ball with both hands. In a real catch, moving the hands backward with the ball increases the stopping time. For the same momentum change, average force is smaller when the time interval is longer, as expressed by F_avg = Δp/Δt. The image shows a catching moment only; it does not provide ball mass, speed, stopping time or a measured force. It is not a safety certification, and no high-impact trial on a person should be performed.",
+      "hi": "क्षेत्ररक्षक दोनों हाथों से क्रिकेट गेंद पकड़ता है। वास्तविक कैच में गेंद के साथ हाथ पीछे ले जाने से रुकने का समय बढ़ता है। समान संवेग-परिवर्तन पर समयांतराल लंबा हो तो औसत बल कम होता है, जैसा F_avg = Δp/Δt बताता है। चित्र केवल कैच का क्षण दिखाता है; गेंद का द्रव्यमान, चाल, रुकने का समय या मापा बल नहीं देता। यह सुरक्षा-प्रमाणन नहीं है और व्यक्ति पर उच्च-प्रभाव परीक्षण नहीं करना चाहिए।"
+    },
+    "rx/local_c9_forces_6_21_third_law_spring_balances.webp": {
+      "en": "Two spring balances are joined hook-to-hook, with one end secured and the other gently pulled. Each instrument measures the interaction force along its axis; ideal readings have equal magnitude, subject to calibration and reading uncertainty. The equal and opposite forces act on different balances, so they are a Newton's third-law pair, not two forces on one object. No numerical scale values are legible, and the image is not measurement evidence.",
+      "hi": "दो स्प्रिंग तुलाएँ हुक से जुड़ी हैं; एक सिरा स्थिर है और दूसरा धीरे खींचा जाता है। हर यंत्र अपनी धुरी के अनुदिश अंतःक्रिया बल मापता है; अंशांकन और पाठ-अनिश्चितता के अधीन आदर्श पाठ बराबर परिमाण के होते हैं। बराबर और विपरीत बल अलग तुलाओं पर लगते हैं, इसलिए वे न्यूटन के तृतीय नियम का युग्म हैं, एक वस्तु पर दो बल नहीं। कोई संख्यात्मक पाठ पढ़ने योग्य नहीं है और चित्र मापन-प्रमाण नहीं।"
+    },
+    "rx/local_c9_forces_6_22_connected_boxes_system.webp": {
+      "en": "Two small carts are joined by a string on a level track while an external pull is applied at one end. If both carts and the connector are chosen as the system, tension is internal and the external pull determines the system acceleration, a = F_net/(m₁ + m₂) when friction is negligible. Analysing one cart at a time instead requires the tension in each force diagram. The picture contains no calibrated force or mass values and does not prove a frictionless surface.",
+      "hi": "समतल रेल पर दो छोटी ट्रॉलियाँ धागे से जुड़ी हैं और एक छोर पर बाहरी खिंचाव लगता है। दोनों ट्रॉलियों और जोड़ को निकाय मानें तो तनाव आंतरिक है और घर्षण नगण्य होने पर बाहरी खिंचाव निकाय का त्वरण a = F_net/(m₁ + m₂) तय करता है। प्रत्येक ट्रॉली अलग विश्लेषित करें तो उसके बल-चित्र में तनाव शामिल करना होगा। चित्र में अंशांकित बल या द्रव्यमान-मूल्य नहीं हैं और यह घर्षणरहित सतह का प्रमाण नहीं।"
+    },
+    "rx/local_c9_forces_6_23_force_diagram_review.webp": {
+      "en": "A notebook contains a block with four unlabelled force arrows, two vertical and two horizontal. Start a solution by naming the object, identifying what each arrow represents and choosing a positive direction. Opposite arrows cancel only when their magnitudes are equal; the sketch alone gives no magnitudes and therefore cannot establish balance. Add a surface or string only if it actually interacts with the chosen object. The picture is a study prompt, not a completed free-body diagram for a specified physical situation.",
+      "hi": "कॉपी में एक ब्लॉक और चार बिना नाम वाले बल-तीर हैं—दो ऊर्ध्वाधर और दो क्षैतिज। हल की शुरुआत वस्तु का नाम, हर तीर की अंतःक्रिया और धन दिशा चुनकर करें। विपरीत तीर तभी निरस्त होते हैं जब उनके परिमाण बराबर हों; केवल रेखाचित्र परिमाण नहीं देता, इसलिए संतुलन सिद्ध नहीं होता। सतह या धागा तभी जोड़ें जब वह चुनी वस्तु से वास्तव में अंतःक्रिया करे। चित्र अभ्यास-प्रश्न है, किसी निश्चित भौतिक स्थिति का पूरा मुक्त-पिंड आरेख नहीं।"
+    },
     "rx/local_c9_forces_6_3.webp": {
       "en": "The crate does not move, and this plate is drawn to insist that nothing is happening rather than that nothing is there. Two opposing forces act on it, and the crate at rest is the observation. The zero net force on the third pin is the conclusion, not a separate fact: when equal forces pull in opposite directions they cancel, and a.",
       "hi": "पेटी नहीं हिलती, और यह चित्र इस बात पर ज़ोर देने के लिए बना है कि कुछ हो नहीं रहा, ऐसा नहीं कि कुछ है ही नहीं। उस पर दो विपरीत बल काम करते हैं, और विराम में पेटी ही प्रेक्षण है। तीसरे चिह्न का शून्य परिणामी बल निष्कर्ष है, अलग तथ्य नहीं: जब बराबर बल विपरीत दिशाओं में खींचते हैं तो वे कट जाते हैं,।"
     },
+    "rx/local_c9_forces_6_8_walking_action_reaction.webp": {
+      "en": "The runner’s planted shoe contacts the track while the other foot swings forward. During walking the planted foot pushes the ground backward; the ground exerts a forward static-friction force on the foot. This interaction illustrates how friction can provide useful grip rather than simply oppose a person’s forward progress. The photograph is a contextual illustration only: it is not a force sensor reading, a complete free-body diagram, or a safety assessment. Force directions should be identified for named interacting bodies.",
+      "hi": "दौड़ते व्यक्ति का रखा हुआ जूता ट्रैक से संपर्क में है जबकि दूसरा पैर आगे झूलता है। चलने में रखा हुआ पैर जमीन को पीछे धकेलता है; जमीन पैर पर आगेमुखी स्थैतिक घर्षण बल लगाती है। यह अंतःक्रिया बताती है कि घर्षण केवल आगे बढ़ने का विरोध नहीं, उपयोगी पकड़ भी दे सकता है। फोटो केवल संदर्भात्मक उदाहरण है: यह बल-सेंसर पाठ, पूरा मुक्त-पिंड आरेख या सुरक्षा-मूल्यांकन नहीं। बल-दिशाएँ नामित अंतःक्रिया करने वाले पिंडों के लिए पहचानें।"
+    },
     "rx/local_c9_mixtures_5_2.webp": {
       "en": "Three words that are often used as if they were one, and the pins keep them apart. The solution is the mixture as a whole. The solute is the part that is dissolved, and it is the part present in the smaller amount, not necessarily the part that is solid. The solvent is the medium doing the dissolving, and it is the part present in larger amount, which.",
       "hi": "तीन शब्द जिन्हें प्रायः एक ही मान लिया जाता है, और चिह्न उन्हें अलग रखते हैं। विलयन पूरा मिश्रण है। विलेय वह भाग है जो घुलता है, और वही भाग होता है जो कम मात्रा में है, ज़रूरी नहीं कि वह ठोस हो। विलायक वह माध्यम है जो घोलता है, और वही भाग होता है जो अधिक मात्रा में है, इसीलिए जब।"
+    },
+    "rx/local_c9_mixtures_5_21_clinical_solutions.webp": {
+      "en": "The generated clinical-chemistry scene places a balance and measuring glassware beside a sealed saline bag. Use the balance and cylinder to discuss solute mass and final solution volume. The bag is context only: this is not a real preparation, sterile-workflow demonstration, product label, or medical advice. A percentage must state its basis; 0.9% m/v describes grams per 100 mL of final solution.",
+      "hi": "मौलिक चिकित्सकीय-रसायन दृश्य में बंद सलाइन बैग के पास तुला और मापक काँच-पात्र हैं। तुला तथा सिलिंडर से विलेय-द्रव्यमान और अंतिम विलयन-आयतन समझें। बैग केवल संदर्भ है: यह वास्तविक निर्माण, जीवाणुरहित कार्य-प्रवाह, उत्पाद-लेबल या स्वास्थ्य-परामर्श नहीं है। प्रतिशत का आधार बताना आवश्यक है; 0.9% m/v का अर्थ 100 mL अंतिम विलयन में ग्राम है।"
+    },
+    "rx/local_c9_mixtures_5_22_solubility_graph.webp": {
+      "en": "This graph plots only the two stated example values for compound B: 241 g per 100 g water at 40 °C and 287 g per 100 g water at 60 °C. Read the axes and units before comparing values. The points are discrete examples; no line, interpolated values, or full solubility curve is implied. Solubility depends on temperature and on the named solute–solvent pair.",
+      "hi": "यह ग्राफ यौगिक B के केवल दो दिए गए उदाहरण दिखाता है: 40 °C पर 100 g जल में 241 g और 60 °C पर 100 g जल में 287 g। तुलना से पहले अक्ष और इकाइयाँ पढ़ें। ये अलग-अलग उदाहरण-बिंदु हैं; कोई रेखा, बीच के अनुमानित मान या पूरा विलेयता-वक्र नहीं दर्शाया गया है। विलेयता तापमान तथा निर्दिष्ट विलेय-विलायक युग्म पर निर्भर करती है।"
+    },
+    "rx/local_c9_mixtures_5_23_crystallisation.webp": {
+      "en": "This original laboratory still life links sugarcane context with a concentrated liquid and growing crystals in a shallow dish. It illustrates evaporation and crystallisation as distinct steps in recovering a solid from a solution. It does not show a complete sugar factory, measured yield, verified composition, or proof of purity. The liquid left after crystals form is mother liquor and can still contain dissolved substances.",
+      "hi": "यह मौलिक प्रयोगशाला-दृश्य गन्ने के संदर्भ को सान्द्र द्रव और उथली डिश में बढ़ते क्रिस्टलों से जोड़ता है। यह विलयन से ठोस पाने में वाष्पन और क्रिस्टलीकरण को अलग चरणों के रूप में समझाता है। इसमें पूरी चीनी-मिल प्रक्रिया, मापी गई उपज, सत्यापित संघटन या शुद्धता का प्रमाण नहीं है। क्रिस्टल बनने के बाद बचा द्रव मातृ-द्रव है और उसमें पदार्थ घुले रह सकते हैं।"
+    },
+    "rx/local_c9_mixtures_5_24_chromatography.webp": {
+      "en": "The strip has a starting sample spot above solvent and separated pigment bands higher on the paper. Solvent travels through the stationary paper and carries components different distances. Compare spots only when the paper and solvent conditions are the same. The illustrative colours are not chemical identifications, concentrations, safety tests, or medical diagnostic results; validated laboratory analysis needs controls and trained interpretation.",
+      "hi": "पट्टी में विलायक से ऊपर आरंभिक नमूना-बिंदु और कागज़ पर ऊपर अलग वर्णक-पट्टियाँ हैं। विलायक स्थिर कागज़ में चलता है और घटकों को भिन्न दूरियों तक ले जाता है। धब्बों की तुलना तभी करें जब कागज़ और विलायक की दशाएँ समान हों। सांकेतिक रंग रासायनिक पहचान, सांद्रता, सुरक्षा-परीक्षण या चिकित्सकीय निदान-परिणाम नहीं हैं; सत्यापित प्रयोगशाला विश्लेषण में नियंत्रण और प्रशिक्षित व्याख्या चाहिए।"
     },
     "rx/local_c9_reproduction9_01_asexual_reproduction.webp": {
       "en": "Four sources of a clone sit on one bench: a potato tuber with its eyes sprouting, a ginger rhizome with buds, a money-plant cutting and a Bryophyllum leaf carrying plantlets in its margin notches. Read them together and the rule behind asexual reproduction becomes plain. In each case one parent supplies every gene, no gamete is formed and.",
@@ -4503,6 +4643,22 @@
     "rx/c9_motion_4_9_circular_motion.webp|c9_motion/4.22": {
       "en": "Exercises 11–16: reference frames, graph areas and a clock hand. The velocity-time plate supports graph areas in questions 12–15; the circular-motion plate is a visual companion for the minute-hand arc, while question 11’s reference-frame distinction is explained in text. A marble on a ring is moving at a steady speed and still accelerating, and the four pins show why. The marble travels the circle at constant speed, so nothing about its speed changes. The tangent arrow shows the direction it would fly off in if the ring were removed at that instant. The centre and the circular ring are what keep it turning,. Exercise 11 is frame-dependent: an object on the ground is at rest relative to Earth but moving relative to the Sun. In Exercise 12, read Fig. 4.30 as (t, v) = (0 s, 0), (20 s, 3 m/s), (100 s, 3 m/s), (120 s, 2 m/s). The areas are 30 + 240 + 50 = 320 m…",
       "hi": "अभ्यास 11–16: संदर्भ-फ़्रेम, आलेख-क्षेत्रफल और घड़ी की सुई. वेग–समय चित्र प्रश्न 12–15 के क्षेत्रफल के लिए है; वृत्तीय-गति चित्र मिनट-सुई के चाप का दृश्य साथी है, जबकि प्रश्न 11 का संदर्भ-फ़्रेम अंतर पाठ में समझाया है।. वलय पर घूमती संगमरमरी स्थिर चाल से चल भी रही है और त्वरित भी हो रही है, और चार चिह्न कारण बताते हैं। वह संगमरमरी वृत्त पर नियत चाल से चलती है, अतः उसकी चाल में कुछ नहीं बदलता। स्पर्शरेखा तीर वह दिशा दिखाता है जिसमें वह उसी क्षण उड़ जाती यदि वलय हटा दिया जाए। केंद्र और वलय ही उसे मोड़ते रहते।. प्रश्न 11 संदर्भ पर निर्भर है: भूमि पर रखी वस्तु पृथ्वी के सापेक्ष विराम में और सूर्य के सापेक्ष गतिमान है। प्रश्न 12 में चित्र 4.30 को (t, v) = (0 s, 0), (20 s, 3 m/s), (100 s, 3 m/s), (120 s, 2 m/s) पढ़ें। क्षेत्रफल 30 + 240 + 50 = 320 m विस्थापन देते हैं; औसत त्वरण (2 − 0)/120 = 1/60 ≈ 0.0167 m/s² है। प्रश्न 13 में चित्र 4.31 के नीचे का क्षेत्रफल लेकर धाविका…"
+    },
+    "rx/c9_forces_6_5b_friction_surfaces.webp|c9_forces/6.5": {
+      "en": "This qualitative comparison shows a small object travelling over contrasting surfaces after release. Use it to discuss how friction opposes relative sliding and how a fair test keeps the object, starting point, release method and track level alike. A longer travel distance can suggest less opposing friction in that setup, but it is not a universal material ranking. The figure contains no measured distances.",
+      "hi": "यह गुणात्मक तुलना छोड़ने के बाद अलग सतहों पर चलती छोटी वस्तु दिखाती है। इससे समझें कि घर्षण सापेक्ष फिसलन का विरोध करता है और निष्पक्ष परीक्षण में वस्तु, आरंभ-बिंदु, छोड़ने की विधि और रेल समतल समान रखे जाते हैं। अधिक दूरी उस व्यवस्था में कम विरोधी घर्षण का संकेत हो सकती है, पदार्थों की सार्वभौमिक श्रेणी नहीं। चित्र में मापी दूरी नहीं है।"
+    },
+    "rx/c9_forces_6_5b_friction_surfaces.webp|c9_forces/6.11": {
+      "en": "Use the surface comparison to distinguish static grip, sliding friction and rolling resistance. Friction can be useful, as when a shoe grips the ground, or oppose relative sliding, as for a released object slowing on a surface. These effects depend on the bodies and conditions. Keep the release procedure and load comparable and repeat observations; the picture is illustrative and supplies no numerical travel data.",
+      "hi": "सतह-तुलना से स्थैतिक पकड़, फिसलन घर्षण और लोटन प्रतिरोध अलग समझें। जूते की जमीन पर पकड़ की तरह घर्षण उपयोगी हो सकता है या सतह पर छोड़ी वस्तु को धीमा करके सापेक्ष फिसलन का विरोध कर सकता है। प्रभाव पिंडों और दशाओं पर निर्भर हैं। छोड़ने की विधि और भार तुलनीय रखकर प्रेक्षण दोहराएँ; चित्र उदाहरणात्मक है, संख्यात्मक दूरी नहीं देता।"
+    },
+    "rx/c9_forces_6_7_momentum.webp|c9_forces/6.7": {
+      "en": "The trolley-and-pulley plate supports the constant-mass relation F_net = ma and the definition p = mv. When using it, distinguish an applied pull from the net force after friction and other interactions are included. Acceleration follows the net force, while momentum points with velocity. The plate is a teaching illustration and does not encode calibrated force, mass, velocity or acceleration values.",
+      "hi": "ट्रॉली और चरखी की प्लेट नियत-द्रव्यमान संबंध F_net = ma तथा परिभाषा p = mv समझाती है। उपयोग करते समय लगाए गए खिंचाव को घर्षण और अन्य अंतःक्रियाएँ शामिल करने के बाद के नेट बल से अलग रखें। त्वरण नेट बल की दिशा में और संवेग वेग की दिशा में होता है। प्लेट शिक्षण-चित्र है; इसमें अंशांकित बल, द्रव्यमान, वेग या त्वरण के मान नहीं हैं।"
+    },
+    "rx/c9_forces_6_7_momentum.webp|c9_forces/6.12": {
+      "en": "The momentum diagram can anchor a discussion of impulse, J = Δp = F_avgΔt. For a stated momentum change, a longer interaction time corresponds to a smaller average force in the simplified model. Use a worked example with signed velocities and a declared direction; the graphic itself is not a time-resolved force measurement or a test of protective equipment.",
+      "hi": "संवेग-चित्र आवेग J = Δp = F_avgΔt की चर्चा का आधार है। दिए संवेग-परिवर्तन के लिए सरल मॉडल में अधिक अंतःक्रिया-समय का अर्थ कम औसत बल है। चिह्न सहित वेग और घोषित दिशा वाला हल उदाहरण लें; ग्राफ स्वयं समयानुसार बल-मापन या सुरक्षा-साधन का परीक्षण नहीं है। गणना से पहले धन दिशा चुनें।"
     },
     "rx/c9_tissues_3_1_cell_to_tissue.webp|c9_tissues/3.1": {
       "en": "What a tissue is. Each arrow moves one level up: cell → tissue → organ → system, the hierarchy that divides labour. The four pins follow organisation from one cell to an organ system. A single cell has its own nucleus and boundary; similar cells joined edge to edge form a tissue sheet. Different tissues then cooperate in an organ, and related organs coordinate in an organ system, increasing division of labour at every level. A tissue is a group of cells of similar structure and function that work together to perform one specific job. Cells first specialise, then group into tissues, organs and organ systems — a division of labour that makes the body far more efficient than a single cell could be. Plant and animal tissues differ because of their needs: plants have rigid cell walls, cannot move, and make their own food by photosynthesis, so they build stiff…",
@@ -21790,6 +21946,334 @@
         "y": 14
       }
     ],
+    "rx/local_c9_forces_6_10_inertia_mass.webp": [
+      {
+        "anchor_x": 1000,
+        "anchor_y": 462,
+        "en": "Added masses",
+        "hi": "अतिरिक्त द्रव्यमान",
+        "info_en": "The stacked metal masses make the right-hand cart more massive in this qualitative comparison. The image gives no numerical mass.",
+        "info_hi": "धातु के अतिरिक्त भार इस गुणात्मक तुलना में दाईं ट्रॉली का द्रव्यमान बढ़ाते हैं। चित्र कोई संख्यात्मक द्रव्यमान नहीं देता।"
+      },
+      {
+        "anchor_x": 1280,
+        "anchor_y": 528,
+        "en": "Spring balance",
+        "hi": "स्प्रिंग तुला",
+        "info_en": "A spring balance measures force along its spring. Compare acceleration only when net force is measured or controlled.",
+        "info_hi": "स्प्रिंग तुला अपने स्प्रिंग के अनुदिश बल मापती है। त्वरण तभी तुलना करें जब नेट बल मापा या नियंत्रित हो।"
+      },
+      {
+        "anchor_x": 645,
+        "anchor_y": 585,
+        "en": "Common track",
+        "hi": "साझा रेल",
+        "info_en": "A shared level track helps keep the cart comparison controlled; wheel friction and release conditions still matter.",
+        "info_hi": "साझी समतल रेल ट्रॉली तुलना नियंत्रित रखने में मदद करती है; पहियों का घर्षण और छोड़ने की दशाएँ फिर भी महत्त्वपूर्ण हैं।"
+      }
+    ],
+    "rx/local_c9_forces_6_13_momentum_collision.webp": [
+      {
+        "anchor_x": 520,
+        "anchor_y": 430,
+        "en": "First cart",
+        "hi": "पहली ट्रॉली",
+        "info_en": "The first cart is one member of the two-cart system. Its mass and speed must be supplied or measured separately.",
+        "info_hi": "पहली ट्रॉली दो-ट्रॉली निकाय का एक सदस्य है। उसका द्रव्यमान और चाल अलग से दिए या मापे जाने चाहिए।"
+      },
+      {
+        "anchor_x": 790,
+        "anchor_y": 420,
+        "en": "Bumper contact",
+        "hi": "बम्पर संपर्क",
+        "info_en": "The carts interact through their bumpers. The image does not specify whether they stick together or rebound.",
+        "info_hi": "ट्रॉलियाँ बम्पर से अंतःक्रिया करती हैं। चित्र नहीं बताता कि वे साथ चिपकती हैं या लौटती हैं।"
+      },
+      {
+        "anchor_x": 1180,
+        "anchor_y": 438,
+        "en": "Second cart",
+        "hi": "दूसरी ट्रॉली",
+        "info_en": "Include both carts in the system when comparing total momentum before and after, if external impulse is negligible.",
+        "info_hi": "बाहरी आवेग नगण्य हो तो कुल संवेग तुलना में दोनों ट्रॉलियाँ निकाय में शामिल करें।"
+      }
+    ],
+    "rx/local_c9_forces_6_14_spring_balance_measurement.webp": [
+      {
+        "anchor_x": 784,
+        "anchor_y": 268,
+        "en": "Spring balance",
+        "hi": "स्प्रिंग तुला",
+        "info_en": "Its calibrated spring extends when a force is applied; read along the scale axis.",
+        "info_hi": "बल लगाने पर इसकी अंशांकित स्प्रिंग खिंचती है; पाठ मापनी की धुरी के अनुदिश लें।"
+      },
+      {
+        "anchor_x": 795,
+        "anchor_y": 540,
+        "en": "Test mass",
+        "hi": "परीक्षण द्रव्यमान",
+        "info_en": "The hanging object pulls downward; at rest its weight is balanced by the support force through the scale.",
+        "info_hi": "लटकी वस्तु नीचे खींचती है; विराम में उसका भार तुला द्वारा लगाए सहारा-बल से संतुलित है।"
+      },
+      {
+        "anchor_x": 768,
+        "anchor_y": 289,
+        "en": "Pointer",
+        "hi": "सूचक",
+        "info_en": "The pointer indicates extension, but no readable calibrated value is supplied in this illustration.",
+        "info_hi": "सूचक खिंचाव बताता है, पर इस चित्र में कोई पढ़ने योग्य अंशांकित मान नहीं दिया गया है।"
+      }
+    ],
+    "rx/local_c9_forces_6_15_friction_surface_test.webp": [
+      {
+        "anchor_x": 811,
+        "anchor_y": 608,
+        "en": "Coin stack",
+        "hi": "सिक्कों का ढेर",
+        "info_en": "Keep the same stack for every trial; the picture supplies no measured travel distance.",
+        "info_hi": "हर परीक्षण में यही ढेर रखें; चित्र कोई मापी हुई यात्रा-दूरी नहीं देता।"
+      },
+      {
+        "anchor_x": 830,
+        "anchor_y": 595,
+        "en": "Stretched band",
+        "hi": "तनी रबर-बैंड",
+        "info_en": "Release from the same marked extension without adding a separate push.",
+        "info_hi": "अलग धक्का दिए बिना समान चिह्नित खिंचाव से छोड़ें।"
+      },
+      {
+        "anchor_x": 1102,
+        "anchor_y": 805,
+        "en": "Surface samples",
+        "hi": "सतह के नमूने",
+        "info_en": "Compare surfaces while holding stack, extension, release and level conditions constant.",
+        "info_hi": "ढेर, खिंचाव, छोड़ने और समतलता की दशाएँ समान रखकर सतहों की तुलना करें।"
+      }
+    ],
+    "rx/local_c9_forces_6_16_galileo_inertia_track.webp": [
+      {
+        "anchor_x": 294,
+        "anchor_y": 736,
+        "en": "Inclined section",
+        "hi": "ढलुआ भाग",
+        "info_en": "The cart rolls down the ramp; the scene is a conceptual model, not a measured trial.",
+        "info_hi": "ट्रॉली ढलान से नीचे लुढ़कती है; दृश्य वैचारिक मॉडल है, मापा परीक्षण नहीं।"
+      },
+      {
+        "anchor_x": 1042,
+        "anchor_y": 733,
+        "en": "Level track",
+        "hi": "समतल रेल",
+        "info_en": "On a level low-friction path, reducing resistance lets the cart travel farther before slowing.",
+        "info_hi": "समतल कम-घर्षण मार्ग पर प्रतिरोध घटाने से ट्रॉली धीमी होने से पहले अधिक दूर जा सकती है।"
+      },
+      {
+        "anchor_x": 577,
+        "anchor_y": 700,
+        "en": "Cart",
+        "hi": "ट्रॉली",
+        "info_en": "The cart's motion illustrates Galileo's limiting thought experiment; friction is reduced, not magically absent.",
+        "info_hi": "ट्रॉली की गति गैलीलियो के सीमा-विचार प्रयोग को दिखाती है; घर्षण घटता है, जादुई रूप से गायब नहीं होता।"
+      }
+    ],
+    "rx/local_c9_forces_6_17_cart_pulley_test.webp": [
+      {
+        "anchor_x": 331,
+        "anchor_y": 501,
+        "en": "Cart on track",
+        "hi": "रेल पर ट्रॉली",
+        "info_en": "Keep cart mass, track and start condition controlled when comparing trials.",
+        "info_hi": "परीक्षण तुलना में ट्रॉली-द्रव्यमान, रेल और आरंभिक दशा नियंत्रित रखें।"
+      },
+      {
+        "anchor_x": 1292,
+        "anchor_y": 540,
+        "en": "Pulley and thread",
+        "hi": "पुली और धागा",
+        "info_en": "The thread redirects the pull from the hanging cup to the cart; real pulley friction remains.",
+        "info_hi": "धागा लटके कप का खिंचाव ट्रॉली तक मोड़ता है; वास्तविक पुली का घर्षण बना रहता है।"
+      },
+      {
+        "anchor_x": 1378,
+        "anchor_y": 703,
+        "en": "Hanging cup",
+        "hi": "लटका कप",
+        "info_en": "Changing the cup load changes the driving conditions; its weight is not automatically the system net force.",
+        "info_hi": "कप का भार बदलने से प्रेरक दशाएँ बदलती हैं; उसका भार अपने-आप पूरे निकाय का नेट बल नहीं।"
+      }
+    ],
+    "rx/local_c9_forces_6_18_weight_barbell_balance.webp": [
+      {
+        "anchor_x": 835,
+        "anchor_y": 330,
+        "en": "Held barbell",
+        "hi": "पकड़ी बारबेल",
+        "info_en": "The barbell is shown momentarily steady; no mass value is encoded by the plate colours.",
+        "info_hi": "बारबेल क्षण भर स्थिर दिखाई गई है; प्लेटों के रंग कोई द्रव्यमान-मूल्य नहीं बताते।"
+      },
+      {
+        "anchor_x": 803,
+        "anchor_y": 470,
+        "en": "Upward support",
+        "hi": "ऊपरमुखी सहारा",
+        "info_en": "The athlete's hands exert an upward force on the steady barbell.",
+        "info_hi": "खिलाड़ी के हाथ स्थिर बारबेल पर ऊपरमुखी बल लगाते हैं।"
+      },
+      {
+        "anchor_x": 840,
+        "anchor_y": 325,
+        "en": "Weight downward",
+        "hi": "नीचे की ओर भार",
+        "info_en": "Earth's gravitational force acts downward; if the barbell is steady, the upward support balances it.",
+        "info_hi": "पृथ्वी का गुरुत्वीय बल नीचे लगता है; बारबेल स्थिर हो तो ऊपर का सहारा इसे संतुलित करता है।"
+      }
+    ],
+    "rx/local_c9_forces_6_19_velocity_time_car_graph.webp": [
+      {
+        "anchor_x": 773,
+        "anchor_y": 327,
+        "en": "Rising segment",
+        "hi": "ऊर्ध्वमुखी खंड",
+        "info_en": "On a velocity-time graph, positive slope represents acceleration in the chosen positive direction.",
+        "info_hi": "वेग-समय आलेख में धन ढाल चुनी धन दिशा में त्वरण दर्शाती है।"
+      },
+      {
+        "anchor_x": 795,
+        "anchor_y": 250,
+        "en": "Flat segment",
+        "hi": "समतल खंड",
+        "info_en": "A horizontal velocity-time segment means constant velocity and zero net force in an inertial frame.",
+        "info_hi": "क्षैतिज वेग-समय खंड नियत वेग और जड़त्वीय तंत्र में शून्य नेट बल बताता है।"
+      },
+      {
+        "anchor_x": 1210,
+        "anchor_y": 364,
+        "en": "Falling segment",
+        "hi": "अधोमुखी खंड",
+        "info_en": "Negative slope means acceleration opposite the chosen positive direction; no numeric scale is shown.",
+        "info_hi": "ऋण ढाल चुनी धन दिशा के विपरीत त्वरण बताती है; कोई संख्यात्मक पैमाना नहीं दिखाया गया।"
+      },
+      {
+        "anchor_x": 284,
+        "anchor_y": 145,
+        "en": "Velocity axis",
+        "hi": "वेग-अक्ष",
+        "info_en": "The vertical axis represents velocity; no numerical scale or units are printed in this qualitative graph.",
+        "info_hi": "ऊर्ध्वाधर अक्ष वेग दर्शाता है; इस गुणात्मक आलेख में कोई संख्यात्मक मापनी या इकाई नहीं दी गई है।"
+      },
+      {
+        "anchor_x": 1300,
+        "anchor_y": 827,
+        "en": "Time axis",
+        "hi": "समय-अक्ष",
+        "info_en": "The horizontal axis represents time; without a scale, only the sequence of acceleration, constant velocity and slowing can be discussed.",
+        "info_hi": "क्षैतिज अक्ष समय दर्शाता है; मापनी के बिना केवल त्वरण, नियत वेग और धीमे होने का क्रम समझा जा सकता है।"
+      }
+    ],
+    "rx/local_c9_forces_6_20_catching_ball_impulse.webp": [
+      {
+        "anchor_x": 1016,
+        "anchor_y": 278,
+        "en": "Cricket ball",
+        "hi": "क्रिकेट गेंद",
+        "info_en": "The incoming ball's velocity changes during the catch; the scene gives no speed.",
+        "info_hi": "कैच में आती गेंद का वेग बदलता है; दृश्य कोई चाल नहीं बताता।"
+      },
+      {
+        "anchor_x": 1044,
+        "anchor_y": 325,
+        "en": "Cushioning hands",
+        "hi": "गति के साथ पीछे जाते हाथ",
+        "info_en": "Moving the hands back increases the time over which the ball is brought to rest.",
+        "info_hi": "हाथ पीछे ले जाने से गेंद को रोकने का समय बढ़ता है।"
+      },
+      {
+        "anchor_x": 799,
+        "anchor_y": 698,
+        "en": "Safe field setting",
+        "hi": "सुरक्षित मैदान",
+        "info_en": "This is a contextual catching illustration, not an impact experiment or protective-equipment test.",
+        "info_hi": "यह कैच का संदर्भ-चित्र है, टक्कर-प्रयोग या सुरक्षा-साधन परीक्षण नहीं।"
+      }
+    ],
+    "rx/local_c9_forces_6_21_third_law_spring_balances.webp": [
+      {
+        "anchor_x": 601,
+        "anchor_y": 433,
+        "en": "Connected hooks",
+        "hi": "जुड़े हुए हुक",
+        "info_en": "The connected hooks transmit the interaction between the two spring balances.",
+        "info_hi": "जुड़े हुक दोनों स्प्रिंग तुलाओं के बीच अंतःक्रिया संचारित करते हैं।"
+      },
+      {
+        "anchor_x": 963,
+        "anchor_y": 431,
+        "en": "Second balance",
+        "hi": "दूसरी तुला",
+        "info_en": "Each balance reads the magnitude of the same tension, within calibration and reading uncertainty.",
+        "info_hi": "अंशांकन और पाठ-अनिश्चितता की सीमा में हर तुला उसी तनाव का परिमाण पढ़ती है।"
+      },
+      {
+        "anchor_x": 1374,
+        "anchor_y": 395,
+        "en": "Applied pull",
+        "hi": "लगाया गया खिंचाव",
+        "info_en": "The hand pulls one end; the fixed support provides the opposing interaction at the other end.",
+        "info_hi": "हाथ एक सिरा खींचता है; स्थिर आधार दूसरे सिरे पर विपरीत अंतःक्रिया देता है।"
+      }
+    ],
+    "rx/local_c9_forces_6_22_connected_boxes_system.webp": [
+      {
+        "anchor_x": 291,
+        "anchor_y": 455,
+        "en": "First cart",
+        "hi": "पहली ट्रॉली",
+        "info_en": "The first cart is part of the chosen two-cart system; its individual force diagram would include the string force.",
+        "info_hi": "पहली ट्रॉली चुने दो-ट्रॉली निकाय का भाग है; उसके अलग बल-चित्र में धागे का बल होगा।"
+      },
+      {
+        "anchor_x": 871,
+        "anchor_y": 458,
+        "en": "Connecting string",
+        "hi": "जोड़ने वाला धागा",
+        "info_en": "Tension is internal when both carts and the string are treated as one system.",
+        "info_hi": "दोनों ट्रॉलियों और धागे को एक निकाय मानने पर तनाव आंतरिक बल है।"
+      },
+      {
+        "anchor_x": 1289,
+        "anchor_y": 444,
+        "en": "External pull",
+        "hi": "बाहरी खिंचाव",
+        "info_en": "A force applied from outside accelerates the combined mass; no calibrated force value is shown.",
+        "info_hi": "बाहर से लगाया बल संयुक्त द्रव्यमान को त्वरित करता है; कोई अंशांकित बल-मूल्य नहीं दिखाया गया।"
+      }
+    ],
+    "rx/local_c9_forces_6_23_force_diagram_review.webp": [
+      {
+        "anchor_x": 792,
+        "anchor_y": 459,
+        "en": "Chosen object",
+        "hi": "चुनी हुई वस्तु",
+        "info_en": "Draw arrows only for forces acting on this one object; do not combine unrelated bodies.",
+        "info_hi": "केवल इसी वस्तु पर लगने वाले बलों के तीर बनाएँ; असंबंधित पिंड न जोड़ें।"
+      },
+      {
+        "anchor_x": 890,
+        "anchor_y": 354,
+        "en": "Upward force",
+        "hi": "ऊपरमुखी बल",
+        "info_en": "The arrow marks a force direction, not its magnitude; the diagram has no scale.",
+        "info_hi": "तीर बल की दिशा बताता है, परिमाण नहीं; चित्र में कोई पैमाना नहीं।"
+      },
+      {
+        "anchor_x": 504,
+        "anchor_y": 491,
+        "en": "Opposing horizontal forces",
+        "hi": "विपरीत क्षैतिज बल",
+        "info_en": "The arrows point in opposite directions; balance can be concluded only if their magnitudes are equal.",
+        "info_hi": "तीर विपरीत दिशाओं में हैं; संतुलन तभी कहेंगे जब उनके परिमाण बराबर हों।"
+      }
+    ],
     "rx/local_c9_forces_6_3.webp": [
       {
         "anchor_x": 290,
@@ -21828,6 +22312,32 @@
         "y": 14
       }
     ],
+    "rx/local_c9_forces_6_8_walking_action_reaction.webp": [
+      {
+        "anchor_x": 435,
+        "anchor_y": 578,
+        "en": "Planted shoe",
+        "hi": "जमाया हुआ जूता",
+        "info_en": "The shoe is in contact with the track during this step. The photo itself does not measure contact force.",
+        "info_hi": "इस कदम में जूता ट्रैक के संपर्क में है। फोटो स्वयं संपर्क-बल नहीं मापती।"
+      },
+      {
+        "anchor_x": 750,
+        "anchor_y": 612,
+        "en": "Ground contact",
+        "hi": "जमीन का संपर्क",
+        "info_en": "The planted foot pushes the ground backward; the ground exerts a forward static-friction force on the foot.",
+        "info_hi": "रखा हुआ पैर जमीन को पीछे धकेलता है; जमीन पैर पर आगेमुखी स्थैतिक घर्षण बल लगाती है।"
+      },
+      {
+        "anchor_x": 1270,
+        "anchor_y": 520,
+        "en": "Swinging foot",
+        "hi": "आगे झूलता पैर",
+        "info_en": "The other foot swings forward as the body advances. Walking depends on repeated contact and grip.",
+        "info_hi": "शरीर आगे बढ़ने पर दूसरा पैर आगे झूलता है। चलने में बार-बार का संपर्क और पकड़ आवश्यक है।"
+      }
+    ],
     "rx/local_c9_mixtures_5_2.webp": [
       {
         "anchor_x": 345,
@@ -21864,6 +22374,85 @@
         "w": 450,
         "x": 944,
         "y": 14
+      }
+    ],
+    "rx/local_c9_mixtures_5_21_clinical_solutions.webp": [
+      {
+        "anchor_x": 294,
+        "anchor_y": 524,
+        "en": "Measured solute",
+        "hi": "तौला गया विलेय",
+        "info_en": "The balance is used to measure solute mass before a solution is made up to its final volume. The scene is illustrative, not a clinical preparation.",
+        "info_hi": "तुला अंतिम आयतन तक विलयन बनाने से पहले विलेय-द्रव्यमान मापने के लिए है। यह दृश्य सांकेतिक है, चिकित्सकीय निर्माण नहीं।"
+      },
+      {
+        "anchor_x": 1192,
+        "anchor_y": 548,
+        "en": "Final volume",
+        "hi": "अंतिम आयतन",
+        "info_en": "A graduated flask or cylinder helps measure a final solution volume. The percentage basis must be written as mass by volume, not confused with mass by mass.",
+        "info_hi": "आयतनमापी फ्लास्क या सिलिंडर अंतिम विलयन-आयतन मापने में मदद करता है। प्रतिशत का आधार द्रव्यमान-आयतन लिखें, इसे द्रव्यमान-द्रव्यमान से न मिलाएँ।"
+      },
+      {
+        "anchor_x": 1430,
+        "anchor_y": 242,
+        "en": "Clinical context only",
+        "hi": "केवल चिकित्सकीय संदर्भ",
+        "info_en": "The sealed saline bag is a context cue only. This image is not a real clinical procedure, a product label, or medical advice.",
+        "info_hi": "बंद सलाइन बैग केवल संदर्भ-संकेत है। यह चित्र वास्तविक चिकित्सकीय प्रक्रिया, उत्पाद-लेबल या स्वास्थ्य-परामर्श नहीं है।"
+      }
+    ],
+    "rx/local_c9_mixtures_5_22_solubility_graph.webp": [],
+    "rx/local_c9_mixtures_5_23_crystallisation.webp": [
+      {
+        "anchor_x": 1370,
+        "anchor_y": 190,
+        "en": "Sugarcane context",
+        "hi": "गन्ने का संदर्भ",
+        "info_en": "Sugarcane juice contains dissolved sugars as well as water and other substances. Industrial recovery therefore requires several separation and purification stages.",
+        "info_hi": "गन्ने के रस में जल और अन्य पदार्थों के साथ शर्करा घुली होती है। इसलिए औद्योगिक पुनर्प्राप्ति में पृथक्करण और शोधन के कई चरण होते हैं।"
+      },
+      {
+        "anchor_x": 719,
+        "anchor_y": 623,
+        "en": "Growing crystals",
+        "hi": "बढ़ते क्रिस्टल",
+        "info_en": "Crystals can grow as a concentrated solution cools or loses solvent slowly. Their appearance alone does not prove identity or purity.",
+        "info_hi": "सान्द्र विलयन ठंडा होने या धीरे विलायक खोने पर क्रिस्टल उग सकते हैं। उनका रूप अकेले पहचान या शुद्धता सिद्ध नहीं करता।"
+      },
+      {
+        "anchor_x": 193,
+        "anchor_y": 419,
+        "en": "Concentrated solution",
+        "hi": "सान्द्र विलयन",
+        "info_en": "Removing some solvent concentrates a solution. A controlled crystallisation step can then recover a solid fraction while mother liquor remains.",
+        "info_hi": "कुछ विलायक हटाने से विलयन सान्द्र होता है। नियंत्रित क्रिस्टलीकरण से ठोस अंश मिलता है जबकि मातृ-द्रव बचता है।"
+      }
+    ],
+    "rx/local_c9_mixtures_5_24_chromatography.webp": [
+      {
+        "anchor_x": 1002,
+        "anchor_y": 477,
+        "en": "Separated pigment bands",
+        "hi": "अलग वर्णक-पट्टियाँ",
+        "info_en": "Different pigments travel different distances through the paper because they interact differently with the moving solvent and stationary paper.",
+        "info_hi": "गतिशील विलायक और स्थिर कागज़ से अलग अंतःक्रिया के कारण विभिन्न वर्णक कागज़ पर अलग दूरियों तक चलते हैं।"
+      },
+      {
+        "anchor_x": 997,
+        "anchor_y": 598,
+        "en": "Starting spot",
+        "hi": "आरंभिक बिंदु",
+        "info_en": "Place a small sample spot on a pencil baseline above the solvent level so the sample does not simply dissolve into the liquid pool.",
+        "info_hi": "छोटा नमूना-बिंदु विलायक-स्तर से ऊपर पेंसिल की आधार-रेखा पर रखें ताकि नमूना सीधे द्रव में न घुल जाए।"
+      },
+      {
+        "anchor_x": 998,
+        "anchor_y": 735,
+        "en": "Mobile solvent",
+        "hi": "गतिशील विलायक",
+        "info_en": "The solvent rises through the paper by capillary action and carries dissolved sample components at different rates.",
+        "info_hi": "विलायक केशिकीय क्रिया से कागज़ पर चढ़ता है और घुले नमूना-घटकों को भिन्न दर से साथ ले जाता है।"
       }
     ],
     "rx/local_c9_reproduction9_01_asexual_reproduction.webp": [
@@ -29259,7 +29848,7 @@
       "NCERT Exploration Grade 9 Science Ch. 3 pp. 28-47 — verified Drive PDF (authoring/tissues_source/pdf_verification.json)",
       "36 historical Tissues NCERT mirror records; extracted files deleted and source/page/right-status evidence retained as text in authoring/tissues_source/asset_sources.json and license_verification.json"
     ],
-    "visualPolicy": "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate curated subject mapping and bilingual roles. Across all batches: 57 accepted AI candidates (including ten Indian-context Class IX mixtures plates), 19 tracked SVG candidates, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed legacy Tissues plates. Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ",
+    "visualPolicy": "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate curated subject mapping and bilingual roles. Across all batches: 73 accepted AI candidates (including thirteen Chapter 5 mixtures and thirteen Chapter 6 forces Indian-context Class IX mixtures plates), 19 tracked SVG candidates plus one SVG-derived raster graph, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed legacy Tissues plates. Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ",
     "originalBatches": [
       "authoring/tissues_reference_batch1.json",
       "authoring/tissues_reference_batch2.json",
@@ -29272,8 +29861,13 @@
       "authoring/tissues_visual_upgrade_005_ai.json",
       "authoring/tissues_visual_upgrade_006_ai.json",
       "authoring/tissues_visual_upgrade_007_ai.json",
-      "authoring/c9_mixtures_batch_001_ai.json"
-    ]
+      "authoring/c9_mixtures_batch_001_ai.json",
+      "authoring/c9_mixtures_batch_002_ai.json",
+      "authoring/c9_mixtures_graph_batch.json",
+      "authoring/c9_forces_batch_001_ai.json",
+      "authoring/c9_forces_batch_002_ai.json"
+    ],
+    "c9ForcesBatch002": "authoring/c9_forces_batch_002_ai.json; annotations: authoring/c9_forces_batch_002_annotations.json; mapped to source-matched sections 6.14–6.23."
   },
   "plateMeta": {
     "rx/absorption_roots.webp": {
@@ -33249,6 +33843,282 @@
       "prelabeled": false,
       "labelMode": "external-arrows-v1"
     },
+    "rx/local_c9_forces_6_10_inertia_mass.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-001",
+      "subject": "mass_inertia_trolleys",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_001/inertia_mass_trolleys.png",
+      "sourceMasterSha256": "d829164c51e0005e836cfd71bc34c9cdc80447f1bb69acd2b5ebc7f573358366",
+      "decodedRgbSha256": "4a1579582142d68df8a8d99f1ea6aedf0d0831124223ad9f2e9a1fd1940ace65",
+      "decodedRgbaSha256": "8682fa03ffa32e64556764989337199d8fbcc1ed67cb85ecd0b7baee986992f2",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_13_momentum_collision.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-001",
+      "subject": "momentum_cart_collision",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_001/momentum_cart_collision.png",
+      "sourceMasterSha256": "dd6691f3074822f53ee84d3b86d893978d63efc47bec8acf8b47d1a83d7a953c",
+      "decodedRgbSha256": "125da1e2c9d7c207296ad2a2f426938a2a188d473ceaff8905daf615b803eefd",
+      "decodedRgbaSha256": "81f2ac89a379ec1994b5176084d46547082fe8ca7daac6b75d26e83812734758",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_14_spring_balance_measurement.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "force_measurement",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/spring_balance_measurement.png",
+      "sourceMasterSha256": "b365b2bb289da6f470d6647cd962c732b0e950271178c753c7265c6ea82f3880",
+      "decodedRgbSha256": "086dcf8d919fb5e3277beddccc087594734c405e41ce7ed54431a57772e05a37",
+      "decodedRgbaSha256": "ba82e96096c8e9c1c518b885e2541f2c291d4873a2f8cf1a7aee0519ebc699ce",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_15_friction_surface_test.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "friction_investigation",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/friction_surface_test.png",
+      "sourceMasterSha256": "d2132af73ad802b6e501d2bba602aa977cf67662f2a9ba95fc9285846a6b7c8f",
+      "decodedRgbSha256": "eda582e3c0601c16baf098a4acbda76746b071ebe007e713d7f25fcfb167cc53",
+      "decodedRgbaSha256": "bc49dcfd9e732071e25b57ec4c647813e414164987c682174d1ee07dd00fe6ce",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_16_galileo_inertia_track.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "galileo_inertia",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/galileo_inertia_track.png",
+      "sourceMasterSha256": "9274a2a2908e13385621beace2b8d5c1b7f15361dd16c2546ddb24bc94abff1f",
+      "decodedRgbSha256": "79d40585ef94a8e04031ce6e3c121674c92332840eb901dd003595f4cd1c7279",
+      "decodedRgbaSha256": "439c2293417f940ae020e1b15df4d8bd8ed75e83791448b526e6eb67a36cd6d2",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_17_cart_pulley_test.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "cart_pulley",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/cart_pulley_test.png",
+      "sourceMasterSha256": "a0a5a163e61521d1d89073dd6de24b8fabd6b9643633570d9379d5e8a6a2ae6c",
+      "decodedRgbSha256": "e6651e5bd4e0e0e1e3aecd11943c0a0d8cda559624708512265c54172481ef72",
+      "decodedRgbaSha256": "374729daba54fdb5afba4e8f67ec89131cc71f10eca0185ed401cef344109557",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_18_weight_barbell_balance.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "weight_balance",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/weight_barbell_balance.png",
+      "sourceMasterSha256": "e1e6fefc8576d3f28417d506a5c5f1a21a10d9d3fe7a7b53c54d71693264d0ee",
+      "decodedRgbSha256": "b548bf1991287f6e37421d61a8f1406e98444e21ae5ffe5b0f211339d0dd54f8",
+      "decodedRgbaSha256": "292135929d7d48bfa63b076887db45030d9547d0ce457dc08ecec87e16cfbc16",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_19_velocity_time_car_graph.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "velocity_time_graph",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/velocity_time_car_graph.png",
+      "sourceMasterSha256": "7078666e0ed3882e70f92009400c11787ca7eb978d7398bc480368b8eed58932",
+      "decodedRgbSha256": "8f332676d9aae107636a6296e123e70c9f2f7d3421f3a5fc7cc87c3070f246af",
+      "decodedRgbaSha256": "7db12c30002cd13c5c6e8523d32dd6606c12df111f8636eb6d9cf5dfc1bb3823",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_20_catching_ball_impulse.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "catching_impulse",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/catching_ball_impulse.png",
+      "sourceMasterSha256": "9a709813f48ba49e90a5d3ccb2eeab6ac2eef88c9fb973a801179f628d6f8d94",
+      "decodedRgbSha256": "e488cc24331521aafcfa76a12426b7366fbed454f04213f92637700464319e9c",
+      "decodedRgbaSha256": "c9378a6de567de5c8352e78e83c81198b3c568a46d14c13ea378eba65cd6388e",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_21_third_law_spring_balances.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "third_law_balances",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/third_law_spring_balances.png",
+      "sourceMasterSha256": "92ad602b046232d3111a4df4318cf4ca52bb2a55d469911e6932c2e429f865e6",
+      "decodedRgbSha256": "ae7ddc82bd2dde811c7ff42eb17139431c0794b2d7b4e59d35bdc7593e2e1763",
+      "decodedRgbaSha256": "8ec9e53db7b3b2de92b49d360d82336fd71210d16406454687b3ddadc597dd9d",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_22_connected_boxes_system.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "connected_system",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/connected_boxes_system.png",
+      "sourceMasterSha256": "46cc621b6eafb51d3c9773f1e04467bdb540ab1dd315a30a41fd4c1234da8b7b",
+      "decodedRgbSha256": "7b043390ee7a1a48e9180d06883b756ab1e1b238f1f3d40c9fc2de9e29331ea5",
+      "decodedRgbaSha256": "bd061c9048f78e35b0c3b9475eaaae96eb9d1a8752129acc9a868037b4a5b8ba",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_forces_6_23_force_diagram_review.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-002",
+      "subject": "force_diagram_review",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_002/force_diagram_review.png",
+      "sourceMasterSha256": "d676b3aa6501eaaec3949ca417b5103630c02d7e0468aceb94e05fac5dfac454",
+      "decodedRgbSha256": "ad66ff75d0ea460b68425c856a771a3d8a28e871f3047305ef8202e5671301d6",
+      "decodedRgbaSha256": "4f25d446655280a21330e009c6c61ad40cdd7c71d86baa83eaa211bdc2fd1d15",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
     "rx/local_c9_forces_6_3.webp": {
       "width": 1408,
       "height": 768,
@@ -33258,6 +34128,29 @@
       "prelabeled": false,
       "labelMode": "external-arrows-v1"
     },
+    "rx/local_c9_forces_6_8_walking_action_reaction.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-forces-visual-batch-001",
+      "subject": "walking_action_reaction",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_forces_batch_001/walking_action_reaction.png",
+      "sourceMasterSha256": "83133a960151303199b04b71a4e3f2ac06a0f404fa0767496e2dc6e85bbf19fe",
+      "decodedRgbSha256": "0d44c069eeab1b0aba661ec012cb257f2486596de7003fa0f24f2ef229b5c1d5",
+      "decodedRgbaSha256": "10ec84a468cccc74db46d0eada7c35fc7f28b065885fcbede9abd9277bfbbd80",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
     "rx/local_c9_mixtures_5_2.webp": {
       "width": 1408,
       "height": 768,
@@ -33266,6 +34159,98 @@
       "labelHeight": 768,
       "prelabeled": false,
       "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_mixtures_5_21_clinical_solutions.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-002",
+      "subject": "clinical_concentration_bench",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_002/clinical_solutions_original.png",
+      "sourceMasterSha256": "6c055be76219d95894452d76b08dd40dbc4aeff4b3c3dc7788da90e6144aed08",
+      "decodedRgbSha256": "cdd1699f60f8e7478a4d4f534a0a5d6dcf684dd50c531f764a42531bfde11e97",
+      "decodedRgbaSha256": "4e8f95eb315ec65aa29dc483e7d22c8a498a6e554e22134ee12c6818d1289f10",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_mixtures_5_22_solubility_graph.webp": {
+      "width": 1376,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1376,
+      "labelHeight": 768,
+      "prelabeled": true,
+      "labelMode": "printed-on-art",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-graph-001",
+      "subject": "two_point_solubility_example_graph",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_002/solubility_graph_render.png",
+      "sourceMasterSha256": "e7de6734dbc163d0c62569ef7ae66eaf08bd7ef33b206094fc265aef8d6a465c",
+      "decodedRgbSha256": "fc849e5db57cefcda6fbdf989e33d0482f84723d6e0de0fe7b6134548a35fffa",
+      "decodedRgbaSha256": "e02f6cb9fe8ccfbfa0aea9a88e617c655971365fc3f5f23a41d3a15d4777efc8",
+      "detailProfile": "authored-vector-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_mixtures_5_23_crystallisation.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-002",
+      "subject": "sugar_crystallisation_context",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_002/crystallisation_industry_original.png",
+      "sourceMasterSha256": "97ce9a7927630e5afde3fac32b113c7fb65d55208c098b9b104babc3656fde39",
+      "decodedRgbSha256": "65a2b2d7f249b96851075dd19cb17a5c53a54802a21f01640d02090771b73714",
+      "decodedRgbaSha256": "e33250f61f8826add6911ae44257b27c2fdfb13e932ead32e1cfd9014f4e6dc3",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_mixtures_5_24_chromatography.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "photographic-original-candidate",
+      "qualityBatch": "c9-mixtures-visual-batch-002",
+      "subject": "paper_chromatography_pigments",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_mixtures_batch_002/chromatography_lab_original.png",
+      "sourceMasterSha256": "542ae84f585f673988dcf9f167a3286f5291e3532f94464c22be683656a6a892",
+      "decodedRgbSha256": "c8ce49b25733874ec3c95b20af2fbc33ab07ab4e8f502be5939fba9a25294fdb",
+      "decodedRgbaSha256": "5a50b117f4efe89ef1793595ad7cf660a666d15a69c3f3728cc162e9292c20bf",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
     },
     "rx/local_c9_reproduction9_01_asexual_reproduction.webp": {
       "width": 1408,

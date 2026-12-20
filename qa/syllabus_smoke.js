@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * qa/syllabus_smoke.js
- * Headless smoke verification across all 33 chapters, 371 spreads, 29 EVPACK v2
+ * Headless smoke verification across all 33 chapters, 389 spreads, 29 EVPACK v2
  * chapter packs, bilingual strings, Three.js 3D rebuilds, and 296 2D plates.
  */
 const fs = require("fs");
@@ -170,6 +170,25 @@ for (const entry of packList) {
       throw new Error("c9_motion contains repeated bilingual quiz stems or items");
     }
   }
+  if (entry.id === "c9_forces") {
+    const answerPositions = new Set(parsed.quiz.map(q => q.a));
+    const englishStems = new Set(parsed.quiz.map(q => q.q_en.trim()));
+    const hindiStems = new Set(parsed.quiz.map(q => q.q_hi.trim()));
+    if (parsed.sections.length !== 23 || parsed.quiz.length !== 28 ||
+        englishStems.size !== 28 || hindiStems.size !== 28 || answerPositions.size !== 4 ||
+        parsed.sections.map(s => s.id).join(",") !== Array.from({length:23}, (_,i) => `6.${i+1}`).join(",")) {
+      throw new Error("c9_forces coverage, bilingual quiz uniqueness or answer-key balance drifted");
+    }
+    const visualMap = JSON.parse(fs.readFileSync(path.join(ROOT, "src/realistic_plates.json"), "utf8")).assets.c9_forces;
+    const candidateBatch = JSON.parse(fs.readFileSync(path.join(ROOT, "authoring/c9_forces_batch_002_ai.json"), "utf8"));
+    for (let sectionNo = 14; sectionNo <= 23; sectionNo++) {
+      const sectionId = `6.${sectionNo}`;
+      const candidate = candidateBatch.items.find(row => row.targetSections?.includes(sectionId));
+      if (!candidate || visualMap[sectionId]?.length !== 1 || visualMap[sectionId][0] !== candidate.activeFile) {
+        throw new Error(`c9_forces ${sectionId} image is not registered on its matching reader spread`);
+      }
+    }
+  }
 }
 
 const labelData = JSON.parse(fs.readFileSync(path.join(ROOT, "src/label_data.json"), "utf8"));
@@ -178,7 +197,7 @@ if (keys.length !== 296) throw new Error("Expected 296 label_data keys, got " + 
 /* The legacy composite JPEGs were removed from disk (2026-12 cleanup); the reader
    shows only assets/2d/rx/ plates, so only the label_data key set is checked. */
 
-if (summary.catalogueCount !== 33 || summary.spreads !== 371 || summary.built3d !== 371) {
+if (summary.catalogueCount !== 33 || summary.spreads !== 389 || summary.built3d !== 389) {
   throw new Error("Unexpected syllabus counts: " + JSON.stringify(summary));
 }
 const syllabusMeta = vm.runInContext(`({
@@ -189,12 +208,12 @@ const syllabusMeta = vm.runInContext(`({
     .filter(([id, n]) => !Array.isArray(WORLDS[id]) || WORLDS[id].length !== n)
     .map(([id]) => id)
 })`, ctx);
-if (syllabusMeta.total !== 332 || syllabusMeta.tissues !== 58 || syllabusMeta.packs.c9_motion !== 25 || syllabusMeta.mismatches.length) {
+if (syllabusMeta.total !== 350 || syllabusMeta.tissues !== 58 || syllabusMeta.packs.c9_motion !== 25 || syllabusMeta.mismatches.length) {
   throw new Error("EV_SYLLABUS summary drift: " + JSON.stringify(syllabusMeta));
 }
 
 console.log(
   `PASS syllabus_smoke: ${summary.catalogueCount} chapters · ${summary.spreads} spreads · ` +
-  `${summary.built3d}/371 3D scenes rebuilt · ${packList.length} EVPACK v2 files · EV_SYLLABUS 332 generated spreads in sync · ` +
+  `${summary.built3d}/389 3D scenes rebuilt · ${packList.length} EVPACK v2 files · EV_SYLLABUS 350 generated spreads in sync · ` +
   `${keys.length}/296 2D plates verified`
 );

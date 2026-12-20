@@ -26,11 +26,62 @@
     "c9_forces": {
       "6.3": [
         "rx/local_c9_forces_6_3.webp"
+      ],
+      "6.8": [
+        "rx/local_c9_forces_6_8_walking_action_reaction.webp"
+      ],
+      "6.10": [
+        "rx/local_c9_forces_6_10_inertia_mass.webp"
+      ],
+      "6.13": [
+        "rx/local_c9_forces_6_13_momentum_collision.webp"
+      ],
+      "6.14": [
+        "rx/local_c9_forces_6_14_spring_balance_measurement.webp"
+      ],
+      "6.15": [
+        "rx/local_c9_forces_6_15_friction_surface_test.webp"
+      ],
+      "6.16": [
+        "rx/local_c9_forces_6_16_galileo_inertia_track.webp"
+      ],
+      "6.17": [
+        "rx/local_c9_forces_6_17_cart_pulley_test.webp"
+      ],
+      "6.18": [
+        "rx/local_c9_forces_6_18_weight_barbell_balance.webp"
+      ],
+      "6.19": [
+        "rx/local_c9_forces_6_19_velocity_time_car_graph.webp"
+      ],
+      "6.20": [
+        "rx/local_c9_forces_6_20_catching_ball_impulse.webp"
+      ],
+      "6.21": [
+        "rx/local_c9_forces_6_21_third_law_spring_balances.webp"
+      ],
+      "6.22": [
+        "rx/local_c9_forces_6_22_connected_boxes_system.webp"
+      ],
+      "6.23": [
+        "rx/local_c9_forces_6_23_force_diagram_review.webp"
       ]
     },
     "c9_mixtures": {
       "5.2": [
         "rx/local_c9_mixtures_5_2.webp"
+      ],
+      "5.21": [
+        "rx/local_c9_mixtures_5_21_clinical_solutions.webp"
+      ],
+      "5.23": [
+        "rx/local_c9_mixtures_5_23_crystallisation.webp"
+      ],
+      "5.24": [
+        "rx/local_c9_mixtures_5_24_chromatography.webp"
+      ],
+      "5.22": [
+        "rx/local_c9_mixtures_5_22_solubility_graph.webp"
       ]
     },
     "c9_reproduction9": {
@@ -1666,6 +1717,439 @@
         "w": 268,
         "x": 292,
         "y": 688
+      }
+    ],
+    "rx/local_c9_mixtures_5_21_clinical_solutions.webp": [
+      {
+        "anchor_x": 294,
+        "anchor_y": 524,
+        "en": "Measured solute",
+        "hi": "तौला गया विलेय",
+        "info_en": "The balance is used to measure solute mass before a solution is made up to its final volume. The scene is illustrative, not a clinical preparation.",
+        "info_hi": "तुला अंतिम आयतन तक विलयन बनाने से पहले विलेय-द्रव्यमान मापने के लिए है। यह दृश्य सांकेतिक है, चिकित्सकीय निर्माण नहीं।"
+      },
+      {
+        "anchor_x": 1192,
+        "anchor_y": 548,
+        "en": "Final volume",
+        "hi": "अंतिम आयतन",
+        "info_en": "A graduated flask or cylinder helps measure a final solution volume. The percentage basis must be written as mass by volume, not confused with mass by mass.",
+        "info_hi": "आयतनमापी फ्लास्क या सिलिंडर अंतिम विलयन-आयतन मापने में मदद करता है। प्रतिशत का आधार द्रव्यमान-आयतन लिखें, इसे द्रव्यमान-द्रव्यमान से न मिलाएँ।"
+      },
+      {
+        "anchor_x": 1430,
+        "anchor_y": 242,
+        "en": "Clinical context only",
+        "hi": "केवल चिकित्सकीय संदर्भ",
+        "info_en": "The sealed saline bag is a context cue only. This image is not a real clinical procedure, a product label, or medical advice.",
+        "info_hi": "बंद सलाइन बैग केवल संदर्भ-संकेत है। यह चित्र वास्तविक चिकित्सकीय प्रक्रिया, उत्पाद-लेबल या स्वास्थ्य-परामर्श नहीं है।"
+      }
+    ],
+    "rx/local_c9_mixtures_5_23_crystallisation.webp": [
+      {
+        "anchor_x": 1370,
+        "anchor_y": 190,
+        "en": "Sugarcane context",
+        "hi": "गन्ने का संदर्भ",
+        "info_en": "Sugarcane juice contains dissolved sugars as well as water and other substances. Industrial recovery therefore requires several separation and purification stages.",
+        "info_hi": "गन्ने के रस में जल और अन्य पदार्थों के साथ शर्करा घुली होती है। इसलिए औद्योगिक पुनर्प्राप्ति में पृथक्करण और शोधन के कई चरण होते हैं।"
+      },
+      {
+        "anchor_x": 719,
+        "anchor_y": 623,
+        "en": "Growing crystals",
+        "hi": "बढ़ते क्रिस्टल",
+        "info_en": "Crystals can grow as a concentrated solution cools or loses solvent slowly. Their appearance alone does not prove identity or purity.",
+        "info_hi": "सान्द्र विलयन ठंडा होने या धीरे विलायक खोने पर क्रिस्टल उग सकते हैं। उनका रूप अकेले पहचान या शुद्धता सिद्ध नहीं करता।"
+      },
+      {
+        "anchor_x": 193,
+        "anchor_y": 419,
+        "en": "Concentrated solution",
+        "hi": "सान्द्र विलयन",
+        "info_en": "Removing some solvent concentrates a solution. A controlled crystallisation step can then recover a solid fraction while mother liquor remains.",
+        "info_hi": "कुछ विलायक हटाने से विलयन सान्द्र होता है। नियंत्रित क्रिस्टलीकरण से ठोस अंश मिलता है जबकि मातृ-द्रव बचता है।"
+      }
+    ],
+    "rx/local_c9_mixtures_5_24_chromatography.webp": [
+      {
+        "anchor_x": 1002,
+        "anchor_y": 477,
+        "en": "Separated pigment bands",
+        "hi": "अलग वर्णक-पट्टियाँ",
+        "info_en": "Different pigments travel different distances through the paper because they interact differently with the moving solvent and stationary paper.",
+        "info_hi": "गतिशील विलायक और स्थिर कागज़ से अलग अंतःक्रिया के कारण विभिन्न वर्णक कागज़ पर अलग दूरियों तक चलते हैं।"
+      },
+      {
+        "anchor_x": 997,
+        "anchor_y": 598,
+        "en": "Starting spot",
+        "hi": "आरंभिक बिंदु",
+        "info_en": "Place a small sample spot on a pencil baseline above the solvent level so the sample does not simply dissolve into the liquid pool.",
+        "info_hi": "छोटा नमूना-बिंदु विलायक-स्तर से ऊपर पेंसिल की आधार-रेखा पर रखें ताकि नमूना सीधे द्रव में न घुल जाए।"
+      },
+      {
+        "anchor_x": 998,
+        "anchor_y": 735,
+        "en": "Mobile solvent",
+        "hi": "गतिशील विलायक",
+        "info_en": "The solvent rises through the paper by capillary action and carries dissolved sample components at different rates.",
+        "info_hi": "विलायक केशिकीय क्रिया से कागज़ पर चढ़ता है और घुले नमूना-घटकों को भिन्न दर से साथ ले जाता है।"
+      }
+    ],
+    "rx/local_c9_mixtures_5_22_solubility_graph.webp": [],
+    "rx/local_c9_forces_6_8_walking_action_reaction.webp": [
+      {
+        "anchor_x": 435,
+        "anchor_y": 578,
+        "en": "Planted shoe",
+        "hi": "जमाया हुआ जूता",
+        "info_en": "The shoe is in contact with the track during this step. The photo itself does not measure contact force.",
+        "info_hi": "इस कदम में जूता ट्रैक के संपर्क में है। फोटो स्वयं संपर्क-बल नहीं मापती।"
+      },
+      {
+        "anchor_x": 750,
+        "anchor_y": 612,
+        "en": "Ground contact",
+        "hi": "जमीन का संपर्क",
+        "info_en": "The planted foot pushes the ground backward; the ground exerts a forward static-friction force on the foot.",
+        "info_hi": "रखा हुआ पैर जमीन को पीछे धकेलता है; जमीन पैर पर आगेमुखी स्थैतिक घर्षण बल लगाती है।"
+      },
+      {
+        "anchor_x": 1270,
+        "anchor_y": 520,
+        "en": "Swinging foot",
+        "hi": "आगे झूलता पैर",
+        "info_en": "The other foot swings forward as the body advances. Walking depends on repeated contact and grip.",
+        "info_hi": "शरीर आगे बढ़ने पर दूसरा पैर आगे झूलता है। चलने में बार-बार का संपर्क और पकड़ आवश्यक है।"
+      }
+    ],
+    "rx/local_c9_forces_6_10_inertia_mass.webp": [
+      {
+        "anchor_x": 1000,
+        "anchor_y": 462,
+        "en": "Added masses",
+        "hi": "अतिरिक्त द्रव्यमान",
+        "info_en": "The stacked metal masses make the right-hand cart more massive in this qualitative comparison. The image gives no numerical mass.",
+        "info_hi": "धातु के अतिरिक्त भार इस गुणात्मक तुलना में दाईं ट्रॉली का द्रव्यमान बढ़ाते हैं। चित्र कोई संख्यात्मक द्रव्यमान नहीं देता।"
+      },
+      {
+        "anchor_x": 1280,
+        "anchor_y": 528,
+        "en": "Spring balance",
+        "hi": "स्प्रिंग तुला",
+        "info_en": "A spring balance measures force along its spring. Compare acceleration only when net force is measured or controlled.",
+        "info_hi": "स्प्रिंग तुला अपने स्प्रिंग के अनुदिश बल मापती है। त्वरण तभी तुलना करें जब नेट बल मापा या नियंत्रित हो।"
+      },
+      {
+        "anchor_x": 645,
+        "anchor_y": 585,
+        "en": "Common track",
+        "hi": "साझा रेल",
+        "info_en": "A shared level track helps keep the cart comparison controlled; wheel friction and release conditions still matter.",
+        "info_hi": "साझी समतल रेल ट्रॉली तुलना नियंत्रित रखने में मदद करती है; पहियों का घर्षण और छोड़ने की दशाएँ फिर भी महत्त्वपूर्ण हैं।"
+      }
+    ],
+    "rx/local_c9_forces_6_13_momentum_collision.webp": [
+      {
+        "anchor_x": 520,
+        "anchor_y": 430,
+        "en": "First cart",
+        "hi": "पहली ट्रॉली",
+        "info_en": "The first cart is one member of the two-cart system. Its mass and speed must be supplied or measured separately.",
+        "info_hi": "पहली ट्रॉली दो-ट्रॉली निकाय का एक सदस्य है। उसका द्रव्यमान और चाल अलग से दिए या मापे जाने चाहिए।"
+      },
+      {
+        "anchor_x": 790,
+        "anchor_y": 420,
+        "en": "Bumper contact",
+        "hi": "बम्पर संपर्क",
+        "info_en": "The carts interact through their bumpers. The image does not specify whether they stick together or rebound.",
+        "info_hi": "ट्रॉलियाँ बम्पर से अंतःक्रिया करती हैं। चित्र नहीं बताता कि वे साथ चिपकती हैं या लौटती हैं।"
+      },
+      {
+        "anchor_x": 1180,
+        "anchor_y": 438,
+        "en": "Second cart",
+        "hi": "दूसरी ट्रॉली",
+        "info_en": "Include both carts in the system when comparing total momentum before and after, if external impulse is negligible.",
+        "info_hi": "बाहरी आवेग नगण्य हो तो कुल संवेग तुलना में दोनों ट्रॉलियाँ निकाय में शामिल करें।"
+      }
+    ],
+    "rx/local_c9_forces_6_14_spring_balance_measurement.webp": [
+      {
+        "anchor_x": 784,
+        "anchor_y": 268,
+        "en": "Spring balance",
+        "hi": "स्प्रिंग तुला",
+        "info_en": "Its calibrated spring extends when a force is applied; read along the scale axis.",
+        "info_hi": "बल लगाने पर इसकी अंशांकित स्प्रिंग खिंचती है; पाठ मापनी की धुरी के अनुदिश लें।"
+      },
+      {
+        "anchor_x": 795,
+        "anchor_y": 540,
+        "en": "Test mass",
+        "hi": "परीक्षण द्रव्यमान",
+        "info_en": "The hanging object pulls downward; at rest its weight is balanced by the support force through the scale.",
+        "info_hi": "लटकी वस्तु नीचे खींचती है; विराम में उसका भार तुला द्वारा लगाए सहारा-बल से संतुलित है।"
+      },
+      {
+        "anchor_x": 768,
+        "anchor_y": 289,
+        "en": "Pointer",
+        "hi": "सूचक",
+        "info_en": "The pointer indicates extension, but no readable calibrated value is supplied in this illustration.",
+        "info_hi": "सूचक खिंचाव बताता है, पर इस चित्र में कोई पढ़ने योग्य अंशांकित मान नहीं दिया गया है।"
+      }
+    ],
+    "rx/local_c9_forces_6_15_friction_surface_test.webp": [
+      {
+        "anchor_x": 811,
+        "anchor_y": 608,
+        "en": "Coin stack",
+        "hi": "सिक्कों का ढेर",
+        "info_en": "Keep the same stack for every trial; the picture supplies no measured travel distance.",
+        "info_hi": "हर परीक्षण में यही ढेर रखें; चित्र कोई मापी हुई यात्रा-दूरी नहीं देता।"
+      },
+      {
+        "anchor_x": 830,
+        "anchor_y": 595,
+        "en": "Stretched band",
+        "hi": "तनी रबर-बैंड",
+        "info_en": "Release from the same marked extension without adding a separate push.",
+        "info_hi": "अलग धक्का दिए बिना समान चिह्नित खिंचाव से छोड़ें।"
+      },
+      {
+        "anchor_x": 1102,
+        "anchor_y": 805,
+        "en": "Surface samples",
+        "hi": "सतह के नमूने",
+        "info_en": "Compare surfaces while holding stack, extension, release and level conditions constant.",
+        "info_hi": "ढेर, खिंचाव, छोड़ने और समतलता की दशाएँ समान रखकर सतहों की तुलना करें।"
+      }
+    ],
+    "rx/local_c9_forces_6_16_galileo_inertia_track.webp": [
+      {
+        "anchor_x": 294,
+        "anchor_y": 736,
+        "en": "Inclined section",
+        "hi": "ढलुआ भाग",
+        "info_en": "The cart rolls down the ramp; the scene is a conceptual model, not a measured trial.",
+        "info_hi": "ट्रॉली ढलान से नीचे लुढ़कती है; दृश्य वैचारिक मॉडल है, मापा परीक्षण नहीं।"
+      },
+      {
+        "anchor_x": 1042,
+        "anchor_y": 733,
+        "en": "Level track",
+        "hi": "समतल रेल",
+        "info_en": "On a level low-friction path, reducing resistance lets the cart travel farther before slowing.",
+        "info_hi": "समतल कम-घर्षण मार्ग पर प्रतिरोध घटाने से ट्रॉली धीमी होने से पहले अधिक दूर जा सकती है।"
+      },
+      {
+        "anchor_x": 577,
+        "anchor_y": 700,
+        "en": "Cart",
+        "hi": "ट्रॉली",
+        "info_en": "The cart's motion illustrates Galileo's limiting thought experiment; friction is reduced, not magically absent.",
+        "info_hi": "ट्रॉली की गति गैलीलियो के सीमा-विचार प्रयोग को दिखाती है; घर्षण घटता है, जादुई रूप से गायब नहीं होता।"
+      }
+    ],
+    "rx/local_c9_forces_6_17_cart_pulley_test.webp": [
+      {
+        "anchor_x": 331,
+        "anchor_y": 501,
+        "en": "Cart on track",
+        "hi": "रेल पर ट्रॉली",
+        "info_en": "Keep cart mass, track and start condition controlled when comparing trials.",
+        "info_hi": "परीक्षण तुलना में ट्रॉली-द्रव्यमान, रेल और आरंभिक दशा नियंत्रित रखें।"
+      },
+      {
+        "anchor_x": 1292,
+        "anchor_y": 540,
+        "en": "Pulley and thread",
+        "hi": "पुली और धागा",
+        "info_en": "The thread redirects the pull from the hanging cup to the cart; real pulley friction remains.",
+        "info_hi": "धागा लटके कप का खिंचाव ट्रॉली तक मोड़ता है; वास्तविक पुली का घर्षण बना रहता है।"
+      },
+      {
+        "anchor_x": 1378,
+        "anchor_y": 703,
+        "en": "Hanging cup",
+        "hi": "लटका कप",
+        "info_en": "Changing the cup load changes the driving conditions; its weight is not automatically the system net force.",
+        "info_hi": "कप का भार बदलने से प्रेरक दशाएँ बदलती हैं; उसका भार अपने-आप पूरे निकाय का नेट बल नहीं।"
+      }
+    ],
+    "rx/local_c9_forces_6_18_weight_barbell_balance.webp": [
+      {
+        "anchor_x": 835,
+        "anchor_y": 330,
+        "en": "Held barbell",
+        "hi": "पकड़ी बारबेल",
+        "info_en": "The barbell is shown momentarily steady; no mass value is encoded by the plate colours.",
+        "info_hi": "बारबेल क्षण भर स्थिर दिखाई गई है; प्लेटों के रंग कोई द्रव्यमान-मूल्य नहीं बताते।"
+      },
+      {
+        "anchor_x": 803,
+        "anchor_y": 470,
+        "en": "Upward support",
+        "hi": "ऊपरमुखी सहारा",
+        "info_en": "The athlete's hands exert an upward force on the steady barbell.",
+        "info_hi": "खिलाड़ी के हाथ स्थिर बारबेल पर ऊपरमुखी बल लगाते हैं।"
+      },
+      {
+        "anchor_x": 840,
+        "anchor_y": 325,
+        "en": "Weight downward",
+        "hi": "नीचे की ओर भार",
+        "info_en": "Earth's gravitational force acts downward; if the barbell is steady, the upward support balances it.",
+        "info_hi": "पृथ्वी का गुरुत्वीय बल नीचे लगता है; बारबेल स्थिर हो तो ऊपर का सहारा इसे संतुलित करता है।"
+      }
+    ],
+    "rx/local_c9_forces_6_19_velocity_time_car_graph.webp": [
+      {
+        "anchor_x": 773,
+        "anchor_y": 327,
+        "en": "Rising segment",
+        "hi": "ऊर्ध्वमुखी खंड",
+        "info_en": "On a velocity-time graph, positive slope represents acceleration in the chosen positive direction.",
+        "info_hi": "वेग-समय आलेख में धन ढाल चुनी धन दिशा में त्वरण दर्शाती है।"
+      },
+      {
+        "anchor_x": 795,
+        "anchor_y": 250,
+        "en": "Flat segment",
+        "hi": "समतल खंड",
+        "info_en": "A horizontal velocity-time segment means constant velocity and zero net force in an inertial frame.",
+        "info_hi": "क्षैतिज वेग-समय खंड नियत वेग और जड़त्वीय तंत्र में शून्य नेट बल बताता है।"
+      },
+      {
+        "anchor_x": 1210,
+        "anchor_y": 364,
+        "en": "Falling segment",
+        "hi": "अधोमुखी खंड",
+        "info_en": "Negative slope means acceleration opposite the chosen positive direction; no numeric scale is shown.",
+        "info_hi": "ऋण ढाल चुनी धन दिशा के विपरीत त्वरण बताती है; कोई संख्यात्मक पैमाना नहीं दिखाया गया।"
+      },
+      {
+        "anchor_x": 284,
+        "anchor_y": 145,
+        "en": "Velocity axis",
+        "hi": "वेग-अक्ष",
+        "info_en": "The vertical axis represents velocity; no numerical scale or units are printed in this qualitative graph.",
+        "info_hi": "ऊर्ध्वाधर अक्ष वेग दर्शाता है; इस गुणात्मक आलेख में कोई संख्यात्मक मापनी या इकाई नहीं दी गई है।"
+      },
+      {
+        "anchor_x": 1300,
+        "anchor_y": 827,
+        "en": "Time axis",
+        "hi": "समय-अक्ष",
+        "info_en": "The horizontal axis represents time; without a scale, only the sequence of acceleration, constant velocity and slowing can be discussed.",
+        "info_hi": "क्षैतिज अक्ष समय दर्शाता है; मापनी के बिना केवल त्वरण, नियत वेग और धीमे होने का क्रम समझा जा सकता है।"
+      }
+    ],
+    "rx/local_c9_forces_6_20_catching_ball_impulse.webp": [
+      {
+        "anchor_x": 1016,
+        "anchor_y": 278,
+        "en": "Cricket ball",
+        "hi": "क्रिकेट गेंद",
+        "info_en": "The incoming ball's velocity changes during the catch; the scene gives no speed.",
+        "info_hi": "कैच में आती गेंद का वेग बदलता है; दृश्य कोई चाल नहीं बताता।"
+      },
+      {
+        "anchor_x": 1044,
+        "anchor_y": 325,
+        "en": "Cushioning hands",
+        "hi": "गति के साथ पीछे जाते हाथ",
+        "info_en": "Moving the hands back increases the time over which the ball is brought to rest.",
+        "info_hi": "हाथ पीछे ले जाने से गेंद को रोकने का समय बढ़ता है।"
+      },
+      {
+        "anchor_x": 799,
+        "anchor_y": 698,
+        "en": "Safe field setting",
+        "hi": "सुरक्षित मैदान",
+        "info_en": "This is a contextual catching illustration, not an impact experiment or protective-equipment test.",
+        "info_hi": "यह कैच का संदर्भ-चित्र है, टक्कर-प्रयोग या सुरक्षा-साधन परीक्षण नहीं।"
+      }
+    ],
+    "rx/local_c9_forces_6_21_third_law_spring_balances.webp": [
+      {
+        "anchor_x": 601,
+        "anchor_y": 433,
+        "en": "Connected hooks",
+        "hi": "जुड़े हुए हुक",
+        "info_en": "The connected hooks transmit the interaction between the two spring balances.",
+        "info_hi": "जुड़े हुक दोनों स्प्रिंग तुलाओं के बीच अंतःक्रिया संचारित करते हैं।"
+      },
+      {
+        "anchor_x": 963,
+        "anchor_y": 431,
+        "en": "Second balance",
+        "hi": "दूसरी तुला",
+        "info_en": "Each balance reads the magnitude of the same tension, within calibration and reading uncertainty.",
+        "info_hi": "अंशांकन और पाठ-अनिश्चितता की सीमा में हर तुला उसी तनाव का परिमाण पढ़ती है।"
+      },
+      {
+        "anchor_x": 1374,
+        "anchor_y": 395,
+        "en": "Applied pull",
+        "hi": "लगाया गया खिंचाव",
+        "info_en": "The hand pulls one end; the fixed support provides the opposing interaction at the other end.",
+        "info_hi": "हाथ एक सिरा खींचता है; स्थिर आधार दूसरे सिरे पर विपरीत अंतःक्रिया देता है।"
+      }
+    ],
+    "rx/local_c9_forces_6_22_connected_boxes_system.webp": [
+      {
+        "anchor_x": 291,
+        "anchor_y": 455,
+        "en": "First cart",
+        "hi": "पहली ट्रॉली",
+        "info_en": "The first cart is part of the chosen two-cart system; its individual force diagram would include the string force.",
+        "info_hi": "पहली ट्रॉली चुने दो-ट्रॉली निकाय का भाग है; उसके अलग बल-चित्र में धागे का बल होगा।"
+      },
+      {
+        "anchor_x": 871,
+        "anchor_y": 458,
+        "en": "Connecting string",
+        "hi": "जोड़ने वाला धागा",
+        "info_en": "Tension is internal when both carts and the string are treated as one system.",
+        "info_hi": "दोनों ट्रॉलियों और धागे को एक निकाय मानने पर तनाव आंतरिक बल है।"
+      },
+      {
+        "anchor_x": 1289,
+        "anchor_y": 444,
+        "en": "External pull",
+        "hi": "बाहरी खिंचाव",
+        "info_en": "A force applied from outside accelerates the combined mass; no calibrated force value is shown.",
+        "info_hi": "बाहर से लगाया बल संयुक्त द्रव्यमान को त्वरित करता है; कोई अंशांकित बल-मूल्य नहीं दिखाया गया।"
+      }
+    ],
+    "rx/local_c9_forces_6_23_force_diagram_review.webp": [
+      {
+        "anchor_x": 792,
+        "anchor_y": 459,
+        "en": "Chosen object",
+        "hi": "चुनी हुई वस्तु",
+        "info_en": "Draw arrows only for forces acting on this one object; do not combine unrelated bodies.",
+        "info_hi": "केवल इसी वस्तु पर लगने वाले बलों के तीर बनाएँ; असंबंधित पिंड न जोड़ें।"
+      },
+      {
+        "anchor_x": 890,
+        "anchor_y": 354,
+        "en": "Upward force",
+        "hi": "ऊपरमुखी बल",
+        "info_en": "The arrow marks a force direction, not its magnitude; the diagram has no scale.",
+        "info_hi": "तीर बल की दिशा बताता है, परिमाण नहीं; चित्र में कोई पैमाना नहीं।"
+      },
+      {
+        "anchor_x": 504,
+        "anchor_y": 491,
+        "en": "Opposing horizontal forces",
+        "hi": "विपरीत क्षैतिज बल",
+        "info_en": "The arrows point in opposite directions; balance can be concluded only if their magnitudes are equal.",
+        "info_hi": "तीर विपरीत दिशाओं में हैं; संतुलन तभी कहेंगे जब उनके परिमाण बराबर हों।"
       }
     ]
   },

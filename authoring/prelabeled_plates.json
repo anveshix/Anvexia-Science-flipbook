@@ -837,6 +837,11 @@
         "vendor/diagram-sans-regular.woff2",
         "vendor/diagram-sans-bold.woff2"
       ]
+    },
+    "rx/local_c9_mixtures_5_22_solubility_graph.webp": {
+      "evidence": "Intrinsic graph title, axis names, units, ticks and the two source example values are part of the tracked SVG artwork; no external runtime callouts.",
+      "sha256": "ad83586b314fb67a3b772853b96ba9d2739e09113803327efb844a00cb6f79ee",
+      "archivedRuntimeLabels": []
     }
   }
 }

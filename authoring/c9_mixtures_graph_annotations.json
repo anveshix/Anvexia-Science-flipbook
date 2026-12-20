@@ -1,0 +1,13 @@
+{
+  "schema": "anvexia/plate-annotations/v1",
+  "coordinateSpace": "native-pixel-anchor",
+  "plates": {
+    "solubility_graph": {
+      "labels": [],
+      "study": {
+        "en": "This graph plots only the two stated example values for compound B: 241 g per 100 g water at 40 °C and 287 g per 100 g water at 60 °C. Read the axes and units before comparing values. The points are discrete examples; no line, interpolated values, or full solubility curve is implied. Solubility depends on temperature and on the named solute–solvent pair.",
+        "hi": "यह ग्राफ यौगिक B के केवल दो दिए गए उदाहरण दिखाता है: 40 °C पर 100 g जल में 241 g और 60 °C पर 100 g जल में 287 g। तुलना से पहले अक्ष और इकाइयाँ पढ़ें। ये अलग-अलग उदाहरण-बिंदु हैं; कोई रेखा, बीच के अनुमानित मान या पूरा विलेयता-वक्र नहीं दर्शाया गया है। विलेयता तापमान तथा निर्दिष्ट विलेय-विलायक युग्म पर निर्भर करती है।"
+      }
+    }
+  }
+}

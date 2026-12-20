@@ -169,8 +169,8 @@ async function auditZoom(browser, mobile) {
     }, { expectedImages: EXP_RUNTIME_IMAGES, expectedLabels: EXP_RUNTIME_LABELS });
     assert.equal(result.images, EXP_RUNTIME_IMAGES);
     assert.equal(result.notes, EXP_RUNTIME_LABELS);
-    assert.equal(result.prelabeled, 10);
-    assert.equal(result.native.length, 76, `expected all 76 original candidates in no-upscale audit, got ${result.native.length}`);
+    assert.equal(result.prelabeled, 11);
+    assert.equal(result.native.length, 83, `expected all 83 original candidates in no-upscale audit, got ${result.native.length}`);
     assert.deepEqual(result.errors, []);
     assert.deepEqual(pageErrors, []);
     console.log(`${mobile ? 'mobile' : 'desktop'} zoom: ${result.images} plates · ${result.notes} normal-flow bilingual notes · ` +

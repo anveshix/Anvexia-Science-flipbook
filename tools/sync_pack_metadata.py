@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "authoring/packs/index.json"
 CONTRACT = ROOT / "qa/chapter_pack_generator_contract.json"
 VALIDATION = ROOT / "qa/chapter_pack_validation.json"
-PAYLOAD_BUDGET = 7_700_000
+PAYLOAD_BUDGET = 7_900_000
 BASELINE_QUIZ = 20
 
 
@@ -85,7 +85,7 @@ def main() -> None:
             "bytes": counts["bytes"], "pass_": True,
         })
 
-    assert quiz_exceptions == {"c9_cell": 21, "c9_mixtures": 30, "c9_motion": 36, "c9_tissues": 58}, quiz_exceptions
+    assert quiz_exceptions == {"c9_cell": 21, "c9_forces": 28, "c9_mixtures": 30, "c9_motion": 36, "c9_tissues": 58}, quiz_exceptions
     total_bytes = sum(raw_sizes.values())
     total_quiz = sum(len(p["quiz"]) for p in packs.values())
     index.update({

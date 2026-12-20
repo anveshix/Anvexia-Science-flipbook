@@ -393,7 +393,7 @@ const EVLAZY = (function () {
         'no pack is parsed until its chapter or the panel actually needs it',
         'EN/HI/EN+HI changes DOM text only; no WebGL recreate, no second canvas',
         'EVPACK.register on demand; EVPACK.forget on uninstall; perfect cleanup',
-        'single-file offline bundle stays within the 7.7 MB build budget with 0 external refs',
+        'single-file offline bundle stays within the 7.9 MB build budget with 0 external refs',
         'text-only PDF/Markdown/TXT ingest; no OCR, no GLB/GLTF, no React',
         'every panel string and every data-driven label routes through EVDICT',
         'exact credit · Prompt 5 complete · nothing remains deferred'

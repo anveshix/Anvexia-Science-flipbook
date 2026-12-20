@@ -1,0 +1,102 @@
+{
+  "schema": "anvexia/plate-annotations/v1",
+  "coordinateSpace": "native-pixel-anchor",
+  "plates": {
+    "clinical_concentration_bench": {
+      "labels": [
+        {
+          "anchor_x": 294,
+          "anchor_y": 524,
+          "en": "Measured solute",
+          "hi": "तौला गया विलेय",
+          "info_en": "The balance is used to measure solute mass before a solution is made up to its final volume. The scene is illustrative, not a clinical preparation.",
+          "info_hi": "तुला अंतिम आयतन तक विलयन बनाने से पहले विलेय-द्रव्यमान मापने के लिए है। यह दृश्य सांकेतिक है, चिकित्सकीय निर्माण नहीं।"
+        },
+        {
+          "anchor_x": 1192,
+          "anchor_y": 548,
+          "en": "Final volume",
+          "hi": "अंतिम आयतन",
+          "info_en": "A graduated flask or cylinder helps measure a final solution volume. The percentage basis must be written as mass by volume, not confused with mass by mass.",
+          "info_hi": "आयतनमापी फ्लास्क या सिलिंडर अंतिम विलयन-आयतन मापने में मदद करता है। प्रतिशत का आधार द्रव्यमान-आयतन लिखें, इसे द्रव्यमान-द्रव्यमान से न मिलाएँ।"
+        },
+        {
+          "anchor_x": 1430,
+          "anchor_y": 242,
+          "en": "Clinical context only",
+          "hi": "केवल चिकित्सकीय संदर्भ",
+          "info_en": "The sealed saline bag is a context cue only. This image is not a real clinical procedure, a product label, or medical advice.",
+          "info_hi": "बंद सलाइन बैग केवल संदर्भ-संकेत है। यह चित्र वास्तविक चिकित्सकीय प्रक्रिया, उत्पाद-लेबल या स्वास्थ्य-परामर्श नहीं है।"
+        }
+      ],
+      "study": {
+        "en": "The generated clinical-chemistry scene places a balance and measuring glassware beside a sealed saline bag. Use the balance and cylinder to discuss solute mass and final solution volume. The bag is context only: this is not a real preparation, sterile-workflow demonstration, product label, or medical advice. A percentage must state its basis; 0.9% m/v describes grams per 100 mL of final solution.",
+        "hi": "मौलिक चिकित्सकीय-रसायन दृश्य में बंद सलाइन बैग के पास तुला और मापक काँच-पात्र हैं। तुला तथा सिलिंडर से विलेय-द्रव्यमान और अंतिम विलयन-आयतन समझें। बैग केवल संदर्भ है: यह वास्तविक निर्माण, जीवाणुरहित कार्य-प्रवाह, उत्पाद-लेबल या स्वास्थ्य-परामर्श नहीं है। प्रतिशत का आधार बताना आवश्यक है; 0.9% m/v का अर्थ 100 mL अंतिम विलयन में ग्राम है।"
+      }
+    },
+    "sugar_crystallisation_context": {
+      "labels": [
+        {
+          "anchor_x": 1370,
+          "anchor_y": 190,
+          "en": "Sugarcane context",
+          "hi": "गन्ने का संदर्भ",
+          "info_en": "Sugarcane juice contains dissolved sugars as well as water and other substances. Industrial recovery therefore requires several separation and purification stages.",
+          "info_hi": "गन्ने के रस में जल और अन्य पदार्थों के साथ शर्करा घुली होती है। इसलिए औद्योगिक पुनर्प्राप्ति में पृथक्करण और शोधन के कई चरण होते हैं।"
+        },
+        {
+          "anchor_x": 719,
+          "anchor_y": 623,
+          "en": "Growing crystals",
+          "hi": "बढ़ते क्रिस्टल",
+          "info_en": "Crystals can grow as a concentrated solution cools or loses solvent slowly. Their appearance alone does not prove identity or purity.",
+          "info_hi": "सान्द्र विलयन ठंडा होने या धीरे विलायक खोने पर क्रिस्टल उग सकते हैं। उनका रूप अकेले पहचान या शुद्धता सिद्ध नहीं करता।"
+        },
+        {
+          "anchor_x": 193,
+          "anchor_y": 419,
+          "en": "Concentrated solution",
+          "hi": "सान्द्र विलयन",
+          "info_en": "Removing some solvent concentrates a solution. A controlled crystallisation step can then recover a solid fraction while mother liquor remains.",
+          "info_hi": "कुछ विलायक हटाने से विलयन सान्द्र होता है। नियंत्रित क्रिस्टलीकरण से ठोस अंश मिलता है जबकि मातृ-द्रव बचता है।"
+        }
+      ],
+      "study": {
+        "en": "This original laboratory still life links sugarcane context with a concentrated liquid and growing crystals in a shallow dish. It illustrates evaporation and crystallisation as distinct steps in recovering a solid from a solution. It does not show a complete sugar factory, measured yield, verified composition, or proof of purity. The liquid left after crystals form is mother liquor and can still contain dissolved substances.",
+        "hi": "यह मौलिक प्रयोगशाला-दृश्य गन्ने के संदर्भ को सान्द्र द्रव और उथली डिश में बढ़ते क्रिस्टलों से जोड़ता है। यह विलयन से ठोस पाने में वाष्पन और क्रिस्टलीकरण को अलग चरणों के रूप में समझाता है। इसमें पूरी चीनी-मिल प्रक्रिया, मापी गई उपज, सत्यापित संघटन या शुद्धता का प्रमाण नहीं है। क्रिस्टल बनने के बाद बचा द्रव मातृ-द्रव है और उसमें पदार्थ घुले रह सकते हैं।"
+      }
+    },
+    "paper_chromatography_pigments": {
+      "labels": [
+        {
+          "anchor_x": 1002,
+          "anchor_y": 477,
+          "en": "Separated pigment bands",
+          "hi": "अलग वर्णक-पट्टियाँ",
+          "info_en": "Different pigments travel different distances through the paper because they interact differently with the moving solvent and stationary paper.",
+          "info_hi": "गतिशील विलायक और स्थिर कागज़ से अलग अंतःक्रिया के कारण विभिन्न वर्णक कागज़ पर अलग दूरियों तक चलते हैं।"
+        },
+        {
+          "anchor_x": 997,
+          "anchor_y": 598,
+          "en": "Starting spot",
+          "hi": "आरंभिक बिंदु",
+          "info_en": "Place a small sample spot on a pencil baseline above the solvent level so the sample does not simply dissolve into the liquid pool.",
+          "info_hi": "छोटा नमूना-बिंदु विलायक-स्तर से ऊपर पेंसिल की आधार-रेखा पर रखें ताकि नमूना सीधे द्रव में न घुल जाए।"
+        },
+        {
+          "anchor_x": 998,
+          "anchor_y": 735,
+          "en": "Mobile solvent",
+          "hi": "गतिशील विलायक",
+          "info_en": "The solvent rises through the paper by capillary action and carries dissolved sample components at different rates.",
+          "info_hi": "विलायक केशिकीय क्रिया से कागज़ पर चढ़ता है और घुले नमूना-घटकों को भिन्न दर से साथ ले जाता है।"
+        }
+      ],
+      "study": {
+        "en": "The strip has a starting sample spot above solvent and separated pigment bands higher on the paper. Solvent travels through the stationary paper and carries components different distances. Compare spots only when the paper and solvent conditions are the same. The illustrative colours are not chemical identifications, concentrations, safety tests, or medical diagnostic results; validated laboratory analysis needs controls and trained interpretation.",
+        "hi": "पट्टी में विलायक से ऊपर आरंभिक नमूना-बिंदु और कागज़ पर ऊपर अलग वर्णक-पट्टियाँ हैं। विलायक स्थिर कागज़ में चलता है और घटकों को भिन्न दूरियों तक ले जाता है। धब्बों की तुलना तभी करें जब कागज़ और विलायक की दशाएँ समान हों। सांकेतिक रंग रासायनिक पहचान, सांद्रता, सुरक्षा-परीक्षण या चिकित्सकीय निदान-परिणाम नहीं हैं; सत्यापित प्रयोगशाला विश्लेषण में नियंत्रण और प्रशिक्षित व्याख्या चाहिए।"
+      }
+    }
+  }
+}

@@ -191,14 +191,14 @@ const report = vm.runInContext(`
     const mathOut = SCIVERSE.formatFormulaHtml("1/v - 1/u = 1/f");
     if (!mathOut.includes("<math")) throw new Error("Expected MathML <math> from Temml, got: " + mathOut.slice(0, 80));
 
-    // Verify English + Hindi MiniSearch indexing across all 371 searchable spreads
+    // Verify English + Hindi MiniSearch indexing across all 389 searchable spreads
     const expectedSearchDocs = CATALOGUE_ALL.reduce((n, c) =>
       n + (WORLDS[c.id] || getWorld(c.id).spreads).length, 0);
-    if (expectedSearchDocs !== 371) throw new Error("Unexpected searchable spread count: " + expectedSearchDocs);
+    if (expectedSearchDocs !== 389) throw new Error("Unexpected searchable spread count: " + expectedSearchDocs);
     document.getElementById("svSearchInput").value = "refraction";
     SCIVERSE.openSearch("refraction");
     const placeholder = document.getElementById("svSearchInput").placeholder;
-    if (!placeholder.includes("Search 371 concepts") || placeholder.includes("361 concepts")) throw new Error("Stale search placeholder: " + placeholder);
+    if (!placeholder.includes("Search 389 concepts")) throw new Error("Stale search placeholder: " + placeholder);
     const enHtml = document.getElementById("svSearchResults").innerHTML;
     if (!enHtml.includes("Refraction") && !enHtml.includes("अपवर्तन")) {
       throw new Error("English MiniSearch failed to find refraction");

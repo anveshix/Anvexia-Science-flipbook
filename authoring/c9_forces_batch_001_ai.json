@@ -1,0 +1,264 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "c9-forces-visual-batch-001",
+  "chapter": "c9_forces",
+  "generator": "Arena image-generation tool; original synthetic educational illustrations.",
+  "normalizer": "RGB conversion and lossless VP8L WebP at generated 1672x941 dimensions; no crop or upscale.",
+  "generationBudget": {
+    "userAuthorizedSections": 3,
+    "generatedOutputs": 3,
+    "technicalCandidatesIntegrated": 3,
+    "rejectedLowQuality": 0,
+    "scope": [
+      "6.8",
+      "6.10",
+      "6.13"
+    ]
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Ignored PNG masters are local review evidence under assets/2d/gen; shipped lossless WebP, pixel hashes and authoring provenance are tracked."
+  },
+  "artDirection": "Three standalone, unlabelled educational scenes: comparative inertia using loaded carts; walking shoe-ground grip; gentle laboratory cart contact. No embedded claims, measured data, external art or watermark.",
+  "syllabusReference": "NCERT Exploration Grade 9, Chapter 6, How Forces Affect Motion, pp. 94–115; source iesc106.pdf, latest same-name Drive copy by modified time 2026-12-12.",
+  "nativeDetailPolicy": {
+    "width": 1672,
+    "height": 941,
+    "pixels": 1573352,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "profile": "photorealistic-generated-v1",
+    "profiles": {
+      "real-photo": {
+        "profile": "photorealistic-generated-v1",
+        "width": 1672,
+        "height": 941,
+        "pixels": 1573352,
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20
+      }
+    },
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB resized with LANCZOS to 704px display width, converted to L luma, 32px informative tiles, four-neighbour Laplacian variance.",
+    "note": "Native candidate-resolution educational art, not 4K/8K, data, product testing or safety/medical documentation."
+  },
+  "review": {
+    "agentVisualScreen": "PASS_3_OF_3_CONTEXTUAL_CANDIDATES",
+    "technicalScreen": "PASS_NATIVE_DIMENSIONS_AND_LOSSLESS_CONVERSION",
+    "screenLimitation": "Visual and pixel-detail screens do not constitute scientific, teacher, language, owner, rights or distribution approval.",
+    "scientificTeacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "rightsStatus": "ORIGINAL_GENERATED_ASSETS_NO_THIRD_PARTY_ART",
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER"
+  },
+  "items": [
+    {
+      "id": "6.10",
+      "annotationKey": "mass_inertia_trolleys",
+      "subject": "mass_inertia_trolleys",
+      "targetSections": [
+        "6.10"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_001/inertia_mass_trolleys.png",
+      "originMasterSha256": "d829164c51e0005e836cfd71bc34c9cdc80447f1bb69acd2b5ebc7f573358366",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3123145,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Two similar track carts have different added loads and spring-balance pulls. The composition supports a qualitative mass–inertia comparison; the scales carry no legible numerical reading."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 228,
+          "laplacianMedian": 299.2,
+          "laplacianP25": 50.9
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_001/inertia_mass_trolleys.png",
+      "masterSha256": "d829164c51e0005e836cfd71bc34c9cdc80447f1bb69acd2b5ebc7f573358366",
+      "activeFile": "rx/local_c9_forces_6_10_inertia_mass.webp",
+      "sha256": "643127192fc24dfb9da356ca86a85ee4c8ff91c67970c07fb70964fa43990514",
+      "bytes": 1272662,
+      "decodedRgbSha256": "4a1579582142d68df8a8d99f1ea6aedf0d0831124223ad9f2e9a1fd1940ace65",
+      "decodedRgbaSha256": "8682fa03ffa32e64556764989337199d8fbcc1ed67cb85ecd0b7baee986992f2",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.8",
+      "annotationKey": "walking_action_reaction",
+      "subject": "walking_action_reaction",
+      "targetSections": [
+        "6.8"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_001/walking_action_reaction.png",
+      "originMasterSha256": "83133a960151303199b04b71a4e3f2ac06a0f404fa0767496e2dc6e85bbf19fe",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3702180,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "A planted shoe grips a running track while the other foot swings. The scene contextualizes shoe–ground interaction and is not a measured force-direction trial."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 230,
+          "laplacianMedian": 190.4,
+          "laplacianP25": 85.0
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_001/walking_action_reaction.png",
+      "masterSha256": "83133a960151303199b04b71a4e3f2ac06a0f404fa0767496e2dc6e85bbf19fe",
+      "activeFile": "rx/local_c9_forces_6_8_walking_action_reaction.webp",
+      "sha256": "e40d8c1672d0dc81e5452dbf3ba47fd41aa276a2cccfa7d241c6828c94b8ce12",
+      "bytes": 1565932,
+      "decodedRgbSha256": "0d44c069eeab1b0aba661ec012cb257f2486596de7003fa0f24f2ef229b5c1d5",
+      "decodedRgbaSha256": "10ec84a468cccc74db46d0eada7c35fc7f28b065885fcbede9abd9277bfbbd80",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "6.13",
+      "annotationKey": "momentum_cart_collision",
+      "subject": "momentum_cart_collision",
+      "targetSections": [
+        "6.13"
+      ],
+      "originMaster": "assets/2d/gen/c9_forces_batch_001/momentum_cart_collision.png",
+      "originMasterSha256": "dd6691f3074822f53ee84d3b86d893978d63efc47bec8acf8b47d1a83d7a953c",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 2319312,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Two loaded laboratory carts meet bumper to bumper on a level track. The scene motivates a system-based momentum discussion and includes no calibrated masses, speeds or measured outcomes."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 141,
+          "laplacianMedian": 578.6,
+          "laplacianP25": 67.6
+        }
+      },
+      "master": "assets/2d/gen/c9_forces_batch_001/momentum_cart_collision.png",
+      "masterSha256": "dd6691f3074822f53ee84d3b86d893978d63efc47bec8acf8b47d1a83d7a953c",
+      "activeFile": "rx/local_c9_forces_6_13_momentum_collision.webp",
+      "sha256": "0416a10e036b64c43ebea7b320adfde5dd7528f742c2eb673d595fcfd7e71feb",
+      "bytes": 1273516,
+      "decodedRgbSha256": "125da1e2c9d7c207296ad2a2f426938a2a188d473ceaff8905daf615b803eefd",
+      "decodedRgbaSha256": "81f2ac89a379ec1994b5176084d46547082fe8ca7daac6b75d26e83812734758",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    }
+  ]
+}

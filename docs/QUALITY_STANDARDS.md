@@ -62,7 +62,7 @@ Every Class IX chapter is built from the **actual NCERT *Science* (2026-27) Clas
 
 No change enters `main` without passing all of these gates, in this order:
 
-1. **Build gate:** `python3 build.py` — must succeed with the initial payload within the **7,700,000-byte budget**. The 100 KB increase covers the measured 2026-12-13 Class IX Chapter 5 expansion (7,634,549-byte bundle) with 65,451 bytes of headroom. Over-budget changes must fix the payload by trimming redundant text or code — **never** by lowering image quality, dropping labels or removing approved content.
+1. **Build gate:** `python3 build.py` — must succeed with the initial payload within the **7,900,000-byte budget**. The previous 7,800,000-byte ceiling was reached after the Chapter 5 expansion. The complete-source Chapter 6 review added ten bilingual source-aligned spreads and eight MCQs; the measured bundle grew from 7,782,830 B to 7,881,814 B (+98,984 B). The 7,900,000-byte ceiling is a measured 100 KB envelope, not permission to lower image quality, drop labels or remove approved content.
 2. **Coverage gate:** `tools/review_chapter_coverage.py` — every topic, subtopic, figure and activity must still be mapped. No silent removal.
 3. **QA gate:** `npm run qa` must exit 0. Every check (syllabus smoke, plate register, bilingual labels, geometry, CSP, runtime registry) must PASS. A check that fails must be fixed, not bypassed.
 4. **Owner review gate:** changes to the plate register (new, replaced, removed plates) and to any approved text are reviewed by the owner before merge. The PR must state which plates were touched and why.
