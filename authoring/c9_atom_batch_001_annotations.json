@@ -1,0 +1,93 @@
+{
+  "schema": "anvexia/plate-annotations/v1",
+  "coordinateSpace": "native-pixel-anchor",
+  "plates": {
+    "gold_foil_scattering": {
+      "labels": [
+        {
+          "anchor_x": 150,
+          "anchor_y": 420,
+          "en": "Incoming α-particle beam",
+          "hi": "आने वाली α-कण पुंज",
+          "info_en": "A narrow beam of positively charged alpha particles.",
+          "info_hi": "धनावेशित अल्फ़ा कणों की संकरी किरण।"
+        },
+        {
+          "anchor_x": 800,
+          "anchor_y": 415,
+          "en": "Thin gold foil",
+          "hi": "पतली स्वर्ण-पन्नी",
+          "info_en": "The thin target; most alpha particles pass through.",
+          "info_hi": "पतला लक्ष्य; अधिकांश अल्फ़ा कण इससे निकलते हैं।"
+        },
+        {
+          "anchor_x": 1250,
+          "anchor_y": 375,
+          "en": "Most pass straight through",
+          "hi": "अधिकांश सीधे निकलते हैं",
+          "info_en": "Evidence that most of the atom is empty space.",
+          "info_hi": "परमाणु का अधिकांश भाग रिक्त होने का संकेत।"
+        },
+        {
+          "anchor_x": 560,
+          "anchor_y": 590,
+          "en": "Rare large-angle return",
+          "hi": "बहुत कम कण बड़े कोण से लौटते हैं",
+          "info_en": "Repulsion by the tiny, dense, positive nucleus explains rare sharp turns.",
+          "info_hi": "छोटे सघन धनात्मक नाभिक से प्रतिकर्षण तीखे मोड़ समझाता है।"
+        }
+      ],
+      "study": {
+        "en": "Most alpha particles pass through; some deflect and very few return. This supports mostly empty atomic space and a tiny, dense, positive nucleus. A thicker foil raises the chance of close nuclear encounters, predicting more scattering. Paths are schematic, not measured or to scale.",
+        "hi": "अधिकांश अल्फ़ा कण निकलते हैं, कुछ मुड़ते हैं और बहुत कम लौटते हैं। यह परमाणु में अधिक रिक्त स्थान तथा छोटे, सघन, धनात्मक नाभिक का संकेत है। मोटी पन्नी में नाभिक के पास से गुजरने के अवसर बढ़ते हैं, इसलिए अधिक प्रकीर्णन का अनुमान है। पथ सांकेतिक हैं, मापे हुए या पैमाने के अनुसार नहीं।"
+      }
+    },
+    "indian_atom_models_classroom": {
+      "labels": [],
+      "study": {
+        "en": "Indian students compare Thomson’s embedded-electron sphere with Rutherford’s tiny-nucleus model. These are historical teaching models, not scale drawings; real atoms are not coloured spheres and electrons do not follow the metal hoops. Models change when evidence reveals their limits.",
+        "hi": "भारतीय विद्यार्थी थॉमसन के अंतःस्थापित इलेक्ट्रॉन वाले गोले और रदरफ़ोर्ड के छोटे नाभिक वाले प्रतिरूप की तुलना करते हैं। ये ऐतिहासिक शिक्षण प्रतिरूप हैं, पैमाने के चित्र नहीं; वास्तविक परमाणु रंगीन गोले नहीं और इलेक्ट्रॉन धातु के छल्लों पर नहीं चलते। प्रमाण सीमाएँ दिखाएँ तो प्रतिरूप बदलते हैं।"
+      }
+    },
+    "isotopes_nucleus_comparison": {
+      "labels": [
+        {
+          "anchor_x": 270,
+          "anchor_y": 440,
+          "en": "Protium: 1p, 0n",
+          "hi": "प्रोटियम: 1p, 0n",
+          "info_en": "One proton, no neutron; a neutral atom has one electron.",
+          "info_hi": "एक प्रोटॉन, शून्य न्यूट्रॉन; उदासीन परमाणु में एक इलेक्ट्रॉन।"
+        },
+        {
+          "anchor_x": 785,
+          "anchor_y": 440,
+          "en": "Deuterium: 1p, 1n",
+          "hi": "ड्यूटेरियम: 1p, 1n",
+          "info_en": "Same Z as protium, one extra neutron.",
+          "info_hi": "प्रोटियम जैसा Z, एक अतिरिक्त न्यूट्रॉन।"
+        },
+        {
+          "anchor_x": 1300,
+          "anchor_y": 440,
+          "en": "Tritium: 1p, 2n",
+          "hi": "ट्रिटियम: 1p, 2n",
+          "info_en": "One proton, two neutrons; radioactive hydrogen isotope.",
+          "info_hi": "एक प्रोटॉन, दो न्यूट्रॉन; रेडियोऐक्टिव हाइड्रोजन समस्थानिक।"
+        },
+        {
+          "anchor_x": 270,
+          "anchor_y": 210,
+          "en": "One electron in each",
+          "hi": "हर परमाणु में एक इलेक्ट्रॉन",
+          "info_en": "Each neutral hydrogen isotope has one electron.",
+          "info_hi": "हर उदासीन हाइड्रोजन समस्थानिक में एक इलेक्ट्रॉन।"
+        }
+      ],
+      "study": {
+        "en": "All three have one proton, so Z = 1 and each neutral atom has one electron. Their neutron counts 0, 1 and 2 give A = 1, 2 and 3. Isotopes keep the same element identity but differ in mass; the drawing is schematic, not to scale. Their matching electron configuration gives similar chemistry.",
+        "hi": "तीनों में एक प्रोटॉन है, अतः Z = 1 और हर उदासीन परमाणु में एक इलेक्ट्रॉन है। इनके 0, 1 और 2 न्यूट्रॉन से A = 1, 2 और 3 मिलता है। समस्थानिकों का तत्व समान, द्रव्यमान अलग होता है; चित्र सांकेतिक है, पैमाने के अनुसार नहीं। समान इलेक्ट्रॉनिक विन्यास से रासायनिक व्यवहार भी मिलता-जुलता है।"
+      }
+    }
+  }
+}

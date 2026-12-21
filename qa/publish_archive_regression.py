@@ -25,7 +25,7 @@ if not ZIP.is_file():
 
 mapping = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))["assets"]
 plates = sorted({"assets/2d/" + name for sections in mapping.values() for files in sections.values() for name in files})
-assert len(plates) == 472, f"Expected 472 active plates, got {len(plates)}"
+assert len(plates) == 475, f"Expected 475 active plates, got {len(plates)}"
 assert all(n.endswith(".webp") for n in plates), "Active reader must ship native WebP only"
 manifest = json.loads((ROOT / "src/realistic_plates.json").read_text(encoding="utf-8"))
 prelabeled_webp = next("assets/2d/" + n for n, meta in manifest["plateMeta"].items()

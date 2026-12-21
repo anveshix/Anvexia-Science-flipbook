@@ -1,14 +1,14 @@
 # Plate technical QA and approval register
 
-All **472** active reader plates pass technical verification across **389 plated sections** in **33 chapters**, plus **0** explicit hold/text-led Tissues sections (**389** total), with **2133** external-arrow bilingual labels, **11** pre-labelled plates kept runtime-clean and **472** provenance records.
+All **475** active reader plates pass technical verification across **389 plated sections** in **33 chapters**, plus **0** explicit hold/text-led Tissues sections (**389** total), with **2141** external-arrow bilingual labels, **12** pre-labelled plates kept runtime-clean and **475** provenance records.
 
-Owner approval is recorded for **385 active plates**; **87** remain PENDING owner approval. Only byte-identical prior approvals are carried forward; new/changed plates default to PENDING until an explicit owner decision is recorded.
+Owner approval is recorded for **385 active plates**; **90** remain PENDING owner approval. Only byte-identical prior approvals are carried forward; new/changed plates default to PENDING until an explicit owner decision is recorded.
 
 ## Independent review tracks
 
 - **Technical QA:** file decode, native dimensions/metadata, unique hash, active section mapping, bilingual labels in each plate's own label space, and provenance.
 - **Historical native pixel-overlay QA:** source/page records for all 36 Tissues NCERT mirrors and 175 anchors remain as text-only audit evidence; all extracted mirror files were deleted. Historical technical review is not teacher sign-off.
-- **Teacher/subject approval:** PENDING for all 472 plates; technical or owner approval has never certified scientific or medical review.
+- **Teacher/subject approval:** PENDING for all 475 plates; technical or owner approval has never certified scientific or medical review.
 - **Distribution clearance:** 0 native mirrors are active; 36 historical NCERT mirror records remain text-only. Any future re-extraction/reactivation still REQUIRES owner distribution clearance. A code licence is not an image licence.
 - **Retirements:** 0 retired media files are retained in the runtime store; all retired/withheld images have been deleted.
 
@@ -16,21 +16,21 @@ Owner approval is recorded for **385 active plates**; **87** remain PENDING owne
 
 | Check | Result |
 | --- | --- |
-| `decodeAndDimensions` | PASS — 472 plates match plateMeta |
-| `uniqueContent` | PASS — 472 unique active SHA-256; 0 retired excluded |
+| `decodeAndDimensions` | PASS — 475 plates match plateMeta |
+| `uniqueContent` | PASS — 475 unique active SHA-256; 0 retired excluded |
 | `sectionMapping` | PASS — 33 chapters / 389 section policies (389 plated + 0 hold/text) |
-| `bilingualLabels` | PASS — 2133 external-arrow labels, all with Devanagari Hindi; 11 pre-labelled plates suppressed |
+| `bilingualLabels` | PASS — 2141 external-arrow labels, all with Devanagari Hindi; 12 pre-labelled plates suppressed |
 | `labelGeometry` | PASS — all external-arrow anchors inside native label space; historical boxes audit-only; zero on-art runtime labels |
-| `provenance` | PASS — 472 active credits recorded in CREDITS.md |
+| `provenance` | PASS — 475 active credits recorded in CREDITS.md |
 | `noLineArtFallback` | PASS — only active rx/ WebP, PNG and JPEG plates mapped |
 
 ## Summary
 
-- Active plates: 472 (all unique SHA-256)
-- Formats: webp: 472
-- Owner approval: 385 retained / 87 pending
-- Bytes (active plates): 120,802,762
-- Distinct native dimensions: 1258x698 × 75, 1376x768 × 152, 1408x768 × 219, 1672x941 × 26
+- Active plates: 475 (all unique SHA-256)
+- Formats: webp: 475
+- Owner approval: 385 retained / 90 pending
+- Bytes (active plates): 123,762,416
+- Distinct native dimensions: 1258x698 × 75, 1376x768 × 152, 1408x768 × 219, 1672x941 × 29
 
 ## Per-chapter coverage
 
@@ -52,7 +52,7 @@ Owner approval is recorded for **385 active plates**; **87** remain PENDING owne
 | `c10_repro` | 9 | 10 | 10 | 0 | 55 |
 | `c10_sources` | 4 | 5 | 5 | 0 | 19 |
 | `c10_sustainable` | 4 | 6 | 6 | 0 | 23 |
-| `c9_atom` | 12 | 20 | 20 | 0 | 85 |
+| `c9_atom` | 12 | 23 | 20 | 3 | 93 |
 | `c9_atomic_foundations` | 12 | 17 | 17 | 0 | 81 |
 | `c9_atoms` | 3 | 3 | 3 | 0 | 15 |
 | `c9_cell` | 21 | 45 | 45 | 0 | 222 |
@@ -79,4 +79,4 @@ python3 qa/visual_quality_guard.py       # frozen bytes, lossless candidates, pr
 python3 qa/tissues_native_register.py     # historical 36/175 evidence + zero-active hold guard
 ```
 
-Register: `src/plate_approval.json` (SHA-256 `10bfeb8d0b9e09bcf534359284eff297e4ed49b7ed16e69753040edfeeed3d41`).
+Register: `src/plate_approval.json` (SHA-256 `77603fea6be7ff2ad2dcd929f8c248292a7135d66a497058a4adb73778d5a57c`).

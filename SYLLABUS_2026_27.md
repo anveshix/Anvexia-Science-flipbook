@@ -243,7 +243,7 @@
 
 ### IX · Journey Inside the Atom (`c9_atom`) — 12 spreads · STUDENT
 
-*परमाणु के भीतर की यात्रा* · NCERT Exploration IX · Ch 8 · pp 140-161 · figure grammar `molecule` · formula `Z = protons   ·   A = protons + neutrons`
+*परमाणु के भीतर की यात्रा* · NCERT Exploration IX · Ch 8 · pp 140-161 · Google Drive iesc108.pdf · Drive ID 1jta5FPGhDmDsqdRAzpzLvfdSTZY2wM7o · figure grammar `molecule` · formula `Z = protons   ·   A = protons + neutrons`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|

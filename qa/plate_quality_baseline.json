@@ -2326,5 +2326,22 @@
   },
   "policy": "Existing active bytes are frozen against silent degradation. A removed baseline plate must remain byte-preserved in retiredPlates. Any new active plate needs an accepted technical candidate in a registered original-quality batch. This guard is technical, never scientific/owner approval.",
   "schema": "anvexia/plate-quality-baseline/v1",
-  "sourceCommit": "f81cb2de27641701452e4c308c4b4f0b77ea20aa"
+  "sourceCommit": "f81cb2de27641701452e4c308c4b4f0b77ea20aa",
+  "newOriginalCandidates": [
+    {
+      "file": "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp",
+      "bytes": 729568,
+      "sha256": "e55fc13a9aebe84be9f3261bb1fb42ab6f9b14bee346c9b2dc0b8c43a67d6cdf"
+    },
+    {
+      "file": "rx/local_c9_atom_8_2_classroom_models.webp",
+      "bytes": 1545420,
+      "sha256": "3e409c067805eb6b067b53c1022b17543c391cf2199a60d407bd547c6ed3ca40"
+    },
+    {
+      "file": "rx/local_c9_atom_8_9_hydrogen_isotopes.webp",
+      "bytes": 684666,
+      "sha256": "7d55df2dfb002fbeee57bb8d4ee27704e5527c13577714ae190c31d5a1c957f7"
+    }
+  ]
 }

@@ -162,6 +162,17 @@
       "7.9": [
         "rx/local_c9_work_energy_source_fig_7_28.webp"
       ]
+    },
+    "c9_atom": {
+      "8.2": [
+        "rx/local_c9_atom_8_2_classroom_models.webp"
+      ],
+      "8.2.2": [
+        "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp"
+      ],
+      "8.9": [
+        "rx/local_c9_atom_8_9_hydrogen_isotopes.webp"
+      ]
     }
   },
   "labels": {
@@ -2237,6 +2248,75 @@
         "info_en": "The applied effort acts along the inclined plane; increasing path length trades force for distance rather than reducing ideal work.",
         "info_hi": "लगाया गया प्रयास आनत तल के अनुदिश है; पथ लंबा करने से बल के बदले दूरी बढ़ती है, आदर्श कार्य कम नहीं होता।"
       }
+    ],
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": [
+      {
+        "anchor_x": 150,
+        "anchor_y": 420,
+        "en": "Incoming α-particle beam",
+        "hi": "आने वाली α-कण पुंज",
+        "info_en": "A narrow beam of positively charged alpha particles.",
+        "info_hi": "धनावेशित अल्फ़ा कणों की संकरी किरण।"
+      },
+      {
+        "anchor_x": 800,
+        "anchor_y": 415,
+        "en": "Thin gold foil",
+        "hi": "पतली स्वर्ण-पन्नी",
+        "info_en": "The thin target; most alpha particles pass through.",
+        "info_hi": "पतला लक्ष्य; अधिकांश अल्फ़ा कण इससे निकलते हैं।"
+      },
+      {
+        "anchor_x": 1250,
+        "anchor_y": 375,
+        "en": "Most pass straight through",
+        "hi": "अधिकांश सीधे निकलते हैं",
+        "info_en": "Evidence that most of the atom is empty space.",
+        "info_hi": "परमाणु का अधिकांश भाग रिक्त होने का संकेत।"
+      },
+      {
+        "anchor_x": 560,
+        "anchor_y": 590,
+        "en": "Rare large-angle return",
+        "hi": "बहुत कम कण बड़े कोण से लौटते हैं",
+        "info_en": "Repulsion by the tiny, dense, positive nucleus explains rare sharp turns.",
+        "info_hi": "छोटे सघन धनात्मक नाभिक से प्रतिकर्षण तीखे मोड़ समझाता है।"
+      }
+    ],
+    "rx/local_c9_atom_8_2_classroom_models.webp": [],
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": [
+      {
+        "anchor_x": 270,
+        "anchor_y": 440,
+        "en": "Protium: 1p, 0n",
+        "hi": "प्रोटियम: 1p, 0n",
+        "info_en": "One proton, no neutron; a neutral atom has one electron.",
+        "info_hi": "एक प्रोटॉन, शून्य न्यूट्रॉन; उदासीन परमाणु में एक इलेक्ट्रॉन।"
+      },
+      {
+        "anchor_x": 785,
+        "anchor_y": 440,
+        "en": "Deuterium: 1p, 1n",
+        "hi": "ड्यूटेरियम: 1p, 1n",
+        "info_en": "Same Z as protium, one extra neutron.",
+        "info_hi": "प्रोटियम जैसा Z, एक अतिरिक्त न्यूट्रॉन।"
+      },
+      {
+        "anchor_x": 1300,
+        "anchor_y": 440,
+        "en": "Tritium: 1p, 2n",
+        "hi": "ट्रिटियम: 1p, 2n",
+        "info_en": "One proton, two neutrons; radioactive hydrogen isotope.",
+        "info_hi": "एक प्रोटॉन, दो न्यूट्रॉन; रेडियोऐक्टिव हाइड्रोजन समस्थानिक।"
+      },
+      {
+        "anchor_x": 270,
+        "anchor_y": 210,
+        "en": "One electron in each",
+        "hi": "हर परमाणु में एक इलेक्ट्रॉन",
+        "info_en": "Each neutral hydrogen isotope has one electron.",
+        "info_hi": "हर उदासीन हाइड्रोजन समस्थानिक में एक इलेक्ट्रॉन।"
+      }
     ]
   },
   "source": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending.",
@@ -2244,6 +2324,9 @@
     "rx/local_c9_work_energy_work_constant_force_cart.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated classroom cart and spring-balance illustration.",
     "rx/local_c9_work_energy_work_signs_goalkeeper.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated goalkeeper illustration.",
     "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated cricket energy-transfer illustration.",
-    "rx/local_c9_work_energy_source_fig_7_28.webp": "NCERT Exploration IX, “Work, Energy, and Simple Machines,” Fig. 7.28 (printed p. 132), source iesc107.pdf in user-provided Google Drive; high-resolution raster crop, no upscaling; redistribution clearance is not certified. Source PDF SHA-256 90171eb6b71ddb64de9fc33bbd813dc483a7a284d0a063134edb14ea3567bf38."
+    "rx/local_c9_work_energy_source_fig_7_28.webp": "NCERT Exploration IX, “Work, Energy, and Simple Machines,” Fig. 7.28 (printed p. 132), source iesc107.pdf in user-provided Google Drive; high-resolution raster crop, no upscaling; redistribution clearance is not certified. Source PDF SHA-256 90171eb6b71ddb64de9fc33bbd813dc483a7a284d0a063134edb14ea3567bf38.",
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": "Anvexia original AI-generated Grade IX atom-science illustration · batch c9-atom-visual-batch-001 · native 1672×941 lossless VP8L WebP from matching-size PNG master; no enlargement or crop · source-aligned to NCERT Exploration IX, Ch 8, pp 140–161 · scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md.",
+    "rx/local_c9_atom_8_2_classroom_models.webp": "Anvexia original AI-generated Grade IX atom-science illustration · batch c9-atom-visual-batch-001 · native 1672×941 lossless VP8L WebP from matching-size PNG master; no enlargement or crop · source-aligned to NCERT Exploration IX, Ch 8, pp 140–161 · scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md.",
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": "Anvexia original AI-generated Grade IX atom-science illustration · batch c9-atom-visual-batch-001 · native 1672×941 lossless VP8L WebP from matching-size PNG master; no enlargement or crop · source-aligned to NCERT Exploration IX, Ch 8, pp 140–161 · scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md."
   }
 }

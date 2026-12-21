@@ -492,6 +492,7 @@
         "rx/c9_atom_8_1.webp"
       ],
       "8.2": [
+        "rx/local_c9_atom_8_2_classroom_models.webp",
         "rx/c9_atom_8_2.webp",
         "rx/cathode_canal_rays.webp"
       ],
@@ -500,6 +501,7 @@
         "rx/thomson_plum_pudding.webp"
       ],
       "8.2.2": [
+        "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp",
         "rx/c9_atom_8_4.webp",
         "rx/rutherford_vs_bohr.webp"
       ],
@@ -529,6 +531,7 @@
         "rx/chemical_bonding_lewis.webp"
       ],
       "8.9": [
+        "rx/local_c9_atom_8_9_hydrogen_isotopes.webp",
         "rx/isotopes_and_isobars.webp",
         "rx/c9_atom_8_9.webp"
       ]
@@ -1791,6 +1794,9 @@
     "rx/local_c10_sources_s_2.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
     "rx/local_c10_sustainable_m_2.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
     "rx/local_c10_sustainable_m_3.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
+    "rx/local_c9_atom_8_2_classroom_models.webp": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
     "rx/local_c9_forces_6_10_inertia_mass.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
     "rx/local_c9_forces_6_13_momentum_collision.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
     "rx/local_c9_forces_6_14_spring_balance_measurement.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
@@ -3221,6 +3227,18 @@
     "rx/local_c10_sustainable_m_3.webp": {
       "en": "Three pins and a caveat that matters more than the diagram: roof, gutter and tank. Rain falling on a roof can be collected, gutters can carry the runoff to a tank, and stored rainwater is useful for many purposes. Read the third pin exactly as written, because it says drinking requires appropriate treatment and that this is not a guarantee; a.",
       "hi": "तीन चिह्न और एक चेतावनी जो चित्र से अधिक मायने रखती है: छत, गटर और टंकी। छत पर गिरता जल इकट्ठा किया जा सकता है, गटर उसे टंकी तक पहुँचा सकते हैं, और संचित वर्षाजल कई कामों में उपयोगी है। तीसरा चिह्न ठीक वैसे ही पढ़ें जैसे लिखा है, क्योंकि वह कहता है कि पीने के लिए उपयुक्त शोधन चाहिए और यह कोई।"
+    },
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": {
+      "en": "Most alpha particles pass through; some deflect and very few return. This supports mostly empty atomic space and a tiny, dense, positive nucleus. A thicker foil raises the chance of close nuclear encounters, predicting more scattering. Paths are schematic, not measured or to scale.",
+      "hi": "अधिकांश अल्फ़ा कण निकलते हैं, कुछ मुड़ते हैं और बहुत कम लौटते हैं। यह परमाणु में अधिक रिक्त स्थान तथा छोटे, सघन, धनात्मक नाभिक का संकेत है। मोटी पन्नी में नाभिक के पास से गुजरने के अवसर बढ़ते हैं, इसलिए अधिक प्रकीर्णन का अनुमान है। पथ सांकेतिक हैं, मापे हुए या पैमाने के अनुसार नहीं।"
+    },
+    "rx/local_c9_atom_8_2_classroom_models.webp": {
+      "en": "Indian students compare Thomson’s embedded-electron sphere with Rutherford’s tiny-nucleus model. These are historical teaching models, not scale drawings; real atoms are not coloured spheres and electrons do not follow the metal hoops. Models change when evidence reveals their limits.",
+      "hi": "भारतीय विद्यार्थी थॉमसन के अंतःस्थापित इलेक्ट्रॉन वाले गोले और रदरफ़ोर्ड के छोटे नाभिक वाले प्रतिरूप की तुलना करते हैं। ये ऐतिहासिक शिक्षण प्रतिरूप हैं, पैमाने के चित्र नहीं; वास्तविक परमाणु रंगीन गोले नहीं और इलेक्ट्रॉन धातु के छल्लों पर नहीं चलते। प्रमाण सीमाएँ दिखाएँ तो प्रतिरूप बदलते हैं।"
+    },
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": {
+      "en": "All three have one proton, so Z = 1 and each neutral atom has one electron. Their neutron counts 0, 1 and 2 give A = 1, 2 and 3. Isotopes keep the same element identity but differ in mass; the drawing is schematic, not to scale. Their matching electron configuration gives similar chemistry.",
+      "hi": "तीनों में एक प्रोटॉन है, अतः Z = 1 और हर उदासीन परमाणु में एक इलेक्ट्रॉन है। इनके 0, 1 और 2 न्यूट्रॉन से A = 1, 2 और 3 मिलता है। समस्थानिकों का तत्व समान, द्रव्यमान अलग होता है; चित्र सांकेतिक है, पैमाने के अनुसार नहीं। समान इलेक्ट्रॉनिक विन्यास से रासायनिक व्यवहार भी मिलता-जुलता है।"
     },
     "rx/local_c9_forces_6_10_inertia_mass.webp": {
       "en": "Two carts carry different added masses on the same horizontal track and are connected to spring balances. Use the scene to predict that for the same net force the cart with greater total mass has smaller acceleration, as expressed by a = F_net/m. A fair test should measure or control the net force, start both carts from rest, use the same track and compare repeated acceleration measurements. The pictured scales do not show readable values; this is not experimental data.",
@@ -21970,6 +21988,75 @@
         "y": 14
       }
     ],
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": [
+      {
+        "anchor_x": 150,
+        "anchor_y": 420,
+        "en": "Incoming α-particle beam",
+        "hi": "आने वाली α-कण पुंज",
+        "info_en": "A narrow beam of positively charged alpha particles.",
+        "info_hi": "धनावेशित अल्फ़ा कणों की संकरी किरण।"
+      },
+      {
+        "anchor_x": 800,
+        "anchor_y": 415,
+        "en": "Thin gold foil",
+        "hi": "पतली स्वर्ण-पन्नी",
+        "info_en": "The thin target; most alpha particles pass through.",
+        "info_hi": "पतला लक्ष्य; अधिकांश अल्फ़ा कण इससे निकलते हैं।"
+      },
+      {
+        "anchor_x": 1250,
+        "anchor_y": 375,
+        "en": "Most pass straight through",
+        "hi": "अधिकांश सीधे निकलते हैं",
+        "info_en": "Evidence that most of the atom is empty space.",
+        "info_hi": "परमाणु का अधिकांश भाग रिक्त होने का संकेत।"
+      },
+      {
+        "anchor_x": 560,
+        "anchor_y": 590,
+        "en": "Rare large-angle return",
+        "hi": "बहुत कम कण बड़े कोण से लौटते हैं",
+        "info_en": "Repulsion by the tiny, dense, positive nucleus explains rare sharp turns.",
+        "info_hi": "छोटे सघन धनात्मक नाभिक से प्रतिकर्षण तीखे मोड़ समझाता है।"
+      }
+    ],
+    "rx/local_c9_atom_8_2_classroom_models.webp": [],
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": [
+      {
+        "anchor_x": 270,
+        "anchor_y": 440,
+        "en": "Protium: 1p, 0n",
+        "hi": "प्रोटियम: 1p, 0n",
+        "info_en": "One proton, no neutron; a neutral atom has one electron.",
+        "info_hi": "एक प्रोटॉन, शून्य न्यूट्रॉन; उदासीन परमाणु में एक इलेक्ट्रॉन।"
+      },
+      {
+        "anchor_x": 785,
+        "anchor_y": 440,
+        "en": "Deuterium: 1p, 1n",
+        "hi": "ड्यूटेरियम: 1p, 1n",
+        "info_en": "Same Z as protium, one extra neutron.",
+        "info_hi": "प्रोटियम जैसा Z, एक अतिरिक्त न्यूट्रॉन।"
+      },
+      {
+        "anchor_x": 1300,
+        "anchor_y": 440,
+        "en": "Tritium: 1p, 2n",
+        "hi": "ट्रिटियम: 1p, 2n",
+        "info_en": "One proton, two neutrons; radioactive hydrogen isotope.",
+        "info_hi": "एक प्रोटॉन, दो न्यूट्रॉन; रेडियोऐक्टिव हाइड्रोजन समस्थानिक।"
+      },
+      {
+        "anchor_x": 270,
+        "anchor_y": 210,
+        "en": "One electron in each",
+        "hi": "हर परमाणु में एक इलेक्ट्रॉन",
+        "info_en": "Each neutral hydrogen isotope has one electron.",
+        "info_hi": "हर उदासीन हाइड्रोजन समस्थानिक में एक इलेक्ट्रॉन।"
+      }
+    ],
     "rx/local_c9_forces_6_10_inertia_mass.webp": [
       {
         "anchor_x": 1000,
@@ -29944,7 +30031,7 @@
       "NCERT Exploration Grade 9 Science Ch. 3 pp. 28-47 — verified Drive PDF (authoring/tissues_source/pdf_verification.json)",
       "36 historical Tissues NCERT mirror records; extracted files deleted and source/page/right-status evidence retained as text in authoring/tissues_source/asset_sources.json and license_verification.json"
     ],
-    "visualPolicy": "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate curated subject mapping and bilingual roles. Across all batches: 73 accepted AI candidates (including thirteen Chapter 5 mixtures and thirteen Chapter 6 forces Indian-context Class IX mixtures plates), 19 tracked SVG candidates plus one SVG-derived raster graph, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed legacy Tissues plates. Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ",
+    "visualPolicy": "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate curated subject mapping and bilingual roles. Across all batches: 76 accepted AI candidates (including thirteen Chapter 5 mixtures, thirteen Chapter 6 forces and three Chapter 8 atom Indian-context Class IX teaching plates), 19 tracked SVG candidates plus one SVG-derived raster graph, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed legacy Tissues plates. Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ",
     "originalBatches": [
       "authoring/tissues_reference_batch1.json",
       "authoring/tissues_reference_batch2.json",
@@ -29961,7 +30048,8 @@
       "authoring/c9_mixtures_batch_002_ai.json",
       "authoring/c9_mixtures_graph_batch.json",
       "authoring/c9_forces_batch_001_ai.json",
-      "authoring/c9_forces_batch_002_ai.json"
+      "authoring/c9_forces_batch_002_ai.json",
+      "authoring/c9_atom_batch_001_ai.json"
     ],
     "c9ForcesBatch002": "authoring/c9_forces_batch_002_ai.json; annotations: authoring/c9_forces_batch_002_annotations.json; mapped to source-matched sections 6.14–6.23."
   },
@@ -33938,6 +34026,75 @@
       "labelHeight": 768,
       "prelabeled": false,
       "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-atom-visual-batch-001",
+      "subject": "gold_foil_scattering",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_atom_batch_001/gold_foil_scattering.png",
+      "sourceMasterSha256": "4ae7251e7f8eebe023427fc26e8a113e6e4a39ec2ebcb1ca3c4af903b55e2241",
+      "decodedRgbSha256": "ffe7eda5c9c9375350169fd66d9da3950286a33ada2a7d7dc2895f5d0114eaeb",
+      "decodedRgbaSha256": "4a46021ed58cd2aa3bd765ea6eb13eb2705b3c5b054d4b1b45d25aa4ff68fd63",
+      "detailProfile": "textured-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_atom_8_2_classroom_models.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": true,
+      "labelMode": "printed-on-art",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-atom-visual-batch-001",
+      "subject": "indian_atom_models_classroom",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_atom_batch_001/indian_atom_models_classroom.png",
+      "sourceMasterSha256": "f192d8e402b5bb07137d5daffa527410957e2578bff6d910221b05c5ad4da95a",
+      "decodedRgbSha256": "1bb3d6ef7f295452a0cf29a2a0884faed3bad12f33c74c90dd7b04f9b0434c2d",
+      "decodedRgbaSha256": "a48028ed796eb7308722ecea91308e34a3bc1d27d68d41c27e14f0c67b83864b",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-atom-visual-batch-001",
+      "subject": "isotopes_nucleus_comparison",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_atom_batch_001/isotopes_nucleus_comparison.png",
+      "sourceMasterSha256": "02406ae9a8e20aa3ff310c4ba3b37bb519d267f31d2730b77f0d4b19db5872eb",
+      "decodedRgbSha256": "ff118915fffc760936115b57f7f39d955b7dd50a49a75c37485e9729ec908d3a",
+      "decodedRgbaSha256": "90b90b00ec5167652b3d1c1373a8b63a0065be68edf9abb5a4c211abf4766f49",
+      "detailProfile": "textured-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
     },
     "rx/local_c9_forces_6_10_inertia_mass.webp": {
       "width": 1672,

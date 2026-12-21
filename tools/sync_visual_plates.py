@@ -44,6 +44,7 @@ BATCH_SPECS = (
     ("authoring/c9_mixtures_graph_batch.json", "authoring/c9_mixtures_graph_annotations.json", 1, 0),
     ("authoring/c9_forces_batch_001_ai.json", "authoring/c9_forces_batch_001_annotations.json", 3, 0),
     ("authoring/c9_forces_batch_002_ai.json", "authoring/c9_forces_batch_002_annotations.json", 10, 0),
+    ("authoring/c9_atom_batch_001_ai.json", "authoring/c9_atom_batch_001_annotations.json", 3, 0),
 )
 PRELABELED_FILE = ROOT / "authoring/prelabeled_plates.json"
 NATIVE_FILE = ROOT / "authoring/tissues_native_plates.json"
@@ -165,7 +166,7 @@ def main(check: bool = False) -> None:
             master = ROOT / row["master"]
             if master.is_file():
                 assert digest(master.read_bytes()) == row["masterSha256"], f"rejected master drift: {row['master']}"
-    assert len(candidates) == 93 and len(rejected) == 12
+    assert len(candidates) == 96 and len(rejected) == 12
 
     def compile_map(chapter_map, expected_sections):
         compiled = {}
@@ -231,7 +232,7 @@ def main(check: bool = False) -> None:
     active_sections = {(w, s) for w, g in out["assets"].items() for s in g}
     policy_sections = {(w, s) for w, rows in out["sectionVisualPolicy"].items() for s in rows}
     placement_count = sum(len(files) for files in placements.values())
-    assert len(active_files) == 472 and placement_count == 626
+    assert len(active_files) == 475 and placement_count == 629
     assert len(active_sections) == 389 and len(active_sections | policy_sections) == 389
 
     # Rebuild every active-only runtime table; deleted historical media stay text-only.
@@ -402,8 +403,8 @@ def main(check: bool = False) -> None:
     source = dict(out.get("source") or {})
     source["visualPolicy"] = (
         "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate "
-        "curated subject mapping and bilingual roles. Across all batches: 73 accepted AI candidates (including thirteen Chapter 5 mixtures and thirteen Chapter 6 forces "
-        "Indian-context Class IX mixtures plates), 19 tracked SVG candidates plus one SVG-derived raster graph, 12 rejected visual-upgrade/Tissues "
+        "curated subject mapping and bilingual roles. Across all batches: 76 accepted AI candidates (including thirteen Chapter 5 mixtures, thirteen Chapter 6 forces and three Chapter 8 atom "
+        "Indian-context Class IX teaching plates), 19 tracked SVG candidates plus one SVG-derived raster graph, 12 rejected visual-upgrade/Tissues "
         "holds, one diagrammatic-scope deferral and seven reviewed "
         "legacy Tissues plates. "
         "Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ")
