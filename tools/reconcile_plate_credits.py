@@ -105,7 +105,7 @@ def main() -> None:
     upstream_notice_files = {f for f in active if register["credits"][f] == importer.UPSTREAM_RIGHTS_NOTICE}
     active_local = {f for f in active & local_files if register["credits"][f].startswith(local_source)}
     active_documented = active & documented_in_repo
-    assert len(active_local) == 7 and len(active_documented) == 21
+    assert len(active_local) == 10 and len(active_documented) == 21
     register_text = json.dumps(register, ensure_ascii=False, indent=2) + "\n"
 
     plated_sections = sum(len(s) for s in register["assets"].values())

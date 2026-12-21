@@ -1,5 +1,5 @@
 {
-  "activePlatesAtBaseline": 443,
+  "activePlatesAtBaseline": 447,
   "cellFiles": [
     "rx/bacteriophage_virus.webp",
     "rx/biomolecules_cell.webp",
@@ -2297,6 +2297,30 @@
       "bytes": 28720,
       "height": 768,
       "sha256": "3a4ff819b94092e44879b93e4d25fb8a38bd42c48c8e768949f16d6772d58943",
+      "width": 1408
+    },
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": {
+      "bytes": 125606,
+      "height": 768,
+      "sha256": "b76bb9c121ea24deba3dc69af305edebf2a608835352bc4a0f4c0b82efcc1a69",
+      "width": 1376
+    },
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": {
+      "bytes": 268712,
+      "height": 768,
+      "sha256": "8e3157fd00519d848070f09656c99566e9650a0d62d69040308afeb900deeacb",
+      "width": 1376
+    },
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": {
+      "bytes": 228760,
+      "height": 768,
+      "sha256": "d9e44def1e3af2b24e79c602e239937752b2810713581e841acfac0970fb9977",
+      "width": 1376
+    },
+    "rx/local_c9_work_energy_source_fig_7_28.webp": {
+      "bytes": 39536,
+      "height": 768,
+      "sha256": "9a13aaa412b02ec452d6da5e820a92112573691d19b5e3c683c7f5d31d982ad4",
       "width": 1408
     }
   },

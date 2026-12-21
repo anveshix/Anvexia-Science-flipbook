@@ -231,7 +231,7 @@ def main(check: bool = False) -> None:
     active_sections = {(w, s) for w, g in out["assets"].items() for s in g}
     policy_sections = {(w, s) for w, rows in out["sectionVisualPolicy"].items() for s in rows}
     placement_count = sum(len(files) for files in placements.values())
-    assert len(active_files) == 468 and placement_count == 622
+    assert len(active_files) == 472 and placement_count == 626
     assert len(active_sections) == 389 and len(active_sections | policy_sections) == 389
 
     # Rebuild every active-only runtime table; deleted historical media stay text-only.

@@ -1,5 +1,15 @@
 # Realistic 2D draft integration — main local app
 
+## Current status — 2026-12-20, Chapter 7 source integration
+
+Chapter 7 was cross-checked against the user-provided Google Drive source `iesc107.pdf` (NCERT *Exploration: Grade 9*, Chapter 7, printed pp. 116–139). The existing nine bilingual reader spreads were retained and source-checked; the simple-machines spread was expanded with the fixed-pulley, incline, ramp calculation (30/40/50 cm; MA ≈ 1.67), lever balance rule and three lever classes. The chapter lab was corrected to dimensionally valid controls/readouts: `W=Fs`, `P=W/t`, and energy transferred `ΔE=W` for the displayed parallel-force case.
+
+Four new plates now appear in the reader: original generated cart/spring-balance, goalkeeper-catching and cricket-ball/wickets scenes, plus a cited crop of NCERT Fig. 7.28 (p. 132) for the inclined-plane force/distance trade-off. The three original generated reader photos now use Indian school settings (school lab, goalkeeper and cricket ground); their 1376×768 WebPs preserve generated 1376×768 dimensions with no enlargement. The sourced NCERT figure crop is 1408×768. The crop is separately attributed and distribution rights remain **NOT CERTIFIED**. New image scientific/teacher approval and owner approval remain **PENDING**; technical image QA is not human approval.
+
+Verified totals: **472 active plates / 626 placements / 389 plated sections / 2,133 bilingual labels**. Build and publish pass; HTML is **7,901,192 bytes / 7,920,000-byte current budget**, has 0 external references, and ZIP SHA-256 is `d2c0667f4d9f33b2608daeb044ffeabf156422b8125ec070da178c3ef27d09be`. Full `PYTHONPATH=/tmp/anvexia-pdfimg npm run qa` passed; browser-only checks were skipped because Playwright is not installed. The default-environment `npm run qa` stopped when `qa/import_realistic_plates.py` could not import Pillow; installing Pillow under `/tmp` and setting `PYTHONPATH` enabled the complete pass.
+
+Older entries below are historical unless explicitly marked as current.
+
 ## Current state (2026-11-24)
 
 - **388/388 placed plates** have a bilingual reading; **288/288 sections** show one.

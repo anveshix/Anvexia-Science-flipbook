@@ -1429,14 +1429,17 @@
     },
     "c9_work_energy": {
       "7.1": [
+        "rx/local_c9_work_energy_work_constant_force_cart.webp",
         "rx/c9_work_energy_7_1.webp",
         "rx/work_energy_theorem_cart.webp"
       ],
       "7.2": [
+        "rx/local_c9_work_energy_work_signs_goalkeeper.webp",
         "rx/c9_work_energy_7_2.webp",
         "rx/positive_negative_zero_work.webp"
       ],
       "7.3": [
+        "rx/local_c9_work_energy_work_energy_transfer_wickets.webp",
         "rx/c9_work_energy_7_3.webp",
         "rx/work_energy_theorem_cart.webp"
       ],
@@ -1461,6 +1464,7 @@
         "rx/mechanical_power_watt.webp"
       ],
       "7.9": [
+        "rx/local_c9_work_energy_source_fig_7_28.webp",
         "rx/c9_work_energy_7_9.webp",
         "rx/c9_work_energy_7_10.webp",
         "rx/simple_machines.webp"
@@ -1827,6 +1831,10 @@
     "rx/local_c9_reproduction9_19_mother_health_pregnancy.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
     "rx/local_c9_reproduction9_20_two_timetables.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
     "rx/local_c9_reproduction9_21_contraception_and_sti.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+    "rx/local_c9_work_energy_source_fig_7_28.webp": "NCERT Exploration IX, “Work, Energy, and Simple Machines,” Fig. 7.28 (printed p. 132), source iesc107.pdf in user-provided Google Drive; high-resolution raster crop, no upscaling; redistribution clearance is not certified. Source PDF SHA-256 90171eb6b71ddb64de9fc33bbd813dc483a7a284d0a063134edb14ea3567bf38.",
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated classroom cart and spring-balance illustration.",
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated cricket energy-transfer illustration.",
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated goalkeeper illustration.",
     "rx/magnetic_field_lines--1.webp": "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md.",
     "rx/magnetic_field_lines--2.webp": "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md.",
     "rx/magnetic_field_lines.webp": "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md.",
@@ -3373,6 +3381,22 @@
     "rx/local_c9_reproduction9_21_contraception_and_sti.webp": {
       "en": "Four methods are drawn side by side because they do not do the same job, and the difference is the point. A condom is a physical barrier: it keeps sperm out of the vagina and it also keeps bacteria and viruses from passing between partners, so it is the only method here that prevents both pregnancy and infection. Hormonal pills.",
       "hi": "चार साधन साथ-साथ बनाए गए हैं क्योंकि वे एक ही काम नहीं करते, और यही अंतर मुख्य बात है। कंडोम भौतिक अवरोध है: यह शुक्राणुओं को योनि से बाहर रखता है और जीवाणुओं व विषाणुओं को भी एक साथी से दूसरे तक जाने से रोकता है, इसलिए इनमें यही एकमात्र साधन है जो गर्भावस्था और संक्रमण दोनों रोकता है। हॉर्मोनल गोलियाँ।"
+    },
+    "rx/local_c9_work_energy_source_fig_7_28.webp": {
+      "en": "Source figure 7.28 compares raising a load vertically with moving it along inclined planes. For the same height, a longer plane needs less effort over a greater distance in the ideal, friction-free model; the work is not reduced. Cropped from the user-provided NCERT Exploration IX source, printed p.132.",
+      "hi": "स्रोत चित्र 7.28 किसी भार को सीधा उठाने और आनत तलों पर ले जाने की तुलना करता है। समान ऊँचाई के लिए आदर्श, घर्षण-रहित मॉडल में लंबा तल कम प्रयास को अधिक दूरी पर लगाता है; कुल कार्य घटता नहीं। यह उपयोगकर्ता द्वारा दिए गए NCERT Exploration IX स्रोत, मुद्रित पृष्ठ 132 से काटकर लिया गया है।"
+    },
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": {
+      "en": "A student pulls a wheeled cart across a level tabletop with a spring balance. This qualitative scene links force and displacement: work by the pull is positive when the cart moves along the pull. The image contains no legible calibrated reading and is not measurement data. The student and laboratory are depicted in a contemporary Indian school setting.",
+      "hi": "एक विद्यार्थी स्प्रिंग बैलेंस से पहियों वाली गाड़ी को समतल मेज पर खींचता है। यह दृश्य बल और विस्थापन को जोड़ता है: खिंचाव की दिशा में गाड़ी चले तो उस बल का कार्य धनात्मक है। चित्र में कोई पढ़ने योग्य अंशांकित मान नहीं है; इसे मापन-आँकड़ा न मानें। गाड़ी को धीरे-धीरे खींचकर और अलग-अलग विस्थापन पर बल मापकर विद्यार्थी W = Fs की जाँच कर सकते हैं; यह चित्र स्वयं कोई संख्यात्मक परिणाम नहीं देता। विद्यार्थी और प्रयोगशाला को समकालीन भारतीय विद्यालय के परिवेश में दिखाया गया है।"
+    },
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": {
+      "en": "A cricket ball strikes wooden stumps. The ball can transfer energy to the stumps by doing work during the interaction, making them move. This is an illustrative instant, not a controlled experiment or a quantitative energy comparison. The ball and stumps exert forces on one another during contact; their movement is a qualitative sign of energy transfer. This image provides no measured speed, force, deformation or energy value. The match is shown on an Indian school cricket ground.",
+      "hi": "क्रिकेट गेंद लकड़ी के विकेटों से टकराती है। संपर्क के दौरान गेंद कार्य करके विकेटों को ऊर्जा दे सकती है और उन्हें गति में ला सकती है। यह सांकेतिक क्षण है, नियंत्रित प्रयोग या ऊर्जा की मात्रात्मक तुलना नहीं। टक्कर के दौरान गेंद और विकेट एक-दूसरे पर बल लगाते हैं; उसके बाद की गति ऊर्जा-स्थानांतरण का गुणात्मक संकेत है। इस चित्र से चाल, बल, विकृति या ऊर्जा का संख्यात्मक मान नहीं पढ़ा जा सकता। मैच भारतीय विद्यालय के क्रिकेट मैदान पर दिखाया गया है।"
+    },
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": {
+      "en": "A goalkeeper gives with the hands while catching a moving ball. During the stopping interval the force on the ball is opposite its displacement, so the work done by that force is negative. The photograph illustrates the interaction; it does not measure the force, stopping distance or energy. The scene is set on an Indian school sports ground.",
+      "hi": "चलती गेंद पकड़ते समय गोलकीपर हाथ पीछे लेती है। रुकने के अंतराल में गेंद पर बल उसके विस्थापन के विपरीत होता है, इसलिए उस बल का कार्य ऋणात्मक है। तस्वीर केवल उदाहरण दिखाती है; यह बल, रुकने की दूरी या ऊर्जा नहीं मापती। अधिक दूरी में हाथ पीछे ले जाने से गेंद को रोकने का समय बढ़ सकता है और औसत बल घट सकता है, पर बल का विस्थापन से विपरीत होना ऋणात्मक कार्य का मुख्य बिंदु है। चित्र कोई संख्यात्मक मापन नहीं है। दृश्य भारतीय विद्यालय के खेल-मैदान का है।"
     },
     "rx/magnetic_field_lines--1.webp": {
       "en": "Three pins and a draggable compass, which is the point: the field is not a place, it is a value at every place. Move the compass and its needle turns to lie along the local line, so a single picture holds many measurements. Note the naming, with the poles marked rather than north and south of the magnet alone, since a freely.",
@@ -23757,6 +23781,78 @@
         "y": 688
       }
     ],
+    "rx/local_c9_work_energy_source_fig_7_28.webp": [
+      {
+        "anchor_x": 1130,
+        "anchor_y": 340,
+        "en": "Longer, gentler ramp",
+        "hi": "लंबा, कम ढाल वाला आनत तल",
+        "info_en": "NCERT Figure 7.28(c) contrasts a longer ramp with a smaller required effort for the same height; the ideal relation assumes friction is ignored.",
+        "info_hi": "NCERT चित्र 7.28(c) समान ऊँचाई के लिए लंबे आनत तल पर कम प्रयास दिखाता है; आदर्श संबंध में घर्षण की उपेक्षा की जाती है।"
+      },
+      {
+        "anchor_x": 1040,
+        "anchor_y": 510,
+        "en": "Effort along the plane",
+        "hi": "तल के अनुदिश प्रयास",
+        "info_en": "The applied effort acts along the inclined plane; increasing path length trades force for distance rather than reducing ideal work.",
+        "info_hi": "लगाया गया प्रयास आनत तल के अनुदिश है; पथ लंबा करने से बल के बदले दूरी बढ़ती है, आदर्श कार्य कम नहीं होता।"
+      }
+    ],
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": [
+      {
+        "anchor_x": 303,
+        "anchor_y": 610,
+        "en": "Wheeled cart",
+        "hi": "पहियों वाली गाड़ी",
+        "info_en": "The cart moves along the tabletop while the spring balance applies a horizontal pull; the scene is illustrative and does not show a calibrated force reading.",
+        "info_hi": "स्प्रिंग बैलेंस के क्षैतिज खिंचाव के साथ गाड़ी मेज पर चलती है; यह सांकेतिक दृश्य है और इसमें अंशांकित बल-पाठ नहीं दिखता।"
+      },
+      {
+        "anchor_x": 669,
+        "anchor_y": 575,
+        "en": "Spring balance",
+        "hi": "स्प्रिंग बैलेंस",
+        "info_en": "The spring balance measures the applied pull. Work by that pull depends on displacement in its direction; no numerical measurement is asserted here.",
+        "info_hi": "स्प्रिंग बैलेंस लगाया गया खिंचाव मापता है। इस बल का कार्य उसकी दिशा में विस्थापन पर निर्भर करता है; यहाँ कोई संख्यात्मक माप नहीं दिया गया है।"
+      }
+    ],
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": [
+      {
+        "anchor_x": 699,
+        "anchor_y": 435,
+        "en": "Cricket ball",
+        "hi": "क्रिकेट गेंद",
+        "info_en": "The moving ball transfers energy to the stumps during impact; the photograph is illustrative, not a measured experiment.",
+        "info_hi": "टक्कर के समय चलती गेंद विकेटों को ऊर्जा देती है; तस्वीर सांकेतिक है, मापा गया प्रयोग नहीं।"
+      },
+      {
+        "anchor_x": 713,
+        "anchor_y": 390,
+        "en": "Stumps",
+        "hi": "विकेट",
+        "info_en": "The struck stumps begin to move, showing the receiving object in an energy transfer.",
+        "info_hi": "टकराए हुए विकेट हिलने लगते हैं, जिससे ऊर्जा पाने वाली वस्तु दिखाई देती है।"
+      }
+    ],
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": [
+      {
+        "anchor_x": 718,
+        "anchor_y": 390,
+        "en": "Catching hands",
+        "hi": "गेंद थामते हाथ",
+        "info_en": "The goalkeeper gives way while stopping the ball, illustrating how a stopping force acts during displacement; no force or distance is measured.",
+        "info_hi": "गेंद रोकते समय गोलकीपर हाथ पीछे लेती है; यह विस्थापन के दौरान रुकाने वाले बल का उदाहरण है। बल या दूरी का मापन नहीं दिखाया गया है।"
+      },
+      {
+        "anchor_x": 806,
+        "anchor_y": 405,
+        "en": "Moving ball",
+        "hi": "गतिमान गेंद",
+        "info_en": "The ball is being caught. The force exerted by the hands opposes the ball's motion while it is brought to rest.",
+        "info_hi": "गेंद पकड़ी जा रही है। उसे विराम तक लाते समय हाथों का बल गेंद की गति के विपरीत होता है।"
+      }
+    ],
     "rx/magnetic_field_lines--1.webp": [
       {
         "anchor_x": 535,
@@ -34437,6 +34533,42 @@
       "height": 768,
       "format": "webp",
       "labelWidth": 1408,
+      "labelHeight": 768,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_work_energy_source_fig_7_28.webp": {
+      "width": 1408,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1408,
+      "labelHeight": 768,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": {
+      "width": 1376,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1376,
+      "labelHeight": 768,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": {
+      "width": 1376,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1376,
+      "labelHeight": 768,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": {
+      "width": 1376,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1376,
       "labelHeight": 768,
       "prelabeled": false,
       "labelMode": "external-arrows-v1"

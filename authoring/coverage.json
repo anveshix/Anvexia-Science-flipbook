@@ -1022,7 +1022,7 @@
     "c9_work_energy": {
       "cls": "IX",
       "title": "Work, Energy, and Simple Machines",
-      "source": "NCERT Exploration IX · Ch 7 · pp 116-139",
+      "source": "NCERT Exploration IX · Ch 7 · pp 116-139 · Google Drive source iesc107.pdf · SHA-256 90171eb6b71ddb64de9fc33bbd813dc483a7a284d0a063134edb14ea3567bf38",
       "sections": [
         {
           "id": "7.1",
@@ -1074,8 +1074,8 @@
         },
         {
           "id": "7.9",
-          "en": "Pulley, inclined plane and lever",
-          "hi": "घिरनी, आनत तल और उत्तोलक",
+          "en": "Simple machines: pulley, inclined plane and lever",
+          "hi": "सरल मशीनें: घिरनी, आनत तल और उत्तोलक",
           "status": "assessed"
         }
       ]
