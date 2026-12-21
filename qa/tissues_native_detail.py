@@ -34,6 +34,7 @@ BATCH_FILES = (
     "authoring/c9_mixtures_graph_batch.json",
     "authoring/c9_forces_batch_001_ai.json",
     "authoring/c9_forces_batch_002_ai.json",
+    "authoring/c9_atom_batch_001_ai.json",
 )
 try:
     import numpy as np

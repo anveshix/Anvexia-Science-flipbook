@@ -1,5 +1,5 @@
 {
-  "activePlatesAtBaseline": 443,
+  "activePlatesAtBaseline": 447,
   "cellFiles": [
     "rx/bacteriophage_virus.webp",
     "rx/biomolecules_cell.webp",
@@ -2298,9 +2298,50 @@
       "height": 768,
       "sha256": "3a4ff819b94092e44879b93e4d25fb8a38bd42c48c8e768949f16d6772d58943",
       "width": 1408
+    },
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": {
+      "bytes": 125606,
+      "height": 768,
+      "sha256": "b76bb9c121ea24deba3dc69af305edebf2a608835352bc4a0f4c0b82efcc1a69",
+      "width": 1376
+    },
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": {
+      "bytes": 268712,
+      "height": 768,
+      "sha256": "8e3157fd00519d848070f09656c99566e9650a0d62d69040308afeb900deeacb",
+      "width": 1376
+    },
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": {
+      "bytes": 228760,
+      "height": 768,
+      "sha256": "d9e44def1e3af2b24e79c602e239937752b2810713581e841acfac0970fb9977",
+      "width": 1376
+    },
+    "rx/local_c9_work_energy_source_fig_7_28.webp": {
+      "bytes": 39536,
+      "height": 768,
+      "sha256": "9a13aaa412b02ec452d6da5e820a92112573691d19b5e3c683c7f5d31d982ad4",
+      "width": 1408
     }
   },
   "policy": "Existing active bytes are frozen against silent degradation. A removed baseline plate must remain byte-preserved in retiredPlates. Any new active plate needs an accepted technical candidate in a registered original-quality batch. This guard is technical, never scientific/owner approval.",
   "schema": "anvexia/plate-quality-baseline/v1",
-  "sourceCommit": "f81cb2de27641701452e4c308c4b4f0b77ea20aa"
+  "sourceCommit": "f81cb2de27641701452e4c308c4b4f0b77ea20aa",
+  "newOriginalCandidates": [
+    {
+      "file": "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp",
+      "bytes": 729568,
+      "sha256": "e55fc13a9aebe84be9f3261bb1fb42ab6f9b14bee346c9b2dc0b8c43a67d6cdf"
+    },
+    {
+      "file": "rx/local_c9_atom_8_2_classroom_models.webp",
+      "bytes": 1545420,
+      "sha256": "3e409c067805eb6b067b53c1022b17543c391cf2199a60d407bd547c6ed3ca40"
+    },
+    {
+      "file": "rx/local_c9_atom_8_9_hydrogen_isotopes.webp",
+      "bytes": 684666,
+      "sha256": "7d55df2dfb002fbeee57bb8d4ee27704e5527c13577714ae190c31d5a1c957f7"
+    }
+  ]
 }

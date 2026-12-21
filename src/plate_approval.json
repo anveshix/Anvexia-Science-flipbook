@@ -2,11 +2,11 @@
  "approvalPolicy": "Automated technical QA never grants owner, teacher or rights approval. Prior owner approval is carried forward only when SHA-256 is unchanged; new/changed plates default to PENDING until an explicit owner decision is recorded.",
  "checks": {
   "bilingualLabels": {
-   "detail": "2125 external-arrow labels, all with Devanagari Hindi; 11 pre-labelled plates suppressed",
+   "detail": "2141 external-arrow labels, all with Devanagari Hindi; 12 pre-labelled plates suppressed",
    "ok": true
   },
   "decodeAndDimensions": {
-   "detail": "468 plates match plateMeta",
+   "detail": "475 plates match plateMeta",
    "ok": true
   },
   "labelGeometry": {
@@ -18,7 +18,7 @@
    "ok": true
   },
   "provenance": {
-   "detail": "468 active credits recorded in CREDITS.md",
+   "detail": "475 active credits recorded in CREDITS.md",
    "ok": true
   },
   "sectionMapping": {
@@ -26,7 +26,7 @@
    "ok": true
   },
   "uniqueContent": {
-   "detail": "468 unique active SHA-256; 0 retired excluded",
+   "detail": "475 unique active SHA-256; 0 retired excluded",
    "ok": true
   }
  },
@@ -10370,6 +10370,99 @@
    "width": 1408
   },
   {
+   "bytes": 729568,
+   "credit": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
+   "file": "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_atom_8_2_2_gold_foil_scattering",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 4,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.2.2"
+    }
+   ],
+   "sha256": "e55fc13a9aebe84be9f3261bb1fb42ab6f9b14bee346c9b2dc0b8c43a67d6cdf",
+   "subject": "gold_foil_scattering",
+   "width": 1672
+  },
+  {
+   "bytes": 1545420,
+   "credit": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
+   "file": "rx/local_c9_atom_8_2_classroom_models.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_atom_8_2_classroom_models",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 0,
+   "prelabeled": true,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.2"
+    }
+   ],
+   "sha256": "3e409c067805eb6b067b53c1022b17543c391cf2199a60d407bd547c6ed3ca40",
+   "subject": "indian_atom_models_classroom",
+   "width": 1672
+  },
+  {
+   "bytes": 684666,
+   "credit": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
+   "file": "rx/local_c9_atom_8_9_hydrogen_isotopes.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 941,
+   "id": "local_c9_atom_8_9_hydrogen_isotopes",
+   "labelHeight": 941,
+   "labelWidth": 1672,
+   "labels": 4,
+   "prelabeled": false,
+   "qualityClass": "cell-direction-original-candidate",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_atom",
+     "section": "8.9"
+    }
+   ],
+   "sha256": "7d55df2dfb002fbeee57bb8d4ee27704e5527c13577714ae190c31d5a1c957f7",
+   "subject": "isotopes_nucleus_comparison",
+   "width": 1672
+  },
+  {
    "bytes": 1272662,
    "credit": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
    "file": "rx/local_c9_forces_6_10_inertia_mass.webp",
@@ -11608,6 +11701,130 @@
    "sha256": "3e9e7d46c32904e2055f64a890e59acb7b92b6a000ae88615724b823ec4df6df",
    "subject": null,
    "width": 1408
+  },
+  {
+   "bytes": 39536,
+   "credit": "NCERT Exploration IX, “Work, Energy, and Simple Machines,” Fig. 7.28 (printed p. 132), source iesc107.pdf in user-provided Google Drive; high-resolution raster crop, no upscaling; redistribution clearance is not certified. Source PDF SHA-256 90171eb6b71ddb64de9fc33bbd813dc483a7a284d0a063134edb14ea3567bf38.",
+   "file": "rx/local_c9_work_energy_source_fig_7_28.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "local_c9_work_energy_source_fig_7_28",
+   "labelHeight": 768,
+   "labelWidth": 1408,
+   "labels": 2,
+   "prelabeled": false,
+   "qualityClass": "legacy-frozen",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_work_energy",
+     "section": "7.9"
+    }
+   ],
+   "sha256": "9a13aaa412b02ec452d6da5e820a92112573691d19b5e3c683c7f5d31d982ad4",
+   "subject": null,
+   "width": 1408
+  },
+  {
+   "bytes": 125606,
+   "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated classroom cart and spring-balance illustration.",
+   "file": "rx/local_c9_work_energy_work_constant_force_cart.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "local_c9_work_energy_work_constant_force_cart",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 2,
+   "prelabeled": false,
+   "qualityClass": "legacy-frozen",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_work_energy",
+     "section": "7.1"
+    }
+   ],
+   "sha256": "b76bb9c121ea24deba3dc69af305edebf2a608835352bc4a0f4c0b82efcc1a69",
+   "subject": null,
+   "width": 1376
+  },
+  {
+   "bytes": 228760,
+   "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated cricket energy-transfer illustration.",
+   "file": "rx/local_c9_work_energy_work_energy_transfer_wickets.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "local_c9_work_energy_work_energy_transfer_wickets",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 2,
+   "prelabeled": false,
+   "qualityClass": "legacy-frozen",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_work_energy",
+     "section": "7.3"
+    }
+   ],
+   "sha256": "d9e44def1e3af2b24e79c602e239937752b2810713581e841acfac0970fb9977",
+   "subject": null,
+   "width": 1376
+  },
+  {
+   "bytes": 268712,
+   "credit": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated goalkeeper illustration.",
+   "file": "rx/local_c9_work_energy_work_signs_goalkeeper.webp",
+   "format": "webp",
+   "genuine8K": false,
+   "height": 768,
+   "id": "local_c9_work_energy_work_signs_goalkeeper",
+   "labelHeight": 768,
+   "labelWidth": 1376,
+   "labels": 2,
+   "prelabeled": false,
+   "qualityClass": "legacy-frozen",
+   "review": {
+    "distributionClearance": "NOT_CERTIFIED_BY_THIS_REGISTER",
+    "ownerApproval": "PENDING",
+    "ownerApprovedAt": null,
+    "ownerApprovedBy": null,
+    "teacherApproval": "PENDING",
+    "technicalVerification": "PASS"
+   },
+   "sections": [
+    {
+     "chapter": "c9_work_energy",
+     "section": "7.2"
+    }
+   ],
+   "sha256": "8e3157fd00519d848070f09656c99566e9650a0d62d69040308afeb900deeacb",
+   "subject": null,
+   "width": 1376
   },
   {
    "bytes": 5730,
@@ -15161,30 +15378,30 @@
  "scope": "All active realistic raster plates offered by the reader; retired/withheld media are deleted from the runtime store.",
  "summary": {
   "activeNativePlates": 0,
-  "bytes": 120140148,
+  "bytes": 123762416,
   "chapters": 33,
-  "creditsRecorded": 468,
+  "creditsRecorded": 475,
   "dimensions": {
    "1258x698": 75,
-   "1376x768": 149,
-   "1408x768": 218,
-   "1672x941": 26
+   "1376x768": 152,
+   "1408x768": 219,
+   "1672x941": 29
   },
   "formats": {
-   "webp": 468
+   "webp": 475
   },
-  "labels": 2125,
+  "labels": 2141,
   "nativeDistributionClearanceRequired": 36,
   "nativeHeldPlates": 36,
-  "ownerApprovalPending": 83,
+  "ownerApprovalPending": 90,
   "ownerApproved": 385,
   "platedSections": 389,
-  "plates": 468,
+  "plates": 475,
   "policyOnlySections": 0,
-  "prelabeledPlates": 11,
+  "prelabeledPlates": 12,
   "retiredPlates": 0,
   "sections": 389,
-  "teacherApprovalPending": 468,
-  "uniqueSha256": 468
+  "teacherApprovalPending": 475,
+  "uniqueSha256": 475
  }
 }

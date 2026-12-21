@@ -842,6 +842,10 @@
       "evidence": "Intrinsic graph title, axis names, units, ticks and the two source example values are part of the tracked SVG artwork; no external runtime callouts.",
       "sha256": "ad83586b314fb67a3b772853b96ba9d2739e09113803327efb844a00cb6f79ee",
       "archivedRuntimeLabels": []
+    },
+    "rx/local_c9_atom_8_2_classroom_models.webp": {
+      "sha256": "3e409c067805eb6b067b53c1022b17543c391cf2199a60d407bd547c6ed3ca40",
+      "reason": "Original AI-generated classroom models contain legible model-name plaques; preserve native art and suppress duplicate external arrow labels."
     }
   }
 }

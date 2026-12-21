@@ -227,7 +227,7 @@
 
 ### IX · Work, Energy, and Simple Machines (`c9_work_energy`) — 9 spreads · STUDENT
 
-*कार्य, ऊर्जा और सरल मशीनें* · NCERT Exploration IX · Ch 7 · pp 116-139 · figure grammar `machine` · formula `W = Fs   ·   P = W/t   ·   KE = ½mv²`
+*कार्य, ऊर्जा और सरल मशीनें* · NCERT Exploration IX · Ch 7 · pp 116-139 · Google Drive source iesc107.pdf · SHA-256 90171eb6b71ddb64de9fc33bbd813dc483a7a284d0a063134edb14ea3567bf38 · figure grammar `machine` · formula `W = Fs   ·   P = W/t   ·   ΔE = W`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|
@@ -239,11 +239,11 @@
 | 7.6 | Potential energy | स्थितिज ऊर्जा | assessed |
 | 7.7 | Conservation of mechanical energy | यांत्रिक ऊर्जा का संरक्षण | assessed |
 | 7.8 | Power and its unit | शक्ति और उसका मात्रक | assessed |
-| 7.9 | Pulley, inclined plane and lever | घिरनी, आनत तल और उत्तोलक | assessed |
+| 7.9 | Simple machines: pulley, inclined plane and lever | सरल मशीनें: घिरनी, आनत तल और उत्तोलक | assessed |
 
 ### IX · Journey Inside the Atom (`c9_atom`) — 12 spreads · STUDENT
 
-*परमाणु के भीतर की यात्रा* · NCERT Exploration IX · Ch 8 · pp 140-161 · figure grammar `molecule` · formula `Z = protons   ·   A = protons + neutrons`
+*परमाणु के भीतर की यात्रा* · NCERT Exploration IX · Ch 8 · pp 140-161 · Google Drive iesc108.pdf · Drive ID 1jta5FPGhDmDsqdRAzpzLvfdSTZY2wM7o · figure grammar `molecule` · formula `Z = protons   ·   A = protons + neutrons`
 
 | § | Topic / subtopic (EN) | हिंदी | status |
 |---|---|---|---|

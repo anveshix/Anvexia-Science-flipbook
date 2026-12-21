@@ -492,6 +492,7 @@
         "rx/c9_atom_8_1.webp"
       ],
       "8.2": [
+        "rx/local_c9_atom_8_2_classroom_models.webp",
         "rx/c9_atom_8_2.webp",
         "rx/cathode_canal_rays.webp"
       ],
@@ -500,6 +501,7 @@
         "rx/thomson_plum_pudding.webp"
       ],
       "8.2.2": [
+        "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp",
         "rx/c9_atom_8_4.webp",
         "rx/rutherford_vs_bohr.webp"
       ],
@@ -529,6 +531,7 @@
         "rx/chemical_bonding_lewis.webp"
       ],
       "8.9": [
+        "rx/local_c9_atom_8_9_hydrogen_isotopes.webp",
         "rx/isotopes_and_isobars.webp",
         "rx/c9_atom_8_9.webp"
       ]
@@ -1429,14 +1432,17 @@
     },
     "c9_work_energy": {
       "7.1": [
+        "rx/local_c9_work_energy_work_constant_force_cart.webp",
         "rx/c9_work_energy_7_1.webp",
         "rx/work_energy_theorem_cart.webp"
       ],
       "7.2": [
+        "rx/local_c9_work_energy_work_signs_goalkeeper.webp",
         "rx/c9_work_energy_7_2.webp",
         "rx/positive_negative_zero_work.webp"
       ],
       "7.3": [
+        "rx/local_c9_work_energy_work_energy_transfer_wickets.webp",
         "rx/c9_work_energy_7_3.webp",
         "rx/work_energy_theorem_cart.webp"
       ],
@@ -1461,6 +1467,7 @@
         "rx/mechanical_power_watt.webp"
       ],
       "7.9": [
+        "rx/local_c9_work_energy_source_fig_7_28.webp",
         "rx/c9_work_energy_7_9.webp",
         "rx/c9_work_energy_7_10.webp",
         "rx/simple_machines.webp"
@@ -1787,6 +1794,9 @@
     "rx/local_c10_sources_s_2.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
     "rx/local_c10_sustainable_m_2.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
     "rx/local_c10_sustainable_m_3.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. Source: src/local_illustrations.json; see CREDITS.md.",
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
+    "rx/local_c9_atom_8_2_classroom_models.webp": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": "Anvexia original AI teaching illustration · batch c9-atom-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_atom_batch_001_ai.json and CREDITS.md",
     "rx/local_c9_forces_6_10_inertia_mass.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
     "rx/local_c9_forces_6_13_momentum_collision.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-001 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_001_ai.json and CREDITS.md",
     "rx/local_c9_forces_6_14_spring_balance_measurement.webp": "Anvexia original AI teaching illustration · batch c9-forces-visual-batch-002 · authored from NCERT syllabus concepts without copying NCERT artwork · native 1672x941 PNG master and decoded-pixel-identical lossless VP8L · agent visual/anatomy screen PASS; scientific/teacher and owner approval PENDING · see authoring/c9_forces_batch_002_ai.json and CREDITS.md",
@@ -1827,6 +1837,10 @@
     "rx/local_c9_reproduction9_19_mother_health_pregnancy.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
     "rx/local_c9_reproduction9_20_two_timetables.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
     "rx/local_c9_reproduction9_21_contraception_and_sti.webp": "Original studio plate authored in-repo (tools/build_repro_plates.mjs) · Anvexia Class IX Ch 11 · 2026-11-24",
+    "rx/local_c9_work_energy_source_fig_7_28.webp": "NCERT Exploration IX, “Work, Energy, and Simple Machines,” Fig. 7.28 (printed p. 132), source iesc107.pdf in user-provided Google Drive; high-resolution raster crop, no upscaling; redistribution clearance is not certified. Source PDF SHA-256 90171eb6b71ddb64de9fc33bbd813dc483a7a284d0a063134edb14ea3567bf38.",
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated classroom cart and spring-balance illustration.",
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated cricket energy-transfer illustration.",
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": "AI-generated conceptual drafts created for Sci-flip; subject and language review pending. New Chapter 7 plate; native 1376×768 WebP; scientific/teacher and owner approval PENDING; original AI-generated goalkeeper illustration.",
     "rx/magnetic_field_lines--1.webp": "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md.",
     "rx/magnetic_field_lines--2.webp": "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md.",
     "rx/magnetic_field_lines.webp": "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. See CREDITS.md.",
@@ -3214,6 +3228,18 @@
       "en": "Three pins and a caveat that matters more than the diagram: roof, gutter and tank. Rain falling on a roof can be collected, gutters can carry the runoff to a tank, and stored rainwater is useful for many purposes. Read the third pin exactly as written, because it says drinking requires appropriate treatment and that this is not a guarantee; a.",
       "hi": "तीन चिह्न और एक चेतावनी जो चित्र से अधिक मायने रखती है: छत, गटर और टंकी। छत पर गिरता जल इकट्ठा किया जा सकता है, गटर उसे टंकी तक पहुँचा सकते हैं, और संचित वर्षाजल कई कामों में उपयोगी है। तीसरा चिह्न ठीक वैसे ही पढ़ें जैसे लिखा है, क्योंकि वह कहता है कि पीने के लिए उपयुक्त शोधन चाहिए और यह कोई।"
     },
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": {
+      "en": "Most alpha particles pass through; some deflect and very few return. This supports mostly empty atomic space and a tiny, dense, positive nucleus. A thicker foil raises the chance of close nuclear encounters, predicting more scattering. Paths are schematic, not measured or to scale.",
+      "hi": "अधिकांश अल्फ़ा कण निकलते हैं, कुछ मुड़ते हैं और बहुत कम लौटते हैं। यह परमाणु में अधिक रिक्त स्थान तथा छोटे, सघन, धनात्मक नाभिक का संकेत है। मोटी पन्नी में नाभिक के पास से गुजरने के अवसर बढ़ते हैं, इसलिए अधिक प्रकीर्णन का अनुमान है। पथ सांकेतिक हैं, मापे हुए या पैमाने के अनुसार नहीं।"
+    },
+    "rx/local_c9_atom_8_2_classroom_models.webp": {
+      "en": "Indian students compare Thomson’s embedded-electron sphere with Rutherford’s tiny-nucleus model. These are historical teaching models, not scale drawings; real atoms are not coloured spheres and electrons do not follow the metal hoops. Models change when evidence reveals their limits.",
+      "hi": "भारतीय विद्यार्थी थॉमसन के अंतःस्थापित इलेक्ट्रॉन वाले गोले और रदरफ़ोर्ड के छोटे नाभिक वाले प्रतिरूप की तुलना करते हैं। ये ऐतिहासिक शिक्षण प्रतिरूप हैं, पैमाने के चित्र नहीं; वास्तविक परमाणु रंगीन गोले नहीं और इलेक्ट्रॉन धातु के छल्लों पर नहीं चलते। प्रमाण सीमाएँ दिखाएँ तो प्रतिरूप बदलते हैं।"
+    },
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": {
+      "en": "All three have one proton, so Z = 1 and each neutral atom has one electron. Their neutron counts 0, 1 and 2 give A = 1, 2 and 3. Isotopes keep the same element identity but differ in mass; the drawing is schematic, not to scale. Their matching electron configuration gives similar chemistry.",
+      "hi": "तीनों में एक प्रोटॉन है, अतः Z = 1 और हर उदासीन परमाणु में एक इलेक्ट्रॉन है। इनके 0, 1 और 2 न्यूट्रॉन से A = 1, 2 और 3 मिलता है। समस्थानिकों का तत्व समान, द्रव्यमान अलग होता है; चित्र सांकेतिक है, पैमाने के अनुसार नहीं। समान इलेक्ट्रॉनिक विन्यास से रासायनिक व्यवहार भी मिलता-जुलता है।"
+    },
     "rx/local_c9_forces_6_10_inertia_mass.webp": {
       "en": "Two carts carry different added masses on the same horizontal track and are connected to spring balances. Use the scene to predict that for the same net force the cart with greater total mass has smaller acceleration, as expressed by a = F_net/m. A fair test should measure or control the net force, start both carts from rest, use the same track and compare repeated acceleration measurements. The pictured scales do not show readable values; this is not experimental data.",
       "hi": "दो ट्रॉलियों पर समान क्षैतिज रेल में अलग अतिरिक्त द्रव्यमान हैं और वे स्प्रिंग तुलाओं से जुड़ी हैं। दृश्य से अनुमान करें कि समान नेट बल पर अधिक कुल द्रव्यमान वाली ट्रॉली का त्वरण कम होगा, जैसा a = F_net/m बताता है। निष्पक्ष परीक्षण में नेट बल मापें या नियंत्रित करें, दोनों ट्रॉलियों को विराम से शुरू करें, समान रेल रखें और दोहराए त्वरण-मापन तुलना करें। चित्र की तुलाओं पर पढ़ने योग्य मान नहीं हैं; यह प्रयोगात्मक आँकड़ा नहीं है।"
@@ -3373,6 +3399,22 @@
     "rx/local_c9_reproduction9_21_contraception_and_sti.webp": {
       "en": "Four methods are drawn side by side because they do not do the same job, and the difference is the point. A condom is a physical barrier: it keeps sperm out of the vagina and it also keeps bacteria and viruses from passing between partners, so it is the only method here that prevents both pregnancy and infection. Hormonal pills.",
       "hi": "चार साधन साथ-साथ बनाए गए हैं क्योंकि वे एक ही काम नहीं करते, और यही अंतर मुख्य बात है। कंडोम भौतिक अवरोध है: यह शुक्राणुओं को योनि से बाहर रखता है और जीवाणुओं व विषाणुओं को भी एक साथी से दूसरे तक जाने से रोकता है, इसलिए इनमें यही एकमात्र साधन है जो गर्भावस्था और संक्रमण दोनों रोकता है। हॉर्मोनल गोलियाँ।"
+    },
+    "rx/local_c9_work_energy_source_fig_7_28.webp": {
+      "en": "Source figure 7.28 compares raising a load vertically with moving it along inclined planes. For the same height, a longer plane needs less effort over a greater distance in the ideal, friction-free model; the work is not reduced. Cropped from the user-provided NCERT Exploration IX source, printed p.132.",
+      "hi": "स्रोत चित्र 7.28 किसी भार को सीधा उठाने और आनत तलों पर ले जाने की तुलना करता है। समान ऊँचाई के लिए आदर्श, घर्षण-रहित मॉडल में लंबा तल कम प्रयास को अधिक दूरी पर लगाता है; कुल कार्य घटता नहीं। यह उपयोगकर्ता द्वारा दिए गए NCERT Exploration IX स्रोत, मुद्रित पृष्ठ 132 से काटकर लिया गया है।"
+    },
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": {
+      "en": "A student pulls a wheeled cart across a level tabletop with a spring balance. This qualitative scene links force and displacement: work by the pull is positive when the cart moves along the pull. The image contains no legible calibrated reading and is not measurement data. The student and laboratory are depicted in a contemporary Indian school setting.",
+      "hi": "एक विद्यार्थी स्प्रिंग बैलेंस से पहियों वाली गाड़ी को समतल मेज पर खींचता है। यह दृश्य बल और विस्थापन को जोड़ता है: खिंचाव की दिशा में गाड़ी चले तो उस बल का कार्य धनात्मक है। चित्र में कोई पढ़ने योग्य अंशांकित मान नहीं है; इसे मापन-आँकड़ा न मानें। गाड़ी को धीरे-धीरे खींचकर और अलग-अलग विस्थापन पर बल मापकर विद्यार्थी W = Fs की जाँच कर सकते हैं; यह चित्र स्वयं कोई संख्यात्मक परिणाम नहीं देता। विद्यार्थी और प्रयोगशाला को समकालीन भारतीय विद्यालय के परिवेश में दिखाया गया है।"
+    },
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": {
+      "en": "A cricket ball strikes wooden stumps. The ball can transfer energy to the stumps by doing work during the interaction, making them move. This is an illustrative instant, not a controlled experiment or a quantitative energy comparison. The ball and stumps exert forces on one another during contact; their movement is a qualitative sign of energy transfer. This image provides no measured speed, force, deformation or energy value. The match is shown on an Indian school cricket ground.",
+      "hi": "क्रिकेट गेंद लकड़ी के विकेटों से टकराती है। संपर्क के दौरान गेंद कार्य करके विकेटों को ऊर्जा दे सकती है और उन्हें गति में ला सकती है। यह सांकेतिक क्षण है, नियंत्रित प्रयोग या ऊर्जा की मात्रात्मक तुलना नहीं। टक्कर के दौरान गेंद और विकेट एक-दूसरे पर बल लगाते हैं; उसके बाद की गति ऊर्जा-स्थानांतरण का गुणात्मक संकेत है। इस चित्र से चाल, बल, विकृति या ऊर्जा का संख्यात्मक मान नहीं पढ़ा जा सकता। मैच भारतीय विद्यालय के क्रिकेट मैदान पर दिखाया गया है।"
+    },
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": {
+      "en": "A goalkeeper gives with the hands while catching a moving ball. During the stopping interval the force on the ball is opposite its displacement, so the work done by that force is negative. The photograph illustrates the interaction; it does not measure the force, stopping distance or energy. The scene is set on an Indian school sports ground.",
+      "hi": "चलती गेंद पकड़ते समय गोलकीपर हाथ पीछे लेती है। रुकने के अंतराल में गेंद पर बल उसके विस्थापन के विपरीत होता है, इसलिए उस बल का कार्य ऋणात्मक है। तस्वीर केवल उदाहरण दिखाती है; यह बल, रुकने की दूरी या ऊर्जा नहीं मापती। अधिक दूरी में हाथ पीछे ले जाने से गेंद को रोकने का समय बढ़ सकता है और औसत बल घट सकता है, पर बल का विस्थापन से विपरीत होना ऋणात्मक कार्य का मुख्य बिंदु है। चित्र कोई संख्यात्मक मापन नहीं है। दृश्य भारतीय विद्यालय के खेल-मैदान का है।"
     },
     "rx/magnetic_field_lines--1.webp": {
       "en": "Three pins and a draggable compass, which is the point: the field is not a place, it is a value at every place. Move the compass and its needle turns to lie along the local line, so a single picture holds many measurements. Note the naming, with the poles marked rather than north and south of the magnet alone, since a freely.",
@@ -21946,6 +21988,75 @@
         "y": 14
       }
     ],
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": [
+      {
+        "anchor_x": 150,
+        "anchor_y": 420,
+        "en": "Incoming α-particle beam",
+        "hi": "आने वाली α-कण पुंज",
+        "info_en": "A narrow beam of positively charged alpha particles.",
+        "info_hi": "धनावेशित अल्फ़ा कणों की संकरी किरण।"
+      },
+      {
+        "anchor_x": 800,
+        "anchor_y": 415,
+        "en": "Thin gold foil",
+        "hi": "पतली स्वर्ण-पन्नी",
+        "info_en": "The thin target; most alpha particles pass through.",
+        "info_hi": "पतला लक्ष्य; अधिकांश अल्फ़ा कण इससे निकलते हैं।"
+      },
+      {
+        "anchor_x": 1250,
+        "anchor_y": 375,
+        "en": "Most pass straight through",
+        "hi": "अधिकांश सीधे निकलते हैं",
+        "info_en": "Evidence that most of the atom is empty space.",
+        "info_hi": "परमाणु का अधिकांश भाग रिक्त होने का संकेत।"
+      },
+      {
+        "anchor_x": 560,
+        "anchor_y": 590,
+        "en": "Rare large-angle return",
+        "hi": "बहुत कम कण बड़े कोण से लौटते हैं",
+        "info_en": "Repulsion by the tiny, dense, positive nucleus explains rare sharp turns.",
+        "info_hi": "छोटे सघन धनात्मक नाभिक से प्रतिकर्षण तीखे मोड़ समझाता है।"
+      }
+    ],
+    "rx/local_c9_atom_8_2_classroom_models.webp": [],
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": [
+      {
+        "anchor_x": 270,
+        "anchor_y": 440,
+        "en": "Protium: 1p, 0n",
+        "hi": "प्रोटियम: 1p, 0n",
+        "info_en": "One proton, no neutron; a neutral atom has one electron.",
+        "info_hi": "एक प्रोटॉन, शून्य न्यूट्रॉन; उदासीन परमाणु में एक इलेक्ट्रॉन।"
+      },
+      {
+        "anchor_x": 785,
+        "anchor_y": 440,
+        "en": "Deuterium: 1p, 1n",
+        "hi": "ड्यूटेरियम: 1p, 1n",
+        "info_en": "Same Z as protium, one extra neutron.",
+        "info_hi": "प्रोटियम जैसा Z, एक अतिरिक्त न्यूट्रॉन।"
+      },
+      {
+        "anchor_x": 1300,
+        "anchor_y": 440,
+        "en": "Tritium: 1p, 2n",
+        "hi": "ट्रिटियम: 1p, 2n",
+        "info_en": "One proton, two neutrons; radioactive hydrogen isotope.",
+        "info_hi": "एक प्रोटॉन, दो न्यूट्रॉन; रेडियोऐक्टिव हाइड्रोजन समस्थानिक।"
+      },
+      {
+        "anchor_x": 270,
+        "anchor_y": 210,
+        "en": "One electron in each",
+        "hi": "हर परमाणु में एक इलेक्ट्रॉन",
+        "info_en": "Each neutral hydrogen isotope has one electron.",
+        "info_hi": "हर उदासीन हाइड्रोजन समस्थानिक में एक इलेक्ट्रॉन।"
+      }
+    ],
     "rx/local_c9_forces_6_10_inertia_mass.webp": [
       {
         "anchor_x": 1000,
@@ -23755,6 +23866,78 @@
         "w": 268,
         "x": 292,
         "y": 688
+      }
+    ],
+    "rx/local_c9_work_energy_source_fig_7_28.webp": [
+      {
+        "anchor_x": 1130,
+        "anchor_y": 340,
+        "en": "Longer, gentler ramp",
+        "hi": "लंबा, कम ढाल वाला आनत तल",
+        "info_en": "NCERT Figure 7.28(c) contrasts a longer ramp with a smaller required effort for the same height; the ideal relation assumes friction is ignored.",
+        "info_hi": "NCERT चित्र 7.28(c) समान ऊँचाई के लिए लंबे आनत तल पर कम प्रयास दिखाता है; आदर्श संबंध में घर्षण की उपेक्षा की जाती है।"
+      },
+      {
+        "anchor_x": 1040,
+        "anchor_y": 510,
+        "en": "Effort along the plane",
+        "hi": "तल के अनुदिश प्रयास",
+        "info_en": "The applied effort acts along the inclined plane; increasing path length trades force for distance rather than reducing ideal work.",
+        "info_hi": "लगाया गया प्रयास आनत तल के अनुदिश है; पथ लंबा करने से बल के बदले दूरी बढ़ती है, आदर्श कार्य कम नहीं होता।"
+      }
+    ],
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": [
+      {
+        "anchor_x": 303,
+        "anchor_y": 610,
+        "en": "Wheeled cart",
+        "hi": "पहियों वाली गाड़ी",
+        "info_en": "The cart moves along the tabletop while the spring balance applies a horizontal pull; the scene is illustrative and does not show a calibrated force reading.",
+        "info_hi": "स्प्रिंग बैलेंस के क्षैतिज खिंचाव के साथ गाड़ी मेज पर चलती है; यह सांकेतिक दृश्य है और इसमें अंशांकित बल-पाठ नहीं दिखता।"
+      },
+      {
+        "anchor_x": 669,
+        "anchor_y": 575,
+        "en": "Spring balance",
+        "hi": "स्प्रिंग बैलेंस",
+        "info_en": "The spring balance measures the applied pull. Work by that pull depends on displacement in its direction; no numerical measurement is asserted here.",
+        "info_hi": "स्प्रिंग बैलेंस लगाया गया खिंचाव मापता है। इस बल का कार्य उसकी दिशा में विस्थापन पर निर्भर करता है; यहाँ कोई संख्यात्मक माप नहीं दिया गया है।"
+      }
+    ],
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": [
+      {
+        "anchor_x": 699,
+        "anchor_y": 435,
+        "en": "Cricket ball",
+        "hi": "क्रिकेट गेंद",
+        "info_en": "The moving ball transfers energy to the stumps during impact; the photograph is illustrative, not a measured experiment.",
+        "info_hi": "टक्कर के समय चलती गेंद विकेटों को ऊर्जा देती है; तस्वीर सांकेतिक है, मापा गया प्रयोग नहीं।"
+      },
+      {
+        "anchor_x": 713,
+        "anchor_y": 390,
+        "en": "Stumps",
+        "hi": "विकेट",
+        "info_en": "The struck stumps begin to move, showing the receiving object in an energy transfer.",
+        "info_hi": "टकराए हुए विकेट हिलने लगते हैं, जिससे ऊर्जा पाने वाली वस्तु दिखाई देती है।"
+      }
+    ],
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": [
+      {
+        "anchor_x": 718,
+        "anchor_y": 390,
+        "en": "Catching hands",
+        "hi": "गेंद थामते हाथ",
+        "info_en": "The goalkeeper gives way while stopping the ball, illustrating how a stopping force acts during displacement; no force or distance is measured.",
+        "info_hi": "गेंद रोकते समय गोलकीपर हाथ पीछे लेती है; यह विस्थापन के दौरान रुकाने वाले बल का उदाहरण है। बल या दूरी का मापन नहीं दिखाया गया है।"
+      },
+      {
+        "anchor_x": 806,
+        "anchor_y": 405,
+        "en": "Moving ball",
+        "hi": "गतिमान गेंद",
+        "info_en": "The ball is being caught. The force exerted by the hands opposes the ball's motion while it is brought to rest.",
+        "info_hi": "गेंद पकड़ी जा रही है। उसे विराम तक लाते समय हाथों का बल गेंद की गति के विपरीत होता है।"
       }
     ],
     "rx/magnetic_field_lines--1.webp": [
@@ -29848,7 +30031,7 @@
       "NCERT Exploration Grade 9 Science Ch. 3 pp. 28-47 — verified Drive PDF (authoring/tissues_source/pdf_verification.json)",
       "36 historical Tissues NCERT mirror records; extracted files deleted and source/page/right-status evidence retained as text in authoring/tissues_source/asset_sources.json and license_verification.json"
     ],
-    "visualPolicy": "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate curated subject mapping and bilingual roles. Across all batches: 73 accepted AI candidates (including thirteen Chapter 5 mixtures and thirteen Chapter 6 forces Indian-context Class IX mixtures plates), 19 tracked SVG candidates plus one SVG-derived raster graph, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed legacy Tissues plates. Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ",
+    "visualPolicy": "Cell visual direction protected by qa/plate_quality_baseline.json; Tissues and Exploration use per-plate curated subject mapping and bilingual roles. Across all batches: 76 accepted AI candidates (including thirteen Chapter 5 mixtures, thirteen Chapter 6 forces and three Chapter 8 atom Indian-context Class IX teaching plates), 19 tracked SVG candidates plus one SVG-derived raster graph, 12 rejected visual-upgrade/Tissues holds, one diagrammatic-scope deferral and seven reviewed legacy Tissues plates. Retired/withheld media are absent from the runtime store; text-only provenance and rights statuses remain. ",
     "originalBatches": [
       "authoring/tissues_reference_batch1.json",
       "authoring/tissues_reference_batch2.json",
@@ -29865,7 +30048,8 @@
       "authoring/c9_mixtures_batch_002_ai.json",
       "authoring/c9_mixtures_graph_batch.json",
       "authoring/c9_forces_batch_001_ai.json",
-      "authoring/c9_forces_batch_002_ai.json"
+      "authoring/c9_forces_batch_002_ai.json",
+      "authoring/c9_atom_batch_001_ai.json"
     ],
     "c9ForcesBatch002": "authoring/c9_forces_batch_002_ai.json; annotations: authoring/c9_forces_batch_002_annotations.json; mapped to source-matched sections 6.14–6.23."
   },
@@ -33843,6 +34027,75 @@
       "prelabeled": false,
       "labelMode": "external-arrows-v1"
     },
+    "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-atom-visual-batch-001",
+      "subject": "gold_foil_scattering",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_atom_batch_001/gold_foil_scattering.png",
+      "sourceMasterSha256": "4ae7251e7f8eebe023427fc26e8a113e6e4a39ec2ebcb1ca3c4af903b55e2241",
+      "decodedRgbSha256": "ffe7eda5c9c9375350169fd66d9da3950286a33ada2a7d7dc2895f5d0114eaeb",
+      "decodedRgbaSha256": "4a46021ed58cd2aa3bd765ea6eb13eb2705b3c5b054d4b1b45d25aa4ff68fd63",
+      "detailProfile": "textured-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_atom_8_2_classroom_models.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": true,
+      "labelMode": "printed-on-art",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-atom-visual-batch-001",
+      "subject": "indian_atom_models_classroom",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_atom_batch_001/indian_atom_models_classroom.png",
+      "sourceMasterSha256": "f192d8e402b5bb07137d5daffa527410957e2578bff6d910221b05c5ad4da95a",
+      "decodedRgbSha256": "1bb3d6ef7f295452a0cf29a2a0884faed3bad12f33c74c90dd7b04f9b0434c2d",
+      "decodedRgbaSha256": "a48028ed796eb7308722ecea91308e34a3bc1d27d68d41c27e14f0c67b83864b",
+      "detailProfile": "photorealistic-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
+    "rx/local_c9_atom_8_9_hydrogen_isotopes.webp": {
+      "width": 1672,
+      "height": 941,
+      "format": "webp",
+      "labelWidth": 1672,
+      "labelHeight": 941,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1",
+      "allowUpscale": false,
+      "upscaled": false,
+      "genuine8K": false,
+      "qualityClass": "cell-direction-original-candidate",
+      "qualityBatch": "c9-atom-visual-batch-001",
+      "subject": "isotopes_nucleus_comparison",
+      "sourceKind": "local-png",
+      "sourceMaster": "assets/2d/gen/c9_atom_batch_001/isotopes_nucleus_comparison.png",
+      "sourceMasterSha256": "02406ae9a8e20aa3ff310c4ba3b37bb519d267f31d2730b77f0d4b19db5872eb",
+      "decodedRgbSha256": "ff118915fffc760936115b57f7f39d955b7dd50a49a75c37485e9729ec908d3a",
+      "decodedRgbaSha256": "90b90b00ec5167652b3d1c1373a8b63a0065be68edf9abb5a4c211abf4766f49",
+      "detailProfile": "textured-generated-v1",
+      "scientificApproval": "PENDING",
+      "ownerApproval": "PENDING"
+    },
     "rx/local_c9_forces_6_10_inertia_mass.webp": {
       "width": 1672,
       "height": 941,
@@ -34437,6 +34690,42 @@
       "height": 768,
       "format": "webp",
       "labelWidth": 1408,
+      "labelHeight": 768,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_work_energy_source_fig_7_28.webp": {
+      "width": 1408,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1408,
+      "labelHeight": 768,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_work_energy_work_constant_force_cart.webp": {
+      "width": 1376,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1376,
+      "labelHeight": 768,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_work_energy_work_energy_transfer_wickets.webp": {
+      "width": 1376,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1376,
+      "labelHeight": 768,
+      "prelabeled": false,
+      "labelMode": "external-arrows-v1"
+    },
+    "rx/local_c9_work_energy_work_signs_goalkeeper.webp": {
+      "width": 1376,
+      "height": 768,
+      "format": "webp",
+      "labelWidth": 1376,
       "labelHeight": 768,
       "prelabeled": false,
       "labelMode": "external-arrows-v1"

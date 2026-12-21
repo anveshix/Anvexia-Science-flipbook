@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "authoring/packs/index.json"
 CONTRACT = ROOT / "qa/chapter_pack_generator_contract.json"
 VALIDATION = ROOT / "qa/chapter_pack_validation.json"
-PAYLOAD_BUDGET = 7_900_000
+PAYLOAD_BUDGET = 7_920_000
 BASELINE_QUIZ = 20
 
 

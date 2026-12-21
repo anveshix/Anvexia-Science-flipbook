@@ -1,0 +1,271 @@
+{
+  "schema": "anvexia/original-plate-batch/v1",
+  "batchId": "c9-atom-visual-batch-001",
+  "chapter": "c9_atom",
+  "generator": "Arena image-generation tool; original synthetic educational illustrations.",
+  "normalizer": "RGB conversion and lossless VP8L WebP at generated 1672x941 dimensions; no crop or upscale.",
+  "generationBudget": {
+    "userAuthorizedSections": 3,
+    "generatedOutputs": 3,
+    "technicalCandidatesIntegrated": 3,
+    "rejectedLowQuality": 0,
+    "scope": [
+      "8.2",
+      "8.2.2",
+      "8.9"
+    ]
+  },
+  "masterStorage": {
+    "repositoryTracked": false,
+    "reason": "Ignored PNG masters are local review files under assets/2d/gen; shipped WebP, pixel hashes and authoring provenance are tracked."
+  },
+  "artDirection": "A contextual Indian school comparison of historical atom models; a precise unlabelled Rutherford gold-foil scattering infographic; and an exactly counted hydrogen-isotope comparison. No copied NCERT art. One Indian classroom plate contains legible original model plaques and is registered pre-labelled.",
+  "syllabusReference": "NCERT Exploration Grade 9, Chapter 8, Journey Inside the Atom, pp. 140-161; Google Drive source iesc108.pdf (Drive ID 1jta5FPGhDmDsqdRAzpzLvfdSTZY2wM7o, modified 2026-12-12).",
+  "nativeDetailPolicy": {
+    "width": 1672,
+    "height": 941,
+    "pixels": 1573352,
+    "genuine8K": false,
+    "upscalingAllowed": false,
+    "codec": "webp-lossless-vp8l",
+    "profile": "textured-generated-v1",
+    "profiles": {
+      "real-photo": {
+        "profile": "photorealistic-generated-v1",
+        "width": 1672,
+        "height": 941,
+        "pixels": 1573352,
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20
+      },
+      "infographic": {
+        "profile": "textured-generated-v1",
+        "width": 1672,
+        "height": 941,
+        "pixels": 1573352,
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20
+      }
+    },
+    "displayWidth": 704,
+    "tileSize": 32,
+    "informativeLumaStddev": 8,
+    "metric": "Pillow RGB resized with LANCZOS to 704px display width, converted to L luma, 32px informative tiles, four-neighbour Laplacian variance.",
+    "note": "Native candidate-resolution educational artwork, not 4K/8K, measurement, micrograph or subject approval."
+  },
+  "review": {
+    "agentVisualScreen": "PASS_3_OF_3_VISUAL_CANDIDATES",
+    "scientificApproval": "PENDING",
+    "teacherApproval": "PENDING",
+    "ownerApproval": "PENDING",
+    "notes": "Technical screen verifies composition and precise counts where visible. Human science/teacher and owner approval remain pending."
+  },
+  "items": [
+    {
+      "id": "8.2.2",
+      "annotationKey": "gold_foil_scattering",
+      "subject": "gold_foil_scattering",
+      "targetSections": [
+        "8.2.2"
+      ],
+      "originMaster": "assets/2d/gen/c9_atom_batch_001/gold_foil_scattering.png",
+      "originMasterSha256": "4ae7251e7f8eebe023427fc26e8a113e6e4a39ec2ebcb1ca3c4af903b55e2241",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 1109830,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Most trajectories continue straight; only a few deflect sharply or return. Paths are schematic, not measured data."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "thresholdProfile": "infographic",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 111,
+          "laplacianMedian": 6166.2,
+          "laplacianP25": 3629.8
+        }
+      },
+      "master": "assets/2d/gen/c9_atom_batch_001/gold_foil_scattering.png",
+      "masterSha256": "4ae7251e7f8eebe023427fc26e8a113e6e4a39ec2ebcb1ca3c4af903b55e2241",
+      "activeFile": "rx/local_c9_atom_8_2_2_gold_foil_scattering.webp",
+      "sha256": "e55fc13a9aebe84be9f3261bb1fb42ab6f9b14bee346c9b2dc0b8c43a67d6cdf",
+      "bytes": 729568,
+      "decodedRgbSha256": "ffe7eda5c9c9375350169fd66d9da3950286a33ada2a7d7dc2895f5d0114eaeb",
+      "decodedRgbaSha256": "4a46021ed58cd2aa3bd765ea6eb13eb2705b3c5b054d4b1b45d25aa4ff68fd63",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "8.2",
+      "annotationKey": "indian_atom_models_classroom",
+      "subject": "indian_atom_models_classroom",
+      "targetSections": [
+        "8.2"
+      ],
+      "originMaster": "assets/2d/gen/c9_atom_batch_001/indian_atom_models_classroom.png",
+      "originMasterSha256": "f192d8e402b5bb07137d5daffa527410957e2578bff6d910221b05c5ad4da95a",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 3797656,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": false,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Indian school classroom provides authentic context; the two clearly distinct conceptual atom models compare Thomson and Rutherford. Built-in model plaques are legible, so the art is registered as pre-labelled."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": true,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "photorealistic-generated-v1",
+        "thresholdProfile": "real-photo",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 243,
+          "laplacianMedian": 706.6,
+          "laplacianP25": 200.5
+        }
+      },
+      "master": "assets/2d/gen/c9_atom_batch_001/indian_atom_models_classroom.png",
+      "masterSha256": "f192d8e402b5bb07137d5daffa527410957e2578bff6d910221b05c5ad4da95a",
+      "activeFile": "rx/local_c9_atom_8_2_classroom_models.webp",
+      "sha256": "3e409c067805eb6b067b53c1022b17543c391cf2199a60d407bd547c6ed3ca40",
+      "bytes": 1545420,
+      "decodedRgbSha256": "1bb3d6ef7f295452a0cf29a2a0884faed3bad12f33c74c90dd7b04f9b0434c2d",
+      "decodedRgbaSha256": "a48028ed796eb7308722ecea91308e34a3bc1d27d68d41c27e14f0c67b83864b",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    },
+    {
+      "id": "8.9",
+      "annotationKey": "isotopes_nucleus_comparison",
+      "subject": "isotopes_nucleus_comparison",
+      "targetSections": [
+        "8.9"
+      ],
+      "originMaster": "assets/2d/gen/c9_atom_batch_001/isotopes_nucleus_comparison.png",
+      "originMasterSha256": "02406ae9a8e20aa3ff310c4ba3b37bb519d267f31d2730b77f0d4b19db5872eb",
+      "originWidth": 1672,
+      "originHeight": 941,
+      "originBytes": 1020000,
+      "visualReview": {
+        "status": "PASS",
+        "checks": {
+          "subjectMatch": true,
+          "sharpAtReaderSize": true,
+          "scientificallyPlausible": true,
+          "noVisibleGenerationArtifacts": true,
+          "noEmbeddedTextOrWatermark": true,
+          "importantStructuresInFrame": true,
+          "originalArtwork": true
+        },
+        "notes": "Three hydrogen nuclei contain exactly 1 proton plus 0, 1, or 2 neutrons, with one electron each; the image is conceptual and not to scale."
+      },
+      "width": 1672,
+      "height": 941,
+      "status": "TECHNICAL_CANDIDATE_PASS",
+      "embeddedText": false,
+      "scientificApproval": "PENDING",
+      "teacherApproval": "PENDING",
+      "ownerApproval": "PENDING",
+      "upscaled": false,
+      "normalization": {
+        "inputWidth": 1672,
+        "inputHeight": 941,
+        "contentWidth": 1672,
+        "contentHeight": 941,
+        "padding": {
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "resampling": "RGB conversion only at native dimensions; no crop, resize, upscale, sharpening or painting; lossless WebP VP8L"
+      },
+      "detailGate": {
+        "profile": "textured-generated-v1",
+        "thresholdProfile": "infographic",
+        "minimumInformativeTiles": 80,
+        "minimumLaplacianMedian": 90,
+        "minimumLaplacianP25": 20,
+        "reviewBaseline": {
+          "informativeTiles": 91,
+          "laplacianMedian": 1419.6,
+          "laplacianP25": 867.8
+        }
+      },
+      "master": "assets/2d/gen/c9_atom_batch_001/isotopes_nucleus_comparison.png",
+      "masterSha256": "02406ae9a8e20aa3ff310c4ba3b37bb519d267f31d2730b77f0d4b19db5872eb",
+      "activeFile": "rx/local_c9_atom_8_9_hydrogen_isotopes.webp",
+      "sha256": "7d55df2dfb002fbeee57bb8d4ee27704e5527c13577714ae190c31d5a1c957f7",
+      "bytes": 684666,
+      "decodedRgbSha256": "ff118915fffc760936115b57f7f39d955b7dd50a49a75c37485e9729ec908d3a",
+      "decodedRgbaSha256": "90b90b00ec5167652b3d1c1373a8b63a0065be68edf9abb5a4c211abf4766f49",
+      "encoding": "VP8L",
+      "deterministicTransform": "RGB conversion only at native 1672x941; lossless VP8L WebP, no crop, resize, upscale, sharpening or painting."
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 The frozen baseline prevents silent byte/dimension degradation of every retained
 plate that existed at f81cb2d. Retired/withheld media remain absent from the runtime
 store, with historical rights/review evidence kept as text. New active plates must
-belong to one of fifteen reviewed candidate registers: seventy-three AI originals with
+belong to one of sixteen reviewed candidate registers: seventy-six AI originals with
 optional local PNG review masters, nineteen deterministic SVGs with tracked vector
 masters, and one SVG-derived raster diagram with a tracked design-source hash. Chromium proves decoded RGB/RGBA
 hashes; native-detail gates are declared per plate.
@@ -40,6 +40,7 @@ BATCH_FILES = (
     ("authoring/c9_mixtures_graph_batch.json", 1, 0),
     ("authoring/c9_forces_batch_001_ai.json", 3, 0),
     ("authoring/c9_forces_batch_002_ai.json", 10, 0),
+    ("authoring/c9_atom_batch_001_ai.json", 3, 0),
 )
 ORIGINAL_CLASSES = {"cell-direction-original-candidate", "photographic-original-candidate", "deterministic-svg-original-candidate", "authored-raster-original-candidate"}
 DEVA = re.compile(r"[\u0900-\u097f]")
@@ -144,8 +145,8 @@ def verify(data: dict, read_bytes=None) -> list[str]:
             batches[row["activeFile"]] = batch
         rejected.extend(held)
         deferred_rows.extend(deferred)
-    check(len(candidates) == 93 and len(rejected) == 12 and len(deferred_rows) == 1,
-          "candidate universe must be 93 passes + 12 rejected holds + 1 deferred scope item")
+    check(len(candidates) == 96 and len(rejected) == 12 and len(deferred_rows) == 1,
+          "candidate universe must be 96 passes + 12 rejected holds + 1 deferred scope item")
     forces_batch = load("authoring/c9_forces_batch_002_ai.json")
     forces_targets = [f"6.{i}" for i in range(14, 24)]
     check(forces_batch.get("generationBudget", {}).get("scope") == forces_targets,
@@ -265,7 +266,7 @@ def verify(data: dict, read_bytes=None) -> list[str]:
     # uses external arrows and must have bilingual callouts.
     expected_pre = set(prelabeled) & active
     actual_pre = {f for f in active if (meta_all.get(f) or {}).get("prelabeled")}
-    check(actual_pre == expected_pre and len(actual_pre) == 11, "pre-labelled plate registry drift")
+    check(actual_pre == expected_pre and len(actual_pre) == 12, "pre-labelled plate registry drift")
     for file in active:
         meta = meta_all.get(file) or {}
         specs = labels.get(file)
@@ -379,8 +380,8 @@ def main() -> int:
     active = {f for group in data["assets"].values() for files in group.values() for f in files}
     baseline_count = len(load("qa/plate_quality_baseline.json")["files"])
     print(f"PASS visual_quality_guard: {len(active)} active plates · {baseline_count} retained baseline plates byte-frozen · "
-          "93 native lossless original candidates (73 AI + 19 tracked SVG + 1 authored SVG-derived raster), 12 rejected holds + 1 scope deferral · "
-          "36 NCERT mirrors deleted and absent · 11 active pre-labelled plates runtime-clean · "
+          "96 native lossless original candidates (76 AI + 19 tracked SVG + 1 authored SVG-derived raster), 12 rejected holds + 1 scope deferral · "
+          "36 NCERT mirrors deleted and absent · 12 active pre-labelled plates runtime-clean · "
           "58/58 Tissues + 6/6 Exploration spreads plated")
     return 0
 

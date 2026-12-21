@@ -1,5 +1,17 @@
 # Realistic 2D draft integration — main local app
 
+## Current status — 2026-12-20, Chapters 7–8 source integration
+
+Chapter 7 was cross-checked against the user-provided Google Drive source `iesc107.pdf` (NCERT *Exploration: Grade 9*, Chapter 7, printed pp. 116–139). The existing nine bilingual reader spreads were retained and source-checked; the simple-machines spread was expanded with the fixed-pulley, incline, ramp calculation (30/40/50 cm; MA ≈ 1.67), lever balance rule and three lever classes. The chapter lab was corrected to dimensionally valid controls/readouts: `W=Fs`, `P=W/t`, and energy transferred `ΔE=W` for the displayed parallel-force case.
+
+Chapter 8, “Journey Inside the Atom,” was also cross-checked against Google Drive `iesc108.pdf` (printed pp. 140–161). Bilingual lesson text now includes additional worked checks for Rutherford-scattering evidence, chlorine-37 particle counts, argon shell filling, valency versus combining capacity, and isotope/isobar distinctions. Three original high-resolution (1672×941) images are integrated: an Indian school comparison of Thomson/Rutherford models, an annotated Rutherford gold-foil scattering infographic, and an exact-count hydrogen-isotope comparison. The classroom model’s visible plaques are registered as pre-labelled; the other two visuals use bilingual external callouts. All figures state their conceptual/non-scale limits where relevant. See `authoring/c9_atom_source_notes.md`.
+
+Chapter 7’s four new plates remain in the reader: original Indian-context cart/spring-balance, goalkeeper-catching and cricket-ball/wickets scenes, plus the separately attributed NCERT Fig. 7.28 crop (printed p. 132). Those generated visuals are native 1376×768; the sourced figure crop is 1408×768. Its distribution rights remain **NOT CERTIFIED**. Scientific/teacher and owner approval for the generated visuals remains **PENDING**; technical image QA is not human approval.
+
+Verified totals: **475 active plates / 629 placements / 389 plated sections / 2,141 bilingual labels**. Build and publish pass; HTML is **7,917,835 bytes / 7,920,000-byte current budget**, has 0 external references, and ZIP SHA-256 is `f5ca05f372208c2a97b93451b305674422ec3fd44166ac83281e73b4efb37606`. Full `PYTHONPATH=/tmp/anvexia-pdfimg npm run qa` passed; browser-only checks were skipped because Playwright is not installed. The default-environment `npm run qa` stopped when `qa/import_realistic_plates.py` could not import Pillow; installing Pillow under `/tmp` and setting `PYTHONPATH` enabled the complete pass.
+
+Older entries below are historical unless explicitly marked as current.
+
 ## Current state (2026-11-24)
 
 - **388/388 placed plates** have a bilingual reading; **288/288 sections** show one.
