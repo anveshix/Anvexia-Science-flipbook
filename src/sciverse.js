@@ -467,7 +467,7 @@ const SCIVERSE = (function () {
             ${hero ? `<div class="svf-map-hero">${hero}</div>` : ""}
             <div class="svf-map-root-copy">
               <span class="svf-map-root-label">${esc(BI("THE BIG IDEA", "मुख्य विचार"))}</span>
-              <div class="svf-map-root-title"><span class="svf-map-cell-orbit" aria-hidden="true"><i></i><i></i><i></i></span><strong>${EV.lang === "both" ? BX(map.root, map.rootHi) : esc(BI(map.root, map.rootHi))}</strong></div>
+              <div class="svf-map-root-title"><span class="svf-map-root-mark" aria-hidden="true">✦</span><strong>${EV.lang === "both" ? BX(map.root, map.rootHi) : esc(BI(map.root, map.rootHi))}</strong></div>
               <p>${EV.lang === "both" ? BX(map.rootNote, map.rootNoteHi) : esc(BI(map.rootNote, map.rootNoteHi))}</p>
             </div>
           </div>
