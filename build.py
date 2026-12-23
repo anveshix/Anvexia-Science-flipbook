@@ -230,7 +230,18 @@ def main():
     # Actual pixel dimensions, independent authored label dimensions and paper
     # treatment travel with the manifest. This keeps portrait/strip PNG/JPEG
     # plates exact in the DOM, flipbook, zoom and turning-leaf canvas alike.
-    raw_meta = json.dumps(realistic.get("plateMeta", {}), ensure_ascii=False,
+    # Keep provenance and QA-only fields in the authoring manifest; the reader
+    # receives only plate properties it consumes at runtime.
+    runtime_meta_fields = (
+        "width", "height", "labelWidth", "labelHeight", "format",
+        "background", "prelabeled", "allowUpscale", "labelMode",
+        "qualityClass", "genuine8K", "subject",
+    )
+    runtime_meta = {
+        file: {key: value[key] for key in runtime_meta_fields if key in value}
+        for file, value in realistic.get("plateMeta", {}).items()
+    }
+    raw_meta = json.dumps(runtime_meta, ensure_ascii=False,
                           separators=(",", ":"), sort_keys=True).encode("utf-8")
     b64_meta = base64.b64encode(zlib.compress(raw_meta, 9)).decode("ascii")
     meta_decoder = (
