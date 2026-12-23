@@ -226,6 +226,132 @@ const report = vm.runInContext(`
     if (!window.EV_2D_ONLY) throw new Error("2D must be the default; ?mode=3d is the QA escape hatch");
     SCIVERSE.closeFlipbook();
 
+    // Chapter-end synthesis map: source-aligned topics, chapter-end placement,
+    // bilingual labels, and jump targets must all survive the generated bundle.
+    const cellWorld = getWorld("c9_cell");
+    const cellMap = window.EV_CHAPTER_MINDMAPS && window.EV_CHAPTER_MINDMAPS.c9_cell;
+    if (!cellMap || cellMap.branches.length !== 5) throw new Error("Cell mind map missing its five reviewed topic branches");
+    const mapNodes = cellMap.branches.flatMap(b => b.nodes);
+    if (mapNodes.length !== 21 || mapNodes.some(n => !n.hi || !n.en || !n.section || !Number.isInteger(n.spread) ||
+        !cellWorld.spreads[n.spread] || !cellWorld.spreads[n.spread].title.startsWith(n.en))) {
+      throw new Error("Cell mind-map nodes must be bilingual and match their linked chapter spreads");
+    }
+    const OriginalPageFlip = window.PageFlip;
+    let mindMapStartPage = null;
+    window.PageFlip = function (...args) {
+      mindMapStartPage = args[1] && args[1].startPage;
+      return new OriginalPageFlip(...args);
+    };
+    SCIVERSE.openFlipbook("c9_cell", "mindmap");
+    window.PageFlip = OriginalPageFlip;
+    const expectedMindMapPage = 3 + cellWorld.spreads.length * 2 + Math.ceil(cellWorld.spreads.length / 5);
+    if (mindMapStartPage !== expectedMindMapPage) throw new Error("Mind-map navigation started at " + mindMapStartPage + ", expected " + expectedMindMapPage);
+    const cellFlipHtml = document.getElementById("svFlipBook").innerHTML;
+    const mapStart = cellFlipHtml.indexOf('data-svf-mindmap="c9_cell"');
+    const backStart = cellFlipHtml.indexOf('class="svf-page svf-cover svf-back');
+    if (mapStart < 0 || backStart < 0 || mapStart > backStart ||
+        cellFlipHtml.indexOf('class="svf-page svf-qpage') < 0 ||
+        cellFlipHtml.indexOf('class="svf-page svf-qpage') > mapStart) {
+      throw new Error("Cell mind map must appear after chapter questions and before the back cover");
+    }
+    if ((cellFlipHtml.match(/class="svf-map-node svf-interactive"/g) || []).length !== 21 ||
+        !cellFlipHtml.includes('data-svf-goto="20"') || !cellFlipHtml.includes("data-svf-goto-map")) {
+      throw new Error("Cell mind map is missing chapter-spread or contents-page navigation links");
+    }
+    SCIVERSE.closeFlipbook();
+
+    // The next reviewed chapter batch: Tissues.
+    const tissueWorld = getWorld("c9_tissues");
+    const tissueMap = window.EV_CHAPTER_MINDMAPS && window.EV_CHAPTER_MINDMAPS.c9_tissues;
+    if (!tissueMap || tissueMap.branches.length !== 6) throw new Error("Tissues mind map missing its six thematic branches");
+    const tissueNodes = tissueMap.branches.flatMap(b => b.nodes);
+    if (tissueNodes.length !== 31 || tissueWorld.spreads.length !== 58 || tissueNodes.some(n =>
+        !n.en || !n.hi || !Number.isInteger(n.spread) || !tissueWorld.spreads[n.spread] ||
+        tissueWorld.spreads[n.spread].section !== n.section)) {
+      throw new Error("Tissues mind-map nodes must be bilingual and target their matching source sections");
+    }
+    let tissueMapStartPage = null;
+    window.PageFlip = function (...args) {
+      tissueMapStartPage = args[1] && args[1].startPage;
+      return new OriginalPageFlip(...args);
+    };
+    SCIVERSE.openFlipbook("c9_tissues", "mindmap");
+    window.PageFlip = OriginalPageFlip;
+    const expectedTissueMapPage = 3 + tissueWorld.spreads.length * 2 + Math.ceil(tissueWorld.spreads.length / 5);
+    if (tissueMapStartPage !== expectedTissueMapPage) throw new Error("Tissues mind-map navigation started at " + tissueMapStartPage + ", expected " + expectedTissueMapPage);
+    const tissueFlipHtml = document.getElementById("svFlipBook").innerHTML;
+    const tissueMapStart = tissueFlipHtml.indexOf('data-svf-mindmap="c9_tissues"');
+    const tissueBackStart = tissueFlipHtml.indexOf('class="svf-page svf-cover svf-back');
+    if (tissueMapStart < 0 || tissueBackStart < 0 || tissueMapStart > tissueBackStart ||
+        tissueFlipHtml.indexOf('class="svf-page svf-qpage') > tissueMapStart ||
+        (tissueFlipHtml.match(/class="svf-map-node svf-interactive"/g) || []).length !== 31 ||
+        !tissueFlipHtml.includes('data-svf-goto="47"')) {
+      throw new Error("Tissues mind map is misplaced or missing its spread links");
+    }
+    SCIVERSE.closeFlipbook();
+
+    // Chapter 4 Motion: every spread has a source-grounded bilingual map target.
+    const motionWorld = getWorld("c9_motion");
+    const motionMap = window.EV_CHAPTER_MINDMAPS && window.EV_CHAPTER_MINDMAPS.c9_motion;
+    if (!motionMap || motionMap.branches.length !== 5) throw new Error("Motion mind map missing its five conceptual stages");
+    const motionNodes = motionMap.branches.flatMap(b => b.nodes);
+    const motionTargets = motionNodes.map(n => n.spread).sort((a, b) => a - b);
+    if (motionNodes.length !== 25 || motionWorld.spreads.length !== 25 ||
+        motionNodes.some(n => !n.en || !n.hi || !Number.isInteger(n.spread) || !motionWorld.spreads[n.spread] ||
+          motionWorld.spreads[n.spread].section !== n.section) || motionTargets.some((n, i) => n !== i)) {
+      throw new Error("Motion mind-map nodes must be bilingual and cover each matching chapter spread exactly once");
+    }
+    let motionMapStartPage = null;
+    window.PageFlip = function (...args) {
+      motionMapStartPage = args[1] && args[1].startPage;
+      return new OriginalPageFlip(...args);
+    };
+    SCIVERSE.openFlipbook("c9_motion", "mindmap");
+    window.PageFlip = OriginalPageFlip;
+    const expectedMotionMapPage = 3 + motionWorld.spreads.length * 2 + Math.ceil(motionWorld.spreads.length / 5);
+    if (motionMapStartPage !== expectedMotionMapPage) throw new Error("Motion mind-map navigation started at " + motionMapStartPage + ", expected " + expectedMotionMapPage);
+    const motionFlipHtml = document.getElementById("svFlipBook").innerHTML;
+    const motionMapStart = motionFlipHtml.indexOf('data-svf-mindmap="c9_motion"');
+    const motionBackStart = motionFlipHtml.indexOf('class="svf-page svf-cover svf-back');
+    if (motionMapStart < 0 || motionBackStart < 0 || motionMapStart > motionBackStart ||
+        motionFlipHtml.indexOf('class="svf-page svf-qpage') > motionMapStart ||
+        (motionFlipHtml.match(/class="svf-map-node svf-interactive"/g) || []).length !== 25 ||
+        !motionFlipHtml.includes('data-svf-goto="24"')) {
+      throw new Error("Motion mind map is misplaced or missing spread navigation");
+    }
+    SCIVERSE.closeFlipbook();
+
+    // Chapter 5 Mixtures: each concept target must match one of the 24 source spreads.
+    const mixtureWorld = getWorld("c9_mixtures");
+    const mixtureMap = window.EV_CHAPTER_MINDMAPS && window.EV_CHAPTER_MINDMAPS.c9_mixtures;
+    if (!mixtureMap || mixtureMap.branches.length !== 5) throw new Error("Mixtures mind map missing its five learning branches");
+    const mixtureNodes = mixtureMap.branches.flatMap(b => b.nodes);
+    const mixtureTargets = mixtureNodes.map(n => n.spread).sort((a, b) => a - b);
+    if (mixtureNodes.length !== 24 || mixtureWorld.spreads.length !== 24 ||
+        mixtureNodes.some(n => !n.en || !n.hi || !Number.isInteger(n.spread) || !mixtureWorld.spreads[n.spread] ||
+          mixtureWorld.spreads[n.spread].section !== n.section) || mixtureTargets.some((n, i) => n !== i)) {
+      throw new Error("Mixtures mind-map nodes must be bilingual and cover each matching chapter spread exactly once");
+    }
+    let mixtureMapStartPage = null;
+    window.PageFlip = function (...args) {
+      mixtureMapStartPage = args[1] && args[1].startPage;
+      return new OriginalPageFlip(...args);
+    };
+    SCIVERSE.openFlipbook("c9_mixtures", "mindmap");
+    window.PageFlip = OriginalPageFlip;
+    const expectedMixtureMapPage = 3 + mixtureWorld.spreads.length * 2 + Math.ceil(mixtureWorld.spreads.length / 5);
+    if (mixtureMapStartPage !== expectedMixtureMapPage) throw new Error("Mixtures mind-map navigation started at " + mixtureMapStartPage + ", expected " + expectedMixtureMapPage);
+    const mixtureFlipHtml = document.getElementById("svFlipBook").innerHTML;
+    const mixtureMapStart = mixtureFlipHtml.indexOf('data-svf-mindmap="c9_mixtures"');
+    const mixtureBackStart = mixtureFlipHtml.indexOf('class="svf-page svf-cover svf-back');
+    if (mixtureMapStart < 0 || mixtureBackStart < 0 || mixtureMapStart > mixtureBackStart ||
+        mixtureFlipHtml.indexOf('class="svf-page svf-qpage') > mixtureMapStart ||
+        (mixtureFlipHtml.match(/class="svf-map-node svf-interactive"/g) || []).length !== 24 ||
+        !mixtureFlipHtml.includes('data-svf-goto="23"')) {
+      throw new Error("Mixtures mind map is misplaced or missing spread navigation");
+    }
+    SCIVERSE.closeFlipbook();
+
     // Verify Higher Classes (XI & XII) studio & compiler support
     SCIVERSE.openHigherStudio();
     const drawerHtml = document.getElementById("ldList").innerHTML;

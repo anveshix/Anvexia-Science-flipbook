@@ -161,7 +161,9 @@ const SCIVERSE = (function () {
   const QUESTIONS_PER_PAGE = 5;
   const qPageCount = w => Math.max(1, Math.ceil(w.spreads.length / QUESTIONS_PER_PAGE));
   const qFirstPage = w => spreadPage(w.spreads.length);
-  const backCoverPage = w => qFirstPage(w) + qPageCount(w);
+  const chapterMindMap = w => (window.EV_CHAPTER_MINDMAPS || {})[w.id] || null;
+  const mindMapPage = w => qFirstPage(w) + qPageCount(w);
+  const backCoverPage = w => mindMapPage(w) + (chapterMindMap(w) ? 1 : 0);
   const plateSrc = (wid, file) => EVPLATE_SRC(wid, file);
   /* Only realistic 2D plates are shown in the flipbook. The generated
      composite JPEGs are line diagrams; they are never offered as a page
@@ -328,6 +330,10 @@ const SCIVERSE = (function () {
     if (counter) {
       if (p < FIRST_SPREAD_PAGE) {
         counter.textContent = BI("Cover & Contents", "मुखपृष्ठ व सूची") + ` · ${total} ${BI("spreads", "स्प्रेड")}`;
+      } else if (chapterMindMap(flipWorld) && p >= mindMapPage(flipWorld) && p < backCoverPage(flipWorld)) {
+        counter.textContent = BI("Chapter Mind Map", "अध्याय का माइंड मैप");
+      } else if (p >= backCoverPage(flipWorld)) {
+        counter.textContent = BI("Chapter complete", "अध्याय पूर्ण");
       } else if (p >= qFirstPage(flipWorld)) {
         counter.textContent = BI("Chapter Questions", "अध्याय के प्रश्न");
       } else {
@@ -424,11 +430,60 @@ const SCIVERSE = (function () {
     pages.forEach(pg => fitLive(pg));
   }
 
+  function buildMindMapPageHtml(w, map) {
+    if (!map) return "";
+    const nodeCount = map.branches.reduce((n, branch) => n + branch.nodes.length, 0);
+    const src = map.hero ? plateSrc(w.id, map.hero) : "";
+    const heroAlt = BI(map.heroAlt || "Chapter illustration", map.heroAltHi || "अध्याय चित्र");
+    const hero = src ? `<img class="svf-map-hero-img" src="${esc(src)}" alt="${esc(heroAlt)}" loading="lazy" decoding="async" draggable="false">` : "";
+    const branches = map.branches.map((branch, bi) => `
+      <section class="svf-map-branch" style="--map-accent:${esc(branch.color)}" aria-label="${esc(BI(branch.title, branch.titleHi))}">
+        <span class="svf-map-joint" aria-hidden="true">${esc(branch.icon)}</span>
+        <div class="svf-map-branchhead">
+          <span class="svf-map-branch-index">${String(bi + 1).padStart(2, "0")}</span>
+          <h4>${EV.lang === "both" ? BX(branch.title, branch.titleHi) : esc(BI(branch.title, branch.titleHi))}</h4>
+          <p>${EV.lang === "both" ? BX(branch.summary, branch.summaryHi) : esc(BI(branch.summary, branch.summaryHi))}</p>
+        </div>
+        <div class="svf-map-nodes">
+          ${branch.nodes.map(node => `<button type="button" class="svf-map-node svf-interactive" data-svf-goto="${node.spread}" data-svf-mindmap-node="${esc(node.section)}" aria-label="${esc(BI(`Review ${node.section}: ${node.en}`, `खंड ${node.section} दोबारा पढ़ें: ${node.hi}`))}">
+            <span class="svf-map-node-sec">${esc(node.section)}</span>
+            <span class="svf-map-node-title">${EV.lang === "both" ? BX(node.en, node.hi) : esc(BI(node.en, node.hi))}</span>
+            <span class="svf-map-node-arrow" aria-hidden="true">↗</span>
+          </button>`).join("")}
+        </div>
+      </section>`).join("");
+    return `
+      <div class="svf-page svf-mindmap-page" data-svf-mindmap="${esc(w.id)}">
+        <div class="svf-page-inner svf-mindmap-inner">
+          <div class="svf-map-topline">
+            <div>
+              <span class="svf-map-kicker">${esc(BI("CHAPTER SYNTHESIS", "अध्याय-सार"))}</span>
+              <h2>${EV.lang === "both" ? BX(map.title, map.titleHi) : esc(BI(map.title, map.titleHi))}</h2>
+              <p>${EV.lang === "both" ? BX(map.subtitle, map.subtitleHi) : esc(BI(map.subtitle, map.subtitleHi))}</p>
+            </div>
+            <span class="svf-map-count"><b>${nodeCount}</b><span>${esc(BI("topics", "विषय"))}</span><i aria-hidden="true">·</i><b>${map.branches.length}</b><span>${esc(BI("branches", "शाखाएँ"))}</span></span>
+          </div>
+          <div class="svf-map-root">
+            ${hero ? `<div class="svf-map-hero">${hero}</div>` : ""}
+            <div class="svf-map-root-copy">
+              <span class="svf-map-root-label">${esc(BI("THE BIG IDEA", "मुख्य विचार"))}</span>
+              <div class="svf-map-root-title"><span class="svf-map-cell-orbit" aria-hidden="true"><i></i><i></i><i></i></span><strong>${EV.lang === "both" ? BX(map.root, map.rootHi) : esc(BI(map.root, map.rootHi))}</strong></div>
+              <p>${EV.lang === "both" ? BX(map.rootNote, map.rootNoteHi) : esc(BI(map.rootNote, map.rootNoteHi))}</p>
+            </div>
+          </div>
+          <div class="svf-map-tree">${branches}</div>
+          <div class="svf-map-foot"><span aria-hidden="true">✦</span>${esc(BI("Choose any topic to return to that illustrated spread.", "किसी विषय को चुनकर उसके सचित्र खंड पर लौटें।"))}</div>
+          <div class="svf-pnum">${esc(BI("Chapter Mind Map", "अध्याय का माइंड मैप"))}</div>
+        </div>
+      </div>`;
+  }
+
   function buildFlipbookPagesHtml(w) {
     const subjLabel = w.subject === "phy" ? BI("Physics", "भौतिक विज्ञान")
       : w.subject === "chem" ? BI("Chemistry", "रसायन विज्ञान")
       : BI("Biology", "जीव विज्ञान");
     const stamps = stampsFor(w);
+    const mindMap = chapterMindMap(w);
     const heroFile = w.spreads.length ? plateFiles(w, w.spreads[0])[0] : "";
     const heroSrc = plateSrc(w.id, heroFile);
     const heroMeta = EVRASTER.metaFor(heroFile);
@@ -444,7 +499,12 @@ const SCIVERSE = (function () {
         <span class="svf-toc-sec">Q</span>
         <span class="svf-toc-ttl">${esc(BI("Chapter Questions", "अध्याय के प्रश्न"))}</span>
         <span class="svf-toc-st">→</span>
-      </button>`;
+      </button>` + (mindMap ? `
+      <button type="button" class="svf-toc-row svf-interactive svf-toc-map" data-svf-goto-map="1">
+        <span class="svf-toc-sec">✦</span>
+        <span class="svf-toc-ttl">${esc(BI("Chapter Mind Map", "अध्याय का माइंड मैप"))}</span>
+        <span class="svf-toc-st">→</span>
+      </button>` : "");
 
     // Page 0: Hard Front Cover
     let pages = `
@@ -615,6 +675,9 @@ const SCIVERSE = (function () {
       </div>`;
     }
 
+    // Chapter synthesis: the mind map follows the end-of-chapter questions.
+    if (mindMap) pages += buildMindMapPageHtml(w, mindMap);
+
     // Hard Back Cover
     pages += `
       <div class="svf-page svf-cover svf-back svf-hard" data-density="hard">
@@ -664,6 +727,12 @@ const SCIVERSE = (function () {
       btn.onclick = e => {
         e.stopPropagation();
         if (flipInst) flipInst.flip(qFirstPage(w));
+      };
+    });
+    book.querySelectorAll("[data-svf-goto-map]").forEach(btn => {
+      btn.onclick = e => {
+        e.stopPropagation();
+        if (flipInst && chapterMindMap(w)) flipInst.flip(mindMapPage(w));
       };
     });
 
@@ -866,6 +935,7 @@ const SCIVERSE = (function () {
     if (!isFlipOpen() || (flipWorld && flipWorld.id !== w.id)) flipPlateIdx = {};
     flipWorld = w;
     const toQuestions = spreadIdx === "questions";
+    const toMindMap = spreadIdx === "mindmap" && !!chapterMindMap(w);
     const targetSpread = toQuestions ? Math.max(0, w.spreads.length - 1)
       : typeof spreadIdx === "number" ? Math.max(0, Math.min(w.spreads.length - 1, spreadIdx))
       : (EV.world && EV.world.id === w.id ? (WORLD.index || 0) : 0);
@@ -894,6 +964,7 @@ const SCIVERSE = (function () {
     }
 
     const startPage = toQuestions ? qFirstPage(w)
+      : toMindMap ? mindMapPage(w)
       : typeof spreadIdx === "number" || (EV.world && EV.world.id === w.id) ? spreadPage(targetSpread) : 0;
     warmChapter(w, targetSpread);
     const rect = wrap.getBoundingClientRect();

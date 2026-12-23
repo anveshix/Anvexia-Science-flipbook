@@ -46,7 +46,7 @@ CSP_EVIDENCE = ROOT / "qa" / "csp_hashes.json"
 # baseline, so the ceiling moves to 5.55 MB to cover the measured content and
 # stays a hard number that fails the build.
 # Chapter 5's first ten bilingual spreads and reviewed figure readings measured 7,634,549 B. Four further spreads (5.21–5.24) add a net 73,698 B after retaining the existing 30-question assessment count; the additional 100 KB envelope leaves 91,877 B of headroom at 7,708,123 B.
-INITIAL_PAYLOAD_BUDGET = 7_920_000  # remeasured 2026-12-20 after source-aligned Chapter 7 text/lab/visual metadata; 7,900,924 B leaves ~19 KB headroom
+INITIAL_PAYLOAD_BUDGET = 8_050_000  # Chapter-end mind-map metadata and navigation for Class IX Chapters 2–5; remeasured reader bundle leaves ~91 KB headroom.
 # +2026-12 c9 cell/tissues bilingual book-depth (round-2 pencil-mark coverage:
 # restored EN concepts + organelle/meiosis/tonicity detail; HI is 3 bytes/char).
 # cell-standard concept rewrites: batch1 (Chem, 26 topics) measured +21,615 B and batch2
@@ -203,7 +203,7 @@ def main():
         "src/light_blocks.js", "src/light_chapter.js",
         "src/light_engine.js", "src/organ3d.js", "src/chapters_generated.js",
         "src/world.js",
-        "src/chapter_packs.js", "src/state_manager.js",
+        "src/chapter_packs.js", "src/chapter_mindmaps.js", "src/state_manager.js",
         "src/chapter_bind.js", "src/projector.js",
         "src/pack_loader.js", "src/practice.js", "src/sims.js",
     ]]
