@@ -26,7 +26,7 @@ import zlib
 ROOT = pathlib.Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools.csp import analyze, policy, meta_policy  # noqa: E402
+from tools.csp import _sha256_source, analyze, policy, meta_policy  # noqa: E402
 from tools.restore_generated_source import restore as restore_generated_source  # noqa: E402
 from tools.restore_authoring_packs import restore as restore_authoring_packs  # noqa: E402
 from tools.restore_vendor_three import restore as restore_vendor_three  # noqa: E402
@@ -205,8 +205,12 @@ def main():
         "src/world.js",
         "src/chapter_packs.js", "src/chapter_mindmaps.js", "src/state_manager.js",
         "src/chapter_bind.js", "src/projector.js",
-        "src/pack_loader.js", "src/practice.js", "src/sims.js",
+        "src/pack_loader.js", "src/practice.js",
+        "src/sims.js",
     ]]
+    # The Try-It cutaway models stay compressed until a lab opens one of them.
+    cut_books = {"engine": "src/cutaway3d.js", "cell": "src/cutaway_cell.js",
+                 "tissues": "src/cutaway_tissues.js"}
     app_js = read("src/app.js")
     realistic = json.loads(read("src/realistic_plates.json"))
     # Only plates the reader can actually show are shipped, and every realistic-2D
@@ -266,8 +270,17 @@ def main():
     sciverse_js = sciverse_js.replace("__EV_FIGURE_STUDY__", study_decoder)
     print(f"figure studies {len(study_map)} · {len(raw_studies)} raw → {len(b64_studies)} zlib+base64")
 
-    css, compacted = compact_bundle_assets(css_raw, src_scripts + [app_resolved, sciverse_js])
+    css, compacted = compact_bundle_assets(css_raw, src_scripts + [app_resolved, sciverse_js]
+                                           + [read(p) for p in cut_books.values()])
+    cut_code = compacted[-len(cut_books):]
+    compacted = compacted[:-len(cut_books)]
     scripts = compacted[:-2] + [unzlib, compacted[-2], compacted[-1]]
+    cut_tags = "\n".join(
+        f'<script type="application/json" id="ev-cut-{k}">"'
+        + base64.b64encode(zlib.compress(code.encode("utf-8"), 9)).decode("ascii") + '"</script>'
+        for k, code in zip(cut_books, cut_code))
+    print("cutaway models " + " · ".join(f"{k} {len(c.encode('utf-8'))}" for k, c in zip(cut_books, cut_code))
+          + f" raw → {len(cut_tags)} zlib+base64 · unpacked on demand by EVSIMS")
 
     script_tags = "\n".join("<script>\n" + s + "\n</script>" for s in scripts)
     for s in scripts + [three, qr, sv_libs]:
@@ -312,11 +325,15 @@ __EDUVERSE_CSP_META__
 const EV_READY_MARK = 'sciverse-3d-v2';
 </script>
 {pack_tags}
+{cut_tags}
 {script_tags}
 </body>
 </html>
 """
     analysis = analyze(full_html)
+    # The unpacked cutaway scripts are inserted inline at runtime, so their
+    # hashes belong in script-src next to the blocks parsed from the page.
+    analysis["scriptHashes"] += [_sha256_source(code) for code in cut_code]
     csp = policy(analysis)              # HTTP header: includes frame-ancestors
     meta_csp = meta_policy(analysis)    # <meta>: frame-ancestors is header-only
     csp_meta = (

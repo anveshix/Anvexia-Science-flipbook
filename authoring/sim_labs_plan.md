@@ -53,3 +53,10 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 - Shipped: c9_matter ×4 (batch1), c10_electricity Ohm's, c10_light mirror ray = **6 labs**
 - Queue (in syllabus order after batch1): c9_cell → c9_tissues → c9_motion → … (see tables)
 - Every batch: build + full `npm run qa` (sims_lab asserts registry + math) must pass before push.
+
+## Cutaway 3D models
+- `src/cutaway3d.js` is the shared bench (cut slider, hotspots, guided tour, camera). `src/cutaway_cell.js` and `src/cutaway_tissues.js` are model books: `EVCUT.books.<name>` with the models, their EN/HI text and one `LABS` entry per section.
+- Section to model, in `src/sims.js`: `cut3(book, lab, flat, swap)`. `flat` is the older canvas lab. It opens when WebGL is missing or the GPU context is lost. With `swap` it is also one button away, because it is a different experiment (3.13 and 3.14 sap flow).
+- c9_cell: 2_6, 2_8, 2_9, 2_10, 2_12, 2_13, 2_14, 2_15. c9_tissues: 3_2 (reuses the cell models), 3_4, 3_9, 3_10, 3_11, 3_13, 3_14, 3_15, 3_16, 3_19, 3_22. 3_1, 3_3 and 3_25 stay flat: they are about levels, sorting and care, not a structure to open.
+- Size: `build.py` stores the bench and each book as zlib+base64 and `cutBook()` unpacks them on first use. The unpacked text runs as an inline script, so its SHA-256 must be in the CSP; `build.py` adds it and `qa/cutaway3d.js` checks it. The payload limit was not raised; little room is left, so a third book needs savings elsewhere first.
+- A new chapter adds its own book; keep the parts to what its approved plates and captions already name. `qa/cutaway3d.js` checks bundles, wiring, text, tours and geometry.
