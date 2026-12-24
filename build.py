@@ -297,7 +297,7 @@ def main():
 <meta name="color-scheme" content="dark light">
 <meta name="author" content="Paras Pranav">
 <meta name="copyright" content="Copyright / Developer : Paras Pranav">
-{shield}<title>Anvexia — Science, brought to life.</title>
+{shield}<title>Anvexia: CBSE Class 9 &amp; 10 Science Flipbook &amp; 3D (Hindi–English)</title>
 <meta name="description" content="Anvexia — Science, brought to life. 2D Flipbooks • 3D Models • Interactive Experiments • Hindi–English Learning for Class IX–X Science (extensible to Class XI–XII).">
 <!--
 Anvexia vendored third-party licence notices (offline, no external request).

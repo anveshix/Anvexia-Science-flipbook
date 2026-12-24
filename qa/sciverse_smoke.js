@@ -14,13 +14,15 @@ const ROOT = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
 // 1. Verify <title>, branding, and zero external URLs
-if (!html.includes("<title>Anvexia — Science, brought to life.</title>")) {
+if (!html.includes("<title>Anvexia: CBSE Class 9 &amp; 10 Science Flipbook &amp; 3D (Hindi–English)</title>")) {
   throw new Error("Missing Anvexia <title> in index.html");
 }
 for (const pillar of ["2D Flipbooks", "3D Models", "Interactive Experiments", "Hindi–English Learning"]) {
   if (!html.includes(pillar)) throw new Error("Missing core pillar in index.html: " + pillar);
 }
-if (/(?:src|href)\s*=\s*["']https?:\/\//i.test(html)) {
+// The SEO block holds only canonical / Open Graph / JSON-LD metadata (absolute URLs are required there, nothing is fetched).
+const withoutSeo = html.replace(/<!-- seo:begin -->[\s\S]*?<!-- seo:end -->/, "");
+if (/(?:src|href)\s*=\s*["']https?:\/\//i.test(withoutSeo)) {
   throw new Error("External URL found in index.html");
 }
 
@@ -29,7 +31,7 @@ const cspMatch = html.match(/<meta http-equiv="Content-Security-Policy" content=
 if (!cspMatch) throw new Error("Missing CSP meta tag in index.html");
 const cspContent = cspMatch[1].replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
-const scriptRe = /<script(?![^>]*type=["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi;
+const scriptRe = /<script(?![^>]*type=["']application\/(?:ld\+)?json["'])[^>]*>([\s\S]*?)<\/script>/gi;
 const executableScripts = [];
 let m;
 while ((m = scriptRe.exec(html)) !== null) {
