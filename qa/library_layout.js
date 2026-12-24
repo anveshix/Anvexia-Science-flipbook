@@ -20,7 +20,7 @@ const base = process.env.QA_BASE || 'http://127.0.0.1:8080/';
       p.on('pageerror', e => errors.push(e.message));
       await p.goto(base + '?mode=' + mode, { waitUntil: 'load' });
       await p.waitForSelector('#classCardX');
-      assert.equal(await p.title(), 'Anvexia — Science, brought to life.');
+      assert.equal(await p.title(), 'Anvexia: CBSE Class 9 & 10 Science Flipbook & 3D (Hindi–English)');
       assert.equal(await p.locator('.brand-name').innerText(), 'Anvexia');
       assert.equal(await p.locator('.lp-cover text').first().textContent(), 'ANVEXIA · NCERT');
       assert.equal(await p.locator('#classCardHigher,#btnOpenHigher,#libShelf').count(), 0, 'removed dashboard links must stay absent');

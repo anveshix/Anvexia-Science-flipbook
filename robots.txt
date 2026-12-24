@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anveshix.github.io/Anvexia-Science-flipbook/sitemap.xml
