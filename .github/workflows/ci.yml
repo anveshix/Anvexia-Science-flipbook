@@ -1,0 +1,21 @@
+name: CI
+# Fast checks only; the full browser gate is `npm run qa` (see README).
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node tools/seo/build.mjs --check
+      - run: node qa/syllabus_smoke.js
+      - run: node qa/sciverse_smoke.js
