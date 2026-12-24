@@ -1,6 +1,6 @@
 # EduVerse — GitHub Pages deployment
 
-This is a **static deployment package** for EduVerse. No build server, API key, Node installation, database, or Docker is needed to host the extracted files. The JavaScript, WebGL engine, font, and chapter data are embedded in `index.html`; 2D illustrations are separate local files.
+This is a **static deployment package** for EduVerse. No build server, API key, Node installation, database, or Docker is needed to host the extracted files. The JavaScript, WebGL engine, font, and chapter data are embedded in `index.html`; the 2D illustrations and the 3D models of the "Try it" labs are separate local files. A 3D model is requested only when its lab is opened.
 
 ## Files required for the live site
 
@@ -8,9 +8,10 @@ This is a **static deployment package** for EduVerse. No build server, API key, 
 index.html
 .nojekyll
 assets/2d/     # all chapter directories and image files
+assets/3d/     # 3D models of the "Try it" labs
 ```
 
-Extract the ZIP **completely** and preserve these paths. In particular, **uploading only `index.html` or uploading the ZIP itself will not publish the 2D images**. `README.md` is recommended for the repository; the `review/` folder and Docker/nginx/Netlify helper files are optional for running the app. Dotfiles such as `.nojekyll` may be hidden in file managers.
+Extract the ZIP **completely** and preserve these paths. In particular, **uploading only `index.html` or uploading the ZIP itself will not publish the 2D images or the 3D models** (a lab without its model file opens the simple flat version). `README.md` is recommended for the repository; the `review/` folder and Docker/nginx/Netlify helper files are optional for running the app. Dotfiles such as `.nojekyll` may be hidden in file managers.
 
 ## Publish to GitHub Pages
 
@@ -20,7 +21,7 @@ Extract the ZIP **completely** and preserve these paths. In particular, **upload
 
 ```bash
 git init -b main
-git add index.html .nojekyll assets/2d README.md PUBLISH.md
+git add index.html .nojekyll assets README.md PUBLISH.md
 git commit -m "Deploy EduVerse static site"
 git remote add origin https://github.com/YOUR-USER/YOUR-REPO.git
 git push -u origin main

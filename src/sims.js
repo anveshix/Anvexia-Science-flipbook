@@ -104,6 +104,8 @@ const EVSIMS = (() => {
             c.beginPath(); path(); c.stroke(); } catch (e2) {}
     }
   }
+  /* names of the button that leads from a 3D model to the flat experiment */
+  const FLOW = ["See the flow experiment", "प्रवाह का प्रयोग देखें"], PLAIN = ["See the flat experiment", "सरल प्रयोग देखें"];
   const LABS = Object.assign(Object.create(null), {
     c10_electricity_11_3: { label: () => BI("Ohm's Law Lab", "ओम का नियम प्रयोग"), mount: ohmsLaw },
     mirrorformula_mirror_formula_magnificati: { label: () => BI("Ray Diagram Lab", "दर्पण आरेख प्रयोग"), mount: mirrorLab },
@@ -119,27 +121,27 @@ const EVSIMS = (() => {
     c9_cell_2_3: { label: () => BI("Microscope & Magnification", "सूक्ष्मदर्शी व आवर्धन"), mount: b => cellTopicLab("microscope", b) },
     c9_cell_2_4: { label: () => BI("How Cells Appear", "कोशिकाएँ कैसी दिखती हैं"), mount: b => cellTopicLab("appearance", b, 1) },
     c9_cell_2_5: { label: () => BI("Cell Theory Timeline", "कोशिका सिद्धांत समयरेखा"), mount: b => cellLab("theory", b) },
-    c9_cell_2_6: { label: () => BI("Plant vs Animal Cell", "पादप बनाम जन्तु कोशिका"), mount: b => cellLab("cell", b, { cellType: "p", organelle: "chloroplast" }) },
+    c9_cell_2_6: { label: () => BI("Plant vs Animal Cell", "पादप बनाम जन्तु कोशिका"), mount: cut3("cell", "cells", b => cellLab("cell", b, { cellType: "p", organelle: "chloroplast" })) },
     c9_cell_2_7: { label: () => BI("Cell Size, Shape & Diversity", "कोशिका आकार, आकृति व विविधता"), mount: b => cellTopicLab("diversity", b, 6) },
-    c9_cell_2_8: { label: () => BI("Animal Cell Structure", "जन्तु कोशिका संरचना"), mount: b => cellLab("cell", b, { cellType: "a", organelle: "membrane" }) },
-    c9_cell_2_9: { label: () => BI("Plant Cell Structure", "पादप कोशिका संरचना"), mount: b => cellLab("cell", b, { cellType: "p", organelle: "wall" }) },
-    c9_cell_2_10: { label: () => BI("Prokaryotic & Eukaryotic Cells", "प्रोकैरियोटिक व यूकैरियोटिक कोशिकाएँ"), mount: b => cellLab("prokaryote", b) },
+    c9_cell_2_8: { label: () => BI("Animal Cell Structure", "जन्तु कोशिका संरचना"), mount: cut3("cell", "animal", b => cellLab("cell", b, { cellType: "a", organelle: "membrane" })) },
+    c9_cell_2_9: { label: () => BI("Plant Cell Structure", "पादप कोशिका संरचना"), mount: cut3("cell", "plant", b => cellLab("cell", b, { cellType: "p", organelle: "wall" })) },
+    c9_cell_2_10: { label: () => BI("Prokaryotic & Eukaryotic Cells", "प्रोकैरियोटिक व यूकैरियोटिक कोशिकाएँ"), mount: cut3("cell", "prokaryote", b => cellLab("prokaryote", b)) },
     c9_cell_2_11: { label: () => BI("Plasma Membrane & Osmosis", "जीवद्रव्य झिल्ली व परासरण"), mount: b => cellLab("osmosis", b) },
-    c9_cell_2_12: { label: () => BI("Cell Wall & Vacuoles", "कोशिका भित्ति व रिक्तिकाएँ"), mount: b => cellLab("wall", b) },
-    c9_cell_2_13: { label: () => BI("Nucleus & Chromosomes", "केन्द्रक व गुणसूत्र"), mount: b => cellLab("organelles", b, { value: 0 }) },
-    c9_cell_2_14: { label: () => BI("Mitochondria & Chloroplast", "माइटोकॉन्ड्रिया व हरितलवक"), mount: b => cellLab("cell", b, { cellType: "p", organelle: "mitochondria" }) },
-    c9_cell_2_15: { label: () => BI("ER, Golgi & Lysosomes", "अंतर्द्रव्यी जालिका, गॉल्जी व लाइसोसोम"), mount: b => cellLab("organelles", b, { value: 2 }) },
+    c9_cell_2_12: { label: () => BI("Cell Wall & Vacuoles", "कोशिका भित्ति व रिक्तिकाएँ"), mount: cut3("cell", "wall", b => cellLab("wall", b)) },
+    c9_cell_2_13: { label: () => BI("Nucleus & Chromosomes", "केन्द्रक व गुणसूत्र"), mount: cut3("cell", "nucleus", b => cellLab("organelles", b, { value: 0 })) },
+    c9_cell_2_14: { label: () => BI("Mitochondria & Chloroplast", "माइटोकॉन्ड्रिया व हरितलवक"), mount: cut3("cell", "energy", b => cellLab("cell", b, { cellType: "p", organelle: "mitochondria" })) },
+    c9_cell_2_15: { label: () => BI("ER, Golgi & Lysosomes", "अंतर्द्रव्यी जालिका, गॉल्जी व लाइसोसोम"), mount: cut3("cell", "ship", b => cellLab("organelles", b, { value: 2 })) },
     c9_cell_2_16: { label: () => BI("Cell Cycle & Division", "कोशिका चक्र व विभाजन"), mount: b => bioLab("division", b, { stage: 0 }) },
     c9_cell_2_17: { label: () => BI("Mitosis: Growth & Repair", "समसूत्री: वृद्धि व मरम्मत"), mount: b => bioLab("division", b, { kind: "mitosis", stage: 1 }) },
     c9_cell_2_18: { label: () => BI("Meiosis: Reduction Division", "अर्धसूत्री: न्यूनकरण विभाजन"), mount: b => bioLab("division", b, { kind: "meiosis", stage: 1 }) },
     c9_cell_2_19: { label: () => BI("Why Meiosis: n → 2n", "अर्धसूत्री की आवश्यकता: n → 2n"), mount: b => cellTopicLab("ploidy", b) },
     c9_cell_2_20: { label: () => BI("Biomolecules & Cell Functions", "जैव-अणु व कोशिका कार्य"), mount: b => cellLab("biomolecules", b) },
     c9_cell_2_21: { label: () => BI("Checkpoints, Division & Cancer", "जाँच-बिंदु, विभाजन व कैंसर"), mount: b => cellTopicLab("cancer", b) },
-    c9_tissues_3_13: { label: () => BI("Xylem Water Transport", "जाइलम जल-परिवहन"), mount: b => transportLab(b, "x") },
-    c9_motion_4_2: { label: () => BI("Distance & Displacement", "दूरी व विस्थापन"), mount: b => motionLab("walker", b) },
-    c9_motion_4_6: { label: () => BI("Distance–Time Graph", "दूरी–समय आलेख"), mount: b => motionLab("dt", b) },
-    c9_motion_4_7: { label: () => BI("Velocity–Time Graph", "वेग–समय आलेख"), mount: b => motionLab("vt", b) },
-    c9_motion_4_9: { label: () => BI("Uniform Circular Motion", "एकसमान वृत्तीय गति"), mount: b => motionLab("circ", b) },
+    c9_tissues_3_13: { label: () => BI("Xylem Water Transport", "जाइलम जल-परिवहन"), mount: cut3("tissues", "xylem", b => transportLab(b, "x"), FLOW) },
+    c9_motion_4_2: { label: () => BI("Distance & Displacement", "दूरी व विस्थापन"), mount: cut3("motion", "walk", b => motionLab("walker", b), PLAIN) },
+    c9_motion_4_6: { label: () => BI("Distance–Time Graph", "दूरी–समय आलेख"), mount: cut3("motion", "xt", b => motionLab("dt", b), PLAIN) },
+    c9_motion_4_7: { label: () => BI("Velocity–Time Graph", "वेग–समय आलेख"), mount: cut3("motion", "vt", b => motionLab("vt", b), PLAIN) },
+    c9_motion_4_9: { label: () => BI("Uniform Circular Motion", "एकसमान वृत्तीय गति"), mount: cut3("motion", "circle", b => motionLab("circ", b), PLAIN) },
     c9_mixtures_5_4: { label: () => BI("Tyndall Effect", "टिंडल प्रभाव"), mount: b => mixLab("tyndall", b) },
     c9_mixtures_5_5: { label: () => BI("Mass Percentage", "द्रव्यमान प्रतिशत"), mount: b => mixLab("masspct", b) },
     c9_mixtures_5_7: { label: () => BI("Filtration", "निस्यंदन"), mount: b => mixLab("filter", b) },
@@ -238,10 +240,10 @@ const EVSIMS = (() => {
     bondorder_single_double_and_triple_b: { label: () => BI("Single, Double, Triple", "एक, दो, तिगुना बंधन"), mount: b => carbonLab("bondorder", b) },
     c10_eye_10_4: { label: () => BI("Hypermetropia", "निकटदृष्टि दोष"), mount: b => eyeLab("hyper", b) },
     covalent_carbon_shares_it_does_not_: { label: () => BI("Carbon Shares Electrons", "कार्बन इलेक्ट्रॉन साझा"), mount: b => atomLab("covalent", b) },
-    c9_tissues_3_15: { label: () => BI("Epithelial Tissue", "उपकला ऊतक"), mount: b => tissueLab("types", b, "epi") },
-    c9_tissues_3_16_blood: { label: () => BI("Connective Tissue: Blood", "संयोजी ऊतक: रक्त"), mount: b => tissueLab("types", b, "con") },
-    c9_tissues_3_19_skeletal_muscle: { label: () => BI("Muscular Tissue", "पेशी ऊतक"), mount: b => tissueLab("types", b, "mus") },
-    c9_tissues_3_22: { label: () => BI("Nervous Tissue", "तंत्रिका ऊतक"), mount: b => tissueLab("types", b, "nerv") },
+    c9_tissues_3_15: { label: () => BI("Epithelial Tissue", "उपकला ऊतक"), mount: cut3("tissues", "epithelium", b => tissueLab("types", b, "epi")) },
+    c9_tissues_3_16_blood: { label: () => BI("Connective Tissue: Blood", "संयोजी ऊतक: रक्त"), mount: cut3("tissues", "blood", b => tissueLab("types", b, "con")) },
+    c9_tissues_3_19_skeletal_muscle: { label: () => BI("Muscular Tissue", "पेशी ऊतक"), mount: cut3("tissues", "muscle", b => tissueLab("types", b, "mus")) },
+    c9_tissues_3_22: { label: () => BI("Nervous Tissue", "तंत्रिका ऊतक"), mount: cut3("tissues", "nerve", b => tissueLab("types", b, "nerv")) },
     c9_diversity_12_6: { label: () => BI("Binomial Nomenclature", "द्विपदीय नामकरण"), mount: b => earthLab("taxonomy", b) },
     c9_diversity_12_8: { label: () => BI("Viruses", "विषाणु"), mount: b => healthLab("pathogen", b) },
     c10_eye_10_6: { label: () => BI("Dispersion & Spectrum", "वर्ण-विक्षेपण व वर्णक्रम"), mount: b => eyeLab("prism", b) },
@@ -279,9 +281,9 @@ const EVSIMS = (() => {
     c9_diversity_12_4: { label: () => BI("Major Plant Divisions", "\u092a\u094c\u0927\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "plantae") },
     c9_diversity_12_5: { label: () => BI("Major Animal Divisions", "\u091c\u0902\u0935\u0930\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "animalia") },
     c9_tissues_3_3: { label: () => BI("Levels of Organisation", "संगठन के स्तर"), mount: b => tissueLab("levels", b) },
-    c9_tissues_3_4: { label: () => BI("Meristematic Tissue", "विभज्योतक ऊतक"), mount: b => tissueLab("types", b, "meri") },
-    c9_tissues_3_14: { label: () => BI("Phloem · Food Transport", "फ्लोएम · भोजन परिवहन"), mount: b => transportLab(b, "p") },
-    c9_tissues_3_10_collenchyma: { label: () => BI("Collenchyma: Flexible Support", "कोलेन्काइमा: लचीला आधार"), mount: b => tissueLab("types", b, "collen") },
+    c9_tissues_3_4: { label: () => BI("Meristematic Tissue", "विभज्योतक ऊतक"), mount: cut3("tissues", "meristem", b => tissueLab("types", b, "meri")) },
+    c9_tissues_3_14: { label: () => BI("Phloem · Food Transport", "फ्लोएम · भोजन परिवहन"), mount: cut3("tissues", "phloem", b => transportLab(b, "p"), FLOW) },
+    c9_tissues_3_10_collenchyma: { label: () => BI("Collenchyma: Flexible Support", "कोलेन्काइमा: लचीला आधार"), mount: cut3("tissues", "collenchyma", b => tissueLab("types", b, "collen")) },
     /* Batch31 — formula/corrosion/structure/plant + atomic/metals/eye fills */
     c9_atomic_foundations_9_1: { label: () => BI("Conservation of Mass", "\u0926\u094d\u0930\u0935\u094d\u092f\u092e\u093e\u0928 \u0938\u0902\u0930\u0915\u094d\u0937\u0923"), mount: b => pureLab("balance", b) },
     c9_atomic_foundations_9_2: { label: () => BI("Constant Proportions", "\u0938\u094d\u0925\u093f\u0930 \u0905\u0902\u0939\u093e\u0928 \u0905\u0928\u0941\u092a\u093e\u0924"), mount: b => chemLab("formula", b) },
@@ -291,7 +293,7 @@ const EVSIMS = (() => {
     c9_atomic_foundations_9_6: { label: () => BI("Ionic vs Covalent Properties", "\u0906\u092f\u0928\u093f\u0915 \u092c\u0928\u093e\u092e \u0938\u0939\u0938\u0902\u092f\u094b\u091c\u093f\u0915 \u0917\u0941\u0923"), mount: b => atomLab("ionic", b) },
     c9_atomic_foundations_9_7: { label: () => BI("Molecular Mass", "\u090a\u0923\u0941 \u092d\u093e\u0930"), mount: b => chemLab("formula", b) },
     c9_atomic_foundations_9_8: { label: () => BI("Formula Unit Mass", "\u0938\u0942\u0924\u094d\u0930 \u0907\u0908\u0908 \u092d\u093e\u0930"), mount: b => chemLab("formula", b) },
-    c9_tissues_3_9_parenchyma: { label: () => BI("Simple Permanent Plant Tissues", "सरल स्थायी पादप ऊतक"), mount: b => tissueLab("types", b, "plant") },
+    c9_tissues_3_9_parenchyma: { label: () => BI("Simple Permanent Plant Tissues", "सरल स्थायी पादप ऊतक"), mount: cut3("tissues", "parenchyma", b => tissueLab("types", b, "plant")) },
     c10_metals_3_2: { label: () => BI("Chemical Properties", "\u0930\u093e\u0938\u093e\u092f\u0928\u093f\u0915 \u0917\u0941\u0923"), mount: b => chemLab("reactivity", b) },
     c10_metals_3_7: { label: () => BI("Corrosion & Prevention", "\u091c\u0902\u0917 \u0935 \u0930\u094b\u0915\u0902"), mount: b => chemLab("corrosion", b) },
     c10_metals_3_8: { label: () => BI("Alloys & Their Uses", "\u092e\u093f\u0936\u094d\u0930\u0927 \u0935 \u0909\u092a\u092f\u094b\u0917"), mount: b => mixLab("masspct", b) },
@@ -354,11 +356,11 @@ const EVSIMS = (() => {
     c9_forces_6_3: { label: () => BI("Balanced Forces", "संतुलित बल"), mount: b => forceLab("forces", b) },
     c9_forces_6_6: { label: () => BI("Newton's First Law & Inertia", "न्यूटन का पहला नियम व जड़त्व"), mount: b => forceLab("inertia", b) },
     c9_forces_6_8: { label: () => BI("Newton's Third Law", "न्यूटन का तीसरा नियम"), mount: b => forceLab("n3", b) },
-    c9_motion_4_1: { label: () => BI("Rest, Motion & Frame of Reference", "विश्राम, गति व संदर्भ ढाँचा"), mount: b => motionLab("frame", b) },
-    c9_motion_4_3: { label: () => BI("Speed & Average Speed", "चाल व औसत चाल"), mount: b => motionLab("accel", b) },
-    c9_motion_4_4: { label: () => BI("Velocity & Uniform Velocity", "वेग व एकसमान वेग"), mount: b => motionLab("accel", b) },
-    c9_motion_4_5: { label: () => BI("Acceleration & Retardation", "त्वरण व मंदन"), mount: b => motionLab("accel", b) },
-    c9_motion_4_8: { label: () => BI("Kinematic Equations (Graphical)", "गतिसमीकरण (आलेखीय)"), mount: b => motionLab("accel", b) },
+    c9_motion_4_1: { label: () => BI("Rest, Motion & Frame of Reference", "विश्राम, गति व संदर्भ ढाँचा"), mount: cut3("motion", "frame", b => motionLab("frame", b), PLAIN) },
+    c9_motion_4_3: { label: () => BI("Speed & Average Speed", "चाल व औसत चाल"), mount: cut3("motion", "race", b => motionLab("accel", b), PLAIN) },
+    c9_motion_4_4: { label: () => BI("Velocity & Uniform Velocity", "वेग व एकसमान वेग"), mount: cut3("motion", "swim", b => motionLab("accel", b), PLAIN) },
+    c9_motion_4_5: { label: () => BI("Acceleration & Retardation", "त्वरण व मंदन"), mount: cut3("motion", "accel", b => motionLab("accel", b), PLAIN) },
+    c9_motion_4_8: { label: () => BI("Kinematic Equations (Graphical)", "गतिसमीकरण (आलेखीय)"), mount: cut3("motion", "eqs", b => motionLab("accel", b), PLAIN) },
     c10_acids_2_6: { label: () => BI("pH in Everyday Life", "दैनिक जीवन में pH"), mount: b => chemLab("ph", b) },
     c10_electricity_11_1: { label: () => BI("Current & Potential Difference", "धारा व विभव अंतर"), mount: ohmsLaw },
     c10_env_13_7: { label: () => BI("Reduce, Reuse, Recycle", "कम करें, पुनः उपयोग, पुनर्चक्रित"), mount: b => srcLab("threeR", b) },
@@ -401,8 +403,8 @@ const EVSIMS = (() => {
     c9_atom_8_2_1: { label: () => BI("Thomson's Model of an Atom", "थॉमसन का परमाणु मॉडल"), mount: b => atomLab("models", b) },
     c9_atomic_foundations_9_3: { label: () => BI("Dalton's Atomic Theory", "डाल्टन का परमाणु सिद्धांत"), mount: b => atomLab("models", b) },
     /* Batch39 — levels/care/newlands/forests/metals + FULL fills */
-    c9_tissues_3_2_plant_vs_animal_tissues: { label: () => BI("Cell Wall & Flexibility", "कोशिका भित्ति और लचीलापन"), mount: b => cellLab("wall", b) },
-    c9_tissues_3_11_sclerenchyma: { label: () => BI("Sclerenchyma: Mechanical Strength", "स्क्लेरेन्काइमा: यांत्रिक शक्ति"), mount: b => tissueLab("types", b, "scleren") },
+    c9_tissues_3_2_plant_vs_animal_tissues: { label: () => BI("Cell Wall & Flexibility", "कोशिका भित्ति और लचीलापन"), mount: cut3("cell", "firm", b => cellLab("wall", b)) },
+    c9_tissues_3_11_sclerenchyma: { label: () => BI("Sclerenchyma: Mechanical Strength", "स्क्लेरेन्काइमा: यांत्रिक शक्ति"), mount: cut3("tissues", "sclerenchyma", b => tissueLab("types", b, "scleren")) },
     c9_tissues_3_25: { label: () => BI("Injury, Posture & Exercise", "चोट, मुद्रा व व्यायाम"), mount: b => tissueLab("care", b) },
     c10_periodic_P_2: { label: () => BI("Newlands' Law of Octaves", "न्यूलैंड्स का आवर्ती आठक नियम"), mount: b => periodLab("newlands", b) },
     c10_sustainable_M_2: { label: () => BI("Forest & Wildlife Conservation", "वन व वन्यजीव संरक्षण"), mount: b => envLab("forests", b) },
@@ -436,6 +438,73 @@ const EVSIMS = (() => {
     stack_treatment_prevention_immun: { label: () => BI("Treatment, Prevention & Immunisation", "उपचार, रोकथाम व टीकाकरण"), mount: b => healthLab("spread", b) }
   });
   let overlay = null, returnFocus = null, teardown = null;
+
+  /* The 3D models are separate files in assets/3d, written by build.py. A lab
+     asks for the shared engine and its chapter's book when it first opens, so
+     the page itself carries none of them. No eval and no fetch: they are plain
+     same-origin scripts. */
+  const CUT_FILES = "__EV_CUT_FILES__", asked = {};
+  function modelFile(name) {
+    return asked[name] || (asked[name] = new Promise((ok, no) => {
+      const s = document.createElement("script"), sum = CUT_FILES[name] || "";
+      s.async = false; /* the engine runs before the book, whichever arrives first */
+      s.src = "assets/3d/" + name + ".js" + (sum.length > 1 ? "?v=" + sum.slice(7, 17).replace(/\W/g, "") : "");
+      /* on a file:// page the integrity check needs a CORS request and fails */
+      if (sum.length > 1 && location.protocol !== "file:") s.integrity = sum;
+      s.onload = () => ok();
+      s.onerror = () => { delete asked[name]; s.remove(); no(new Error(name)); };
+      document.head.appendChild(s);
+    }));
+  }
+  const book = name => typeof EVCUT === "undefined" ? null : EVCUT.books[name] || null;
+  function loadBook(name) {
+    let late;
+    const wait = new Promise((ok, no) => { late = setTimeout(() => no(new Error("slow")), 20000); });
+    return Promise.race([Promise.all([modelFile("engine"), modelFile(name)]), wait]).then(() => {
+      if (!book(name)) throw new Error(name);
+      return book(name);
+    }).finally(() => {
+      clearTimeout(late);
+      /* a book that arrived without the engine did nothing: ask again next time */
+      if (!book(name)) delete asked[name];
+    });
+  }
+  /* A 3D model with the flat lab as its fallback: when the model file does not
+     arrive, when three.js or WebGL is missing, or when the GPU context is lost
+     later. With `swap` the flat lab is a different experiment, so buttons lead
+     from one to the other; swap = [English, Hindi] name of that button. */
+  function cut3(name, lab, flat, swap) {
+    return body => {
+      let end = null, turn = 0;
+      const stop = () => { turn++; if (end) end(); end = null; };
+      const button = (en, hi, go) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "cut-swap"; b.textContent = BI(en, hi);
+        b.onclick = () => { stop(); go(); const f = body.querySelector(".cut-swap"); if (f) f.focus({ preventScroll: true }); };
+        const panel = body.querySelector(".sim-panel"); panel.insertBefore(b, panel.firstChild);
+      };
+      const plain = () => { end = flat(body) || null; };
+      const show = B => {
+        end = B.mount(body, lab, plain);
+        if (!end) plain();
+        else if (swap) button(swap[0], swap[1], () => { plain(); button("Back to the 3D model", "3D मॉडल पर लौटें", solid); });
+      };
+      const solid = () => {
+        if (book(name)) { show(book(name)); return; }
+        const mine = ++turn;
+        body.innerHTML = '<div class="sim-circuit cut-wait"><p role="status"><i></i>' + BI("Loading the 3D model…", "3D मॉडल आ रहा है…") + '</p></div><div class="sim-panel"></div>';
+        loadBook(name).then(B => { if (mine === turn) show(B); }, () => {
+          if (mine !== turn) return;
+          plain(); button("Try the 3D model again", "3D मॉडल फिर से खोलें", solid);
+          const p = document.createElement("p"); p.className = "sim-hint"; p.setAttribute("role", "status");
+          p.textContent = BI("The 3D model could not be loaded. Here is the simple version.", "3D मॉडल नहीं खुल सका। यह सरल रूप है।");
+          const panel = body.querySelector(".sim-panel"); panel.insertBefore(p, panel.firstChild);
+        });
+      };
+      if (typeof THREE === "undefined") plain(); else solid();
+      return stop;
+    };
+  }
 
   function close() {
     if (!overlay) return;
@@ -10966,16 +11035,16 @@ const EVSIMS = (() => {
       c.fillStyle = "#1f5138";
       c.beginPath(); c.ellipse(430, 80, 75, 42, -0.35, 0, Math.PI * 2); c.fill();
       neon(c, () => c.ellipse(430, 80, 75, 42, -0.35, 0, Math.PI * 2), "#4fd1a5", 3);
-      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,sans-serif"; c.textAlign = "left";
-      c.fillText(BI("leaf (source)", "पत्ती (स्रोत)"), 470, 40);
-      c.fillText(BI("root (sink)", "जड़ (सिंक)"), 250, 396);
+      c.fillStyle = "#9fc3dd"; c.font = "700 13px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "right";
+      c.fillText(BI("leaf (source)", "पत्ती (स्रोत)"), 630, 150);
+      c.textAlign = "left"; c.fillText(BI("root (sink)", "जड़ (सिंक)"), 412, 388);
       /* two channels: xylem left (blue), phloem right (amber) */
       const xX = 288, pX = 336, w2 = 18;
       c.fillStyle = "rgba(127,208,239,.12)"; c.fillRect(xX, 50, w2, 310);
       c.fillStyle = "rgba(255,209,102,.10)"; c.fillRect(pX, 50, w2, 310);
-      c.fillStyle = "#7fd0ef"; c.font = "700 12px Arial,sans-serif"; c.textAlign = "center";
-      c.fillText(BI("XYLEM", "जाइलम"), xX + w2 / 2, 34);
-      c.fillStyle = "#ffd166"; c.fillText(BI("PHLOEM", "फ्लोएम"), pX + w2 / 2, 34);
+      c.fillStyle = "#7fd0ef"; c.font = "700 12px Arial,'Noto Sans Devanagari Embedded',sans-serif"; c.textAlign = "right";
+      c.fillText(BI("XYLEM", "जाइलम"), xX + w2, 30);
+      c.textAlign = "left"; c.fillStyle = "#ffd166"; c.fillText(BI("PHLOEM", "फ्लोएम"), pX, 30);
       /* moving contents */
       const up = vessel === "x";
       const dirY = up ? -1 : 1;
@@ -11004,8 +11073,8 @@ const EVSIMS = (() => {
         c.beginPath(); c.moveTo(ax, 340); c.lineTo(ax - 7, 322); c.lineTo(ax + 7, 322); c.closePath(); c.fill();
       }
       c.shadowBlur = 0;
-      c.textAlign = "left"; c.fillStyle = "#5b7893"; c.font = "600 12px Arial,sans-serif";
-      c.fillText(up ? BI("water + minerals ↑", "जल + खनिज ↑") : BI("sucrose ⇄", "सुक्रोज़ ⇄"), 452, 360);
+      c.textAlign = "right"; c.fillStyle = "#9fc3dd"; c.font = "600 12px Arial,'Noto Sans Devanagari Embedded',sans-serif";
+      c.fillText(up ? BI("water + minerals ↑", "जल + खनिज ↑") : BI("sucrose ⇄", "सुक्रोज़ ⇄"), 630, 350);
     }
     function fit() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);

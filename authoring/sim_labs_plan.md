@@ -53,3 +53,12 @@ Registry: `src/sims.js` `LABS` keyed by exact spread id; launcher auto-renders v
 - Shipped: c9_matter ×4 (batch1), c10_electricity Ohm's, c10_light mirror ray = **6 labs**
 - Queue (in syllabus order after batch1): c9_cell → c9_tissues → c9_motion → … (see tables)
 - Every batch: build + full `npm run qa` (sims_lab asserts registry + math) must pass before push.
+
+## 3D models (on demand)
+- `src/cutaway3d.js` is the shared bench: cut slider, hotspots, guided tour, camera, and play/controls for moving models. `src/cutaway_<name>.js` are the model books, one per chapter: `EVCUT.books.<name>` with the models, their EN/HI text and one `LABS` entry per section.
+- Loading: nothing 3D is stored in `index.html`. `build.py` finds every `src/cutaway_*.js` by itself and writes `assets/3d/engine.js` and `assets/3d/<name>.js`; the page keeps only their names and SHA-256 hashes. `cut3()` in `src/sims.js` adds the two script tags when "Try it" is pressed, once per visit. Over http(s) the hash is checked; the address ends in `?v=<hash>`, so an old cached file is never used with a new page. If the file does not arrive (or WebGL is missing) the flat lab opens, with a button to try again.
+- Section to model, in `src/sims.js`: `cut3(book, lab, flat, swap)`. `flat` is the older canvas lab. With `swap` it is also one button away, because it is a different experiment (3.13 and 3.14 sap flow, all of c9_motion).
+- c9_cell: 2_6, 2_8, 2_9, 2_10, 2_12, 2_13, 2_14, 2_15. c9_tissues: 3_2 (reuses the cell models), 3_4, 3_9, 3_10, 3_11, 3_13, 3_14, 3_15, 3_16, 3_19, 3_22. 3_1, 3_3 and 3_25 stay flat: they are about levels, sorting and care, not a structure to open. c9_motion: 4_1 to 4_9.
+- Two kinds of model. A cutaway (`stages`, shells or layers) opens with the slider. A moving model (`live`) runs through time: `build` returns `tick(time 0-1, values)` and `live.read` gives the read-outs, the worked line and the note. In a moving model the slider is time, so the numbers on screen always belong to the picture.
+- Size: a new chapter costs about 1-2 KB in `index.html` and one file of 40-105 KB in `assets/3d/`. The payload limit was not raised.
+- To add a chapter: write `src/cutaway_<name>.js`, change its rows in `LABS` to `cut3(...)`, add the book to `BOOKS` and `WANT` in `qa/cutaway3d.js` (it checks files, wiring, text, tours, geometry and, for moving models, the chapter's own numbers). Keep the parts to what the approved plates and captions already name.

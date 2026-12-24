@@ -109,6 +109,9 @@ if zpath.exists():
         missing = realistic_refs - set(names)
         assert not missing, f"ZIP missing {len(missing)} active plates: {sorted(missing)[:5]}"
         assert z.read("index.html") == (ROOT / "index.html").read_bytes()
+        models = {"assets/3d/" + p.name: p.read_bytes() for p in (ROOT / "assets/3d").glob("*.js")}
+        assert models and {n for n in names if n.startswith("assets/3d/")} == set(models), "ZIP and assets/3d list different 3D models"
+        assert all(z.read(n) == body for n, body in models.items()), "ZIP holds an older 3D model"
         if (ROOT / "publish/index.html").exists():
             assert z.read("index.html") == (ROOT / "publish/index.html").read_bytes()
         assert z.read("review/ROLLOUT_STATUS.csv") == (BASE / "ROLLOUT_STATUS.csv").read_bytes()

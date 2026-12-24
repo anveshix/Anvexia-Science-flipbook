@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Anvexia single-file offline bundler.
-Reads vendor/* + src/* + authoring/packs/*.json and emits one self-contained
-index.html. No CDN, no network requests, no runtime build dependencies, no OCR.
+Reads vendor/* + src/* + authoring/packs/*.json and emits index.html plus the
+Try-It 3D models in assets/3d/. No CDN, no third-party requests, no runtime build
+dependencies, no OCR. The page loads a model file only when a lab opens it.
 
 LAUNCH AUDIT
   * Three.js r187 is a vendored tree-shaken IIFE, not the deprecated r150 UMD.
@@ -26,7 +27,7 @@ import zlib
 ROOT = pathlib.Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from tools.csp import analyze, policy, meta_policy  # noqa: E402
+from tools.csp import _sha256_source, analyze, policy, meta_policy  # noqa: E402
 from tools.restore_generated_source import restore as restore_generated_source  # noqa: E402
 from tools.restore_authoring_packs import restore as restore_authoring_packs  # noqa: E402
 from tools.restore_vendor_three import restore as restore_vendor_three  # noqa: E402
@@ -37,6 +38,7 @@ restore_vendor_three()
 OUT = ROOT / "index.html"
 PACK_DIR = ROOT / "authoring" / "packs"
 CSP_EVIDENCE = ROOT / "qa" / "csp_hashes.json"
+MODEL_DIR = ROOT / "assets" / "3d"
 # The ceiling on the single-file book. It was 5.0 MB for a nine-chapter shelf;
 # Chapter 11 (Reproduction, twelve spreads with a reading for each plate) adds
 # about 311 KB of authored bilingual text, so the ceiling moves once, by that
@@ -142,6 +144,22 @@ def compact_bundle_assets(css_raw, js_list):
     return css_min, js_min
 
 
+def write_models(code):
+    """Write the on-demand 3D files and return {name: integrity value}.
+
+    The page asks for assets/3d/<name>.js?v=<start of the hash>, so a cached old
+    file is never used with a new page, and over http(s) the browser refuses a
+    file whose SHA-256 is not the one recorded here.
+    """
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    for old in MODEL_DIR.glob("*.js"):
+        if old.stem not in code:
+            old.unlink()
+    for name, text in code.items():
+        (MODEL_DIR / (name + ".js")).write_bytes(text.encode("utf-8"))
+    return {name: _sha256_source(text).strip("'") for name, text in code.items()}
+
+
 def inert_packs():
     """Return (script tags, stats) for all generated chapter packs."""
     index = json.loads((PACK_DIR / "index.json").read_text(encoding="utf-8"))
@@ -149,9 +167,11 @@ def inert_packs():
     for row in index["catalogue"]:
         pid = row["id"]
         raw = (PACK_DIR / (pid + ".json")).read_text(encoding="utf-8")
-        # JSON allows \/ as an escaped slash; this keeps any literal '</' from
+        # Ship the same data without the authoring file's indentation. JSON
+        # allows \/ as an escaped slash; this keeps any literal '</' from
         # terminating the inert script element.
-        body = raw.replace("</", "<\\/")
+        body = json.dumps(json.loads(raw), ensure_ascii=False,
+                          separators=(",", ":")).replace("</", "<\\/")
         safe(body, "script")
         a = lambda v: html.escape(str(v), quote=True)
         tags.append(
@@ -205,8 +225,15 @@ def main():
         "src/world.js",
         "src/chapter_packs.js", "src/chapter_mindmaps.js", "src/state_manager.js",
         "src/chapter_bind.js", "src/projector.js",
-        "src/pack_loader.js", "src/practice.js", "src/sims.js",
+        "src/pack_loader.js", "src/practice.js",
+        "src/sims.js",
     ]]
+    # The Try-It 3D models are not part of the page. Each one is written to
+    # assets/3d/ and requested when a reader opens a lab that needs it, so a new
+    # chapter's models cost the initial payload one hash, not the model itself.
+    cut_books = {"engine": "src/cutaway3d.js",
+                 **{p.stem[len("cutaway_"):]: "src/" + p.name
+                    for p in sorted((ROOT / "src").glob("cutaway_*.js"))}}
     app_js = read("src/app.js")
     realistic = json.loads(read("src/realistic_plates.json"))
     # Only plates the reader can actually show are shipped, and every realistic-2D
@@ -277,8 +304,19 @@ def main():
     sciverse_js = sciverse_js.replace("__EV_FIGURE_STUDY__", study_decoder)
     print(f"figure studies {len(study_map)} · {len(raw_studies)} raw → {len(b64_studies)} zlib+base64")
 
-    css, compacted = compact_bundle_assets(css_raw, src_scripts + [app_resolved, sciverse_js])
+    css, compacted = compact_bundle_assets(css_raw, src_scripts + [app_resolved, sciverse_js]
+                                           + [read(p) for p in cut_books.values()])
+    # A book that arrives when the engine did not must stay quiet, not throw.
+    cut_code = [code if k == "engine" else 'if(typeof EVCUT!="undefined"){' + code.strip() + "}\n"
+                for k, code in zip(cut_books, compacted[-len(cut_books):])]
+    compacted = compacted[:-len(cut_books)]
     scripts = compacted[:-2] + [unzlib, compacted[-2], compacted[-1]]
+    sums = write_models(dict(zip(cut_books, cut_code)))
+    slot = [i for i, code in enumerate(scripts) if '"__EV_CUT_FILES__"' in code]
+    assert len(slot) == 1 and scripts[slot[0]].count('"__EV_CUT_FILES__"') == 1
+    scripts[slot[0]] = scripts[slot[0]].replace('"__EV_CUT_FILES__"', json.dumps(sums, separators=(",", ":")))
+    print("3D models on demand: " + " · ".join(f"{k} {len(c.encode('utf-8')):,}" for k, c in zip(cut_books, cut_code))
+          + " bytes in assets/3d · 0 bytes in the page")
 
     script_tags = "\n".join("<script>\n" + s + "\n</script>" for s in scripts)
     for s in scripts + [three, qr, sv_libs]:
