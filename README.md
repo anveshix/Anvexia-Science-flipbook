@@ -1,5 +1,7 @@
 # Anvexia
 
+**[▶ Open the live app (ऐप खोलें)](https://anveshix.github.io/Anvexia-Science-flipbook/)** · [All chapters (सभी अध्याय)](https://anveshix.github.io/Anvexia-Science-flipbook/learn/)
+
 **Science, brought to life.**
 *विज्ञान को जीवंत देखिए।*
 
@@ -66,7 +68,7 @@ All runtime libraries are vendored and bundled offline into `index.html` (8,050,
 
 ```bash
 # Install build & authoring dependencies
-npm install --legacy-peer-deps
+npm install
 
 # Bundle vendored libraries + rebuild index.html & CSP headers
 npm run build

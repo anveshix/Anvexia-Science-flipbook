@@ -25,7 +25,7 @@
     "temml": "^0.14.0"
   },
   "devDependencies": {
-    "@napi-rs/canvas": "^0.1.96",
+    "@napi-rs/canvas": "^1.2.1",
     "esbuild": "^0.28.2",
     "jsdom": "^31.0.1"
   }
