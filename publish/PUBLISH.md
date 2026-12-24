@@ -1,6 +1,6 @@
 # EduVerse publish guide
 
-The deployment package is static. **Extract the complete ZIP** and publish `index.html`, the full `assets/2d/` directory, and `.nojekyll` together at the site root. `index.html` embeds the JavaScript, 3D engine, fonts and chapter data, but **the 2D images are separate files**. Publishing the HTML alone loses those images. See `README.md` for GitHub Pages setup, projector controls, commands, local testing, and deployment caveats.
+The deployment package is static. **Extract the complete ZIP** and publish `index.html`, the full `assets/` directory (`assets/2d/` and `assets/3d/`), and `.nojekyll` together at the site root. `index.html` embeds the JavaScript, 3D engine, fonts and chapter data, but **the 2D images and the 3D models of the "Try it" labs are separate files**. Publishing the HTML alone loses the images, and those labs then open their flat version. See `README.md` for GitHub Pages setup, projector controls, commands, local testing, and deployment caveats.
 
 The package also includes optional `review/` materials, Docker/nginx helpers and `_headers` for compatible hosts. GitHub Pages does not apply `_headers` or `nginx.conf`. Public hosting has not been performed by providing this package.
 

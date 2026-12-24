@@ -54,6 +54,8 @@ with TemporaryDirectory(prefix="sciflip-package-test-") as tmp:
         ("corrupt-plate", plates[0], "ZIP content mismatch"),
         ("missing-prelabeled-webp", prelabeled_webp, "ZIP missing"),
         ("corrupt-original-candidate-webp", candidate_webp, "ZIP content mismatch"),
+        ("missing-3d-model", "assets/3d/engine.js", "different 3D models"),
+        ("corrupt-3d-model", "assets/3d/cell.js", "older 3D model"),
     )
     for kind, target, expected in cases:
         modified = tmp / (kind + ".zip")

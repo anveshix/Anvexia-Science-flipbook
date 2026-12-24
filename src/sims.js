@@ -104,6 +104,8 @@ const EVSIMS = (() => {
             c.beginPath(); path(); c.stroke(); } catch (e2) {}
     }
   }
+  /* names of the button that leads from a 3D model to the flat experiment */
+  const FLOW = ["See the flow experiment", "प्रवाह का प्रयोग देखें"], PLAIN = ["See the flat experiment", "सरल प्रयोग देखें"];
   const LABS = Object.assign(Object.create(null), {
     c10_electricity_11_3: { label: () => BI("Ohm's Law Lab", "ओम का नियम प्रयोग"), mount: ohmsLaw },
     mirrorformula_mirror_formula_magnificati: { label: () => BI("Ray Diagram Lab", "दर्पण आरेख प्रयोग"), mount: mirrorLab },
@@ -135,11 +137,11 @@ const EVSIMS = (() => {
     c9_cell_2_19: { label: () => BI("Why Meiosis: n → 2n", "अर्धसूत्री की आवश्यकता: n → 2n"), mount: b => cellTopicLab("ploidy", b) },
     c9_cell_2_20: { label: () => BI("Biomolecules & Cell Functions", "जैव-अणु व कोशिका कार्य"), mount: b => cellLab("biomolecules", b) },
     c9_cell_2_21: { label: () => BI("Checkpoints, Division & Cancer", "जाँच-बिंदु, विभाजन व कैंसर"), mount: b => cellTopicLab("cancer", b) },
-    c9_tissues_3_13: { label: () => BI("Xylem Water Transport", "जाइलम जल-परिवहन"), mount: cut3("tissues", "xylem", b => transportLab(b, "x"), true) },
-    c9_motion_4_2: { label: () => BI("Distance & Displacement", "दूरी व विस्थापन"), mount: b => motionLab("walker", b) },
-    c9_motion_4_6: { label: () => BI("Distance–Time Graph", "दूरी–समय आलेख"), mount: b => motionLab("dt", b) },
-    c9_motion_4_7: { label: () => BI("Velocity–Time Graph", "वेग–समय आलेख"), mount: b => motionLab("vt", b) },
-    c9_motion_4_9: { label: () => BI("Uniform Circular Motion", "एकसमान वृत्तीय गति"), mount: b => motionLab("circ", b) },
+    c9_tissues_3_13: { label: () => BI("Xylem Water Transport", "जाइलम जल-परिवहन"), mount: cut3("tissues", "xylem", b => transportLab(b, "x"), FLOW) },
+    c9_motion_4_2: { label: () => BI("Distance & Displacement", "दूरी व विस्थापन"), mount: cut3("motion", "walk", b => motionLab("walker", b), PLAIN) },
+    c9_motion_4_6: { label: () => BI("Distance–Time Graph", "दूरी–समय आलेख"), mount: cut3("motion", "xt", b => motionLab("dt", b), PLAIN) },
+    c9_motion_4_7: { label: () => BI("Velocity–Time Graph", "वेग–समय आलेख"), mount: cut3("motion", "vt", b => motionLab("vt", b), PLAIN) },
+    c9_motion_4_9: { label: () => BI("Uniform Circular Motion", "एकसमान वृत्तीय गति"), mount: cut3("motion", "circle", b => motionLab("circ", b), PLAIN) },
     c9_mixtures_5_4: { label: () => BI("Tyndall Effect", "टिंडल प्रभाव"), mount: b => mixLab("tyndall", b) },
     c9_mixtures_5_5: { label: () => BI("Mass Percentage", "द्रव्यमान प्रतिशत"), mount: b => mixLab("masspct", b) },
     c9_mixtures_5_7: { label: () => BI("Filtration", "निस्यंदन"), mount: b => mixLab("filter", b) },
@@ -280,7 +282,7 @@ const EVSIMS = (() => {
     c9_diversity_12_5: { label: () => BI("Major Animal Divisions", "\u091c\u0902\u0935\u0930\u094b\u0902 \u0915\u0940 \u092a\u094d\u0930\u092e\u0941\u0916\u094b\u0902 \u0935\u093f\u092d\u093e\u0917"), mount: b => kingdomLab("five", b, "animalia") },
     c9_tissues_3_3: { label: () => BI("Levels of Organisation", "संगठन के स्तर"), mount: b => tissueLab("levels", b) },
     c9_tissues_3_4: { label: () => BI("Meristematic Tissue", "विभज्योतक ऊतक"), mount: cut3("tissues", "meristem", b => tissueLab("types", b, "meri")) },
-    c9_tissues_3_14: { label: () => BI("Phloem · Food Transport", "फ्लोएम · भोजन परिवहन"), mount: cut3("tissues", "phloem", b => transportLab(b, "p"), true) },
+    c9_tissues_3_14: { label: () => BI("Phloem · Food Transport", "फ्लोएम · भोजन परिवहन"), mount: cut3("tissues", "phloem", b => transportLab(b, "p"), FLOW) },
     c9_tissues_3_10_collenchyma: { label: () => BI("Collenchyma: Flexible Support", "कोलेन्काइमा: लचीला आधार"), mount: cut3("tissues", "collenchyma", b => tissueLab("types", b, "collen")) },
     /* Batch31 — formula/corrosion/structure/plant + atomic/metals/eye fills */
     c9_atomic_foundations_9_1: { label: () => BI("Conservation of Mass", "\u0926\u094d\u0930\u0935\u094d\u092f\u092e\u093e\u0928 \u0938\u0902\u0930\u0915\u094d\u0937\u0923"), mount: b => pureLab("balance", b) },
@@ -354,11 +356,11 @@ const EVSIMS = (() => {
     c9_forces_6_3: { label: () => BI("Balanced Forces", "संतुलित बल"), mount: b => forceLab("forces", b) },
     c9_forces_6_6: { label: () => BI("Newton's First Law & Inertia", "न्यूटन का पहला नियम व जड़त्व"), mount: b => forceLab("inertia", b) },
     c9_forces_6_8: { label: () => BI("Newton's Third Law", "न्यूटन का तीसरा नियम"), mount: b => forceLab("n3", b) },
-    c9_motion_4_1: { label: () => BI("Rest, Motion & Frame of Reference", "विश्राम, गति व संदर्भ ढाँचा"), mount: b => motionLab("frame", b) },
-    c9_motion_4_3: { label: () => BI("Speed & Average Speed", "चाल व औसत चाल"), mount: b => motionLab("accel", b) },
-    c9_motion_4_4: { label: () => BI("Velocity & Uniform Velocity", "वेग व एकसमान वेग"), mount: b => motionLab("accel", b) },
-    c9_motion_4_5: { label: () => BI("Acceleration & Retardation", "त्वरण व मंदन"), mount: b => motionLab("accel", b) },
-    c9_motion_4_8: { label: () => BI("Kinematic Equations (Graphical)", "गतिसमीकरण (आलेखीय)"), mount: b => motionLab("accel", b) },
+    c9_motion_4_1: { label: () => BI("Rest, Motion & Frame of Reference", "विश्राम, गति व संदर्भ ढाँचा"), mount: cut3("motion", "frame", b => motionLab("frame", b), PLAIN) },
+    c9_motion_4_3: { label: () => BI("Speed & Average Speed", "चाल व औसत चाल"), mount: cut3("motion", "race", b => motionLab("accel", b), PLAIN) },
+    c9_motion_4_4: { label: () => BI("Velocity & Uniform Velocity", "वेग व एकसमान वेग"), mount: cut3("motion", "swim", b => motionLab("accel", b), PLAIN) },
+    c9_motion_4_5: { label: () => BI("Acceleration & Retardation", "त्वरण व मंदन"), mount: cut3("motion", "accel", b => motionLab("accel", b), PLAIN) },
+    c9_motion_4_8: { label: () => BI("Kinematic Equations (Graphical)", "गतिसमीकरण (आलेखीय)"), mount: cut3("motion", "eqs", b => motionLab("accel", b), PLAIN) },
     c10_acids_2_6: { label: () => BI("pH in Everyday Life", "दैनिक जीवन में pH"), mount: b => chemLab("ph", b) },
     c10_electricity_11_1: { label: () => BI("Current & Potential Difference", "धारा व विभव अंतर"), mount: ohmsLaw },
     c10_env_13_7: { label: () => BI("Reduce, Reuse, Recycle", "कम करें, पुनः उपयोग, पुनर्चक्रित"), mount: b => srcLab("threeR", b) },
@@ -437,42 +439,69 @@ const EVSIMS = (() => {
   });
   let overlay = null, returnFocus = null, teardown = null;
 
-  /* The 3D models ship compressed (build.py, #ev-cut-*) and start only when a
-     lab first needs them. The unpacked text runs as an inline script whose hash
-     is in the page's CSP, so there is still no eval and no network request. */
-  const unpacked = {};
-  function cutBook(name) {
-    if (typeof THREE === "undefined" || typeof EVUnzlib === "undefined") return null;
-    try {
-      ["engine", name].forEach(k => {
-        if (unpacked[k]) return;
-        const raw = atob(JSON.parse(document.getElementById("ev-cut-" + k).textContent)), s = document.createElement("script");
-        s.textContent = new TextDecoder().decode(EVUnzlib(Uint8Array.from(raw, c => c.charCodeAt(0))));
-        document.head.appendChild(s); s.remove(); unpacked[k] = true;
-      });
-      return EVCUT.books[name];
-    } catch (e) { return null; }
+  /* The 3D models are separate files in assets/3d, written by build.py. A lab
+     asks for the shared engine and its chapter's book when it first opens, so
+     the page itself carries none of them. No eval and no fetch: they are plain
+     same-origin scripts. */
+  const CUT_FILES = "__EV_CUT_FILES__", asked = {};
+  function modelFile(name) {
+    return asked[name] || (asked[name] = new Promise((ok, no) => {
+      const s = document.createElement("script"), sum = CUT_FILES[name] || "";
+      s.async = false; /* the engine runs before the book, whichever arrives first */
+      s.src = "assets/3d/" + name + ".js" + (sum.length > 1 ? "?v=" + sum.slice(7, 17).replace(/\W/g, "") : "");
+      /* on a file:// page the integrity check needs a CORS request and fails */
+      if (sum.length > 1 && location.protocol !== "file:") s.integrity = sum;
+      s.onload = () => ok();
+      s.onerror = () => { delete asked[name]; s.remove(); no(new Error(name)); };
+      document.head.appendChild(s);
+    }));
   }
-  /* A cutaway model with the flat lab as its fallback: when three.js or WebGL
-     is missing, or when the GPU context is lost later. With `swap` the flat lab
-     is a different experiment, so buttons lead from one to the other. */
-  function cut3(book, lab, flat, swap) {
+  const book = name => typeof EVCUT === "undefined" ? null : EVCUT.books[name] || null;
+  function loadBook(name) {
+    let late;
+    const wait = new Promise((ok, no) => { late = setTimeout(() => no(new Error("slow")), 20000); });
+    return Promise.race([Promise.all([modelFile("engine"), modelFile(name)]), wait]).then(() => {
+      if (!book(name)) throw new Error(name);
+      return book(name);
+    }).finally(() => {
+      clearTimeout(late);
+      /* a book that arrived without the engine did nothing: ask again next time */
+      if (!book(name)) delete asked[name];
+    });
+  }
+  /* A 3D model with the flat lab as its fallback: when the model file does not
+     arrive, when three.js or WebGL is missing, or when the GPU context is lost
+     later. With `swap` the flat lab is a different experiment, so buttons lead
+     from one to the other; swap = [English, Hindi] name of that button. */
+  function cut3(name, lab, flat, swap) {
     return body => {
-      let end = null;
-      const stop = () => { if (end) end(); end = null; };
+      let end = null, turn = 0;
+      const stop = () => { turn++; if (end) end(); end = null; };
       const button = (en, hi, go) => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "cut-swap"; b.textContent = BI(en, hi);
         b.onclick = () => { stop(); go(); const f = body.querySelector(".cut-swap"); if (f) f.focus({ preventScroll: true }); };
         const panel = body.querySelector(".sim-panel"); panel.insertBefore(b, panel.firstChild);
       };
-      const solid = () => {
-        const B = cutBook(book);
-        end = B ? B.mount(body, lab, () => { end = flat(body) || null; }) : null;
-        if (end && swap) button("See the flow experiment", "प्रवाह का प्रयोग देखें", () => { end = flat(body) || null; button("Back to the 3D model", "3D मॉडल पर लौटें", solid); });
-        return end;
+      const plain = () => { end = flat(body) || null; };
+      const show = B => {
+        end = B.mount(body, lab, plain);
+        if (!end) plain();
+        else if (swap) button(swap[0], swap[1], () => { plain(); button("Back to the 3D model", "3D मॉडल पर लौटें", solid); });
       };
-      if (!solid()) end = flat(body) || null;
+      const solid = () => {
+        if (book(name)) { show(book(name)); return; }
+        const mine = ++turn;
+        body.innerHTML = '<div class="sim-circuit cut-wait"><p role="status"><i></i>' + BI("Loading the 3D model…", "3D मॉडल आ रहा है…") + '</p></div><div class="sim-panel"></div>';
+        loadBook(name).then(B => { if (mine === turn) show(B); }, () => {
+          if (mine !== turn) return;
+          plain(); button("Try the 3D model again", "3D मॉडल फिर से खोलें", solid);
+          const p = document.createElement("p"); p.className = "sim-hint"; p.setAttribute("role", "status");
+          p.textContent = BI("The 3D model could not be loaded. Here is the simple version.", "3D मॉडल नहीं खुल सका। यह सरल रूप है।");
+          const panel = body.querySelector(".sim-panel"); panel.insertBefore(p, panel.firstChild);
+        });
+      };
+      if (typeof THREE === "undefined") plain(); else solid();
       return stop;
     };
   }

@@ -5,12 +5,19 @@ Every inline <script> is SHA-256 hash-pinned, so script execution needs NO
 'unsafe-inline'. Dynamic UI code uses element.style properties / inline style
 attributes, which CSP hashes cannot allow without enumerating every runtime
 value; style-src therefore uses 'unsafe-inline' but no external style source.
-script-src remains strict and default-src/connect-src/object-src are 'none'.
+default-src/connect-src/object-src are 'none'.
+
+script-src also lists 'self', for one purpose: the Try-It 3D models are separate
+files in assets/3d/ that the page requests when a lab opens. A hash alone cannot
+allow them, because browsers match an external file only through an integrity
+check, and that check fails on file:// pages (the extracted offline ZIP). Over
+http(s) the loader sets integrity, so a changed file is refused there. Third
+party, inline and eval'd scripts stay blocked.
 
 The same *header* policy is written to publish/_headers and publish/nginx.conf.
 A slightly different *meta* policy omits frame-ancestors, which browsers ignore
-(and log as an error) when delivered through <meta>. No external resources are
-allowed at runtime.
+(and log as an error) when delivered through <meta>. No third-party resources
+are allowed at runtime.
 
 Important: app JavaScript contains literal "<style>" markup inside template
 strings for dynamically created SVGs. Those are NOT document style elements,
@@ -85,7 +92,7 @@ def _base_directives(a: Dict, *, include_frame_ancestors: bool) -> List[str]:
         "media-src 'none'",
         "worker-src 'none'",
         "manifest-src 'none'",
-        "script-src " + " ".join(a["scriptHashes"]),
+        "script-src 'self' " + " ".join(a["scriptHashes"]),
         # Dynamic CSSOM/inline style attributes cannot be hash-pinned; no remote
         # style, no remote image/font/connect is permitted by the other directives.
         "style-src 'unsafe-inline'",

@@ -1634,6 +1634,10 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
 .sim-cap{margin:0;font:700 12px/1.4 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#9fc3dd;text-align:center;background:rgba(9,24,40,.5);border:1px dashed #2b557a;border-radius:8px;padding:6px 8px}
 /* Cutaway 3D bench (src/cutaway3d.js): the model carries the colour, the
    controls stay quiet; every description sits in the side panel. */
+.cut-wait p{display:flex;align-items:center;gap:12px;margin:0;font:700 14.5px/1.4 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#d9edfa;animation:cut-in .2s .25s both}
+.cut-wait i{width:22px;height:22px;border:3px solid #3d617d;border-top-color:#ffd166;border-radius:50%;animation:cut-spin 1s linear infinite}
+@keyframes cut-in{from{opacity:0}}
+@keyframes cut-spin{to{transform:rotate(1turn)}}
 .cut-wrap{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch;justify-content:stretch}
 .cut-view{touch-action:none;position:relative;min-width:0;min-height:0;overflow:hidden}
 .cut-view .sim-stage{position:absolute;inset:0}
@@ -1666,6 +1670,21 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
 .cut-slide input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid #2a6fd4;box-sizing:border-box}
 .cut-slide input:focus-visible{outline:3px solid #ffda70;outline-offset:2px;border-radius:6px}
 .cut-dirs{flex-wrap:nowrap}
+.cut-play{display:flex;align-items:center;justify-content:center;gap:7px;min-width:112px;min-height:42px;padding:6px 14px;border:0;border-radius:9px;background:#2a6fd4;color:#fff;font:700 14px/1.25 Arial,'Noto Sans Devanagari Embedded',sans-serif;cursor:pointer}
+.cut-play:hover{background:#3a80e6}
+.cut-play svg{flex:none;width:19px;height:19px;fill:currentColor}
+.cut-play:focus-visible{outline:3px solid #ffda70;outline-offset:2px}
+.cut-play[hidden],.cut-live[hidden],.cut-reads[hidden]{display:none}
+.cut-reads{position:absolute;left:10px;top:10px;max-width:calc(100% - 72px);display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.cut-reads div{min-width:92px;max-width:190px;padding:6px 10px;border-radius:8px;background:rgba(10,24,38,.86);border:1px solid #2b557a}
+.cut-reads b{display:block;font:700 18px/1.3 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.cut-reads span{display:block;font:700 11.5px/1.3 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#a9c8dd}
+.cut-live,.cut-sum{display:flex;flex-direction:column;gap:10px;flex:none}
+.cut-pick>span{display:block;margin-bottom:6px;font:700 13px/1.35 Arial,'Noto Sans Devanagari Embedded',sans-serif;color:#d9edfa}
+.cut-pick .sim-seg button{min-width:0}
+.cut-live .sim-ctl.off{opacity:.45}
+.cut-live .sim-ctl span{letter-spacing:0;text-transform:none;font-size:13px;color:#d9edfa}
+.cut-live .sim-eq{line-height:1.6;font-size:15px}
 .cut-dirs[hidden],.cut-dirs button[hidden]{display:none}
 .cut-models{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr))}
 .cut-models.two{grid-template-columns:1fr 1fr}
@@ -1713,6 +1732,12 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
   .cut-slide b{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cut-slide input{grid-column:1}
   .cut-dirs button{min-height:36px}
+  .on-live .cut-bar{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .cut-play{min-width:0;min-height:40px;padding:6px 11px;font-size:13px}
+  .cut-reads{left:6px;top:6px;gap:4px;max-width:calc(100% - 56px)}
+  .cut-reads div{min-width:0;max-width:150px;padding:4px 7px}
+  .cut-reads b{font-size:15px}
+  .cut-reads span{font-size:10.5px}
   .cut-dot i{width:22px;height:22px;font-size:11px}
   .cut-dot{margin:-11px 0 0 -11px}
   .cut-dot span{max-width:148px;font-size:12px}
@@ -1731,6 +1756,12 @@ body.p4-on .p4-bar{top:auto;right:12px;bottom:12px;width:min(760px,calc(100vw - 
   .cut-slide b{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cut-slide input{grid-column:1}
   .cut-dirs button{min-height:32px;padding:0 8px;font-size:12px}
+  .on-live .cut-bar{grid-template-columns:auto minmax(0,1fr) auto}
+  .cut-play{order:-1;min-height:40px;max-width:104px;padding:4px 10px;font-size:12px}
+  .cut-reads{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:3px;max-width:calc(100% - 206px)}
+  .cut-reads div{display:flex;align-items:baseline;gap:6px;max-width:190px;padding:2px 7px}
+  .cut-reads b{flex:none;font-size:13px}
+  .cut-reads span{font-size:10px;line-height:1.2}
 }
 @media (prefers-reduced-motion:reduce){
   .simmodal-dialog{animation:none}

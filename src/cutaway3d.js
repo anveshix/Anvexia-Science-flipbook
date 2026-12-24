@@ -2,7 +2,8 @@
    EVCUT — cutaway 3D bench for the Try-It labs.
    A model is described once (shells, organelles, anchors, bilingual parts) and
    the bench supplies the cut, the hotspots, the guided tour and the camera.
-   Everything is procedural: no external files, no network, no eval.
+   Everything is procedural: no images, no eval. build.py ships this file and
+   each book to assets/3d/, and a lab asks for them when it opens.
 
    How the cut works: every shell is a radial shape R(direction). A plane moves
    through it, fragments in front of the plane are dropped, and a real cap mesh
@@ -11,6 +12,8 @@
    Tissues use layers instead of shells: closed bodies with cell-shaped pockets,
    each clipped by its own plane. Where a body is cut you look at the inside of
    its far surface, painted in the wall colour, so the section reads as solid.
+   Live models (chapter Motion) have nothing to cut: the same slider is time,
+   build() returns bodies on moving groups, and tick(time, values) places them.
    Returns null when three.js or WebGL is missing; callers keep the flat lab.
    ========================================================================== */
 const EVCUT = (() => {
@@ -149,8 +152,9 @@ const EVCUT = (() => {
   function skin(o, U, bin) {
     const m = new THREE.MeshStandardMaterial({
       color: o.color, roughness: o.rough === undefined ? 0.5 : o.rough, metalness: 0,
-      side: THREE.DoubleSide, transparent: !!o.alpha, opacity: o.alpha || 1
+      side: THREE.DoubleSide, transparent: !!o.alpha, opacity: o.alpha || 1, depthWrite: !o.clear
     });
+    if (o.glow) { m.emissive = new THREE.Color(o.color); m.emissiveIntensity = o.glow; }
     const u = {
       uDir: U.dir, uD: o.plane || U.free, uOpen: o.open || U.free, uGel: o.gel || U.none,
       uEdge: { value: new THREE.Color(o.edge === undefined ? o.color : o.edge) },
@@ -193,21 +197,23 @@ const EVCUT = (() => {
     const DIRS = { front: [0, 0, 1], top: [0, 1, 0], side: [1, 0, 0] };
 
     body.innerHTML =
-      '<div class="sim-circuit cut-wrap"><div class="cut-view"><div class="cut-dots"></div>' +
+      '<div class="sim-circuit cut-wrap"><div class="cut-view"><div class="cut-dots"></div><div class="cut-reads" hidden></div>' +
       '<div class="cut-tools" role="group" aria-label="' + esc(BI("View controls", "दृश्य नियंत्रण")) + '">' +
       [["plus", "Zoom in", "पास लाएँ"], ["minus", "Zoom out", "दूर करें"], ["left", "Rotate left", "बाएँ घुमाएँ"], ["right", "Rotate right", "दाएँ घुमाएँ"], ["reset", "Reset view", "दृश्य रीसेट"]]
         .map(b => '<button type="button" data-cut-tool="' + b[0] + '" title="' + esc(BI(b[1], b[2])) + '" aria-label="' + esc(BI(b[1], b[2])) + '">' + icon(b[0]) + '</button>').join("") + '</div></div>' +
       '<div class="cut-bar"><label class="cut-slide"><span>' + esc(BI("Open the layers", "परतें खोलें")) + '</span><b class="cut-now"></b>' +
       '<input type="range" min="0" max="100" step="1" value="0" aria-label="' + esc(BI("Open the layers", "परतें खोलें")) + '"></label>' +
       '<div class="sim-seg cut-dirs" role="group" aria-label="' + esc(BI("Cut from", "कटाव की दिशा")) + '">' +
-      [["front", "Front", "सामने"], ["top", "Top", "ऊपर"], ["side", "Side", "बगल"]].map(d => '<button type="button" data-cut-dir="' + d[0] + '">' + esc(BI(d[1], d[2])) + '</button>').join("") + '</div></div></div>' +
+      [["front", "Front", "सामने"], ["top", "Top", "ऊपर"], ["side", "Side", "बगल"]].map(d => '<button type="button" data-cut-dir="' + d[0] + '">' + esc(BI(d[1], d[2])) + '</button>').join("") + '</div>' +
+      '<button type="button" class="cut-play" data-cut-play hidden></button></div></div>' +
       '<div class="sim-panel cut-panel">' +
       (ids.length > 1 ? '<div class="sim-seg cut-models' + (ids.length === 4 ? " two" : "") + '" role="group" aria-label="' + esc(BI("Choose a model", "मॉडल चुनें")) + '">' + ids.map(i => '<button type="button" data-cut-model="' + i + '">' + esc(BI(spec.models[i].label[0], spec.models[i].label[1])) + '</button>').join("") + '</div>' : "") +
-      '<div class="cut-tour"></div><div class="cut-card" role="status" aria-live="polite"></div>' +
+      '<div class="cut-live" hidden></div><div class="cut-tour"></div><div class="cut-card" role="status" aria-live="polite"></div>' +
       '<div class="cut-list" role="group" aria-label="' + esc(BI("Parts", "भाग")) + '"></div>' +
       '<p class="sim-cap">' + esc(spec.cap) + '</p></div>';
     const $ = s => body.querySelector(s);
     const view = $(".cut-view"), dots = $(".cut-dots"), slider = $(".cut-slide input"), now = $(".cut-now"), tourBox = $(".cut-tour"), card = $(".cut-card"), list = $(".cut-list");
+    const live = $(".cut-live"), reads = $(".cut-reads"), playBtn = $(".cut-play");
 
     /* ---- scene ---- */
     const ratio = Math.min(window.devicePixelRatio || 1, 1.7);
@@ -233,25 +239,45 @@ const EVCUT = (() => {
     const U = { dir: { value: new THREE.Vector3(0, 0, 1) }, free: { value: 99 }, none: { value: -99 }, gel: { value: -99 }, org: { value: 2 }, nuc: { value: 2 }, vac: { value: 2 } };
     const built = {}; let model = null, modelId = "";
     let cut = 0, cutGoal = 0, dirKey = "front", sel = null, hot = [], raf = 0, last = 0, dirty = 3, tour = null, dead = false;
+    let run = false, vals = {}, follow = null; /* live models: playing, control values, part the camera follows */
     const camNow = { yaw: 0.5, pol: 1.2, dist: 9, x: 0, y: 0, z: 0 }, camGoal = Object.assign({}, camNow);
     let fitDist = 9;
 
     /* ---- model building ---- */
+    const defaults = L => { const v = {}; (L.pick || []).forEach(p => { v[p.id] = p.value; }); (L.ctl || []).forEach(c => { v[c.id] = c.value; }); return v; };
     function build(id) {
       if (built[id]) return built[id];
       const K = kit(), root = new THREE.Group(), out = { root, parts: [], anchors: {}, other: {}, mats: {}, meshes: [], shells: [], layers: [], lids: [], holes: { a: { value: new Float32Array(64) }, b: { value: new Float32Array(64) }, n: { value: 0 }, all: [] } };
-      const tag = (mesh, part) => { mesh.userData.part = part; (out.mats[part] = out.mats[part] || []).push(mesh.material); out.meshes.push(mesh); root.add(mesh); return mesh; };
+      const tag = (mesh, part, rig) => { mesh.userData.part = part; (out.mats[part] = out.mats[part] || []).push(mesh.material); out.meshes.push(mesh); (rig || root).add(mesh); return mesh; };
       const A = {
         K, U,
         skin: o => skin(o, U, bin),
         /* add a merged body for one part */
-        body(part, items, o, cast) {
+        body(part, items, o, cast, rig) {
           const g = K.merge(items); bin.push(g);
           const m = new THREE.Mesh(g, skin(o, U, bin)); m.castShadow = cast !== false; m.receiveShadow = true; m.userData.open = o.open || null; m.userData.plane = o.plane || U.free;
           if (o.plane && o.plane.clip) { m.material.clippingPlanes = [o.plane.clip]; m.material.clipShadows = true; }
           /* the removed lid must not keep shading the inside: clip it for shadows */
           if (o.open && items[0].c) { const lid = new THREE.Plane(new THREE.Vector3(0, 0, -1), 99); m.material.clippingPlanes = [lid]; m.material.clipShadows = true; out.lids.push({ lid, open: o.open, z: items[0].c[2], e: items[0].e[2] }); }
-          return tag(m, part);
+          return tag(m, part, rig);
+        },
+        /* live models: a group that moves, bodies whose shape changes with a
+           control, and short symbols or numbers written into the scene */
+        rig(parent) { const g = new THREE.Group(); (parent || root).add(g); return g; },
+        reshape(mesh, items) { const g = K.merge(items); bin[bin.indexOf(mesh.geometry)] = g; mesh.geometry.dispose(); mesh.geometry = g; },
+        text(str, o, rig) {
+          const c = document.createElement("canvas"), x = c.getContext("2d"), t = new THREE.CanvasTexture(c), g = new THREE.PlaneGeometry(1, 1);
+          const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide }), mesh = new THREE.Mesh(g, m); let was = null;
+          t.colorSpace = THREE.SRGBColorSpace; bin.push(t, g, m); mesh.renderOrder = 5; (rig || root).add(mesh);
+          mesh.write = s => {
+            if (s === was) return; was = s;
+            const font = "700 60px Arial,sans-serif"; x.font = font;
+            const w = Math.ceil(x.measureText(s).width) + 16;
+            if (w !== c.width) { t.dispose(); c.width = w; c.height = 76; }
+            x.clearRect(0, 0, w, 76); x.font = font; x.textBaseline = "middle"; x.fillStyle = o.color || "#fff"; x.fillText(s, 8, 40);
+            t.needsUpdate = true; mesh.scale.set(o.h * w / 76, o.h, 1);
+          };
+          mesh.write(str); return mesh;
         },
         /* a shell layer: outer radial R0, inner R1 (null = solid gel) */
         shell(part, R0, R1, o) {
@@ -289,13 +315,14 @@ const EVCUT = (() => {
         get whole() { return out.whole || (out.whole = A.layer({ whole: true })); },
         shellPlane: part => out.shells.find(s => s.part === part).lim,
         /* with a layer, the point rides on that layer's cut face */
-        anchor(part, p, layer) { p.layer = layer; (out.anchors[part] = out.anchors[part] || []).push(p); },
+        anchor(part, p, layer) { p.layer = layer && layer.clip ? layer : null; p.rig = layer && !layer.clip ? layer : null; (out.anchors[part] = out.anchors[part] || []).push(p); },
         /* where the hotspot sits on a top or side cut: it rides that plane, and
            shows only while the cut is between the two heights */
         anchorAt(dir, part, p, lo, hi) { p.lo = lo === undefined ? -99 : lo; p.hi = hi === undefined ? 99 : hi; (out.other[dir] = out.other[dir] || {})[part] = p; }
       };
-      spec.models[id].build(A);
-      const M = spec.models[id]; out.parts = M.parts; out.half = M.half; out.fit = M.fit || M.half; out.flush = !!M.flush; out.dirs = M.dirs || ["front", "top", "side"]; out.home = Object.assign({}, HOME, M.home);
+      const M = spec.models[id];
+      out.tick = M.build(A); out.live = M.live || null; if (M.live) out.vals = defaults(M.live);
+      out.parts = M.parts; out.half = M.half; out.fit = M.fit || M.half; out.flush = !!M.flush; out.dirs = M.dirs || ["front", "top", "side"]; out.home = Object.assign({}, HOME, M.live && { top: [0, 0.24] }, M.home);
       return (built[id] = out);
     }
 
@@ -328,6 +355,7 @@ const EVCUT = (() => {
     }
     /* one slider drives every layer: shells recede first, then organelles open */
     function applyCut() {
+      if (model.live) { applyLive(); return; }
       const D = DIRS[dirKey], f = dirKey === "front", half = model.half[f ? 2 : dirKey === "top" ? 1 : 0];
       U.dir.value.set(D[0], D[1], D[2]);
       let gel = -99;
@@ -353,6 +381,49 @@ const EVCUT = (() => {
       slider.value = String(Math.round(cut * 100)); slider.setAttribute("aria-valuetext", txt);
     }
 
+    /* ---- live models ---- */
+    function applyLive() {
+      if (playState() !== playAs) drawPlay();
+      const L = model.live, txt = L.now(cut, vals), r = L.read(cut, vals, sel);
+      U.dir.value.set(0, 0, 1); model.tick(cut, vals); model.root.updateMatrixWorld(true);
+      if (now.textContent !== txt) { now.textContent = txt; slider.setAttribute("aria-valuetext", txt); }
+      slider.value = String(cut * 100);
+      const a = r.reads.map(x => '<div><b>' + esc(x[0]) + '</b><span>' + esc(BI(x[1], x[2])) + '</span></div>').join("");
+      if (reads.was !== a) reads.innerHTML = reads.was = a;
+      const q = '<div class="sim-eq">' + r.eq.map(esc).join("<br>") + '</div><div class="sim-nature">' + esc(BI(r.note[0], r.note[1])) + '</div>', box = live.lastChild;
+      if (box.was !== q) box.innerHTML = box.was = q;
+      sun.position.set(-2.4, 5, 5); renderer.shadowMap.needsUpdate = true;
+    }
+    let playAs = "";
+    const playState = () => run ? "run" : cut > 0.995 ? "end" : "";
+    function drawPlay() {
+      const end = cut > 0.995; playAs = playState();
+      playBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (run ? "M7 5h4v14H7zM13 5h4v14h-4z" : end ? "M5 5h3v14H5zM20 5v14l-11-7z" : "M8 5v14l11-7z") + '"/></svg><span>' + esc(run ? BI("Pause", "रोकें") : end ? BI("Again", "फिर से") : BI("Play", "चलाएँ")) + '</span>';
+    }
+    const play = on => { if (!model.live) return; if (on && cut > 0.995) { cut = 0; applyCut(); } run = on; cutGoal = cut; drawPlay(); wake(); };
+    function drawLive() {
+      const L = model.live;
+      live.innerHTML = (L.pick || []).map(p => '<div class="cut-pick"><span>' + esc(BI(p.en, p.hi)) + '</span><div class="sim-seg" role="group" aria-label="' + esc(BI(p.en, p.hi)) + '">' +
+        p.opts.map(o => '<button type="button" data-live="' + p.id + '" data-v="' + o[0] + '">' + esc(BI(o[1], o[2])) + '</button>').join("") + '</div></div>').join("") +
+        (L.ctl || []).map(c => '<label class="sim-ctl"><span>' + esc(BI(c.en, c.hi)) + '</span><input type="range" data-live="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '"><output></output></label>').join("") + '<div class="cut-sum"></div>';
+      syncLive();
+    }
+    function syncLive() {
+      const L = model.live;
+      live.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === vals[b.dataset.live])));
+      (L.ctl || []).forEach(c => {
+        const i = live.querySelector('input[data-live="' + c.id + '"]'), t = c.show(vals[c.id], vals), off = !!(c.off && c.off(vals));
+        i.value = vals[c.id]; i.nextElementSibling.textContent = t; i.setAttribute("aria-valuetext", t); i.disabled = off; i.parentNode.classList.toggle("off", off);
+      });
+    }
+    /* a choice may set other controls too; most choices show the motion again */
+    function choose(id, v) {
+      const p = model.live.pick.find(x => x.id === id), o = p.opts.find(x => x[0] === v);
+      vals[id] = v; Object.assign(vals, o[3]); syncLive();
+      if (p.again !== false) { cut = reduce ? model.live.still : 0; play(!reduce); }
+      applyCut(); drawPlay(); wake();
+    }
+
     /* ---- hotspots ---- */
     const byId = id => model.parts.find(p => p.id === id);
     function anchorOf(p) {
@@ -361,11 +432,13 @@ const EVCUT = (() => {
         const s = model.shells.find(x => x.part === p.id && x.cap.visible);
         if (s) { const k = Math.round(p.rim * s.S) * 3, m = Math.floor(s.n / 2) * (s.S + 1) * 3 + k; return s.gel ? gelPoint(p, s) : [s.pos[m], s.pos[m + 1], s.pos[m + 2]]; }
       }
-      if (dirKey !== "front" && model.layers.length) {
+      if (dirKey !== "front" && model.layers.length && !model.live) {
         const q = (model.other[dirKey] || {})[p.id], D = DIRS[dirKey];
         return q && model.level > q.lo && model.level < q.hi ? q.map((v, i) => D[i] ? model.level + 0.01 : v) : null;
       }
-      const q = (model.anchors[p.id] || [null])[0];
+      /* a live part may have one spot per state of the scene: use the visible one */
+      const spots = model.anchors[p.id] || [], seen = a => { for (let g = a.rig; g; g = g.parent) if (!g.visible) return false; return true; }, q = model.live ? spots.find(seen) : spots[0];
+      if (q && q.rig) { v3.v.set(q[0], q[1], q[2]).applyMatrix4(q.rig.matrixWorld); return [v3.v.x, v3.v.y, v3.v.z]; }
       return q && q.layer ? [q[0], q[1], q.layer.value + 0.01] : q;
     }
     /* cytoplasm: a fixed spot from the front, a point near the rim otherwise */
@@ -375,6 +448,7 @@ const EVCUT = (() => {
     };
     const v3 = { v: null };
     function shown(p, a) {
+      if (model.live) return true;
       const D = DIRS[dirKey], h = a[0] * D[0] + a[1] * D[1] + a[2] * D[2];
       const c = cam.position, front = c.x * D[0] + c.y * D[1] + c.z * D[2];
       if (p.sub && !(sel && (sel === p.id || sel === p.sub || byId(sel).sub === p.sub))) return false;
@@ -402,14 +476,19 @@ const EVCUT = (() => {
     function fit() {
       const w = view.clientWidth, h = view.clientHeight;
       if (w < 2 || h < 2) return;
-      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+      /* phone held sideways: the read-outs stand in a column on the left */
+      const side = model && model.live && h < 300 && w > h * 1.7;
+      renderer.setSize(w, h, false); cam.aspect = w / h;
+      if (side) cam.setViewOffset(w, h, -w * 0.13, 0, w, h); else cam.clearViewOffset();
+      cam.updateProjectionMatrix();
       const H = model ? model.fit : [2, 1.7, 1], t = Math.tan(cam.fov * Math.PI / 360);
-      const old = fitDist; fitDist = Math.max(H[1] * 1.2 / t, H[0] * 1.24 / (t * cam.aspect)) + 0.6;
+      const old = fitDist; fitDist = Math.max(H[1] * 1.2 / t, H[0] * (side ? 1.5 : 1.24) / (t * cam.aspect)) + 0.6;
       camGoal.dist *= fitDist / old; camNow.dist *= fitDist / old; dirty = 3;
     }
     const HOME = { front: [-0.42, 1.12], top: [-0.35, 0.62], side: [0.95, 1.12] };
-    function home() { const v = model.home[dirKey]; Object.assign(camGoal, { yaw: v[0], pol: v[1], dist: fitDist, x: 0, y: 0, z: 0 }); wake(); }
+    function home() { follow = null; const v = model.home[dirKey]; Object.assign(camGoal, { yaw: v[0], pol: v[1], dist: fitDist, x: 0, y: 0, z: 0 }); wake(); }
     function focus(p, k) {
+      if (model.live) follow = p;
       const a = anchorOf(p) || [0, 0, 0], v = p.view || model.home.front;
       Object.assign(camGoal, { yaw: v[0], pol: v[1], dist: fitDist * (p.zoom || 0.62) * (k || 1), x: a[0] * 0.8, y: a[1] * 0.8, z: a[2] * 0.6 });
     }
@@ -437,12 +516,24 @@ const EVCUT = (() => {
     function select(id, go) {
       const p = byId(id); if (!p) return;
       sel = id; calmStart = false;
+      if (model.live) {
+        if (tour && p.set) { Object.assign(vals, p.set); syncLive(); }
+        if (p.cut !== undefined) { run = false; cutGoal = p.cut; }
+        if (reduce) cut = cutGoal;
+        applyCut(); drawPlay(); if (go) pend = p;
+      }
       if (dirKey !== "front") setDir("front", true);
-      cutGoal = p.cut !== undefined ? p.cut : Math.max(cutGoal, p.at + 0.06);
-      if (go) { if (reduce) { cut = cutGoal; applyCut(); } pend = p; }
+      if (!model.live) cutGoal = p.cut !== undefined ? p.cut : Math.max(cutGoal, p.at + 0.06);
+      if (go && !model.live) { if (reduce) { cut = cutGoal; applyCut(); } pend = p; }
       describe(); paint();
-      /* bring the text back into view when the list was scrolled down */
-      const P = card.parentNode, y = card.getBoundingClientRect().top - P.getBoundingClientRect().top - 8; if (y < 0) P.scrollTop += y;
+      reveal();
+    }
+    /* bring the text into view when the list was scrolled down or the controls
+       above it are long; a tour keeps its own buttons above the text */
+    function reveal() {
+      const P = card.parentNode, r = P.getBoundingClientRect(), c = card.getBoundingClientRect();
+      const y = (tour ? tourBox : card).getBoundingClientRect().top - r.top - 8, low = c.bottom - r.bottom + 8;
+      if (y < 0) P.scrollTop += y; else if (low > 0) P.scrollTop += Math.min(y, low);
     }
     let calmStart = false; /* the opening selection does not dim its neighbours */
     let pend = null; /* the anchor moves while the cut animates: refocus until it settles */
@@ -465,13 +556,13 @@ const EVCUT = (() => {
       tour.i = Math.max(0, i); tour.t = 0;
       const p = byId(tour.steps[tour.i]); select(p.id, true);
       /* reading time follows the text on screen */
-      tour.wait = clamp(card.textContent.length / 15, 7, 18); drawTour();
+      tour.wait = clamp(card.textContent.length / 15, 7, 18); drawTour(); reveal();
     }
     function startTour() {
       const T = spec.tour && spec.tour[modelId] || model.parts.map(p => p.id);
       tour = { steps: T.filter(byId), i: 0, t: 0, wait: 8, play: !reduce }; setDir("front", true); step(0);
     }
-    function endTour() { tour = null; sel = null; pend = null; cutGoal = 0.9; describe(); paint(); drawTour(); home(); }
+    function endTour() { tour = null; sel = null; pend = null; if (!model.live) cutGoal = 0.9; describe(); paint(); drawTour(); home(); }
     const hold = () => { if (tour && tour.play) { tour.play = false; drawTour(); } };
 
     /* ---- switching ---- */
@@ -479,14 +570,18 @@ const EVCUT = (() => {
       if (k !== dirKey && !quiet) { hold(); sel = null; describe(); }
       const was = dirKey; dirKey = k;
       body.querySelectorAll("[data-cut-dir]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cutDir === k)));
-      if (!quiet && was !== k) { cutGoal = k === "front" ? 0.9 : 0.5; cut = Math.min(cut, cutGoal); home(); paint(); }
+      if (!quiet && was !== k) { if (!model.live) { cutGoal = k === "front" ? 0.9 : 0.5; cut = Math.min(cut, cutGoal); } home(); paint(); }
       applyCut(); wake();
     }
     function setModel(id) {
       const start = typeof spec.start === "string" ? !model && spec.start : (spec.start || {})[id];
       if (model) scene.remove(model.root);
       model = build(id); modelId = id; model.stages = spec.models[id].stages; scene.add(model.root);
-      sel = null; tour = null; pend = null; cut = reduce ? 0.9 : 0; cutGoal = 0.9;
+      const L = model.live; vals = model.vals || {}; run = false;
+      live.hidden = reads.hidden = playBtn.hidden = !L; body.querySelector(".cut-wrap").classList.toggle("on-live", !!L);
+      $(".cut-slide span").textContent = L ? BI(L.en, L.hi) : BI("Open the layers", "परतें खोलें"); slider.setAttribute("aria-label", $(".cut-slide span").textContent);
+      slider.step = L ? "any" : "1"; if (L) drawLive();
+      sel = null; tour = null; pend = null; cut = L ? (reduce ? L.still : 0) : reduce ? 0.9 : 0; cutGoal = L ? cut : 0.9;
       body.querySelectorAll("[data-cut-model]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.cutModel === id)));
       list.innerHTML = ""; dots.innerHTML = ""; hot = [];
       model.parts.forEach((p, i) => {
@@ -500,9 +595,10 @@ const EVCUT = (() => {
       const D = body.querySelector(".cut-dirs"); D.hidden = model.dirs.length < 2;
       D.querySelectorAll("button").forEach(b => { b.hidden = !model.dirs.includes(b.dataset.cutDir); });
       setDir("front", true); fit(); home();
-      if (start && byId(start)) { sel = start; cutGoal = Math.max(byId(start).cut || 0, 0.9); calmStart = true; if (spec.near) pend = byId(start); }
+      if (start && byId(start)) { sel = start; if (!L) cutGoal = Math.max(byId(start).cut || 0, 0.9); calmStart = true; if (spec.near) pend = byId(start); }
       describe(); paint(); drawTour();
       if (reduce) { cut = cutGoal; applyCut(); }
+      if (L) { run = !reduce; drawPlay(); }
     }
 
     /* ---- input ---- */
@@ -545,17 +641,23 @@ const EVCUT = (() => {
       if (k) turn(k[0], k[1]); else if (e.key === "+" || e.key === "=") zoom(0.85); else if (e.key === "-") zoom(1.18); else return;
       e.preventDefault();
     });
-    on(slider, "input", () => { hold(); pend = null; cut = cutGoal = +slider.value / 100; applyCut(); wake(); });
+    on(slider, "input", () => { hold(); if (run) { run = false; drawPlay(); } pend = null; cut = cutGoal = +slider.value / 100; applyCut(); wake(); });
+    on(live, "input", e => {
+      const c = model.live && model.live.ctl.find(x => x.id === e.target.dataset.live); if (!c) return;
+      hold(); vals[c.id] = +e.target.value; if (c.free) c.free(vals); syncLive(); applyCut(); wake();
+    });
     on(body, "click", e => {
       const b = e.target.closest("button"); if (!b) return;
       const d = b.dataset;
-      if (d.cutPart) { hold(); select(d.cutPart, true); }
+      if (d.cutPlay !== undefined) { hold(); play(!run); }
+      else if (d.live) { hold(); choose(d.live, d.v); }
+      else if (d.cutPart) { hold(); select(d.cutPart, true); }
       else if (d.cutModel) { if (d.cutModel !== modelId) setModel(d.cutModel); }
       else if (d.cutDir) { if (d.cutDir !== dirKey) setDir(d.cutDir); }
       else if (d.cutTool) {
         if (d.cutTool === "plus") zoom(0.8); else if (d.cutTool === "minus") zoom(1.25);
         else if (d.cutTool === "left") { pend = null; turn(0.5, 0); } else if (d.cutTool === "right") { pend = null; turn(-0.5, 0); }
-        else { hold(); if (tour) tour = null; sel = null; pend = null; setDir("front", true); cutGoal = 0.9; camGoal.yaw = camNow.yaw = ((camNow.yaw + Math.PI) % TAU + TAU) % TAU - Math.PI; describe(); paint(); drawTour(); home(); }
+        else { hold(); if (tour) tour = null; sel = null; pend = null; setDir("front", true); if (!model.live) cutGoal = 0.9; camGoal.yaw = camNow.yaw = ((camNow.yaw + Math.PI) % TAU + TAU) % TAU - Math.PI; describe(); paint(); drawTour(); home(); }
       } else if (d.cutTour) {
         if (d.cutTour === "start") startTour();
         else if (d.cutTour === "play") { tour.play = !tour.play; tour.t = 0; drawTour(); }
@@ -569,7 +671,9 @@ const EVCUT = (() => {
       if (dead) return;
       const gap = t - last, dt = Math.min(0.05, gap / 1000 || 0.016); last = t;
       if (tour && tour.play && !document.hidden) { tour.t += dt; if (tour.t > tour.wait) step(tour.i + 1); }
+      if (run) { cut = cutGoal = Math.min(1, cut + Math.min(0.1, gap / 1000 || 0.016) / (typeof model.live.dur === "function" ? model.live.dur(vals) : model.live.dur)); if (cut === 1) { if (model.live.loop) cut = cutGoal = 0; else run = false; drawPlay(); } applyCut(); wake(); }
       if (Math.abs(cut - cutGoal) > 1e-3) { cut = reduce ? cutGoal : cut + clamp((cutGoal - cut) * 4 * dt, -0.7 * dt, 0.7 * dt); if (Math.abs(cut - cutGoal) <= 1e-3) cut = cutGoal; applyCut(); wake(); }
+      if (follow && !pend) { const a = anchorOf(follow); if (a) { camGoal.x = a[0] * 0.8; camGoal.y = a[1] * 0.8; camGoal.z = a[2] * 0.6; } }
       if (pend) { focus(pend); if (cut === cutGoal) pend = null; wake(); }
       const k = reduce ? 1 : 1 - Math.exp(-dt * 5); let diff = 0;
       for (const a in camNow) { const d = camGoal[a] - camNow[a]; camNow[a] += d * k; diff = Math.max(diff, Math.abs(d)); }

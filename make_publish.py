@@ -101,6 +101,11 @@ def main() -> None:
             target = "assets/2d/" + name
             z.write(ROOT / target, target)
             members.append(target)
+        # The Try-It 3D models, requested by the page when a lab opens.
+        for item in sorted((ROOT / "assets/3d").glob("*.js")):
+            target = "assets/3d/" + item.name
+            z.write(item, target)
+            members.append(target)
 
         rollout = review_src / "ROLLOUT_STATUS.csv"
         if not rollout.is_file():
