@@ -14,13 +14,15 @@ const ROOT = path.resolve(__dirname, "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
 // 1. Verify <title>, branding, and zero external URLs
-if (!html.includes("<title>Anvexia — Science, brought to life.</title>")) {
+if (!html.includes("<title>Anvexia: CBSE Class 9 &amp; 10 Science Flipbook &amp; 3D (Hindi–English)</title>")) {
   throw new Error("Missing Anvexia <title> in index.html");
 }
 for (const pillar of ["2D Flipbooks", "3D Models", "Interactive Experiments", "Hindi–English Learning"]) {
   if (!html.includes(pillar)) throw new Error("Missing core pillar in index.html: " + pillar);
 }
-if (/(?:src|href)\s*=\s*["']https?:\/\//i.test(html)) {
+// The SEO block holds only canonical / Open Graph / JSON-LD metadata (absolute URLs are required there, nothing is fetched).
+const withoutSeo = html.replace(/<!-- seo:begin -->[\s\S]*?<!-- seo:end -->/, "");
+if (/(?:src|href)\s*=\s*["']https?:\/\//i.test(withoutSeo)) {
   throw new Error("External URL found in index.html");
 }
 
@@ -29,7 +31,7 @@ const cspMatch = html.match(/<meta http-equiv="Content-Security-Policy" content=
 if (!cspMatch) throw new Error("Missing CSP meta tag in index.html");
 const cspContent = cspMatch[1].replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
-const scriptRe = /<script(?![^>]*type=["']application\/json["'])[^>]*>([\s\S]*?)<\/script>/gi;
+const scriptRe = /<script(?![^>]*type=["']application\/(?:ld\+)?json["'])[^>]*>([\s\S]*?)<\/script>/gi;
 const executableScripts = [];
 let m;
 while ((m = scriptRe.exec(html)) !== null) {
@@ -177,6 +179,11 @@ vm.createContext(ctx);
 executableScripts.forEach((code, idx) => {
   vm.runInContext(code, ctx, { filename: `index.html:script[${idx}]` });
 });
+for (const [id, map] of Object.entries(ctx.EV_CHAPTER_MINDMAPS || {})) {
+  if (id.startsWith("c9_") && (!map.hero || !fs.existsSync(path.join(ROOT, "assets/2d", map.hero)))) {
+    throw new Error("Class IX mind-map hero asset is missing: " + id + " → " + (map.hero || "(none)"));
+  }
+}
 
 const report = vm.runInContext(`
   (() => {
@@ -263,9 +270,9 @@ const report = vm.runInContext(`
     // The next reviewed chapter batch: Tissues.
     const tissueWorld = getWorld("c9_tissues");
     const tissueMap = window.EV_CHAPTER_MINDMAPS && window.EV_CHAPTER_MINDMAPS.c9_tissues;
-    if (!tissueMap || tissueMap.branches.length !== 6) throw new Error("Tissues mind map missing its six thematic branches");
+    if (!tissueMap || tissueMap.branches.length !== 11) throw new Error("Tissues mind map missing its eleven full-coverage branches");
     const tissueNodes = tissueMap.branches.flatMap(b => b.nodes);
-    if (tissueNodes.length !== 31 || tissueWorld.spreads.length !== 58 || tissueNodes.some(n =>
+    if (tissueNodes.length !== 58 || tissueWorld.spreads.length !== 58 || tissueNodes.some(n =>
         !n.en || !n.hi || !Number.isInteger(n.spread) || !tissueWorld.spreads[n.spread] ||
         tissueWorld.spreads[n.spread].section !== n.section)) {
       throw new Error("Tissues mind-map nodes must be bilingual and target their matching source sections");
@@ -284,7 +291,7 @@ const report = vm.runInContext(`
     const tissueBackStart = tissueFlipHtml.indexOf('class="svf-page svf-cover svf-back');
     if (tissueMapStart < 0 || tissueBackStart < 0 || tissueMapStart > tissueBackStart ||
         tissueFlipHtml.indexOf('class="svf-page svf-qpage') > tissueMapStart ||
-        (tissueFlipHtml.match(/class="svf-map-node svf-interactive"/g) || []).length !== 31 ||
+        (tissueFlipHtml.match(/class="svf-map-node svf-interactive"/g) || []).length !== 58 ||
         !tissueFlipHtml.includes('data-svf-goto="47"')) {
       throw new Error("Tissues mind map is misplaced or missing its spread links");
     }
@@ -351,6 +358,63 @@ const report = vm.runInContext(`
       throw new Error("Mixtures mind map is misplaced or missing spread navigation");
     }
     SCIVERSE.closeFlipbook();
+
+    // Every Class IX map covers each live chapter spread exactly once; all
+    // bilingual metadata, hero assets, page placement and end-page routing are valid.
+    const classIXMindMaps = [
+      { id: "c9_cell", branches: 5 },
+      { id: "c9_tissues", branches: 11 },
+      { id: "c9_motion", branches: 5 },
+      { id: "c9_mixtures", branches: 5 },
+      { id: "c9_exploration", branches: 5 },
+      { id: "c9_forces", branches: 5 },
+      { id: "c9_work_energy", branches: 4 },
+      { id: "c9_atom", branches: 4 },
+      { id: "c9_atomic_foundations", branches: 4 },
+      { id: "c9_sound", branches: 4 },
+      { id: "c9_reproduction9", branches: 6 },
+      { id: "c9_diversity", branches: 6 },
+      { id: "c9_earth", branches: 4 }
+    ];
+    for (const spec of classIXMindMaps) {
+      const world = getWorld(spec.id), map = window.EV_CHAPTER_MINDMAPS && window.EV_CHAPTER_MINDMAPS[spec.id];
+      if (!map || map.branches.length !== spec.branches ||
+          [map.title, map.titleHi, map.subtitle, map.subtitleHi, map.root, map.rootHi,
+            map.rootNote, map.rootNoteHi, map.hero, map.heroAlt, map.heroAltHi].some(v => !v)) {
+        throw new Error("Missing or incomplete Class IX mind map: " + spec.id);
+      }
+      const branchIds = map.branches.map(b => b.id);
+      const nodes = map.branches.flatMap(b => b.nodes);
+      const targets = nodes.map(n => n.spread).sort((a, b) => a - b);
+      if (new Set(branchIds).size !== map.branches.length ||
+          map.branches.some(b => !b.icon || !b.color || !b.title || !b.titleHi || !b.summary || !b.summaryHi || !b.nodes.length) ||
+          nodes.length !== world.spreads.length || new Set(nodes.map(n => n.section)).size !== world.spreads.length ||
+          nodes.some(n => !n.en || !n.hi || !Number.isInteger(n.spread) ||
+            !world.spreads[n.spread] || world.spreads[n.spread].section !== n.section) ||
+          targets.some((n, i) => n !== i)) {
+        throw new Error("Mind-map coverage, bilingual content or section links invalid for " + spec.id);
+      }
+      let startPage = null;
+      window.PageFlip = function (...args) {
+        startPage = args[1] && args[1].startPage;
+        return new OriginalPageFlip(...args);
+      };
+      SCIVERSE.openFlipbook(spec.id, "mindmap");
+      window.PageFlip = OriginalPageFlip;
+      const expectedPage = 3 + world.spreads.length * 2 + Math.ceil(world.spreads.length / 5);
+      const bookHtml = document.getElementById("svFlipBook").innerHTML;
+      const mapAt = bookHtml.indexOf('data-svf-mindmap="' + spec.id + '"');
+      const backAt = bookHtml.indexOf('class="svf-page svf-cover svf-back');
+      const firstQuestionsAt = bookHtml.indexOf('class="svf-page svf-qpage');
+      const heroPath = "assets/2d/" + map.hero;
+      if (startPage !== expectedPage || mapAt < 0 || backAt < 0 || mapAt > backAt ||
+          firstQuestionsAt < 0 || firstQuestionsAt > mapAt || !bookHtml.includes('data-svf-goto-map') ||
+          !bookHtml.includes('class="svf-map-root-mark"') || !bookHtml.includes(heroPath) ||
+          (bookHtml.match(/class="svf-map-node svf-interactive"/g) || []).length !== world.spreads.length) {
+        throw new Error("Mind-map page, hero or navigation missing for " + spec.id);
+      }
+      SCIVERSE.closeFlipbook();
+    }
 
     // Verify Higher Classes (XI & XII) studio & compiler support
     SCIVERSE.openHigherStudio();

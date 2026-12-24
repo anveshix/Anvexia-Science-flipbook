@@ -149,9 +149,11 @@ def inert_packs():
     for row in index["catalogue"]:
         pid = row["id"]
         raw = (PACK_DIR / (pid + ".json")).read_text(encoding="utf-8")
-        # JSON allows \/ as an escaped slash; this keeps any literal '</' from
+        # Ship the same data without the authoring file's indentation. JSON
+        # allows \/ as an escaped slash; this keeps any literal '</' from
         # terminating the inert script element.
-        body = raw.replace("</", "<\\/")
+        body = json.dumps(json.loads(raw), ensure_ascii=False,
+                          separators=(",", ":")).replace("</", "<\\/")
         safe(body, "script")
         a = lambda v: html.escape(str(v), quote=True)
         tags.append(
@@ -234,7 +236,18 @@ def main():
     # Actual pixel dimensions, independent authored label dimensions and paper
     # treatment travel with the manifest. This keeps portrait/strip PNG/JPEG
     # plates exact in the DOM, flipbook, zoom and turning-leaf canvas alike.
-    raw_meta = json.dumps(realistic.get("plateMeta", {}), ensure_ascii=False,
+    # Keep provenance and QA-only fields in the authoring manifest; the reader
+    # receives only plate properties it consumes at runtime.
+    runtime_meta_fields = (
+        "width", "height", "labelWidth", "labelHeight", "format",
+        "background", "prelabeled", "allowUpscale", "labelMode",
+        "qualityClass", "genuine8K", "subject",
+    )
+    runtime_meta = {
+        file: {key: value[key] for key in runtime_meta_fields if key in value}
+        for file, value in realistic.get("plateMeta", {}).items()
+    }
+    raw_meta = json.dumps(runtime_meta, ensure_ascii=False,
                           separators=(",", ":"), sort_keys=True).encode("utf-8")
     b64_meta = base64.b64encode(zlib.compress(raw_meta, 9)).decode("ascii")
     meta_decoder = (
@@ -299,7 +312,7 @@ def main():
 <meta name="color-scheme" content="dark light">
 <meta name="author" content="Paras Pranav">
 <meta name="copyright" content="Copyright / Developer : Paras Pranav">
-{shield}<title>Anvexia — Science, brought to life.</title>
+{shield}<title>Anvexia: CBSE Class 9 &amp; 10 Science Flipbook &amp; 3D (Hindi–English)</title>
 <meta name="description" content="Anvexia — Science, brought to life. 2D Flipbooks • 3D Models • Interactive Experiments • Hindi–English Learning for Class IX–X Science (extensible to Class XI–XII).">
 <!--
 Anvexia vendored third-party licence notices (offline, no external request).
