@@ -125,9 +125,12 @@ def main() -> None:
         f"source/page evidence remains text-only. Any future reactivation still has publication gate "
         f"**{rights['publicationStatus']}**. Hariom's Apache-2.0 repository licence covers code, not extracted "
         "NCERT images; Litmus grants no repository image licence.", "",
-        f"#### Upstream imports without an asset-specific upstream rights statement ({len(upstream_notice_files)})", "",
-        "Each is recorded verbatim as: “Imported from `anveshix/ifinite-horizon`; upstream "
-        "asset-specific rights not stated.” Confirm distribution rights before publication.", "",
+        f"#### Imports from the owner's ifinite-horizon project ({len(upstream_notice_files)})", "",
+        "Each comes from `anveshix/ifinite-horizon`, the owner's own project. Its docs/ASSET_LICENSES.md records the "
+        "class plates as AI-generated in-session and `public/2d/conditions/` as renders of its own 3D scenes. Renders "
+        "that show its anatomy meshes (eye, nervous system, excretory system, dialysis) carry CC BY-SA 4.0: "
+        "BodyParts3D, The Database Center for Life Science, CC BY-SA 2.1 Japan, and Z-Anatomy, CC BY-SA 4.0, "
+        "modified. `rx/human_evolution.webp` no longer matches an upstream file byte for byte; check it before sale.", "",
         *list_lines(upstream_notice_files), "",
         f"#### Local Anvexia AI conceptual drafts ({len(active_local)})", "",
         f"Source declaration: {local_source} Mappings and hotspots: `src/local_illustrations.json`. "
@@ -241,7 +244,7 @@ def main() -> None:
     new_upstream = (
         "- Upstream references from `anveshix/ifinite-horizon` (`main`) are imported by "
         f"`tools/import_realistic_plates.py`; {len(upstream_notice_files)} active plates without asset-specific "
-        "upstream rights text carry an explicit rights-not-stated notice in the generated index below. Existing "
+        "upstream rights text carry a provenance notice pointing to that repo's asset register (index below). Existing "
         "asset-specific third-party and in-repo notices remain authoritative where recorded.")
     old_upstream = "- 193 plates imported from `anveshix/ifinite-horizon` (`main`) by `tools/import_realistic_plates.py`."
     if old_upstream in text:

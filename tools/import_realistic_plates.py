@@ -231,8 +231,8 @@ def label_specs(entry):
 
 
 UPSTREAM_RIGHTS_NOTICE = (
-    "Imported from `anveshix/ifinite-horizon`; upstream asset-specific rights not stated. "
-    "See CREDITS.md."
+    "Imported from `anveshix/ifinite-horizon`, the owner's own project (an AI-generated plate or a render "
+    "of its own 3D scene; see that repo's docs/ASSET_LICENSES.md). See CREDITS.md."
 )
 MANAGED_CHAPTERS = {"c9_tissues": "tools/sync_visual_plates.py"}
 
